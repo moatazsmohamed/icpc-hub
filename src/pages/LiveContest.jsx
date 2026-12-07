@@ -54,7 +54,7 @@ export default function LiveContest() {
           {loading
             ? t('جاري تحميل المحاكاة…')
             : error
-              ? t('مفيش محاكاة متاحة: {msg}', { msg: error.message })
+              ? t('مفيش محاكاة متاحة: {msg}', { msg: t(error.message) })
               : t('مفيش محاكاة منشورة دلوقتي. اعمل واحدة من لوحة المدرب أو شغّل seed المحاكاة.')}
         </div>
       </AppShell>

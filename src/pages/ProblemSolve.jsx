@@ -137,7 +137,7 @@ export default function ProblemSolve() {
     return (
       <AppShell title={t('حل مسألة')} crumb="بنك المسائل / حل مسألة">
         <div className="card empty">
-          {loading ? t('جاري تحميل المسألة…') : loadError?.message || t('المسألة مش موجودة')}
+          {loading ? t('جاري تحميل المسألة…') : t(loadError?.message) || t('المسألة مش موجودة')}
         </div>
       </AppShell>
     );

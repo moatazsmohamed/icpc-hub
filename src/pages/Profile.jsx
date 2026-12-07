@@ -52,7 +52,7 @@ export default function Profile() {
     return (
       <AppShell title={t('ملفي الشخصي')} crumb="ملفي الشخصي">
         <div className="card empty">
-          {loading ? t('جاري تحميل الملف الشخصي…') : error?.message || t('مش قادر أجيب بيانات الحساب')}
+          {loading ? t('جاري تحميل الملف الشخصي…') : t(error?.message) || t('مش قادر أجيب بيانات الحساب')}
         </div>
       </AppShell>
     );

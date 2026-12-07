@@ -1,5 +1,10 @@
 // الشريط العلوي والقائمة الجانبية والعناصر المشتركة
 export default {
+  'الـ API مش متاح دلوقتي': 'The API is not available right now',
+  'الـ API اتأخر في الرد': 'The API took too long to respond',
+  'مش قادر أوصل للـ API': "Can't reach the API right now",
+  'السيرفر مش متاح دلوقتي': 'The server is not available right now',
+  'محتاج تسجيل دخول': 'You need to sign in first',
   'فاتح': 'Light',
   'داكن': 'Dark',
   'التبديل إلى الوضع الفاتح': 'Switch to light mode',

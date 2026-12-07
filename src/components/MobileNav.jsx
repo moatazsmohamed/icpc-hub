@@ -150,41 +150,43 @@ export default function MobileNav({ open, onClose, triggerRef }) {
           })}
         </nav>
 
-        {!session && (
-          <div className="mnav__prefs">
-            <span className="mnav__title">{t('العرض')}</span>
-            <div className="mnav__prefs-row">
-              <ThemeSwitch />
-              <LanguageSwitch />
-            </div>
-          </div>
-        )}
-
-        <div className="mnav__foot">
-          {session ? (
-            <>
-              <div className="user-chip">
-                <span className="avatar">{initialsOf(session.name || session.handle)}</span>
-                <div>
-                  <div className="user-chip__name">{session.name || session.handle}</div>
-                  <div className="user-chip__role">{t(roleLabel(session.role))}</div>
-                </div>
+        <div className="mnav__bottom">
+          {!session && (
+            <div className="mnav__prefs">
+              <span className="mnav__title">{t('العرض')}</span>
+              <div className="mnav__prefs-row">
+                <ThemeSwitch />
+                <LanguageSwitch />
               </div>
-              <button type="button" className="nav-item" onClick={signOut}>
-                <span className="nav-item__icon">
-                  <IconLogout />
-                </span>
-                <span>{t('تسجيل الخروج')}</span>
-              </button>
-            </>
-          ) : (
-            <NavLink to="/login" className="nav-item" onClick={() => onCloseRef.current()}>
-              <span className="nav-item__icon">
-                <IconUser />
-              </span>
-              <span>{t('تسجيل الدخول')}</span>
-            </NavLink>
+            </div>
           )}
+
+          <div className="mnav__foot">
+            {session ? (
+              <>
+                <div className="user-chip">
+                  <span className="avatar">{initialsOf(session.name || session.handle)}</span>
+                  <div>
+                    <div className="user-chip__name">{session.name || session.handle}</div>
+                    <div className="user-chip__role">{t(roleLabel(session.role))}</div>
+                  </div>
+                </div>
+                <button type="button" className="nav-item" onClick={signOut}>
+                  <span className="nav-item__icon">
+                    <IconLogout />
+                  </span>
+                  <span>{t('تسجيل الخروج')}</span>
+                </button>
+              </>
+            ) : (
+              <NavLink to="/login" className="nav-item" onClick={() => onCloseRef.current()}>
+                <span className="nav-item__icon">
+                  <IconUser />
+                </span>
+                <span>{t('تسجيل الدخول')}</span>
+              </NavLink>
+            )}
+          </div>
         </div>
       </div>
     </div>,

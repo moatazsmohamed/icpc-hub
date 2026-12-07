@@ -2,6 +2,7 @@
 export default {
   'فتح قائمة التنقل': 'Open navigation menu',
   'العرض': 'Display',
+  'الصفحة الرئيسية': 'Home page',
   'التنقّل': 'Navigation',
   'قائمة التنقل': 'Navigation menu',
   'إغلاق القائمة': 'Close menu',

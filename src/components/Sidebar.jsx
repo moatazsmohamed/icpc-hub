@@ -1,4 +1,4 @@
-import { NavLink, useLocation, useNavigate } from 'react-router-dom';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import Brand from './Brand';
 import { IconUser, IconLogout, IconSpark } from './Icons';
 import { NAV_LINKS, isNavActive } from '../lib/nav.js';
@@ -39,7 +39,9 @@ export default function Sidebar() {
     <aside className="sidebar">
       <div className="sidebar__brand">
         <div>
-          <Brand variant="lockup" />
+          <Link to="/" className="sidebar__home" aria-label={t('الصفحة الرئيسية')}>
+            <Brand variant="lockup" />
+          </Link>
           <span className="sidebar__brand-sub">{t('منصة تدريب ومسابقات')}</span>
         </div>
         <ThemeSwitch iconOnly className="sidebar__theme" />

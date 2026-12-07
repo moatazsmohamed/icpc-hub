@@ -94,7 +94,7 @@ button {
   flex-direction: column;
   gap: 6px;
   padding: 22px 16px 18px;
-  background: linear-gradient(180deg, rgba(20, 27, 34, 0.92), rgba(11, 15, 20, 0.92));
+  background: linear-gradient(180deg, rgba(var(--surface-rgb), 0.92), rgba(var(--bg-rgb), 0.92));
   border-inline-end: 1px solid var(--border);
   backdrop-filter: blur(6px);
 }
@@ -146,7 +146,7 @@ button {
 }
 
 .nav-item:hover {
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(var(--tint), 0.04);
   color: var(--text-dim);
 }
 
@@ -173,7 +173,7 @@ button {
   margin-inline-start: auto;
   font-size: 10.5px;
   font-family: var(--font-display);
-  background: rgba(255, 255, 255, 0.06);
+  background: rgba(var(--tint), 0.06);
   border: 1px solid var(--border);
   color: var(--muted);
   border-radius: var(--radius-pill);
@@ -193,7 +193,7 @@ button {
   padding: 9px 10px;
   border-radius: var(--radius-md);
   border: 1px solid var(--border);
-  background: rgba(255, 255, 255, 0.02);
+  background: rgba(var(--tint), 0.02);
 }
 
 .user-chip__name {
@@ -212,8 +212,8 @@ button {
   display: grid;
   place-items: center;
   border-radius: 50%;
-  background: linear-gradient(140deg, rgba(34, 211, 174, 0.9), rgba(34, 211, 174, 0.35));
-  color: #06251f;
+  background: var(--avatar-bg);
+  color: var(--avatar-fg);
   font-weight: 700;
   font-size: 13px;
   flex: 0 0 auto;
@@ -249,7 +249,7 @@ button {
   gap: 16px;
   min-height: var(--topbar-h);
   padding: 12px 32px;
-  background: rgba(11, 15, 20, 0.82);
+  background: rgba(var(--bg-rgb), 0.82);
   border-bottom: 1px solid var(--border);
   backdrop-filter: blur(10px);
 }
@@ -350,7 +350,7 @@ button {
 .btn--secondary {
   background: var(--accent-2-soft);
   border-color: var(--accent-2-line);
-  color: #b9b1ff;
+  color: var(--accent-2-text);
 }
 
 .btn--secondary:hover {
@@ -364,7 +364,7 @@ button {
 }
 
 .btn--ghost:hover {
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(var(--tint), 0.04);
   border-color: var(--border-strong);
 }
 
@@ -393,7 +393,7 @@ button {
   padding: 0 13px;
   border-radius: var(--radius-pill);
   border: 1px solid var(--border);
-  background: rgba(255, 255, 255, 0.02);
+  background: rgba(var(--tint), 0.02);
   color: var(--muted);
   font-size: 12.5px;
   font-weight: 600;
@@ -425,7 +425,7 @@ button {
   border-radius: 7px;
   background: var(--accent-2-soft);
   border: 1px solid var(--accent-2-line);
-  color: #b9b1ff;
+  color: var(--accent-2-text);
   font-family: var(--font-en);
   font-size: 11px;
   font-weight: 500;
@@ -434,7 +434,7 @@ button {
 }
 
 .tag--plain {
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(var(--tint), 0.04);
   border-color: var(--border);
   color: var(--muted);
 }
@@ -446,7 +446,7 @@ button {
   padding: 0 13px;
   border-radius: var(--radius-md);
   border: 1px solid var(--border);
-  background: rgba(255, 255, 255, 0.03);
+  background: rgba(var(--tint), 0.03);
   color: var(--text);
   font-family: inherit;
   font-size: 14px;
@@ -517,7 +517,7 @@ button {
    4) كروت · إحصائيات · شارات
    ============================================================ */
 .card {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.022), rgba(255, 255, 255, 0));
+  background: linear-gradient(180deg, rgba(var(--tint), 0.022), rgba(var(--tint), 0));
   background-color: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
@@ -563,7 +563,7 @@ button {
   padding: 16px 18px;
   border-radius: var(--radius-lg);
   border: 1px solid var(--border);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.025), transparent);
+  background: linear-gradient(180deg, rgba(var(--tint), 0.025), transparent);
   background-color: var(--surface);
   display: flex;
   flex-direction: column;
@@ -631,7 +631,7 @@ button {
 
 .badge--muted {
   color: var(--muted);
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(var(--tint), 0.04);
   border-color: var(--border);
 }
 
@@ -688,7 +688,7 @@ button {
   border-radius: var(--radius-lg);
   border: 1px solid var(--border);
   background-color: var(--surface);
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent);
+  background-image: linear-gradient(180deg, rgba(var(--tint), 0.02), transparent);
 }
 
 .filters__row {
@@ -725,7 +725,7 @@ button {
   border-radius: var(--radius-lg);
   border: 1px solid var(--border);
   background-color: var(--surface);
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.022), transparent);
+  background-image: linear-gradient(180deg, rgba(var(--tint), 0.022), transparent);
   transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
 }
 
@@ -797,7 +797,7 @@ button {
 .bar {
   height: 5px;
   border-radius: var(--radius-pill);
-  background: rgba(255, 255, 255, 0.07);
+  background: rgba(var(--tint), 0.07);
   overflow: hidden;
 }
 
@@ -866,7 +866,7 @@ button {
   border-radius: var(--radius-lg);
   border: 1px solid var(--border);
   background-color: var(--surface);
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.022), transparent);
+  background-image: linear-gradient(180deg, rgba(var(--tint), 0.022), transparent);
   overflow: hidden;
 }
 
@@ -929,7 +929,7 @@ button {
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   padding: 10px 12px;
-  background: rgba(255, 255, 255, 0.02);
+  background: rgba(var(--tint), 0.02);
   font-size: 13px;
 }
 
@@ -952,11 +952,11 @@ button {
   padding: 12px 14px;
   border-radius: var(--radius-md);
   border: 1px solid var(--border);
-  background: #0a0f14;
+  background: var(--code-bg);
   font-family: var(--font-mono);
   font-size: 12.5px;
   line-height: 1.75;
-  color: #cfe3dc;
+  color: var(--code-text);
   direction: ltr;
   text-align: left;
   overflow-x: auto;
@@ -990,7 +990,7 @@ button {
   gap: 10px;
   padding: 10px 12px;
   border-bottom: 1px solid var(--border);
-  background: rgba(255, 255, 255, 0.02);
+  background: rgba(var(--tint), 0.02);
 }
 
 .editor-bar__lang {
@@ -1016,14 +1016,15 @@ button {
 }
 
 .editor-host .cm-editor {
-  background: transparent !important;
+  background: var(--editor-bg) !important;
   font-size: 13px;
+  border-radius: var(--radius-md);
 }
 
 .editor-host .cm-gutters {
-  background: rgba(255, 255, 255, 0.015) !important;
+  background: rgba(var(--tint), 0.015) !important;
   border-inline-end: 1px solid var(--border) !important;
-  color: #4a5b66 !important;
+  color: var(--editor-gutter) !important;
 }
 
 .editor-host .cm-content {
@@ -1124,7 +1125,7 @@ button {
 .hint {
   border-radius: var(--radius-md);
   border: 1px solid var(--border);
-  background: rgba(255, 255, 255, 0.02);
+  background: rgba(var(--tint), 0.02);
   padding: 12px 14px;
   display: flex;
   gap: 11px;
@@ -1151,7 +1152,7 @@ button {
   font-size: 11.5px;
   font-weight: 700;
   flex: 0 0 24px;
-  background: rgba(255, 255, 255, 0.06);
+  background: rgba(var(--tint), 0.06);
   color: var(--muted);
 }
 
@@ -1229,7 +1230,7 @@ button {
 
 .table td {
   padding: 11px 12px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid rgba(var(--tint), 0.05);
   color: var(--text-dim);
   vertical-align: middle;
 }
@@ -1239,7 +1240,7 @@ button {
 }
 
 .table tbody tr:hover {
-  background: rgba(255, 255, 255, 0.025);
+  background: rgba(var(--tint), 0.025);
 }
 
 .table .num {
@@ -1270,7 +1271,7 @@ button {
   place-items: center;
   font-family: var(--font-display);
   font-size: 11px;
-  color: #04231d;
+  color: var(--on-accent);
   font-weight: 700;
 }
 
@@ -1378,7 +1379,7 @@ button {
   padding: 18px 20px;
   border-radius: var(--radius-lg);
   border: 1px solid var(--border);
-  background: linear-gradient(120deg, rgba(34, 211, 174, 0.08), rgba(20, 27, 34, 0.9) 55%);
+  background: linear-gradient(120deg, rgba(34, 211, 174, 0.08), rgba(var(--surface-rgb), 0.9) 55%);
 }
 
 .contest-head__meta {
@@ -1521,7 +1522,7 @@ button {
   align-items: center;
   gap: 9px;
   padding: 9px 4px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid rgba(var(--tint), 0.05);
   font-size: 12.5px;
 }
 
@@ -1554,7 +1555,7 @@ button {
   padding: 22px;
   border-radius: var(--radius-lg);
   border: 1px solid var(--border);
-  background: linear-gradient(120deg, rgba(108, 92, 231, 0.1), rgba(20, 27, 34, 0.92) 42%);
+  background: linear-gradient(120deg, rgba(108, 92, 231, 0.1), rgba(var(--surface-rgb), 0.92) 42%);
 }
 
 .profile-head__name {
@@ -1633,7 +1634,7 @@ button {
   width: 11px;
   height: 11px;
   border-radius: 3px;
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(var(--tint), 0.05);
 }
 
 .activity__legend {
@@ -1658,7 +1659,7 @@ button {
   padding: 10px 12px;
   border-radius: var(--radius-md);
   border: 1px solid var(--border);
-  background: rgba(255, 255, 255, 0.02);
+  background: rgba(var(--tint), 0.02);
   min-width: 168px;
 }
 
@@ -1678,7 +1679,7 @@ button {
 }
 
 .achievement--locked .achievement__icon {
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(var(--tint), 0.05);
   color: var(--muted-2);
 }
 
@@ -1699,7 +1700,7 @@ button {
   align-items: center;
   gap: 12px;
   padding: 11px 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid rgba(var(--tint), 0.05);
   font-size: 13px;
 }
 
@@ -1749,8 +1750,8 @@ button {
   content: '';
   position: absolute;
   inset: 0;
-  background-image: linear-gradient(rgba(255, 255, 255, 0.028) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+  background-image: linear-gradient(rgba(var(--tint), 0.028) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(var(--tint), 0.028) 1px, transparent 1px);
   background-size: 44px 44px;
   mask-image: radial-gradient(520px 380px at 30% 30%, #000, transparent 78%);
   pointer-events: none;
@@ -1875,7 +1876,7 @@ button {
   gap: 4px;
   padding: 4px;
   border-radius: var(--radius-md);
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(var(--tint), 0.04);
   border: 1px solid var(--border);
 }
 
@@ -1909,7 +1910,7 @@ button {
   padding: 11px 13px;
   border-radius: var(--radius-md);
   border: 1px solid var(--border);
-  background: rgba(255, 255, 255, 0.02);
+  background: rgba(var(--tint), 0.02);
   text-align: start;
   transition: all 0.15s ease;
 }
@@ -1956,7 +1957,7 @@ button {
   padding: 11px 13px;
   border-radius: var(--radius-md);
   border: 1px dashed var(--border-strong);
-  background: rgba(255, 255, 255, 0.02);
+  background: rgba(var(--tint), 0.02);
   font-size: 11.5px;
   color: var(--muted);
   line-height: 1.75;
@@ -2017,7 +2018,7 @@ button {
   padding: 1px 6px;
   border-radius: 6px;
   border: 1px solid var(--border-strong);
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(var(--tint), 0.04);
   color: var(--muted);
   direction: ltr;
 }
@@ -2291,4 +2292,74 @@ button {
   .landing__main {
     padding-top: 36px;
   }
+}
+
+/* زرار تبديل اللغة (عربي / English) */
+/* الاسم العربي للزرار بيتعرض بخط عربي حتى وإحنا على الواجهة الإنجليزي */
+.lang-switch span[lang='ar'] {
+  font-family: var(--font-ar);
+}
+
+.lang-switch {
+  gap: 7px;
+  font-family: var(--font-display, inherit);
+  letter-spacing: 0.02em;
+}
+
+.lang-switch__code {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 5px;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--accent);
+  background: rgba(34, 211, 174, 0.12);
+  border: 1px solid rgba(34, 211, 174, 0.28);
+}
+
+.lang-switch:hover .lang-switch__code {
+  background: rgba(34, 211, 174, 0.2);
+}
+
+/* زرار اللغة في شاشة الدخول: فوق يمين الكارت (بيتقلب مع الاتجاه) */
+.auth-lang {
+  position: absolute;
+  inset-block-start: 18px;
+  inset-inline-end: 18px;
+  z-index: 2;
+}
+.auth__panel {
+  position: relative;
+}
+
+/* زرار الوضع (فاتح / داكن): نفس شكل زرار اللغة */
+.theme-switch {
+  gap: 7px;
+  font-family: inherit;
+}
+
+.theme-switch svg {
+  flex: none;
+  color: var(--accent);
+}
+
+.theme-switch--icon {
+  width: 34px;
+  padding-inline: 0;
+  justify-content: center;
+}
+
+.sidebar__theme {
+  margin-inline-start: auto;
+  align-self: flex-start;
+}
+
+/* زراير شاشة الدخول: جنب بعض */
+.auth-lang {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }

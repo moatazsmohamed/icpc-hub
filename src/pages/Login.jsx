@@ -29,6 +29,8 @@ export default function Login() {
   const navigate = useNavigate();
   const t = useT();
   const [mode, setMode] = useState('login');
+  // الدور بيتختار قبل التسجيل، وبيظهر على وضع الدخول ووضع إنشاء الحساب.
+  const [role, setRole] = useState('student');
   // مفيش أي بيانات دخول مكتوبة في الكود: كل اللي بيوصل للمتصفح بيتشاف.
   // وضع الديمو ليه زرار لوحده (enterDemo) وبيشتغل على بيانات تجريبية محلية.
   const [email, setEmail] = useState('');
@@ -64,6 +66,7 @@ export default function Login() {
         name,
         handle: handle || undefined,
         university: university || undefined,
+        role,
       });
 
       // الـ API بيرد 202 من غير جلسة: الحساب اتعمل بس محتاج تأكيد الإيميل.
@@ -147,6 +150,45 @@ export default function Login() {
                 ? t('سجّل دخولك وكمّل من المكان اللي وقفت عنده.')
                 : t('الحساب مجاني بالكامل، ومحتاج بس بريدك الجامعي — وهيوصلك إيميل تأكيد قبل ما تقدر تدخل.')}
             </p>
+          </div>
+
+          <div className="auth-role">
+            <span className="auth-role__label" id="auth-role-label">
+              {t('نوع الحساب')}
+            </span>
+            <div className="auth-tabs auth-tabs--role" role="radiogroup" aria-labelledby="auth-role-label">
+              <button
+                type="button"
+                role="radio"
+                aria-checked={role === 'student'}
+                className={`auth-tab ${role === 'student' ? 'auth-tab--active' : ''}`}
+                onClick={() => {
+                  setRole('student');
+                  setError(null);
+                }}
+              >
+                {t('طالب')}
+              </button>
+              <button
+                type="button"
+                role="radio"
+                aria-checked={role === 'coach'}
+                className={`auth-tab ${role === 'coach' ? 'auth-tab--active' : ''}`}
+                onClick={() => {
+                  setRole('coach');
+                  setError(null);
+                }}
+              >
+                {t('مدرب')}
+              </button>
+            </div>
+            <span className="auth-role__hint">
+              {mode === 'register'
+                ? role === 'coach'
+                  ? t('متابعة فريق')
+                  : t('تدريب ومحاكاة')
+                : t('الدخول واحد للطالب والمدرب — الدور بيتحدد وقت إنشاء الحساب.')}
+            </span>
           </div>
 
           <div className="auth-tabs" role="tablist">

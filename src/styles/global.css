@@ -1942,6 +1942,24 @@ button {
   margin-top: 2px;
 }
 
+.auth-role {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.auth-role__label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.auth-role__hint {
+  font-size: 11.5px;
+  color: var(--muted-2);
+  line-height: 1.4;
+}
+
 .auth-tabs {
   display: grid;
   grid-template-columns: 1fr 1fr;

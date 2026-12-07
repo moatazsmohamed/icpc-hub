@@ -27,12 +27,28 @@ export async function login({ email, password }) {
  * مفيش `role` في الـ body عن قصد: السيرفر بيجبر student، والترقية لـ coach
  * بتحصل من الأدمن.
  */
-export async function register({ email, password, name, handle, university }) {
+export async function register({ email, password, name, handle, university, role }) {
   const body = { email, password, name };
   if (handle) body.handle = handle;
   if (university) body.university = university;
+  // الدور المختار (student / coach) بيتبعت مع التسجيل. السيرفر اللي لسه مش
+  // بيعرف الحقل بيرفضه بخطأ تحقق، وساعتها بنعيد الطلب من غير الدور بدل ما
+  // التسجيل كله يفشل.
+  if (role) body.role = role;
 
-  const data = await api.post('/api/auth/register', body, { auth: false });
+  let data;
+  try {
+    data = await api.post('/api/auth/register', body, { auth: false });
+  } catch (err) {
+    const rejectedRole =
+      Boolean(body.role) &&
+      err?.status >= 400 &&
+      err.status < 500 &&
+      /role|دور/i.test(String(err?.message || ''));
+    if (!rejectedRole) throw err;
+    delete body.role;
+    data = await api.post('/api/auth/register', body, { auth: false });
+  }
 
   if (!data?.session?.access_token) {
     return {

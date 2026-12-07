@@ -15,7 +15,7 @@ import { loginSchema, parse, refreshSchema, registerSchema } from '../lib/valida
 import { tooMany, unauthorized } from '../lib/errors.js';
 import { clientIp } from '../lib/sanitize.js';
 import { log, securityEvent } from '../lib/logger.js';
-import { loginEmailThrottle, loginIpLimiter, loginThrottle, registerLimiter } from '../lib/rateLimit.js';
+import { loginEmailThrottle, loginIpLimiter, loginThrottle, refreshLimiter, registerLimiter } from '../lib/rateLimit.js';
 import { buildCreateUserPayload, registerResponseBody } from '../lib/registration.js';
 import { requireAuth } from '../lib/auth.js';
 
@@ -123,7 +123,7 @@ authRouter.post('/login', loginIpLimiter, async (req, res, next) => {
   }
 });
 
-authRouter.post('/refresh', async (req, res, next) => {
+authRouter.post('/refresh', refreshLimiter, async (req, res, next) => {
   try {
     const body = parse(refreshSchema, req.body);
     const { data, error } = await supabaseAuth.auth.refreshSession({ refresh_token: body.refresh_token });

@@ -75,6 +75,8 @@ const schema = z
     LOGIN_EMAIL_MAX_DELAY_MS: z.coerce.number().int().min(0).max(30000).default(5000),
     REGISTER_RATE_LIMIT: z.coerce.number().int().min(1).max(100).default(5),
     REGISTER_RATE_WINDOW_MS: z.coerce.number().int().min(1000).default(60 * 60 * 1000),
+    REFRESH_RATE_LIMIT: z.coerce.number().int().min(1).max(1000).default(120),
+    REFRESH_RATE_WINDOW_MS: z.coerce.number().int().min(1000).default(15 * 60 * 1000),
     MAX_CODE_BYTES: z.coerce.number().int().min(1024).max(1024 * 1024).default(65536),
 
     SIMILARITY_ENABLED: bool(true),

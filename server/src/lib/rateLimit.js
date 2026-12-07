@@ -4,6 +4,7 @@
  *   • التسليم: 10 طلبات في الدقيقة لكل مستخدم (من config).
  *   • الدخول: 5 محاولات فاشلة لكل (إيميل + IP) وبعدها قفل مؤقت.
  *   • حد عام لكل IP على كل الـ API.
+ *   • التجديد (refresh): لكل IP، عشان مايتضربش بلا حد.
  *
  * القيود دي في الذاكرة (in-memory) — يعني بتشتغل بدقة على نسخة واحدة من
  * السيرفر. لو شغّلنا أكتر من نسخة (Vercel serverless مثلًا) كل نسخة بتحسب
@@ -62,6 +63,15 @@ export const registerLimiter = rateLimit({
   limit: config.REGISTER_RATE_LIMIT,
   keyGenerator: (req) => `register:${clientIp(req)}`,
   handler: handlerFactory('register'),
+});
+
+/** حد التجديد (/api/auth/refresh) — لكل IP. الطلب ده من غير توكن، فمن غيره أي حد يقدر يضربه بلا سقف. */
+export const refreshLimiter = rateLimit({
+  ...shared,
+  windowMs: config.REFRESH_RATE_WINDOW_MS,
+  limit: config.REFRESH_RATE_LIMIT,
+  keyGenerator: (req) => `refresh:${clientIp(req)}`,
+  handler: handlerFactory('refresh'),
 });
 
 /**

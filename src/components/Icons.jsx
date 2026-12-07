@@ -158,3 +158,15 @@ export const IconBell = (p) => (
     <path d="M10.5 20a1.8 1.8 0 0 0 3 0" />
   </svg>
 );
+
+export const IconMenu = (p) => (
+  <svg {...base} {...p}>
+    <path d="M4 7h16M4 12h16M4 17h16" />
+  </svg>
+);
+
+export const IconClose = (p) => (
+  <svg {...base} {...p}>
+    <path d="M6 6l12 12M18 6 6 18" />
+  </svg>
+);

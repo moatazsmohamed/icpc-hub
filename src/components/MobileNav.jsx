@@ -1,0 +1,143 @@
+import { useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
+import { NavLink, useLocation } from 'react-router-dom';
+import { NAV_LINKS, isNavActive } from '../lib/nav.js';
+import { NAV_ICONS } from './navIcons.js';
+import { IconClose, IconUser } from './Icons';
+
+/**
+ * قائمة التنقّل على الموبايل (تحت 900px): نفس روابط السايدبار في درج.
+ *
+ * بتقفل بالضغط برّه، وبـ Escape، وباختيار أي رابط، ولو الشاشة كبرت لسطح مكتب.
+ * التركيز بيتنقل جوه الدرج (مع حبس Tab جواه) ويرجع لزر القائمة لما يتقفل،
+ * والـ aria-expanded على الزر بيقول حالته.
+ */
+export default function MobileNav({ open, onClose, triggerRef }) {
+  const panelRef = useRef(null);
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
+  const { pathname } = useLocation();
+
+  // أي تنقّل بيقفل القائمة (لو التنقّل جاي من رابط جوه الدرج أو من مكان تاني)
+  useEffect(() => {
+    if (open) onCloseRef.current();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!open) return undefined;
+    const panel = panelRef.current;
+    if (!panel) return undefined;
+
+    const focusables = () => [...panel.querySelectorAll('a[href], button:not([disabled])')];
+    focusables()[0]?.focus();
+
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        onCloseRef.current();
+        return;
+      }
+      if (event.key !== 'Tab') return;
+      const list = focusables();
+      if (list.length === 0) return;
+      const first = list[0];
+      const last = list[list.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
+    document.addEventListener('keydown', onKeyDown, true);
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    return () => {
+      document.removeEventListener('keydown', onKeyDown, true);
+      document.body.style.overflow = previousOverflow;
+      triggerRef?.current?.focus();
+    };
+  }, [open, triggerRef]);
+
+  // لو الشاشة كبرت لسطح مكتب والقائمة لسه مفتوحة
+  useEffect(() => {
+    if (!open) return undefined;
+    const mq = window.matchMedia('(min-width: 901px)');
+    const onChange = () => {
+      if (mq.matches) onCloseRef.current();
+    };
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, [open]);
+
+  if (!open) return null;
+
+  return createPortal(
+    <div
+      className="mnav"
+      onMouseDown={(event) => {
+        if (event.target === event.currentTarget) onCloseRef.current();
+      }}
+    >
+      <div
+        className="mnav__panel"
+        id="mobile-nav"
+        role="dialog"
+        aria-modal="true"
+        aria-label="قائمة التنقل"
+        ref={panelRef}
+      >
+        <div className="mnav__head">
+          <span className="mnav__title">التنقّل</span>
+          <button
+            type="button"
+            className="btn btn--ghost btn--sm"
+            onClick={() => onCloseRef.current()}
+            aria-label="إغلاق القائمة"
+          >
+            <IconClose width={18} height={18} />
+          </button>
+        </div>
+
+        <nav className="mnav__links" aria-label="روابط المنصة">
+          {NAV_LINKS.map(({ to, label, icon, badge, live }) => {
+            const Icon = NAV_ICONS[icon];
+            return (
+              <NavLink
+                key={to}
+                to={to}
+                className={`nav-item ${isNavActive(to, pathname) ? 'nav-item--active' : ''}`}
+                onClick={() => onCloseRef.current()}
+              >
+                <span className="nav-item__icon">
+                  <Icon />
+                </span>
+                <span>{label}</span>
+                {badge && <span className="nav-item__badge num">{badge}</span>}
+                {live && (
+                  <span className="nav-item__badge" style={{ color: 'var(--accent)' }}>
+                    <span className="dot dot--live" />
+                  </span>
+                )}
+              </NavLink>
+            );
+          })}
+        </nav>
+
+        <div className="mnav__foot">
+          <NavLink to="/login" className="nav-item" onClick={() => onCloseRef.current()}>
+            <span className="nav-item__icon">
+              <IconUser />
+            </span>
+            <span>تسجيل الدخول</span>
+          </NavLink>
+        </div>
+      </div>
+    </div>,
+    document.body,
+  );
+}

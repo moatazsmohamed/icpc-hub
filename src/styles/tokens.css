@@ -41,7 +41,9 @@
   --text: #f4f7fa;
   --text-dim: #d6dee5;
   --muted: #9aa7b2;
-  --muted-2: #6f7d89;
+  /* كان #6f7d89 = 4.11:1 على --surface (أقل من AA للنص الصغير).
+     القيمة دي = 5.5:1 على --surface و4.76:1 على --surface-3 (أسوأ خلفية). */
+  --muted-2: #8593a0;
 
   --border: rgba(255, 255, 255, 0.08);
   --border-strong: rgba(255, 255, 255, 0.16);

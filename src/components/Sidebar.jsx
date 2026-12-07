@@ -1,25 +1,16 @@
 import { NavLink, useLocation, useNavigate } from 'react-router-dom';
 import Brand from './Brand';
-import {
-  IconGrid,
-  IconTrophy,
-  IconUsers,
-  IconUser,
-  IconLogout,
-  IconSpark,
-} from './Icons';
+import { IconUser, IconLogout, IconSpark } from './Icons';
+import { NAV_LINKS, isNavActive } from '../lib/nav.js';
+import { NAV_ICONS } from './navIcons.js';
 import { currentUser as sessionUser, initialsOf, clearSession, setDemoMode } from '../lib/session.js';
 import { logout } from '../lib/endpoints.js';
 import { currentUser as mockUser } from '../data/mock';
 import { useT } from '../i18n/index.js';
 import ThemeSwitch from './ThemeSwitch';
 
-const links = [
-  { to: '/problems', label: 'بنك المسائل', icon: IconGrid, badge: '20' },
-  { to: '/contest', label: 'المحاكاة الحية', icon: IconTrophy, live: true },
-  { to: '/coach', label: 'لوحة المدرب', icon: IconUsers },
-  { to: '/profile', label: 'ملفي الشخصي', icon: IconUser },
-];
+// نفس روابط قائمة الموبايل — مصدرها lib/nav.js
+const links = NAV_LINKS.map((link) => ({ ...link, icon: NAV_ICONS[link.icon] }));
 
 export default function Sidebar() {
   const { pathname } = useLocation();
@@ -60,13 +51,7 @@ export default function Sidebar() {
         <NavLink
           key={to}
           to={to}
-          className={({ isActive }) =>
-            `nav-item ${
-              isActive || (to === '/problems' && pathname.startsWith('/problem/'))
-                ? 'nav-item--active'
-                : ''
-            }`
-          }
+          className={`nav-item ${isNavActive(to, pathname) ? 'nav-item--active' : ''}`}
         >
           <span className="nav-item__icon">
             <Icon />

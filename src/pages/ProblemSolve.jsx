@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import AppShell from '../components/AppShell';
+import NotFound from '../components/NotFound';
 import CodeEditor, { languages } from '../components/CodeEditor';
 import DifficultyBadge from '../components/DifficultyBadge';
 import { starterCode } from '../data/mock';
@@ -16,9 +17,17 @@ import { pollUntil, useResource } from '../lib/hooks.js';
 import { IconArrow, IconCheck, IconLock, IconPlay, IconSend, IconSpark } from '../components/Icons';
 import { useT } from '../i18n/index.js';
 
+/** علامة داخلية: الـ slug مش موجود في وضع الديمو. */
+const MISSING_PROBLEM = Object.freeze({ missing: true });
+
 async function loadProblem(slug) {
-  const problem = await getProblem(slug);
-  return problemFromApiDetail(problem);
+  try {
+    return problemFromApiDetail(await getProblem(slug));
+  } catch (err) {
+    // 404 = المسألة نفسها مش موجودة (مش الـ API واقع) → صفحة «مش موجودة»
+    if (err?.status === 404) return null;
+    throw err;
+  }
 }
 
 const VERDICT_TONE = {
@@ -35,10 +44,16 @@ const VERDICT_TONE = {
 export default function ProblemSolve() {
   const t = useT();
   const { id } = useParams();
-  const { data: problem, source, loading, error: loadError } = useResource(() => loadProblem(id), {
-    fallback: () => problemFromMockDetail(id),
+  const {
+    data: loaded,
+    source,
+    loading,
+    error: loadError,
+  } = useResource(() => loadProblem(id), {
+    fallback: () => problemFromMockDetail(id) ?? MISSING_PROBLEM,
     deps: [id],
   });
+  const problem = loaded && !loaded.missing ? loaded : null;
   const { data: capabilities } = useResource(() => featuresApi(), {
     fallback: () => ({ ai_review: false }),
   });
@@ -135,10 +150,22 @@ export default function ProblemSolve() {
 
   if (!problem) {
     return (
-      <AppShell title={t('حل مسألة')} crumb="بنك المسائل / حل مسألة">
-        <div className="card empty">
-          {loading ? t('جاري تحميل المسألة…') : t(loadError?.message) || t('المسألة مش موجودة')}
-        </div>
+      <AppShell
+        title={loading ? t('حل مسألة') : t('المسألة مش موجودة')}
+        crumb="بنك المسائل / مسألة مش موجودة"
+      >
+        {loading ? (
+          <div className="card empty">{t('جاري تحميل المسألة…')}</div>
+        ) : (
+          <NotFound
+            title={t('المسألة مش موجودة')}
+            message={
+              loadError
+                ? t('حصل خطأ وإحنا بنجيب المسألة. جرّب تحدّث الصفحة أو ارجع لبنك المسائل.')
+                : t('مفيش مسألة بالمعرّف «{id}». يمكن اللينك قديم أو فيه غلطة في الكتابة.', { id })
+            }
+          />
+        )}
       </AppShell>
     );
   }
@@ -312,7 +339,7 @@ export default function ProblemSolve() {
 
               {submitError && (
                 <div className="console__verdict" style={{ color: 'var(--hard)' }}>
-                  {submitError}
+                  {t(submitError)}
                 </div>
               )}
 
@@ -390,7 +417,7 @@ export default function ProblemSolve() {
                       </button>
 
                       {reviewError && (
-                        <div style={{ marginTop: 8, color: 'var(--hard)', fontSize: 12.5 }}>{reviewError}</div>
+                        <div style={{ marginTop: 8, color: 'var(--hard)', fontSize: 12.5 }}>{t(reviewError)}</div>
                       )}
 
                       {review && (

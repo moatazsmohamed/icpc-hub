@@ -22,7 +22,7 @@ const iconMap = { star: IconStar, flame: IconFlame, bolt: IconBolt, target: Icon
 
 const dayColor = (v) => {
   const map = [
-    'rgba(255,255,255,0.05)',
+    'rgba(var(--tint),0.05)',
     'rgba(34,211,174,0.16)',
     'rgba(34,211,174,0.32)',
     'rgba(34,211,174,0.5)',

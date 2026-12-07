@@ -5,6 +5,7 @@ import { teamFromApi, teamFromMock } from '../lib/adapters.js';
 import { myTeam } from '../lib/endpoints.js';
 import { useResource } from '../lib/hooks.js';
 import { IconAlert, IconUsers, IconCheck, IconClock, IconTarget } from '../components/Icons';
+import { useT } from '../i18n/index.js';
 
 const statusBadge = {
   active: { cls: 'badge--live', label: 'نشط' },
@@ -31,17 +32,18 @@ async function loadTeam() {
 }
 
 export default function CoachDashboard() {
+  const t = useT();
   const { data, source, loading, error } = useResource(loadTeam, { fallback: teamFromMock });
 
   if (!data || data.empty) {
     return (
-      <AppShell title="لوحة المدرب" crumb="لوحة المدرب">
+      <AppShell title={t('لوحة المدرب')} crumb="لوحة المدرب">
         <div className="card empty">
           {loading
-            ? 'جاري تحميل بيانات الفريق…'
+            ? t('جاري تحميل بيانات الفريق…')
             : data?.empty
-              ? 'إنت مش عضو في فريق لسه. انضم بكود دعوة المدرب عشان اللوحة تعرض بيانات الفريق.'
-              : `مش قادر أجيب بيانات الفريق: ${error?.message ?? 'خطأ غير معروف'}`}
+              ? t('إنت مش عضو في فريق لسه. انضم بكود دعوة المدرب عشان اللوحة تعرض بيانات الفريق.')
+              : `${t('مش قادر أجيب بيانات الفريق')}: ${error?.message ?? t('خطأ غير معروف')}`}
         </div>
       </AppShell>
     );
@@ -57,60 +59,60 @@ export default function CoachDashboard() {
     .sort((a, b) => a.avg - b.avg)[0];
   const updatedAt = new Date();
   const updatedLabel = `${updatedAt.getHours() % 12 || 12}:${String(updatedAt.getMinutes()).padStart(2, '0')} ${
-    updatedAt.getHours() < 12 ? 'ص' : 'م'
+    updatedAt.getHours() < 12 ? t('ص') : t('م')
   }`;
 
   return (
-    <AppShell title="لوحة المدرب" crumb="لوحة المدرب">
+    <AppShell title={t('لوحة المدرب')} crumb="لوحة المدرب">
       <div className="page-head">
         <div className="page-head__text">
-          <h1 className="page-title">لوحة المدرب</h1>
+          <h1 className="page-title">{t('لوحة المدرب')}</h1>
           <p className="page-sub">
-            {team.name} · {team.university} · المدرب {team.coach}
+            {t(team.name)} · {t(team.university)} · {t('المدرب')} {t(team.coach)}
           </p>
         </div>
         <div className="page-head__actions">
           <span className="badge badge--muted">
             <IconClock width={13} height={13} />
-            آخر تحديث: {updatedLabel}
+            {t('آخر تحديث')}: {updatedLabel}
           </span>
           <button className="btn btn--secondary btn--sm" type="button">
-            تصدير التقرير
+            {t('تصدير التقرير')}
           </button>
         </div>
       </div>
 
       <div className="kpi-row">
         <Stat
-          label="أعضاء نشطين"
-          value={`${stats.active} من ${members.length}`}
-          hint={<span>{members.length - stats.active} أعضاء محتاجين متابعة</span>}
+          label={t('أعضاء نشطين')}
+          value={t('{a} من {b}', { a: stats.active, b: members.length })}
+          hint={<span>{t('{n} أعضاء محتاجين متابعة', { n: members.length - stats.active })}</span>}
           icon={<IconUsers width={14} height={14} />}
         />
         <Stat
-          label="مسائل الفريق"
+          label={t('مسائل الفريق')}
           value={stats.totalSolved.toLocaleString('en-US')}
           hint={
             <span>
-              هذا الأسبوع <b>+{stats.weekTotal}</b>
+              {t('هذا الأسبوع')} <b>+{stats.weekTotal}</b>
             </span>
           }
           icon={<IconCheck width={14} height={14} />}
         />
         <Stat
-          label="متوسط نسبة القبول"
+          label={t('متوسط نسبة القبول')}
           value={`${stats.avgAcceptance}%`}
-          hint={<span>محسوب من تسليمات الأعضاء</span>}
+          hint={<span>{t('محسوب من تسليمات الأعضاء')}</span>}
           icon={<IconTarget width={14} height={14} />}
         />
         <Stat
-          label="ترتيب الفريق"
+          label={t('ترتيب الفريق')}
           value={team.rank ? `#${team.rank}` : '—'}
           hint={
             team.rankTotal ? (
-              <span>من {team.rankTotal} فريق في الدوري</span>
+              <span>{t('من {n} فريق في الدوري', { n: team.rankTotal })}</span>
             ) : (
-              <span>بيظهر بعد أول محاكاة</span>
+              <span>{t('بيظهر بعد أول محاكاة')}</span>
             )
           }
           icon={<IconAlert width={14} height={14} />}
@@ -121,20 +123,20 @@ export default function CoachDashboard() {
         <div className="card">
           <div className="card__head">
             <div>
-              <div className="card__title">أداء أعضاء الفريق</div>
-              <div className="card__hint">نسبة الحل وآخر نشاط لكل عضو — البيانات جاية من تسليماتهم</div>
+              <div className="card__title">{t('أداء أعضاء الفريق')}</div>
+              <div className="card__hint">{t('نسبة الحل وآخر نشاط لكل عضو — البيانات جاية من تسليماتهم')}</div>
             </div>
           </div>
           <div className="table-wrap">
             <table className="table">
               <thead>
                 <tr>
-                  <th>العضو</th>
-                  <th>مسائل محلولة</th>
-                  <th>نسبة القبول</th>
-                  <th>آخر نشاط</th>
-                  <th>الحالة</th>
-                  <th>آخر 7 أيام</th>
+                  <th>{t('العضو')}</th>
+                  <th>{t('مسائل محلولة')}</th>
+                  <th>{t('نسبة القبول')}</th>
+                  <th>{t('آخر نشاط')}</th>
+                  <th>{t('الحالة')}</th>
+                  <th>{t('آخر 7 أيام')}</th>
                 </tr>
               </thead>
               <tbody>
@@ -145,7 +147,7 @@ export default function CoachDashboard() {
                       <td>
                         <span className="table__person">
                           <span className="avatar avatar--sm">{m.initials}</span>
-                          <span className="table__person-name">{m.name}</span>
+                          <span className="table__person-name">{t(m.name)}</span>
                         </span>
                       </td>
                       <td className="num">{m.solved}</td>
@@ -159,9 +161,9 @@ export default function CoachDashboard() {
                           </div>
                         </div>
                       </td>
-                      <td style={{ color: 'var(--muted)', whiteSpace: 'nowrap' }}>{m.lastActive}</td>
+                      <td style={{ color: 'var(--muted)', whiteSpace: 'nowrap' }}>{t(m.lastActive)}</td>
                       <td>
-                        <span className={`badge ${st.cls}`}>{st.label}</span>
+                        <span className={`badge ${st.cls}`}>{t(st.label)}</span>
                       </td>
                       <td>
                         <Sparkline
@@ -180,14 +182,14 @@ export default function CoachDashboard() {
         <div className="card">
           <div className="card__head">
             <div>
-              <div className="card__title">تنبيهات المدرب</div>
-              <div className="card__hint">مولّدة من بيانات التدريب نفسها</div>
+              <div className="card__title">{t('تنبيهات المدرب')}</div>
+              <div className="card__hint">{t('مولّدة من بيانات التدريب نفسها')}</div>
             </div>
           </div>
           <div className="card__body">
             <div className="alert-list">
               {alerts.length === 0 && (
-                <div className="alert__text">مفيش تنبيهات دلوقتي — الفريق ماشي كويس.</div>
+                <div className="alert__text">{t('مفيش تنبيهات دلوقتي — الفريق ماشي كويس.')}</div>
               )}
               {alerts.map((a) => (
                 <div key={a.title} className={`alert ${a.level === 'danger' ? 'alert--danger' : ''}`}>
@@ -195,10 +197,10 @@ export default function CoachDashboard() {
                     <IconAlert width={16} height={16} />
                   </span>
                   <div style={{ minWidth: 0 }}>
-                    <div className="alert__title">{a.title}</div>
-                    <div className="alert__text">{a.text}</div>
+                    <div className="alert__title">{t(a.title)}</div>
+                    <div className="alert__text">{t(a.text)}</div>
                     <button className="btn btn--ghost btn--sm" type="button" style={{ marginTop: 8 }}>
-                      {a.action}
+                      {t(a.action)}
                     </button>
                   </div>
                 </div>
@@ -212,23 +214,23 @@ export default function CoachDashboard() {
         <div className="card">
           <div className="card__head">
             <div>
-              <div className="card__title">خريطة إتقان المواضيع</div>
-              <div className="card__hint">نسبة الإتقان لكل عضو في كل موضوع (0–100)</div>
+              <div className="card__title">{t('خريطة إتقان المواضيع')}</div>
+              <div className="card__hint">{t('نسبة الإتقان لكل عضو في كل موضوع (0–100)')}</div>
             </div>
-            {weakestTopic && <span className="card__link">{weakestTopic.topic} أضعف موضوع</span>}
+            {weakestTopic && <span className="card__link">{t('{topic} أضعف موضوع', { topic: t(weakestTopic.topic) })}</span>}
           </div>
           <div className="card__body">
             <div className="heat" style={{ gridTemplateColumns: `132px repeat(${topics.length}, minmax(0, 1fr))` }}>
               <div className="heat__row-label" />
-              {topics.map((t) => (
-                <div key={t} className="heat__col-label">
-                  {t}
+              {topics.map((topic) => (
+                <div key={topic} className="heat__col-label">
+                  {t(topic)}
                 </div>
               ))}
 
               {members.map((m) => (
                 <div key={m.id} style={{ display: 'contents' }}>
-                  <div className="heat__row-label">{m.name}</div>
+                  <div className="heat__row-label">{t(m.name)}</div>
                   {(mastery[m.id] ?? topics.map(() => 0)).map((v, i) => (
                     <div key={i} className="heat__cell" style={heatStyle(v)}>
                       {v}
@@ -238,13 +240,13 @@ export default function CoachDashboard() {
               ))}
             </div>
             <div className="activity__legend" style={{ gap: 10 }}>
-              <span>ضعيف</span>
+              <span>{t('ضعيف')}</span>
               <span className="activity__day" style={{ background: 'rgba(242,100,90,0.35)' }} />
               <span className="activity__day" style={{ background: 'rgba(232,178,74,0.35)' }} />
               <span className="activity__day" style={{ background: 'rgba(34,211,174,0.32)' }} />
               <span className="activity__day" style={{ background: 'rgba(34,211,174,0.62)' }} />
               <span className="activity__day" style={{ background: 'rgba(34,211,174,0.92)' }} />
-              <span>قوي</span>
+              <span>{t('قوي')}</span>
             </div>
           </div>
         </div>
@@ -252,8 +254,8 @@ export default function CoachDashboard() {
         <div className="card">
           <div className="card__head">
             <div>
-              <div className="card__title">نشاط الأسبوع</div>
-              <div className="card__hint">عدد المسائل المحلولة يوميًا</div>
+              <div className="card__title">{t('نشاط الأسبوع')}</div>
+              <div className="card__hint">{t('عدد المسائل المحلولة يوميًا')}</div>
             </div>
             <span className="badge badge--live" style={{ marginInlineStart: 'auto' }}>
               +{stats.weekTotal}
@@ -270,15 +272,15 @@ export default function CoachDashboard() {
                     className={`chart__bar ${d.solved < maxDay * 0.6 ? 'chart__bar--dim' : ''}`}
                     style={{ height: `${(d.solved / maxDay) * 100}%` }}
                   />
-                  <span className="chart__label">{d.day}</span>
+                  <span className="chart__label">{t(d.day)}</span>
                 </div>
               ))}
             </div>
             <div className="hints__foot" style={{ paddingTop: 12 }}>
               <IconClock width={13} height={13} />
               {source === 'demo'
-                ? 'وضع الديمو: بيانات تجريبية لأن الـ API مش متاح.'
-                : 'محسوب من تسليمات أعضاء الفريق في آخر 7 أيام.'}
+                ? t('وضع الديمو: بيانات تجريبية لأن الـ API مش متاح.')
+                : t('محسوب من تسليمات أعضاء الفريق في آخر 7 أيام.')}
             </div>
           </div>
         </div>

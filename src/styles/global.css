@@ -2292,3 +2292,44 @@ button {
     padding-top: 36px;
   }
 }
+
+/* زرار تبديل اللغة (عربي / English) */
+/* الاسم العربي للزرار بيتعرض بخط عربي حتى وإحنا على الواجهة الإنجليزي */
+.lang-switch span[lang='ar'] {
+  font-family: var(--font-ar);
+}
+
+.lang-switch {
+  gap: 7px;
+  font-family: var(--font-display, inherit);
+  letter-spacing: 0.02em;
+}
+
+.lang-switch__code {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 5px;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--accent);
+  background: rgba(34, 211, 174, 0.12);
+  border: 1px solid rgba(34, 211, 174, 0.28);
+}
+
+.lang-switch:hover .lang-switch__code {
+  background: rgba(34, 211, 174, 0.2);
+}
+
+/* زرار اللغة في شاشة الدخول: فوق يمين الكارت (بيتقلب مع الاتجاه) */
+.auth-lang {
+  position: absolute;
+  inset-block-start: 18px;
+  inset-inline-end: 18px;
+  z-index: 2;
+}
+.auth__panel {
+  position: relative;
+}

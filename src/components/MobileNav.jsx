@@ -1,10 +1,12 @@
 import { useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
-import { NavLink, useLocation } from 'react-router-dom';
+import { NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { isNavActive, navLinksFor } from '../lib/nav.js';
-import { currentUser } from '../lib/session.js';
+import { currentUser, clearSession, initialsOf } from '../lib/session.js';
+import { roleLabel } from '../lib/roles.js';
+import { logout } from '../lib/endpoints.js';
 import { NAV_ICONS } from './navIcons.js';
-import { IconClose, IconUser } from './Icons';
+import { IconClose, IconUser, IconLogout } from './Icons';
 import { useT } from '../i18n/index.js';
 import ThemeSwitch from './ThemeSwitch';
 import LanguageSwitch from './LanguageSwitch';
@@ -21,7 +23,22 @@ export default function MobileNav({ open, onClose, triggerRef }) {
   const onCloseRef = useRef(onClose);
   onCloseRef.current = onClose;
   const { pathname } = useLocation();
+  const navigate = useNavigate();
   const t = useT();
+  // الجلسة الحقيقية: لو فيه مستخدم، الدرج بيوري البروفايل والخروج بس،
+  // ومن غير مفاتيح العرض (اللغة والثيم موجودين في الهيدر أصلًا).
+  const session = currentUser();
+
+  const signOut = async () => {
+    try {
+      await logout();
+    } catch {
+      // حتى لو الخروج من السيرفر فشل، بنقفل الجلسة المحلية
+    }
+    clearSession();
+    onCloseRef.current();
+    navigate('/login');
+  };
 
   // أي تنقّل بيقفل القائمة (لو التنقّل جاي من رابط جوه الدرج أو من مكان تاني)
   useEffect(() => {
@@ -133,21 +150,41 @@ export default function MobileNav({ open, onClose, triggerRef }) {
           })}
         </nav>
 
-        <div className="mnav__prefs">
-          <span className="mnav__title">{t('العرض')}</span>
-          <div className="mnav__prefs-row">
-            <ThemeSwitch />
-            <LanguageSwitch />
+        {!session && (
+          <div className="mnav__prefs">
+            <span className="mnav__title">{t('العرض')}</span>
+            <div className="mnav__prefs-row">
+              <ThemeSwitch />
+              <LanguageSwitch />
+            </div>
           </div>
-        </div>
+        )}
 
         <div className="mnav__foot">
-          <NavLink to="/login" className="nav-item" onClick={() => onCloseRef.current()}>
-            <span className="nav-item__icon">
-              <IconUser />
-            </span>
-            <span>{t('تسجيل الدخول')}</span>
-          </NavLink>
+          {session ? (
+            <>
+              <div className="user-chip">
+                <span className="avatar">{initialsOf(session.name || session.handle)}</span>
+                <div>
+                  <div className="user-chip__name">{session.name || session.handle}</div>
+                  <div className="user-chip__role">{t(roleLabel(session.role))}</div>
+                </div>
+              </div>
+              <button type="button" className="nav-item" onClick={signOut}>
+                <span className="nav-item__icon">
+                  <IconLogout />
+                </span>
+                <span>{t('تسجيل الخروج')}</span>
+              </button>
+            </>
+          ) : (
+            <NavLink to="/login" className="nav-item" onClick={() => onCloseRef.current()}>
+              <span className="nav-item__icon">
+                <IconUser />
+              </span>
+              <span>{t('تسجيل الدخول')}</span>
+            </NavLink>
+          )}
         </div>
       </div>
     </div>,

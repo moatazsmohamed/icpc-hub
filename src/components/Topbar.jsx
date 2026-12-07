@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { IconBell, IconMenu } from './Icons';
 import MobileNav from './MobileNav';
 import { useDataSource } from '../lib/mode.js';
@@ -24,7 +25,9 @@ export default function Topbar({ title, crumb }) {
       <header className="topbar">
         <div>
           <div className="topbar__crumbs">
-            <Brand variant="lockup" className="topbar__brand" />
+            <Link to="/" className="topbar__home" aria-label={t('الصفحة الرئيسية')}>
+              <Brand variant="lockup" className="topbar__brand" />
+            </Link>
             <span className="topbar__sep">/</span>
             <span className="topbar__crumb" style={{ color: 'var(--muted)' }}>
               {crumb ? t(crumb) : t(title)}

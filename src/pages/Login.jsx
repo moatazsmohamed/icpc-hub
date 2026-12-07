@@ -239,9 +239,13 @@ export default function Login() {
               <input type="checkbox" defaultChecked />
               <span>افتكرني على الجهاز ده</span>
             </label>
-            <a href="#forgot" style={{ color: 'var(--accent)', fontWeight: 600 }}>
-              نسيت كلمة المرور؟
-            </a>
+            <span
+              className="auth-row__soon"
+              aria-disabled="true"
+              title="استرجاع كلمة المرور مش متاح لسه — بيتفعّل في تحديث جاي."
+            >
+              نسيت كلمة المرور؟ (قريبًا)
+            </span>
           </div>
 
           <button className="btn btn--primary btn--block" type="submit" disabled={busy}>

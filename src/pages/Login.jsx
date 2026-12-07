@@ -4,10 +4,8 @@ import { useNavigate } from 'react-router-dom';
 import { IconCheck, IconBolt, IconTarget, IconUsers } from '../components/Icons';
 import { login, register } from '../lib/endpoints.js';
 import { setDemoMode } from '../lib/session.js';
-import { API_BASE } from '../lib/api.js';
+import { API_CONFIGURED, API_HOST } from '../lib/api.js';
 import { useT } from '../i18n/index.js';
-import LanguageSwitch from '../components/LanguageSwitch';
-import ThemeSwitch from '../components/ThemeSwitch';
 
 // نصوص القائمة بتتترجم وقت العرض (مش وقت تحميل الملف)
 const points = [
@@ -132,10 +130,6 @@ export default function Login() {
       <section className="auth__panel">
         <div className="auth-mobile-brand">
           <Brand variant="lockup" />
-        </div>
-        <div className="auth-lang">
-          <ThemeSwitch />
-          <LanguageSwitch />
         </div>
         <form className="auth-card" onSubmit={submit}>
           <div>
@@ -293,7 +287,9 @@ export default function Login() {
           <div className="auth-note">
             <span style={{ color: 'var(--accent)' }}>●</span>
             <span>
-              {t('تسجيل الدخول وإنشاء الحساب بيتبعتوا للـ API الحقيقي ({base}). مفيش أي مفتاح أو سر مخزّن في كود الواجهة، والتوكن بيتخزن في الجلسة بس. وضع الديمو بيشغّل نفس الصفحات ببيانات تجريبية لما الـ API مش متاح.', { base: API_BASE })}
+              {API_CONFIGURED
+                ? t('تسجيل الدخول وإنشاء الحساب بيتبعتوا للـ API الحقيقي على {host}. مفيش أي مفتاح أو سر مخزّن في كود الواجهة، والتوكن بيتخزن في الجلسة بس. وضع الديمو بيشغّل نفس الصفحات ببيانات تجريبية لما الـ API مش متاح.', { host: API_HOST })
+                : t('تسجيل الدخول وإنشاء الحساب بيتبعتوا لسيرفر المنصة. مفيش أي مفتاح أو سر مخزّن في كود الواجهة، والتوكن بيتخزن في الجلسة بس. وضع الديمو بيشغّل نفس الصفحات ببيانات تجريبية لما السيرفر مش متاح.')}
             </span>
           </div>
         </form>

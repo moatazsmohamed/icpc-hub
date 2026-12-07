@@ -20,8 +20,10 @@ export default {
   'تسجيل الدخول': 'Sign in',
   'إنشاء الحساب': 'Create account',
   'إنشاء حساب': 'Create account',
-  'تسجيل الدخول وإنشاء الحساب بيتبعتوا للـ API الحقيقي ({base}). مفيش أي مفتاح أو سر مخزّن في كود الواجهة، والتوكن بيتخزن في الجلسة بس. وضع الديمو بيشغّل نفس الصفحات ببيانات تجريبية لما الـ API مش متاح.':
-    'Sign-in and sign-up requests go to the live API ({base}). No key or secret is stored in the interface code, and the session token is kept only for the session. Demo mode runs the same pages with sample data when the API is not available.',
+  'تسجيل الدخول وإنشاء الحساب بيتبعتوا للـ API الحقيقي على {host}. مفيش أي مفتاح أو سر مخزّن في كود الواجهة، والتوكن بيتخزن في الجلسة بس. وضع الديمو بيشغّل نفس الصفحات ببيانات تجريبية لما الـ API مش متاح.':
+    'Sign-in and sign-up requests go to the live API at {host}. No key or secret is stored in the interface code, and the session token is kept only for the session. Demo mode runs the same pages with sample data when the API is not available.',
+  'تسجيل الدخول وإنشاء الحساب بيتبعتوا لسيرفر المنصة. مفيش أي مفتاح أو سر مخزّن في كود الواجهة، والتوكن بيتخزن في الجلسة بس. وضع الديمو بيشغّل نفس الصفحات ببيانات تجريبية لما السيرفر مش متاح.':
+    'Sign-in and sign-up requests go to the platform server. No key or secret is stored in the interface code, and the session token is kept only for the session. Demo mode runs the same pages with sample data when the server is not available.',
   'لو الـ API مش شغال، استخدم «دخول بوضع الديمو» عشان تشوف المنصة بالبيانات التجريبية.':
     'If the API is not running, use "Demo mode sign-in" to see the platform with sample data.',
   'نوع الحساب': 'Account type',

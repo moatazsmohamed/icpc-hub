@@ -20,8 +20,9 @@ export const registerSchema = z.object({
     .refine((v) => !/[\s]/.test(v), 'الباسورد مينفعش فيه مسافات'),
   name: z.string().trim().min(1).max(80),
   handle: handle.optional(),
-  // مفيش role هنا عن قصد: الدور بيتحدد في السيرفر (student)، والأدمن هو اللي
-  // بيرقّي لـ coach. أي حقل role في الـ body بيتشال في الـ parse.
+  // الدور بييجي من اختيار المستخدم في التسجيل: طالب أو مدرب.
+  // 'admin' مش في القايمة عن قصد: الترقية لـ admin من الداتابيز بس.
+  role: z.enum(['student', 'coach'], 'الدور لازم يكون student أو coach').default('student'),
   university: z.string().trim().max(120).optional(),
 });
 
@@ -57,6 +58,12 @@ export const reviewSchema = z.object({
 
 export const joinTeamSchema = z.object({
   invite_code: z.string().trim().min(4).max(64),
+});
+
+/** إنشاء فريق — للمدرب (أو الأدمن). نفس حدود جدول teams. */
+export const createTeamSchema = z.strictObject({
+  name: z.string().trim().min(2, 'اسم الفريق حرفين على الأقل').max(80),
+  university: z.string().trim().max(120).optional(),
 });
 
 export const paginationSchema = z.object({

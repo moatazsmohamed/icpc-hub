@@ -7,6 +7,7 @@ import { setDemoMode } from '../lib/session.js';
 import { API_BASE } from '../lib/api.js';
 import { useT } from '../i18n/index.js';
 import LanguageSwitch from '../components/LanguageSwitch';
+import ThemeSwitch from '../components/ThemeSwitch';
 
 // نصوص القائمة بتتترجم وقت العرض (مش وقت تحميل الملف)
 const points = [
@@ -116,6 +117,7 @@ export default function Login() {
 
       <section className="auth__panel">
         <div className="auth-lang">
+          <ThemeSwitch />
           <LanguageSwitch />
         </div>
         <form className="auth-card" onSubmit={submit}>

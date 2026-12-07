@@ -14,11 +14,11 @@ const statusBadge = {
 };
 
 const heatStyle = (v) => {
-  if (v >= 75) return { background: 'rgba(34,211,174,0.92)', color: '#04231d' };
-  if (v >= 60) return { background: 'rgba(34,211,174,0.62)', color: '#04231d' };
-  if (v >= 45) return { background: 'rgba(34,211,174,0.3)', color: '#d7fbf1' };
-  if (v >= 32) return { background: 'rgba(232,178,74,0.32)', color: '#ffe3ad' };
-  return { background: 'rgba(242,100,90,0.3)', color: '#ffd3ce' };
+  if (v >= 75) return { background: 'rgba(34,211,174,0.92)', color: 'var(--on-accent)' };
+  if (v >= 60) return { background: 'rgba(34,211,174,0.62)', color: 'var(--on-accent)' };
+  if (v >= 45) return { background: 'rgba(34,211,174,0.3)', color: 'var(--text)' };
+  if (v >= 32) return { background: 'rgba(232,178,74,0.32)', color: 'var(--text)' };
+  return { background: 'rgba(242,100,90,0.3)', color: 'var(--text)' };
 };
 
 /** لوحة المدرب: الفريق والأعضاء وإتقان المواضيع من /api/teams/mine. */

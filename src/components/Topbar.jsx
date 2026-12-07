@@ -2,6 +2,7 @@ import { IconBell } from './Icons';
 import { useDataSource } from '../lib/mode.js';
 import { useT } from '../i18n/index.js';
 import LanguageSwitch from './LanguageSwitch';
+import ThemeSwitch from './ThemeSwitch';
 
 /**
  * الشريط العلوي: بيقول للمستخدم بياناته جاية منين — API حقيقي ولا وضع ديمو.
@@ -27,6 +28,7 @@ export default function Topbar({ title, crumb }) {
         <span className={`badge ${demo ? 'badge--warn' : 'badge--muted'}`}>
           {demo ? t('وضع الديمو · بيانات تجريبية') : t('بيانات حقيقية · API')}
         </span>
+        <ThemeSwitch />
         <LanguageSwitch />
         <button className="btn btn--ghost btn--sm" type="button" aria-label={t('التنبيهات')}>
           <IconBell width={16} height={16} />

@@ -347,7 +347,7 @@ export default function ProblemSolve() {
                       style={{
                         marginTop: 10,
                         padding: 10,
-                        background: 'rgba(255,255,255,0.04)',
+                        background: 'rgba(var(--tint),0.04)',
                         borderRadius: 8,
                         fontSize: 11.5,
                         direction: 'ltr',

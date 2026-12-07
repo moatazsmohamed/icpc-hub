@@ -10,6 +10,7 @@ import {
 } from '../components/Icons';
 import { useT } from '../i18n/index.js';
 import LanguageSwitch from '../components/LanguageSwitch';
+import ThemeSwitch from '../components/ThemeSwitch';
 
 /**
  * الصفحة الرئيسية (landing) — أول حاجة بتفتح.
@@ -66,6 +67,7 @@ export default function Landing() {
         </Link>
 
         <div className="landing__nav-actions">
+          <ThemeSwitch />
           <LanguageSwitch />
           <Link to="/login" className="btn btn--secondary btn--sm">
             {t('دخول')}

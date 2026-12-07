@@ -1,5 +1,9 @@
 // الشريط العلوي والقائمة الجانبية والعناصر المشتركة
 export default {
+  'فاتح': 'Light',
+  'داكن': 'Dark',
+  'التبديل إلى الوضع الفاتح': 'Switch to light mode',
+  'التبديل إلى الوضع الداكن': 'Switch to dark mode',
   'وضع الديمو · بيانات تجريبية': 'Demo mode · sample data',
   'بيانات حقيقية · API': 'Live data · API',
   'التنبيهات': 'Notifications',

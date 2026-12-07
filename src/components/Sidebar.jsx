@@ -12,6 +12,7 @@ import { currentUser as sessionUser, initialsOf, clearSession, setDemoMode } fro
 import { logout } from '../lib/endpoints.js';
 import { currentUser as mockUser } from '../data/mock';
 import { useT } from '../i18n/index.js';
+import ThemeSwitch from './ThemeSwitch';
 
 const links = [
   { to: '/problems', label: 'بنك المسائل', icon: IconGrid, badge: '20' },
@@ -51,6 +52,7 @@ export default function Sidebar() {
           <div className="sidebar__brand-name">ICPC Hub</div>
           <span className="sidebar__brand-sub">{t('منصة تدريب ومسابقات')}</span>
         </div>
+        <ThemeSwitch iconOnly className="sidebar__theme" />
       </div>
 
       <div className="sidebar__section">{t('المنصة')}</div>

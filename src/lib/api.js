@@ -10,7 +10,9 @@
 
 import { getAccessToken, getRefreshToken, saveSession, clearSession, getSession } from './session.js';
 
-export const API_BASE = String(import.meta.env.VITE_API_URL || 'http://localhost:8787').replace(/\/+$/, '');
+const ENV = import.meta.env ?? {};
+
+export const API_BASE = String(ENV.VITE_API_URL || 'http://localhost:8787').replace(/\/+$/, '');
 
 const DEFAULT_TIMEOUT_MS = 15000;
 

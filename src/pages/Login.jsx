@@ -29,7 +29,6 @@ export default function Login() {
   const navigate = useNavigate();
   const t = useT();
   const [mode, setMode] = useState('login');
-  const [role, setRole] = useState('student');
   const [email, setEmail] = useState('moataz@cis.asu.edu.eg');
   const [password, setPassword] = useState('demo1234');
   const [name, setName] = useState('');
@@ -37,6 +36,7 @@ export default function Login() {
   const [university, setUniversity] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(null);
+  const [notice, setNotice] = useState(null);
 
   const goToApp = (user) => {
     setDemoMode(false);
@@ -48,21 +48,36 @@ export default function Login() {
     if (busy) return;
     setBusy(true);
     setError(null);
+    setNotice(null);
     try {
-      const session =
-        mode === 'login'
-          ? await login({ email, password })
-          : await register({
-              email,
-              password,
-              name,
-              handle: handle || undefined,
-              role,
-              university: university || undefined,
-            });
-      goToApp(session.user);
+      if (mode === 'login') {
+        const session = await login({ email, password });
+        goToApp(session.user);
+        return;
+      }
+
+      const result = await register({
+        email,
+        password,
+        name,
+        handle: handle || undefined,
+        university: university || undefined,
+      });
+
+      // الـ API بيرد 202 من غير جلسة: الحساب اتعمل بس محتاج تأكيد الإيميل.
+      if (result?.needsEmailConfirmation) {
+        setNotice(result.message);
+        setMode('login');
+        setPassword('');
+        return;
+      }
+
+      goToApp(result.user);
     } catch (err) {
-      setError(err?.message || t('مش قادر أسجل دخول دلوقتي'));
+      setError(
+        err?.message ||
+          t(mode === 'login' ? 'مش قادر أسجل دخول دلوقتي' : 'مش قادر أعمل الحساب دلوقتي'),
+      );
     } finally {
       setBusy(false);
     }
@@ -128,7 +143,7 @@ export default function Login() {
             <p className="auth-card__sub">
               {mode === 'login'
                 ? t('سجّل دخولك وكمّل من المكان اللي وقفت عنده.')
-                : t('الحساب مجاني بالكامل، ومحتاج بس بريدك الجامعي.')}
+                : t('الحساب مجاني بالكامل، ومحتاج بس بريدك الجامعي — وهيوصلك إيميل تأكيد قبل ما تقدر تدخل.')}
             </p>
           </div>
 
@@ -138,7 +153,10 @@ export default function Login() {
               role="tab"
               aria-selected={mode === 'login'}
               className={`auth-tab ${mode === 'login' ? 'auth-tab--active' : ''}`}
-              onClick={() => setMode('login')}
+              onClick={() => {
+                setMode('login');
+                setError(null);
+              }}
             >
               {t('تسجيل الدخول')}
             </button>
@@ -147,7 +165,11 @@ export default function Login() {
               role="tab"
               aria-selected={mode === 'register'}
               className={`auth-tab ${mode === 'register' ? 'auth-tab--active' : ''}`}
-              onClick={() => setMode('register')}
+              onClick={() => {
+                setMode('register');
+                setError(null);
+                setNotice(null);
+              }}
             >
               {t('إنشاء حساب')}
             </button>
@@ -155,38 +177,6 @@ export default function Login() {
 
           {mode === 'register' && (
             <>
-              <div className="field">
-                <span className="field__label">{t('نوع الحساب')}</span>
-                <div className="role-switch">
-                  <button
-                    type="button"
-                    className={`role-option ${role === 'student' ? 'role-option--active' : ''}`}
-                    onClick={() => setRole('student')}
-                  >
-                    <span className="avatar avatar--sm">{t('طالب').charAt(0)}</span>
-                    <span>
-                      <span className="role-option__title">{t('طالب')}</span>
-                      <span className="role-option__sub" style={{ display: 'block' }}>
-                        {t('تدريب ومحاكاة')}
-                      </span>
-                    </span>
-                  </button>
-                  <button
-                    type="button"
-                    className={`role-option ${role === 'coach' ? 'role-option--active' : ''}`}
-                    onClick={() => setRole('coach')}
-                  >
-                    <span className="avatar avatar--sm">{t('مدرب').charAt(0)}</span>
-                    <span>
-                      <span className="role-option__title">{t('مدرب')}</span>
-                      <span className="role-option__sub" style={{ display: 'block' }}>
-                        {t('متابعة فريق')}
-                      </span>
-                    </span>
-                  </button>
-                </div>
-              </div>
-
               <label className="field">
                 <span className="field__label">{t('الاسم بالكامل')}</span>
                 <input
@@ -273,6 +263,13 @@ export default function Login() {
           <button className="btn btn--secondary btn--block" type="button" onClick={enterDemo}>
             {t('دخول بوضع الديمو (بيانات تجريبية)')}
           </button>
+
+          {notice && (
+            <div className="auth-note" role="status">
+              <span style={{ color: 'var(--accent)' }}>●</span>
+              <span>{notice}</span>
+            </div>
+          )}
 
           {error && (
             <div className="auth-note" role="alert">

@@ -19,6 +19,14 @@ export const forbidden = (msg = 'مش مسموح') => new ApiError(403, 'forbidd
 export const notFound = (msg = 'مش موجود') => new ApiError(404, 'not_found', msg);
 export const conflict = (msg) => new ApiError(409, 'conflict', msg);
 export const tooMany = (msg, details) => new ApiError(429, 'too_many_requests', msg, details);
+// 503: الخدمة شغالة بس ميزة معينة مش متظبطة على السيرفر ده (زي محرك تصحيح).
+// expose = الرسالة دي مكتوبة لينا وآمنة للعميل، فتخرج زي ما هي حتى مع 5xx
+// (الطالب لازم يقرا "التصحيح مش متفعل" مش "حصل خطأ في السيرفر").
+export const unavailable = (code, msg) => {
+  const err = new ApiError(503, code, msg);
+  err.expose = true;
+  return err;
+};
 
 export function notFoundHandler(req, res) {
   res.status(404).json({ error: { code: 'not_found', message: 'المسار ده مش موجود' } });
@@ -54,8 +62,9 @@ export function errorHandler(err, req, res, _next) {
   const body = {
     error: {
       code,
-      // 5xx: رسالة عامة بس + request_id — العميل مش بيشوف stack ولا تفاصيل داخلية
-      message: serverError ? 'حصل خطأ في السيرفر' : err.message,
+      // 5xx: رسالة عامة بس + request_id — العميل مش بيشوف stack ولا تفاصيل
+      // داخلية. الاستثناء الوحيد: رسالة كتبناها إحنا ومعلّمة expose.
+      message: serverError && err.expose !== true ? 'حصل خطأ في السيرفر' : err.message,
       request_id: req.id,
     },
   };

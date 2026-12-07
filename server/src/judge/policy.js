@@ -28,9 +28,17 @@
  */
 export function planBackends({ backend, fallbackEnabled = false, dockerHealthy = false }) {
   const piston = fallbackEnabled ? ['piston'] : [];
+  // none = التصحيح مش متفعل خالص على السيرفر ده (نشر من غير judge).
+  // مش بنحاول أي محرك، والمسار بيرد رسالة واضحة بدل internal_error.
+  if (backend === 'none') return [];
   if (backend === 'piston') return ['piston'];
   if (backend === 'docker') return ['docker', ...piston];
   return dockerHealthy ? ['docker', ...piston] : [...piston, 'docker'];
+}
+
+/** التصحيح متفعل على السيرفر ده؟ (none = لأ، ومفيش أي محرك) */
+export function judgingEnabled(backend) {
+  return backend !== 'none';
 }
 
 /**

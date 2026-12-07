@@ -15,13 +15,14 @@
 import { Router } from 'express';
 import { supabaseAdmin } from '../lib/supabase.js';
 import { parse, paginationSchema, submissionSchema } from '../lib/validate.js';
-import { conflict, forbidden, notFound, tooMany } from '../lib/errors.js';
+import { conflict, forbidden, notFound, tooMany, unavailable } from '../lib/errors.js';
 import { requireAuth, isAdmin } from '../lib/auth.js';
 import { submissionLimiter } from '../lib/rateLimit.js';
 import { clientIp } from '../lib/sanitize.js';
 import { log, securityEvent } from '../lib/logger.js';
 import { enqueueSubmission, judgeNow, queueHasRoom } from '../judge/worker.js';
 import { isServerlessEnv } from '../lib/runtime.js';
+import { judgingEnabled } from '../judge/policy.js';
 import { config } from '../config.js';
 import { generateReview } from '../lib/codereview.js';
 import { canAccessContest } from '../lib/contestAccess.js';
@@ -44,6 +45,15 @@ async function canViewSubmission(user, submission) {
 
 submissionsRouter.post('/', requireAuth, submissionLimiter, async (req, res, next) => {
   try {
+    // التصحيح مقفول على السيرفر ده (JUDGE_BACKEND=none): بنرفض قبل أي صف في
+    // الداتابيز وقبل أي شغل، برسالة الواجهة تقدر تعرضها زي ما هي.
+    if (!judgingEnabled(config.JUDGE_BACKEND)) {
+      throw unavailable(
+        'judge_disabled',
+        'التصحيح مش متفعل على السيرفر ده لسه. التسليم هيتاح أول ما محرك التصحيح يتوصل، وباقي الموقع شغال عادي.',
+      );
+    }
+
     const body = parse(submissionSchema, req.body);
     const ip = clientIp(req);
 

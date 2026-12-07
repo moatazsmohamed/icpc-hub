@@ -123,6 +123,13 @@ export async function executePlan(usable, job, deps = {}) {
 }
 
 export async function judgeSubmission(job) {
+  if (config.JUDGE_BACKEND === 'none') {
+    // السيرفر ده متظبط من غير محرك تصحيح (نشر أولي مثلًا). مش عطل: رسالة
+    // واضحة للطالب بدل internal_error.
+    const off = new Error('التصحيح مش متفعل على السيرفر ده لسه');
+    off.code = 'judge_disabled';
+    throw off;
+  }
   const health = config.JUDGE_BACKEND === 'auto' ? await judgeBackendStatus() : { ok: false };
   const order = planBackends({
     backend: config.JUDGE_BACKEND,

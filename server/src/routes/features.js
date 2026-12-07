@@ -6,6 +6,7 @@
  */
 import { Router } from 'express';
 import { config } from '../config.js';
+import { judgingEnabled } from '../judge/policy.js';
 
 export const featuresRouter = Router();
 
@@ -14,6 +15,8 @@ featuresRouter.get('/', (_req, res) => {
     ai_review: config.AI_REVIEW_ENABLED,
     review_engine: config.AI_REVIEW_ENABLED ? 'static-analyzer' : null,
     judge_backend: config.JUDGE_BACKEND,
+    // false = مفيش محرك تصحيح على السيرفر ده؛ الواجهة تعطّل زرار التسليم
+    judging_enabled: judgingEnabled(config.JUDGE_BACKEND),
     similarity: config.SIMILARITY_ENABLED,
     hints: 'authored',
     max_code_bytes: config.MAX_CODE_BYTES,

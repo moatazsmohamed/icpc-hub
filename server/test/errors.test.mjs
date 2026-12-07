@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
-import { ApiError, badRequest, errorHandler, tooMany } from '../src/lib/errors.js';
+import { ApiError, badRequest, errorHandler, tooMany, unavailable } from '../src/lib/errors.js';
 
 /**
  * الرد على العميل: 5xx = رسالة عامة + request_id بس. التفاصيل (stack، أسماء
@@ -88,4 +88,22 @@ test('429 بترجع تفاصيلها (مش خطأ سيرفر)', () => {
 
   assert.equal(res.statusCode, 429);
   assert.deepEqual(res.body.error.details, { retry_after: 30 });
+});
+
+test('503 معلّمة expose بتوصل رسالتها للعميل زي ما هي', () => {
+  const res = fakeRes();
+  const err = unavailable('judge_disabled', 'التصحيح مش متفعل على السيرفر ده لسه');
+  withQuietLog(() => errorHandler(err, { id: 'req-9', method: 'POST', path: '/api/submissions' }, res, () => {}));
+  assert.equal(res.statusCode, 503);
+  assert.equal(res.body.error.code, 'judge_disabled');
+  assert.equal(res.body.error.message, 'التصحيح مش متفعل على السيرفر ده لسه');
+  assert.equal(res.body.error.details, undefined);
+});
+
+test('5xx من غير expose لسه رسالة عامة (مفيش تسريب)', () => {
+  const res = fakeRes();
+  const err = new ApiError(502, 'upstream_bad', 'DB host aws-1-eu-central-1.pooler.supabase.com refused');
+  withQuietLog(() => errorHandler(err, { id: 'req-10', method: 'GET', path: '/api/x' }, res, () => {}));
+  assert.equal(res.statusCode, 502);
+  assert.equal(res.body.error.message, 'حصل خطأ في السيرفر');
 });

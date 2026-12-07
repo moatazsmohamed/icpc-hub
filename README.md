@@ -1,3 +1,5 @@
+<img src="public/brand/icpc-hub-logo.png" alt="ICPC Hub" width="220" />
+
 # ICPC Hub
 
 منصة تدريب وإدارة مسابقات ICPC — مشروع التقديم لهاكاثون **JudgeCraft 2026** (مجتمع BATU ICPC، 16–20 ديسمبر 2026).

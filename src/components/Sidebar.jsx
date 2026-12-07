@@ -1,5 +1,5 @@
 import { NavLink, useLocation, useNavigate } from 'react-router-dom';
-import Logo from './Logo';
+import Brand from './Brand';
 import {
   IconGrid,
   IconTrophy,
@@ -47,9 +47,8 @@ export default function Sidebar() {
   return (
     <aside className="sidebar">
       <div className="sidebar__brand">
-        <Logo size={34} />
         <div>
-          <div className="sidebar__brand-name">ICPC Hub</div>
+          <Brand variant="lockup" />
           <span className="sidebar__brand-sub">{t('منصة تدريب ومسابقات')}</span>
         </div>
         <ThemeSwitch iconOnly className="sidebar__theme" />

@@ -44,7 +44,32 @@ problemsRouter.get('/', optionalAuth, async (req, res, next) => {
       solvedIds = new Set((accepted ?? []).map((row) => row.problem_id));
     }
 
-    let rows = items.map((p) => ({ ...p, solved: solvedIds.has(p.id) }));
+    // نسبة الحل لكل مسألة — محسوبة من التسليمات الفعلية، مش رقم مكتوب في الداتا.
+    // استعلام واحد لكل المسائل المعروضة (الحد 100 مسألة) وبيتجمّع في الذاكرة.
+    const totals = new Map();
+    if (items.length) {
+      const { data: submissions } = await supabaseAdmin
+        .from('submissions')
+        .select('problem_id, verdict')
+        .in('problem_id', items.map((p) => p.id));
+      for (const row of submissions ?? []) {
+        const entry = totals.get(row.problem_id) ?? { attempts: 0, accepted: 0 };
+        entry.attempts += 1;
+        if (row.verdict === 'accepted') entry.accepted += 1;
+        totals.set(row.problem_id, entry);
+      }
+    }
+
+    let rows = items.map((p) => {
+      const entry = totals.get(p.id) ?? { attempts: 0, accepted: 0 };
+      return {
+        ...p,
+        solved: solvedIds.has(p.id),
+        attempts: entry.attempts,
+        accepted: entry.accepted,
+        acceptance_rate: entry.attempts ? Math.round((entry.accepted / entry.attempts) * 100) : null,
+      };
+    });
     if (query.solved === 'yes') rows = rows.filter((p) => p.solved);
     if (query.solved === 'no') rows = rows.filter((p) => !p.solved);
 
@@ -78,8 +103,21 @@ problemsRouter.get('/:slug', optionalAuth, async (req, res, next) => {
         .order('level'),
     ]);
 
+    // نسبة الحل من التسليمات الفعلية (مجاميع بس — مفيش أي بيانات تسليم)
+    const [{ count: attempts }, { count: accepted }] = await Promise.all([
+      supabaseAdmin.from('submissions').select('id', { count: 'exact', head: true }).eq('problem_id', problem.id),
+      supabaseAdmin
+        .from('submissions')
+        .select('id', { count: 'exact', head: true })
+        .eq('problem_id', problem.id)
+        .eq('verdict', 'accepted'),
+    ]);
+
     res.json({
       ...problem,
+      attempts: attempts ?? 0,
+      accepted: accepted ?? 0,
+      acceptance_rate: attempts ? Math.round(((accepted ?? 0) / attempts) * 100) : null,
       samples: (samples ?? []).map((s) => ({ input: s.input, output: s.expected_output })),
       hints: hints ?? [],
     });

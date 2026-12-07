@@ -15,12 +15,14 @@
 import { Router } from 'express';
 import { supabaseAdmin } from '../lib/supabase.js';
 import { parse, paginationSchema, submissionSchema } from '../lib/validate.js';
-import { conflict, notFound, tooMany } from '../lib/errors.js';
+import { conflict, forbidden, notFound, tooMany } from '../lib/errors.js';
 import { requireAuth, isAdmin } from '../lib/auth.js';
 import { submissionLimiter } from '../lib/rateLimit.js';
 import { clientIp } from '../lib/sanitize.js';
 import { log, securityEvent } from '../lib/logger.js';
 import { enqueueSubmission } from '../judge/worker.js';
+import { config } from '../config.js';
+import { generateReview } from '../lib/codereview.js';
 
 export const submissionsRouter = Router();
 
@@ -80,6 +82,7 @@ submissionsRouter.post('/', requireAuth, submissionLimiter, async (req, res, nex
         language: body.language,
         code: body.code,
         verdict: 'pending',
+        hint_level: body.hint_level,
         client_ip: ip,
       })
       .select('id, created_at')
@@ -96,6 +99,7 @@ submissionsRouter.post('/', requireAuth, submissionLimiter, async (req, res, nex
         contest_id: body.contest_id ?? null,
         language: body.language,
         code_bytes: Buffer.byteLength(body.code, 'utf8'),
+        hint_level: body.hint_level,
       },
     });
 
@@ -166,6 +170,48 @@ submissionsRouter.get('/:id', requireAuth, async (req, res, next) => {
     }
 
     res.json(submission);
+  } catch (err) {
+    next(err);
+  }
+});
+
+/**
+ * POST /api/submissions/:id/review — مراجعة الكود بعد القبول (المرحلة 4).
+ *
+ * مقفولة افتراضيًا: لو AI_REVIEW_ENABLED=0 المسار بيرجع 403 واضح، والواجهة
+ * أصلاً بتسأل /api/features قبل ما توري الزرار. التحليل نفسه محلي (بدون
+ * أي نداء شبكة ولا مفتاح API) — شوف lib/codereview.js.
+ *
+ * الصلاحية: صاحب التسليم بس (أو أدمن)، والتسليم لازم يكون مقبول.
+ */
+submissionsRouter.post('/:id/review', requireAuth, async (req, res, next) => {
+  try {
+    if (!config.AI_REVIEW_ENABLED) {
+      throw forbidden('مراجعة الكود مقفولة على السيرفر ده (AI_REVIEW_ENABLED=0)');
+    }
+
+    const { data: submission, error } = await supabaseAdmin
+      .from('submissions')
+      .select('id, user_id, language, code, verdict')
+      .eq('id', req.params.id)
+      .maybeSingle();
+    if (error) throw error;
+    if (!submission) throw notFound('التسليم مش موجود');
+
+    // نفس منطق الـ IDOR: 404 مش 403 لو مش بتاعه، عشان ما نأكدش وجود الصف
+    if (submission.user_id !== req.user.id && !isAdmin(req.user)) throw notFound('التسليم مش موجود');
+    if (submission.verdict !== 'accepted') throw conflict('المراجعة بتظهر بعد قبول التسليم');
+
+    const review = generateReview({ code: submission.code, language: submission.language });
+
+    await supabaseAdmin.from('audit_log').insert({
+      user_id: req.user.id,
+      action: 'submission.reviewed',
+      target: submission.id,
+      meta: { engine: review.generated_by },
+    });
+
+    res.json({ submission_id: submission.id, ...review });
   } catch (err) {
     next(err);
   }

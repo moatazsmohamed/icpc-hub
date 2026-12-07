@@ -1,6 +1,14 @@
 import { IconBell } from './Icons';
+import { useDataSource } from '../lib/mode.js';
 
+/**
+ * الشريط العلوي: بيقول للمستخدم بياناته جاية منين — API حقيقي ولا وضع ديمو.
+ * نفس الشكل، الشارة بس بتتغيّر.
+ */
 export default function Topbar({ title, crumb }) {
+  const source = useDataSource();
+  const demo = source === 'demo';
+
   return (
     <header className="topbar">
       <div>
@@ -13,7 +21,9 @@ export default function Topbar({ title, crumb }) {
       </div>
 
       <div className="topbar__actions">
-        <span className="badge badge--muted">بيانات تجريبية · المرحلة 1</span>
+        <span className={`badge ${demo ? 'badge--warn' : 'badge--muted'}`}>
+          {demo ? 'وضع الديمو · بيانات تجريبية' : 'بيانات حقيقية · API'}
+        </span>
         <button className="btn btn--ghost btn--sm" type="button" aria-label="التنبيهات">
           <IconBell width={16} height={16} />
         </button>

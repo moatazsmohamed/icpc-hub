@@ -165,6 +165,8 @@ authRouter.get('/me', requireAuth, (req, res) => {
       name: req.user.name,
       role: req.user.role,
       university: req.user.university,
+      faculty: req.user.faculty,
+      created_at: req.user.created_at,
     },
   });
 });

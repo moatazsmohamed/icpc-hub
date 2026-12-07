@@ -50,6 +50,10 @@ const schema = z
     SIMILARITY_THRESHOLD: z.coerce.number().min(0).max(100).default(85),
     SIMILARITY_MIN_TEXT_SCORE: z.coerce.number().min(0).max(100).default(55),
 
+    // مراجعة الكود بعد القبول — مقفولة افتراضيًا، والتحليل بيشتغل محليًا
+    // على السيرفر (مفيش أي API مدفوع ولا مفتاح).
+    AI_REVIEW_ENABLED: bool(false),
+
     ALERT_WEBHOOK_URL: z.string().url().optional().or(z.literal('')),
   })
   .superRefine((cfg, ctx) => {

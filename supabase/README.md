@@ -4,8 +4,11 @@
 supabase/
 ├── migrations/
 │   ├── 0001_schema.sql     # الجداول والفهارس والأنواع
-│   └── 0002_rls.sql        # الصلاحيات + RLS على كل جدول
-├── seed/                   # بيانات تجريبية للتطوير
+│   ├── 0002_rls.sql        # الصلاحيات + RLS على كل جدول
+│   └── 0003_submission_hints.sql  # عمود hint_level على التسليمات
+├── seed/
+│   ├── 0001_dev_seed.sql      # مسألة تجريبية
+│   └── 0002_demo_contest.sql  # مسابقة ديمو شغالة "دلوقتي" بـ 5 مسائل
 └── tests/
     ├── supabase-shim.sql   # بديل محلي لـ auth / الأدوار (للاختبار بس)
     ├── fixtures.sql        # بيانات الاختبار
@@ -83,15 +86,23 @@ supabase/
 
 ```bash
 supabase link --project-ref <PROJECT_REF>
-supabase db push          # بيطبق 0001 و 0002 بالترتيب
+supabase db push          # بيطبق 0001 و 0002 و 0003 بالترتيب
 ```
 
 **أو من SQL Editor في لوحة Supabase:** نفّذ `0001_schema.sql` ثم `0002_rls.sql`
-بالترتيب. بعدين أنشئ حسابك، وحوّله لأدمن:
+ثم `0003_submission_hints.sql` بالترتيب. بعدين أنشئ حسابك، وحوّله لأدمن:
 
 ```sql
 update public.users set role = 'admin' where id = '<USER_UUID>';
 ```
+
+## بيانات الديمو
+
+1. استورد بنك المسائل الأول (20 مسألة · 256 تست · 60 تلميح):
+   `cd server && npm run content:merge && npm run import:problems -- --file ../content/problems.json`
+2. بعدين نفّذ `seed/0002_demo_contest.sql` — بيعمل مسابقة `demo-round-3` بدأت
+   من ساعتين وهتقفل بعد 3 ساعات، وفيها 5 مسائل من البنك. من غير السطر ده
+   صفحة المحاكاة هتفتح على وضع الديمو لأن مفيش مسابقة شغالة.
 
 ## اختبار الـ RLS محليًا (بدون مشروع Supabase)
 

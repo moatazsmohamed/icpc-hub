@@ -1,14 +1,9 @@
 import AppShell from '../components/AppShell';
 import Stat from '../components/Stat';
 import Sparkline from '../components/Sparkline';
-import {
-  team,
-  teamMembers,
-  coachTopics,
-  mastery,
-  teamAlerts,
-  weeklyActivity,
-} from '../data/mock';
+import { teamFromApi, teamFromMock } from '../lib/adapters.js';
+import { myTeam } from '../lib/endpoints.js';
+import { useResource } from '../lib/hooks.js';
 import { IconAlert, IconUsers, IconCheck, IconClock, IconTarget } from '../components/Icons';
 
 const statusBadge = {
@@ -25,14 +20,45 @@ const heatStyle = (v) => {
   return { background: 'rgba(242,100,90,0.3)', color: '#ffd3ce' };
 };
 
+/** لوحة المدرب: الفريق والأعضاء وإتقان المواضيع من /api/teams/mine. */
+async function loadTeam() {
+  try {
+    return teamFromApi(await myTeam());
+  } catch (err) {
+    if (err?.status === 404) return { empty: true };
+    throw err;
+  }
+}
+
 export default function CoachDashboard() {
-  const totalSolved = teamMembers.reduce((s, m) => s + m.solved, 0);
-  const avgAcceptance = Math.round(
-    teamMembers.reduce((s, m) => s + m.acceptance, 0) / teamMembers.length,
-  );
-  const active = teamMembers.filter((m) => m.status === 'active').length;
-  const weekTotal = weeklyActivity.reduce((s, d) => s + d.solved, 0);
-  const maxDay = Math.max(...weeklyActivity.map((d) => d.solved));
+  const { data, source, loading, error } = useResource(loadTeam, { fallback: teamFromMock });
+
+  if (!data || data.empty) {
+    return (
+      <AppShell title="لوحة المدرب" crumb="لوحة المدرب">
+        <div className="card empty">
+          {loading
+            ? 'جاري تحميل بيانات الفريق…'
+            : data?.empty
+              ? 'إنت مش عضو في فريق لسه. انضم بكود دعوة المدرب عشان اللوحة تعرض بيانات الفريق.'
+              : `مش قادر أجيب بيانات الفريق: ${error?.message ?? 'خطأ غير معروف'}`}
+        </div>
+      </AppShell>
+    );
+  }
+
+  const { team, members, topics, mastery, alerts, weeklyActivity, stats } = data;
+  const maxDay = Math.max(1, ...weeklyActivity.map((d) => d.solved));
+  const weakestTopic = topics
+    .map((topic) => ({
+      topic,
+      avg: Math.round(members.reduce((sum, m) => sum + (m.mastery?.[topic] ?? 0), 0) / Math.max(members.length, 1)),
+    }))
+    .sort((a, b) => a.avg - b.avg)[0];
+  const updatedAt = new Date();
+  const updatedLabel = `${updatedAt.getHours() % 12 || 12}:${String(updatedAt.getMinutes()).padStart(2, '0')} ${
+    updatedAt.getHours() < 12 ? 'ص' : 'م'
+  }`;
 
   return (
     <AppShell title="لوحة المدرب" crumb="لوحة المدرب">
@@ -46,7 +72,7 @@ export default function CoachDashboard() {
         <div className="page-head__actions">
           <span className="badge badge--muted">
             <IconClock width={13} height={13} />
-            آخر تحديث: 9:41 م
+            آخر تحديث: {updatedLabel}
           </span>
           <button className="btn btn--secondary btn--sm" type="button">
             تصدير التقرير
@@ -57,26 +83,36 @@ export default function CoachDashboard() {
       <div className="kpi-row">
         <Stat
           label="أعضاء نشطين"
-          value={`${active} من ${teamMembers.length}`}
-          hint={<span>عضوين محتاجين متابعة</span>}
+          value={`${stats.active} من ${members.length}`}
+          hint={<span>{members.length - stats.active} أعضاء محتاجين متابعة</span>}
           icon={<IconUsers width={14} height={14} />}
         />
         <Stat
           label="مسائل الفريق"
-          value={totalSolved.toLocaleString('en-US')}
-          hint={<span>هذا الأسبوع <b>+{weekTotal}</b></span>}
+          value={stats.totalSolved.toLocaleString('en-US')}
+          hint={
+            <span>
+              هذا الأسبوع <b>+{stats.weekTotal}</b>
+            </span>
+          }
           icon={<IconCheck width={14} height={14} />}
         />
         <Stat
           label="متوسط نسبة القبول"
-          value={`${avgAcceptance}%`}
-          hint={<span>أعلى من متوسط المنصة <b>+6%</b></span>}
+          value={`${stats.avgAcceptance}%`}
+          hint={<span>محسوب من تسليمات الأعضاء</span>}
           icon={<IconTarget width={14} height={14} />}
         />
         <Stat
           label="ترتيب الفريق"
-          value={`#${team.rank}`}
-          hint={<span>من {team.rankTotal} فريق في الدوري</span>}
+          value={team.rank ? `#${team.rank}` : '—'}
+          hint={
+            team.rankTotal ? (
+              <span>من {team.rankTotal} فريق في الدوري</span>
+            ) : (
+              <span>بيظهر بعد أول محاكاة</span>
+            )
+          }
           icon={<IconAlert width={14} height={14} />}
         />
       </div>
@@ -102,8 +138,8 @@ export default function CoachDashboard() {
                 </tr>
               </thead>
               <tbody>
-                {teamMembers.map((m) => {
-                  const st = statusBadge[m.status];
+                {members.map((m) => {
+                  const st = statusBadge[m.status] ?? statusBadge.active;
                   return (
                     <tr key={m.id}>
                       <td>
@@ -129,7 +165,7 @@ export default function CoachDashboard() {
                       </td>
                       <td>
                         <Sparkline
-                          values={m.trend}
+                          values={m.trend?.length ? m.trend : [0, 0, 0, 0, 0, 0, 0]}
                           color={m.status === 'stopped' ? 'var(--hard)' : 'var(--accent)'}
                         />
                       </td>
@@ -150,7 +186,10 @@ export default function CoachDashboard() {
           </div>
           <div className="card__body">
             <div className="alert-list">
-              {teamAlerts.map((a) => (
+              {alerts.length === 0 && (
+                <div className="alert__text">مفيش تنبيهات دلوقتي — الفريق ماشي كويس.</div>
+              )}
+              {alerts.map((a) => (
                 <div key={a.title} className={`alert ${a.level === 'danger' ? 'alert--danger' : ''}`}>
                   <span className="alert__icon">
                     <IconAlert width={16} height={16} />
@@ -176,21 +215,21 @@ export default function CoachDashboard() {
               <div className="card__title">خريطة إتقان المواضيع</div>
               <div className="card__hint">نسبة الإتقان لكل عضو في كل موضوع (0–100)</div>
             </div>
-            <span className="card__link">DP أضعف موضوع</span>
+            {weakestTopic && <span className="card__link">{weakestTopic.topic} أضعف موضوع</span>}
           </div>
           <div className="card__body">
-            <div className="heat" style={{ gridTemplateColumns: '132px repeat(6, minmax(0, 1fr))' }}>
+            <div className="heat" style={{ gridTemplateColumns: `132px repeat(${topics.length}, minmax(0, 1fr))` }}>
               <div className="heat__row-label" />
-              {coachTopics.map((t) => (
+              {topics.map((t) => (
                 <div key={t} className="heat__col-label">
                   {t}
                 </div>
               ))}
 
-              {teamMembers.map((m) => (
+              {members.map((m) => (
                 <div key={m.id} style={{ display: 'contents' }}>
                   <div className="heat__row-label">{m.name}</div>
-                  {mastery[m.id].map((v, i) => (
+                  {(mastery[m.id] ?? topics.map(() => 0)).map((v, i) => (
                     <div key={i} className="heat__cell" style={heatStyle(v)}>
                       {v}
                     </div>
@@ -217,7 +256,7 @@ export default function CoachDashboard() {
               <div className="card__hint">عدد المسائل المحلولة يوميًا</div>
             </div>
             <span className="badge badge--live" style={{ marginInlineStart: 'auto' }}>
-              +{weekTotal}
+              +{stats.weekTotal}
             </span>
           </div>
           <div className="card__body">
@@ -234,6 +273,12 @@ export default function CoachDashboard() {
                   <span className="chart__label">{d.day}</span>
                 </div>
               ))}
+            </div>
+            <div className="hints__foot" style={{ paddingTop: 12 }}>
+              <IconClock width={13} height={13} />
+              {source === 'demo'
+                ? 'وضع الديمو: بيانات تجريبية لأن الـ API مش متاح.'
+                : 'محسوب من تسليمات أعضاء الفريق في آخر 7 أيام.'}
             </div>
           </div>
         </div>

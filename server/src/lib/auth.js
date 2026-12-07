@@ -50,7 +50,7 @@ async function resolveUser(token) {
 
   const { data: profile, error: profileError } = await supabaseAdmin
     .from('users')
-    .select('id, handle, name, role, university')
+    .select('id, handle, name, role, university, faculty, created_at')
     .eq('id', data.user.id)
     .maybeSingle();
 
@@ -67,6 +67,8 @@ async function resolveUser(token) {
     name: profile.name,
     role: profile.role,
     university: profile.university,
+    faculty: profile.faculty,
+    created_at: profile.created_at,
     token,
   };
 }

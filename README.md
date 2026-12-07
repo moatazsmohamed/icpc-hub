@@ -11,8 +11,8 @@
 | ١ — الفرونت إند | ✅ 6 صفحات عربي RTL | `src/` |
 | ٢ — قاعدة البيانات والباك إند | ✅ migrations + RLS + API | `supabase/` · `server/` |
 | ٣ — الأمان | ✅ sandbox + rate limiting + كشف تشابه | `judge/` · `server/src/judge` · `server/src/similarity` |
-| ٤ — الذكاء الاصطناعي (hints/مراجعة) | ⏳ لسه | — |
-| ٥ — المحاكاة الحية و Realtime | ⏳ لسه (الـ scoreboard endpoint جاهز) | `server/src/routes/contests.js` |
+| ٤ — الذكاء الاصطناعي (hints/مراجعة) | ✅ تلميحات مؤلفة + مراجعة ساكنة مقفولة افتراضيًا | `server/src/lib/scoring.js` · `server/src/lib/codereview.js` |
+| ٥ — المحاكاة الحية + ربط الواجهة | ✅ تايمر وscoreboard وتغذية من الداتا الحقيقية | `src/lib/` · `server/src/routes/contestFeed.js` |
 | ٦ — اختبار شامل + ديمو | ⏳ لسه | `server/scripts/pentest.mjs` جاهز |
 
 **اللي مش موجود:** مفيش نشر ولا مشروع Supabase متصل. كل حاجة مكتوبة وجاهزة
@@ -23,19 +23,26 @@
 ```
 icpc-hub/
 ├── src/                  # الفرونت إند (React 18 + Vite + CodeMirror)
+│   ├── lib/              # عميل الـ API + المحوّلات + الجلسة + وضع الديمو
+│   ├── pages/            # الصفحات الستة + landing
+│   └── data/mock.js      # بيانات احتياطية بس (fallback)
 ├── supabase/
-│   ├── migrations/       # 0001 المخطط · 0002 الصلاحيات و RLS
-│   ├── seed/             # مسألة تجريبية للتطوير
+│   ├── migrations/       # 0001 المخطط · 0002 الصلاحيات و RLS · 0003 hint_level
+│   ├── seed/             # مسألة تجريبية + مسابقة ديمو شغالة
 │   └── tests/            # 38 اختبار RLS على Postgres حقيقي
+├── content/              # بنك المسائل بعد الدمج (20 مسألة · 256 تست · 60 تلميح)
 ├── server/               # الـ API (Node + Express + Supabase)
 │   ├── src/routes/       # auth · problems · submissions · contests · teams · reviews
+│   │                     # + features · leaderboard · contestFeed
 │   ├── src/judge/        # التصحيح: Docker (أساسي) + Piston (fallback)
 │   ├── src/similarity/   # كشف التشابه (بصمات نصية + هيكلية)
-│   ├── scripts/          # تقرير التشابه · استيراد بنك المسائل · pen-test
-│   └── test/             # 33 اختبار
+│   ├── src/lib/          # النقاط والترتيب ولوحة الفريق والمراجعة
+│   ├── scripts/          # تقرير التشابه · دمج/استيراد بنك المسائل · pen-test
+│   └── test/             # 61 اختبار
 ├── judge/                # خدمة التصحيح على الـ VPS (Docker sandbox)
 └── docs/
     ├── backend.md        # شرح الـ API والتشغيل والحدود المعروفة
+    ├── frontend.md       # ربط الواجهة بالـ API ووضع الديمو
     └── security.md       # كل بند في دليل الأمان → مكانه في الكود
 ```
 
@@ -44,12 +51,16 @@ icpc-hub/
 ### الفرونت إند
 
 ```bash
+cp .env.example .env      # VITE_API_URL=http://localhost:8787
 npm install
 npm run dev      # http://localhost:5199
 npm run build
+npm test         # اختبارات المحوّلات
 ```
 
-بيانات تجريبية في `src/data/mock.js` — لسه مش مربوطة بالـ API.
+الصفحات بتقرا من الـ API لو شغال. لو مش شغال (أو الشبكة وقعت)، كل صفحة بترجع
+للبيانات الاحتياطية في `src/data/mock.js` والشريط العلوي بيكتب **«وضع الديمو»** —
+يعني الديمو عمره ما بيقع. التفاصيل في **`docs/frontend.md`**.
 
 ### قاعدة البيانات
 
@@ -66,7 +77,7 @@ cd server
 cp .env.example .env      # SUPABASE_URL + ANON_KEY + SERVICE_ROLE_KEY
 npm install
 npm run dev               # http://localhost:8787
-npm test                  # 33/33
+npm test                  # 61/61
 ```
 
 ### محرك التصحيح على الـ VPS
@@ -78,9 +89,10 @@ npm test                  # 33/33
 
 | الصفحة | المسار | اللي فيها |
 | --- | --- | --- |
-| تسجيل الدخول / التسجيل | `/login` | اختيار نوع الحساب (طالب / مدرب)، تبويب إنشاء حساب |
+| الصفحة الرئيسية | `/` | عنوان المنصة، الوحدات الأربع، أرقام المنصة، وزر الدخول |
+| تسجيل الدخول / التسجيل | `/login` | اختيار نوع الحساب (طالب / مدرب)، تبويب إنشاء حساب، ودخول بوضع الديمو |
 | بنك المسائل | `/problems` | 20 مسألة، فلترة بالموضوع والمستوى، بحث، نسبة الحل |
-| حل المسألة | `/problem/:id` | بيان المسألة + محرر CodeMirror + نتيجة التسليم + تلميحات متدرجة |
+| حل المسألة | `/problem/:slug` | بيان المسألة + محرر CodeMirror + تصحيح حقيقي + تلميحات متدرجة بخصم |
 | لوحة المدرب | `/coach` | أداء أعضاء الفريق، خريطة إتقان المواضيع، تنبيهات |
 | المحاكاة الحية | `/contest` | تايمر حقيقي، scoreboard بنمط ICPC، آخر التسليمات |
 | الملف الشخصي | `/profile` | التقدم حسب الموضوع، نشاط التدريب، الإنجازات |
@@ -122,6 +134,6 @@ npm test                  # 33/33
 1. ✅ الفرونت إند
 2. ✅ قاعدة البيانات والباك إند + RLS
 3. ✅ الأمان: sandbox، rate limiting، كشف التشابه
-4. الذكاء الاصطناعي: hints تدريجية ومراجعة كود (الـ AI calls من السيرفر بس)
-5. المحاكاة الحية: ربط الصفحة بالـ scoreboard + Realtime
+4. ✅ التلميحات التدريجية (بيانات مؤلفة، الخصم في السيرفر) + مراجعة كود ساكنة مقفولة افتراضيًا
+5. ✅ ربط الصفحات بالـ API + المحاكاة الحية من التسليمات الحقيقية
 6. اختبار شامل + فيديو الديمو + تسليم

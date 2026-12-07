@@ -37,6 +37,9 @@ export const submissionSchema = z.object({
   problem_id: z.string().uuid(),
   contest_id: z.string().uuid().optional(),
   language: z.enum(['cpp', 'python', 'java']),
+  // أعلى تلميح اتفتح. النقاط بتتحسب في السيرفر من problem_hints.penalty_pct،
+  // فالعميل بيبعت رقم التلميح بس — مش النقاط.
+  hint_level: z.coerce.number().int().min(0).max(5).default(0),
   code: z
     .string()
     .min(1, 'الكود فاضي')

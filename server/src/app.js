@@ -14,8 +14,11 @@ import { authRouter } from './routes/auth.js';
 import { problemsRouter } from './routes/problems.js';
 import { submissionsRouter } from './routes/submissions.js';
 import { contestsRouter } from './routes/contests.js';
+import { contestFeedRouter } from './routes/contestFeed.js';
 import { teamsRouter } from './routes/teams.js';
 import { reviewsRouter } from './routes/reviews.js';
+import { featuresRouter } from './routes/features.js';
+import { leaderboardRouter } from './routes/leaderboard.js';
 import { healthRouter } from './routes/health.js';
 
 export function createApp() {
@@ -129,18 +132,31 @@ export function createApp() {
   // 7) المسارات
   // ---------------------------------------------------------------------------
   app.use('/healthz', healthRouter);
+  app.use('/api/features', featuresRouter);
   app.use('/api/auth', authRouter);
   app.use('/api/problems', problemsRouter);
   app.use('/api/submissions', submissionsRouter);
+  app.use('/api/contests', contestFeedRouter);
   app.use('/api/contests', contestsRouter);
   app.use('/api/teams', teamsRouter);
   app.use('/api/reviews', reviewsRouter);
+  app.use('/api/leaderboard', leaderboardRouter);
 
   app.get('/', (_req, res) => {
     res.json({
       name: 'ICPC Hub API',
       version: '0.1.0',
-      endpoints: ['/healthz', '/api/auth', '/api/problems', '/api/submissions', '/api/contests', '/api/teams', '/api/reviews'],
+      endpoints: [
+        '/healthz',
+        '/api/features',
+        '/api/auth',
+        '/api/problems',
+        '/api/submissions',
+        '/api/contests',
+        '/api/teams',
+        '/api/reviews',
+        '/api/leaderboard',
+      ],
     });
   });
 

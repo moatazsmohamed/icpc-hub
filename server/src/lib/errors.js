@@ -2,7 +2,6 @@
  * أخطاء الـ API. القاعدة: العميل يشوف رسالة قصيرة ومفيدة، والسيرفر يسجّل
  * التفاصيل. ممنوع أي stack أو رسالة من قاعدة البيانات تخرج للعميل.
  */
-import { isProd } from '../config.js';
 import { log } from './logger.js';
 
 export class ApiError extends Error {
@@ -28,15 +27,18 @@ export function notFoundHandler(req, res) {
 export function errorHandler(err, req, res, _next) {
   const status = err instanceof ApiError ? err.status : 500;
   const code = err instanceof ApiError ? err.code : 'internal_error';
+  const serverError = status >= 500;
 
-  if (status >= 500) {
+  if (serverError) {
+    // التفاصيل (stack، أسماء هوستات، رسائل قاعدة البيانات) هنا في اللوج بس
     log.error('request.failed', {
       request_id: req.id,
       method: req.method,
       path: req.path,
       user_id: req.user?.id,
       message: err.message,
-      stack: isProd ? undefined : err.stack,
+      stack: err.stack,
+      ...(err.details ? { details: err.details } : {}),
     });
   } else {
     log.warn('request.rejected', {
@@ -49,12 +51,17 @@ export function errorHandler(err, req, res, _next) {
     });
   }
 
-  res.status(status).json({
+  const body = {
     error: {
       code,
-      message: status >= 500 && isProd ? 'حصل خطأ في السيرفر' : err.message,
-      ...(err.details ? { details: err.details } : {}),
+      // 5xx: رسالة عامة بس + request_id — العميل مش بيشوف stack ولا تفاصيل داخلية
+      message: serverError ? 'حصل خطأ في السيرفر' : err.message,
       request_id: req.id,
     },
-  });
+  };
+
+  // تفاصيل الأخطاء اللي إحنا عاملينها بنفسنا (4xx) مفيدة للعميل؛ تفاصيل 5xx لأ
+  if (!serverError && err.details) body.error.details = err.details;
+
+  res.status(status).json(body);
 }

@@ -265,7 +265,12 @@ function penaltyFromCost(cost) {
 }
 
 export function problemFromMockDetail(idOrSlug) {
-  const found = mockProblems.find((p) => p.id === idOrSlug || p.slug === idOrSlug) || mockProblems[0];
+  // مسألة مش موجودة = null (الصفحة بتوري حالة «مش موجودة»)، مش أول مسألة في
+  // البنك — الأول كان بيرجع mockProblems[0] فأي slug غلط بيفتح p1.
+  const key = typeof idOrSlug === 'string' ? idOrSlug.trim() : '';
+  if (!key) return null;
+  const found = mockProblems.find((p) => p.id === key || (p.slug && p.slug === key));
+  if (!found) return null;
   return {
     ...problemFromMock(found),
     timeLimitMs: 2000,

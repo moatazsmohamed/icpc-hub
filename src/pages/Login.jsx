@@ -248,9 +248,13 @@ export default function Login() {
               <input type="checkbox" defaultChecked />
               <span>{t('افتكرني على الجهاز ده')}</span>
             </label>
-            <a href="#forgot" style={{ color: 'var(--accent)', fontWeight: 600 }}>
-              {t('نسيت كلمة المرور؟')}
-            </a>
+            <span
+              className="auth-row__soon"
+              aria-disabled="true"
+              title={t('استرجاع كلمة المرور مش متاح لسه — بيتفعّل في تحديث جاي.')}
+            >
+              {t('نسيت كلمة المرور؟ (قريبًا)')}
+            </span>
           </div>
 
           <button className="btn btn--primary btn--block" type="submit" disabled={busy}>
@@ -267,7 +271,7 @@ export default function Login() {
           {notice && (
             <div className="auth-note" role="status">
               <span style={{ color: 'var(--accent)' }}>●</span>
-              <span>{notice}</span>
+              <span>{t(notice)}</span>
             </div>
           )}
 
@@ -275,7 +279,7 @@ export default function Login() {
             <div className="auth-note" role="alert">
               <span style={{ color: 'var(--hard)' }}>●</span>
               <span>
-                {error}
+                {t(error)}
                 <br />
                 <span style={{ color: 'var(--muted-2)' }}>
                   {t('لو الـ API مش شغال، استخدم «دخول بوضع الديمو» عشان تشوف المنصة بالبيانات التجريبية.')}

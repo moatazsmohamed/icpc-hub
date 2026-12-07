@@ -312,6 +312,17 @@ button {
   gap: 10px;
 }
 
+/* زر قائمة الموبايل — مخفي على سطح المكتب (السايدبار ظاهر).
+   محدَّد بـ .topbar__actions عشان يغلب .btn اللي بيحدد display بعد كده. */
+.topbar__actions .topbar__menu {
+  display: none;
+}
+
+/* الشارة على الموبايل: نص قصير بدل العنوان الكامل عشان الشريط ما يفيضش */
+.topbar__source-short {
+  display: none;
+}
+
 .page {
   padding: 26px 32px 48px;
   display: flex;
@@ -1025,7 +1036,10 @@ button {
 .editor-bar {
   display: flex;
   align-items: center;
+  /* يلتف بدل ما يتزح بره الكارت (اللي عليه overflow:hidden) على الموبايل */
+  flex-wrap: wrap;
   gap: 10px;
+  row-gap: 8px;
   padding: 10px 12px;
   border-bottom: 1px solid var(--border);
   background: rgba(var(--tint), 0.02);
@@ -2059,6 +2073,114 @@ button {
 }
 
 /* ============================================================
+   11.5) قائمة التنقّل على الموبايل + حالة «مش موجودة»
+   ============================================================ */
+.mnav {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  justify-content: flex-start;
+  background: rgba(4, 8, 12, 0.62);
+  backdrop-filter: blur(2px);
+  animation: mnav-fade 0.16s ease-out;
+}
+
+.mnav__panel {
+  width: min(320px, 86vw);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px 14px 20px;
+  background: var(--bg-soft);
+  border-inline-end: 1px solid var(--border-strong);
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.55);
+  overflow-y: auto;
+  animation: mnav-slide 0.2s ease-out;
+}
+
+.mnav__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 4px 8px;
+}
+
+.mnav__title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.mnav__links {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.mnav__foot {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+@keyframes mnav-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes mnav-slide {
+  from {
+    transform: translateX(16px);
+    opacity: 0.6;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mnav,
+  .mnav__panel {
+    animation: none;
+  }
+}
+
+.notfound {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 26px;
+  max-width: 560px;
+}
+
+.notfound__code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  color: var(--muted-2);
+}
+
+.notfound__title {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.notfound__text {
+  font-size: 13.5px;
+  line-height: 1.75;
+  color: var(--muted);
+}
+
+/* رابط معطّل بوضوح بدل لينك ميت (استرجاع كلمة المرور) */
+.auth-row__soon {
+  color: var(--muted-2);
+  font-weight: 600;
+  cursor: default;
+}
+
+/* ============================================================
    12) الشاشات الصغيرة
    ============================================================ */
 @media (max-width: 1180px) {
@@ -2086,6 +2208,9 @@ button {
   }
   .sidebar {
     display: none;
+  }
+  .topbar__actions .topbar__menu {
+    display: inline-flex;
   }
   .page,
   .topbar {
@@ -2416,10 +2541,8 @@ button {
   gap: 8px;
 }
 
-/* ============================================================
-   الموبايل: هيدر ضيّق — اللوجو ياخد مكانه، وزراير التبديل تبقى مختصرة
-   ============================================================ */
 @media (max-width: 560px) {
+  /* الهيدر على الموبايل ضيّق: نشيل نص الزراير ونسيب الأيقونة وكود اللغة */
   .landing__nav-actions {
     gap: 6px;
   }
@@ -2434,5 +2557,34 @@ button {
   }
   .topbar__brand {
     margin-inline-end: 2px;
+  }
+  /* شريط المحرر على أضيق الشاشات: اللغة سطر لوحدها والأزرار بتتقسم الباقي
+     عشان «تسليم» يفضل ظاهر وكامل (كان بيتزح بره الشاشة على 390px) */
+  .editor-bar {
+    padding: 10px;
+  }
+  .editor-bar__lang {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+  .editor-bar__spacer {
+    display: none;
+  }
+  .editor-bar .btn {
+    flex: 1 1 0;
+    justify-content: center;
+  }
+  .topbar__source-full {
+    display: none;
+  }
+  .topbar__source-short {
+    display: inline;
+  }
+  /* زرار الوضع وزرار اللغة: أيقونات بس على الموبايل عشان الشريط ما يفيضش */
+  .topbar .theme-switch > span {
+    display: none;
+  }
+  .topbar .lang-switch > span:not(.lang-switch__code) {
+    display: none;
   }
 }

@@ -12,7 +12,31 @@ import { getAccessToken, getRefreshToken, saveSession, clearSession, getSession 
 
 const ENV = import.meta.env ?? {};
 
-export const API_BASE = String(ENV.VITE_API_URL || 'http://localhost:8787').replace(/\/+$/, '');
+const FALLBACK_BASE = 'http://localhost:8787';
+
+// عنوان الـ API جاي من متغير بيئة وقت البناء. لو المتغير مش موجود (زي النشرة
+// على Vercel من غير env vars) بنستخدم العنوان المحلي للتطوير بس، وعمرنا ما
+// بنعرضه للمستخدم — الواجهة بتقول كلام عام بدل ما توري localhost.
+export function apiTarget(env = ENV) {
+  const raw = typeof env.VITE_API_URL === 'string' ? env.VITE_API_URL.trim() : '';
+  const configured = raw !== '';
+  const base = String(configured ? raw : FALLBACK_BASE).replace(/\/+$/, '');
+  let host = '';
+  if (configured) {
+    try {
+      host = new URL(base).host || base;
+    } catch {
+      host = base;
+    }
+  }
+  return { configured, base, host };
+}
+
+const API_TARGET = apiTarget();
+
+export const API_BASE = API_TARGET.base;
+export const API_CONFIGURED = API_TARGET.configured;
+export const API_HOST = API_TARGET.host;
 
 const DEFAULT_TIMEOUT_MS = 15000;
 

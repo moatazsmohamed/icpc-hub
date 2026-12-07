@@ -15,6 +15,7 @@ import {
 import { problemFromApiDetail, problemFromMockDetail, verdictKey } from '../lib/adapters.js';
 import { pollUntil, useResource } from '../lib/hooks.js';
 import { IconArrow, IconCheck, IconLock, IconPlay, IconSend, IconSpark } from '../components/Icons';
+import { useT } from '../i18n/index.js';
 
 /** علامة داخلية: الـ slug مش موجود في وضع الديمو. */
 const MISSING_PROBLEM = Object.freeze({ missing: true });
@@ -41,6 +42,7 @@ const VERDICT_TONE = {
 };
 
 export default function ProblemSolve() {
+  const t = useT();
   const { id } = useParams();
   const {
     data: loaded,
@@ -97,7 +99,7 @@ export default function ProblemSolve() {
     if (source === 'demo') {
       setJudging(false);
       setSubmitError(
-        'وضع الديمو: التصحيح الحقيقي محتاج الـ API شغال (وباك إند تصحيح). شغّل السيرفر وحط VITE_API_URL عشان التسليم يروح للـ judge.',
+        t('وضع الديمو: التصحيح الحقيقي محتاج الـ API شغال (وباك إند تصحيح). شغّل السيرفر وحط VITE_API_URL عشان التسليم يروح للـ judge.'),
       );
       return;
     }
@@ -127,7 +129,7 @@ export default function ProblemSolve() {
         id: result.id,
       });
     } catch (err) {
-      setSubmitError(err?.message || 'التسليم فشل');
+      setSubmitError(err?.message || t('التسليم فشل'));
     } finally {
       setJudging(false);
     }
@@ -140,7 +142,7 @@ export default function ProblemSolve() {
     try {
       setReview(await requestCodeReview(verdict.id));
     } catch (err) {
-      setReviewError(err?.message || 'المراجعة مش متاحة');
+      setReviewError(err?.message || t('المراجعة مش متاحة'));
     } finally {
       setReviewing(false);
     }
@@ -149,18 +151,18 @@ export default function ProblemSolve() {
   if (!problem) {
     return (
       <AppShell
-        title={loading ? 'حل مسألة' : 'المسألة مش موجودة'}
+        title={loading ? t('حل مسألة') : t('المسألة مش موجودة')}
         crumb="بنك المسائل / مسألة مش موجودة"
       >
         {loading ? (
-          <div className="card empty">جاري تحميل المسألة…</div>
+          <div className="card empty">{t('جاري تحميل المسألة…')}</div>
         ) : (
           <NotFound
-            title="المسألة مش موجودة"
+            title={t('المسألة مش موجودة')}
             message={
               loadError
-                ? 'حصل خطأ وإحنا بنجيب المسألة. جرّب تحدّث الصفحة أو ارجع لبنك المسائل.'
-                : `مفيش مسألة بالمعرّف «${id}». يمكن اللينك قديم أو فيه غلطة في الكتابة.`
+                ? t('حصل خطأ وإحنا بنجيب المسألة. جرّب تحدّث الصفحة أو ارجع لبنك المسائل.')
+                : t('مفيش مسألة بالمعرّف «{id}». يمكن اللينك قديم أو فيه غلطة في الكتابة.', { id })
             }
           />
         )}
@@ -171,25 +173,27 @@ export default function ProblemSolve() {
   const tone = verdict ? VERDICT_TONE[verdict.label] ?? {} : {};
 
   return (
-    <AppShell title={problem.title} crumb="بنك المسائل / حل مسألة">
+    <AppShell title={problem.title} crumb={t("بنك المسائل / حل مسألة")}>
       <div className="page-head">
         <div className="page-head__text">
           <Link to="/problems" className="row" style={{ fontSize: 12.5, color: 'var(--muted-2)', marginBottom: 4 }}>
             <IconArrow width={14} height={14} />
-            رجوع لبنك المسائل
+            {t('رجوع لبنك المسائل')}
           </Link>
           <h1 className="page-title">{problem.title}</h1>
           <p className="page-sub">
-            {problem.source} · {effectivePoints} نقطة
-            {deduction > 0 ? ` (خصم ${Math.min(deduction, 100)}% من التلميحات)` : ''} ·{' '}
-            {problem.solveRate != null ? `نسبة الحل ${problem.solveRate}%` : 'نسبة الحل بتظهر بعد أول تسليم'}
+            {t(problem.source)} · {t('{n} نقطة', { n: effectivePoints })}
+            {deduction > 0 ? ` ${t('(خصم {p}% من التلميحات)', { p: Math.min(deduction, 100) })}` : ''} ·{' '}
+            {problem.solveRate != null
+              ? t('نسبة الحل {p}%', { p: problem.solveRate })
+              : t('نسبة الحل بتظهر بعد أول تسليم')}
           </p>
         </div>
         <div className="page-head__actions">
           <DifficultyBadge level={problem.difficulty} />
-          {problem.tags.map((t) => (
-            <span key={t} className="tag">
-              {t}
+          {problem.tags.map((tag) => (
+            <span key={tag} className="tag">
+              {t(tag)}
             </span>
           ))}
         </div>
@@ -201,8 +205,8 @@ export default function ProblemSolve() {
           <div className="statement__head">
             <div className="statement__meta">
               <span className="problem-card__code">{problem.code}</span>
-              <span className="badge badge--muted">الزمن {Math.round((problem.timeLimitMs ?? 2000) / 1000)}s</span>
-              <span className="badge badge--muted">الذاكرة {problem.memoryLimitMb ?? 256}MB</span>
+              <span className="badge badge--muted">{t('الزمن {n}s', { n: Math.round((problem.timeLimitMs ?? 2000) / 1000) })}</span>
+              <span className="badge badge--muted">{t('الذاكرة {n}MB', { n: problem.memoryLimitMb ?? 256 })}</span>
               <span className="badge badge--muted">Standard I/O</span>
             </div>
             <h2 className="statement__title">{problem.title}</h2>
@@ -222,18 +226,18 @@ export default function ProblemSolve() {
 
             <div className="statement__io">
               <div className="io-box">
-                <b>المدخلات</b>
+                <b>{t('المدخلات')}</b>
                 {problem.statement.input}
               </div>
               <div className="io-box">
-                <b>المخرجات</b>
+                <b>{t('المخرجات')}</b>
                 {problem.statement.output}
               </div>
             </div>
 
             {problem.statement.constraints.length > 0 && (
               <div>
-                <div className="statement__h">الحدود</div>
+                <div className="statement__h">{t('الحدود')}</div>
                 <ul
                   style={{
                     margin: '6px 0 0',
@@ -254,7 +258,7 @@ export default function ProblemSolve() {
 
             {problem.statement.samples.length > 0 && (
               <div>
-                <div className="statement__h">المثال</div>
+                <div className="statement__h">{t('المثال')}</div>
                 {problem.statement.samples.map((sample, index) => (
                   <div key={index} style={{ marginTop: 8 }}>
                     <div className="sample">
@@ -285,7 +289,7 @@ export default function ProblemSolve() {
                 className="select editor-bar__lang"
                 value={language}
                 onChange={(e) => setLanguage(e.target.value)}
-                aria-label="لغة البرمجة"
+                aria-label={t('لغة البرمجة')}
               >
                 {Object.entries(languages).map(([key, l]) => (
                   <option key={key} value={key}>
@@ -295,16 +299,16 @@ export default function ProblemSolve() {
               </select>
               <span className="badge badge--muted">
                 <span className="dot" style={{ background: 'var(--accent)' }} />
-                حفظ تلقائي
+                {t('حفظ تلقائي')}
               </span>
               <span className="editor-bar__spacer" />
               <button className="btn btn--ghost btn--sm" type="button" onClick={submit} disabled={judging}>
                 <IconPlay width={14} height={14} />
-                تشغيل
+                {t('تشغيل')}
               </button>
               <button className="btn btn--primary btn--sm" type="button" onClick={submit} disabled={judging}>
                 <IconSend width={14} height={14} />
-                تسليم
+                {t('تسليم')}
               </button>
             </div>
             <CodeEditor
@@ -316,7 +320,7 @@ export default function ProblemSolve() {
 
           <div className={`console ${verdict?.label === 'Accepted' ? 'console--ok' : ''}`}>
             <div className="console__head">
-              <span>النتيجة</span>
+              <span>{t('النتيجة')}</span>
               <span className="badge badge--muted" style={{ marginInlineStart: 'auto' }}>
                 {languages[language].label}
               </span>
@@ -325,17 +329,17 @@ export default function ProblemSolve() {
               {judging && (
                 <div className="console__verdict" style={{ color: 'var(--muted)' }}>
                   <span className="spinner" />
-                  التسليم اترفع — الـ judge بيصحح في الخلفية…
+                  {t('التسليم اترفع — الـ judge بيصحح في الخلفية…')}
                 </div>
               )}
 
               {!judging && !verdict && !submitError && (
-                <span>لسه مفيش تسليم. اكتب حلّك واضغط «تسليم» عشان تشوف النتيجة الحقيقية من الـ judge.</span>
+                <span>{t('لسه مفيش تسليم. اكتب حلّك واضغط «تسليم» عشان تشوف النتيجة الحقيقية من الـ judge.')}</span>
               )}
 
               {submitError && (
                 <div className="console__verdict" style={{ color: 'var(--hard)' }}>
-                  {submitError}
+                  {t(submitError)}
                 </div>
               )}
 
@@ -343,23 +347,23 @@ export default function ProblemSolve() {
                 <>
                   <div className="console__verdict" style={{ color: tone.color }}>
                     {tone.icon && <IconCheck width={16} height={16} />}
-                    {verdict.label}
-                    {verdict.total ? ` — ${verdict.passed ?? 0} / ${verdict.total} تست` : ''}
+                    {t(verdict.label)}
+                    {verdict.total ? ` ${t('— {p} / {n} تست', { p: verdict.passed ?? 0, n: verdict.total })}` : ''}
                   </div>
                   <div className="console__row">
-                    <span>زمن التنفيذ</span>
+                    <span>{t('زمن التنفيذ')}</span>
                     <span className="num" style={{ color: 'var(--text-dim)' }}>
                       {Number.isFinite(verdict.timeMs) ? `${verdict.timeMs}ms` : '—'}
                     </span>
                   </div>
                   <div className="console__row">
-                    <span>الذاكرة</span>
+                    <span>{t('الذاكرة')}</span>
                     <span className="num" style={{ color: 'var(--text-dim)' }}>
                       {Number.isFinite(verdict.memoryKb) ? `${(verdict.memoryKb / 1024).toFixed(1)}MB` : '—'}
                     </span>
                   </div>
                   <div className="console__row">
-                    <span>النقاط</span>
+                    <span>{t('النقاط')}</span>
                     <span className="num" style={{ color: 'var(--accent)' }}>
                       +{verdict.points ?? 0}
                     </span>
@@ -370,7 +374,7 @@ export default function ProblemSolve() {
                       style={{
                         marginTop: 10,
                         padding: 10,
-                        background: 'rgba(255,255,255,0.04)',
+                        background: 'rgba(var(--tint),0.04)',
                         borderRadius: 8,
                         fontSize: 11.5,
                         direction: 'ltr',
@@ -388,12 +392,12 @@ export default function ProblemSolve() {
                     <div style={{ marginTop: 10 }}>
                       {verdict.samples.map((test) => (
                         <div className="console__row" key={test.index}>
-                          <span>العينة #{test.index + 1}</span>
+                          <span>{t('العينة #{n}', { n: test.index + 1 })}</span>
                           <span
                             className="num"
                             style={{ color: test.status === 'pass' ? 'var(--accent)' : 'var(--hard)' }}
                           >
-                            {test.status === 'pass' ? 'نجحت' : 'فشلت'}
+                            {test.status === 'pass' ? t('نجحت') : t('فشلت')}
                           </span>
                         </div>
                       ))}
@@ -409,23 +413,23 @@ export default function ProblemSolve() {
                         disabled={reviewing}
                       >
                         <IconSpark width={14} height={14} />
-                        {reviewing ? 'بتراجع…' : 'راجع الكود (تعقيد وأسلوب)'}
+                        {reviewing ? t('بتراجع…') : t('راجع الكود (تعقيد وأسلوب)')}
                       </button>
 
                       {reviewError && (
-                        <div style={{ marginTop: 8, color: 'var(--hard)', fontSize: 12.5 }}>{reviewError}</div>
+                        <div style={{ marginTop: 8, color: 'var(--hard)', fontSize: 12.5 }}>{t(reviewError)}</div>
                       )}
 
                       {review && (
                         <div style={{ marginTop: 10 }}>
                           <div className="console__row">
-                            <span>التعقيد الزمني التقديري</span>
+                            <span>{t('التعقيد الزمني التقديري')}</span>
                             <span className="num" style={{ color: 'var(--text-dim)' }}>
                               {review.time_complexity || '—'}
                             </span>
                           </div>
                           <div className="console__row">
-                            <span>التعقيد المكاني التقديري</span>
+                            <span>{t('التعقيد المكاني التقديري')}</span>
                             <span className="num" style={{ color: 'var(--text-dim)' }}>
                               {review.space_complexity || '—'}
                             </span>
@@ -439,7 +443,7 @@ export default function ProblemSolve() {
                             </div>
                           ))}
                           <div style={{ marginTop: 6, fontSize: 11.5, color: 'var(--muted-2)' }}>
-                            تحليل ساكن على السيرفر — تقديري، مش حكم على صحة الحل.
+                            {t('تحليل ساكن على السيرفر — تقديري، مش حكم على صحة الحل.')}
                           </div>
                         </div>
                       )}
@@ -455,30 +459,30 @@ export default function ProblemSolve() {
             <div className="card__head">
               <IconSpark width={16} height={16} style={{ color: 'var(--accent)' }} />
               <div>
-                <div className="card__title">تلميحات تدريجية</div>
-                <div className="card__hint">كل تلميح بيفتح خطوة تفكير، ومش بيوريك الحل</div>
+                <div className="card__title">{t('تلميحات تدريجية')}</div>
+                <div className="card__hint">{t('كل تلميح بيفتح خطوة تفكير، ومش بيوريك الحل')}</div>
               </div>
               <span className="badge badge--muted" style={{ marginInlineStart: 'auto' }}>
-                {usedHints} من {hints.length}
+                {t('{a} من {b}', { a: usedHints, b: hints.length })}
               </span>
             </div>
             <div className="card__body">
               <div className="hints">
-                {hints.length === 0 && <div className="hint__text">المسألة دي مالهاش تلميحات مكتوبة.</div>}
+                {hints.length === 0 && <div className="hint__text">{t('المسألة دي مالهاش تلميحات مكتوبة.')}</div>}
                 {hints.map((h, i) => {
                   const open = i < usedHints;
                   return (
                     <div key={`${h.level}-${h.title}`} className={`hint ${open ? 'hint--open' : 'hint--locked'}`}>
                       <span className="hint__num">{open ? <IconCheck width={13} height={13} /> : h.level}</span>
                       <div style={{ minWidth: 0 }}>
-                        <div className="hint__title">{open ? h.title : `تلميح ${h.level} — مقفول`}</div>
+                        <div className="hint__title">{open ? h.title : t('تلميح {n} — مقفول', { n: h.level })}</div>
                         {open ? (
                           <p className="hint__text">{h.text}</p>
                         ) : (
                           <p className="hint__text">
                             {h.penalty > 0
-                              ? `خصم ${h.penalty}% من نقاط المسألة`
-                              : 'بدون خصم من نقاط المسألة'}
+                              ? t('خصم {p}% من نقاط المسألة', { p: h.penalty })
+                              : t('بدون خصم من نقاط المسألة')}
                           </p>
                         )}
                       </div>
@@ -489,7 +493,7 @@ export default function ProblemSolve() {
                           onClick={() => setUnlocked(i + 1)}
                         >
                           <IconLock width={13} height={13} />
-                          افتح
+                          {t('افتح')}
                         </button>
                       )}
                     </div>
@@ -499,8 +503,8 @@ export default function ProblemSolve() {
               <div className="hints__foot">
                 <IconSpark width={13} height={13} />
                 {source === 'demo'
-                  ? 'وضع الديمو: التلميحات من البيانات التجريبية.'
-                  : 'التلميحات مؤلفة مع كل مسألة في جدول problem_hints — مفيش أي API مدفوع في المسار ده. الخصم بيتطبق على نقاط التسليم في السيرفر.'}
+                  ? t('وضع الديمو: التلميحات من البيانات التجريبية.')
+                  : t('التلميحات مؤلفة مع كل مسألة في جدول problem_hints — مفيش أي API مدفوع في المسار ده. الخصم بيتطبق على نقاط التسليم في السيرفر.')}
               </div>
             </div>
           </div>

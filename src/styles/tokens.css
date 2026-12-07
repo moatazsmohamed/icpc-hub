@@ -5,12 +5,28 @@
    ملاحظة تصميم: البنفسجي محجوز للأزرار الثانوية والـ tags فقط،
    ومفيش مساحات بنفسجية كبيرة في أي صفحة.
    ============================================================ */
+/* الوضع الداكن هو الافتراضي. الوضع الفاتح بيتطبق بـ data-theme="light" على الـ html
+   (الكود في public/theme-init.js بيحطه قبل أول رسم عشان ما يحصلش وميض). */
 :root {
+  color-scheme: dark;
   --bg: #0b0f14;
   --bg-soft: #0d131a;
+  --bg-rgb: 11, 15, 20;
   --surface: #141b22;
+  --surface-rgb: 20, 27, 34;
   --surface-2: #18222b;
   --surface-3: #1d2833;
+
+  /* طبقات شفافة للخلفيات والـ hover: أبيض في الداكن وكحلي في الفاتح */
+  --tint: 255, 255, 255;
+  --accent-2-text: #b9b1ff;
+  --code-bg: #0a0f14;
+  --code-text: #cfe3dc;
+  --gutter-text: #4a5b66;
+  --editor-bg: transparent;
+  --editor-gutter: #4a5b66;
+  --avatar-bg: linear-gradient(140deg, rgba(34, 211, 174, 0.9), rgba(34, 211, 174, 0.35));
+  --avatar-fg: #04231d;
 
   --accent: #22d3ae;
   --accent-strong: #3ee6c4;
@@ -54,4 +70,53 @@
 
   --sidebar-w: 258px;
   --topbar-h: 68px;
+}
+
+/* ---------- الوضع الفاتح: نفس الهوية (تيل + كحلي) بخلفية فاتحة ---------- */
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f3f6f8;
+  --bg-soft: #e9eff3;
+  --bg-rgb: 243, 246, 248;
+  --surface: #ffffff;
+  --surface-rgb: 255, 255, 255;
+  --surface-2: #f6f9fb;
+  --surface-3: #e7edf2;
+
+  --tint: 15, 30, 45;
+  --accent: #066b5b;
+  --accent-strong: #04584b;
+  --accent-soft: rgba(6, 107, 91, 0.1);
+  --accent-line: rgba(6, 107, 91, 0.34);
+  --on-accent: #ffffff;
+
+  --accent-2: #5b4bd5;
+  --accent-2-soft: rgba(91, 75, 213, 0.1);
+  --accent-2-line: rgba(91, 75, 213, 0.32);
+  --accent-2-text: #4a3bc2;
+
+  --text: #0f1b24;
+  --text-dim: #2b3b47;
+  --muted: #4d5d69;
+  --muted-2: #5f6e7a;
+
+  --border: rgba(15, 30, 45, 0.1);
+  --border-strong: rgba(15, 30, 45, 0.2);
+
+  --easy: #056b5a;
+  --medium: #8a5600;
+  --hard: #c23b2e;
+  --danger: #c23b2e;
+  --warn: #8a5600;
+
+  --shadow-card: 0 18px 40px -28px rgba(15, 30, 45, 0.28);
+  --shadow-glow: 0 10px 30px -12px rgba(6, 107, 91, 0.3);
+
+  --code-bg: #eef3f6;
+  --code-text: #173238;
+  --gutter-text: #7a8894;
+  --editor-bg: #282c34;
+  --editor-gutter: #8a96a2;
+  --avatar-bg: linear-gradient(140deg, #066b5b, #0a8a74);
+  --avatar-fg: #ffffff;
 }

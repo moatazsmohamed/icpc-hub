@@ -331,14 +331,19 @@ const server = http.createServer((req, res) => {
     return send(401, { error: 'unauthorized' });
   }
 
-  let body = '';
+  // بنجمّع الـ chunks كـ Buffers ونفك الترميز مرة واحدة في الآخر: فك الترميز
+  // لكل chunk لوحده بيبوّظ الحروف العربية لو اتقسمت على حدود الـ chunks.
+  const parts = [];
+  let received = 0;
   let tooLarge = false;
   req.on('data', (chunk) => {
-    body += chunk;
-    if (body.length > BODY_LIMIT) {
+    received += chunk.length;
+    if (received > BODY_LIMIT) {
       tooLarge = true;
       req.destroy();
+      return;
     }
+    parts.push(chunk);
   });
 
   req.on('end', async () => {
@@ -346,7 +351,7 @@ const server = http.createServer((req, res) => {
 
     let job;
     try {
-      job = JSON.parse(body);
+      job = JSON.parse(Buffer.concat(parts).toString('utf8'));
     } catch {
       return send(400, { error: 'JSON غير صالح' });
     }

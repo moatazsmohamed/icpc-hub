@@ -2,6 +2,9 @@ import { useRef, useState } from 'react';
 import { IconBell, IconMenu } from './Icons';
 import MobileNav from './MobileNav';
 import { useDataSource } from '../lib/mode.js';
+import { useT } from '../i18n/index.js';
+import LanguageSwitch from './LanguageSwitch';
+import ThemeSwitch from './ThemeSwitch';
 
 /**
  * الشريط العلوي: بيقول للمستخدم بياناته جاية منين — API حقيقي ولا وضع ديمو.
@@ -11,6 +14,7 @@ import { useDataSource } from '../lib/mode.js';
 export default function Topbar({ title, crumb }) {
   const source = useDataSource();
   const demo = source === 'demo';
+  const t = useT();
   const [navOpen, setNavOpen] = useState(false);
   const menuRef = useRef(null);
 
@@ -21,9 +25,9 @@ export default function Topbar({ title, crumb }) {
           <div className="topbar__crumbs">
             <span>ICPC Hub</span>
             <span>/</span>
-            <span style={{ color: 'var(--muted)' }}>{crumb || title}</span>
+            <span style={{ color: 'var(--muted)' }}>{crumb ? t(crumb) : t(title)}</span>
           </div>
-          <div className="topbar__title">{title}</div>
+          <div className="topbar__title">{t(title)}</div>
         </div>
 
         <div className="topbar__actions">
@@ -31,7 +35,7 @@ export default function Topbar({ title, crumb }) {
             ref={menuRef}
             className="topbar__menu btn btn--ghost btn--sm"
             type="button"
-            aria-label="فتح قائمة التنقل"
+            aria-label={t('فتح قائمة التنقل')}
             aria-expanded={navOpen}
             aria-controls="mobile-nav"
             aria-haspopup="dialog"
@@ -41,14 +45,16 @@ export default function Topbar({ title, crumb }) {
           </button>
           <span
             className={`badge ${demo ? 'badge--warn' : 'badge--muted'} topbar__source`}
-            title={demo ? 'وضع الديمو · بيانات تجريبية' : 'بيانات حقيقية · API'}
+            title={demo ? t('وضع الديمو · بيانات تجريبية') : t('بيانات حقيقية · API')}
           >
             <span className="topbar__source-full">
-              {demo ? 'وضع الديمو · بيانات تجريبية' : 'بيانات حقيقية · API'}
+              {demo ? t('وضع الديمو · بيانات تجريبية') : t('بيانات حقيقية · API')}
             </span>
-            <span className="topbar__source-short">{demo ? 'ديمو' : 'API'}</span>
+            <span className="topbar__source-short">{demo ? t('ديمو') : 'API'}</span>
           </span>
-          <button className="btn btn--ghost btn--sm" type="button" aria-label="التنبيهات">
+          <ThemeSwitch />
+          <LanguageSwitch />
+          <button className="btn btn--ghost btn--sm" type="button" aria-label={t('التنبيهات')}>
             <IconBell width={16} height={16} />
           </button>
         </div>

@@ -33,10 +33,10 @@
 ICPC Hub منصة واحدة، عربي RTL، فيها الرحلة كاملة على نفس البيانات: مسائل مصنّفة، تلميحات متدرجة بخصم واضح، تصحيح حقيقي على sandbox معزول، لوحة مدرب مبنية على نفس التسليمات، ومحاكاة مسابقة بتايمر ولوحة نتائج بنمط ICPC. التسليمة الواحدة بتغذي التدريب والترتيب وتقرير المدرب، بدل ما كل مرحلة تبدأ من الصفر.
 
 <div align="center">
-<img src="docs/screenshots/02-problems.png" alt="بنك المسائل" width="32%" />
-<img src="docs/screenshots/03-solve.png" alt="حل مسألة" width="32%" />
-<img src="docs/screenshots/05-contest.png" alt="المحاكاة الحية" width="32%" />
+<img src="docs/screenshots/03-solve.png" alt="حل مسألة في ICPC Hub" width="72%" />
 </div>
+
+صور لكل الصفحات في [`docs/screenshots/`](docs/screenshots).
 
 ## الوحدات الأربعة
 

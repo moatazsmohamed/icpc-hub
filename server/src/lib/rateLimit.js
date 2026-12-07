@@ -11,7 +11,7 @@
  * ده مكتوب صريح في docs/security.md تحت "حدود معروفة".
  */
 import rateLimit from 'express-rate-limit';
-import { config, isProd } from '../config.js';
+import { config } from '../config.js';
 import { tooMany } from './errors.js';
 import { log, securityEvent } from './logger.js';
 import { clientIp } from './sanitize.js';
@@ -213,11 +213,9 @@ export class EmailThrottle {
 
 export const loginThrottle = new LoginThrottle();
 export const loginEmailThrottle = new EmailThrottle();
-if (!isProd || true) {
-  // كل 10 دقايق نشيل المدخلات القديمة
-  const timer = setInterval(() => {
-    loginThrottle.sweep();
-    loginEmailThrottle.sweep();
-  }, 10 * 60 * 1000);
-  timer.unref?.();
-}
+// كل 10 دقايق نشيل المدخلات القديمة
+const sweepTimer = setInterval(() => {
+  loginThrottle.sweep();
+  loginEmailThrottle.sweep();
+}, 10 * 60 * 1000);
+sweepTimer.unref?.();

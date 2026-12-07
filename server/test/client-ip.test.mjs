@@ -45,11 +45,10 @@ test('req ناقص مايكسرش اللوج', () => {
 // ---------------------------------------------------------------------------
 test('تأخير تدريجي بعد الحد الناعم', () => {
   let now = 1_000_000;
-  const throttle = new EmailThrottle({ softLimit: 5, hardLimit: 100, maxDelayMs: 5000, now: () => now });
+  const throttle = new EmailThrottle({ softLimit: 5, maxDelayMs: 5000, now: () => now });
 
   for (let i = 0; i < 5; i += 1) throttle.fail('victim@icpc.test');
   const first = throttle.check('victim@icpc.test');
-  assert.equal(first.blocked, false);
   assert.equal(first.delayMs, 250);
 
   throttle.fail('victim@icpc.test');
@@ -64,28 +63,28 @@ test('تأخير تدريجي بعد الحد الناعم', () => {
   assert.ok(capped.delayMs <= 5000, `التأخير تعدى السقف: ${capped.delayMs}`);
 });
 
-test('قفل بعد الحد القاسي، وبيتصفّى مع الوقت', () => {
+test('ما فيش قفل على الإيميل: الضحية بتفضل تقدر تدخل بعد محاولات كتير', () => {
   let now = 1_000_000;
-  const throttle = new EmailThrottle({ softLimit: 5, hardLimit: 10, lockoutMs: 60_000, now: () => now });
-  for (let i = 0; i < 10; i += 1) throttle.fail('victim@icpc.test');
+  const throttle = new EmailThrottle({ softLimit: 5, maxDelayMs: 5000, windowMs: 60_000, now: () => now });
+  for (let i = 0; i < 100; i += 1) throttle.fail('victim@icpc.test');
 
-  const locked = throttle.check('victim@icpc.test');
-  assert.equal(locked.blocked, true);
-  assert.ok(locked.retryAfterMs > 0);
+  const after = throttle.check('victim@icpc.test');
+  assert.equal(after.blocked, undefined);
+  assert.ok(after.delayMs > 0 && after.delayMs <= 5000, `التأخير لازم يكون بين 0 و 5000: ${after.delayMs}`);
 
   now += 61_000;
-  assert.equal(throttle.check('victim@icpc.test').blocked, false);
+  assert.equal(throttle.check('victim@icpc.test').delayMs, 0);
 });
 
-test('كل إيميل ليه عدّاده — مهاجم على إيميل مش بيقفل إيميل تاني', () => {
-  const throttle = new EmailThrottle({ softLimit: 2, hardLimit: 4, now: () => 1_000_000 });
-  for (let i = 0; i < 4; i += 1) throttle.fail('victim@icpc.test');
-  assert.equal(throttle.check('victim@icpc.test').blocked, true);
-  assert.equal(throttle.check('someone-else@icpc.test').blocked, false);
+test('مهاجم على إيميل مش بيأثر على إيميل تاني', () => {
+  const throttle = new EmailThrottle({ softLimit: 2, now: () => 1_000_000 });
+  for (let i = 0; i < 40; i += 1) throttle.fail('victim@icpc.test');
+  assert.ok(throttle.check('victim@icpc.test').delayMs > 0);
+  assert.equal(throttle.check('someone-else@icpc.test').delayMs, 0);
 });
 
 test('الدخول الناجح بيصفّر عدّاد الإيميل', () => {
-  const throttle = new EmailThrottle({ softLimit: 2, hardLimit: 100, now: () => 1_000_000 });
+  const throttle = new EmailThrottle({ softLimit: 2, now: () => 1_000_000 });
   throttle.fail('victim@icpc.test');
   throttle.fail('victim@icpc.test');
   assert.ok(throttle.check('victim@icpc.test').delayMs > 0);
@@ -94,7 +93,7 @@ test('الدخول الناجح بيصفّر عدّاد الإيميل', () => {
 });
 
 test('الإيميل بيتقارن بحالة الأحرف', () => {
-  const throttle = new EmailThrottle({ softLimit: 1, hardLimit: 100, now: () => 1_000_000 });
+  const throttle = new EmailThrottle({ softLimit: 1, now: () => 1_000_000 });
   throttle.fail('Victim@ICPC.test');
   assert.ok(throttle.check('victim@icpc.test').delayMs > 0);
 });

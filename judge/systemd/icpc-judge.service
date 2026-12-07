@@ -1,0 +1,35 @@
+# خدمة الـ judge على الـ VPS.
+# التنصيب:
+#   sudo cp systemd/icpc-judge.service /etc/systemd/system/
+#   sudo systemctl daemon-reload && sudo systemctl enable --now icpc-judge
+[Unit]
+Description=ICPC Hub judge service (Docker sandbox)
+Documentation=https://github.com/moatazsmohamed/icpc-hub
+After=network-online.target docker.service
+Requires=docker.service
+
+[Service]
+Type=simple
+User=icpc-judge
+Group=icpc-judge
+WorkingDirectory=/opt/icpc-hub/judge
+EnvironmentFile=/etc/icpc-hub/judge.env
+ExecStart=/usr/bin/node /opt/icpc-hub/judge/server.mjs
+Restart=always
+RestartSec=3
+
+# تقليل مساحة الهجوم للخدمة نفسها (الحاويات ليها إعداداتها في server.mjs)
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+MemoryMax=1G
+
+[Install]
+WantedBy=multi-user.target

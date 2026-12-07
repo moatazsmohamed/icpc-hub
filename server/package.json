@@ -1,0 +1,27 @@
+{
+  "name": "icpc-hub-api",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "ICPC Hub — سيرفس الـ API (auth، تسليمات، تصحيح، كشف تشابه) للمرحلة 2 و 3",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "node --watch src/index.js",
+    "start": "node src/index.js",
+    "test": "node --env-file=test/env.test --test test/*.test.mjs",
+    "similarity:report": "node scripts/similarity-report.mjs",
+    "import:problems": "node scripts/import-problem-bank.mjs",
+    "pentest": "node scripts/pentest.mjs"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.47.10",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0",
+    "zod": "^4.6.7"
+  }
+}

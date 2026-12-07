@@ -1,0 +1,363 @@
+#!/usr/bin/env node
+/**
+ * اختبارات RLS — بتشتغل على Postgres محلي من غير أي مشروع Supabase.
+ *
+ *   npm install && npm test          (بيبدأ Postgres مؤقت لحاله)
+ *   DATABASE_URL=postgres://... npm test   (على قاعدة موجودة فاضية)
+ *
+ * اللي بيحصل: بنطبّق supabase-shim.sql (بديل محلي لـ auth/الأدوار)،
+ * بعدين الـ migrations بالترتيب، بعدين fixtures.sql، وبعد كده بنلعب دور
+ * مستخدمين مختلفين ونتأكد إن كل واحد شايف صفوفه بس.
+ */
+import EmbeddedPostgres from 'embedded-postgres';
+import { Client } from 'pg';
+import { readFileSync, readdirSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import path from 'node:path';
+import os from 'node:os';
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+const supabaseDir = path.resolve(here, '..');
+
+const U = {
+  admin: 'a0000000-0000-4000-8000-000000000001',
+  coach1: 'a0000000-0000-4000-8000-000000000002',
+  coach2: 'a0000000-0000-4000-8000-000000000003',
+  s1: 'a0000000-0000-4000-8000-000000000011',
+  s2: 'a0000000-0000-4000-8000-000000000012',
+  s3: 'a0000000-0000-4000-8000-000000000013',
+  s4: 'a0000000-0000-4000-8000-000000000014',
+};
+
+const results = [];
+function assert(cond, msg) {
+  if (!cond) throw new Error(msg);
+}
+async function check(name, fn) {
+  try {
+    await fn();
+    results.push({ ok: true, name });
+  } catch (err) {
+    results.push({ ok: false, name, error: err.message });
+  }
+}
+
+let client;
+let embedded;
+let stopDb = async () => {};
+
+async function main() {
+  const url = process.env.DATABASE_URL;
+  if (url) {
+    client = new Client({ connectionString: url });
+    await client.connect();
+  } else {
+    const dir = path.join(os.tmpdir(), `icpc-hub-pg-${Date.now()}`);
+    const port = 55000 + Math.floor(Math.random() * 1000);
+    embedded = new EmbeddedPostgres({
+      databaseDir: dir,
+      user: 'postgres',
+      password: 'postgres',
+      port,
+      persistent: false,
+      onLog: () => {},
+      onError: () => {},
+    });
+    await embedded.initialise();
+    await embedded.start();
+    await embedded.createDatabase('icpc_hub_test');
+    client = embedded.getPgClient();
+    await client.connect();
+    stopDb = async () => {
+      try { await embedded.stop(); } catch { /* ignore */ }
+    };
+  }
+
+  await client.query('set client_min_messages = warning');
+
+  // 1) الشيم + الميجريشنز + الفيكستشرز
+  await client.query(readFileSync(path.join(here, 'supabase-shim.sql'), 'utf8'));
+  const migrations = readdirSync(path.join(supabaseDir, 'migrations'))
+    .filter((f) => f.endsWith('.sql'))
+    .sort();
+  for (const file of migrations) {
+    await client.query(readFileSync(path.join(supabaseDir, 'migrations', file), 'utf8'));
+  }
+  await client.query(readFileSync(path.join(here, 'fixtures.sql'), 'utf8'));
+  console.log(`تم تطبيق ${migrations.length} ميجريشن + الفيكستشرز\n`);
+
+  // 2) أدوات اللعب بأدوار المستخدمين
+  async function as(userId, sql, params = []) {
+    await client.query('begin');
+    try {
+      if (userId === 'anon') {
+        await client.query('set local role anon');
+      } else {
+        await client.query('set local role authenticated');
+        await client.query("select set_config('request.jwt.claims', $1, true)", [
+          JSON.stringify({ sub: userId, role: 'authenticated' }),
+        ]);
+      }
+      return await client.query(sql, params);
+    } finally {
+      await client.query('rollback');
+    }
+  }
+
+  async function expectDenied(userId, sql, params = []) {
+    try {
+      await as(userId, sql, params);
+    } catch (err) {
+      if (err.code === '42501') return; // insufficient_privilege / RLS violation
+      throw new Error(`اترفض بكود غير متوقع ${err.code}: ${err.message}`);
+    }
+    throw new Error('الاستعلام عدّى وهو المفروض يترفض');
+  }
+
+  const count = async (userId, sql, params) => Number((await as(userId, sql, params)).rows[0].count);
+
+  // ===========================================================================
+  // users
+  // ===========================================================================
+  await check('anon مالوش وصول لأي جدول', async () => {
+    await expectDenied('anon', 'select count(*) from public.problems');
+  });
+
+  await check('الطالب يشوف نفسه + زميله في الفريق + مدربه بس', async () => {
+    const c = await count(U.s1, 'select count(*) from public.users');
+    assert(c === 3, `المتوقع 3 صفوف، طلع ${c}`);
+  });
+
+  await check('الطالب مايشوفش عضو فريق تاني', async () => {
+    const r = await as(U.s1, 'select id from public.users where id = $1', [U.s3]);
+    assert(r.rowCount === 0, 'شايف عضو من فريق تاني');
+  });
+
+  await check('المدرب يشوف أعضاء فريقه بس', async () => {
+    const c = await count(U.coach1, 'select count(*) from public.users');
+    assert(c === 3, `المتوقع 3 (هو + طالبين)، طلع ${c}`);
+  });
+
+  await check('الأدمن يشوف كل المستخدمين', async () => {
+    const c = await count(U.admin, 'select count(*) from public.users');
+    assert(c === 7, `المتوقع 7، طلع ${c}`);
+  });
+
+  await check('الطالب يعدّل اسمه', async () => {
+    const r = await as(U.s1, "update public.users set name = 'أحمد شريف محمد' where id = $1", [U.s1]);
+    assert(r.rowCount === 1, 'التعديل ما اشتغلش');
+  });
+
+  await check('الطالب مايعدّلش بروفايل حد تاني', async () => {
+    const r = await as(U.s1, "update public.users set name = 'هاكر' where id = $1", [U.s3]);
+    assert(r.rowCount === 0, 'عدّل بروفايل حد تاني');
+  });
+
+  await check('الطالب مايرقّيش نفسه أدمن (منع تصعيد الصلاحيات)', async () => {
+    await expectDenied(U.s1, "update public.users set role = 'admin' where id = $1", [U.s1]);
+  });
+
+  await check('الطالب مايعملش صف مستخدم بمعرّف حد تاني', async () => {
+    await expectDenied(U.s1,
+      "insert into public.users (id, handle, name) values ($1, 'fakeuser', 'مزور')", [U.s4]);
+  });
+
+  // ===========================================================================
+  // problems / tests / hints / solutions
+  // ===========================================================================
+  await check('الطالب يشوف المسائل المنشورة بس', async () => {
+    const c = await count(U.s1, 'select count(*) from public.problems');
+    assert(c === 1, `المتوقع مسألة منشورة واحدة، طلع ${c}`);
+  });
+
+  await check('التستات المخفية مش بتظهر للطالب', async () => {
+    const r = await as(U.s1, 'select ordinal, is_sample from public.problem_tests order by ordinal');
+    assert(r.rowCount === 1, `المتوقع تست عينة واحد، طلع ${r.rowCount}`);
+    assert(r.rows.every((x) => x.is_sample === true), 'فيه تست مخفي ظاهر');
+  });
+
+  await check('التستات المخفية مش بتظهر للمدرب كمان', async () => {
+    const r = await as(U.coach1, 'select count(*) from public.problem_tests where not is_sample');
+    assert(Number(r.rows[0].count) === 0, 'المدرب شايف تستات مخفية');
+  });
+
+  await check('الأدمن يشوف كل التستات', async () => {
+    const c = await count(U.admin, 'select count(*) from public.problem_tests');
+    assert(c === 4, `المتوقع 4، طلع ${c}`);
+  });
+
+  await check('الحل المرجعي غير المنشور مايظهرش', async () => {
+    const c = await count(U.s1, 'select count(*) from public.problem_solutions');
+    assert(c === 0, `المتوقع 0، طلع ${c}`);
+  });
+
+  await check('الطالب مايعملش مسألة جديدة', async () => {
+    await expectDenied(U.s1,
+      `insert into public.problems (slug, title, topic, difficulty, statement_ar, is_published)
+       values ('hack-attempt', 'مسألة مزيفة', 'DP', 'Easy', 'مسألة مزيفة مش المفروض تتنشر', true)`);
+  });
+
+  await check('الأدمن يعمل مسألة', async () => {
+    const r = await as(U.admin,
+      `insert into public.problems (slug, title, topic, difficulty, statement_ar, is_published)
+       values ('admin-made', 'مسألة من الأدمن', 'DP', 'Easy', 'مسألة جديدة اتعملت من حساب الأدمن.', true)`);
+    assert(r.rowCount === 1, 'الأدمن مش قادر يعمل مسألة');
+  });
+
+  // ===========================================================================
+  // submissions
+  // ===========================================================================
+  await check('الطالب يشوف تسليماته بس', async () => {
+    const c = await count(U.s1, 'select count(*) from public.submissions');
+    assert(c === 1, `المتوقع 1، طلع ${c}`);
+  });
+
+  await check('المدرب يشوف تسليمات أعضاء فريقه', async () => {
+    const c = await count(U.coach1, 'select count(*) from public.submissions');
+    assert(c === 2, `المتوقع 2، طلع ${c}`);
+  });
+
+  await check('المدرب مايشوفش تسليمات فريق تاني', async () => {
+    const r = await as(U.coach1, 'select id from public.submissions where id = $1',
+      ['e0000000-0000-4000-8000-000000000003']);
+    assert(r.rowCount === 0, 'شايف تسليم فريق تاني');
+  });
+
+  await check('الطالب مايعملش تسليم مباشرة من العميل', async () => {
+    await expectDenied(U.s1,
+      `insert into public.submissions (user_id, problem_id, language, code, verdict)
+       values ($1, 'b0000000-0000-4000-8000-000000000001', 'cpp', 'int main(){}', 'accepted')`, [U.s1]);
+  });
+
+  await check('الطالب مايعدّلش نتيجة تسليمه (verdict)', async () => {
+    // الجدول ممنوح له SELECT بس، فالـ UPDATE بيترفض على مستوى الصلاحية نفسها
+    await expectDenied(U.s1, "update public.submissions set verdict = 'accepted' where id = $1",
+      ['e0000000-0000-4000-8000-000000000002']);
+  });
+
+  // ===========================================================================
+  // teams
+  // ===========================================================================
+  await check('الطالب يشوف فريقه بس', async () => {
+    const c = await count(U.s1, 'select count(*) from public.teams');
+    assert(c === 1, `المتوقع 1، طلع ${c}`);
+  });
+
+  await check('الطالب من غير فريق مايشوفش فرق', async () => {
+    const c = await count(U.s4, 'select count(*) from public.teams');
+    assert(c === 0, `المتوقع 0، طلع ${c}`);
+  });
+
+  await check('الطالب يشوف أعضاء فريقه بس', async () => {
+    const c = await count(U.s1, 'select count(*) from public.team_members');
+    assert(c === 2, `المتوقع 2، طلع ${c}`);
+  });
+
+  await check('الطالب مايضيفش عضو في فريق من غير صلاحية', async () => {
+    await expectDenied(U.s1,
+      `insert into public.team_members (team_id, user_id) values ($1, $2)`,
+      ['c0000000-0000-4000-8000-000000000001', U.s3]);
+  });
+
+  await check('المدرب يضيف عضو لفريقه', async () => {
+    const r = await as(U.coach1,
+      'insert into public.team_members (team_id, user_id) values ($1, $2)',
+      ['c0000000-0000-4000-8000-000000000001', U.s4]);
+    assert(r.rowCount === 1, 'المدرب مش قادر يضيف عضو');
+  });
+
+  await check('الطالب يقدر يخرج من الفريق بنفسه', async () => {
+    const r = await as(U.s2, 'delete from public.team_members where user_id = $1', [U.s2]);
+    assert(r.rowCount === 1, 'مش قادر يخرج من الفريق');
+  });
+
+  // ===========================================================================
+  // contests
+  // ===========================================================================
+  await check('المسابقات العامة بس هي اللي بتظهر', async () => {
+    const c = await count(U.s1, 'select count(*) from public.contests');
+    assert(c === 1, `المتوقع 1، طلع ${c}`);
+  });
+
+  await check('مسائل المسابقة العامة بتظهر', async () => {
+    const c = await count(U.s1, 'select count(*) from public.contest_problems');
+    assert(c === 1, `المتوقع 1، طلع ${c}`);
+  });
+
+  // ===========================================================================
+  // reviews
+  // ===========================================================================
+  await check('الطالب يشوف المراجعات على حله', async () => {
+    const c = await count(U.s1, 'select count(*) from public.reviews');
+    assert(c === 1, `المتوقع 1، طلع ${c}`);
+  });
+
+  await check('الزميل يراجع حل زميله', async () => {
+    const r = await as(U.s1,
+      `insert into public.reviews (submission_id, reviewer_id, comment, rating)
+       values ('e0000000-0000-4000-8000-000000000002', $1, 'مراجعة من زميل في نفس الفريق', 5)`, [U.s1]);
+    assert(r.rowCount === 1, 'المراجعة ما اشتغلتش');
+  });
+
+  await check('ممنوع تراجع حل نفسك', async () => {
+    await expectDenied(U.s1,
+      `insert into public.reviews (submission_id, reviewer_id, comment, rating)
+       values ('e0000000-0000-4000-8000-000000000001', $1, 'بقيّم نفسي', 5)`, [U.s1]);
+  });
+
+  await check('ممنوع تراجع حل حد مش في فريقك', async () => {
+    await expectDenied(U.s4,
+      `insert into public.reviews (submission_id, reviewer_id, comment, rating)
+       values ('e0000000-0000-4000-8000-000000000001', $1, 'مراجعة من برة الفريق', 1)`, [U.s4]);
+  });
+
+  await check('ممنوع تعمل مراجعة باسم حد تاني', async () => {
+    await expectDenied(U.s2,
+      `insert into public.reviews (submission_id, reviewer_id, comment, rating)
+       values ('e0000000-0000-4000-8000-000000000002', $1, 'مراجعة باسم حد تاني', 1)`, [U.s1]);
+  });
+
+  // ===========================================================================
+  // similarity + audit
+  // ===========================================================================
+  await check('الطالب مايشوفش تقارير التشابه', async () => {
+    const c = await count(U.s1, 'select count(*) from public.submission_similarity');
+    assert(c === 0, `المتوقع 0، طلع ${c}`);
+  });
+
+  await check('مدرب صاحب التسليم يشوف تقرير التشابه', async () => {
+    const c = await count(U.coach1, 'select count(*) from public.submission_similarity');
+    assert(c === 1, `المتوقع 1، طلع ${c}`);
+  });
+
+  await check('اللوج الأمني مقفول تمامًا على العميل', async () => {
+    await expectDenied(U.s1, 'select count(*) from public.audit_log');
+  });
+
+  await check('حتى الأدمن مايقراش اللوج من دور العميل (بيتقرأ بمفتاح السيرفر)', async () => {
+    await expectDenied(U.admin, 'select count(*) from public.audit_log');
+    // وبمفتاح السيرفر (service_role) بيتقرأ عادي:
+    const r = await client.query('select count(*) from public.audit_log');
+    assert(Number(r.rows[0].count) === 1, 'اللوج مش موجود للسيرفر');
+  });
+
+  // ===========================================================================
+  // التقرير
+  // ===========================================================================
+  const failed = results.filter((r) => !r.ok);
+  for (const r of results) {
+    console.log(`${r.ok ? '✅' : '❌'} ${r.name}${r.ok ? '' : `\n     → ${r.error}`}`);
+  }
+  console.log(`\n${results.length - failed.length}/${results.length} اختبار عدّى`);
+  if (failed.length) process.exitCode = 1;
+}
+
+main()
+  .catch((err) => {
+    console.error('فشل التشغيل:', err);
+    process.exitCode = 1;
+  })
+  .finally(async () => {
+    try { await client?.end(); } catch { /* ignore */ }
+    await stopDb();
+  });

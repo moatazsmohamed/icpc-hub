@@ -1,0 +1,172 @@
+/**
+ * التسليمات — أخطر مسار في الـ API.
+ *
+ * الترتيب هنا مقصود:
+ *   1) تسجيل دخول (requireAuth)     ← مفيش تسليم مجهول
+ *   2) حد المعدل (10/دقيقة)         ← قبل أي شغل على الداتابيز
+ *   3) فاليديشن للحقول              ← حجم الكود واللغة والـ UUIDs
+ *   4) التأكد إن المسألة منشورة وإن المسابقة شغالة
+ *   5) تسجيل الصف بحالة pending     ← الـ verdict بيتحدد في السيرفر بس
+ *   6) الطابور بيصحح في الخلفية
+ *
+ * العميل عمره ما بيبعت verdict ولا points ولا tests. أي حقل زيادة في الـ body
+ * بيتشال في الفاليديشن (zod strict في parse) — مفيش تمرير أعمدة من العميل.
+ */
+import { Router } from 'express';
+import { supabaseAdmin } from '../lib/supabase.js';
+import { parse, paginationSchema, submissionSchema } from '../lib/validate.js';
+import { conflict, notFound, tooMany } from '../lib/errors.js';
+import { requireAuth, isAdmin } from '../lib/auth.js';
+import { submissionLimiter } from '../lib/rateLimit.js';
+import { clientIp } from '../lib/sanitize.js';
+import { log, securityEvent } from '../lib/logger.js';
+import { enqueueSubmission } from '../judge/worker.js';
+
+export const submissionsRouter = Router();
+
+async function canViewSubmission(user, submission) {
+  if (submission.user_id === user.id) return true;
+  if (isAdmin(user)) return true;
+  // مدرب؟ نتأكد إن صاحب التسليم عضو في فريق بيدرّبه
+  const { data } = await supabaseAdmin
+    .from('teams')
+    .select('id, team_members!inner(user_id)')
+    .eq('coach_id', user.id)
+    .eq('team_members.user_id', submission.user_id)
+    .limit(1);
+  return Array.isArray(data) && data.length > 0;
+}
+
+submissionsRouter.post('/', requireAuth, submissionLimiter, async (req, res, next) => {
+  try {
+    const body = parse(submissionSchema, req.body);
+    const ip = clientIp(req);
+
+    const { data: problem, error: problemError } = await supabaseAdmin
+      .from('problems')
+      .select('id, points, is_published')
+      .eq('id', body.problem_id)
+      .maybeSingle();
+    if (problemError) throw problemError;
+    if (!problem || !problem.is_published) throw notFound('المسألة مش موجودة');
+
+    if (body.contest_id) {
+      const { data: contest } = await supabaseAdmin
+        .from('contests')
+        .select('id, start_time, end_time')
+        .eq('id', body.contest_id)
+        .maybeSingle();
+      if (!contest) throw notFound('المسابقة مش موجودة');
+
+      const now = Date.now();
+      if (now < new Date(contest.start_time).getTime()) throw conflict('المسابقة لسه مابدأتش');
+      if (now > new Date(contest.end_time).getTime()) throw conflict('المسابقة خلصت');
+
+      const { data: link } = await supabaseAdmin
+        .from('contest_problems')
+        .select('problem_id')
+        .eq('contest_id', body.contest_id)
+        .eq('problem_id', body.problem_id)
+        .maybeSingle();
+      if (!link) throw notFound('المسألة مش ضمن المسابقة دي');
+    }
+
+    const { data: inserted, error: insertError } = await supabaseAdmin
+      .from('submissions')
+      .insert({
+        user_id: req.user.id,
+        problem_id: body.problem_id,
+        contest_id: body.contest_id ?? null,
+        language: body.language,
+        code: body.code,
+        verdict: 'pending',
+        client_ip: ip,
+      })
+      .select('id, created_at')
+      .single();
+    if (insertError) throw insertError;
+
+    await supabaseAdmin.from('audit_log').insert({
+      user_id: req.user.id,
+      action: 'submission.created',
+      target: inserted.id,
+      client_ip: ip,
+      meta: {
+        problem_id: body.problem_id,
+        contest_id: body.contest_id ?? null,
+        language: body.language,
+        code_bytes: Buffer.byteLength(body.code, 'utf8'),
+      },
+    });
+
+    log.info('submission.created', {
+      submission_id: inserted.id,
+      user_id: req.user.id,
+      problem_id: body.problem_id,
+      language: body.language,
+    });
+
+    try {
+      enqueueSubmission(inserted.id);
+    } catch {
+      // الطابور مليان: الصف اتعمل، بس التصحيح هيتأخر — نرجّع 429 واضح
+      await securityEvent('judge.queue_full', { submission_id: inserted.id });
+      throw tooMany('الطابور مليان دلوقتي، جرّب تاني بعد شوية');
+    }
+
+    res.status(202).json({
+      id: inserted.id,
+      verdict: 'pending',
+      created_at: inserted.created_at,
+      message: 'التسليم اتسجل وجاري التصحيح',
+    });
+  } catch (err) {
+    next(err);
+  }
+});
+
+submissionsRouter.get('/mine', requireAuth, async (req, res, next) => {
+  try {
+    const { limit, offset } = parse(paginationSchema, req.query);
+    const { data, error, count } = await supabaseAdmin
+      .from('submissions')
+      .select('id, problem_id, contest_id, language, verdict, points, runtime_ms, tests_passed, tests_total, created_at', {
+        count: 'exact',
+      })
+      .eq('user_id', req.user.id)
+      .order('created_at', { ascending: false })
+      .range(offset, offset + limit - 1);
+    if (error) throw error;
+    res.json({ items: data ?? [], total: count ?? 0, limit, offset });
+  } catch (err) {
+    next(err);
+  }
+});
+
+submissionsRouter.get('/:id', requireAuth, async (req, res, next) => {
+  try {
+    // ملاحظة IDOR: بنجيب الصف بالـ id وبعدين بنفحص الصلاحية — مفيش أي
+    // اعتماد على إن المستخدم "مش هيعرف" الـ id. والـ id نفسه uuid عشوائي.
+    const { data: submission, error } = await supabaseAdmin
+      .from('submissions')
+      .select(
+        'id, user_id, problem_id, contest_id, language, code, verdict, points, runtime_ms, memory_kb, tests_passed, tests_total, compile_output, test_summary, judged_at, created_at',
+      )
+      .eq('id', req.params.id)
+      .maybeSingle();
+    if (error) throw error;
+    if (!submission) throw notFound('التسليم مش موجود');
+
+    if (!(await canViewSubmission(req.user, submission))) {
+      await securityEvent('submission.idor_attempt', {
+        user_id: req.user.id,
+        submission_id: req.params.id,
+      });
+      throw notFound('التسليم مش موجود'); // 404 مش 403: مانعرفش حد بوجود الـ id
+    }
+
+    res.json(submission);
+  } catch (err) {
+    next(err);
+  }
+});

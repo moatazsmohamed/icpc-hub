@@ -1,0 +1,13 @@
+{
+  "name": "icpc-hub-db-tests",
+  "private": true,
+  "type": "module",
+  "description": "اختبارات الـ migrations و RLS على Postgres محلي (بدون مشروع Supabase)",
+  "scripts": {
+    "test": "node rls.test.mjs"
+  },
+  "devDependencies": {
+    "embedded-postgres": "19.0.0-beta.20",
+    "pg": "^8.13.1"
+  }
+}

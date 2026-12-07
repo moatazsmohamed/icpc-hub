@@ -1,0 +1,9 @@
+# صورة التصحيح للـ Python
+FROM python:3.12-slim
+
+COPY runner.py /judge/runner.py
+RUN chmod 0555 /judge/runner.py
+
+USER 65534:65534
+
+ENTRYPOINT ["python3", "-I", "/judge/runner.py"]

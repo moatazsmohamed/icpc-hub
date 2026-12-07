@@ -9,6 +9,20 @@
  *     في الترتيب — بيظهر للأدمن بس. بعد ما المسابقة تخلص، كله بيظهر.
  *   • الترتيب: عدد المسائل المحلولة تنازليًا، وبعدها العقوبة تصاعديًا.
  */
+/**
+ * آخر لحظة مسموح تظهر في الترتيب أو في الـ feed.
+ *
+ * الـ freeze: آخر `freeze_minutes` من المسابقة نتايجها مخفية عن غير الأدمن
+ * لحد ما المسابقة تخلص. الدالة دي هي المرجع الوحيد — الـ scoreboard والـ feed
+ * بيسألوها، عشان مايحصلش تعارض (الـ feed كان بيوري كل حاجة أثناء الـ freeze).
+ */
+export function freezeCutoff({ contest, isAdmin = false, now = new Date() }) {
+  const end = new Date(contest.end_time).getTime();
+  const freezeAt = end - (contest.freeze_minutes ?? 0) * 60 * 1000;
+  const contestEnded = new Date(now).getTime() >= end;
+  return isAdmin || contestEnded ? Number.POSITIVE_INFINITY : freezeAt;
+}
+
 export function computeScoreboard({
   contest,
   problems,
@@ -19,11 +33,7 @@ export function computeScoreboard({
   now = new Date(),
 }) {
   const start = new Date(contest.start_time).getTime();
-  const end = new Date(contest.end_time).getTime();
-  const freezeAt = end - (contest.freeze_minutes ?? 0) * 60 * 1000;
-  const nowMs = new Date(now).getTime();
-  const contestEnded = nowMs >= end;
-  const cutoff = isAdmin || contestEnded ? Number.POSITIVE_INFINITY : freezeAt;
+  const cutoff = freezeCutoff({ contest, isAdmin, now });
 
   const userTeam = new Map();
   for (const m of members) userTeam.set(m.user_id, m.team_id);

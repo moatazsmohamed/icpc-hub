@@ -6,8 +6,18 @@
 import { Router } from 'express';
 import { supabaseAdmin } from '../lib/supabase.js';
 import { parse, problemFilterSchema } from '../lib/validate.js';
-import { notFound } from '../lib/errors.js';
+import { conflict, notFound } from '../lib/errors.js';
 import { optionalAuth, requireAuth, isAdmin } from '../lib/auth.js';
+import { submissionLimiter } from '../lib/rateLimit.js';
+import { clientIp } from '../lib/sanitize.js';
+import { log } from '../lib/logger.js';
+import {
+  HINT_ACTION,
+  hintPenaltyPct,
+  loadOpenedLevel,
+  nextHintLevel,
+  openedHints,
+} from '../lib/hintAccess.js';
 
 export const problemsRouter = Router();
 
@@ -103,6 +113,11 @@ problemsRouter.get('/:slug', optionalAuth, async (req, res, next) => {
         .order('level'),
     ]);
 
+    // التلميحات: نص التلميح مايظهرش غير لو اتفتح فعلًا، والفتح مسجّل في
+    // السيرفر (audit_log). اللي بيتبعت للعميل = المفتوح بس + العدد الكلي.
+    const openedLevel = req.user ? await loadOpenedLevel(supabaseAdmin, { userId: req.user.id, problemId: problem.id }) : 0;
+    const visibleHints = openedHints(hints ?? [], openedLevel);
+
     // نسبة الحل من التسليمات الفعلية (مجاميع بس — مفيش أي بيانات تسليم)
     const [{ count: attempts }, { count: accepted }] = await Promise.all([
       supabaseAdmin.from('submissions').select('id', { count: 'exact', head: true }).eq('problem_id', problem.id),
@@ -119,7 +134,11 @@ problemsRouter.get('/:slug', optionalAuth, async (req, res, next) => {
       accepted: accepted ?? 0,
       acceptance_rate: attempts ? Math.round(((accepted ?? 0) / attempts) * 100) : null,
       samples: (samples ?? []).map((s) => ({ input: s.input, output: s.expected_output })),
-      hints: hints ?? [],
+      // المفتوح بس — ونصوص التلميحات المقفولة ما بتخرجش من السيرفر خالص.
+      hints: visibleHints,
+      hints_total: (hints ?? []).length,
+      hints_opened_level: openedLevel,
+      hints_penalty_pct: hintPenaltyPct(hints ?? [], openedLevel),
     });
   } catch (err) {
     next(err);
@@ -152,6 +171,61 @@ problemsRouter.get('/:slug/stats', async (req, res, next) => {
       attempts: total,
       accepted: accepted ?? 0,
       acceptance_rate: total ? Math.round(((accepted ?? 0) / total) * 100) : null,
+    });
+  } catch (err) {
+    next(err);
+  }
+});
+
+/**
+ * POST /api/problems/:slug/hints — فتح التلميح اللي بعده.
+ *
+ * السيرفر هو اللي بيحدد المستوى (مش العميل)، وبيسجّل الفتح في audit_log قبل
+ * ما يرجّع النص. عشان كده الخصم مايتخطاش: التسليم بيقرا من السجل ده.
+ */
+problemsRouter.post('/:slug/hints', requireAuth, submissionLimiter, async (req, res, next) => {
+  try {
+    const { data: problem, error } = await supabaseAdmin
+      .from('problems')
+      .select('id, slug, is_published')
+      .eq('slug', req.params.slug)
+      .maybeSingle();
+    if (error) throw error;
+    if (!problem || (!problem.is_published && !isAdmin(req.user))) throw notFound('المسألة مش موجودة');
+
+    const { data: hints, error: hintsError } = await supabaseAdmin
+      .from('problem_hints')
+      .select('level, title, text, penalty_pct')
+      .eq('problem_id', problem.id)
+      .order('level');
+    if (hintsError) throw hintsError;
+
+    const openedLevel = await loadOpenedLevel(supabaseAdmin, { userId: req.user.id, problemId: problem.id });
+    const level = nextHintLevel({ hints: hints ?? [], openedLevel });
+    if (level === null) throw conflict('كل التلميحات مفتوحة خلاص');
+
+    const hint = (hints ?? []).find((row) => Number(row.level) === level);
+    if (!hint) throw notFound('التلميح مش موجود');
+
+    const { error: logError } = await supabaseAdmin.from('audit_log').insert({
+      user_id: req.user.id,
+      action: HINT_ACTION,
+      target: problem.id,
+      client_ip: clientIp(req),
+      meta: { level, problem_id: problem.id, problem_slug: problem.slug },
+    });
+    if (logError) throw logError;
+
+    log.info('hint.opened', { user_id: req.user.id, problem_id: problem.id, level });
+
+    res.status(201).json({
+      level,
+      title: hint.title,
+      text: hint.text,
+      penalty_pct: hint.penalty_pct ?? 0,
+      opened_level: level,
+      hints_total: (hints ?? []).length,
+      penalty_total_pct: hintPenaltyPct(hints ?? [], level),
     });
   } catch (err) {
     next(err);

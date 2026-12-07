@@ -7,6 +7,7 @@ import DifficultyBadge from '../components/DifficultyBadge';
 import { starterCode } from '../data/mock';
 import {
   getProblem,
+  openHint,
   submitSolution,
   getSubmission,
   requestCodeReview,
@@ -60,7 +61,14 @@ export default function ProblemSolve() {
 
   const [language, setLanguage] = useState('cpp');
   const [codes, setCodes] = useState({ ...starterCode });
-  const [unlocked, setUnlocked] = useState(0);
+  // التلميحات: في وضع الـ API السيرفر بيبعت المفتوح بس، وكل فتح بيتسجل عنده.
+  // وضع الديمو لسه محلي (بيانات تجريبية من غير سيرفر).
+  const [openedHints, setOpenedHints] = useState([]);
+  const [hintTotal, setHintTotal] = useState(0);
+  const [hintPenalty, setHintPenalty] = useState(0);
+  const [openingHint, setOpeningHint] = useState(false);
+  const [hintError, setHintError] = useState(null);
+  const [demoUnlocked, setDemoUnlocked] = useState(0);
   const [verdict, setVerdict] = useState(null);
   const [judging, setJudging] = useState(false);
   const [submitError, setSubmitError] = useState(null);
@@ -75,15 +83,54 @@ export default function ProblemSolve() {
     setSubmitError(null);
     setReview(null);
     setReviewError(null);
-    setUnlocked(0);
+    setDemoUnlocked(0);
+    setHintError(null);
   }, [id]);
 
-  const hints = problem?.hints ?? [];
-  const usedHints = Math.min(unlocked, hints.length);
+  // مزامنة التلميحات مع المسألة اللي اتحملت (المفتوح بس في وضع الـ API)
+  useEffect(() => {
+    setOpenedHints(problem?.hints ?? []);
+    setHintTotal(problem?.hintsTotal ?? (problem?.hints ?? []).length);
+    setHintPenalty(problem?.hintPenaltyPct ?? 0);
+  }, [problem?.id]);
+
+  const isDemo = source === 'demo';
+  const hints = isDemo ? (problem?.hints ?? []) : openedHints;
+  const hintsTotal = isDemo ? (problem?.hints?.length ?? 0) : hintTotal;
+  const usedHints = isDemo ? Math.min(demoUnlocked, hints.length) : openedHints.length;
   const deduction = useMemo(
-    () => hints.slice(0, usedHints).reduce((sum, h) => sum + (h.penalty ?? 0), 0),
-    [hints, usedHints],
+    () =>
+      isDemo
+        ? hints.slice(0, usedHints).reduce((sum, h) => sum + (h.penalty ?? 0), 0)
+        : hintPenalty,
+    [isDemo, hints, usedHints, hintPenalty],
   );
+
+  // فتح التلميح اللي بعده: في وضع الـ API الطلب بيروح للسيرفر، وهو اللي
+  // بيحدد المستوى وبيسجّله — عشان كده الخصم مايتخطاش.
+  const openNextHint = async () => {
+    if (!problem) return;
+    if (isDemo) {
+      setDemoUnlocked((n) => Math.min(n + 1, hints.length));
+      return;
+    }
+    if (openingHint) return;
+    setOpeningHint(true);
+    setHintError(null);
+    try {
+      const hint = await openHint(problem.slug);
+      setOpenedHints((prev) => [
+        ...prev,
+        { level: hint.level, title: hint.title, text: hint.text, penalty: hint.penalty_pct ?? 0 },
+      ]);
+      setHintPenalty(hint.penalty_total_pct ?? 0);
+      setHintTotal(hint.hints_total ?? hintTotal);
+    } catch (err) {
+      setHintError(err?.message || t('مش قادر أفتح التلميح دلوقتي'));
+    } finally {
+      setOpeningHint(false);
+    }
+  };
   const effectivePoints = problem
     ? Math.max(0, Math.round((problem.points ?? 0) * (1 - Math.min(deduction, 100) / 100)))
     : 0;
@@ -105,11 +152,12 @@ export default function ProblemSolve() {
     }
 
     try {
+      // مفيش hint_level هنا: السيرفر بيقرا المستوى من سجل فتح التلميحات
+      // عنده، فأي رقم جاي من المتصفح ملوش لازمة (ومش مؤثر).
       const created = await submitSolution({
         problem_id: problem.id,
         language,
         code,
-        hint_level: usedHints,
       });
       const result = await pollUntil(() => getSubmission(created.id), {
         intervalMs: 1200,
@@ -468,48 +516,54 @@ export default function ProblemSolve() {
                 <div className="card__hint">{t('كل تلميح بيفتح خطوة تفكير، ومش بيوريك الحل')}</div>
               </div>
               <span className="badge badge--muted" style={{ marginInlineStart: 'auto' }}>
-                {t('{a} من {b}', { a: usedHints, b: hints.length })}
+                {t('{a} من {b}', { a: usedHints, b: hintsTotal })}
               </span>
             </div>
             <div className="card__body">
               <div className="hints">
-                {hints.length === 0 && <div className="hint__text">{t('المسألة دي مالهاش تلميحات مكتوبة.')}</div>}
-                {hints.map((h, i) => {
-                  const open = i < usedHints;
-                  return (
-                    <div key={`${h.level}-${h.title}`} className={`hint ${open ? 'hint--open' : 'hint--locked'}`}>
-                      <span className="hint__num">{open ? <IconCheck width={13} height={13} /> : h.level}</span>
-                      <div style={{ minWidth: 0 }}>
-                        <div className="hint__title">{open ? h.title : t('تلميح {n} — مقفول', { n: h.level })}</div>
-                        {open ? (
-                          <p className="hint__text">{h.text}</p>
-                        ) : (
-                          <p className="hint__text">
-                            {h.penalty > 0
-                              ? t('خصم {p}% من نقاط المسألة', { p: h.penalty })
-                              : t('بدون خصم من نقاط المسألة')}
-                          </p>
-                        )}
-                      </div>
-                      {!open && (
-                        <button
-                          className="btn btn--secondary btn--sm hint__action"
-                          type="button"
-                          onClick={() => setUnlocked(i + 1)}
-                        >
-                          <IconLock width={13} height={13} />
-                          {t('افتح')}
-                        </button>
-                      )}
+                {hintsTotal === 0 && <div className="hint__text">{t('المسألة دي مالهاش تلميحات مكتوبة.')}</div>}
+                {hints.slice(0, usedHints).map((h) => (
+                  <div key={`${h.level}-${h.title}`} className="hint hint--open">
+                    <span className="hint__num">
+                      <IconCheck width={13} height={13} />
+                    </span>
+                    <div style={{ minWidth: 0 }}>
+                      <div className="hint__title">{h.title}</div>
+                      <p className="hint__text">{h.text}</p>
                     </div>
-                  );
-                })}
+                  </div>
+                ))}
+                {usedHints < hintsTotal && (
+                  <div className="hint hint--locked">
+                    <span className="hint__num">{usedHints + 1}</span>
+                    <div style={{ minWidth: 0 }}>
+                      <div className="hint__title">{t('تلميح {n} — مقفول', { n: usedHints + 1 })}</div>
+                      <p className="hint__text">
+                        {t('بيفتح من السيرفر ويتسجل عنده، والخصم بيتطبق على نقاط التسليم.')}
+                      </p>
+                    </div>
+                    <button
+                      className="btn btn--secondary btn--sm hint__action"
+                      type="button"
+                      onClick={openNextHint}
+                      disabled={openingHint}
+                    >
+                      <IconLock width={13} height={13} />
+                      {openingHint ? t('بيفتح…') : t('افتح')}
+                    </button>
+                  </div>
+                )}
+                {hintError && (
+                  <div className="hint__text" style={{ color: 'var(--hard)' }}>
+                    {hintError}
+                  </div>
+                )}
               </div>
               <div className="hints__foot">
                 <IconSpark width={13} height={13} />
                 {source === 'demo'
                   ? t('وضع الديمو: التلميحات من البيانات التجريبية.')
-                  : t('التلميحات مؤلفة مع كل مسألة في جدول problem_hints — مفيش أي API مدفوع في المسار ده. الخصم بيتطبق على نقاط التسليم في السيرفر.')}
+                  : t('كل تلميح بيتفتح من السيرفر وبيتسجل هناك — الخصم بيتحسب على التسليم في السيرفر، مش من المتصفح.')}
               </div>
             </div>
           </div>

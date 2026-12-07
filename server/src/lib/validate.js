@@ -82,3 +82,66 @@ export function parse(schema, input) {
   }
   return result.data;
 }
+
+/* ============ لوحة الإدارة ============ */
+
+const isoDate = z.string().refine((v) => !Number.isNaN(Date.parse(v)), 'تاريخ غير صالح');
+
+/**
+ * تعديل مسألة من لوحة الإدارة.
+ * strictObject: أي حقل مش هنا (id، slug، created_by…) بيترفض بخطأ 400 بدل ما
+ * يتشال بصمت — عشان ما يبقاش فيه طريق لتغيير حاجة مش مقصودة.
+ */
+export const adminProblemPatchSchema = z.strictObject({
+  title: z.string().trim().min(3).max(200).optional(),
+  title_en: z.string().trim().max(200).nullable().optional(),
+  topic: z.string().trim().min(2).max(40).optional(),
+  difficulty: z.enum(['Easy', 'Medium', 'Hard']).optional(),
+  statement_ar: z.string().min(10).max(20000).optional(),
+  input_format: z.string().max(5000).nullable().optional(),
+  output_format: z.string().max(5000).nullable().optional(),
+  constraints: z.array(z.string().max(300)).max(40).optional(),
+  points: z.coerce.number().int().min(0).max(10000).optional(),
+  time_limit_ms: z.coerce.number().int().min(100).max(15000).optional(),
+  memory_limit_mb: z.coerce.number().int().min(16).max(1024).optional(),
+  is_published: z.boolean().optional(),
+  source: z.string().trim().max(200).nullable().optional(),
+  tags: z.array(z.string().max(40)).max(30).optional(),
+});
+
+const contestFields = {
+  slug: z.string().trim().regex(/^[a-z0-9-]{3,64}$/, 'الـ slug بحروف إنجليزي صغيرة وأرقام و - بس (3-64)'),
+  name: z.string().trim().min(3).max(200),
+  start_time: isoDate,
+  end_time: isoDate,
+  freeze_minutes: z.coerce.number().int().min(0).max(1440),
+  is_public: z.boolean(),
+};
+
+/** إنشاء مسابقة: كل الحقول مطلوبة ما عدا التجاهل الافتراضي للتجميد والخصوصية. */
+export const adminContestSchema = z
+  .strictObject({
+    ...contestFields,
+    freeze_minutes: contestFields.freeze_minutes.default(60),
+    is_public: contestFields.is_public.default(false),
+  })
+  .refine((v) => Date.parse(v.end_time) > Date.parse(v.start_time), {
+    message: 'وقت النهاية لازم يكون بعد وقت البداية',
+    path: ['end_time'],
+  });
+
+/** تعديل مسابقة: أي مجموعة من الحقول، والـ slug مش بيتغيّر. */
+export const adminContestPatchSchema = z
+  .strictObject({
+    name: contestFields.name.optional(),
+    start_time: contestFields.start_time.optional(),
+    end_time: contestFields.end_time.optional(),
+    freeze_minutes: contestFields.freeze_minutes.optional(),
+    is_public: contestFields.is_public.optional(),
+  })
+  .refine((v) => Object.keys(v).length > 0, { message: 'مفيش حاجة تتعدّل' });
+
+/** ربط مسائل بمسابقة، بترتيبها (أول مسألة A). */
+export const adminContestProblemsSchema = z.strictObject({
+  problem_ids: z.array(z.string().uuid()).max(100),
+});

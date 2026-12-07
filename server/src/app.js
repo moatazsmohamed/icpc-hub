@@ -20,6 +20,7 @@ import { reviewsRouter } from './routes/reviews.js';
 import { featuresRouter } from './routes/features.js';
 import { leaderboardRouter } from './routes/leaderboard.js';
 import { healthRouter } from './routes/health.js';
+import { adminRouter } from './routes/admin.js';
 
 export function createApp() {
   const app = express();
@@ -145,6 +146,8 @@ export function createApp() {
   app.use('/api/teams', teamsRouter);
   app.use('/api/reviews', reviewsRouter);
   app.use('/api/leaderboard', leaderboardRouter);
+  // لوحة الإدارة: كل مساراتها أدمن بس (الحماية جوه الراوتر نفسه).
+  app.use('/api/admin', adminRouter);
 
   app.get('/', (_req, res) => {
     res.json({

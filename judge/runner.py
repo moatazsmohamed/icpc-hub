@@ -37,8 +37,14 @@ PREVIEW_CHARS = 300
 MAX_TESTS = 60
 REPLY_VERSION = 1
 
-# الطفل بيتنفّذ بمستخدم تاني خالص (nobody). الـ runner نفسه root جوه الحاوية
-# عشان يقدر ينزل بالطفل قبل exec — راجع docs/security.md بند 1.
+# الطفل بيتنفّذ بنفس مستخدم الـ runner لأن الحاوية كلها بتشتغل أصلاً بمستخدم
+# غير root (65534) — مفيش صلاحية setuid جوه الحاوية خالص (--cap-drop ALL
+# ومفيش --cap-add). الحماية من تزوير الرد جاية من حاجتين تانيتين:
+#   1) PR_SET_DUMPABLE=0 على الـ runner → /proc/<runner> ملك root، فالطفل مش
+#      قادر يقرا الذاكرة ولا يكتب على fd/1 بتاعه.
+#   2) الرد موقّع HMAC بمفتاح في ذاكرة الـ runner بس؛ لو الطفل قتله، مفيش رد
+#      موقّع أصلاً والسيرفر بيرفض. (وده أسوأ حالة: التسليم يفشل، مش ينجح.)
+# راجع docs/security.md بند 1.
 SANDBOX_UID = 65534
 SANDBOX_GID = 65534
 
@@ -72,10 +78,8 @@ def limit_setter(cpu_seconds: int, mem_mb: int, use_as_limit: bool):
         if use_as_limit and mem_mb:
             limit = mem_mb * 1024 * 1024
             resource.setrlimit(resource.RLIMIT_AS, (limit, limit))
-        # آخر خطوة قبل exec: ننزل بمستخدم تاني. من اللحظة دي كود الطالب مش
-        # قادر يبعت إشارة للـ runner (kill محتاج نفس الـ uid) ولا يفتح
-        # /proc/<runner>/fd أو /proc/<runner>/mem (ده محتاج ptrace على نفس
-        # المستخدم). الـ runner بيشتغل root جوه الحاوية بس عشان يقدر يعمل ده.
+        # ننزل بالطفل لو إحنا root (سيناريو تشغيل قديم). في الحاوية الحالية
+        # الـ runner أصلًا 65534 فالسطور دي بتتخطى، والطفل بياخد نفس المستخدم.
         if os.geteuid() == 0:
             os.setgroups([])
             os.setgid(SANDBOX_GID)

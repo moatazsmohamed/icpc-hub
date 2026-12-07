@@ -250,12 +250,15 @@ export function problemFromApiDetail(p) {
       constraints: p.constraints?.length ? p.constraints : paragraphsOf(sections['القيود'] ?? ''),
       samples,
     },
+    // الـ API بيرجّع التلميحات المفتوحة بس (نصها)، مع العدد الكلي والخصم الحالي.
     hints: (p.hints ?? []).map((h) => ({
       level: h.level,
       title: h.title,
       text: h.text,
       penalty: h.penalty_pct ?? 0,
     })),
+    hintsTotal: p.hints_total ?? (p.hints ?? []).length,
+    hintPenaltyPct: p.hints_penalty_pct ?? 0,
   };
 }
 
@@ -289,6 +292,8 @@ export function problemFromMockDetail(idOrSlug) {
       text: h.text,
       penalty: penaltyFromCost(h.cost),
     })),
+    hintsTotal: (found.statement.hints ?? []).length,
+    hintPenaltyPct: 0,
   };
 }
 

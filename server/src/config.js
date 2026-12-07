@@ -58,6 +58,11 @@ const schema = z
     PISTON_ALLOW_HIDDEN_TESTS: bool(false),
     PISTON_URL: z.string().url().default('https://emkc.org/api/v2/piston'),
     PISTON_TIMEOUT_MS: z.coerce.number().int().min(1000).max(120000).default(20000),
+    // ميزانية استخدام Piston لما يتفتح: أقصى عدد نداءات في النافذة. بعدها
+    // النداء مايتعملش (التسليم بيرجع judge_error) — عشان عطل في الـ VPS ما
+    // يحوّلش كل التسليمات لخدمة عامة.
+    PISTON_MAX_CALLS: z.coerce.number().int().min(1).max(10000).default(30),
+    PISTON_WINDOW_MS: z.coerce.number().int().min(1000).max(24 * 60 * 60 * 1000).default(60 * 60 * 1000),
     // توكن قراءة تفاصيل /healthz (حالة الـ docker والطابور). الزائر بياخد {ok}.
     JUDGE_STATUS_TOKEN: z.string().min(16).optional().or(z.literal('')),
 

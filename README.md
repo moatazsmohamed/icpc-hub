@@ -85,7 +85,7 @@ npm test                  # 61/61
 ### محرك التصحيح على الـ VPS
 
 خطوة بخطوة في **`judge/README.md`** — من `ssh` لحد `smoke-test.sh`.
-بدون الـ VPS، الـ API بيصحح على Piston العام تلقائيًا.
+من غير الـ VPS، التصحيح بيرجع خطأ واضح: Piston مقفول افتراضيًا (`JUDGE_FALLBACK_TO_PISTON=0`)، ومفيش أي كود طالب بيطلع لخدمة برّه.
 
 ## الصفحات
 
@@ -104,7 +104,7 @@ npm test                  # 61/61
 - **الواجهة:** React 18 + Vite 5 + React Router 6 + CodeMirror 6، CSS خالص بمتغيرات هوية بصرية، خطوط مستضافة محليًا
 - **الباك إند:** Node 20 + Express 4 + helmet + express-rate-limit + zod
 - **قاعدة البيانات:** Supabase (Postgres + Auth)، RLS على كل جدول
-- **التصحيح:** Docker (عزل كامل) مع Piston كـ fallback
+- **التصحيح:** Docker (حاوية بمستخدم غير root، cap-drop ALL) — وPiston fallback مقفول افتراضيًا
 - **كشف التشابه:** بصمات k-gram (Winnowing) نصية + هيكلية، بدون أي خدمة خارجية
 
 ## الهوية البصرية

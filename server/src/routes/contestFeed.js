@@ -5,13 +5,18 @@
  * مفيش أي كود طالب ولا أي بيانات تست. الـ "أول حل" بيتحدد هنا من ترتيب
  * الوقت الفعلي (مش من أي حاجة جاية من العميل).
  *
+ * الـ freeze: الـ feed بيحترم نفس قاعدة الـ scoreboard بالظبط (آخر
+ * freeze_minutes نتايجها مخفية عن غير الأدمن). البناء كله في
+ * lib/contestFeed.js عشان يتختبر من غير شبكة.
+ *
  * راوتر منفصل عشان مسار /:slug/feed ما يتعارضش مع /:slug في contests.js.
  */
 import { Router } from 'express';
 import { supabaseAdmin } from '../lib/supabase.js';
 import { notFound } from '../lib/errors.js';
 import { requireAuth, isAdmin } from '../lib/auth.js';
-import { formatMinutes } from '../lib/scoreboard.js';
+import { canAccessContest } from '../lib/contestAccess.js';
+import { buildFeedItems } from '../lib/contestFeed.js';
 
 export const contestFeedRouter = Router();
 
@@ -19,11 +24,11 @@ contestFeedRouter.get('/:slug/feed', requireAuth, async (req, res, next) => {
   try {
     const { data: contest, error } = await supabaseAdmin
       .from('contests')
-      .select('id, slug, start_time, end_time, is_public')
+      .select('id, slug, start_time, end_time, freeze_minutes, is_public, created_by')
       .eq('slug', req.params.slug)
       .maybeSingle();
     if (error) throw error;
-    if (!contest || (!contest.is_public && !isAdmin(req.user))) throw notFound('المسابقة مش موجودة');
+    if (!(await canAccessContest(supabaseAdmin, req.user, contest))) throw notFound('المسابقة مش موجودة');
 
     const [{ data: links }, { data: submissions }, { data: teams }, { data: members }] = await Promise.all([
       supabaseAdmin.from('contest_problems').select('code, problem_id').eq('contest_id', contest.id),
@@ -38,35 +43,14 @@ contestFeedRouter.get('/:slug/feed', requireAuth, async (req, res, next) => {
       supabaseAdmin.from('team_members').select('team_id, user_id'),
     ]);
 
-    const codeOf = new Map((links ?? []).map((link) => [link.problem_id, link.code]));
-    const teamOfUser = new Map((members ?? []).map((m) => [m.user_id, m.team_id]));
-    const teamName = new Map((teams ?? []).map((t) => [t.id, t.name]));
-
-    const rows = submissions ?? [];
-
-    // أول قبول لكل مسألة = أول صف accepted في ترتيب الوقت (الأقدم)
-    const firstAccepted = new Map();
-    for (const row of [...rows].reverse()) {
-      if (row.verdict !== 'accepted') continue;
-      if (!firstAccepted.has(row.problem_id)) firstAccepted.set(row.problem_id, row.id);
-    }
-
-    const start = new Date(contest.start_time).getTime();
-    const items = rows
-      .filter((row) => row.verdict === 'accepted' || row.verdict === 'wrong_answer')
-      .slice(0, 20)
-      .map((row) => {
-        const minutes = Math.max(0, Math.round((new Date(row.created_at).getTime() - start) / 60000));
-        return {
-          team: teamName.get(teamOfUser.get(row.user_id)) ?? 'فريق',
-          code: codeOf.get(row.problem_id) ?? '?',
-          verdict: row.verdict,
-          minutes,
-          display: formatMinutes(minutes),
-          is_first: row.verdict === 'accepted' && firstAccepted.get(row.problem_id) === row.id,
-          at: row.created_at,
-        };
-      });
+    const { items } = buildFeedItems({
+      contest,
+      links: links ?? [],
+      submissions: submissions ?? [],
+      teams: teams ?? [],
+      members: members ?? [],
+      isAdmin: isAdmin(req.user),
+    });
 
     res.json({ items, frozen: !isAdmin(req.user) && new Date() < new Date(contest.end_time) });
   } catch (err) {

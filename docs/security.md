@@ -245,11 +245,26 @@ systemctl stop icpc-judge
 **إزاي تعيد التجربة:**
 
 ```bash
-cd server && npm test                      # 59 اختبار
+cd server && npm test                      # 121 اختبار
 cd supabase/tests && npm test              # 43 اختبار RLS
 cd supabase/tests && node poc-rls-escalation.mjs
 cd judge/poc && python3 poc-judge-forgery.py
 ```
+
+---
+
+## 14) بعد المراجعة التانية (Hyv، 8 ديسمبر 2026)
+
+مراجعة تانية على `main` لقيت 6 حاجات، وكلها اتصلحت في برانش واحد:
+
+| # | المشكلة | الإصلاح | الاختبار |
+| --- | --- | --- | --- |
+| 1 | كود الطالب بيتبعت لـ Piston لو الـ judge وقع (fallback) | الـ fallback مقفول افتراضيًا: `planBackends` ما بترجّعش `piston` غير بإعداد صريح، والخطأ بقى `judge_unavailable`؛ ولما يتفتح بيتسجل ويبقى بميزانية (`PISTON_MAX_CALLS` / `PISTON_WINDOW_MS`) | `server/test/judge-fallback.test.mjs` (بيثبت إن مفيش أي طلب خارجي افتراضيًا) |
+| 2 | حاوية الـ judge بتشتغل root ومحتاجة `SETUID`/`SETGID` | `--user 65534:65534`، شيل الـ `--cap-add`، و`USER` في الصور. الأعلام بقت في `judge/dockerArgs.mjs` | `server/test/judge-docker-args.test.mjs` — **محتاج تحقق على بيئة Docker** (بناء الصور + `smoke-test.sh`) |
+| 3 | أي مستخدم يشترك في مسابقة مش بتاعته أو يشوف بيانات فريق تانية | `lib/contestAccess.js`: المسابقة الخاصة لصاحبها/فريقه/الأدمن بس، والتسليم بيتفحص، والـ scoreboard بيعرض الفرق المشاركة بس | `server/test/contest-access.test.mjs` |
+| 4 | الـ feed بيوري النتايج أثناء الـ freeze | الـ feed والـ scoreboard بيسألوا نفس `freezeCutoff` | `server/test/contest-feed.test.mjs` |
+| 5 | خصم التلميحات بيتخطى (العميل بيبعت `hint_level`) | التلميحات بتتفتح واحدة واحدة من السيرفر (`POST /api/problems/:slug/hints`) وبتتسجل في `audit_log`، والتسليم بيقرا المستوى من السجل مش من الـ body | `server/test/hint-access.test.mjs` |
+| 6 | بيانات دخول ديمو مكتوبة في كود المتصفح | اتشالت من `Login.jsx`؛ وضع الديمو بقى زرار لوحده من غير أي بيانات اعتماد | فحص الـ bundle بعد `npm run build` (مفيش `demo1234` ولا الإيميل) |
 
 ---
 
@@ -261,7 +276,12 @@ cd judge/poc && python3 poc-judge-forgery.py
    المخفية مش بتعدي له إلا بمفتاح `PISTON_ALLOW_HIDDEN_TESTS=1` صريح. في وضع
    `JUDGE_BACKEND=piston` التسليمات اللي فيها تستات مخفية بتفشل بـ internal_error.
 3. **تأكيد إعدادات Docker على السيرفر الفعلي** لسه محتاج تشغيل `smoke-test.sh`
-   مرة واحدة على الـ VPS (الكود جاهز، التنفيذ على جهاز الهاكاثون).
+   مرة واحدة على الـ VPS (الكود جاهز، التنفيذ على جهاز الهاكاثون). الحاوية بقت
+   بمستخدم غير root — محتاج تأكيد إن الصور بتشتغل كده على Docker الحقيقي (الكود
+   والاختبارات جاهزة، التجربة نفسها على الـ VPS).
+4. **كود الطالب بيقدر يقتل الـ runner** (نفس المستخدم جوه الحاوية) — أسوأ حالة
+   تسليم فاشل بـ `internal_error`، مش نتيجة مزوّرة (التوقيع + `PR_SET_DUMPABLE`).
+   لو عايز فصل مستخدمين كامل، ده يحتاج `SETUID` تاني ويرجّع الحاوية لـ root.
 4. **حدود المعدل في الذاكرة** (زي البند 1) — نسخة واحدة بس.
 5. **الكومبايلر مش محدود بـ RLIMIT_AS** — قوالب C++ تقيلة تقدر تطلع
    `compilation_error` بدل ما تقتل الحاوية على الأغلب، لكن مش مضمونة 100%.

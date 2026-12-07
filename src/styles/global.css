@@ -1394,6 +1394,8 @@ button {
 
 .chart__col {
   flex: 1;
+  /* min-width:0 عشان عمود ما يفرضش عرض أكبر من المتاح (تسميات إنجليزي أطول) */
+  min-width: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1415,6 +1417,10 @@ button {
 }
 
 .chart__label {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   font-size: 10.5px;
   color: var(--muted-2);
   font-family: var(--font-en);
@@ -2120,10 +2126,23 @@ button {
   gap: 4px;
 }
 
-.mnav__foot {
+.mnav__prefs {
   margin-top: auto;
-  padding-top: 12px;
+  padding-top: 14px;
   border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mnav__prefs-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.mnav__foot {
+  padding-top: 10px;
 }
 
 @keyframes mnav-fade {
@@ -2211,6 +2230,10 @@ button {
   }
   .topbar__actions .topbar__menu {
     display: inline-flex;
+  }
+  /* الوضع واللغة بقوا جوه قائمة الموبايل — الشريط: لوجو + مسار + زر القائمة */
+  .topbar__switches {
+    display: none;
   }
   .page,
   .topbar {
@@ -2601,6 +2624,18 @@ button {
   .topbar__crumbs span {
     white-space: nowrap;
   }
+  /* مسافة جانبية واحدة (16px) في كل الصفحات على الموبايل */
+  .page,
+  .topbar {
+    padding-inline: 16px;
+  }
+  .landing {
+    padding-inline: 16px;
+  }
+  .auth {
+    padding-inline: 16px;
+  }
+
   /* الشريط على الموبايل: سطر واحد بس — اللوجو + مسار الصفحة.
      سطر العنوان تحت بيعيد نفس الاسم، فبيتشال بدل ما يتصادم مع الـ crumbs. */
   .topbar {

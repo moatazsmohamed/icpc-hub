@@ -5,6 +5,8 @@ import { NAV_LINKS, isNavActive } from '../lib/nav.js';
 import { NAV_ICONS } from './navIcons.js';
 import { IconClose, IconUser } from './Icons';
 import { useT } from '../i18n/index.js';
+import ThemeSwitch from './ThemeSwitch';
+import LanguageSwitch from './LanguageSwitch';
 
 /**
  * قائمة التنقّل على الموبايل (تحت 900px): نفس روابط السايدبار في درج.
@@ -129,6 +131,14 @@ export default function MobileNav({ open, onClose, triggerRef }) {
             );
           })}
         </nav>
+
+        <div className="mnav__prefs">
+          <span className="mnav__title">{t('العرض')}</span>
+          <div className="mnav__prefs-row">
+            <ThemeSwitch />
+            <LanguageSwitch />
+          </div>
+        </div>
 
         <div className="mnav__foot">
           <NavLink to="/login" className="nav-item" onClick={() => onCloseRef.current()}>

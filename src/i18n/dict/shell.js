@@ -1,6 +1,7 @@
 // الشريط العلوي والقائمة الجانبية والعناصر المشتركة
 export default {
   'فتح قائمة التنقل': 'Open navigation menu',
+  'العرض': 'Display',
   'التنقّل': 'Navigation',
   'قائمة التنقل': 'Navigation menu',
   'إغلاق القائمة': 'Close menu',

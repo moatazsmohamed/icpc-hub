@@ -55,8 +55,10 @@ export default function Topbar({ title, crumb }) {
             </span>
             <span className="topbar__source-short">{demo ? t('ديمو') : 'API'}</span>
           </span>
-          <ThemeSwitch />
-          <LanguageSwitch />
+          <div className="topbar__switches">
+            <ThemeSwitch />
+            <LanguageSwitch />
+          </div>
           <button
             className="btn btn--ghost btn--sm topbar__bell"
             type="button"

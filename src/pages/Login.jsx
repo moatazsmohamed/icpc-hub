@@ -31,7 +31,6 @@ export default function Login() {
   // الدور بيتختار قبل التسجيل، وبيظهر على وضع الدخول ووضع إنشاء الحساب.
   const [role, setRole] = useState('student');
   // مفيش أي بيانات دخول مكتوبة في الكود: كل اللي بيوصل للمتصفح بيتشاف.
-  // وضع الديمو ليه زرار لوحده (enterDemo) وبيشتغل على بيانات تجريبية محلية.
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [name, setName] = useState('');
@@ -85,11 +84,6 @@ export default function Login() {
     } finally {
       setBusy(false);
     }
-  };
-
-  const enterDemo = () => {
-    setDemoMode(true);
-    navigate('/problems');
   };
 
   return (
@@ -301,12 +295,6 @@ export default function Login() {
             <IconCheck width={16} height={16} />
           </button>
 
-          <div className="auth-divider">{t('أو')}</div>
-
-          <button className="btn btn--secondary btn--block" type="button" onClick={enterDemo}>
-            {t('دخول بوضع الديمو (بيانات تجريبية)')}
-          </button>
-
           {notice && (
             <div className="auth-note" role="status">
               <span style={{ color: 'var(--accent)' }}>●</span>
@@ -319,10 +307,6 @@ export default function Login() {
               <span style={{ color: 'var(--hard)' }}>●</span>
               <span>
                 {t(error)}
-                <br />
-                <span style={{ color: 'var(--muted-2)' }}>
-                  {t('لو الـ API مش شغال، استخدم «دخول بوضع الديمو» عشان تشوف المنصة بالبيانات التجريبية.')}
-                </span>
               </span>
             </div>
           )}
@@ -331,8 +315,8 @@ export default function Login() {
             <span style={{ color: 'var(--accent)' }}>●</span>
             <span>
               {API_CONFIGURED
-                ? t('تسجيل الدخول وإنشاء الحساب بيتبعتوا للـ API الحقيقي على {host}. مفيش أي مفتاح أو سر مخزّن في كود الواجهة، والتوكن بيتخزن في الجلسة بس. وضع الديمو بيشغّل نفس الصفحات ببيانات تجريبية لما الـ API مش متاح.', { host: API_HOST })
-                : t('تسجيل الدخول وإنشاء الحساب بيتبعتوا لسيرفر المنصة. مفيش أي مفتاح أو سر مخزّن في كود الواجهة، والتوكن بيتخزن في الجلسة بس. وضع الديمو بيشغّل نفس الصفحات ببيانات تجريبية لما السيرفر مش متاح.')}
+                ? t('تسجيل الدخول وإنشاء الحساب بيتبعتوا للـ API الحقيقي على {host}. مفيش أي مفتاح أو سر مخزّن في كود الواجهة، والتوكن بيتخزن في الجلسة بس.', { host: API_HOST })
+                : t('تسجيل الدخول وإنشاء الحساب بيتبعتوا لسيرفر المنصة. مفيش أي مفتاح أو سر مخزّن في كود الواجهة، والتوكن بيتخزن في الجلسة بس.')}
             </span>
           </div>
         </form>

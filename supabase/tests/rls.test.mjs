@@ -191,6 +191,26 @@ async function main() {
     assert(c === 0, `المتوقع 0، طلع ${c}`);
   });
 
+  await check('الحل المنشور مايتقريش قبل ما الطالب يحل المسألة', async () => {
+    // الأدمن بينشر الحل (ده بيحصل بعد المسابقة عادةً)
+    await client.query(
+      `update public.problem_solutions set is_published = true
+       where problem_id = 'b0000000-0000-4000-8000-000000000001'`,
+    );
+    // s2 عنده تسليم wrong_answer على نفس المسألة — لسه ماحلّهاش
+    const unsolved = await as(U.s2, 'select code from public.problem_solutions');
+    assert(unsolved.rowCount === 0, `الطالب اللي ماحلش شايف ${unsolved.rowCount} حل`);
+    // والمدرب كمان مالوش دعوة بالحل
+    const coach = await as(U.coach1, 'select code from public.problem_solutions');
+    assert(coach.rowCount === 0, 'المدرب شايف الحل');
+    // اللي حل المسألة (s1 عنده accepted) بيشوفه
+    const solved = await as(U.s1, 'select code from public.problem_solutions');
+    assert(solved.rowCount === 1, `اللي حل المسألة شايف ${solved.rowCount} حل، المتوقع 1`);
+    // والأدمن بيشوف كل حاجة
+    const admin = await as(U.admin, 'select code from public.problem_solutions');
+    assert(admin.rowCount >= 1, 'الأدمن مش شايف الحل');
+  });
+
   await check('الطالب مايعملش مسألة جديدة', async () => {
     await expectDenied(U.s1,
       `insert into public.problems (slug, title, topic, difficulty, statement_ar, is_published)
@@ -259,16 +279,54 @@ async function main() {
       ['c0000000-0000-4000-8000-000000000001', U.s3]);
   });
 
-  await check('المدرب يضيف عضو لفريقه', async () => {
-    const r = await as(U.coach1,
+  await check('المدرب مايضيفش مستخدم من غير دعوة (الانضمام من الـ API بس)', async () => {
+    // قبل الإصلاح: المدرب كان بيضيف أي user_id على طول، وبعدها coaches_user
+    // كانت بتفتح له تسليمات الضحية وبروفايلها وتقارير التشابه.
+    await expectDenied(U.coach1,
       'insert into public.team_members (team_id, user_id) values ($1, $2)',
       ['c0000000-0000-4000-8000-000000000001', U.s4]);
-    assert(r.rowCount === 1, 'المدرب مش قادر يضيف عضو');
   });
 
-  await check('الطالب يقدر يخرج من الفريق بنفسه', async () => {
-    const r = await as(U.s2, 'delete from public.team_members where user_id = $1', [U.s2]);
-    assert(r.rowCount === 1, 'مش قادر يخرج من الفريق');
+  await check('حتى الـ update على العضوية مرفوض من العميل', async () => {
+    await expectDenied(U.coach1,
+      "update public.team_members set role = 'captain' where team_id = $1",
+      ['c0000000-0000-4000-8000-000000000001']);
+  });
+
+  await check('الطالب مايخرجش من الفريق من العميل (الخروج من /api/teams/leave)', async () => {
+    await expectDenied(U.s2, 'delete from public.team_members where user_id = $1', [U.s2]);
+  });
+
+  await check('الطالب مايعملش فريق بنفسه كمدرب', async () => {
+    // أخطر مسار في التقرير: فريق باسمه coach_id = نفسه، وبعدها كل الكتابة
+    // اللي فوق كانت بتتفتح عليه.
+    await expectDenied(U.s1,
+      `insert into public.teams (name, coach_id) values ('pwn', $1)`, [U.s1]);
+  });
+
+  await check('المدرب يعمل فريق باسمه', async () => {
+    const r = await as(U.coach1,
+      `insert into public.teams (name, coach_id, invite_code) values ('Falcons B', $1, 'invite-falcons-b')`,
+      [U.coach1]);
+    assert(r.rowCount === 1, 'المدرب مش قادر يعمل فريق');
+  });
+
+  await check('حساب student محطوط coach_id مايفتحش تسليمات الفريق', async () => {
+    // إعداد قديم/بيانات بايظة: فريق مدربه طالب. حتى كده الدالة لازم ترفض.
+    await client.query(
+      `insert into public.teams (id, name, coach_id, invite_code)
+       values ('c0000000-0000-4000-8000-000000000003', 'Legacy Team', $1, 'invite-legacy')`,
+      [U.s4],
+    );
+    await client.query(
+      `insert into public.team_members (team_id, user_id) values ('c0000000-0000-4000-8000-000000000003', $1)`,
+      [U.s3],
+    );
+    const subs = await as(U.s4, 'select id, user_id from public.submissions');
+    assert(subs.rowCount === 1, `المتوقع تسليم s4 نفسه بس، طلع ${subs.rowCount}`);
+    assert(subs.rows.every((r) => r.user_id === U.s4), 'شايف تسليم حد تاني');
+    const people = await as(U.s4, 'select id from public.users');
+    assert(people.rows.every((r) => r.id === U.s4), 'شايف بروفايل حد تاني');
   });
 
   // ===========================================================================

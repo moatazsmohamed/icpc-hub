@@ -23,6 +23,24 @@ export async function judgeBackendStatus() {
   return healthCache;
 }
 
+export function hasHiddenTests(job) {
+  const tests = Array.isArray(job?.tests) ? job.tests : [];
+  return tests.some((t) => t.is_sample !== true);
+}
+
+/**
+ * Piston مسموح؟ شرطين:
+ *   1) الـ admin فعّله (JUDGE_BACKEND=piston أو JUDGE_FALLBACK_TO_PISTON=1)،
+ *   2) ومفيش تستات مخفية في الـ job — أو الـ admin فتح
+ *      PISTON_ALLOW_HIDDEN_TESTS صريح.
+ * السبب: Piston خدمة عامة (emkc.org)؛ أي حاجة بتوصلها مش تحت سيطرتنا،
+ * والتستات المخفية هي أسئلة المسابقة نفسها.
+ */
+export function pistonAllowedFor(job) {
+  if (hasHiddenTests(job) && !config.PISTON_ALLOW_HIDDEN_TESTS) return false;
+  return config.JUDGE_BACKEND === 'piston' || config.JUDGE_FALLBACK_TO_PISTON;
+}
+
 export async function judgeSubmission(job) {
   const order = [];
   if (config.JUDGE_BACKEND === 'docker') {
@@ -36,11 +54,21 @@ export async function judgeSubmission(job) {
     if (config.JUDGE_FALLBACK_TO_PISTON) order.push(health.ok ? 'piston' : 'docker');
   }
 
+  // التستات المخفية مش بتعدي لـ Piston مهما كانت الإعدادات (إلا بمفتاح
+  // PISTON_ALLOW_HIDDEN_TESTS الصريح).
+  const usable = order.filter((backend) => backend !== 'piston' || pistonAllowedFor(job));
+  if (!usable.length) {
+    const blocked = new Error('Piston مقفول على التستات المخفية — التصحيح على الـ VPS بس');
+    blocked.code = 'piston_blocked';
+    log.error('judge.piston_blocked', { tests: job.tests?.length ?? 0 });
+    throw blocked;
+  }
+
   let lastError;
-  for (const backend of order) {
+  for (const backend of usable) {
     try {
       const result = backend === 'docker' ? await runOnJudgeService(job) : await runOnPiston(job);
-      if (backend !== order[0]) log.warn('judge.fallback_used', { backend, first_choice: order[0] });
+      if (backend !== usable[0]) log.warn('judge.fallback_used', { backend, first_choice: usable[0] });
       return result;
     } catch (err) {
       lastError = err;

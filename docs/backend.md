@@ -32,9 +32,9 @@ curl localhost:8787/healthz
 
 | المسار | الطريقة | مين | بيعمل إيه |
 | --- | --- | --- | --- |
-| `/healthz` | GET | أي حد | حالة الداتابيز والـ judge والطابور |
+| `/healthz` | GET | أي حد | `{ok}` بس؛ تفاصيل الـ judge والطابور خلف `JUDGE_STATUS_TOKEN` |
 | `/api/features` | GET | أي حد | أعلام التشغيل (مراجعة الكود، محرك الـ judge، حدود التسليم) — مفيش أي سر |
-| `/api/auth/register` | POST | أي حد | تسجيل (طالب/مدرب) ويرجّع جلسة |
+| `/api/auth/register` | POST | أي حد | تسجيل `student` دايمًا + تأكيد إيميل؛ مفيش جلسة، ورد واحد لكل الحالات |
 | `/api/auth/login` | POST | أي حد | دخول + قفل بعد 5 محاولات فاشلة |
 | `/api/auth/refresh` | POST | أي حد | تجديد التوكن |
 | `/api/auth/logout` | POST | مسجّل | إلغاء الجلسة عند Supabase |
@@ -54,6 +54,7 @@ curl localhost:8787/healthz
 | `/api/teams/mine` | GET | مسجّل | فريقك (كعضو أو مدرب) + أرقام الأعضاء + إتقان المواضيع + نشاط 7 أيام + ترتيب الفريق |
 | `/api/teams/:id` | GET | عضو/مدرب/أدمن | نفس لوحة الفريق لفريق محدد |
 | `/api/teams/join` | POST | مسجّل | انضمام بكود الدعوة |
+| `/api/teams/leave` | POST | مسجّل | الخروج من الفريق (الكتابة على `team_members` من السيرفر بس) |
 | `/api/reviews` | GET/POST | مسجّل | مراجعات زملاء الفريق |
 | `/api/leaderboard` | GET | مسجّل | ترتيب الطلاب (مسائل مختلفة محلولة) + ترتيبك |
 

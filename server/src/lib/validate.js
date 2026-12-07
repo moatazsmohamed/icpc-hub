@@ -20,7 +20,8 @@ export const registerSchema = z.object({
     .refine((v) => !/[\s]/.test(v), 'الباسورد مينفعش فيه مسافات'),
   name: z.string().trim().min(1).max(80),
   handle: handle.optional(),
-  role: z.enum(['student', 'coach']).default('student'),
+  // مفيش role هنا عن قصد: الدور بيتحدد في السيرفر (student)، والأدمن هو اللي
+  // بيرقّي لـ coach. أي حقل role في الـ body بيتشال في الـ parse.
   university: z.string().trim().max(120).optional(),
 });
 

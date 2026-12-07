@@ -30,9 +30,20 @@ export function escapeHtml(value) {
     .replaceAll("'", '&#39;');
 }
 
-/** الـ IP اللي بيتسجل في اللوج — لو ورا proxy بناخد أول عنوان حقيقي. */
+/**
+ * الـ IP اللي بيتسجل في اللوج وبيتبني عليه كل حدود المعدل.
+ *
+ * بناخد req.ip بس — اللي Express بيحسبه من الإعداد trust proxy (عدد الهوبات
+ * أو قايمة الـ proxies الموثوقة في config.TRUST_PROXY).
+ *
+ * ليه مش بنقرا x-forwarded-for بإيدينا؟ لأن الهيدر ده أي عميل بيقدر يكتبه.
+ * قبل الإصلاح كان `forwarded.split(',')[0]` معناه: المهاجم بيبعت
+ * `X-Forwarded-For: 10.0.0.<رقم>` في كل محاولة، فكل محاولة بتتحسب من IP جديد،
+ * وقفل الدخول وحدود المعدل وسجل التحقيق (submissions.client_ip) كلهم بيتلغوا.
+ * Express بيرمي الهيدر ده لو الـ peer مش proxy موثوق، وده اللي بنعتمد عليه.
+ */
 export function clientIp(req) {
-  const forwarded = req.get('x-forwarded-for');
-  if (forwarded) return forwarded.split(',')[0].trim();
-  return req.ip;
+  const ip = req?.ip ?? req?.socket?.remoteAddress ?? '';
+  // ::ffff:1.2.3.4 → 1.2.3.4 (عشان نفس الجهاز مايتحسبش مرتين)
+  return String(ip).replace(/^::ffff:/, '');
 }

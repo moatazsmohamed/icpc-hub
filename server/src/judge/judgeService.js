@@ -48,7 +48,15 @@ export async function runOnJudgeService(job) {
   }
   if (!res.ok) {
     const text = await res.text().catch(() => '');
-    throw new Error(`judge service ${res.status}: ${text.slice(0, 200)}`);
+    const err = new Error(`judge service ${res.status}: ${text.slice(0, 200)}`);
+    // بنمرر كود الـ judge service (مثلًا judge_integrity) عشان الـ worker
+    // يسجّل حدث أمني بدل ما يعتبره عطل عادي.
+    try {
+      err.code = JSON.parse(text)?.code ?? `judge_http_${res.status}`;
+    } catch {
+      err.code = `judge_http_${res.status}`;
+    }
+    throw err;
   }
 
   const body = await res.json();

@@ -407,10 +407,10 @@ begin
   end if;
   v_name := left(v_name, 80);
 
-  v_role := case
-    when new.raw_user_meta_data ->> 'role' = 'coach' then 'coach'::public.user_role
-    else 'student'::public.user_role
-  end;
+  -- الدور من الميتاداتا كان بيسمح لأي حد عنده الـ anon key (وهو في الفرونت
+  -- إند) يعمل حساب "مدرب" بنداء signUp مباشر على Supabase. المدرب بقى
+  -- ترقية من الأدمن في الداتابيز بس.
+  v_role := 'student'::public.user_role;
 
   v_handle := lower(coalesce(new.raw_user_meta_data ->> 'handle', ''));
   if v_handle !~ '^[a-z0-9_]{3,32}$' then

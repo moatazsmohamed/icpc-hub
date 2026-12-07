@@ -8,6 +8,6 @@ RUN apt-get update \
 COPY runner.py /judge/runner.py
 RUN chmod 0555 /judge/runner.py
 
-USER 65534:65534
+# الـ runner بيشتغل root جوه الحاوية عشان ينزل بكود الطالب لـ nobody قبل exec.
 
 ENTRYPOINT ["python3", "-I", "/judge/runner.py"]

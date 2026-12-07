@@ -63,6 +63,9 @@ as $$
 $$;
 
 -- هل أنا مدرب فريق بيلعب فيه الشخص ده؟
+-- شرط الدور هنا مش زيادة: coaches_user هي اللي بتفتح قراءة تسليمات وبروفايل
+-- وتقارير تشابه أي حد. قبل الإصلاح أي طالب كان يعمل فريق بنفسه coach_id
+-- وتفضل الدالة ترجّع true، فيقرا كود كل المنافسين.
 create or replace function public.coaches_user(p_user uuid)
 returns boolean
 language sql
@@ -74,7 +77,26 @@ as $$
     select 1
     from public.teams t
     join public.team_members tm on tm.team_id = t.id
-    where t.coach_id = auth.uid() and tm.user_id = p_user
+    where t.coach_id = auth.uid()
+      and tm.user_id = p_user
+      and exists (
+        select 1 from public.users me
+        where me.id = auth.uid() and me.role in ('coach', 'admin')
+      )
+  );
+$$;
+
+-- هل أنا مدرب أو أدمن؟ (مش أي حساب بيقدر يبقى coach_id لفريق)
+create or replace function public.is_coach()
+returns boolean
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select exists (
+    select 1 from public.users u
+    where u.id = auth.uid() and u.role in ('coach', 'admin')
   );
 $$;
 
@@ -170,6 +192,7 @@ $$;
 
 -- الدوال دي بتنفّذ بصلاحية المالك، فمينفعش تبقى متاحة للعالم.
 revoke all on function public.is_admin() from public;
+revoke all on function public.is_coach() from public;
 revoke all on function public.my_team_ids() from public;
 revoke all on function public.shares_team_with(uuid) from public;
 revoke all on function public.coaches_user(uuid) from public;
@@ -181,6 +204,7 @@ revoke all on function public.owns_submission(uuid) from public;
 revoke all on function public.can_review(uuid) from public;
 
 grant execute on function public.is_admin() to authenticated;
+grant execute on function public.is_coach() to authenticated;
 grant execute on function public.my_team_ids() to authenticated;
 grant execute on function public.shares_team_with(uuid) to authenticated;
 grant execute on function public.coaches_user(uuid) to authenticated;
@@ -242,8 +266,9 @@ grant insert, update, delete on public.problem_solutions to authenticated;
 -- الفرق
 grant select on public.teams to authenticated;
 grant insert, update, delete on public.teams to authenticated;
+-- العضوية: قراءة بس. كل الكتابة من الـ API بمفتاح service_role
+-- (/api/teams/join و /api/teams/leave). شوف بند 6 تحت.
 grant select on public.team_members to authenticated;
-grant insert, update, delete on public.team_members to authenticated;
 
 -- المسابقات
 grant select on public.contests         to authenticated;
@@ -334,16 +359,21 @@ create policy problem_hints_admin_write
   using (public.is_admin())
   with check (public.is_admin());
 
--- الحل المرجعي مايظهرش غير لما يتنشر (بعد ما الطالب يحل أو المسابقة تخلص)
-create policy problem_solutions_select_published
+-- الحل المرجعي مايظهرش غير لما الطالب يحل المسألة بنفسه (أو أدمن).
+-- قبل الإصلاح: أي طالب مسجّل كان يقرا الحل بـ REST مباشرة على Supabase
+-- (?select=code from problem_solutions) من غير ما يحل حاجة، والـ API كان
+-- بيمنع ده — يعني الحماية كانت في مكان واحد بس.
+create policy problem_solutions_select_solved
   on public.problem_solutions for select to authenticated
   using (
     public.is_admin()
     or (
       is_published
       and exists (
-        select 1 from public.problems p
-        where p.id = problem_solutions.problem_id and p.is_published
+        select 1 from public.submissions s
+        where s.problem_id = problem_solutions.problem_id
+          and s.user_id = auth.uid()
+          and s.verdict = 'accepted'
       )
     )
   );
@@ -365,9 +395,11 @@ create policy teams_select_mine
   );
 
 -- المدرب بيكوّن فريق باسمه. مينفعش يعمل فريق ويسجّل حد تاني مدرب عليه.
+-- وشرط الدور: أي طالب كان بيعمل فريق بنفسه coach_id، وبعدها coaches_user
+-- بتفتح له تسليمات وبروفايلات وتقارير تشابه أي حد يضيفه للفريق.
 create policy teams_insert_own
   on public.teams for insert to authenticated
-  with check (coach_id = auth.uid());
+  with check (coach_id = auth.uid() and public.is_coach());
 
 create policy teams_update_own
   on public.teams for update to authenticated
@@ -387,21 +419,13 @@ create policy team_members_select_my_team
     or public.is_admin()
   );
 
--- الانضمام الذاتي بكود الدعوة بيتم من الـ API بمفتاح السيرفر (بعد التحقق من
--- الكود)، فمفيش policy بتسمح للمستخدم يضيف نفسه لفريق من غير كود.
-create policy team_members_insert_by_coach
-  on public.team_members for insert to authenticated
-  with check (public.is_team_coach(team_id) or public.is_admin());
-
-create policy team_members_update_by_coach
-  on public.team_members for update to authenticated
-  using (public.is_team_coach(team_id) or public.is_admin())
-  with check (public.is_team_coach(team_id) or public.is_admin());
-
--- العضو يقدر يخرج من الفريق بنفسه، والمدرب يقدر يشيله
-create policy team_members_delete_self_or_coach
-  on public.team_members for delete to authenticated
-  using (user_id = auth.uid() or public.is_team_coach(team_id) or public.is_admin());
+-- مفيش أي policy كتابة على team_members للعميل، والصلاحية نفسها مسحوبة
+-- (revoke insert/update/delete فوق). السبب: أي policy هنا لازم تسمح لـ
+-- "مين" يضيف "مين"، وأي شرط على user_id اللي بيتضاف كان بيسمح للمدرب يضيف
+-- أي حد من غير موافقته — وده اللي كان بيفتح قراءة تسليماته.
+-- الانضمام والخروج من الـ API بمفتاح service_role:
+--   POST /api/teams/join   (كود الدعوة)
+--   POST /api/teams/leave  (المستخدم يشيل نفسه)
 
 -- -----------------------------------------------------------------------------
 -- 7) contests / contest_problems

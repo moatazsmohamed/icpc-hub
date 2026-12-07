@@ -18,6 +18,9 @@ runner.py — اللي بيشتغل جوه الـ container المعزول.
     السطور ما يوقّعش الـ runner.
 """
 
+import base64
+import hashlib
+import hmac
 import json
 import os
 import resource
@@ -27,10 +30,17 @@ import subprocess
 import sys
 import time
 
-WORK = "/tmp/judge"
+WORK = "/tmp/judge"          # ملفات المصدر — ملك الـ runner (root)، الطفل بيقرا بس
+BUILD = "/tmp/build"          # مخرجات الكومبايلر — الطفل محتاج يكتب فيها
 MAX_OUTPUT_BYTES = 8 * 1024 * 1024
 PREVIEW_CHARS = 300
 MAX_TESTS = 60
+REPLY_VERSION = 1
+
+# الطفل بيتنفّذ بمستخدم تاني خالص (nobody). الـ runner نفسه root جوه الحاوية
+# عشان يقدر ينزل بالطفل قبل exec — راجع docs/security.md بند 1.
+SANDBOX_UID = 65534
+SANDBOX_GID = 65534
 
 # علامات إن العملية ماتت بسبب الذاكرة (مش كل لغة بتموت بنفس الإشارة)
 MEMORY_MARKERS = (
@@ -62,8 +72,53 @@ def limit_setter(cpu_seconds: int, mem_mb: int, use_as_limit: bool):
         if use_as_limit and mem_mb:
             limit = mem_mb * 1024 * 1024
             resource.setrlimit(resource.RLIMIT_AS, (limit, limit))
+        # آخر خطوة قبل exec: ننزل بمستخدم تاني. من اللحظة دي كود الطالب مش
+        # قادر يبعت إشارة للـ runner (kill محتاج نفس الـ uid) ولا يفتح
+        # /proc/<runner>/fd أو /proc/<runner>/mem (ده محتاج ptrace على نفس
+        # المستخدم). الـ runner بيشتغل root جوه الحاوية بس عشان يقدر يعمل ده.
+        if os.geteuid() == 0:
+            os.setgroups([])
+            os.setgid(SANDBOX_GID)
+            os.setuid(SANDBOX_UID)
 
     return _apply
+
+
+def harden_self() -> None:
+    """يمنع أي عملية تانية (حتى لو بنفس المستخدم) من قراءة ذاكرة الـ runner.
+
+    طبقة إضافية فوق فصل المستخدمين: PR_SET_DUMPABLE = 0 بيخلي /proc/<pid>
+    بتاع الـ runner مملوك لـ root، فمفيش وصول لـ /proc/<pid>/fd ولا mem.
+    """
+    try:
+        import ctypes
+
+        libc = ctypes.CDLL("libc.so.6", use_errno=True)
+        PR_SET_DUMPABLE = 4
+        libc.prctl(PR_SET_DUMPABLE, 0, 0, 0, 0)
+    except Exception:  # noqa: BLE001 — مش حرج: فصل المستخدمين هو الضمانة
+        pass
+
+
+def signing_key(job: dict):
+    """مفتاح التوقيع جاي جوه الـ job على stdin — مش في env ولا في ملف."""
+    key = job.get("signing_key")
+    if not isinstance(key, str) or len(key) != 64:
+        return None
+    try:
+        return bytes.fromhex(key)
+    except ValueError:
+        return None
+
+
+def emit(payload: dict, key) -> None:
+    """بيطبع سطر واحد موقّع. شكل السطر متطابق مع judge/verify.mjs."""
+    body = json.dumps(payload, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+    line = {"v": REPLY_VERSION, "body": base64.b64encode(body).decode("ascii")}
+    if key is not None:
+        line["sig"] = hmac.new(key, body, hashlib.sha256).hexdigest()
+    sys.stdout.write(json.dumps(line, sort_keys=True) + "\n")
+    sys.stdout.flush()
 
 
 def read_limited(path: str) -> str:
@@ -171,7 +226,7 @@ def compile_source(language: str, code: str, mem_mb: int):
         src = os.path.join(WORK, "main.cpp")
         with open(src, "w", encoding="utf-8") as fh:
             fh.write(code)
-        cmd = ["g++", "-O2", "-std=c++17", "-pipe", "-o", os.path.join(WORK, "prog"), src]
+        cmd = ["g++", "-O2", "-std=c++17", "-pipe", "-o", os.path.join(BUILD, "prog"), src]
         status, _, _, out, err = run_process(cmd, "", 20000, max(mem_mb, 512), False)
         return status == "ok", (err or out)[:4000]
 
@@ -188,8 +243,10 @@ def compile_source(language: str, code: str, mem_mb: int):
         src = os.path.join(WORK, "Main.java")
         with open(src, "w", encoding="utf-8") as fh:
             fh.write(code)
-        os.makedirs(os.path.join(WORK, "classes"), exist_ok=True)
-        cmd = ["javac", "-encoding", "UTF-8", "-d", os.path.join(WORK, "classes"), src]
+        classes = os.path.join(BUILD, "classes")
+        os.makedirs(classes, exist_ok=True)
+        os.chmod(classes, 0o777)
+        cmd = ["javac", "-encoding", "UTF-8", "-d", classes, src]
         status, _, _, out, err = run_process(cmd, "", 30000, max(mem_mb, 512), False)
         return status == "ok", (err or out)[:4000]
 
@@ -198,7 +255,7 @@ def compile_source(language: str, code: str, mem_mb: int):
 
 def build_command(language: str, mem_mb: int):
     if language == "cpp":
-        return [os.path.join(WORK, "prog")]
+        return [os.path.join(BUILD, "prog")]
     if language == "python":
         return ["python3", "-I", os.path.join(WORK, "main.py")]
     if language == "java":
@@ -208,19 +265,13 @@ def build_command(language: str, mem_mb: int):
             "-XX:+UseSerialGC",
             "-XX:-UsePerfData",
             "-cp",
-            os.path.join(WORK, "classes"),
+            os.path.join(BUILD, "classes"),
             "Main",
         ]
     raise ValueError(language)
 
 
-def main() -> int:
-    try:
-        job = json.load(sys.stdin)
-    except Exception as exc:  # noqa: BLE001
-        print(json.dumps({"status": "internal_error", "error": f"job غير صالح: {exc}"}))
-        return 0
-
+def run_job(job: dict) -> dict:
     language = job.get("language")
     code = job.get("code") or ""
     tests = (job.get("tests") or [])[:MAX_TESTS]
@@ -228,16 +279,20 @@ def main() -> int:
     mem_mb = int(job.get("memory_limit_mb") or 256)
 
     if not tests:
-        print(json.dumps({"status": "internal_error", "error": "مفيش تستات"}))
-        return 0
+        return {"status": "internal_error", "error": "مفيش تستات"}
 
     shutil.rmtree(WORK, ignore_errors=True)
+    shutil.rmtree(BUILD, ignore_errors=True)
     os.makedirs(WORK, exist_ok=True)
+    os.makedirs(BUILD, exist_ok=True)
+    # الطفل بقى مستخدم تاني: بيقرا المصدر من WORK (مش بيكتب فيه)، وبيكتب
+    # مخرجات الكومبايلر في BUILD بس.
+    os.chmod(WORK, 0o755)
+    os.chmod(BUILD, 0o777)
 
     ok, compile_message = compile_source(language, code, mem_mb)
     if not ok:
-        print(json.dumps({"status": "compilation_error", "compile_output": compile_message, "tests": []}))
-        return 0
+        return {"status": "compilation_error", "compile_output": compile_message, "tests": []}
 
     cmd = build_command(language, mem_mb)
     results = []
@@ -267,7 +322,23 @@ def main() -> int:
         if status != "pass":
             break  # أول فشل بيوقف — نفس سلوك السيرفر
 
-    print(json.dumps({"status": "ok", "tests": results}))
+    return {"status": "ok", "tests": results}
+
+
+def main() -> int:
+    key = None
+    try:
+        job = json.load(sys.stdin)
+        key = signing_key(job)
+        if key is None:
+            # مفيش مفتاح = مفيش رد موثوق. بنرفض الشغل بدل ما نبعت رد مفتوح.
+            sys.stderr.write("signing_key مفقود أو غلط\n")
+            return 2
+        harden_self()
+        payload = run_job(job)
+    except Exception as exc:  # noqa: BLE001
+        payload = {"status": "internal_error", "error": str(exc)}
+    emit(payload, key)
     return 0
 
 
@@ -275,5 +346,5 @@ if __name__ == "__main__":
     try:
         sys.exit(main())
     except Exception as exc:  # noqa: BLE001
-        print(json.dumps({"status": "internal_error", "error": str(exc)}))
-        sys.exit(0)
+        sys.stderr.write(f"runner crashed: {exc}\n")
+        sys.exit(1)

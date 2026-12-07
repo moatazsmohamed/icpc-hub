@@ -4,6 +4,8 @@ FROM python:3.12-slim
 COPY runner.py /judge/runner.py
 RUN chmod 0555 /judge/runner.py
 
-USER 65534:65534
+# الـ runner بيشتغل root جوه الحاوية عشان ينزل بكود الطالب لـ nobody قبل exec
+# (راجع docs/security.md بند 1). الحاوية نفسها cap-drop ALL + no-new-privileges
+# + read-only، فـ root جواها مقفول على كل حاجة إلا setuid/setgid للطفل.
 
 ENTRYPOINT ["python3", "-I", "/judge/runner.py"]

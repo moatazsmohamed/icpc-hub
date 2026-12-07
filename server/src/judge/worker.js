@@ -140,6 +140,10 @@ export async function processSubmission(submissionId) {
   } catch (err) {
     stats.failed += 1;
     log.error('judge.failed', { submission_id: submissionId, error: String(err?.message ?? err) });
+    if (String(err?.code ?? '') === 'judge_integrity') {
+      // رد الـ runner اتزوّر أو الحاوية ماتت بغير إذن — ده مش عطل، ده هجوم.
+      await securityEvent('judge.integrity_failure', { submission_id: submissionId });
+    }
     await supabaseAdmin
       .from('submissions')
       .update({ verdict: 'internal_error', judged_at: new Date().toISOString() })
@@ -157,6 +161,11 @@ function pump() {
       pump();
     });
   }
+}
+
+/** فيه مكان في الطابور؟ بنسأل قبل ما نعمل صف التسليم أصلًا (شوف #9). */
+export function queueHasRoom() {
+  return queue.length < MAX_QUEUE;
 }
 
 export function enqueueSubmission(submissionId) {

@@ -82,6 +82,8 @@ PORT=2358
 HOST=127.0.0.1
 MAX_CONCURRENCY=2
 MAX_QUEUE=20
+# سقف مطلق لوقت التسليم الواحد (مهما كان عدد التستات)
+JUDGE_MAX_TOTAL_MS=45000
 EOF
 chmod 600 /etc/icpc-hub/judge.env
 chown root:root /etc/icpc-hub/judge.env
@@ -148,8 +150,7 @@ docker run --rm --interactive --name icpc-judge-xxxx \
   --cpus 0.5 \
   --read-only --tmpfs /tmp:rw,nosuid,nodev,size=128m \
   --security-opt no-new-privileges \
-  --cap-drop ALL \
-  --user 65534:65534 \
+  --cap-drop ALL --cap-add SETUID --cap-add SETGID \
   --pids-limit 64 --ulimit nofile=128:128 --ipc none \
   --env HOME=/tmp --env TMPDIR=/tmp \
   icpc-judge-cpp:latest
@@ -159,8 +160,8 @@ docker run --rm --interactive --name icpc-judge-xxxx \
 | --- | --- |
 | `--network none` | أي اتصال بالنت أو الشبكة الداخلية (سرقة بيانات، reverse shell) |
 | `--read-only` + `--tmpfs /tmp` | الكتابة على نظام ملفات المضيف |
-| `--user 65534` | أي صلاحية root جوه الحاوية |
-| `--cap-drop ALL` | استغلال أي capability (mount, ptrace, …) |
+| `--cap-drop ALL` (+SETUID/SETGID بس) | استغلال أي capability (mount, ptrace, …) |
+| الـ runner root جوه الحاوية والطفل `nobody` | كود الطالب يقتل الـ runner أو يقرا/يكتب على `/proc` بتاعه |
 | `--pids-limit 64` | تفريخ عمليات (fork bomb) |
 | `--memory` / `--cpus` | استهلاك موارد السيرفر |
 | `--security-opt no-new-privileges` | رفع الصلاحيات عبر setuid |
@@ -168,6 +169,34 @@ docker run --rm --interactive --name icpc-judge-xxxx \
 
 وفوق ده، `runner.py` بيحط حدود على مستوى العملية نفسها:
 `RLIMIT_CPU` و `RLIMIT_AS` و `RLIMIT_FSIZE` (8MB) و `RLIMIT_NPROC`.
+
+### فصل المستخدمين + توقيع الرد (الإصلاح بتاع تزوير النتيجة)
+
+`--user 65534` اتشال عن قصد: لما الـ runner والطفل كانوا نفس المستخدم، كود
+الطالب كان يقدر:
+
+1. `kill(getppid())` — الإشارات محتاجة نفس الـ uid بس، مش root.
+2. يفتح `/proc/<runner>/fd/1` ويكتب فيه JSON مزيّف "كل التستات عدّت".
+
+دلوقتي: الـ runner بيبدأ root جوه الحاوية (اللي أصلًا `--cap-drop ALL` و
+`no-new-privileges` و `read-only`)، وفي `limit_setter()` بينزل بالطفل:
+
+```python
+os.setgroups([]); os.setgid(65534); os.setuid(65534)
+```
+
+فالطفل مش قادر يبعت إشارة ولا يفتح `/proc` بتاع الـ runner، والـ runner كمان
+بيحط `PR_SET_DUMPABLE=0` على نفسه (طبقة تانية).
+
+وفوق كده، كل رد من الـ runner موقّع HMAC-SHA256 بمفتاح عشوائي 32 بايت بيتولّد
+في ذاكرة `server.mjs` لكل job وبيتبعت على stdin (مش في env ولا في argv)،
+والسيرفر بيقبل الرد بس لو التوقيع صح **و** exit code = 0. شكل الرد:
+
+```json
+{"v":1,"body":"<base64 لـ JSON>","sig":"<hex>"}
+```
+
+`judge/verify.mjs` فيه التحقق (وبيتستخدم كمان في `judge/poc/`).
 
 ---
 

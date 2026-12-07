@@ -8,6 +8,7 @@ import { listProblems, mySubmissions, leaderboard } from '../lib/endpoints.js';
 import { problemListFromApi, problemListFromMock } from '../lib/adapters.js';
 import { useResource } from '../lib/hooks.js';
 import { IconSearch, IconGrid, IconCheck, IconFlame, IconTrophy, IconBolt } from '../components/Icons';
+import { useT } from '../i18n/index.js';
 
 /** بنك المسائل: كل حاجة من /api/problems — ونسبة الحل محسوبة من التسليمات الفعلية. */
 async function loadBank() {
@@ -20,6 +21,7 @@ async function loadBank() {
 }
 
 export default function ProblemBank() {
+  const t = useT();
   const navigate = useNavigate();
   const { data, source, loading, error } = useResource(loadBank, { fallback: problemListFromMock });
 
@@ -57,12 +59,12 @@ export default function ProblemBank() {
   const stats = data?.stats ?? { solved: 0, total: 0, acceptance: 0, attempts: 0, streak: 0, rank: null };
 
   return (
-    <AppShell title="بنك المسائل" crumb="بنك المسائل">
+    <AppShell title={t('بنك المسائل')} crumb="بنك المسائل">
       <div className="page-head">
         <div className="page-head__text">
-          <h1 className="page-title">بنك المسائل</h1>
+          <h1 className="page-title">{t('بنك المسائل')}</h1>
           <p className="page-sub">
-            {items.length} مسألة مصنّفة بالموضوع والمستوى — من ECPC و ICPC القاهرة وتدريبات داخلية.
+            {t('{n} مسألة مصنّفة بالموضوع والمستوى — من ECPC و ICPC القاهرة وتدريبات داخلية.', { n: items.length })}
           </p>
         </div>
         <div className="page-head__actions">
@@ -76,52 +78,52 @@ export default function ProblemBank() {
             }}
           >
             <IconBolt width={15} height={15} />
-            مسألة عشوائية
+            {t('مسألة عشوائية')}
           </button>
           <select
             className="select"
             style={{ width: 178, height: 33, fontSize: 12.5 }}
             value={sort}
             onChange={(e) => setSort(e.target.value)}
-            aria-label="ترتيب المسائل"
+            aria-label={t('ترتيب المسائل')}
           >
-            <option value="default">الترتيب الافتراضي</option>
-            <option value="rate">الأعلى نسبة حل</option>
-            <option value="rate-asc">الأقل نسبة حل</option>
-            <option value="hard">الأصعب أولًا</option>
+            <option value="default">{t('الترتيب الافتراضي')}</option>
+            <option value="rate">{t('الأعلى نسبة حل')}</option>
+            <option value="rate-asc">{t('الأقل نسبة حل')}</option>
+            <option value="hard">{t('الأصعب أولًا')}</option>
           </select>
         </div>
       </div>
 
       <div className="stat-row">
         <Stat
-          label="مسائل محلولة"
-          value={`${stats.solved} من ${stats.total}`}
-          hint={<span>{stats.attempts || 0} تسليم على حسابك</span>}
+          label={t('مسائل محلولة')}
+          value={t('{a} من {b}', { a: stats.solved, b: stats.total })}
+          hint={<span>{t('{n} تسليم على حسابك', { n: stats.attempts || 0 })}</span>}
           icon={<IconCheck width={14} height={14} />}
         />
         <Stat
-          label="نسبة القبول"
+          label={t('نسبة القبول')}
           value={`${stats.acceptance}%`}
-          hint={<span>محسوبة من تسليماتك الفعلية</span>}
+          hint={<span>{t('محسوبة من تسليماتك الفعلية')}</span>}
           icon={<IconGrid width={14} height={14} />}
         />
         <Stat
-          label="سلسلة التدريب"
-          value={`${stats.streak} يوم`}
-          hint={<span>أيام متتالية فيها حل مقبول</span>}
+          label={t('سلسلة التدريب')}
+          value={t('{n} يوم', { n: stats.streak })}
+          hint={<span>{t('أيام متتالية فيها حل مقبول')}</span>}
           icon={<IconFlame width={14} height={14} />}
         />
         <Stat
-          label="ترتيبك"
+          label={t('ترتيبك')}
           value={stats.rank ? `#${stats.rank}` : '—'}
           hint={
             stats.rankTotal ? (
               <span>
-                من <b>{stats.rankTotal}</b> طالب
+                {t('من')} <b>{stats.rankTotal}</b> {t('طالب')}
               </span>
             ) : (
-              <span>بيظهر بعد أول حل</span>
+              <span>{t('بيظهر بعد أول حل')}</span>
             )
           }
           icon={<IconTrophy width={14} height={14} />}
@@ -136,25 +138,25 @@ export default function ProblemBank() {
             </span>
             <input
               className="input"
-              placeholder="ابحث بعنوان المسألة أو التاج…"
+              placeholder={t('ابحث بعنوان المسألة أو التاج…')}
               value={query}
               onChange={(e) => setQuery(e.target.value)}
             />
           </div>
           <span className="filters__label" style={{ marginInlineStart: 'auto' }}>
-            {filtered.length} مسألة
+            {t('{n} مسألة', { n: filtered.length })}
           </span>
         </div>
 
         <div className="filters__row">
-          <span className="filters__label">الموضوع</span>
+          <span className="filters__label">{t('الموضوع')}</span>
           <div className="chips">
             <button
               type="button"
               className={`chip ${topic === 'الكل' ? 'chip--active' : ''}`}
               onClick={() => setTopic('الكل')}
             >
-              الكل <span className="chip__count">{items.length}</span>
+              {t('الكل')} <span className="chip__count">{items.length}</span>
             </button>
             {topics.map((t) => (
               <button
@@ -171,14 +173,14 @@ export default function ProblemBank() {
         </div>
 
         <div className="filters__row">
-          <span className="filters__label">المستوى</span>
+          <span className="filters__label">{t('المستوى')}</span>
           <div className="chips">
             <button
               type="button"
               className={`chip ${diff === 'الكل' ? 'chip--active' : ''}`}
               onClick={() => setDiff('الكل')}
             >
-              الكل
+              {t('الكل')}
             </button>
             {difficulties.map((d) => (
               <button
@@ -187,7 +189,7 @@ export default function ProblemBank() {
                 className={`chip ${diff === d ? 'chip--active' : ''}`}
                 onClick={() => setDiff(d)}
               >
-                {difficultyAr[d]}
+                {t(difficultyAr[d])}
                 <span className="chip__count">{items.filter((p) => p.difficulty === d).length}</span>
               </button>
             ))}
@@ -195,17 +197,17 @@ export default function ProblemBank() {
         </div>
       </div>
 
-      {loading && !items.length && <div className="card empty">جاري تحميل المسائل من الـ API…</div>}
+      {loading && !items.length && <div className="card empty">{t('جاري تحميل المسائل من الـ API…')}</div>}
 
       {!loading && !items.length && (
         <div className="card empty">
-          مفيش مسائل في البنك لسه.
-          {error ? ' الـ API مش متاح والبيانات التجريبية فاضية.' : ' استورد بنك المسائل بالأمر: npm run import:problems'}
+          {t('مفيش مسائل في البنك لسه.')}
+          {error ? ` ${t('الـ API مش متاح والبيانات التجريبية فاضية.')}` : ` ${t('استورد بنك المسائل بالأمر: npm run import:problems')}`}
         </div>
       )}
 
       {filtered.length === 0 && items.length > 0 ? (
-        <div className="card empty">مفيش مسائل مطابقة للفلتر ده. جرّب تشيل فلتر أو تغيّر كلمة البحث.</div>
+        <div className="card empty">{t('مفيش مسائل مطابقة للفلتر ده. جرّب تشيل فلتر أو تغيّر كلمة البحث.')}</div>
       ) : (
         <div className="problem-grid">
           {filtered.map((p) => (
@@ -216,12 +218,12 @@ export default function ProblemBank() {
 
       <div className="pager">
         <span>
-          بتشوف <b style={{ color: 'var(--text-dim)' }}>{filtered.length}</b> من {items.length} مسألة
+          {t('بتشوف')} <b style={{ color: 'var(--text-dim)' }}>{filtered.length}</b> {t('من {n} مسألة', { n: items.length })}
         </span>
         <span>
           {source === 'demo'
-            ? 'وضع الديمو: البيانات تجريبية لأن الـ API مش متاح'
-            : 'نسب الحل محسوبة من التسليمات الحقيقية على المنصة'}
+            ? t('وضع الديمو: البيانات تجريبية لأن الـ API مش متاح')
+            : t('نسب الحل محسوبة من التسليمات الحقيقية على المنصة')}
         </span>
       </div>
     </AppShell>

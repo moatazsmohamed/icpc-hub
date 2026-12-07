@@ -3,7 +3,6 @@ import Brand from '../components/Brand';
 import { useNavigate } from 'react-router-dom';
 import { IconCheck, IconBolt, IconTarget, IconUsers } from '../components/Icons';
 import { login, register } from '../lib/endpoints.js';
-import { setDemoMode } from '../lib/session.js';
 import { API_CONFIGURED, API_HOST } from '../lib/api.js';
 import { useT } from '../i18n/index.js';
 import { landingPathFor } from '../lib/roles.js';
@@ -41,7 +40,6 @@ export default function Login() {
   const [notice, setNotice] = useState(null);
 
   const goToApp = (user) => {
-    setDemoMode(false);
     navigate(landingPathFor(user?.role));
   };
 

@@ -3,9 +3,9 @@ import { useNavigate } from 'react-router-dom';
 import AppShell from '../components/AppShell';
 import ProblemCard from '../components/ProblemCard';
 import Stat from '../components/Stat';
-import { difficultyAr } from '../data/mock';
+import { difficultyAr } from '../lib/uiMaps.js';
 import { listProblems, mySubmissions, leaderboard } from '../lib/endpoints.js';
-import { problemListFromApi, problemListFromMock } from '../lib/adapters.js';
+import { problemListFromApi } from '../lib/adapters.js';
 import { useResource } from '../lib/hooks.js';
 import { IconSearch, IconGrid, IconCheck, IconFlame, IconTrophy, IconBolt } from '../components/Icons';
 import { useT } from '../i18n/index.js';
@@ -23,7 +23,7 @@ async function loadBank() {
 export default function ProblemBank() {
   const t = useT();
   const navigate = useNavigate();
-  const { data, source, loading, error } = useResource(loadBank, { fallback: problemListFromMock });
+  const { data, loading, error } = useResource(loadBank);
 
   const [topic, setTopic] = useState('الكل');
   const [diff, setDiff] = useState('الكل');
@@ -221,9 +221,7 @@ export default function ProblemBank() {
           {t('بتشوف')} <b style={{ color: 'var(--text-dim)' }}>{filtered.length}</b> {t('من {n} مسألة', { n: items.length })}
         </span>
         <span>
-          {source === 'demo'
-            ? t('وضع الديمو: البيانات تجريبية لأن الـ API مش متاح')
-            : t('نسب الحل محسوبة من التسليمات الحقيقية على المنصة')}
+          {t('نسب الحل محسوبة من التسليمات الحقيقية على المنصة')}
         </span>
       </div>
     </AppShell>

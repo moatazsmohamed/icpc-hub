@@ -1,35 +1,19 @@
 /**
- * المحوّلات: بتحوّل شكل الـ API لشكل الصفحة، وبرضه البيانات التجريبية لنفس
- * الشكل. الصفحات بتشتغل بشكل واحد بس، ومش بتعرف البيانات جاية منين —
- * والتصميم ما اتغيّرش لأن الحقول اللي الكومبوننتس بتقراها هي هي.
+ * المحوّلات: بتحوّل شكل الـ API لشكل الصفحة. الصفحات بتشتغل بشكل واحد بس،
+ * ومش بتعرف البيانات جاية منين — والتصميم ما اتغيّرش لأن الحقول اللي
+ * الكومبوننتس بتقراها هي هي.
  */
-
-import {
-  problems as mockProblems,
-  topics as mockTopics,
-  difficulties as mockDifficulties,
-  currentUser as mockUser,
-  contest as mockContest,
-  scoreboard as mockScoreboard,
-  contestFeed as mockFeed,
-  team as mockTeam,
-  teamMembers as mockMembers,
-  coachTopics as mockCoachTopics,
-  mastery as mockMastery,
-  teamAlerts as mockAlerts,
-  weeklyActivity as mockWeekly,
-  topicProgress as mockTopicProgress,
-  activityGrid as mockGrid,
-  achievements as mockAchievements,
-  weeklyPlan as mockPlan,
-  recentSubmissions as mockRecent,
-} from '../data/mock.js';
 
 /* ============ أدوات صغيرة ============ */
 
 const AR_DAYS = ['الأحد', 'الاتنين', 'التلات', 'الأربع', 'الخميس', 'الجمعة', 'السبت'];
 
 export const DIFFICULTY_AR = { Easy: 'سهل', Medium: 'متوسط', Hard: 'صعب' };
+
+/** قوائم ثابتة للعرض: مواضيع البنك، مستويات الصعوبة، ومواضيع متابعة المدرب. */
+const TOPICS = ['DP', 'Graphs', 'Greedy', 'Data Structures', 'Strings', 'Math', 'Binary Search', 'Geometry'];
+const DIFFICULTIES = ['Easy', 'Medium', 'Hard'];
+const COACH_TOPICS = ['DP', 'Graphs', 'Greedy', 'Strings', 'Math', 'DS'];
 
 export function initials(name) {
   const parts = String(name ?? '').trim().split(/\s+/).filter(Boolean);
@@ -156,30 +140,9 @@ function problemFromApi(p) {
   };
 }
 
-function problemFromMock(p) {
-  return { ...p, slug: p.slug || p.id, en: p.en || p.title_en || p.title };
-}
-
 export function problemListFromApi({ list, mine, board }) {
   const items = (list.items ?? []).map(problemFromApi);
-  return { items, topics: mockTopics, difficulties: mockDifficulties, stats: statsFrom(mine, board, items) };
-}
-
-export function problemListFromMock() {
-  const items = mockProblems.map(problemFromMock);
-  return {
-    items,
-    topics: mockTopics,
-    difficulties: mockDifficulties,
-    stats: {
-      solved: items.filter((p) => p.solved).length,
-      total: mockProblems.length,
-      acceptance: mockUser.acceptance,
-      streak: mockUser.streak,
-      rank: mockUser.rank,
-      rankTotal: mockUser.rankTotal,
-    },
-  };
+  return { items, topics: TOPICS, difficulties: DIFFICULTIES, stats: statsFrom(mine, board, items) };
 }
 
 /** إحصائيات الطالب من تسليماته الفعلية (مفيش أرقام مخترعة). */
@@ -267,36 +230,6 @@ function penaltyFromCost(cost) {
   return match ? Number(match[1]) : 0;
 }
 
-export function problemFromMockDetail(idOrSlug) {
-  // مسألة مش موجودة = null (الصفحة بتوري حالة «مش موجودة»)، مش أول مسألة في
-  // البنك — الأول كان بيرجع mockProblems[0] فأي slug غلط بيفتح p1.
-  const key = typeof idOrSlug === 'string' ? idOrSlug.trim() : '';
-  if (!key) return null;
-  const found = mockProblems.find((p) => p.id === key || (p.slug && p.slug === key));
-  if (!found) return null;
-  return {
-    ...problemFromMock(found),
-    timeLimitMs: 2000,
-    memoryLimitMb: 256,
-    statement: {
-      intro: paragraphsOf(found.statement.intro),
-      ask: found.statement.ask ?? null,
-      input: found.statement.input,
-      output: found.statement.output,
-      constraints: found.statement.constraints ?? [],
-      samples: found.statement.samples ?? [],
-    },
-    hints: (found.statement.hints ?? []).map((h, i) => ({
-      level: i + 1,
-      title: h.title,
-      text: h.text,
-      penalty: penaltyFromCost(h.cost),
-    })),
-    hintsTotal: (found.statement.hints ?? []).length,
-    hintPenaltyPct: 0,
-  };
-}
-
 /* ============ المحاكاة الحية ============ */
 
 export function contestFromApi({ detail, board, feed, myTeamId }) {
@@ -366,43 +299,6 @@ export function contestFromApi({ detail, board, feed, myTeamId }) {
   };
 }
 
-export function contestFromMock() {
-  const start = new Date();
-  start.setHours(19, 30, 0, 0);
-  const end = new Date(start.getTime() + mockContest.durationMinutes * 60000);
-  const first = {};
-  mockScoreboard.forEach((row) => {
-    Object.entries(row.cells).forEach(([code, cell]) => {
-      if (cell.status !== 'solved') return;
-      if (!first[code] || cell.time < first[code].time) first[code] = { time: cell.time, team: row.team };
-    });
-  });
-  return {
-    slug: mockContest.id,
-    id: mockContest.id,
-    name: mockContest.name,
-    startAt: start.toISOString(),
-    endAt: end.toISOString(),
-    durationMinutes: mockContest.durationMinutes,
-    freezeAfterMinutes: mockContest.freezeAfterMinutes,
-    frozen: false,
-    teams: mockContest.teams,
-    problems: mockContest.problems,
-    problemList: mockContest.problemIds.map((pid, i) => {
-      const problem = mockProblems.find((p) => p.id === pid);
-      const code = mockContest.problems[i];
-      return {
-        code,
-        title: problem?.title ?? `مسألة ${code}`,
-        solvedBy: mockScoreboard.filter((r) => r.cells[code]?.status === 'solved').length,
-        first: first[code] ?? null,
-      };
-    }),
-    rows: mockScoreboard.map((row) => ({ ...row, me: Boolean(row.me) })),
-    feed: mockFeed,
-  };
-}
-
 /* ============ لوحة المدرب ============ */
 
 function alertsFrom(members, topics) {
@@ -469,7 +365,7 @@ export function teamFromApi(data) {
     };
   });
 
-  const topics = data.topics?.length ? data.topics : mockCoachTopics;
+  const topics = data.topics?.length ? data.topics : COACH_TOPICS;
   const totalSolved = members.reduce((sum, m) => sum + m.solved, 0);
 
   return {
@@ -486,7 +382,9 @@ export function teamFromApi(data) {
     topics,
     mastery: Object.fromEntries(members.map((m) => [m.id, topics.map((t) => m.mastery[t] ?? 0)])),
     alerts: alertsFrom(members, topics),
-    weeklyActivity: data.weekly_activity?.length ? data.weekly_activity : mockWeekly,
+    weeklyActivity: data.weekly_activity?.length
+      ? data.weekly_activity
+      : AR_DAYS.map((day) => ({ day, solved: 0 })),
     stats: {
       active: members.filter((m) => m.status === 'active').length,
       totalSolved,
@@ -494,25 +392,6 @@ export function teamFromApi(data) {
         ? Math.round(members.reduce((sum, m) => sum + m.acceptance, 0) / members.length)
         : 0,
       weekTotal: (data.weekly_activity ?? []).reduce((sum, d) => sum + d.solved, 0),
-    },
-  };
-}
-
-export function teamFromMock() {
-  return {
-    team: { ...mockTeam },
-    members: mockMembers.map((m) => ({ ...m, mastery: {} })),
-    topics: mockCoachTopics,
-    mastery: mockMastery,
-    alerts: mockAlerts,
-    weeklyActivity: mockWeekly,
-    stats: {
-      active: mockMembers.filter((m) => m.status === 'active').length,
-      totalSolved: mockMembers.reduce((sum, m) => sum + m.solved, 0),
-      avgAcceptance: Math.round(
-        mockMembers.reduce((sum, m) => sum + m.acceptance, 0) / mockMembers.length,
-      ),
-      weekTotal: mockWeekly.reduce((sum, d) => sum + d.solved, 0),
     },
   };
 }
@@ -658,37 +537,6 @@ export function profileFromApi({ profile, mine, list, board, team }) {
       points: s.points ?? 0,
     })),
     solvedProblems,
-  };
-}
-
-export function profileFromMock() {
-  return {
-    user: {
-      name: mockUser.name,
-      initials: mockUser.initials,
-      university: mockUser.university,
-      faculty: mockUser.faculty,
-      team: mockUser.team,
-      joined: mockUser.joined,
-      role: 'طالب',
-    },
-    stats: {
-      solved: mockUser.solved,
-      rank: mockUser.rank,
-      rankTotal: mockUser.rankTotal,
-      streak: mockUser.streak,
-      acceptance: mockUser.acceptance,
-      attempts: 209,
-      weekSolved: 14,
-      points: mockUser.points,
-      avgRuntime: 640,
-    },
-    topicProgress: mockTopicProgress,
-    activityGrid: mockGrid,
-    achievements: mockAchievements,
-    weeklyPlan: mockPlan,
-    recentSubmissions: mockRecent,
-    solvedProblems: mockProblems.filter((p) => p.solved).slice(0, 6).map(problemFromMock),
   };
 }
 

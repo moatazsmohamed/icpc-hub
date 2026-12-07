@@ -4,7 +4,6 @@ import assert from 'node:assert/strict';
 import {
   verdictKey,
   problemFromApiDetail,
-  problemFromMockDetail,
   problemListFromApi,
   statsFrom,
   contestFromApi,
@@ -97,17 +96,6 @@ test('problemFromApiDetail بيفك بيان المسألة من الماركد�
   );
 });
 
-test('problemFromMockDetail بيرجّع نفس شكل الـ API (regression: intro كان نص)', () => {
-  const p = problemFromMockDetail('p1');
-  assert.ok(Array.isArray(p.statement.intro));
-  assert.ok(p.statement.intro.every((x) => typeof x === 'string'));
-  assert.ok(Array.isArray(p.statement.constraints));
-  assert.ok(Array.isArray(p.statement.samples));
-  assert.equal(p.hints[0].level, 1);
-  assert.equal(p.hints[1].penalty, 10);
-  assert.equal(p.hints[2].penalty, 20);
-});
-
 test('problemListFromApi بيحسب المحلول من التسليمات المقبولة', () => {
   const list = {
     items: [
@@ -129,19 +117,6 @@ test('problemListFromApi بيحسب المحلول من التسليمات ال�
   assert.equal(data.stats.rank, 12);
   assert.equal(data.stats.rankTotal, 500);
   assert.equal(data.items[0].slug, 'a');
-});
-
-test('problemFromMockDetail بيرجّع null لمسألة مش موجودة (مش أول مسألة في البنك)', () => {
-  // قبل كده أي slug غلط كان بيرجع mockProblems[0]، فـ /problem/does-not-exist
-  // كان بيفتح p1 كأنه هو المطلوب.
-  assert.equal(problemFromMockDetail('does-not-exist'), null);
-  assert.equal(problemFromMockDetail('p99'), null);
-  assert.equal(problemFromMockDetail(''), null);
-  assert.equal(problemFromMockDetail(undefined), null);
-
-  // والمفتاح الصح لسه بيلاقي المسألة
-  assert.equal(problemFromMockDetail('p1').id, 'p1');
-  assert.notEqual(problemFromMockDetail('p2'), null);
 });
 
 test('statsFrom على تسليمات فاضية ما بيخترعش أرقام', () => {

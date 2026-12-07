@@ -1,10 +1,10 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import AppShell from '../components/AppShell';
 import NotFound from '../components/NotFound';
 import CodeEditor, { languages } from '../components/CodeEditor';
 import DifficultyBadge from '../components/DifficultyBadge';
-import { starterCode } from '../data/mock';
+import { starterCode } from '../lib/uiMaps.js';
 import {
   getProblem,
   openHint,
@@ -13,13 +13,12 @@ import {
   requestCodeReview,
   features as featuresApi,
 } from '../lib/endpoints.js';
-import { problemFromApiDetail, problemFromMockDetail, verdictKey } from '../lib/adapters.js';
+import { problemFromApiDetail, verdictKey } from '../lib/adapters.js';
 import { pollUntil, useResource } from '../lib/hooks.js';
 import { IconArrow, IconCheck, IconLock, IconPlay, IconSend, IconSpark } from '../components/Icons';
 import { useT } from '../i18n/index.js';
 
 /** علامة داخلية: الـ slug مش موجود في وضع الديمو. */
-const MISSING_PROBLEM = Object.freeze({ missing: true });
 
 async function loadProblem(slug) {
   try {
@@ -47,28 +46,22 @@ export default function ProblemSolve() {
   const { id } = useParams();
   const {
     data: loaded,
-    source,
     loading,
     error: loadError,
   } = useResource(() => loadProblem(id), {
-    fallback: () => problemFromMockDetail(id) ?? MISSING_PROBLEM,
     deps: [id],
   });
   const problem = loaded && !loaded.missing ? loaded : null;
-  const { data: capabilities } = useResource(() => featuresApi(), {
-    fallback: () => ({ ai_review: false }),
-  });
+  const { data: capabilities } = useResource(() => featuresApi());
 
   const [language, setLanguage] = useState('cpp');
   const [codes, setCodes] = useState({ ...starterCode });
-  // التلميحات: في وضع الـ API السيرفر بيبعت المفتوح بس، وكل فتح بيتسجل عنده.
-  // وضع الديمو لسه محلي (بيانات تجريبية من غير سيرفر).
+  // التلميحات: السيرفر بيبعت المفتوح بس، وكل فتح بيتسجل عنده.
   const [openedHints, setOpenedHints] = useState([]);
   const [hintTotal, setHintTotal] = useState(0);
   const [hintPenalty, setHintPenalty] = useState(0);
   const [openingHint, setOpeningHint] = useState(false);
   const [hintError, setHintError] = useState(null);
-  const [demoUnlocked, setDemoUnlocked] = useState(0);
   const [verdict, setVerdict] = useState(null);
   const [judging, setJudging] = useState(false);
   const [submitError, setSubmitError] = useState(null);
@@ -83,7 +76,6 @@ export default function ProblemSolve() {
     setSubmitError(null);
     setReview(null);
     setReviewError(null);
-    setDemoUnlocked(0);
     setHintError(null);
   }, [id]);
 
@@ -94,26 +86,14 @@ export default function ProblemSolve() {
     setHintPenalty(problem?.hintPenaltyPct ?? 0);
   }, [problem?.id]);
 
-  const isDemo = source === 'demo';
-  const hints = isDemo ? (problem?.hints ?? []) : openedHints;
-  const hintsTotal = isDemo ? (problem?.hints?.length ?? 0) : hintTotal;
-  const usedHints = isDemo ? Math.min(demoUnlocked, hints.length) : openedHints.length;
-  const deduction = useMemo(
-    () =>
-      isDemo
-        ? hints.slice(0, usedHints).reduce((sum, h) => sum + (h.penalty ?? 0), 0)
-        : hintPenalty,
-    [isDemo, hints, usedHints, hintPenalty],
-  );
+  const hints = openedHints;
+  const usedHints = openedHints.length;
+  const deduction = hintPenalty;
 
   // فتح التلميح اللي بعده: في وضع الـ API الطلب بيروح للسيرفر، وهو اللي
   // بيحدد المستوى وبيسجّله — عشان كده الخصم مايتخطاش.
   const openNextHint = async () => {
     if (!problem) return;
-    if (isDemo) {
-      setDemoUnlocked((n) => Math.min(n + 1, hints.length));
-      return;
-    }
     if (openingHint) return;
     setOpeningHint(true);
     setHintError(null);
@@ -142,14 +122,6 @@ export default function ProblemSolve() {
     setSubmitError(null);
     setReview(null);
     setReviewError(null);
-
-    if (source === 'demo') {
-      setJudging(false);
-      setSubmitError(
-        t('وضع الديمو: التصحيح الحقيقي محتاج الـ API شغال (وباك إند تصحيح). شغّل السيرفر وحط VITE_API_URL عشان التسليم يروح للـ judge.'),
-      );
-      return;
-    }
 
     try {
       // مفيش hint_level هنا: السيرفر بيقرا المستوى من سجل فتح التلميحات
@@ -561,9 +533,7 @@ export default function ProblemSolve() {
               </div>
               <div className="hints__foot">
                 <IconSpark width={13} height={13} />
-                {source === 'demo'
-                  ? t('وضع الديمو: التلميحات من البيانات التجريبية.')
-                  : t('كل تلميح بيتفتح من السيرفر وبيتسجل هناك — الخصم بيتحسب على التسليم في السيرفر، مش من المتصفح.')}
+                {t('كل تلميح بيتفتح من السيرفر وبيتسجل هناك — الخصم بيتحسب على التسليم في السيرفر، مش من المتصفح.')}
               </div>
             </div>
           </div>

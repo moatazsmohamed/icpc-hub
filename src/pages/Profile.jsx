@@ -2,8 +2,8 @@ import { Link } from 'react-router-dom';
 import AppShell from '../components/AppShell';
 import Stat from '../components/Stat';
 import DifficultyBadge from '../components/DifficultyBadge';
-import { verdictStyle } from '../data/mock';
-import { profileFromApi, profileFromMock } from '../lib/adapters.js';
+import { verdictStyle } from '../lib/uiMaps.js';
+import { profileFromApi } from '../lib/adapters.js';
 import { me, mySubmissions, listProblems, leaderboard, myTeam } from '../lib/endpoints.js';
 import { useResource } from '../lib/hooks.js';
 import {
@@ -46,7 +46,7 @@ async function loadProfile() {
 
 export default function Profile() {
   const t = useT();
-  const { data, source, loading, error } = useResource(loadProfile, { fallback: profileFromMock });
+  const { data, loading, error } = useResource(loadProfile);
 
   if (!data) {
     return (
@@ -350,11 +350,6 @@ export default function Profile() {
             </tbody>
           </table>
         </div>
-        {source === 'demo' && (
-          <div className="hints__foot" style={{ padding: 12 }}>
-            {t('وضع الديمو: الأرقام تجريبية لأن الـ API مش متاح.')}
-          </div>
-        )}
       </div>
     </AppShell>
   );

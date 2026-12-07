@@ -3,10 +3,9 @@ import Brand from './Brand';
 import { IconUser, IconLogout, IconSpark } from './Icons';
 import { isNavActive, navLinksFor } from '../lib/nav.js';
 import { NAV_ICONS } from './navIcons.js';
-import { currentUser as sessionUser, initialsOf, clearSession, setDemoMode } from '../lib/session.js';
+import { currentUser as sessionUser, initialsOf, clearSession } from '../lib/session.js';
 import { roleLabel } from '../lib/roles.js';
 import { logout } from '../lib/endpoints.js';
-import { currentUser as mockUser } from '../data/mock';
 import { useT } from '../i18n/index.js';
 import ThemeSwitch from './ThemeSwitch';
 
@@ -25,7 +24,7 @@ export default function Sidebar() {
         role: t(roleLabel(session.role)),
         team: '',
       }
-    : { name: mockUser.name, initials: mockUser.initials, role: t('طالب'), team: mockUser.team };
+    : { name: t('مستخدم'), initials: '', role: '', team: '' };
 
   // نفس روابط قائمة الموبايل — مصدرها lib/nav.js، وروابط الأدمن بتزيد للأدمن بس
   const links = navLinksFor(session?.role).map((link) => ({ ...link, icon: NAV_ICONS[link.icon] }));
@@ -33,7 +32,6 @@ export default function Sidebar() {
   const signOut = async () => {
     await logout();
     clearSession();
-    setDemoMode(false);
     navigate('/login');
   };
 

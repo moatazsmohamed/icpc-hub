@@ -1,7 +1,7 @@
 import AppShell from '../components/AppShell';
 import Stat from '../components/Stat';
 import Sparkline from '../components/Sparkline';
-import { teamFromApi, teamFromMock } from '../lib/adapters.js';
+import { teamFromApi } from '../lib/adapters.js';
 import { myTeam } from '../lib/endpoints.js';
 import { useResource } from '../lib/hooks.js';
 import { IconAlert, IconUsers, IconCheck, IconClock, IconTarget } from '../components/Icons';
@@ -33,7 +33,7 @@ async function loadTeam() {
 
 export default function CoachDashboard() {
   const t = useT();
-  const { data, source, loading, error } = useResource(loadTeam, { fallback: teamFromMock });
+  const { data, loading, error } = useResource(loadTeam);
 
   if (!data || data.empty) {
     return (
@@ -278,9 +278,7 @@ export default function CoachDashboard() {
             </div>
             <div className="hints__foot" style={{ paddingTop: 12 }}>
               <IconClock width={13} height={13} />
-              {source === 'demo'
-                ? t('وضع الديمو: بيانات تجريبية لأن الـ API مش متاح.')
-                : t('محسوب من تسليمات أعضاء الفريق في آخر 7 أيام.')}
+              {t('محسوب من تسليمات أعضاء الفريق في آخر 7 أيام.')}
             </div>
           </div>
         </div>

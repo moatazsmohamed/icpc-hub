@@ -1,4 +1,4 @@
-import { difficultyAr } from '../data/mock';
+import { difficultyAr } from '../lib/uiMaps.js';
 import { useT } from '../i18n/index.js';
 
 export default function DifficultyBadge({ level, size }) {

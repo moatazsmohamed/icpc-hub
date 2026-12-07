@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import AppShell from '../components/AppShell';
 import { listContests, getContest, getScoreboard, getContestFeed, myTeam } from '../lib/endpoints.js';
-import { contestFromApi, contestFromMock, minutesToClock } from '../lib/adapters.js';
+import { contestFromApi, minutesToClock } from '../lib/adapters.js';
 import { useResource } from '../lib/hooks.js';
 import { IconClock, IconUsers, IconTrophy, IconBolt } from '../components/Icons';
 import { useT } from '../i18n/index.js';
@@ -36,8 +36,7 @@ async function loadContest() {
 
 export default function LiveContest() {
   const t = useT();
-  const { data: contest, source, loading, error } = useResource(loadContest, {
-    fallback: contestFromMock,
+  const { data: contest, loading, error } = useResource(loadContest, {
     pollMs: 10000,
   });
 
@@ -202,8 +201,9 @@ export default function LiveContest() {
         <div className="card">
           <div className="card__head">
             <div className="card__title">{t('آخر التسليمات')}</div>
-            <span className={`badge ${source === 'demo' ? 'badge--muted' : 'badge--live'}`} style={{ marginInlineStart: 'auto' }}>
-              {source === 'demo' ? t('بيانات تجريبية') : <><span className="dot dot--live" />{t('لحظي')}</>}
+            <span className="badge badge--live" style={{ marginInlineStart: 'auto' }}>
+              <span className="dot dot--live" />
+              {t('لحظي')}
             </span>
           </div>
           <div className="card__body">
@@ -258,9 +258,7 @@ export default function LiveContest() {
             </div>
             <div className="hints__foot" style={{ paddingTop: 12 }}>
               <IconBolt width={13} height={13} />
-              {source === 'demo'
-                ? t('وضع الديمو: الأرقام تجريبية لأن الـ API مش متاح.')
-                : t('الأرقام دي محسوبة في السيرفر من التسليمات الفعلية، والواجهة بتحدّث نفسها كل 10 ثواني.')}
+              {t('الأرقام دي محسوبة في السيرفر من التسليمات الفعلية، والواجهة بتحدّث نفسها كل 10 ثواني.')}
             </div>
           </div>
         </div>

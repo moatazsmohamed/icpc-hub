@@ -3097,3 +3097,67 @@ button {
     flex: 1;
   }
 }
+
+/* على الموبايل الجدول بيتحوّل لكروت — الأزرار مايفضلوش برّه الشاشة */
+@media (max-width: 900px) {
+  .admin-table {
+    display: block;
+    font-size: 12.5px;
+  }
+
+  .admin-table thead {
+    display: none;
+  }
+
+  .admin-table tbody {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .admin-table tr {
+    display: block;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: rgba(var(--tint), 0.02);
+    padding: 11px 13px;
+  }
+
+  .admin-table td {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 4px 0;
+    border-bottom: 0;
+  }
+
+  .admin-table td::before {
+    content: attr(data-label);
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--muted-2);
+    flex: 0 0 auto;
+  }
+
+  .admin-table td:first-child {
+    display: block;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 6px;
+  }
+
+  .admin-table td:first-child::before {
+    display: none;
+  }
+
+  .admin-table td:last-child::before {
+    display: none;
+  }
+
+  .admin-table td:last-child .admin-actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}

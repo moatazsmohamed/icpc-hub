@@ -191,10 +191,3 @@ export const IconEye = (p) => (
     <circle cx="12" cy="12" r="2.6" />
   </svg>
 );
-
-export const IconLock = (p) => (
-  <svg {...base} {...p}>
-    <rect x="4" y="10" width="16" height="10" rx="2.2" />
-    <path d="M8 10V7a4 4 0 0 1 8 0v3" />
-  </svg>
-);

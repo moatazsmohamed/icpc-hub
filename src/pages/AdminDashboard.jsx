@@ -294,13 +294,13 @@ export default function AdminDashboard() {
                         <div className="admin-problem-title">{row.title}</div>
                         <div className="admin-slug">{row.slug}</div>
                       </td>
-                      <td className="admin-col-hide">{row.topic}</td>
-                      <td>
+                      <td className="admin-col-hide" data-label={t('الموضوع')}>{row.topic}</td>
+                      <td data-label={t('المستوى')}>
                         <span className={`badge badge--${row.difficulty.toLowerCase()}`}>{t(DIFFICULTY_LABEL[row.difficulty])}</span>
                       </td>
-                      <td className="admin-col-hide num">{row.points}</td>
-                      <td className="num">{row.tests}</td>
-                      <td>
+                      <td className="admin-col-hide num" data-label={t('النقاط')}>{row.points}</td>
+                      <td className="num" data-label={t('تستات')}>{row.tests}</td>
+                      <td data-label={t('الحالة')}>
                         <span className={`badge ${row.published ? 'badge--live' : 'badge--warn'}`}>
                           {row.published ? t('منشورة') : t('مسودة')}
                         </span>

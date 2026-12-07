@@ -64,12 +64,16 @@ export const registerLimiter = rateLimit({
   handler: handlerFactory('register'),
 });
 
-/** حد عام لكل الـ API — ضد الغرق (DoS) البسيط. */
+/**
+ * حد عام لكل الـ API — ضد الغرق (DoS) البسيط.
+ * بيتركّب قبل optionalAuth في app.js، فـ req.user لسه مش متحدد هنا:
+ * المفتاح IP بس. (لو الترتيب اتغيّر، لازم المفتاح يتحدّث معاه.)
+ */
 export const globalLimiter = rateLimit({
   ...shared,
   windowMs: config.GLOBAL_RATE_WINDOW_MS,
   limit: config.GLOBAL_RATE_LIMIT,
-  keyGenerator: (req) => (req.user ? `u:${req.user.id}` : `ip:${clientIp(req)}`),
+  keyGenerator: (req) => `ip:${clientIp(req)}`,
   handler: handlerFactory('global'),
 });
 

@@ -106,17 +106,40 @@ button {
   padding: 6px 8px 18px;
 }
 
-.sidebar__brand-name {
-  font-family: var(--font-display);
-  font-size: 19px;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  direction: ltr;
-  line-height: 1.1;
+/* اللوجو: صورتين — البيضا للوضع الداكن والكحلي للفاتح، والـ CSS بيختار */
+.brand {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.brand__img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.brand__img--light {
+  display: none;
+}
+
+:root[data-theme='light'] .brand__img {
+  display: none;
+}
+
+:root[data-theme='light'] .brand__img--light {
+  display: block;
+}
+
+.sidebar__brand .brand__img {
+  height: 30px;
 }
 
 .sidebar__brand-sub {
   display: block;
+  margin-top: 6px;
   font-family: var(--font-ar);
   font-size: 10.5px;
   color: var(--muted-2);
@@ -260,6 +283,21 @@ button {
   display: flex;
   align-items: center;
   gap: 6px;
+}
+
+.topbar .brand__img {
+  height: 18px;
+}
+
+.topbar__brand {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+}
+
+/* اللوجو على الموبايل: السايدبار مخفي، فالبراند بيظهر فوق كارت الدخول */
+.auth-mobile-brand {
+  display: none;
 }
 
 .topbar__title {
@@ -1773,19 +1811,16 @@ button {
 
 .auth__wordmark {
   display: flex;
-  align-items: center;
-  gap: 14px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
   position: relative;
   z-index: 1;
 }
 
-.auth__title {
-  font-family: var(--font-display);
-  font-size: 30px;
-  font-weight: 700;
-  direction: ltr;
-  letter-spacing: -0.02em;
-  line-height: 1.1;
+.auth__wordmark .brand__img {
+  width: 188px;
+  height: auto;
 }
 
 .auth__tagline {
@@ -2187,6 +2222,17 @@ button {
   .auth__brand {
     display: none;
   }
+  .auth__panel {
+    flex-direction: column;
+  }
+  .auth-mobile-brand {
+    display: flex;
+    justify-content: center;
+    padding: 0 0 14px;
+  }
+  .auth-mobile-brand .brand__img {
+    height: 26px;
+  }
   .problem-grid {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -2225,15 +2271,11 @@ button {
 .landing__brand {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
 }
 
-.landing__brand-name {
-  display: block;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 15.5px;
-  letter-spacing: 0.02em;
+.landing__brand .brand__img {
+  height: 32px;
 }
 
 .landing__brand-sub {
@@ -2410,6 +2452,16 @@ button {
   }
 }
 
+@media (max-width: 720px) {
+  /* على الموبايل اللوجو لوحده يكفي — النص العربي بيتكسر جنبه */
+  .landing__brand-sub {
+    display: none;
+  }
+  .landing__brand .brand__img {
+    height: 28px;
+  }
+}
+
 @media (max-width: 560px) {
   .landing__modules {
     grid-template-columns: minmax(0, 1fr);
@@ -2489,9 +2541,25 @@ button {
   gap: 8px;
 }
 
-/* شريط المحرر على أضيق الشاشات: اللغة سطر لوحدها والأزرار بتتقسم الباقي
-   عشان «تسليم» يفضل ظاهر وكامل (كان بيتزح بره الشاشة على 390px) */
 @media (max-width: 560px) {
+  /* الهيدر على الموبايل ضيّق: نشيل نص الزراير ونسيب الأيقونة وكود اللغة */
+  .landing__nav-actions {
+    gap: 6px;
+  }
+  .landing__nav-actions .theme-switch span {
+    display: none;
+  }
+  .landing__nav-actions .lang-switch > span[lang] {
+    display: none;
+  }
+  .landing__brand .brand__img {
+    height: 26px;
+  }
+  .topbar__brand {
+    margin-inline-end: 2px;
+  }
+  /* شريط المحرر على أضيق الشاشات: اللغة سطر لوحدها والأزرار بتتقسم الباقي
+     عشان «تسليم» يفضل ظاهر وكامل (كان بيتزح بره الشاشة على 390px) */
   .editor-bar {
     padding: 10px;
   }

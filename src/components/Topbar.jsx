@@ -5,6 +5,7 @@ import { useDataSource } from '../lib/mode.js';
 import { useT } from '../i18n/index.js';
 import LanguageSwitch from './LanguageSwitch';
 import ThemeSwitch from './ThemeSwitch';
+import Brand from './Brand';
 
 /**
  * الشريط العلوي: بيقول للمستخدم بياناته جاية منين — API حقيقي ولا وضع ديمو.
@@ -23,7 +24,7 @@ export default function Topbar({ title, crumb }) {
       <header className="topbar">
         <div>
           <div className="topbar__crumbs">
-            <span>ICPC Hub</span>
+            <Brand variant="lockup" className="topbar__brand" />
             <span>/</span>
             <span style={{ color: 'var(--muted)' }}>{crumb ? t(crumb) : t(title)}</span>
           </div>

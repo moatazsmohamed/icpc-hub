@@ -1,6 +1,6 @@
 import { useState } from 'react';
+import Brand from '../components/Brand';
 import { useNavigate } from 'react-router-dom';
-import Logo from '../components/Logo';
 import { IconCheck, IconBolt, IconTarget, IconUsers } from '../components/Icons';
 import { login, register } from '../lib/endpoints.js';
 import { setDemoMode } from '../lib/session.js';
@@ -92,11 +92,8 @@ export default function Login() {
     <div className="auth">
       <section className="auth__brand">
         <div className="auth__wordmark">
-          <Logo size={52} />
-          <div>
-            <div className="auth__title">ICPC Hub</div>
-            <div className="auth__tagline">{t('منصة تدريب وإدارة مسابقات ICPC')}</div>
-          </div>
+          <Brand variant="stacked" />
+          <div className="auth__tagline">{t('منصة تدريب وإدارة مسابقات ICPC')}</div>
         </div>
 
         <h1 className="auth__headline">
@@ -131,6 +128,9 @@ export default function Login() {
       </section>
 
       <section className="auth__panel">
+        <div className="auth-mobile-brand">
+          <Brand variant="lockup" />
+        </div>
         <div className="auth-lang">
           <ThemeSwitch />
           <LanguageSwitch />

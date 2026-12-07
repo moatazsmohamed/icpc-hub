@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import Logo from '../components/Logo';
+import Brand from '../components/Brand';
 import {
   IconArrow,
   IconCode,
@@ -59,11 +59,8 @@ export default function Landing() {
     <div className="landing">
       <header className="landing__nav">
         <Link to="/" className="landing__brand">
-          <Logo size={34} />
-          <span>
-            <span className="landing__brand-name">ICPC Hub</span>
-            <span className="landing__brand-sub">{t('منصة تدريب ومسابقات')}</span>
-          </span>
+          <Brand variant="lockup" />
+          <span className="landing__brand-sub">{t('منصة تدريب ومسابقات')}</span>
         </Link>
 
         <div className="landing__nav-actions">

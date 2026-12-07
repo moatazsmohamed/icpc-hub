@@ -145,23 +145,28 @@ ufw enable
 
 ```bash
 docker run --rm --interactive --name icpc-judge-xxxx \
+  --user 65534:65534 \
   --network none \
   --memory <mem+512>m --memory-swap <mem+512>m \
   --cpus 0.5 \
   --read-only --tmpfs /tmp:rw,nosuid,nodev,size=128m \
   --security-opt no-new-privileges \
-  --cap-drop ALL --cap-add SETUID --cap-add SETGID \
+  --cap-drop ALL \
   --pids-limit 64 --ulimit nofile=128:128 --ipc none \
   --env HOME=/tmp --env TMPDIR=/tmp \
   icpc-judge-cpp:latest
 ```
 
+الأعلام دي مش مكتوبة هنا وخلاص: مصدرها `judge/dockerArgs.mjs` (دالة نقية)،
+وعليها اختبار وحدة في `server/test/judge-docker-args.test.mjs` بيفشل لو حد
+شال `--user` أو رجّع `--cap-add` أو فتح الشبكة.
+
 | الإعداد | بيمنع إيه |
 | --- | --- |
 | `--network none` | أي اتصال بالنت أو الشبكة الداخلية (سرقة بيانات، reverse shell) |
 | `--read-only` + `--tmpfs /tmp` | الكتابة على نظام ملفات المضيف |
-| `--cap-drop ALL` (+SETUID/SETGID بس) | استغلال أي capability (mount, ptrace, …) |
-| الـ runner root جوه الحاوية والطفل `nobody` | كود الطالب يقتل الـ runner أو يقرا/يكتب على `/proc` بتاعه |
+| `--user 65534:65534` | أي صلاحية جوه الحاوية: العملية مش root، ومفيش ملفات الحاوية قابلة للكتابة |
+| `--cap-drop ALL` بدون أي `--cap-add` | استغلال أي capability (mount, ptrace, setuid, …) |
 | `--pids-limit 64` | تفريخ عمليات (fork bomb) |
 | `--memory` / `--cpus` | استهلاك موارد السيرفر |
 | `--security-opt no-new-privileges` | رفع الصلاحيات عبر setuid |
@@ -170,27 +175,27 @@ docker run --rm --interactive --name icpc-judge-xxxx \
 وفوق ده، `runner.py` بيحط حدود على مستوى العملية نفسها:
 `RLIMIT_CPU` و `RLIMIT_AS` و `RLIMIT_FSIZE` (8MB) و `RLIMIT_NPROC`.
 
-### فصل المستخدمين + توقيع الرد (الإصلاح بتاع تزوير النتيجة)
+### الحاوية غير root + توقيع الرد (الإصلاح بتاع تزوير النتيجة)
 
-`--user 65534` اتشال عن قصد: لما الـ runner والطفل كانوا نفس المستخدم، كود
-الطالب كان يقدر:
+الحاوية كلها — الـ runner وكود الطالب — بتشتغل بمستخدم `65534` (nobody)، ومفيش
+capability واحدة مضافة. يعني مفيش `setuid` جوه الحاوية أصلًا، فالـ runner ما
+بيقدرش ينزل بالطفل لمستخدم تاني (وده مقصود).
 
-1. `kill(getppid())` — الإشارات محتاجة نفس الـ uid بس، مش root.
-2. يفتح `/proc/<runner>/fd/1` ويكتب فيه JSON مزيّف "كل التستات عدّت".
+اللي بيمنع تزوير النتيجة في الوضع ده:
 
-دلوقتي: الـ runner بيبدأ root جوه الحاوية (اللي أصلًا `--cap-drop ALL` و
-`no-new-privileges` و `read-only`)، وفي `limit_setter()` بينزل بالطفل:
+1. **`PR_SET_DUMPABLE=0`** على الـ runner → `/proc/<runner>` ملك root، فكود
+   الطالب مش قادر يقرا ذاكرة الـ runner ولا يكتب على `fd/1` بتاعه.
+2. **توقيع HMAC** لكل رد بمفتاح في ذاكرة الـ runner بس (بيوصل على stdin، مش في
+   env ولا argv) + السيرفر بيقبل الرد بس لو التوقيع صح **و** exit code = 0.
 
-```python
-os.setgroups([]); os.setgid(65534); os.setuid(65534)
-```
+اللي بيفضل ممكن: كود الطالب يقدر يقتل الـ runner (نفس المستخدم). النتيجة أسوأ
+حالة = التسليم يفشل بـ `internal_error` (مفيش رد موقّع أصلًا) — مش نتيجة مقبولة
+مزوّرة. ده مقايضة مقصودة: الحاوية غير root أهم من فصل مستخدمين جوه حاوية معزولة
+بالفعل.
 
-فالطفل مش قادر يبعت إشارة ولا يفتح `/proc` بتاع الـ runner، والـ runner كمان
-بيحط `PR_SET_DUMPABLE=0` على نفسه (طبقة تانية).
+للتشغيل بمستخدم تاني: `JUDGE_RUN_AS=1000:1000`.
 
-وفوق كده، كل رد من الـ runner موقّع HMAC-SHA256 بمفتاح عشوائي 32 بايت بيتولّد
-في ذاكرة `server.mjs` لكل job وبيتبعت على stdin (مش في env ولا في argv)،
-والسيرفر بيقبل الرد بس لو التوقيع صح **و** exit code = 0. شكل الرد:
+شكل الرد اللي الـ runner بيطبعه (سطر واحد موقّع):
 
 ```json
 {"v":1,"body":"<base64 لـ JSON>","sig":"<hex>"}

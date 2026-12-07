@@ -12,7 +12,7 @@
  */
 import { supabaseAdmin } from '../lib/supabase.js';
 import { log, securityEvent } from '../lib/logger.js';
-import { judgeSubmission, judgeBackendStatus } from './index.js';
+import { judgeSubmission, judgeBackendStatus, pistonBudgetStatus } from './index.js';
 import { aggregateVerdict, publicTestSummary } from './verdict.js';
 import { applyHintPenalty } from '../lib/scoring.js';
 import { config } from '../config.js';
@@ -184,6 +184,7 @@ export async function judgeStatus() {
     backend_preference: config.JUDGE_BACKEND,
     docker_service_up: health.ok,
     fallback_to_piston: config.JUDGE_FALLBACK_TO_PISTON,
+    piston: pistonBudgetStatus(),
     queue: { ...stats },
   };
 }

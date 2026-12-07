@@ -80,6 +80,12 @@ export const listProblems = (params = {}) => {
 
 export const getProblem = (slug) => api.get(`/api/problems/${encodeURIComponent(slug)}`);
 
+/**
+ * فتح التلميح اللي بعده. السيرفر هو اللي بيحدد المستوى وبيسجّل الفتح،
+ * والرد فيه نص التلميح ده بس — التلميحات المقفولة ما بتوصلش للمتصفح.
+ */
+export const openHint = (slug) => api.post(`/api/problems/${encodeURIComponent(slug)}/hints`, {});
+
 /* ============ التسليمات ============ */
 
 export const submitSolution = (payload) => api.post('/api/submissions', payload);

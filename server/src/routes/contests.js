@@ -9,6 +9,7 @@ import { supabaseAdmin } from '../lib/supabase.js';
 import { notFound } from '../lib/errors.js';
 import { optionalAuth, requireAuth, isAdmin } from '../lib/auth.js';
 import { computeScoreboard, formatMinutes } from '../lib/scoreboard.js';
+import { canAccessContest, onlyParticipatingTeams } from '../lib/contestAccess.js';
 
 export const contestsRouter = Router();
 
@@ -19,7 +20,10 @@ contestsRouter.get('/', optionalAuth, async (req, res, next) => {
       .select('id, slug, name, start_time, end_time, freeze_minutes, is_public')
       .order('start_time', { ascending: false })
       .limit(50);
-    if (!isAdmin(req.user)) builder = builder.eq('is_public', true);
+    // العامة للكل، والخاصة لصاحبها (المدرب) والأدمن — عشان صاحب المسابقة
+    // الخاصة يشوفها في القايمة بدل ما تختفي عنه.
+    if (!isAdmin(req.user) && req.user) builder = builder.or(`is_public.eq.true,created_by.eq.${req.user.id}`);
+    else if (!isAdmin(req.user)) builder = builder.eq('is_public', true);
 
     const { data, error } = await builder;
     if (error) throw error;
@@ -32,7 +36,7 @@ contestsRouter.get('/', optionalAuth, async (req, res, next) => {
 async function loadContest(slug) {
   const { data: contest, error } = await supabaseAdmin
     .from('contests')
-    .select('id, slug, name, start_time, end_time, freeze_minutes, is_public')
+    .select('id, slug, name, start_time, end_time, freeze_minutes, is_public, created_by')
     .eq('slug', slug)
     .maybeSingle();
   if (error) throw error;
@@ -42,7 +46,7 @@ async function loadContest(slug) {
 contestsRouter.get('/:slug', optionalAuth, async (req, res, next) => {
   try {
     const contest = await loadContest(req.params.slug);
-    if (!contest || (!contest.is_public && !isAdmin(req.user))) throw notFound('المسابقة مش موجودة');
+    if (!(await canAccessContest(supabaseAdmin, req.user, contest))) throw notFound('المسابقة مش موجودة');
 
     const { data: links, error } = await supabaseAdmin
       .from('contest_problems')
@@ -75,7 +79,7 @@ contestsRouter.get('/:slug', optionalAuth, async (req, res, next) => {
 contestsRouter.get('/:slug/scoreboard', requireAuth, async (req, res, next) => {
   try {
     const contest = await loadContest(req.params.slug);
-    if (!contest || (!contest.is_public && !isAdmin(req.user))) throw notFound('المسابقة مش موجودة');
+    if (!(await canAccessContest(supabaseAdmin, req.user, contest))) throw notFound('المسابقة مش موجودة');
 
     const [{ data: links }, { data: teams }, { data: members }, { data: submissions }] = await Promise.all([
       supabaseAdmin
@@ -91,10 +95,17 @@ contestsRouter.get('/:slug/scoreboard', requireAuth, async (req, res, next) => {
         .eq('contest_id', contest.id),
     ]);
 
+    // الفرق اللي عندها تسليم في المسابقة دي بس — مش كل فرق المنصة.
+    const contestTeams = onlyParticipatingTeams({
+      teams: teams ?? [],
+      members: members ?? [],
+      submissions: submissions ?? [],
+    });
+
     const rows = computeScoreboard({
       contest,
       problems: (links ?? []).map((l) => ({ code: l.code, problem_id: l.problem_id })),
-      teams: teams ?? [],
+      teams: contestTeams,
       members: members ?? [],
       submissions: submissions ?? [],
       isAdmin: isAdmin(req.user),

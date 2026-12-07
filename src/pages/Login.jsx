@@ -29,8 +29,10 @@ export default function Login() {
   const navigate = useNavigate();
   const t = useT();
   const [mode, setMode] = useState('login');
-  const [email, setEmail] = useState('moataz@cis.asu.edu.eg');
-  const [password, setPassword] = useState('demo1234');
+  // مفيش أي بيانات دخول مكتوبة في الكود: كل اللي بيوصل للمتصفح بيتشاف.
+  // وضع الديمو ليه زرار لوحده (enterDemo) وبيشتغل على بيانات تجريبية محلية.
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [name, setName] = useState('');
   const [handle, setHandle] = useState('');
   const [university, setUniversity] = useState('');

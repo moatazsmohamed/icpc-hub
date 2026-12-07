@@ -23,6 +23,8 @@ import { log, securityEvent } from '../lib/logger.js';
 import { enqueueSubmission, queueHasRoom } from '../judge/worker.js';
 import { config } from '../config.js';
 import { generateReview } from '../lib/codereview.js';
+import { canAccessContest } from '../lib/contestAccess.js';
+import { loadOpenedLevel } from '../lib/hintAccess.js';
 
 export const submissionsRouter = Router();
 
@@ -55,10 +57,20 @@ submissionsRouter.post('/', requireAuth, submissionLimiter, async (req, res, nex
     if (body.contest_id) {
       const { data: contest } = await supabaseAdmin
         .from('contests')
-        .select('id, start_time, end_time')
+        .select('id, start_time, end_time, is_public, created_by')
         .eq('id', body.contest_id)
         .maybeSingle();
       if (!contest) throw notFound('المسابقة مش موجودة');
+
+      // مسابقة مش بتاعته (خاصة لمدرب تاني) = مش موجودة بالنسبة له. من غير
+      // الفحص ده أي حد معاه الـ contest_id كان يبعت تسليم جواها.
+      if (!(await canAccessContest(supabaseAdmin, req.user, contest))) {
+        await securityEvent('contest.unauthorized_submission', {
+          user_id: req.user.id,
+          contest_id: contest.id,
+        });
+        throw notFound('المسابقة مش موجودة');
+      }
 
       const now = Date.now();
       if (now < new Date(contest.start_time).getTime()) throw conflict('المسابقة لسه مابدأتش');
@@ -72,6 +84,14 @@ submissionsRouter.post('/', requireAuth, submissionLimiter, async (req, res, nex
         .maybeSingle();
       if (!link) throw notFound('المسألة مش ضمن المسابقة دي');
     }
+
+    // التلميحات: بنقرا المستوى من سجل السيرفر (audit_log) مش من الـ body.
+    // `body.hint_level` لسه مقبول في الفاليديشن للتوافق، بس بيتجاهل تمامًا —
+    // من غير كده أي طالب يقرا التلميحات ويبعت 0 وياخد النقاط كاملة.
+    const hintLevel = await loadOpenedLevel(supabaseAdmin, {
+      userId: req.user.id,
+      problemId: problem.id,
+    });
 
     // بنسأل الطابور قبل ما نعمل الصف — من غير كده الصف بيتعمل pending وبعدين
     // الـ enqueue بيرمي، والصف يفضل pending للأبد (#9).
@@ -89,7 +109,7 @@ submissionsRouter.post('/', requireAuth, submissionLimiter, async (req, res, nex
         language: body.language,
         code: body.code,
         verdict: 'pending',
-        hint_level: body.hint_level,
+        hint_level: hintLevel,
         client_ip: ip,
       })
       .select('id, created_at')
@@ -106,7 +126,8 @@ submissionsRouter.post('/', requireAuth, submissionLimiter, async (req, res, nex
         contest_id: body.contest_id ?? null,
         language: body.language,
         code_bytes: Buffer.byteLength(body.code, 'utf8'),
-        hint_level: body.hint_level,
+        hint_level: hintLevel,
+        hint_level_from_client: body.hint_level,
       },
     });
 

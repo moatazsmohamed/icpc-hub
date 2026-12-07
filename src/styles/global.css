@@ -1394,6 +1394,8 @@ button {
 
 .chart__col {
   flex: 1;
+  /* min-width:0 عشان عمود ما يفرضش عرض أكبر من المتاح (تسميات إنجليزي أطول) */
+  min-width: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1415,6 +1417,10 @@ button {
 }
 
 .chart__label {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   font-size: 10.5px;
   color: var(--muted-2);
   font-family: var(--font-en);
@@ -2120,10 +2126,23 @@ button {
   gap: 4px;
 }
 
-.mnav__foot {
+.mnav__prefs {
   margin-top: auto;
-  padding-top: 12px;
+  padding-top: 14px;
   border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mnav__prefs-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.mnav__foot {
+  padding-top: 10px;
 }
 
 @keyframes mnav-fade {
@@ -2211,6 +2230,10 @@ button {
   }
   .topbar__actions .topbar__menu {
     display: inline-flex;
+  }
+  /* الوضع واللغة بقوا جوه قائمة الموبايل — الشريط: لوجو + مسار + زر القائمة */
+  .topbar__switches {
+    display: none;
   }
   .page,
   .topbar {
@@ -2586,5 +2609,84 @@ button {
   }
   .topbar .lang-switch > span:not(.lang-switch__code) {
     display: none;
+  }
+  /* الشارة بتختفي على الموبايل: زر القائمة + الوضع + اللغة + التنبيهات بياخدوا العرض */
+  .topbar__source {
+    display: none;
+  }
+  /* بلوك العنوان بيلاقي مكانه وينقص بـ … بدل ما يفيض أفقيًا */
+  .topbar > div:first-child {
+    min-width: 0;
+  }
+  .topbar__crumbs {
+    overflow: hidden;
+  }
+  .topbar__crumbs span {
+    white-space: nowrap;
+  }
+  /* مسافة جانبية واحدة (16px) في كل الصفحات على الموبايل */
+  .page,
+  .topbar {
+    padding-inline: 16px;
+  }
+  .landing {
+    padding-inline: 16px;
+  }
+  .auth {
+    padding-inline: 16px;
+  }
+
+  /* الشريط على الموبايل: سطر واحد بس — اللوجو + مسار الصفحة.
+     سطر العنوان تحت بيعيد نفس الاسم، فبيتشال بدل ما يتصادم مع الـ crumbs. */
+  .topbar {
+    min-height: 52px;
+    padding-block: 8px;
+    gap: 10px;
+  }
+  .topbar__title {
+    display: none;
+  }
+  /* جرس التنبيهات لسه من غير وظيفة — مش واخد مكان على الموبايل */
+  .topbar__bell {
+    display: none;
+  }
+  .topbar__brand {
+    height: 18px;
+  }
+  .topbar__crumbs {
+    gap: 6px;
+    min-width: 0;
+  }
+  .topbar__crumb {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .topbar__title {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  /* نفس الحكاية في هيدر الصفحة الرئيسية */
+  .landing__nav-actions .theme-switch > span,
+  .landing__nav-actions .lang-switch > span:not(.lang-switch__code) {
+    display: none;
+  }
+  .landing__nav {
+    gap: 10px;
+  }
+  .landing__brand {
+    min-width: 0;
+  }
+  .landing__brand > span {
+    min-width: 0;
+    overflow: hidden;
+  }
+  .landing__brand-name,
+  .landing__brand-sub {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: block;
   }
 }

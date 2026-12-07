@@ -4,6 +4,9 @@ import { NavLink, useLocation } from 'react-router-dom';
 import { NAV_LINKS, isNavActive } from '../lib/nav.js';
 import { NAV_ICONS } from './navIcons.js';
 import { IconClose, IconUser } from './Icons';
+import { useT } from '../i18n/index.js';
+import ThemeSwitch from './ThemeSwitch';
+import LanguageSwitch from './LanguageSwitch';
 
 /**
  * قائمة التنقّل على الموبايل (تحت 900px): نفس روابط السايدبار في درج.
@@ -17,6 +20,7 @@ export default function MobileNav({ open, onClose, triggerRef }) {
   const onCloseRef = useRef(onClose);
   onCloseRef.current = onClose;
   const { pathname } = useLocation();
+  const t = useT();
 
   // أي تنقّل بيقفل القائمة (لو التنقّل جاي من رابط جوه الدرج أو من مكان تاني)
   useEffect(() => {
@@ -88,22 +92,22 @@ export default function MobileNav({ open, onClose, triggerRef }) {
         id="mobile-nav"
         role="dialog"
         aria-modal="true"
-        aria-label="قائمة التنقل"
+        aria-label={t('قائمة التنقل')}
         ref={panelRef}
       >
         <div className="mnav__head">
-          <span className="mnav__title">التنقّل</span>
+          <span className="mnav__title">{t('التنقّل')}</span>
           <button
             type="button"
             className="btn btn--ghost btn--sm"
             onClick={() => onCloseRef.current()}
-            aria-label="إغلاق القائمة"
+            aria-label={t('إغلاق القائمة')}
           >
             <IconClose width={18} height={18} />
           </button>
         </div>
 
-        <nav className="mnav__links" aria-label="روابط المنصة">
+        <nav className="mnav__links" aria-label={t('روابط المنصة')}>
           {NAV_LINKS.map(({ to, label, icon, badge, live }) => {
             const Icon = NAV_ICONS[icon];
             return (
@@ -116,7 +120,7 @@ export default function MobileNav({ open, onClose, triggerRef }) {
                 <span className="nav-item__icon">
                   <Icon />
                 </span>
-                <span>{label}</span>
+                <span>{t(label)}</span>
                 {badge && <span className="nav-item__badge num">{badge}</span>}
                 {live && (
                   <span className="nav-item__badge" style={{ color: 'var(--accent)' }}>
@@ -128,12 +132,20 @@ export default function MobileNav({ open, onClose, triggerRef }) {
           })}
         </nav>
 
+        <div className="mnav__prefs">
+          <span className="mnav__title">{t('العرض')}</span>
+          <div className="mnav__prefs-row">
+            <ThemeSwitch />
+            <LanguageSwitch />
+          </div>
+        </div>
+
         <div className="mnav__foot">
           <NavLink to="/login" className="nav-item" onClick={() => onCloseRef.current()}>
             <span className="nav-item__icon">
               <IconUser />
             </span>
-            <span>تسجيل الدخول</span>
+            <span>{t('تسجيل الدخول')}</span>
           </NavLink>
         </div>
       </div>

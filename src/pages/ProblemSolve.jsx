@@ -219,17 +219,20 @@ export default function ProblemSolve() {
             )
               .filter(Boolean)
               .map((text, index) => (
-                <p key={index}>{text}</p>
+                // dir="auto": محتوى المسألة عربي حتى لو الواجهة إنجليزي (LTR)
+                <p key={index} dir="auto">
+                  {text}
+                </p>
               ))}
 
-            {problem.statement.ask && <p>{problem.statement.ask}</p>}
+            {problem.statement.ask && <p dir="auto">{problem.statement.ask}</p>}
 
             <div className="statement__io">
-              <div className="io-box">
+              <div className="io-box" dir="auto">
                 <b>{t('المدخلات')}</b>
                 {problem.statement.input}
               </div>
-              <div className="io-box">
+              <div className="io-box" dir="auto">
                 <b>{t('المخرجات')}</b>
                 {problem.statement.output}
               </div>
@@ -272,7 +275,9 @@ export default function ProblemSolve() {
                       </div>
                     </div>
                     {sample.note && (
-                      <p style={{ fontSize: 12.5, color: 'var(--muted-2)', marginTop: 8 }}>{sample.note}</p>
+                      <p dir="auto" style={{ fontSize: 12.5, color: 'var(--muted-2)', marginTop: 8 }}>
+                        {sample.note}
+                      </p>
                     )}
                   </div>
                 ))}

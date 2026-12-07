@@ -1,5 +1,10 @@
 // تسجيل الدخول وإنشاء الحساب
 export default {
+  'نسيت كلمة المرور؟ (قريبًا)': 'Forgot your password? (soon)',
+  'استرجاع كلمة المرور مش متاح لسه — بيتفعّل في تحديث جاي.':
+    'Password recovery is not available yet — it is coming in a future update.',
+  'لو الإيميل ده مش مستخدم قبل كده، اتعمل حسابك وهيوصلك إيميل تأكيد. فعّل الإيميل الأول وبعدها سجّل الدخول.':
+    'If this email is new, your account was created and a confirmation email is on its way. Confirm your email first, then sign in.',
   'بنك مسائل مصنّف بالموضوع والمستوى، وكل مسألة بتوريك نسبة الحل قبل ما تبدأ.':
     'A problem bank sorted by topic and level, where every problem shows its solve rate before you start.',
   'hints تدريجية بدل الحل الجاهز — كل تلميح بيفتح خطوة تفكير، مش بيحرق المسألة.':

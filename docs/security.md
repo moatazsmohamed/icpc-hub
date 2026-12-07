@@ -12,7 +12,11 @@
 | كود الطالب يوصل للسيرفر | حاوية جديدة لكل تسليم، بتتشال بعدها | `judge/server.mjs` → `dockerArgs()` |
 | الكود يتصل بالنت | `--network none` | نفس المكان |
 | الكود يقرا ملفات المضيف | `--read-only` + `--tmpfs /tmp` بس | نفس المكان |
-| الكود ياخد root | `--user 65534:65534` + `USER 65534` في الصورة + `--cap-drop ALL` + `no-new-privileges` | `judge/Dockerfile.*` + `dockerArgs()` |
+| كود الطالب ياخد root | `--cap-drop ALL` + `no-new-privileges` + `--read-only`، والـ runner (root جوه الحاوية) بينزل بالطفل لـ uid 65534 قبل `exec` | `judge/runner.py` → `limit_setter()` |
+| كود الطالب يقتل الـ runner أو يكتب على `/proc` بتاعه | الطفل بمستخدم تاني (kill محتاج نفس الـ uid) + `PR_SET_DUMPABLE=0` على الـ runner | `runner.py` → `limit_setter()` + `harden_self()` |
+| كود الطالب يزوّر نتيجة التصحيح على stdout | رد الـ runner موقّع HMAC-SHA256 بمفتاح عشوائي لكل job (في الذاكرة، على stdin) والسيرفر بيقبل بس التوقيع الصح مع exit code = 0 | `judge/verify.mjs` + `judge/server.mjs` |
+| تسليم ياخد وقت غير محدود | سقف مطلق `JUDGE_MAX_TOTAL_MS` (45 ثانية) مهما كان عدد التستات | `judge/server.mjs` |
+| حاوية بتفضل شغالة بعد ما الـ API سحب | `AbortController` على الطلب → `docker kill` فورًا | `judge/server.mjs` |
 | استهلاك كل موارد السيرفر | `--memory` + `--cpus 0.5` + `--pids-limit 64` | `dockerArgs()` |
 | حلقة لا نهائية | `RLIMIT_CPU` + `subprocess timeout` + `docker kill` عند تخطي الوقت الكلي | `judge/runner.py` + `server.mjs` |
 | تفجير الذاكرة | `RLIMIT_AS` (بايثون/C++) و `-Xmx` (جافا) | `runner.py` |
@@ -43,8 +47,10 @@ cd judge && sudo -u icpc-judge ./smoke-test.sh
 | مستخدم يرفع دوره | صلاحية على مستوى العمود: `role` مش قابل للتعديل | `0002_rls.sql` |
 | مستخدم يشوف بيانات غيره | RLS على 13 جدول + فحص في الـ API | `0002_rls.sql` + كل route |
 | IDOR (`/submissions/<id>` بتاع حد تاني) | فحص ملكية/مدرب/أدمن، ورد **404** مش 403 | `routes/submissions.js` |
-| تصعيد لدور أعلى في التسجيل | السكيما بتقبل `student`/`coach` بس | `lib/validate.js` |
-| بروفايل مزور أثناء التسجيل | التريجر بياخد الدور من الميتاداتا كـ student/coach فقط | `0001_schema.sql` |
+| تصعيد لدور أعلى في التسجيل | الدور مش في السكيما أصلًا؛ السيرفر بيكتب `student`، والترقية من الأدمن بس | `lib/validate.js` + `lib/registration.js` |
+| بروفايل مزور أثناء التسجيل | التريجر بيتجاهل `role` في الميتاداتا ويحط `student` دايمًا (كان أي حد بـ anon key يعمل حساب coach بـ signUp مباشر) | `0001_schema.sql` |
+| طالب يعمل فريق بنفسه كمدرب ويضيف أي حد | `teams_insert_own` بتشترط `is_coach()`، و`coaches_user()` بتشترط دور المدرب، ومفيش أي كتابة على `team_members` من العميل | `0002_rls.sql` |
+| قراءة الحل المرجعي من غير ما تحل | سياسة `problem_solutions_select_solved` بتشترط تسليم `accepted` لنفس المستخدم | `0002_rls.sql` |
 
 **إزاي تتأكد:** `cd supabase/tests && npm test` → 38 اختبار، منهم 5 عن
 تصعيد الصلاحيات والوصول لصفوف الغير.
@@ -71,6 +77,8 @@ cd judge && sudo -u icpc-judge ./smoke-test.sh
 | --- | --- | --- |
 | التسليم | 10 / دقيقة لكل مستخدم | `lib/rateLimit.js` |
 | محاولات الدخول | 5 فاشلة → قفل 15 دقيقة (لكل إيميل + IP) | `lib/rateLimit.js` |
+| محاولات الدخول لكل إيميل | تأخير تدريجي بعد 5، قفل بعد 25 (بيمسك التوزيع على IPs) | `lib/rateLimit.js` → `EmailThrottle` |
+| التسجيل | 5 حسابات في الساعة لكل IP + تأكيد إيميل إجباري | `lib/rateLimit.js` + `routes/auth.js` |
 | حد عام | 120 / دقيقة لكل IP | `app.js` |
 | طابور التصحيح | 200 طلب، تزامن 2 | `judge/worker.js` |
 | حجم الطلب | 96KB | `app.js` |
@@ -93,6 +101,7 @@ cd server && npm run pentest -- --base http://localhost:8787 --token <TOKEN> --p
 | `X-Frame-Options` | `DENY` | `app.js` |
 | `Referrer-Policy` | `no-referrer` | `app.js` |
 | CORS | الدومين بتاع الواجهة بس، بدون `*` وبدون credentials | `app.js` |
+| CSP للواجهة (Vercel) | `default-src 'self'` + `frame-ancestors 'none'` + `X-Frame-Options: DENY` | `vercel.json` |
 | HTTPS | الطلبات غير المشفرة بترفض في الإنتاج | `app.js` |
 
 **إزاي تتأكد:** `curl -sI https://<api>/healthz | grep -i -E 'content-security|x-frame|strict-transport'`
@@ -138,6 +147,8 @@ cd supabase/tests && npm audit
 | محاولة IDOR | `security.submission.idor_attempt` |
 | مراجعة من برة الفريق | `security.review.outsider_attempt` |
 | فشل الـ judge | `judge.backend_failed` + `judge.fallback_used` |
+| رد runner غير موثوق (تزوير/قتل) | `judge.reply_rejected` + `security.judge.integrity_failure` |
+| محاولة إرسال تستات مخفية لـ Piston | `judge.piston_blocked` |
 
 كل الأحداث دي بتخرج JSON في سطر واحد، ولو `ALERT_WEBHOOK_URL` متحدد
 بيتبعت تنبيه على Slack/Discord.
@@ -186,11 +197,11 @@ systemctl stop icpc-judge
 | البند | الحالة | الدليل |
 | --- | --- | --- |
 | تنفيذ الكود معزول بالكامل | ✅ الإعدادات + ⚠️ تأكيد على السيرفر | `judge/server.mjs`, `smoke-test.sh` |
-| RLS على كل جدول بدون استثناء | ✅ | `0002_rls.sql` + 38 اختبار |
+| RLS على كل جدول بدون استثناء | ✅ | `0002_rls.sql` + 43 اختبار |
 | كل endpoint بيفحص الهوية والصلاحية | ✅ | `requireAuth` على كل مسار حسّاس |
 | اختبار IDOR يدوي | ✅ | `pentest.mjs` + `rls.test.mjs` |
 | مفيش مفتاح في الكود أو تاريخ git | ✅ | `.env` متجاهل + `config.js` بيرفض |
-| Rate limiting شغال ومتجرب | ✅ | `rateLimit.js` + `pentest.mjs` |
+| Rate limiting شغال ومتجرب | ✅ | `rateLimit.js` + `pentest.mjs` + `client-ip.test.mjs` |
 | Security headers | ✅ | `app.js` |
 | npm audit بدون ثغرات عالية | ✅ | 0 vulnerabilities |
 | Logging شغال | ✅ | JSON logs + `audit_log` |
@@ -214,12 +225,43 @@ systemctl stop icpc-judge
 
 ---
 
+## 13) بعد مراجعة الاختراق على PR #1 (7 ديسمبر 2026)
+
+مراجعة هجومية على الفرع `feat/backend-security` لقيت 6 ثغرات حقيقية (اتنفذت
+بالفعل، مش نظرية). دي كل واحدة وإصلاحها والاختبار اللي بيمنع رجوعها:
+
+| # | الثغرة | الإصلاح | الاختبار |
+| --- | --- | --- | --- |
+| 1 | كود الطالب يزوّر نتيجة التصحيح (نفس uid الـ runner → يكتب على `/proc/<pid>/fd/1` ويقتله) | فصل مستخدم الطفل (setuid لـ 65534) + `PR_SET_DUMPABLE=0` + HMAC لكل job + قبول بس مع exit 0 | `server/test/judge-integrity.test.mjs` + `judge/poc/poc-judge-forgery.py` |
+| 2 | أي طالب يعمل فريق كمدرب ويضيف أي حد → يقرا كود كل المنافسين وتقارير التشابه | `is_coach()` في `teams_insert_own`، دور في `coaches_user()`، وسحب كل كتابة `team_members` من `authenticated` | `supabase/tests/rls.test.mjs` + `poc-rls-escalation.mjs` |
+| 3 | تجاوز حدود المعدل وقفل الدخول بـ `X-Forwarded-For` | `clientIp()` بقت `req.ip` مع `trust proxy` مضبوط + عدّاد على الإيميل | `server/test/client-ip.test.mjs` |
+| 4 | قراءة الحل المرجعي لأي مسألة منشورة من غير حل | `problem_solutions_select_solved` بتشترط `accepted` | `rls.test.mjs` + `poc-rls-escalation.mjs` |
+| 5 | تعطيل الـ judge + تسريب التستات المخفية لـ Piston | سقف وقت كلي، قتل الحاوية عند سحب الطلب، وقفل Piston على التستات المخفية | `judge-integrity.test.mjs` |
+| 6 | تسجيل بدون تأكيد إيميل + بدون حد + دور من العميل + كشف الإيميلات المسجلة | `email_confirm: false`، حد على `/register`، الدور من السيرفر، ورد واحد لكل الحالات | `server/test/registration.test.mjs` |
+
+كمان: `/healthz` بقى `{ok}` للعامة والتفاصيل خلف توكن، و`vercel.json` بقى فيه CSP
+و`X-Frame-Options: DENY`، والتسليم مابقاش يفضل `pending` لو الطابور مليان.
+
+**إزاي تعيد التجربة:**
+
+```bash
+cd server && npm test                      # 59 اختبار
+cd supabase/tests && npm test              # 43 اختبار RLS
+cd supabase/tests && node poc-rls-escalation.mjs
+cd judge/poc && python3 poc-judge-forgery.py
+```
+
+---
+
 ## حدود معروفة (بنقولها قبل ما حد يسأل)
 
 1. **قفل الدخول في الذاكرة** — بيحمي مسار الـ API بس؛ أي حد يقدر يكلم مشروع
    Supabase مباشرة. الحل الكامل: قفل في قاعدة البيانات أو WAF.
-2. **Piston العام fallback** — العزل مسؤولية خدمة تانية، والتستات بتعدي عليها.
-   للتحكيم: خلي الـ judge على الـ VPS واقفل الـ fallback (`JUDGE_FALLBACK_TO_PISTON=0`).
-3. **`email_confirm: true`** في التسجيل — مقصود للديمو.
-4. **تأكيد إعدادات Docker على السيرفر الفعلي** لسه محتاج تشغيل `smoke-test.sh`
+2. **Piston العام** — بقى مقفول افتراضيًا (`JUDGE_FALLBACK_TO_PISTON=0`)، والتستات
+   المخفية مش بتعدي له إلا بمفتاح `PISTON_ALLOW_HIDDEN_TESTS=1` صريح. في وضع
+   `JUDGE_BACKEND=piston` التسليمات اللي فيها تستات مخفية بتفشل بـ internal_error.
+3. **تأكيد إعدادات Docker على السيرفر الفعلي** لسه محتاج تشغيل `smoke-test.sh`
    مرة واحدة على الـ VPS (الكود جاهز، التنفيذ على جهاز الهاكاثون).
+4. **حدود المعدل في الذاكرة** (زي البند 1) — نسخة واحدة بس.
+5. **الكومبايلر مش محدود بـ RLIMIT_AS** — قوالب C++ تقيلة تقدر تطلع
+   `compilation_error` بدل ما تقتل الحاوية على الأغلب، لكن مش مضمونة 100%.

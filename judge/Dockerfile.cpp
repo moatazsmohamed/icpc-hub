@@ -8,7 +8,8 @@ RUN apt-get update \
 COPY runner.py /judge/runner.py
 RUN chmod 0555 /judge/runner.py
 
-# مستخدم غير root جوه الحاوية (رقم nobody) — طبقة تانية فوق --user في docker run
-USER 65534:65534
+# الـ runner بيشتغل root جوه الحاوية عشان ينزل بكود الطالب لـ nobody قبل exec
+# (setuid في runner.py). الطفل نفسه مش root — وده اللي بيمنع قتل الـ runner
+# أو الكتابة على /proc بتاعه.
 
 ENTRYPOINT ["python3", "-I", "/judge/runner.py"]

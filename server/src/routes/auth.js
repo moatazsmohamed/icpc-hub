@@ -12,13 +12,16 @@
 import { Router } from 'express';
 import { supabaseAdmin, supabaseAuth } from '../lib/supabase.js';
 import { loginSchema, parse, refreshSchema, registerSchema } from '../lib/validate.js';
-import { badRequest, conflict, tooMany, unauthorized } from '../lib/errors.js';
-import { clientIp, cleanText } from '../lib/sanitize.js';
+import { tooMany, unauthorized } from '../lib/errors.js';
+import { clientIp } from '../lib/sanitize.js';
 import { log, securityEvent } from '../lib/logger.js';
-import { loginThrottle, loginIpLimiter } from '../lib/rateLimit.js';
+import { loginEmailThrottle, loginIpLimiter, loginThrottle, registerLimiter } from '../lib/rateLimit.js';
+import { buildCreateUserPayload, registerResponseBody } from '../lib/registration.js';
 import { requireAuth } from '../lib/auth.js';
 
 export const authRouter = Router();
+
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 async function audit(action, { userId, ip, meta }) {
   try {
@@ -33,47 +36,27 @@ async function audit(action, { userId, ip, meta }) {
   }
 }
 
-authRouter.post('/register', async (req, res, next) => {
+authRouter.post('/register', registerLimiter, async (req, res, next) => {
   try {
     const body = parse(registerSchema, req.body);
     const ip = clientIp(req);
+    const emailDomain = body.email.split('@')[1];
 
-    const { data, error } = await supabaseAdmin.auth.admin.createUser({
-      email: body.email,
-      password: body.password,
-      email_confirm: true, // المنصة تدريبية؛ لو عايز تأكيد إيميل شيل السطر ده
-      user_metadata: {
-        name: cleanText(body.name, { max: 80, multiline: false }),
-        handle: body.handle,
-        role: body.role,
-        university: body.university ? cleanText(body.university, { max: 120, multiline: false }) : null,
-      },
-    });
+    const { data, error } = await supabaseAdmin.auth.admin.createUser(buildCreateUserPayload(body));
 
     if (error) {
-      if (String(error.message).toLowerCase().includes('already')) {
-        throw conflict('الإيميل ده مسجّل بالفعل');
-      }
-      throw badRequest('التسجيل فشل', [{ field: 'email', message: error.message }]);
+      // مفيش تمييز بين "الإيميل مسجّل" وأي فشل تاني، لا في الرسالة ولا في
+      // الكود ولا في الحالة: الاتنين 202 بنفس النص. قبل كده كان 409
+      // "الإيميل ده مسجّل بالفعل" وده كان بيكشف مين عنده حساب.
+      log.warn('auth.register_rejected', { ip, email_domain: emailDomain });
+      await audit('auth.register_rejected', { ip, meta: { email_domain: emailDomain } });
+      return res.status(202).json(registerResponseBody());
     }
 
-    const { data: session, error: signInError } = await supabaseAuth.auth.signInWithPassword({
-      email: body.email,
-      password: body.password,
-    });
-    if (signInError) throw badRequest('اتعمل الحساب بس الدخول فشل، جرّب تسجل دخول');
-
-    await audit('auth.registered', { userId: data.user.id, ip, meta: { role: body.role } });
-    log.info('auth.registered', { user_id: data.user.id, role: body.role });
-
-    res.status(201).json({
-      user: { id: data.user.id, email: data.user.email },
-      session: {
-        access_token: session.session.access_token,
-        refresh_token: session.session.refresh_token,
-        expires_at: session.session.expires_at,
-      },
-    });
+    await audit('auth.registered', { userId: data.user.id, ip, meta: { role: 'student' } });
+    log.info('auth.registered', { user_id: data.user.id });
+    // مفيش session هنا: الحساب مقفول لحد ما الإيميل يتأكد.
+    return res.status(202).json(registerResponseBody());
   } catch (err) {
     next(err);
   }
@@ -92,6 +75,16 @@ authRouter.post('/login', loginIpLimiter, async (req, res, next) => {
       });
     }
 
+    // عدّاد الإيميل لوحده: بيمسك المحاولات الموزّعة على IPs مختلفة.
+    const emailGate = loginEmailThrottle.check(body.email);
+    if (emailGate.blocked) {
+      await securityEvent('auth.login_email_locked', { email_domain: body.email.split('@')[1], ip });
+      throw tooMany('محاولات كتير على الحساب ده، استنى شوية وجرّب تاني', {
+        retry_after_ms: emailGate.retryAfterMs,
+      });
+    }
+    if (emailGate.delayMs) await sleep(emailGate.delayMs);
+
     const { data, error } = await supabaseAuth.auth.signInWithPassword({
       email: body.email,
       password: body.password,
@@ -99,6 +92,7 @@ authRouter.post('/login', loginIpLimiter, async (req, res, next) => {
 
     if (error) {
       const state = loginThrottle.fail(body.email, ip);
+      loginEmailThrottle.fail(body.email);
       await audit('auth.login_failed', { ip, meta: { email_domain: body.email.split('@')[1] } });
       log.warn('auth.login_failed', { ip, email_domain: body.email.split('@')[1] });
       if (state.locked) {
@@ -112,6 +106,7 @@ authRouter.post('/login', loginIpLimiter, async (req, res, next) => {
     }
 
     loginThrottle.reset(body.email, ip);
+    loginEmailThrottle.reset(body.email);
     await audit('auth.login', { userId: data.user.id, ip });
     log.info('auth.login', { user_id: data.user.id, ip });
 

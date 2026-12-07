@@ -80,6 +80,31 @@ teamsRouter.get('/:id', requireAuth, async (req, res, next) => {
   }
 });
 
+/**
+ * الخروج من الفريق.
+ *
+ * ليه مسار سيرفر بدل ما العميل يمسح الصف بنفسه؟ لأن الـ authenticated مالوش
+ * INSERT/UPDATE/DELETE على team_members خلاص (شوف 0002_rls.sql بند 6): لو
+ * سيبنا DELETE للعميل، لازم نسيب سياسة عليها، وأي سياسة على الجدول ده بتفتح
+ * باب تصعيد. كل الكتابة بقت من هنا بمفتاح السيرفر، وكل واحد بيشيل نفسه بس.
+ */
+teamsRouter.post('/leave', requireAuth, async (req, res, next) => {
+  try {
+    const { data, error } = await supabaseAdmin
+      .from('team_members')
+      .delete()
+      .eq('user_id', req.user.id)
+      .select('team_id');
+    if (error) throw error;
+    if (!data?.length) throw notFound('إنت مش عضو في أي فريق');
+
+    log.info('team.left', { user_id: req.user.id, team_id: data[0].team_id });
+    res.json({ left: true, team_id: data[0].team_id });
+  } catch (err) {
+    next(err);
+  }
+});
+
 teamsRouter.post('/join', requireAuth, async (req, res, next) => {
   try {
     const { invite_code } = parse(joinTeamSchema, req.body);

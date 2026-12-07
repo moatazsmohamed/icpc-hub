@@ -17,11 +17,27 @@ const csv = (def) =>
     .default(def)
     .transform((v) => v.split(',').map((s) => s.trim()).filter(Boolean));
 
+/**
+ * trust proxy بتاع Express — بيحدد مين الـ proxy الموثوق اللي كلامه عن IP
+ * العميل بيتقبل. false = مفيش proxy (req.ip = عنوان الـ peer).
+ * رقم = عدد الهوبات، أو قايمة CIDR/أسماء.
+ */
+const trustProxy = z
+  .string()
+  .optional()
+  .transform((v) => {
+    const raw = String(v ?? '').trim();
+    if (!raw || ['0', 'false', 'no', 'off'].includes(raw.toLowerCase())) return false;
+    if (/^\d+$/.test(raw)) return Number(raw);
+    const list = raw.split(',').map((s) => s.trim()).filter(Boolean);
+    return list.length ? list : false;
+  });
+
 const schema = z
   .object({
     NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
     PORT: z.coerce.number().int().min(1).max(65535).default(8787),
-    TRUST_PROXY: bool(false),
+    TRUST_PROXY: trustProxy,
 
     SUPABASE_URL: z.string().url(),
     SUPABASE_ANON_KEY: z.string().min(20),
@@ -33,9 +49,17 @@ const schema = z
     JUDGE_SERVICE_URL: z.string().url().default('http://127.0.0.1:2358'),
     JUDGE_SERVICE_TOKEN: z.string().min(16, 'توكن الـ judge service لازم 16 حرف على الأقل'),
     JUDGE_TIMEOUT_MS: z.coerce.number().int().min(1000).max(300000).default(60000),
-    JUDGE_FALLBACK_TO_PISTON: bool(true),
+    // الافتراضي false: أي فشل في الـ judge = judge_error واضح، ومفيش إرسال
+    // تستات لأي خدمة برّه. حتى لو اتفتح، التستات المخفية مش بتعدي (شوف
+    // judge/index.js → pistonAllowedFor).
+    JUDGE_FALLBACK_TO_PISTON: bool(false),
+    // مفتاح هروب صريح للأدمن بس: لو اتحط، التستات المخفية تروح Piston كمان.
+    // معناه إن أسئلة المسابقة بتطلع لخدمة عامة — مش بيتفعّل إلا بقرار واعي.
+    PISTON_ALLOW_HIDDEN_TESTS: bool(false),
     PISTON_URL: z.string().url().default('https://emkc.org/api/v2/piston'),
     PISTON_TIMEOUT_MS: z.coerce.number().int().min(1000).max(120000).default(20000),
+    // توكن قراءة تفاصيل /healthz (حالة الـ docker والطابور). الزائر بياخد {ok}.
+    JUDGE_STATUS_TOKEN: z.string().min(16).optional().or(z.literal('')),
 
     SUBMISSION_RATE_LIMIT: z.coerce.number().int().min(1).max(120).default(10),
     SUBMISSION_RATE_WINDOW_MS: z.coerce.number().int().min(1000).default(60000),
@@ -44,6 +68,13 @@ const schema = z
     LOGIN_MAX_ATTEMPTS: z.coerce.number().int().min(1).max(50).default(5),
     LOGIN_WINDOW_MS: z.coerce.number().int().min(1000).default(15 * 60 * 1000),
     LOGIN_LOCKOUT_MS: z.coerce.number().int().min(1000).default(15 * 60 * 1000),
+    // عدّاد على الإيميل لوحده (مهاجم بيوزّع المحاولات على IPs): تأخير تدريجي
+    // بعد LOGIN_EMAIL_SOFT_LIMIT فشل، وقفل بعد LOGIN_EMAIL_HARD_LIMIT.
+    LOGIN_EMAIL_SOFT_LIMIT: z.coerce.number().int().min(1).max(100).default(5),
+    LOGIN_EMAIL_HARD_LIMIT: z.coerce.number().int().min(2).max(200).default(25),
+    LOGIN_EMAIL_MAX_DELAY_MS: z.coerce.number().int().min(0).max(30000).default(5000),
+    REGISTER_RATE_LIMIT: z.coerce.number().int().min(1).max(100).default(5),
+    REGISTER_RATE_WINDOW_MS: z.coerce.number().int().min(1000).default(60 * 60 * 1000),
     MAX_CODE_BYTES: z.coerce.number().int().min(1024).max(1024 * 1024).default(65536),
 
     SIMILARITY_ENABLED: bool(true),
@@ -70,6 +101,18 @@ const schema = z
     }
     if (cfg.JUDGE_BACKEND === 'docker' && !cfg.JUDGE_SERVICE_TOKEN) {
       ctx.addIssue({ code: 'custom', message: 'JUDGE_BACKEND=docker محتاج JUDGE_SERVICE_TOKEN' });
+    }
+    if (cfg.NODE_ENV === 'production' && cfg.TRUST_PROXY === false) {
+      ctx.addIssue({
+        code: 'custom',
+        message: 'في الإنتاج لازم TRUST_PROXY يتحدد (عدد هوبات الـ proxy) وإلا req.ip بيبقى عنوان الـ proxy لكل الناس',
+      });
+    }
+    if (cfg.NODE_ENV === 'production' && cfg.JUDGE_FALLBACK_TO_PISTON && !cfg.PISTON_ALLOW_HIDDEN_TESTS) {
+      ctx.addIssue({
+        code: 'custom',
+        message: 'JUDGE_FALLBACK_TO_PISTON في الإنتاج بلا فايدة: التستات المخفية مش بتعدي لـ Piston. سيبها 0.',
+      });
     }
   });
 

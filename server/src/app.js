@@ -22,8 +22,11 @@ export function createApp() {
   const app = express();
   app.disable('x-powered-by');
 
-  // خلف proxy واحد (Vercel/nginx) — عشان req.ip يبقى IP العميل الحقيقي
-  if (config.TRUST_PROXY) app.set('trust proxy', 1);
+  // خلف proxy (Vercel/nginx) — عشان req.ip يبقى IP العميل الحقيقي.
+  // القيمة في config.TRUST_PROXY: عدد الهوبات (رقم) أو قايمة CIDR موثوقة.
+  // لو false، Express بيرمي x-forwarded-for و req.ip = عنوان الـ peer،
+  // وده الافتراضي الآمن (مفيش هيدر من العميل بيغيّر هويته).
+  if (config.TRUST_PROXY !== false) app.set('trust proxy', config.TRUST_PROXY);
 
   // ---------------------------------------------------------------------------
   // 1) رؤوس الحماية. الـ API بيرجّع JSON بس، فـ CSP بيقفل كل حاجة:

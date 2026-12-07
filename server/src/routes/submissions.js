@@ -20,7 +20,7 @@ import { requireAuth, isAdmin } from '../lib/auth.js';
 import { submissionLimiter } from '../lib/rateLimit.js';
 import { clientIp } from '../lib/sanitize.js';
 import { log, securityEvent } from '../lib/logger.js';
-import { enqueueSubmission } from '../judge/worker.js';
+import { enqueueSubmission, queueHasRoom } from '../judge/worker.js';
 
 export const submissionsRouter = Router();
 
@@ -71,6 +71,13 @@ submissionsRouter.post('/', requireAuth, submissionLimiter, async (req, res, nex
       if (!link) throw notFound('المسألة مش ضمن المسابقة دي');
     }
 
+    // بنسأل الطابور قبل ما نعمل الصف — من غير كده الصف بيتعمل pending وبعدين
+    // الـ enqueue بيرمي، والصف يفضل pending للأبد (#9).
+    if (!queueHasRoom()) {
+      await securityEvent('judge.queue_full', { user_id: req.user.id });
+      throw tooMany('الطابور مليان دلوقتي، جرّب تاني بعد شوية');
+    }
+
     const { data: inserted, error: insertError } = await supabaseAdmin
       .from('submissions')
       .insert({
@@ -109,7 +116,12 @@ submissionsRouter.post('/', requireAuth, submissionLimiter, async (req, res, nex
     try {
       enqueueSubmission(inserted.id);
     } catch {
-      // الطابور مليان: الصف اتعمل، بس التصحيح هيتأخر — نرجّع 429 واضح
+      // سباق نادر: الطابور امتلا بين الفحص والـ enqueue. الصف موجود، فبنقفله
+      // بحالة نهائية بدل ما يفضل pending للأبد.
+      await supabaseAdmin
+        .from('submissions')
+        .update({ verdict: 'internal_error', judged_at: new Date().toISOString() })
+        .eq('id', inserted.id);
       await securityEvent('judge.queue_full', { submission_id: inserted.id });
       throw tooMany('الطابور مليان دلوقتي، جرّب تاني بعد شوية');
     }

@@ -12,7 +12,12 @@ insert into auth.users (id, email, raw_user_meta_data) values
   ('a0000000-0000-4000-8000-000000000013', 's3@icpc.test',     '{"name":"يوسف فتحي","handle":"youssef","role":"student"}'),
   ('a0000000-0000-4000-8000-000000000014', 's4@icpc.test',     '{"name":"عمر خالد","handle":"omar","role":"student"}');
 
--- الأدمن مش بيتحدد من الميتاداتا (ده مقصود)، فبيتحدد يدويًا:
+-- الأدوار مش بتتحدد من الميتاداتا (ده مقصود): التريجر بيعمل كل حساب student،
+-- والترقية بتحصل من الأدمن. هنا بنعملها بـ superuser زي ما الأدمن بيعملها:
+update public.users set role = 'coach' where id in (
+  'a0000000-0000-4000-8000-000000000002',
+  'a0000000-0000-4000-8000-000000000003'
+);
 update public.users set role = 'admin' where id = 'a0000000-0000-4000-8000-000000000001';
 
 insert into public.teams (id, name, university, coach_id, invite_code) values

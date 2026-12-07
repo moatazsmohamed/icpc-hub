@@ -55,6 +55,15 @@ export const loginIpLimiter = rateLimit({
   handler: handlerFactory('login-ip'),
 });
 
+/** حد التسجيل — لكل IP. من غير حد، أي حد يعمل حسابات بالجملة. */
+export const registerLimiter = rateLimit({
+  ...shared,
+  windowMs: config.REGISTER_RATE_WINDOW_MS,
+  limit: config.REGISTER_RATE_LIMIT,
+  keyGenerator: (req) => `register:${clientIp(req)}`,
+  handler: handlerFactory('register'),
+});
+
 /** حد عام لكل الـ API — ضد الغرق (DoS) البسيط. */
 export const globalLimiter = rateLimit({
   ...shared,
@@ -125,9 +134,90 @@ export class LoginThrottle {
   }
 }
 
+/**
+ * عدّاد تاني على الإيميل لوحده، مستقل عن الـ IP.
+ *
+ * ليه؟ قفل (إيميل + IP) بيمسك المهاجم اللي بيضرب من IP واحد. اللي بيوزّع
+ * المحاولات على IPs (proxies/botnet) كان بياخد 5 محاولات من كل IP ومايتقفلش
+ * أبدًا. العدّاد ده بيمشي على الإيميل نفسه:
+ *   • بعد softLimit فشل: تأخير تدريجي (250ms ثم بيتضاعف لحد maxDelayMs)
+ *     — بيبطّأ التخمين من غير ما يقفل حساب الضحية نهائيًا.
+ *   • بعد hardLimit فشل في نفس النافذة: قفل مؤقت (429) — النافذة بتتصفّر.
+ * القفل هنا أوسع من الأول، فبنستخدمه بعد حد أعلى بكتير (25 مش 5).
+ */
+export class EmailThrottle {
+  constructor({
+    softLimit = config.LOGIN_EMAIL_SOFT_LIMIT,
+    hardLimit = config.LOGIN_EMAIL_HARD_LIMIT,
+    windowMs = config.LOGIN_WINDOW_MS,
+    lockoutMs = config.LOGIN_LOCKOUT_MS,
+    maxDelayMs = config.LOGIN_EMAIL_MAX_DELAY_MS,
+    baseDelayMs = 250,
+    now = () => Date.now(),
+  } = {}) {
+    this.softLimit = softLimit;
+    this.hardLimit = hardLimit;
+    this.windowMs = windowMs;
+    this.lockoutMs = lockoutMs;
+    this.maxDelayMs = maxDelayMs;
+    this.baseDelayMs = baseDelayMs;
+    this.now = now;
+    this.entries = new Map();
+  }
+
+  key(email) {
+    return String(email || '').trim().toLowerCase();
+  }
+
+  /** {blocked, retryAfterMs, delayMs} — delayMs بيتنفّذ قبل محاولة الدخول. */
+  check(email) {
+    const entry = this.entries.get(this.key(email));
+    if (!entry) return { blocked: false, retryAfterMs: 0, delayMs: 0 };
+    const t = this.now();
+    if (entry.blockedUntil && entry.blockedUntil > t) {
+      return { blocked: true, retryAfterMs: entry.blockedUntil - t, delayMs: 0 };
+    }
+    const attempts = entry.attempts.filter((ts) => t - ts < this.windowMs);
+    if (attempts.length < this.softLimit) return { blocked: false, retryAfterMs: 0, delayMs: 0 };
+    const over = attempts.length - this.softLimit;
+    const delayMs = Math.min(this.maxDelayMs, this.baseDelayMs * 2 ** over);
+    return { blocked: false, retryAfterMs: 0, delayMs };
+  }
+
+  fail(email) {
+    const k = this.key(email);
+    const t = this.now();
+    const entry = this.entries.get(k) ?? { attempts: [], blockedUntil: 0 };
+    entry.attempts = entry.attempts.filter((ts) => t - ts < this.windowMs);
+    entry.attempts.push(t);
+    if (entry.attempts.length >= this.hardLimit) {
+      entry.blockedUntil = t + this.lockoutMs;
+      entry.attempts = [];
+    }
+    this.entries.set(k, entry);
+    return this.check(email);
+  }
+
+  reset(email) {
+    this.entries.delete(this.key(email));
+  }
+
+  sweep() {
+    const t = this.now();
+    for (const [k, e] of this.entries) {
+      const stale = e.attempts.every((ts) => t - ts > this.windowMs);
+      if (stale && (!e.blockedUntil || e.blockedUntil < t)) this.entries.delete(k);
+    }
+  }
+}
+
 export const loginThrottle = new LoginThrottle();
+export const loginEmailThrottle = new EmailThrottle();
 if (!isProd || true) {
   // كل 10 دقايق نشيل المدخلات القديمة
-  const timer = setInterval(() => loginThrottle.sweep(), 10 * 60 * 1000);
+  const timer = setInterval(() => {
+    loginThrottle.sweep();
+    loginEmailThrottle.sweep();
+  }, 10 * 60 * 1000);
   timer.unref?.();
 }

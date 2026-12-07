@@ -65,11 +65,14 @@ test('الباسورد الضعيف بيترفض', () => {
   assert.throws(() => parse(registerSchema, { name: 'معتز', email: 'a@b.co', password: 'short' }));
   assert.throws(() => parse(registerSchema, { name: 'معتز', email: 'not-an-email', password: 'longenough1' }));
   const ok = parse(registerSchema, { name: 'معتز', email: 'a@b.co', password: 'longenough1' });
-  assert.equal(ok.role, 'student');
+  assert.equal(ok.email, 'a@b.co');
 });
 
-test('الدور المسموح في التسجيل: student أو coach بس (مفيش admin)', () => {
-  assert.throws(() => parse(registerSchema, { name: 'معتز', email: 'a@b.co', password: 'longenough1', role: 'admin' }));
+test('الدور مابيجيش من العميل خالص (ولا حتى coach)', () => {
+  for (const role of ['student', 'coach', 'admin']) {
+    const parsed = parse(registerSchema, { name: 'معتز', email: 'a@b.co', password: 'longenough1', role });
+    assert.equal(parsed.role, undefined, `الدور ${role} عدّى من العميل`);
+  }
 });
 
 test('الـ handle بصيغة محددة', () => {

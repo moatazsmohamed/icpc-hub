@@ -106,17 +106,21 @@ button {
   padding: 6px 8px 18px;
 }
 
-.sidebar__brand-name {
-  font-family: var(--font-display);
-  font-size: 19px;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  direction: ltr;
-  line-height: 1.1;
+/* اللوجو الأفقي (الأيقونة + الاسم) — الصورة نفسها هي الـ wordmark */
+.brand-lockup {
+  display: block;
+  height: 30px;
+  width: auto;
+  max-width: 100%;
+}
+
+.brand-mark {
+  display: block;
 }
 
 .sidebar__brand-sub {
   display: block;
+  margin-top: 6px;
   font-family: var(--font-ar);
   font-size: 10.5px;
   color: var(--muted-2);
@@ -260,6 +264,12 @@ button {
   display: flex;
   align-items: center;
   gap: 6px;
+}
+
+.topbar__logo {
+  display: block;
+  height: 20px;
+  width: auto;
 }
 
 .topbar__title {
@@ -1758,19 +1768,18 @@ button {
 
 .auth__wordmark {
   display: flex;
-  align-items: center;
-  gap: 14px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
   position: relative;
   z-index: 1;
 }
 
-.auth__title {
-  font-family: var(--font-display);
-  font-size: 30px;
-  font-weight: 700;
-  direction: ltr;
-  letter-spacing: -0.02em;
-  line-height: 1.1;
+.auth__logo {
+  display: block;
+  width: 188px;
+  height: auto;
+  max-width: 100%;
 }
 
 .auth__tagline {
@@ -2099,15 +2108,14 @@ button {
 .landing__brand {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
 }
 
-.landing__brand-name {
+.landing__logo {
   display: block;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 15.5px;
-  letter-spacing: 0.02em;
+  height: 32px;
+  width: auto;
+  max-width: 100%;
 }
 
 .landing__brand-sub {
@@ -2281,6 +2289,16 @@ button {
   }
   .landing__title {
     font-size: 34px;
+  }
+}
+
+@media (max-width: 720px) {
+  /* على الموبايل اللوجو لوحده يكفي — النص العربي بيتكسر جنبه */
+  .landing__brand-sub {
+    display: none;
+  }
+  .landing__logo {
+    height: 28px;
   }
 }
 

@@ -44,9 +44,13 @@ export default function Sidebar() {
   return (
     <aside className="sidebar">
       <div className="sidebar__brand">
-        <Logo size={34} />
         <div>
-          <div className="sidebar__brand-name">ICPC Hub</div>
+          <img
+            className="brand-lockup"
+            src="/brand/icpc-hub-lockup-light.png"
+            alt="ICPC Hub"
+            decoding="async"
+          />
           <span className="sidebar__brand-sub">منصة تدريب ومسابقات</span>
         </div>
       </div>

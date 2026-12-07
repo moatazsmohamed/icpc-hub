@@ -13,7 +13,7 @@ export default function Topbar({ title, crumb }) {
     <header className="topbar">
       <div>
         <div className="topbar__crumbs">
-          <span>ICPC Hub</span>
+          <img className="topbar__logo" src="/brand/icpc-hub-lockup-light.png" alt="ICPC Hub" />
           <span>/</span>
           <span style={{ color: 'var(--muted)' }}>{crumb || title}</span>
         </div>

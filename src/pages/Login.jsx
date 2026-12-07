@@ -6,6 +6,7 @@ import { login, register } from '../lib/endpoints.js';
 import { setDemoMode } from '../lib/session.js';
 import { API_CONFIGURED, API_HOST } from '../lib/api.js';
 import { useT } from '../i18n/index.js';
+import { landingPathFor } from '../lib/roles.js';
 
 // نصوص القائمة بتتترجم وقت العرض (مش وقت تحميل الملف)
 const points = [
@@ -42,7 +43,7 @@ export default function Login() {
 
   const goToApp = (user) => {
     setDemoMode(false);
-    navigate(user?.role === 'coach' ? '/coach' : '/problems');
+    navigate(landingPathFor(user?.role));
   };
 
   const submit = async (e) => {

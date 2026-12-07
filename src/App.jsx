@@ -6,6 +6,8 @@ import ProblemSolve from './pages/ProblemSolve';
 import CoachDashboard from './pages/CoachDashboard';
 import LiveContest from './pages/LiveContest';
 import Profile from './pages/Profile';
+import AdminDashboard from './pages/AdminDashboard';
+import AdminRoute from './components/AdminRoute';
 
 /**
  * المنصة بتفتح على صفحة رئيسية (landing) بالهوية، وزرار "دخول" فيها بيروح
@@ -22,6 +24,14 @@ export default function App() {
       <Route path="/coach" element={<CoachDashboard />} />
       <Route path="/contest" element={<LiveContest />} />
       <Route path="/profile" element={<Profile />} />
+      <Route
+        path="/admin"
+        element={
+          <AdminRoute>
+            <AdminDashboard />
+          </AdminRoute>
+        }
+      />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );

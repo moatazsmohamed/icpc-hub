@@ -1,7 +1,8 @@
 import { useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { NavLink, useLocation } from 'react-router-dom';
-import { NAV_LINKS, isNavActive } from '../lib/nav.js';
+import { isNavActive, navLinksFor } from '../lib/nav.js';
+import { currentUser } from '../lib/session.js';
 import { NAV_ICONS } from './navIcons.js';
 import { IconClose, IconUser } from './Icons';
 import { useT } from '../i18n/index.js';
@@ -108,7 +109,7 @@ export default function MobileNav({ open, onClose, triggerRef }) {
         </div>
 
         <nav className="mnav__links" aria-label={t('روابط المنصة')}>
-          {NAV_LINKS.map(({ to, label, icon, badge, live }) => {
+          {navLinksFor(currentUser()?.role).map(({ to, label, icon, badge, live }) => {
             const Icon = NAV_ICONS[icon];
             return (
               <NavLink

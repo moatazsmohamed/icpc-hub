@@ -129,6 +129,25 @@ export const myTeam = () => api.get('/api/teams/mine');
 
 export const leaderboard = () => api.get('/api/leaderboard');
 
+/* ============ لوحة الإدارة (أدمن بس) ============ */
+
+export const adminListProblems = () => api.get('/api/admin/problems');
+
+export const adminGetProblem = (id) => api.get(`/api/admin/problems/${encodeURIComponent(id)}`);
+
+export const adminUpdateProblem = (id, patch) =>
+  api.patch(`/api/admin/problems/${encodeURIComponent(id)}`, patch);
+
+export const adminListContests = () => api.get('/api/admin/contests');
+
+export const adminCreateContest = (payload) => api.post('/api/admin/contests', payload);
+
+export const adminUpdateContest = (id, patch) =>
+  api.patch(`/api/admin/contests/${encodeURIComponent(id)}`, patch);
+
+export const adminSetContestProblems = (id, problemIds) =>
+  api.put(`/api/admin/contests/${encodeURIComponent(id)}/problems`, { problem_ids: problemIds });
+
 /* ============ قدرات السيرفر ============ */
 
 export const features = () => api.get('/api/features', { auth: false });

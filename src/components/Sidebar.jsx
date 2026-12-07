@@ -1,16 +1,15 @@
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import Brand from './Brand';
 import { IconUser, IconLogout, IconSpark } from './Icons';
-import { NAV_LINKS, isNavActive } from '../lib/nav.js';
+import { isNavActive, navLinksFor } from '../lib/nav.js';
 import { NAV_ICONS } from './navIcons.js';
 import { currentUser as sessionUser, initialsOf, clearSession, setDemoMode } from '../lib/session.js';
+import { roleLabel } from '../lib/roles.js';
 import { logout } from '../lib/endpoints.js';
 import { currentUser as mockUser } from '../data/mock';
 import { useT } from '../i18n/index.js';
 import ThemeSwitch from './ThemeSwitch';
 
-// نفس روابط قائمة الموبايل — مصدرها lib/nav.js
-const links = NAV_LINKS.map((link) => ({ ...link, icon: NAV_ICONS[link.icon] }));
 
 export default function Sidebar() {
   const { pathname } = useLocation();
@@ -23,10 +22,13 @@ export default function Sidebar() {
     ? {
         name: session.name || session.handle || t('مستخدم'),
         initials: initialsOf(session.name || session.handle),
-        role: session.role === 'coach' ? t('مدرب') : t('طالب'),
+        role: t(roleLabel(session.role)),
         team: '',
       }
     : { name: mockUser.name, initials: mockUser.initials, role: t('طالب'), team: mockUser.team };
+
+  // نفس روابط قائمة الموبايل — مصدرها lib/nav.js، وروابط الأدمن بتزيد للأدمن بس
+  const links = navLinksFor(session?.role).map((link) => ({ ...link, icon: NAV_ICONS[link.icon] }));
 
   const signOut = async () => {
     await logout();

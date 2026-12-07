@@ -21,6 +21,7 @@ import { featuresRouter } from './routes/features.js';
 import { leaderboardRouter } from './routes/leaderboard.js';
 import { healthRouter } from './routes/health.js';
 import { adminRouter } from './routes/admin.js';
+import { internalRouter } from './routes/internal.js';
 
 export function createApp() {
   const app = express();
@@ -148,6 +149,8 @@ export function createApp() {
   app.use('/api/leaderboard', leaderboardRouter);
   // لوحة الإدارة: كل مساراتها أدمن بس (الحماية جوه الراوتر نفسه).
   app.use('/api/admin', adminRouter);
+  // مسارات داخلية (كنس التصحيح على serverless) — بتتحمي بتوكن، مش بجلسة.
+  app.use('/api/internal', internalRouter);
 
   app.get('/', (_req, res) => {
     res.json({

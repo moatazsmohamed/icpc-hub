@@ -45,7 +45,7 @@ const schema = z
 
     ALLOWED_ORIGINS: csv('http://localhost:5199'),
 
-    JUDGE_BACKEND: z.enum(['auto', 'docker', 'piston']).default('auto'),
+    JUDGE_BACKEND: z.enum(['auto', 'docker', 'piston', 'none']).default('auto'),
     JUDGE_SERVICE_URL: z.string().url().default('http://127.0.0.1:2358'),
     JUDGE_SERVICE_TOKEN: z.string().min(16, 'توكن الـ judge service لازم 16 حرف على الأقل'),
     JUDGE_TIMEOUT_MS: z.coerce.number().int().min(1000).max(300000).default(60000),
@@ -65,6 +65,14 @@ const schema = z
     PISTON_WINDOW_MS: z.coerce.number().int().min(1000).max(24 * 60 * 60 * 1000).default(60 * 60 * 1000),
     // توكن قراءة تفاصيل /healthz (حالة الـ docker والطابور). الزائر بياخد {ok}.
     JUDGE_STATUS_TOKEN: z.string().min(16).optional().or(z.literal('')),
+
+    // serverless (Vercel): ميزانية التصحيح جوه الطلب نفسه. أي تسليم عدّى
+    // الميزانية بيفضل pending وبتاخده دالة الكنس. على سيرفر طويل العمر
+    // القيمة دي مش مستعملة (الطابور شغال في الخلفية).
+    JUDGE_INLINE_BUDGET_MS: z.coerce.number().int().min(1000).max(60000).default(20000),
+    // توكن مسار الكنس /api/internal/judge/sweep. على Vercel بيبقى نفس قيمة
+    // CRON_SECRET، لأن Vercel بيبعت Authorization: Bearer <CRON_SECRET>.
+    JUDGE_SWEEP_TOKEN: z.string().min(16).optional().or(z.literal('')),
 
     SUBMISSION_RATE_LIMIT: z.coerce.number().int().min(1).max(120).default(10),
     SUBMISSION_RATE_WINDOW_MS: z.coerce.number().int().min(1000).default(60000),

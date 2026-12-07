@@ -15,12 +15,14 @@
 import { Router } from 'express';
 import { supabaseAdmin } from '../lib/supabase.js';
 import { parse, paginationSchema, submissionSchema } from '../lib/validate.js';
-import { conflict, forbidden, notFound, tooMany } from '../lib/errors.js';
+import { conflict, forbidden, notFound, tooMany, unavailable } from '../lib/errors.js';
 import { requireAuth, isAdmin } from '../lib/auth.js';
 import { submissionLimiter } from '../lib/rateLimit.js';
 import { clientIp } from '../lib/sanitize.js';
 import { log, securityEvent } from '../lib/logger.js';
-import { enqueueSubmission, queueHasRoom } from '../judge/worker.js';
+import { enqueueSubmission, judgeNow, queueHasRoom } from '../judge/worker.js';
+import { isServerlessEnv } from '../lib/runtime.js';
+import { judgingEnabled } from '../judge/policy.js';
 import { config } from '../config.js';
 import { generateReview } from '../lib/codereview.js';
 import { canAccessContest } from '../lib/contestAccess.js';
@@ -43,6 +45,15 @@ async function canViewSubmission(user, submission) {
 
 submissionsRouter.post('/', requireAuth, submissionLimiter, async (req, res, next) => {
   try {
+    // التصحيح مقفول على السيرفر ده (JUDGE_BACKEND=none): بنرفض قبل أي صف في
+    // الداتابيز وقبل أي شغل، برسالة الواجهة تقدر تعرضها زي ما هي.
+    if (!judgingEnabled(config.JUDGE_BACKEND)) {
+      throw unavailable(
+        'judge_disabled',
+        'التصحيح مش متفعل على السيرفر ده لسه. التسليم هيتاح أول ما محرك التصحيح يتوصل، وباقي الموقع شغال عادي.',
+      );
+    }
+
     const body = parse(submissionSchema, req.body);
     const ip = clientIp(req);
 
@@ -137,6 +148,35 @@ submissionsRouter.post('/', requireAuth, submissionLimiter, async (req, res, nex
       problem_id: body.problem_id,
       language: body.language,
     });
+
+    // serverless: مفيش عملية طويلة العمر تكمّل الطابور، فالتصحيح بيحصل هنا
+    // جوه الطلب بميزانية وقت. اللي يعدّي الميزانية بيفضل pending، ودالة
+    // الكنس (/api/internal/judge/sweep) بتاخده.
+    if (isServerlessEnv()) {
+      const inline = await judgeNow(inserted.id, { budgetMs: config.JUDGE_INLINE_BUDGET_MS });
+      const { data: fresh } = await supabaseAdmin
+        .from('submissions')
+        .select('id, verdict, points, judged_at')
+        .eq('id', inserted.id)
+        .maybeSingle();
+
+      log.info('submission.inline_judge', {
+        submission_id: inserted.id,
+        status: inline.status,
+        elapsed_ms: inline.elapsed_ms,
+      });
+
+      return res.status(202).json({
+        id: inserted.id,
+        verdict: fresh?.verdict ?? 'pending',
+        judged_inline: inline.status === 'done',
+        created_at: inserted.created_at,
+        message:
+          inline.status === 'done'
+            ? 'التسليم اتصحح'
+            : 'التسليم اتسجل وجاري التصحيح',
+      });
+    }
 
     try {
       enqueueSubmission(inserted.id);

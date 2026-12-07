@@ -16,12 +16,16 @@ import { judgeSubmission, judgeBackendStatus, pistonBudgetStatus } from './index
 import { aggregateVerdict, publicTestSummary } from './verdict.js';
 import { applyHintPenalty } from '../lib/scoring.js';
 import { config } from '../config.js';
+import { remainingBudget } from '../lib/runtime.js';
 
 const CONCURRENCY = 2;
 const MAX_QUEUE = 200;
 
 const queue = [];
 const stats = { queued: 0, running: 0, done: 0, failed: 0 };
+
+// التسليمات اللي بتتصحح دلوقتي — الكنس ماياخدهاش تاني (منع تصحيح مزدوج).
+const inFlight = new Set();
 
 async function loadSubmissionContext(submissionId) {
   const { data: submission, error } = await supabaseAdmin
@@ -149,6 +153,73 @@ export async function processSubmission(submissionId) {
       .update({ verdict: 'internal_error', judged_at: new Date().toISOString() })
       .eq('id', submissionId);
   }
+}
+
+/**
+ * تصحيح تسليم جوه الطلب نفسه — للـ serverless.
+ *
+ * العملية على Vercel بتتجمّد بعد ما الرد يخرج، فالطابور اللي في الذاكرة
+ * مش مضمون. هنا بنستنى التصحيح لحد ميزانية الوقت:
+ *   • خلص في الميزانية → التسليم بقى له verdict نهائي، والرد بيقول كده.
+ *   • عدّى الميزانية → بنسيب الصف pending ونرجّع deferred؛ دالة الكنس
+ *     (sweepPending) هتاخده في نداء تالي.
+ * مفيش إلغاء للتصحيح الجاري: لو خلص بعد ما الرد خرج، النتيجة بتتحفظ عادي
+ * (الـ process بيتجمّد بس مش بيتموت فورًا)، والكنس بيتخطاه لأنه في inFlight.
+ */
+export async function judgeNow(submissionId, { budgetMs = config.JUDGE_INLINE_BUDGET_MS } = {}) {
+  const started = Date.now();
+  inFlight.add(submissionId);
+  const work = processSubmission(submissionId).finally(() => inFlight.delete(submissionId));
+
+  let timer;
+  const budget = new Promise((resolve) => {
+    timer = setTimeout(() => resolve({ status: 'deferred' }), remainingBudget(started, budgetMs) || 1);
+    if (typeof timer.unref === 'function') timer.unref();
+  });
+
+  try {
+    const result = await Promise.race([work.then(() => ({ status: 'done' })), budget]);
+    return { ...result, elapsed_ms: Date.now() - started };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+/**
+ * كنس التسليمات اللي فضلت pending (serverless: اللي عدّت ميزانية الطلب،
+ * أو اللي اتكتبت قبل ما الدالة تتجمّد). بيشتغل بميزانية وقت وبحد لعدد
+ * الصفوف، وبيرجّع أرقام عشان تتشال في اللوج.
+ */
+export async function sweepPending({ budgetMs = 25000, limit = 5 } = {}) {
+  const started = Date.now();
+  const { data: rows, error } = await supabaseAdmin
+    .from('submissions')
+    .select('id, created_at')
+    .eq('verdict', 'pending')
+    .is('judged_at', null)
+    .order('created_at', { ascending: true })
+    .limit(limit);
+  if (error) throw error;
+
+  const candidates = (rows ?? []).filter((row) => !inFlight.has(row.id));
+  let judged = 0;
+  let deferred = 0;
+
+  for (const row of candidates) {
+    if (remainingBudget(started, budgetMs) < 2000) {
+      deferred += 1;
+      continue;
+    }
+    const result = await judgeNow(row.id, { budgetMs: remainingBudget(started, budgetMs) });
+    if (result.status === 'done') judged += 1;
+    else deferred += 1;
+  }
+
+  if (candidates.length) {
+    log.info('judge.sweep', { picked: candidates.length, judged, deferred, elapsed_ms: Date.now() - started });
+  }
+
+  return { picked: candidates.length, judged, deferred, elapsed_ms: Date.now() - started };
 }
 
 function pump() {

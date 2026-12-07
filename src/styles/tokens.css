@@ -1,0 +1,55 @@
+/* ============================================================
+   ICPC Hub — متغيرات الهوية البصرية
+   خلفية داكنة #0B0F14 · تيل أساسي #22D3AE · بنفسجي ثانوي #6C5CE7
+   خطوط: Space Grotesk للعناوين · Inter للإنجليزي · Cairo للعربي
+   ملاحظة تصميم: البنفسجي محجوز للأزرار الثانوية والـ tags فقط،
+   ومفيش مساحات بنفسجية كبيرة في أي صفحة.
+   ============================================================ */
+:root {
+  --bg: #0b0f14;
+  --bg-soft: #0d131a;
+  --surface: #141b22;
+  --surface-2: #18222b;
+  --surface-3: #1d2833;
+
+  --accent: #22d3ae;
+  --accent-strong: #3ee6c4;
+  --accent-soft: rgba(34, 211, 174, 0.12);
+  --accent-line: rgba(34, 211, 174, 0.32);
+  --on-accent: #04231d;
+
+  --accent-2: #6c5ce7;
+  --accent-2-soft: rgba(108, 92, 231, 0.14);
+  --accent-2-line: rgba(108, 92, 231, 0.38);
+
+  --text: #f4f7fa;
+  --text-dim: #d6dee5;
+  --muted: #9aa7b2;
+  --muted-2: #6f7d89;
+
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+
+  --easy: #22d3ae;
+  --medium: #e8b24a;
+  --hard: #f2645a;
+  --danger: #f2645a;
+  --warn: #e8b24a;
+
+  --radius-xl: 20px;
+  --radius-lg: 16px;
+  --radius-md: 12px;
+  --radius-sm: 10px;
+  --radius-pill: 999px;
+
+  --shadow-card: 0 18px 40px -28px rgba(0, 0, 0, 0.9);
+  --shadow-glow: 0 10px 30px -12px rgba(34, 211, 174, 0.35);
+
+  --font-ar: 'Cairo', 'Segoe UI', system-ui, sans-serif;
+  --font-en: 'Inter', system-ui, sans-serif;
+  --font-display: 'Space Grotesk', 'Inter', sans-serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+
+  --sidebar-w: 258px;
+  --topbar-h: 68px;
+}

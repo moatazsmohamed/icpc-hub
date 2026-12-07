@@ -13,6 +13,7 @@
     "test": "node --env-file=test/env.test --test test/*.test.mjs",
     "similarity:report": "node scripts/similarity-report.mjs",
     "import:problems": "node scripts/import-problem-bank.mjs",
+    "content:merge": "node scripts/merge-problem-bank.mjs",
     "pentest": "node scripts/pentest.mjs"
   },
   "dependencies": {

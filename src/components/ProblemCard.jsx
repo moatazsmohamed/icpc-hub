@@ -7,7 +7,7 @@ export default function ProblemCard({ problem }) {
   const fillClass = rate < 40 ? 'bar__fill bar__fill--hard' : rate < 70 ? 'bar__fill bar__fill--medium' : 'bar__fill';
 
   return (
-    <Link to={`/problem/${problem.id}`} className="problem-card">
+    <Link to={`/problem/${problem.slug || problem.id}`} className="problem-card">
       <div className="problem-card__top">
         <span className="problem-card__code">{problem.code}</span>
         <DifficultyBadge level={problem.difficulty} />

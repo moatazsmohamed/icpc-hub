@@ -33,25 +33,30 @@ curl localhost:8787/healthz
 | المسار | الطريقة | مين | بيعمل إيه |
 | --- | --- | --- | --- |
 | `/healthz` | GET | أي حد | `{ok}` بس؛ تفاصيل الـ judge والطابور خلف `JUDGE_STATUS_TOKEN` |
+| `/api/features` | GET | أي حد | أعلام التشغيل (مراجعة الكود، محرك الـ judge، حدود التسليم) — مفيش أي سر |
 | `/api/auth/register` | POST | أي حد | تسجيل `student` دايمًا + تأكيد إيميل؛ مفيش جلسة، ورد واحد لكل الحالات |
 | `/api/auth/login` | POST | أي حد | دخول + قفل بعد 5 محاولات فاشلة |
 | `/api/auth/refresh` | POST | أي حد | تجديد التوكن |
 | `/api/auth/logout` | POST | مسجّل | إلغاء الجلسة عند Supabase |
-| `/api/auth/me` | GET | مسجّل | بروفايل المستخدم الحالي |
-| `/api/problems` | GET | أي حد | بنك المسائل (فلترة topic/difficulty/q/solved) |
-| `/api/problems/:slug` | GET | أي حد | بيان المسألة + العينات + التلميحات |
+| `/api/auth/me` | GET | مسجّل | بروفايل المستخدم الحالي (فيه الجامعة/الكلية وتاريخ الانضمام) |
+| `/api/problems` | GET | أي حد | بنك المسائل (فلترة topic/difficulty/q/solved) + محاولات/نسبة حل لكل مسألة |
+| `/api/problems/:slug` | GET | أي حد | بيان المسألة + العينات + التلميحات + نسبة القبول |
 | `/api/problems/:slug/stats` | GET | أي حد | نسبة القبول |
 | `/api/problems/:slug/solution` | GET | مسجّل حلّها | الحل المرجعي |
 | `/api/submissions` | POST | مسجّل | تسليم (حد 10/دقيقة) → `202 pending` |
 | `/api/submissions/mine` | GET | مسجّل | تسليماتي |
 | `/api/submissions/:id` | GET | صاحبها/مدربه/أدمن | تفاصيل تسليم |
+| `/api/submissions/:id/review` | POST | صاحب التسليم | مراجعة كود بعد القبول — **مقفولة افتراضيًا** (`AI_REVIEW_ENABLED`) |
 | `/api/contests` | GET | أي حد | المسابقات |
 | `/api/contests/:slug` | GET | أي حد | مسائل المسابقة + تسليماتي |
 | `/api/contests/:slug/scoreboard` | GET | مسجّل | ترتيب الفرق (ICPC style + freeze) |
-| `/api/teams/:id` | GET | عضو/مدرب/أدمن | لوحة الفريق + إحصائيات الأعضاء |
+| `/api/contests/:slug/feed` | GET | مسجّل | آخر 20 تسليم في المحاكاة (فريق + كود مسألة + نتيجة + وقت) بدون أي كود طالب |
+| `/api/teams/mine` | GET | مسجّل | فريقك (كعضو أو مدرب) + أرقام الأعضاء + إتقان المواضيع + نشاط 7 أيام + ترتيب الفريق |
+| `/api/teams/:id` | GET | عضو/مدرب/أدمن | نفس لوحة الفريق لفريق محدد |
 | `/api/teams/join` | POST | مسجّل | انضمام بكود الدعوة |
 | `/api/teams/leave` | POST | مسجّل | الخروج من الفريق (الكتابة على `team_members` من السيرفر بس) |
 | `/api/reviews` | GET/POST | مسجّل | مراجعات زملاء الفريق |
+| `/api/leaderboard` | GET | مسجّل | ترتيب الطلاب (مسائل مختلفة محلولة) + ترتيبك |
 
 ### شكل التسليم
 
@@ -60,8 +65,16 @@ POST /api/submissions
 Authorization: Bearer <access_token>
 Content-Type: application/json
 
-{ "problem_id": "uuid", "language": "cpp", "code": "int main(){…}", "contest_id": "uuid (اختياري)" }
+{ "problem_id": "uuid", "language": "cpp", "code": "int main(){…}", "hint_level": 2, "contest_id": "uuid (اختياري)" }
 ```
+
+`hint_level` = أعلى تلميح فتحه الطالب (0–5). النقاط بتتحسب في السيرفر:
+
+```
+نقاط التسليم = نقاط المسألة × (1 − مجموع penalty_pct للتلميحات اللي لحد hint_level)
+```
+
+العميل عمره ما بيبعت `points` ولا `verdict` — أي حقل زيادة بيتشال في الفاليديشن.
 
 ```json
 202 { "id": "…", "verdict": "pending", "message": "التسليم اتسجل وجاري التصحيح" }
@@ -136,13 +149,49 @@ npm run similarity:report -- --problem power-grid
 
 ## استيراد بنك المسائل
 
+بنك المسائل في برانش `content/problem-bank` متقسم أربع ملفات (مسائل/تستات/تلميحات/حلول).
+سكريبت الدمج بيحوّلها لملف واحد بالشكل اللي الاستيراد بيفهمه، وبيتحقق منه بنفس السكيما:
+
 ```bash
 cd server
+
+# 1) دمج + تحقق (بياخد data/problems/*.json ويكتب content/problems.json)
+npm run content:merge -- --dir ../data/problems --out ../content/problems.json
+
+# 2) استيراد في الداتابيز
 npm run import:problems -- --file ../content/problems.json --dry-run
 npm run import:problems -- --file ../content/problems.json
 ```
 
-الشكل المتوقع موجود في أول `server/scripts/import-problem-bank.mjs`.
+التحويلات اللي بيعملها الدمج (كلها مقصودة ومكتوبة في أول السكريبت):
+صعوبة عربي → `Easy/Medium/Hard` · `constraints` نص → مصفوفة ·
+تلميح `level` → `title` + `penalty_pct` (0/10/20) · `cpp17` → `cpp` · كود المسألة `A..T`.
+
+## محاكاة تجريبية جاهزة للتطوير
+
+`supabase/seed/0002_demo_contest.sql` بيعمل مسابقة شغالة "دلوقتي" (بدأت من ساعتين،
+هتقفل بعد 3 ساعات) وفيها 5 مسائل من البنك. شغّله بعد استيراد البنك، وبعد كده
+صفحة المحاكاة هتلاقي تايمر وscoreboard حقيقيين.
+
+## مراجعة الكود بعد القبول (المرحلة 4)
+
+`POST /api/submissions/:id/review` — **مقفولة افتراضيًا** بـ `AI_REVIEW_ENABLED=0`.
+لما تتفتح، السيرفر بيرجّع:
+
+```json
+{
+  "generated_by": "static-analyzer",
+  "time_complexity": "O(n log n) تقريبًا",
+  "space_complexity": "O(n) تقريبًا",
+  "notes": [{ "level": "أداء", "text": "…" }],
+  "basis": "حلقة واحدة + فرز · hash map/set"
+}
+```
+
+التحليل ساكن (شكل الحلقات، الفرز، البحث الثنائي، الاستدعاء الذاتي، الـ memo) —
+مفيش أي نداء شبكة ولا مفتاح API، والتقدير مكتوب صراحة إنه تقديري. لو حبيت
+تحط موديل لغوي مكانه، نقطة الاستبدال واحدة: `generateReview` في
+`server/src/lib/codereview.js`، والمسار والصلاحيات ما بيتغيّرش.
 
 ## الاختبارات
 
@@ -162,5 +211,9 @@ cd judge && python3 runner.py < job.json   # اختبار الـ runner مباش
    يبقى سريع. في الإنتاج الحقيقي شيلها وخلي تأكيد الإيميل شغال.
 5. **الـ scoreboard بيتحسب لكل الفرق** — مفيش جدول `contest_teams` لسه؛
    كل فريق في `teams` بيدخل في ترتيب المسابقة العامة.
-6. **Realtime** — البث اللحظي للـ scoreboard (المرحلة 5) لسه مش مربوط؛
-   الـ endpoint بيرجّع لقطة كاملة، والواجهة بتعمل poll.
+6. **Realtime** — البث اللحظي لسه مش مربوط؛ `/scoreboard` و`/feed` بيرجّعوا
+   لقطة كاملة، والواجهة بتعمل poll كل 10 ثواني. ده كافي للديمو، والـ Realtime
+   تحسين لاحق مش شرط.
+7. **الترتيب بيتحسب من التسليمات في كل طلب** — بسيط ومظبوط، بس مش scalable
+   لو المنصة كبرت (الحل: view أو materialized view).
+8. **مراجعة الكود تحليل ساكن** — تقدير تعقيد من شكل الكود، مش قياس تنفيذ.

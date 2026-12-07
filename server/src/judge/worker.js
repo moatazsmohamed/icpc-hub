@@ -14,6 +14,7 @@ import { supabaseAdmin } from '../lib/supabase.js';
 import { log, securityEvent } from '../lib/logger.js';
 import { judgeSubmission, judgeBackendStatus } from './index.js';
 import { aggregateVerdict, publicTestSummary } from './verdict.js';
+import { applyHintPenalty } from '../lib/scoring.js';
 import { config } from '../config.js';
 
 const CONCURRENCY = 2;
@@ -25,7 +26,7 @@ const stats = { queued: 0, running: 0, done: 0, failed: 0 };
 async function loadSubmissionContext(submissionId) {
   const { data: submission, error } = await supabaseAdmin
     .from('submissions')
-    .select('id, user_id, problem_id, contest_id, language, code, verdict')
+    .select('id, user_id, problem_id, contest_id, language, code, verdict, hint_level')
     .eq('id', submissionId)
     .maybeSingle();
   if (error) throw error;
@@ -46,7 +47,15 @@ async function loadSubmissionContext(submissionId) {
     .order('ordinal', { ascending: true });
   if (testsError) throw testsError;
 
-  return { submission, problem, tests: tests ?? [] };
+  // تلميحات المسألة: النقاط بتتحسب هنا في السيرفر، مش في العميل
+  const { data: hints, error: hintsError } = await supabaseAdmin
+    .from('problem_hints')
+    .select('level, penalty_pct')
+    .eq('problem_id', submission.problem_id)
+    .order('level', { ascending: true });
+  if (hintsError) throw hintsError;
+
+  return { submission, problem, tests: tests ?? [], hints: hints ?? [] };
 }
 
 async function persistResult(submissionId, aggregated, backend, testSummary = null) {
@@ -76,11 +85,18 @@ async function persistResult(submissionId, aggregated, backend, testSummary = nu
 export async function processSubmission(submissionId) {
   const started = Date.now();
   try {
-    const { submission, problem, tests } = await loadSubmissionContext(submissionId);
+    const { submission, problem, tests, hints } = await loadSubmissionContext(submissionId);
+
+    // نقاط المسألة بعد خصم التلميحات اللي الطالب فتحها
+    const { points: pointsAfterHints, penaltyPct } = applyHintPenalty(
+      problem.points,
+      hints,
+      submission.hint_level,
+    );
 
     if (tests.length === 0) {
       // مسألة بدون تستات = مشكلة في بنك المسائل مش في الحل
-      await persistResult(submissionId, aggregateVerdict({ status: 'internal_error', tests: [] }, problem.points), 'none');
+      await persistResult(submissionId, aggregateVerdict({ status: 'internal_error', tests: [] }, pointsAfterHints), 'none');
       await securityEvent('judge.no_tests', { submission_id: submissionId, problem_id: problem.id });
       return;
     }
@@ -97,7 +113,7 @@ export async function processSubmission(submissionId) {
       memory_limit_mb: problem.memory_limit_mb,
     });
 
-    const aggregated = aggregateVerdict(result, problem.points);
+    const aggregated = aggregateVerdict(result, pointsAfterHints);
     const summary = Array.isArray(result.tests) ? publicTestSummary(result.tests) : null;
     await persistResult(submissionId, aggregated, result.backend ?? 'unknown', summary);
     stats.done += 1;
@@ -109,6 +125,8 @@ export async function processSubmission(submissionId) {
       backend: result.backend,
       verdict: aggregated.verdict,
       tests: `${aggregated.tests_passed}/${aggregated.tests_total}`,
+      hint_level: submission.hint_level,
+      hint_penalty_pct: penaltyPct,
       duration_ms: Date.now() - started,
     });
 

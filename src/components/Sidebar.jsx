@@ -1,4 +1,4 @@
-import { NavLink, useLocation } from 'react-router-dom';
+import { NavLink, useLocation, useNavigate } from 'react-router-dom';
 import Logo from './Logo';
 import {
   IconGrid,
@@ -8,7 +8,9 @@ import {
   IconLogout,
   IconSpark,
 } from './Icons';
-import { currentUser } from '../data/mock';
+import { currentUser as sessionUser, initialsOf, clearSession, setDemoMode } from '../lib/session.js';
+import { logout } from '../lib/endpoints.js';
+import { currentUser as mockUser } from '../data/mock';
 
 const links = [
   { to: '/problems', label: 'بنك المسائل', icon: IconGrid, badge: '20' },
@@ -19,6 +21,25 @@ const links = [
 
 export default function Sidebar() {
   const { pathname } = useLocation();
+  const navigate = useNavigate();
+
+  // الاسم من الجلسة الحقيقية؛ ولو مفيش جلسة (وضع ديمو) من البيانات التجريبية
+  const session = sessionUser();
+  const user = session
+    ? {
+        name: session.name || session.handle || 'مستخدم',
+        initials: initialsOf(session.name || session.handle),
+        role: session.role === 'coach' ? 'مدرب' : 'طالب',
+        team: '',
+      }
+    : { name: mockUser.name, initials: mockUser.initials, role: 'طالب', team: mockUser.team };
+
+  const signOut = async () => {
+    await logout();
+    clearSession();
+    setDemoMode(false);
+    navigate('/login');
+  };
 
   return (
     <aside className="sidebar">
@@ -68,22 +89,48 @@ export default function Sidebar() {
 
       <div className="sidebar__foot">
         <div className="user-chip">
-          <span className="avatar">{currentUser.initials}</span>
+          <span className="avatar">{user.initials}</span>
           <div style={{ minWidth: 0 }}>
-            <div className="user-chip__name">{currentUser.name}</div>
-            <div className="user-chip__role">طالب · {currentUser.team}</div>
+            <div className="user-chip__name">{user.name}</div>
+            <div className="user-chip__role">
+              {user.role}
+              {user.team ? ` · ${user.team}` : ''}
+            </div>
           </div>
         </div>
-        <NavLink
-          to="/login"
-          className="nav-item"
-          style={{ marginTop: 6, fontSize: 12.5, color: 'var(--muted-2)' }}
-        >
-          <span className="nav-item__icon">
-            <IconLogout />
-          </span>
-          <span>تسجيل الخروج</span>
-        </NavLink>
+        {session ? (
+          <button
+            type="button"
+            className="nav-item"
+            onClick={signOut}
+            style={{
+              marginTop: 6,
+              fontSize: 12.5,
+              color: 'var(--muted-2)',
+              background: 'none',
+              border: 0,
+              width: '100%',
+              cursor: 'pointer',
+              textAlign: 'start',
+            }}
+          >
+            <span className="nav-item__icon">
+              <IconLogout />
+            </span>
+            <span>تسجيل الخروج</span>
+          </button>
+        ) : (
+          <NavLink
+            to="/login"
+            className="nav-item"
+            style={{ marginTop: 6, fontSize: 12.5, color: 'var(--muted-2)' }}
+          >
+            <span className="nav-item__icon">
+              <IconUser />
+            </span>
+            <span>تسجيل الدخول</span>
+          </NavLink>
+        )}
       </div>
     </aside>
   );

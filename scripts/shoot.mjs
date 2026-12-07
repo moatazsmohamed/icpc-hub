@@ -5,9 +5,12 @@ const BASE = process.env.BASE || 'http://localhost:5199';
 const OUT = process.env.OUT || '/downloads';
 
 const shots = [
+  { name: '0-landing', path: '/' },
   { name: '1-login', path: '/login' },
   { name: '2-problems', path: '/problems' },
-  { name: '3-solve', path: '/problem/p1', act: 'submit' },
+  { name: '3-solve', path: '/problem/electricity-bill' },
+  { name: '3b-solve-hint', path: '/problem/electricity-bill', act: 'hint' },
+  { name: '3c-solve-submit', path: '/problem/electricity-bill', act: 'submit' },
   { name: '4-coach', path: '/coach' },
   { name: '5-contest', path: '/contest' },
   { name: '6-profile', path: '/profile' },
@@ -32,6 +35,18 @@ for (const shot of shots) {
   await page.setViewport({ width: 1440, height: 900, deviceScaleFactor: 2 });
   await page.goto(BASE + shot.path, { waitUntil: 'networkidle0', timeout: 45000 });
   await new Promise((r) => setTimeout(r, 900));
+
+  if (shot.act === 'hint') {
+    const buttons = await page.$$('button');
+    for (const b of buttons) {
+      const text = await page.evaluate((el) => el.textContent, b);
+      if (text && text.includes('افتح')) {
+        await b.click();
+        break;
+      }
+    }
+    await new Promise((r) => setTimeout(r, 800));
+  }
 
   if (shot.act === 'submit') {
     const buttons = await page.$$('button');

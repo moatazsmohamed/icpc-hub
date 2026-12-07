@@ -3,6 +3,11 @@
  *
  * الانضمام بيتم بمفتاح السيرفر بعد التحقق من كود الدعوة، لأن RLS بتمنع
  * أي مستخدم يضيف نفسه لفريق من غير دعوة (وده مقصود).
+ *
+ * GET /api/teams/mine هو اللي الواجهة بتستعمله: بيجيب الفريق اللي المستخدم
+ * عضو فيه (أو بيدرّبه)، وبيرجّع معاه أرقام الأعضاء محسوبة من تسليماتهم
+ * الفعلية (lib/teamStats.js) + ترتيب الفريق (lib/ranking.js).
+ * الأرقام كلها مجمّعة: مفيش أي كود أو بيانات مسألة مخفية.
  */
 import { Router } from 'express';
 import { supabaseAdmin } from '../lib/supabase.js';
@@ -10,6 +15,8 @@ import { joinTeamSchema, parse } from '../lib/validate.js';
 import { forbidden, notFound, conflict } from '../lib/errors.js';
 import { requireAuth, isAdmin } from '../lib/auth.js';
 import { log } from '../lib/logger.js';
+import { buildTeamDashboard } from '../lib/teamStats.js';
+import { teamLeaderboard } from '../lib/ranking.js';
 
 export const teamsRouter = Router();
 
@@ -31,6 +38,101 @@ async function canViewTeam(user, teamId) {
   return Boolean(member);
 }
 
+/** كل الأرقام اللي لوحة المدرب محتاجاها لفريق واحد. */
+async function loadDashboard(team) {
+  const [{ data: memberRows }, { data: coach }, { data: problems }] = await Promise.all([
+    supabaseAdmin
+      .from('team_members')
+      .select('user_id, role, joined_at, user:users(id, name, handle)')
+      .eq('team_id', team.id),
+    supabaseAdmin.from('users').select('name').eq('id', team.coach_id).maybeSingle(),
+    supabaseAdmin.from('problems').select('id, topic'),
+  ]);
+
+  const members = (memberRows ?? []).map((row) => ({
+    user_id: row.user_id,
+    name: row.user?.name ?? 'عضو',
+    handle: row.user?.handle ?? null,
+    role: row.role,
+    joined_at: row.joined_at,
+  }));
+  const memberIds = members.map((m) => m.user_id);
+
+  const { data: submissions } = memberIds.length
+    ? await supabaseAdmin
+        .from('submissions')
+        .select('user_id, problem_id, verdict, created_at')
+        .in('user_id', memberIds)
+    : { data: [] };
+
+  const dashboard = buildTeamDashboard({
+    members,
+    submissions: submissions ?? [],
+    problems: problems ?? [],
+  });
+
+  const [{ data: allTeams }, { data: allMembers }, { data: accepted }] = await Promise.all([
+    supabaseAdmin.from('teams').select('id'),
+    supabaseAdmin.from('team_members').select('team_id, user_id'),
+    supabaseAdmin.from('submissions').select('user_id, problem_id, verdict').eq('verdict', 'accepted').limit(5000),
+  ]);
+
+  const rank = teamLeaderboard({
+    submissions: accepted ?? [],
+    members: allMembers ?? [],
+    teams: allTeams ?? [],
+    teamId: team.id,
+  });
+
+  return {
+    team: {
+      id: team.id,
+      name: team.name,
+      university: team.university,
+      coach_name: coach?.name ?? null,
+      created_at: team.created_at,
+    },
+    ...dashboard,
+    totals: { ...dashboard.totals, rank: rank.rank, rank_total: rank.rank_total, team_solved: rank.solved },
+  };
+}
+
+/** الفريق بتاعي — لازم يتسجل قبل /:id عشان مايتفسّرش كـ id. */
+teamsRouter.get('/mine', requireAuth, async (req, res, next) => {
+  try {
+    const { data: membership } = await supabaseAdmin
+      .from('team_members')
+      .select('team_id')
+      .eq('user_id', req.user.id)
+      .limit(1)
+      .maybeSingle();
+
+    let team = null;
+    if (membership?.team_id) {
+      const { data } = await supabaseAdmin
+        .from('teams')
+        .select('id, name, university, coach_id, created_at')
+        .eq('id', membership.team_id)
+        .maybeSingle();
+      team = data;
+    } else {
+      const { data } = await supabaseAdmin
+        .from('teams')
+        .select('id, name, university, coach_id, created_at')
+        .eq('coach_id', req.user.id)
+        .limit(1)
+        .maybeSingle();
+      team = data;
+    }
+
+    if (!team) throw notFound('إنت مش عضو في فريق');
+
+    res.json(await loadDashboard(team));
+  } catch (err) {
+    next(err);
+  }
+});
+
 teamsRouter.get('/:id', requireAuth, async (req, res, next) => {
   try {
     if (!(await canViewTeam(req.user, req.params.id))) throw forbidden('مش عضو في الفريق ده');
@@ -43,38 +145,7 @@ teamsRouter.get('/:id', requireAuth, async (req, res, next) => {
     if (error) throw error;
     if (!team) throw notFound('الفريق مش موجود');
 
-    const { data: members } = await supabaseAdmin
-      .from('team_members')
-      .select('user_id, role, joined_at, user:users(id, name, handle)')
-      .eq('team_id', team.id);
-
-    const memberIds = (members ?? []).map((m) => m.user_id);
-    const stats = new Map();
-    if (memberIds.length) {
-      const { data: subs } = await supabaseAdmin
-        .from('submissions')
-        .select('user_id, verdict')
-        .in('user_id', memberIds);
-      for (const s of subs ?? []) {
-        const row = stats.get(s.user_id) ?? { attempts: 0, accepted: 0 };
-        row.attempts += 1;
-        if (s.verdict === 'accepted') row.accepted += 1;
-        stats.set(s.user_id, row);
-      }
-    }
-
-    res.json({
-      team,
-      members: (members ?? []).map((m) => {
-        const s = stats.get(m.user_id) ?? { attempts: 0, accepted: 0 };
-        return {
-          ...m,
-          solved: s.accepted,
-          attempts: s.attempts,
-          acceptance: s.attempts ? Math.round((s.accepted / s.attempts) * 100) : null,
-        };
-      }),
-    });
+    res.json(await loadDashboard(team));
   } catch (err) {
     next(err);
   }

@@ -2,6 +2,9 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Logo from '../components/Logo';
 import { IconCheck, IconBolt, IconTarget, IconUsers } from '../components/Icons';
+import { login, register } from '../lib/endpoints.js';
+import { setDemoMode } from '../lib/session.js';
+import { API_BASE } from '../lib/api.js';
 
 const points = [
   {
@@ -22,10 +25,47 @@ export default function Login() {
   const navigate = useNavigate();
   const [mode, setMode] = useState('login');
   const [role, setRole] = useState('student');
+  const [email, setEmail] = useState('moataz@cis.asu.edu.eg');
+  const [password, setPassword] = useState('demo1234');
+  const [name, setName] = useState('');
+  const [handle, setHandle] = useState('');
+  const [university, setUniversity] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState(null);
 
-  const submit = (e) => {
+  const goToApp = (user) => {
+    setDemoMode(false);
+    navigate(user?.role === 'coach' ? '/coach' : '/problems');
+  };
+
+  const submit = async (e) => {
     e.preventDefault();
-    navigate(role === 'coach' ? '/coach' : '/problems');
+    if (busy) return;
+    setBusy(true);
+    setError(null);
+    try {
+      const session =
+        mode === 'login'
+          ? await login({ email, password })
+          : await register({
+              email,
+              password,
+              name,
+              handle: handle || undefined,
+              role,
+              university: university || undefined,
+            });
+      goToApp(session.user);
+    } catch (err) {
+      setError(err?.message || 'مش قادر أسجل دخول دلوقتي');
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const enterDemo = () => {
+    setDemoMode(true);
+    navigate('/problems');
   };
 
   return (
@@ -104,46 +144,89 @@ export default function Login() {
             </button>
           </div>
 
-          <div className="field">
-            <span className="field__label">نوع الحساب</span>
-            <div className="role-switch">
-              <button
-                type="button"
-                className={`role-option ${role === 'student' ? 'role-option--active' : ''}`}
-                onClick={() => setRole('student')}
-              >
-                <span className="avatar avatar--sm">ط</span>
-                <span>
-                  <span className="role-option__title">طالب</span>
-                  <span className="role-option__sub" style={{ display: 'block' }}>
-                    تدريب ومحاكاة
-                  </span>
-                </span>
-              </button>
-              <button
-                type="button"
-                className={`role-option ${role === 'coach' ? 'role-option--active' : ''}`}
-                onClick={() => setRole('coach')}
-              >
-                <span className="avatar avatar--sm">م</span>
-                <span>
-                  <span className="role-option__title">مدرب</span>
-                  <span className="role-option__sub" style={{ display: 'block' }}>
-                    متابعة فريق
-                  </span>
-                </span>
-              </button>
-            </div>
-          </div>
+          {mode === 'register' && (
+            <>
+              <div className="field">
+                <span className="field__label">نوع الحساب</span>
+                <div className="role-switch">
+                  <button
+                    type="button"
+                    className={`role-option ${role === 'student' ? 'role-option--active' : ''}`}
+                    onClick={() => setRole('student')}
+                  >
+                    <span className="avatar avatar--sm">ط</span>
+                    <span>
+                      <span className="role-option__title">طالب</span>
+                      <span className="role-option__sub" style={{ display: 'block' }}>
+                        تدريب ومحاكاة
+                      </span>
+                    </span>
+                  </button>
+                  <button
+                    type="button"
+                    className={`role-option ${role === 'coach' ? 'role-option--active' : ''}`}
+                    onClick={() => setRole('coach')}
+                  >
+                    <span className="avatar avatar--sm">م</span>
+                    <span>
+                      <span className="role-option__title">مدرب</span>
+                      <span className="role-option__sub" style={{ display: 'block' }}>
+                        متابعة فريق
+                      </span>
+                    </span>
+                  </button>
+                </div>
+              </div>
+
+              <label className="field">
+                <span className="field__label">الاسم بالكامل</span>
+                <input
+                  className="input"
+                  type="text"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  placeholder="معتز محمد"
+                  autoComplete="name"
+                  required
+                />
+              </label>
+
+              <label className="field">
+                <span className="field__label">اسم المستخدم (handle)</span>
+                <input
+                  className="input"
+                  type="text"
+                  value={handle}
+                  onChange={(e) => setHandle(e.target.value.toLowerCase())}
+                  placeholder="moataz"
+                  pattern="[a-z0-9_]{3,32}"
+                  title="حروف إنجليزي صغيرة وأرقام و _ (3-32 حرف)"
+                />
+              </label>
+
+              <label className="field">
+                <span className="field__label">الجامعة / الكلية</span>
+                <input
+                  className="input"
+                  type="text"
+                  value={university}
+                  onChange={(e) => setUniversity(e.target.value)}
+                  placeholder="جامعة عين شمس — حاسبات ومعلومات"
+                />
+              </label>
+            </>
+          )}
 
           <label className="field">
             <span className="field__label">البريد الإلكتروني</span>
             <input
               className="input"
               type="email"
-              defaultValue="moataz@cis.asu.edu.eg"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
               placeholder="name@university.edu.eg"
               autoComplete="email"
+              required
             />
           </label>
 
@@ -152,9 +235,12 @@ export default function Login() {
             <input
               className="input"
               type="password"
-              defaultValue="demo1234"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••••"
-              autoComplete="current-password"
+              autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
+              minLength={mode === 'register' ? 10 : 1}
+              required
             />
           </label>
 
@@ -168,26 +254,36 @@ export default function Login() {
             </a>
           </div>
 
-          <button className="btn btn--primary btn--block" type="submit">
-            {mode === 'login' ? 'تسجيل الدخول' : 'إنشاء الحساب'}
+          <button className="btn btn--primary btn--block" type="submit" disabled={busy}>
+            {busy ? 'لحظة…' : mode === 'login' ? 'تسجيل الدخول' : 'إنشاء الحساب'}
             <IconCheck width={16} height={16} />
           </button>
 
           <div className="auth-divider">أو</div>
 
-          <button
-            className="btn btn--secondary btn--block"
-            type="button"
-            onClick={() => navigate('/problems')}
-          >
-            الدخول بحساب الجامعة
+          <button className="btn btn--secondary btn--block" type="button" onClick={enterDemo}>
+            دخول بوضع الديمو (بيانات تجريبية)
           </button>
+
+          {error && (
+            <div className="auth-note" role="alert">
+              <span style={{ color: 'var(--hard)' }}>●</span>
+              <span>
+                {error}
+                <br />
+                <span style={{ color: 'var(--muted-2)' }}>
+                  لو الـ API مش شغال، استخدم «دخول بوضع الديمو» عشان تشوف المنصة بالبيانات التجريبية.
+                </span>
+              </span>
+            </div>
+          )}
 
           <div className="auth-note">
             <span style={{ color: 'var(--accent)' }}>●</span>
             <span>
-              نسخة المرحلة الأولى: مفيش باك إند ولا قاعدة بيانات، والبيانات اللي بتشوفها تجريبية.
-              مفيش أي مفتاح أو توكن مخزّن في كود الواجهة.
+              تسجيل الدخول وإنشاء الحساب بيتبعتوا للـ API الحقيقي ({API_BASE}). مفيش أي مفتاح أو سر مخزّن في
+              كود الواجهة، والتوكن بيتخزن في الجلسة بس. وضع الديمو بيشغّل نفس الصفحات ببيانات
+              تجريبية لما الـ API مش متاح.
             </span>
           </div>
         </form>

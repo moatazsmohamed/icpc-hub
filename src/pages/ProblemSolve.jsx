@@ -3,43 +3,145 @@ import { Link, useParams } from 'react-router-dom';
 import AppShell from '../components/AppShell';
 import CodeEditor, { languages } from '../components/CodeEditor';
 import DifficultyBadge from '../components/DifficultyBadge';
-import { problems, starterCode } from '../data/mock';
+import { starterCode } from '../data/mock';
+import {
+  getProblem,
+  submitSolution,
+  getSubmission,
+  requestCodeReview,
+  features as featuresApi,
+} from '../lib/endpoints.js';
+import { problemFromApiDetail, problemFromMockDetail, verdictKey } from '../lib/adapters.js';
+import { pollUntil, useResource } from '../lib/hooks.js';
 import { IconArrow, IconCheck, IconLock, IconPlay, IconSend, IconSpark } from '../components/Icons';
+
+async function loadProblem(slug) {
+  const problem = await getProblem(slug);
+  return problemFromApiDetail(problem);
+}
+
+const VERDICT_TONE = {
+  Accepted: { color: 'var(--accent)', icon: true },
+  Pending: { color: 'var(--muted)' },
+  'Wrong Answer': { color: 'var(--hard)' },
+  'Time Limit': { color: 'var(--warn, #e8b24a)' },
+  'Memory Limit': { color: 'var(--hard)' },
+  'Runtime Error': { color: 'var(--hard)' },
+  'Compilation Error': { color: 'var(--muted)' },
+  'Internal Error': { color: 'var(--hard)' },
+};
 
 export default function ProblemSolve() {
   const { id } = useParams();
-  const problem = useMemo(() => problems.find((p) => p.id === id) || problems[0], [id]);
+  const { data: problem, source, loading, error: loadError } = useResource(() => loadProblem(id), {
+    fallback: () => problemFromMockDetail(id),
+    deps: [id],
+  });
+  const { data: capabilities } = useResource(() => featuresApi(), {
+    fallback: () => ({ ai_review: false }),
+  });
 
   const [language, setLanguage] = useState('cpp');
-  const [code, setCode] = useState(starterCode.cpp);
-  const [unlocked, setUnlocked] = useState(1);
+  const [codes, setCodes] = useState({ ...starterCode });
+  const [unlocked, setUnlocked] = useState(0);
   const [verdict, setVerdict] = useState(null);
   const [judging, setJudging] = useState(false);
+  const [submitError, setSubmitError] = useState(null);
+  const [review, setReview] = useState(null);
+  const [reviewing, setReviewing] = useState(false);
+  const [reviewError, setReviewError] = useState(null);
+
+  const code = codes[language] ?? '';
 
   useEffect(() => {
-    setCode(starterCode[language]);
     setVerdict(null);
-  }, [language, problem.id]);
+    setSubmitError(null);
+    setReview(null);
+    setReviewError(null);
+    setUnlocked(0);
+  }, [id]);
 
-  const hints = problem.statement.hints;
-  const usedHints = unlocked - 1;
+  const hints = problem?.hints ?? [];
+  const usedHints = Math.min(unlocked, hints.length);
+  const deduction = useMemo(
+    () => hints.slice(0, usedHints).reduce((sum, h) => sum + (h.penalty ?? 0), 0),
+    [hints, usedHints],
+  );
+  const effectivePoints = problem
+    ? Math.max(0, Math.round((problem.points ?? 0) * (1 - Math.min(deduction, 100) / 100)))
+    : 0;
 
-  const submit = () => {
-    if (judging) return;
+  const submit = async () => {
+    if (!problem || judging) return;
     setJudging(true);
     setVerdict(null);
-    // محاكاة استجابة الـ judge — في المرحلة الجاية بيتنفذ فعليًا على Piston
-    setTimeout(() => {
+    setSubmitError(null);
+    setReview(null);
+    setReviewError(null);
+
+    if (source === 'demo') {
       setJudging(false);
-      setVerdict({
-        status: 'Accepted',
-        passed: 12,
-        total: 12,
-        time: '0.31s',
-        memory: '8.4MB',
+      setSubmitError(
+        'وضع الديمو: التصحيح الحقيقي محتاج الـ API شغال (وباك إند تصحيح). شغّل السيرفر وحط VITE_API_URL عشان التسليم يروح للـ judge.',
+      );
+      return;
+    }
+
+    try {
+      const created = await submitSolution({
+        problem_id: problem.id,
+        language,
+        code,
+        hint_level: usedHints,
       });
-    }, 1400);
+      const result = await pollUntil(() => getSubmission(created.id), {
+        intervalMs: 1200,
+        timeoutMs: 120000,
+        shouldStop: (row) => row && row.verdict && row.verdict !== 'pending',
+      });
+      setVerdict({
+        status: result.verdict,
+        label: verdictKey(result.verdict),
+        passed: result.tests_passed,
+        total: result.tests_total,
+        timeMs: result.runtime_ms,
+        memoryKb: result.memory_kb,
+        compileOutput: result.compile_output,
+        samples: (result.test_summary ?? []).filter((t) => t.is_sample),
+        points: result.points,
+        id: result.id,
+      });
+    } catch (err) {
+      setSubmitError(err?.message || 'التسليم فشل');
+    } finally {
+      setJudging(false);
+    }
   };
+
+  const askReview = async () => {
+    if (!verdict?.id || reviewing) return;
+    setReviewing(true);
+    setReviewError(null);
+    try {
+      setReview(await requestCodeReview(verdict.id));
+    } catch (err) {
+      setReviewError(err?.message || 'المراجعة مش متاحة');
+    } finally {
+      setReviewing(false);
+    }
+  };
+
+  if (!problem) {
+    return (
+      <AppShell title="حل مسألة" crumb="بنك المسائل / حل مسألة">
+        <div className="card empty">
+          {loading ? 'جاري تحميل المسألة…' : loadError?.message || 'المسألة مش موجودة'}
+        </div>
+      </AppShell>
+    );
+  }
+
+  const tone = verdict ? VERDICT_TONE[verdict.label] ?? {} : {};
 
   return (
     <AppShell title={problem.title} crumb="بنك المسائل / حل مسألة">
@@ -51,7 +153,9 @@ export default function ProblemSolve() {
           </Link>
           <h1 className="page-title">{problem.title}</h1>
           <p className="page-sub">
-            {problem.source} · {problem.points} نقطة · نسبة الحل {problem.solveRate}%
+            {problem.source} · {effectivePoints} نقطة
+            {deduction > 0 ? ` (خصم ${Math.min(deduction, 100)}% من التلميحات)` : ''} ·{' '}
+            {problem.solveRate != null ? `نسبة الحل ${problem.solveRate}%` : 'نسبة الحل بتظهر بعد أول تسليم'}
           </p>
         </div>
         <div className="page-head__actions">
@@ -70,16 +174,24 @@ export default function ProblemSolve() {
           <div className="statement__head">
             <div className="statement__meta">
               <span className="problem-card__code">{problem.code}</span>
-              <span className="badge badge--muted">الزمن 2s</span>
-              <span className="badge badge--muted">الذاكرة 256MB</span>
+              <span className="badge badge--muted">الزمن {Math.round((problem.timeLimitMs ?? 2000) / 1000)}s</span>
+              <span className="badge badge--muted">الذاكرة {problem.memoryLimitMb ?? 256}MB</span>
               <span className="badge badge--muted">Standard I/O</span>
             </div>
             <h2 className="statement__title">{problem.title}</h2>
           </div>
 
           <div className="statement__body">
-            <p>{problem.statement.intro}</p>
-            <p>{problem.statement.ask}</p>
+            {(Array.isArray(problem.statement.intro)
+              ? problem.statement.intro
+              : [problem.statement.intro]
+            )
+              .filter(Boolean)
+              .map((text, index) => (
+                <p key={index}>{text}</p>
+              ))}
+
+            {problem.statement.ask && <p>{problem.statement.ask}</p>}
 
             <div className="statement__io">
               <div className="io-box">
@@ -92,41 +204,49 @@ export default function ProblemSolve() {
               </div>
             </div>
 
-            <div>
-              <div className="statement__h">الحدود</div>
-              <ul
-                style={{
-                  margin: '6px 0 0',
-                  paddingInlineStart: 20,
-                  color: 'var(--muted)',
-                  direction: 'ltr',
-                  textAlign: 'left',
-                  fontFamily: 'var(--font-en)',
-                  fontSize: 13,
-                }}
-              >
-                {problem.statement.constraints.map((c) => (
-                  <li key={c}>{c}</li>
-                ))}
-              </ul>
-            </div>
-
-            <div>
-              <div className="statement__h">المثال</div>
-              <div className="sample" style={{ marginTop: 8 }}>
-                <div>
-                  <div className="sample__label">input</div>
-                  <pre>{problem.statement.samples[0].input}</pre>
-                </div>
-                <div>
-                  <div className="sample__label">output</div>
-                  <pre>{problem.statement.samples[0].output}</pre>
-                </div>
+            {problem.statement.constraints.length > 0 && (
+              <div>
+                <div className="statement__h">الحدود</div>
+                <ul
+                  style={{
+                    margin: '6px 0 0',
+                    paddingInlineStart: 20,
+                    color: 'var(--muted)',
+                    direction: 'ltr',
+                    textAlign: 'left',
+                    fontFamily: 'var(--font-en)',
+                    fontSize: 13,
+                  }}
+                >
+                  {problem.statement.constraints.map((c) => (
+                    <li key={c}>{c}</li>
+                  ))}
+                </ul>
               </div>
-              <p style={{ fontSize: 12.5, color: 'var(--muted-2)', marginTop: 8 }}>
-                {problem.statement.samples[0].note}
-              </p>
-            </div>
+            )}
+
+            {problem.statement.samples.length > 0 && (
+              <div>
+                <div className="statement__h">المثال</div>
+                {problem.statement.samples.map((sample, index) => (
+                  <div key={index} style={{ marginTop: 8 }}>
+                    <div className="sample">
+                      <div>
+                        <div className="sample__label">input</div>
+                        <pre>{sample.input}</pre>
+                      </div>
+                      <div>
+                        <div className="sample__label">output</div>
+                        <pre>{sample.output}</pre>
+                      </div>
+                    </div>
+                    {sample.note && (
+                      <p style={{ fontSize: 12.5, color: 'var(--muted-2)', marginTop: 8 }}>{sample.note}</p>
+                    )}
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
         </article>
 
@@ -151,7 +271,7 @@ export default function ProblemSolve() {
                 حفظ تلقائي
               </span>
               <span className="editor-bar__spacer" />
-              <button className="btn btn--ghost btn--sm" type="button" onClick={submit}>
+              <button className="btn btn--ghost btn--sm" type="button" onClick={submit} disabled={judging}>
                 <IconPlay width={14} height={14} />
                 تشغيل
               </button>
@@ -160,10 +280,14 @@ export default function ProblemSolve() {
                 تسليم
               </button>
             </div>
-            <CodeEditor value={code} onChange={setCode} language={language} />
+            <CodeEditor
+              value={code}
+              onChange={(value) => setCodes((prev) => ({ ...prev, [language]: value }))}
+              language={language}
+            />
           </div>
 
-          <div className={`console ${verdict ? 'console--ok' : ''}`}>
+          <div className={`console ${verdict?.label === 'Accepted' ? 'console--ok' : ''}`}>
             <div className="console__head">
               <span>النتيجة</span>
               <span className="badge badge--muted" style={{ marginInlineStart: 'auto' }}>
@@ -174,30 +298,126 @@ export default function ProblemSolve() {
               {judging && (
                 <div className="console__verdict" style={{ color: 'var(--muted)' }}>
                   <span className="spinner" />
-                  جاري التصحيح على 12 تست…
+                  التسليم اترفع — الـ judge بيصحح في الخلفية…
                 </div>
               )}
-              {!judging && !verdict && (
-                <span>لسه مفيش تسليم. اكتب حلّك واضغط «تسليم» عشان تشوف النتيجة.</span>
+
+              {!judging && !verdict && !submitError && (
+                <span>لسه مفيش تسليم. اكتب حلّك واضغط «تسليم» عشان تشوف النتيجة الحقيقية من الـ judge.</span>
               )}
+
+              {submitError && (
+                <div className="console__verdict" style={{ color: 'var(--hard)' }}>
+                  {submitError}
+                </div>
+              )}
+
               {verdict && (
                 <>
-                  <div className="console__verdict">
-                    <IconCheck width={16} height={16} />
-                    Accepted — {verdict.passed} / {verdict.total} تست
+                  <div className="console__verdict" style={{ color: tone.color }}>
+                    {tone.icon && <IconCheck width={16} height={16} />}
+                    {verdict.label}
+                    {verdict.total ? ` — ${verdict.passed ?? 0} / ${verdict.total} تست` : ''}
                   </div>
                   <div className="console__row">
                     <span>زمن التنفيذ</span>
                     <span className="num" style={{ color: 'var(--text-dim)' }}>
-                      {verdict.time}
+                      {Number.isFinite(verdict.timeMs) ? `${verdict.timeMs}ms` : '—'}
                     </span>
                   </div>
                   <div className="console__row">
                     <span>الذاكرة</span>
                     <span className="num" style={{ color: 'var(--text-dim)' }}>
-                      {verdict.memory}
+                      {Number.isFinite(verdict.memoryKb) ? `${(verdict.memoryKb / 1024).toFixed(1)}MB` : '—'}
                     </span>
                   </div>
+                  <div className="console__row">
+                    <span>النقاط</span>
+                    <span className="num" style={{ color: 'var(--accent)' }}>
+                      +{verdict.points ?? 0}
+                    </span>
+                  </div>
+
+                  {verdict.compileOutput && (
+                    <pre
+                      style={{
+                        marginTop: 10,
+                        padding: 10,
+                        background: 'rgba(255,255,255,0.04)',
+                        borderRadius: 8,
+                        fontSize: 11.5,
+                        direction: 'ltr',
+                        textAlign: 'left',
+                        whiteSpace: 'pre-wrap',
+                        maxHeight: 180,
+                        overflow: 'auto',
+                      }}
+                    >
+                      {verdict.compileOutput}
+                    </pre>
+                  )}
+
+                  {verdict.samples.length > 0 && (
+                    <div style={{ marginTop: 10 }}>
+                      {verdict.samples.map((test) => (
+                        <div className="console__row" key={test.index}>
+                          <span>العينة #{test.index + 1}</span>
+                          <span
+                            className="num"
+                            style={{ color: test.status === 'pass' ? 'var(--accent)' : 'var(--hard)' }}
+                          >
+                            {test.status === 'pass' ? 'نجحت' : 'فشلت'}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+
+                  {capabilities?.ai_review && verdict.label === 'Accepted' && (
+                    <div style={{ marginTop: 12 }}>
+                      <button
+                        className="btn btn--secondary btn--sm"
+                        type="button"
+                        onClick={askReview}
+                        disabled={reviewing}
+                      >
+                        <IconSpark width={14} height={14} />
+                        {reviewing ? 'بتراجع…' : 'راجع الكود (تعقيد وأسلوب)'}
+                      </button>
+
+                      {reviewError && (
+                        <div style={{ marginTop: 8, color: 'var(--hard)', fontSize: 12.5 }}>{reviewError}</div>
+                      )}
+
+                      {review && (
+                        <div style={{ marginTop: 10 }}>
+                          <div className="console__row">
+                            <span>التعقيد الزمني التقديري</span>
+                            <span className="num" style={{ color: 'var(--text-dim)' }}>
+                              {review.time_complexity || '—'}
+                            </span>
+                          </div>
+                          <div className="console__row">
+                            <span>التعقيد المكاني التقديري</span>
+                            <span className="num" style={{ color: 'var(--text-dim)' }}>
+                              {review.space_complexity || '—'}
+                            </span>
+                          </div>
+                          {(review.notes ?? []).map((note) => (
+                            <div className="console__row" key={note.text} style={{ alignItems: 'flex-start' }}>
+                              <span className="badge badge--muted">{note.level}</span>
+                              <span style={{ fontSize: 12.5, color: 'var(--text-dim)', textAlign: 'start' }}>
+                                {note.text}
+                              </span>
+                            </div>
+                          ))}
+                          <div style={{ marginTop: 6, fontSize: 11.5, color: 'var(--muted-2)' }}>
+                            تحليل ساكن على السيرفر — تقديري، مش حكم على صحة الحل.
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  )}
                 </>
               )}
             </div>
@@ -217,17 +437,22 @@ export default function ProblemSolve() {
             </div>
             <div className="card__body">
               <div className="hints">
+                {hints.length === 0 && <div className="hint__text">المسألة دي مالهاش تلميحات مكتوبة.</div>}
                 {hints.map((h, i) => {
-                  const open = i < unlocked;
+                  const open = i < usedHints;
                   return (
-                    <div key={h.title} className={`hint ${open ? 'hint--open' : 'hint--locked'}`}>
-                      <span className="hint__num">{open ? <IconCheck width={13} height={13} /> : i + 1}</span>
+                    <div key={`${h.level}-${h.title}`} className={`hint ${open ? 'hint--open' : 'hint--locked'}`}>
+                      <span className="hint__num">{open ? <IconCheck width={13} height={13} /> : h.level}</span>
                       <div style={{ minWidth: 0 }}>
-                        <div className="hint__title">{open ? h.title : `تلميح ${i + 1} — مقفول`}</div>
+                        <div className="hint__title">{open ? h.title : `تلميح ${h.level} — مقفول`}</div>
                         {open ? (
                           <p className="hint__text">{h.text}</p>
                         ) : (
-                          <p className="hint__text">{h.cost}</p>
+                          <p className="hint__text">
+                            {h.penalty > 0
+                              ? `خصم ${h.penalty}% من نقاط المسألة`
+                              : 'بدون خصم من نقاط المسألة'}
+                          </p>
                         )}
                       </div>
                       {!open && (
@@ -246,7 +471,9 @@ export default function ProblemSolve() {
               </div>
               <div className="hints__foot">
                 <IconSpark width={13} height={13} />
-                الـ hints بتتولّد من الباك إند في المرحلة الرابعة — هنا شكلها وبياناتها تجريبية.
+                {source === 'demo'
+                  ? 'وضع الديمو: التلميحات من البيانات التجريبية.'
+                  : 'التلميحات مؤلفة مع كل مسألة في جدول problem_hints — مفيش أي API مدفوع في المسار ده. الخصم بيتطبق على نقاط التسليم في السيرفر.'}
               </div>
             </div>
           </div>

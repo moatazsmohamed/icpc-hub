@@ -2,16 +2,10 @@ import { Link } from 'react-router-dom';
 import AppShell from '../components/AppShell';
 import Stat from '../components/Stat';
 import DifficultyBadge from '../components/DifficultyBadge';
-import {
-  currentUser,
-  topicProgress,
-  weeklyPlan,
-  activityGrid,
-  achievements,
-  recentSubmissions,
-  verdictStyle,
-  problems,
-} from '../data/mock';
+import { verdictStyle } from '../data/mock';
+import { profileFromApi, profileFromMock } from '../lib/adapters.js';
+import { me, mySubmissions, listProblems, leaderboard, myTeam } from '../lib/endpoints.js';
+import { useResource } from '../lib/hooks.js';
 import {
   IconStar,
   IconFlame,
@@ -37,44 +31,74 @@ const dayColor = (v) => {
   return map[v] || map[0];
 };
 
+/** الملف الشخصي: بروفايل المستخدم + تسليماته + ترتيبه، كله من الـ API. */
+async function loadProfile() {
+  const [profile, mine, list, board, team] = await Promise.all([
+    me(),
+    mySubmissions(100),
+    listProblems(),
+    leaderboard().catch(() => null),
+    myTeam().catch(() => null),
+  ]);
+  return profileFromApi({ profile: profile.user, mine, list, board, team });
+}
+
 export default function Profile() {
-  const solvedProblems = problems.filter((p) => p.solved).slice(0, 6);
+  const { data, source, loading, error } = useResource(loadProfile, { fallback: profileFromMock });
+
+  if (!data) {
+    return (
+      <AppShell title="ملفي الشخصي" crumb="ملفي الشخصي">
+        <div className="card empty">
+          {loading ? 'جاري تحميل الملف الشخصي…' : error?.message || 'مش قادر أجيب بيانات الحساب'}
+        </div>
+      </AppShell>
+    );
+  }
+
+  const { user, stats, topicProgress, activityGrid, achievements, weeklyPlan, recentSubmissions, solvedProblems } =
+    data;
   const totalActive = activityGrid.flat().filter((v) => v > 0).length;
+  const doneGoals = weeklyPlan.filter((w) => w.value >= 100).length;
 
   return (
     <AppShell title="ملفي الشخصي" crumb="ملفي الشخصي">
       <div className="profile-head">
-        <span className="avatar avatar--lg">{currentUser.initials}</span>
+        <span className="avatar avatar--lg">{user.initials}</span>
         <div>
           <div className="row" style={{ gap: 10 }}>
-            <h1 className="profile-head__name">{currentUser.name}</h1>
-            <span className="badge badge--live">طالب</span>
+            <h1 className="profile-head__name">{user.name}</h1>
+            <span className="badge badge--live">{user.role}</span>
           </div>
           <div className="profile-head__meta">
-            <span>{currentUser.university}</span>
-            <span>·</span>
-            <span>{currentUser.faculty}</span>
+            <span>{user.university}</span>
+            {user.faculty && (
+              <>
+                <span>·</span>
+                <span>{user.faculty}</span>
+              </>
+            )}
             <span>·</span>
             <span className="row" style={{ gap: 6 }}>
               <IconUsers width={13} height={13} />
-              {currentUser.team}
+              {user.team}
             </span>
             <span>·</span>
-            <span>انضم {currentUser.joined}</span>
+            <span>انضم {user.joined}</span>
           </div>
         </div>
 
         <div className="profile-head__stats">
           <div className="profile-head__stat">
-            <b className="num">{currentUser.solved}</b>
+            <b className="num">{stats.solved}</b>
             <span>مسألة محلولة</span>
           </div>
           <div className="profile-head__stat">
-            <b className="num">#{currentUser.rank}</b>
+            <b className="num">{stats.rank ? `#${stats.rank}` : '—'}</b>
             <span>الترتيب العام</span>
           </div>
           <div className="profile-head__stat">
-            <b className="num">{currentUser.streak}</b>
+            <b className="num">{stats.streak}</b>
             <span>يوم متواصل</span>
           </div>
         </div>
@@ -83,26 +107,30 @@ export default function Profile() {
       <div className="stat-row">
         <Stat
           label="نسبة القبول"
-          value={`${currentUser.acceptance}%`}
-          hint={<span>من <b>209</b> محاولة</span>}
+          value={`${stats.acceptance}%`}
+          hint={
+            <span>
+              من <b>{stats.attempts}</b> محاولة
+            </span>
+          }
           icon={<IconCheck width={14} height={14} />}
         />
         <Stat
           label="مسائل هذا الأسبوع"
-          value="14"
-          hint={<span>متوسطك <b>2.0</b> في اليوم</span>}
+          value={String(stats.weekSolved)}
+          hint={<span>آخر 7 أيام</span>}
           icon={<IconFlame width={14} height={14} />}
         />
         <Stat
           label="نقاط المنصة"
-          value={currentUser.points.toLocaleString('en-US')}
-          hint={<span>فاضل <b>160</b> للترتيب اللي فوقك</span>}
+          value={Number(stats.points || 0).toLocaleString('en-US')}
+          hint={<span>مجموع نقاط التسليمات المقبولة</span>}
           icon={<IconTrophy width={14} height={14} />}
         />
         <Stat
-          label="متوسط زمن الحل (دقيقة)"
-          value="6.4"
-          hint={<span>أسرع من متوسطك <b>−18%</b></span>}
+          label="متوسط زمن التنفيذ"
+          value={Number.isFinite(stats.avgRuntime) ? `${stats.avgRuntime}ms` : '—'}
+          hint={<span>متوسط التسليمات المقبولة</span>}
           icon={<IconClock width={14} height={14} />}
         />
       </div>
@@ -120,6 +148,9 @@ export default function Profile() {
               </Link>
             </div>
             <div className="card__body">
+              {topicProgress.length === 0 && (
+                <div className="hint__text">لسه مفيش تسليمات كفاية عشان نحسب تقدمك في المواضيع.</div>
+              )}
               {topicProgress.map((t) => (
                 <div className="topic-row" key={t.topic}>
                   <span className="topic-row__name">{t.topic}</span>
@@ -147,10 +178,13 @@ export default function Profile() {
               </span>
             </div>
             <div className="card__body">
-              {recentSubmissions.map((s) => {
+              {recentSubmissions.length === 0 && (
+                <div className="hint__text">لسه مفيش تسليمات على حسابك. ابدأ من بنك المسائل.</div>
+              )}
+              {recentSubmissions.map((s, index) => {
                 const v = verdictStyle[s.verdict] || verdictStyle['Wrong Answer'];
                 return (
-                  <div className="sub-row" key={s.problem + s.when}>
+                  <div className="sub-row" key={`${s.problem}-${index}`}>
                     <div style={{ minWidth: 0 }}>
                       <div className="sub-row__title">{s.problem}</div>
                       <div className="sub-row__meta">
@@ -175,7 +209,9 @@ export default function Profile() {
             <div className="card__head">
               <div>
                 <div className="card__title">نشاط التدريب</div>
-                <div className="card__hint">آخر 20 أسبوع · {totalActive} يوم فيه تدريب</div>
+                <div className="card__hint">
+                  آخر 20 أسبوع · {totalActive} يوم فيه تدريب
+                </div>
               </div>
             </div>
             <div className="card__body">
@@ -195,7 +231,7 @@ export default function Profile() {
                 ))}
                 <span>أكثر</span>
                 <span style={{ marginInlineStart: 'auto', color: 'var(--accent)', fontWeight: 700 }}>
-                  streak {currentUser.streak} يوم
+                  streak {stats.streak} يوم
                 </span>
               </div>
             </div>
@@ -229,10 +265,10 @@ export default function Profile() {
             <div className="card__head">
               <div>
                 <div className="card__title">خطة الأسبوع</div>
-                <div className="card__hint">أهداف حددتها لنفسك بداية الأسبوع</div>
+                <div className="card__hint">أهداف محسوبة من تسليماتك الفعلية</div>
               </div>
               <span className="badge badge--muted" style={{ marginInlineStart: 'auto' }}>
-                2 من 3
+                {doneGoals} من {weeklyPlan.length}
               </span>
             </div>
             <div className="card__body">
@@ -281,10 +317,17 @@ export default function Profile() {
               </tr>
             </thead>
             <tbody>
+              {solvedProblems.length === 0 && (
+                <tr>
+                  <td colSpan={6} style={{ color: 'var(--muted)', textAlign: 'center' }}>
+                    لسه مفيش مسائل مقبولة على حسابك.
+                  </td>
+                </tr>
+              )}
               {solvedProblems.map((p) => (
-                <tr key={p.id}>
+                <tr key={p.slug}>
                   <td>
-                    <Link to={`/problem/${p.id}`} className="table__person">
+                    <Link to={`/problem/${p.slug}`} className="table__person">
                       <span className="problem-card__code">{p.code}</span>
                       <span className="table__person-name">{p.title}</span>
                     </Link>
@@ -305,6 +348,11 @@ export default function Profile() {
             </tbody>
           </table>
         </div>
+        {source === 'demo' && (
+          <div className="hints__foot" style={{ padding: 12 }}>
+            وضع الديمو: الأرقام تجريبية لأن الـ API مش متاح.
+          </div>
+        )}
       </div>
     </AppShell>
   );

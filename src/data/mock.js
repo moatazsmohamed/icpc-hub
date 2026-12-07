@@ -1,8 +1,12 @@
 /**
- * بيانات تجريبية (mock) — المرحلة الأولى من ICPC Hub.
- * مفيش أي اتصال بباك إند ولا Supabase ولا أي مفتاح هنا.
- * الشكل متعمّد إنه يطابق جداول الخطة (users, problems, submissions, teams, contests)
- * عشان لما نربط الـ API في المرحلة الثانية نستبدل الملف ده بمصدر بيانات حقيقي.
+ * بيانات احتياطية (fallback) — بتتستعمل لما الـ API مش متاح عشان الديمو ميقعش.
+ *
+ * كل الصفحات بتحاول تجيب البيانات من الـ API الأول (src/lib/endpoints.js)،
+ * ولو مش متاح بتحوّل للملف ده عن طريق المحوّلات في src/lib/adapters.js.
+ * الشكل متعمّد إنه يطابق جداول الخطة (users, problems, submissions, teams,
+ * contests) عشان المحوّل يبقى سطر واحد.
+ *
+ * مفيش أي توكن أو مفتاح هنا — بيانات عرض بس.
  */
 
 export const currentUser = {
@@ -656,6 +660,9 @@ export const verdictStyle = {
   Accepted: { cls: 'badge--easy', label: 'مقبول' },
   'Wrong Answer': { cls: 'badge--hard', label: 'إجابة غلط' },
   'Time Limit': { cls: 'badge--warn', label: 'تجاوز الوقت' },
+  'Memory Limit': { cls: 'badge--hard', label: 'تجاوز الذاكرة' },
   'Runtime Error': { cls: 'badge--hard', label: 'خطأ تنفيذ' },
   'Compilation Error': { cls: 'badge--muted', label: 'خطأ ترجمة' },
+  Pending: { cls: 'badge--muted', label: 'جاري التصحيح' },
+  'Internal Error': { cls: 'badge--hard', label: 'خطأ في المحرّك' },
 };

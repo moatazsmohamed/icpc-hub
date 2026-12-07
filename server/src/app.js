@@ -1,0 +1,154 @@
+/**
+ * تركيب الـ Express app — ترتيب الميدلوير هو الأمان نفسه، فمكتوب بالتعليقات.
+ */
+import express from 'express';
+import helmet from 'helmet';
+import cors from 'cors';
+import { config, isProd } from './config.js';
+import { log, newRequestId } from './lib/logger.js';
+import { globalLimiter } from './lib/rateLimit.js';
+import { errorHandler, notFoundHandler } from './lib/errors.js';
+import { optionalAuth } from './lib/auth.js';
+import { clientIp } from './lib/sanitize.js';
+import { authRouter } from './routes/auth.js';
+import { problemsRouter } from './routes/problems.js';
+import { submissionsRouter } from './routes/submissions.js';
+import { contestsRouter } from './routes/contests.js';
+import { teamsRouter } from './routes/teams.js';
+import { reviewsRouter } from './routes/reviews.js';
+import { healthRouter } from './routes/health.js';
+
+export function createApp() {
+  const app = express();
+  app.disable('x-powered-by');
+
+  // خلف proxy (Vercel/nginx) — عشان req.ip يبقى IP العميل الحقيقي.
+  // القيمة في config.TRUST_PROXY: عدد الهوبات (رقم) أو قايمة CIDR موثوقة.
+  // لو false، Express بيرمي x-forwarded-for و req.ip = عنوان الـ peer،
+  // وده الافتراضي الآمن (مفيش هيدر من العميل بيغيّر هويته).
+  if (config.TRUST_PROXY !== false) app.set('trust proxy', config.TRUST_PROXY);
+
+  // ---------------------------------------------------------------------------
+  // 1) رؤوس الحماية. الـ API بيرجّع JSON بس، فـ CSP بيقفل كل حاجة:
+  //    لو حصل XSS في أي مكان، مفيش سكربت هيتنفذ ولا iframe هيفتح.
+  // ---------------------------------------------------------------------------
+  app.use(
+    helmet({
+      contentSecurityPolicy: {
+        useDefaults: false,
+        directives: {
+          'default-src': ["'none'"],
+          'frame-ancestors': ["'none'"],
+          'base-uri': ["'none'"],
+          'form-action': ["'none'"],
+          'sandbox': [],
+        },
+      },
+      hsts: { maxAge: 31536000, includeSubDomains: true, preload: true },
+      frameguard: { action: 'deny' },
+      noSniff: true,
+      referrerPolicy: { policy: 'no-referrer' },
+      crossOriginResourcePolicy: { policy: 'same-site' },
+      crossOriginOpenerPolicy: { policy: 'same-origin' },
+    }),
+  );
+
+  // ---------------------------------------------------------------------------
+  // 2) HTTPS إجباري في الإنتاج (المنصة بتنهي TLS، إحنا بنرفض أي طلب غير مشفّر)
+  // ---------------------------------------------------------------------------
+  if (isProd) {
+    app.use((req, res, next) => {
+      if (req.secure || req.get('x-forwarded-proto') === 'https') return next();
+      res.status(400).json({ error: { code: 'https_required', message: 'الطلبات لازم تكون على HTTPS' } });
+    });
+  }
+
+  // ---------------------------------------------------------------------------
+  // 3) CORS: الدومين بتاع الواجهة بس. مفيش * ولا credentials.
+  // ---------------------------------------------------------------------------
+  app.use(
+    cors({
+      origin(origin, callback) {
+        if (!origin) return callback(null, true); // curl / server-to-server
+        if (config.ALLOWED_ORIGINS.includes(origin)) return callback(null, true);
+        log.warn('cors.blocked', { origin });
+        return callback(null, false);
+      },
+      methods: ['GET', 'POST', 'PATCH', 'DELETE', 'OPTIONS'],
+      allowedHeaders: ['authorization', 'content-type'],
+      credentials: false,
+      maxAge: 600,
+    }),
+  );
+
+  // ---------------------------------------------------------------------------
+  // 4) جسم الطلب: حد صريح (96KB) — أكبر من حد الكود (64KB) بشوية.
+  //    أي content-type غير JSON بيترفض قبل ما يوصل لأي route.
+  // ---------------------------------------------------------------------------
+  app.use((req, res, next) => {
+    if (['POST', 'PATCH', 'PUT'].includes(req.method)) {
+      const type = req.get('content-type') || '';
+      if (!type.includes('application/json')) {
+        return res.status(415).json({
+          error: { code: 'unsupported_media_type', message: 'لازم application/json' },
+        });
+      }
+    }
+    next();
+  });
+  app.use(express.json({ limit: '96kb', strict: true }));
+
+  // ---------------------------------------------------------------------------
+  // 5) request id + access log (من غير أي كود أو توكن)
+  // ---------------------------------------------------------------------------
+  app.use((req, res, next) => {
+    req.id = newRequestId();
+    res.setHeader('x-request-id', req.id);
+    const started = Date.now();
+    res.on('finish', () => {
+      log.info('http.request', {
+        request_id: req.id,
+        method: req.method,
+        path: req.path,
+        status: res.statusCode,
+        duration_ms: Date.now() - started,
+        ip: clientIp(req),
+        user_id: req.user?.id,
+      });
+    });
+    next();
+  });
+
+  // ---------------------------------------------------------------------------
+  // 6) حد عام لكل IP قبل أي شغل
+  // ---------------------------------------------------------------------------
+  app.use(globalLimiter);
+
+  // هوية اختيارية: لو فيه توكن بنعرفه (عشان الـ log والـ solved flags)،
+  // ولو مفيش بنكمل كزائر. المسارات اللي بتحتاج دخول بتستخدم requireAuth.
+  app.use(optionalAuth);
+
+  // ---------------------------------------------------------------------------
+  // 7) المسارات
+  // ---------------------------------------------------------------------------
+  app.use('/healthz', healthRouter);
+  app.use('/api/auth', authRouter);
+  app.use('/api/problems', problemsRouter);
+  app.use('/api/submissions', submissionsRouter);
+  app.use('/api/contests', contestsRouter);
+  app.use('/api/teams', teamsRouter);
+  app.use('/api/reviews', reviewsRouter);
+
+  app.get('/', (_req, res) => {
+    res.json({
+      name: 'ICPC Hub API',
+      version: '0.1.0',
+      endpoints: ['/healthz', '/api/auth', '/api/problems', '/api/submissions', '/api/contests', '/api/teams', '/api/reviews'],
+    });
+  });
+
+  app.use(notFoundHandler);
+  app.use(errorHandler);
+
+  return app;
+}

@@ -1,0 +1,80 @@
+/**
+ * حساب الـ scoreboard بنمط ICPC — دالة نقية (بدون أي I/O) عشان تتختبر لوحدها.
+ *
+ * القواعد:
+ *   • المسألة تتحسب "محلولة" لو فيه تسليم accepted.
+ *   • وقت المسألة = دقايق من بداية المسابقة لأول قبول.
+ *   • كل محاولة غلط قبل القبول = +20 دقيقة عقوبة.
+ *   • الـ freeze: أثناء المسابقة، أي تسليم بعد (النهاية - freeze_minutes) مايظهرش
+ *     في الترتيب — بيظهر للأدمن بس. بعد ما المسابقة تخلص، كله بيظهر.
+ *   • الترتيب: عدد المسائل المحلولة تنازليًا، وبعدها العقوبة تصاعديًا.
+ */
+export function computeScoreboard({
+  contest,
+  problems,
+  teams,
+  members,
+  submissions,
+  isAdmin = false,
+  now = new Date(),
+}) {
+  const start = new Date(contest.start_time).getTime();
+  const end = new Date(contest.end_time).getTime();
+  const freezeAt = end - (contest.freeze_minutes ?? 0) * 60 * 1000;
+  const nowMs = new Date(now).getTime();
+  const contestEnded = nowMs >= end;
+  const cutoff = isAdmin || contestEnded ? Number.POSITIVE_INFINITY : freezeAt;
+
+  const userTeam = new Map();
+  for (const m of members) userTeam.set(m.user_id, m.team_id);
+
+  const visible = submissions
+    .filter((s) => new Date(s.created_at).getTime() <= cutoff)
+    .sort((a, b) => new Date(a.created_at).getTime() - new Date(b.created_at).getTime());
+
+  const perTeam = new Map();
+  for (const team of teams) {
+    perTeam.set(team.id, {
+      team_id: team.id,
+      team: team.name,
+      university: team.university,
+      solved: 0,
+      penalty: 0,
+      cells: {},
+    });
+  }
+
+  for (const sub of visible) {
+    const teamId = userTeam.get(sub.user_id);
+    if (!teamId || !perTeam.has(teamId)) continue;
+    const row = perTeam.get(teamId);
+    const cell = row.cells[sub.problem_id] ?? { status: 'tried', attempts: 0 };
+    if (cell.status === 'solved') continue; // بعد القبول مفيش محاولات بتتحسب
+
+    if (sub.verdict === 'accepted') {
+      const minutes = Math.max(0, Math.round((new Date(sub.created_at).getTime() - start) / 60000));
+      row.cells[sub.problem_id] = { status: 'solved', attempts: cell.attempts + 1, time: minutes };
+      row.solved += 1;
+      row.penalty += minutes + 20 * cell.attempts;
+    } else if (sub.verdict !== 'pending' && sub.verdict !== 'internal_error') {
+      row.cells[sub.problem_id] = { status: 'tried', attempts: cell.attempts + 1 };
+    }
+  }
+
+  const rows = [...perTeam.values()].sort((a, b) => b.solved - a.solved || a.penalty - b.penalty);
+  return rows.map((row, index) => ({
+    rank: index + 1,
+    ...row,
+    cells: Object.fromEntries(
+      problems.map((p) => [p.code, row.cells[p.problem_id] ?? { status: 'untried', attempts: 0 }]),
+    ),
+  }));
+}
+
+/** تنسيق الدقايق لشكل 01:23 زي الواجهة */
+export function formatMinutes(minutes) {
+  if (minutes === null || minutes === undefined) return null;
+  const h = Math.floor(minutes / 60);
+  const m = minutes % 60;
+  return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+}

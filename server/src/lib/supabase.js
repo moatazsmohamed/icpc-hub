@@ -1,0 +1,33 @@
+/**
+ * عميلين Supabase، والفرق بينهم هو أهم سطر أمني في الملف ده:
+ *
+ *   supabaseAdmin  ← مفتاح service_role. بيتخطى RLS. ممنوع يطلع للفرونت إند،
+ *                    وممنوع يتسجل في أي لوج، وبيستخدم في: كتابة submissions،
+ *                    قراءة التستات المخفية، وأي عملية إدارية.
+ *
+ *   supabaseAuth   ← مفتاح anon. بيستخدم في تسجيل الدخول والتسجيل بس،
+ *                    عشان Supabase Auth يطبق حدوده هو (rate limit, تأكيد إيميل…).
+ */
+import { createClient } from '@supabase/supabase-js';
+import { config } from '../config.js';
+
+const base = {
+  auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
+  global: { headers: { 'x-application-name': 'icpc-hub-api' } },
+};
+
+export const supabaseAdmin = createClient(config.SUPABASE_URL, config.SUPABASE_SERVICE_ROLE_KEY, base);
+export const supabaseAuth = createClient(config.SUPABASE_URL, config.SUPABASE_ANON_KEY, base);
+
+/** بيحوّل كود خطأ Postgres لرد HTTP مفهوم من غير ما نسرب تفاصيل القاعدة. */
+export function mapDbError(error) {
+  const code = String(error?.code ?? '');
+  if (code === '23505') return { status: 409, code: 'conflict' };          // unique_violation
+  if (code === '23503') return { status: 400, code: 'bad_reference' };     // foreign_key_violation
+  if (code === '23514' || code === '23502' || code === '22P02') {
+    return { status: 400, code: 'invalid_input' };                          // check / not null / bad cast
+  }
+  if (code === '42501') return { status: 403, code: 'forbidden' };          // insufficient_privilege (RLS)
+  if (code === 'PGRST116') return { status: 404, code: 'not_found' };       // no rows
+  return { status: 500, code: 'internal_error' };
+}

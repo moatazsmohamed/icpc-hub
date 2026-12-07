@@ -1,0 +1,171 @@
+/**
+ * طابور التصحيح.
+ *
+ * التصحيح مش بيحصل جوه طلب HTTP: الطلب بيرجع 202 فورًا بـ verdict=pending،
+ * والطابور بيشتغل في الخلفية ويحدّث الصف. ليه؟
+ *   • التسليم بياخد ثواني (كومبايل + تستات)، وقفله في الطلب بيخلي المتصفح يستنى.
+ *   • تقييد التزامن: أي كود طالب بيستهلك CPU، ولازم نمنع إن 30 تسليم في نفس
+ *     اللحظة يغرقوا الـ VPS (وده جزء من منع إساءة الاستخدام).
+ *
+ * الطابور هنا في الذاكرة (مناسب لنسخة واحدة). لو المنصة اتوسّعت، البديل
+ * معروف: pg-boss أو جدول jobs في Postgres. مكتوب في docs/backend.md.
+ */
+import { supabaseAdmin } from '../lib/supabase.js';
+import { log, securityEvent } from '../lib/logger.js';
+import { judgeSubmission, judgeBackendStatus } from './index.js';
+import { aggregateVerdict, publicTestSummary } from './verdict.js';
+import { config } from '../config.js';
+
+const CONCURRENCY = 2;
+const MAX_QUEUE = 200;
+
+const queue = [];
+const stats = { queued: 0, running: 0, done: 0, failed: 0 };
+
+async function loadSubmissionContext(submissionId) {
+  const { data: submission, error } = await supabaseAdmin
+    .from('submissions')
+    .select('id, user_id, problem_id, contest_id, language, code, verdict')
+    .eq('id', submissionId)
+    .maybeSingle();
+  if (error) throw error;
+  if (!submission) throw new Error(`التسليم ${submissionId} مش موجود`);
+
+  const { data: problem, error: problemError } = await supabaseAdmin
+    .from('problems')
+    .select('id, points, time_limit_ms, memory_limit_mb')
+    .eq('id', submission.problem_id)
+    .maybeSingle();
+  if (problemError) throw problemError;
+  if (!problem) throw new Error(`المسألة ${submission.problem_id} مش موجودة`);
+
+  const { data: tests, error: testsError } = await supabaseAdmin
+    .from('problem_tests')
+    .select('ordinal, input, expected_output, is_sample')
+    .eq('problem_id', submission.problem_id)
+    .order('ordinal', { ascending: true });
+  if (testsError) throw testsError;
+
+  return { submission, problem, tests: tests ?? [] };
+}
+
+async function persistResult(submissionId, aggregated, backend, testSummary = null) {
+  const { error } = await supabaseAdmin
+    .from('submissions')
+    .update({
+      verdict: aggregated.verdict,
+      tests_passed: aggregated.tests_passed,
+      tests_total: aggregated.tests_total,
+      runtime_ms: aggregated.runtime_ms,
+      memory_kb: aggregated.memory_kb,
+      points: aggregated.points,
+      compile_output: aggregated.compile_output,
+      test_summary: testSummary,
+      judged_at: new Date().toISOString(),
+    })
+    .eq('id', submissionId);
+  if (error) throw error;
+
+  await supabaseAdmin.from('audit_log').insert({
+    action: 'submission.judged',
+    target: submissionId,
+    meta: { backend, verdict: aggregated.verdict, tests: `${aggregated.tests_passed}/${aggregated.tests_total}` },
+  });
+}
+
+export async function processSubmission(submissionId) {
+  const started = Date.now();
+  try {
+    const { submission, problem, tests } = await loadSubmissionContext(submissionId);
+
+    if (tests.length === 0) {
+      // مسألة بدون تستات = مشكلة في بنك المسائل مش في الحل
+      await persistResult(submissionId, aggregateVerdict({ status: 'internal_error', tests: [] }, problem.points), 'none');
+      await securityEvent('judge.no_tests', { submission_id: submissionId, problem_id: problem.id });
+      return;
+    }
+
+    const result = await judgeSubmission({
+      language: submission.language,
+      code: submission.code,
+      tests: tests.map((t) => ({
+        input: t.input,
+        expected_output: t.expected_output,
+        is_sample: t.is_sample,
+      })),
+      time_limit_ms: problem.time_limit_ms,
+      memory_limit_mb: problem.memory_limit_mb,
+    });
+
+    const aggregated = aggregateVerdict(result, problem.points);
+    const summary = Array.isArray(result.tests) ? publicTestSummary(result.tests) : null;
+    await persistResult(submissionId, aggregated, result.backend ?? 'unknown', summary);
+    stats.done += 1;
+
+    log.info('judge.finished', {
+      submission_id: submissionId,
+      user_id: submission.user_id,
+      problem_id: problem.id,
+      backend: result.backend,
+      verdict: aggregated.verdict,
+      tests: `${aggregated.tests_passed}/${aggregated.tests_total}`,
+      duration_ms: Date.now() - started,
+    });
+
+    if (aggregated.verdict === 'accepted' && config.SIMILARITY_ENABLED) {
+      // مش بنستنى كشف التشابه — التسليم خلص خلاص
+      const { scanSubmission } = await import('../similarity/scan.js');
+      scanSubmission(submissionId).catch((err) =>
+        log.warn('similarity.scan_failed', { submission_id: submissionId, error: String(err?.message ?? err) }),
+      );
+    }
+  } catch (err) {
+    stats.failed += 1;
+    log.error('judge.failed', { submission_id: submissionId, error: String(err?.message ?? err) });
+    if (String(err?.code ?? '') === 'judge_integrity') {
+      // رد الـ runner اتزوّر أو الحاوية ماتت بغير إذن — ده مش عطل، ده هجوم.
+      await securityEvent('judge.integrity_failure', { submission_id: submissionId });
+    }
+    await supabaseAdmin
+      .from('submissions')
+      .update({ verdict: 'internal_error', judged_at: new Date().toISOString() })
+      .eq('id', submissionId);
+  }
+}
+
+function pump() {
+  while (stats.running < CONCURRENCY && queue.length > 0) {
+    const submissionId = queue.shift();
+    stats.queued = queue.length;
+    stats.running += 1;
+    processSubmission(submissionId).finally(() => {
+      stats.running -= 1;
+      pump();
+    });
+  }
+}
+
+/** فيه مكان في الطابور؟ بنسأل قبل ما نعمل صف التسليم أصلًا (شوف #9). */
+export function queueHasRoom() {
+  return queue.length < MAX_QUEUE;
+}
+
+export function enqueueSubmission(submissionId) {
+  if (queue.length >= MAX_QUEUE) {
+    securityEvent('judge.queue_full', { submission_id: submissionId, queued: queue.length });
+    throw new Error('طابور التصحيح مليان');
+  }
+  queue.push(submissionId);
+  stats.queued = queue.length;
+  pump();
+}
+
+export async function judgeStatus() {
+  const health = await judgeBackendStatus();
+  return {
+    backend_preference: config.JUDGE_BACKEND,
+    docker_service_up: health.ok,
+    fallback_to_piston: config.JUDGE_FALLBACK_TO_PISTON,
+    queue: { ...stats },
+  };
+}

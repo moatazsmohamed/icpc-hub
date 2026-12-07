@@ -2132,7 +2132,7 @@ button {
   height: 100%;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
   padding: 16px 14px 20px;
   background: var(--bg-soft);
   border-inline-end: 1px solid var(--border-strong);
@@ -2146,7 +2146,7 @@ button {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding: 0 4px 8px;
+  padding: 0 0 10px;
 }
 
 .mnav__title {
@@ -2158,13 +2158,20 @@ button {
 .mnav__links {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 6px;
+}
+
+/* آخر الدرج: مفاتيح العرض (لو مش مسجّل) + حساب المستخدم أو رابط الدخول */
+.mnav__bottom {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
 }
 
 .mnav__prefs {
-  margin-top: auto;
-  padding-top: 14px;
-  border-top: 1px solid var(--border);
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -2177,7 +2184,27 @@ button {
 }
 
 .mnav__foot {
-  padding-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/*
+ * عمود واحد: كل صف في آخر الدرج بنفس عرض صفوف التنقّل.
+ * الزرار مش بياخد العرض زي اللينك، فلازم width: 100% وخلفية شفافة،
+ * وإلا بيطلع Pill صغير بلون الزراير الافتراضي.
+ */
+.mnav__foot .nav-item,
+.mnav__foot button.nav-item {
+  width: 100%;
+  text-align: start;
+  background: transparent;
+}
+
+/* كارت البروفايل بنفس حشو واستدارة صفوف التنقّل عشان الحواف تتطابق */
+.mnav__foot .user-chip {
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
 }
 
 @keyframes mnav-fade {

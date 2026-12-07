@@ -75,15 +75,9 @@ authRouter.post('/login', loginIpLimiter, async (req, res, next) => {
       });
     }
 
-    // عدّاد الإيميل لوحده: بيمسك المحاولات الموزّعة على IPs مختلفة.
-    const emailGate = loginEmailThrottle.check(body.email);
-    if (emailGate.blocked) {
-      await securityEvent('auth.login_email_locked', { email_domain: body.email.split('@')[1], ip });
-      throw tooMany('محاولات كتير على الحساب ده، استنى شوية وجرّب تاني', {
-        retry_after_ms: emailGate.retryAfterMs,
-      });
-    }
-    if (emailGate.delayMs) await sleep(emailGate.delayMs);
+    // عدّاد الإيميل لوحده: بيبطّئ المحاولات الموزّعة على IPs مختلفة (من غير قفل).
+    const emailDelay = loginEmailThrottle.check(body.email).delayMs;
+    if (emailDelay) await sleep(emailDelay);
 
     const { data, error } = await supabaseAuth.auth.signInWithPassword({
       email: body.email,

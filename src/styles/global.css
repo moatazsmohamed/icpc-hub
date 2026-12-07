@@ -2542,12 +2542,6 @@ button {
 }
 
 /* زرار اللغة في شاشة الدخول: فوق يمين الكارت (بيتقلب مع الاتجاه) */
-.auth-lang {
-  position: absolute;
-  inset-block-start: 18px;
-  inset-inline-end: 18px;
-  z-index: 2;
-}
 .auth__panel {
   position: relative;
 }
@@ -2575,11 +2569,6 @@ button {
 }
 
 /* زراير شاشة الدخول: جنب بعض */
-.auth-lang {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
 
 @media (max-width: 560px) {
   /* الهيدر على الموبايل ضيّق: نشيل نص الزراير ونسيب الأيقونة وكود اللغة */

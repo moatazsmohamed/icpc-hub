@@ -1,5 +1,10 @@
 // حل المسألة
 export default {
+  'بنك المسائل / مسألة مش موجودة': 'Problem bank / Problem not found',
+  'مفيش مسألة بالمعرّف «{id}». يمكن اللينك قديم أو فيه غلطة في الكتابة.':
+    'No problem with the id "{id}". The link may be old or mistyped.',
+  'حصل خطأ وإحنا بنجيب المسألة. جرّب تحدّث الصفحة أو ارجع لبنك المسائل.':
+    'Something went wrong loading the problem. Refresh the page or go back to the problem bank.',
   'وضع الديمو: التصحيح الحقيقي محتاج الـ API شغال (وباك إند تصحيح). شغّل السيرفر وحط VITE_API_URL عشان التسليم يروح للـ judge.':
     'Demo mode: real judging needs the API running (a judging backend). Start the server and set VITE_API_URL so submissions reach the judge.',
   'التسليم فشل': 'Submission failed',

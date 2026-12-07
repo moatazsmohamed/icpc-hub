@@ -2519,4 +2519,45 @@ button {
   .topbar .lang-switch > span:not(.lang-switch__code) {
     display: none;
   }
+  /* الشارة بتختفي على الموبايل: زر القائمة + الوضع + اللغة + التنبيهات بياخدوا العرض */
+  .topbar__source {
+    display: none;
+  }
+  /* بلوك العنوان بيلاقي مكانه وينقص بـ … بدل ما يفيض أفقيًا */
+  .topbar > div:first-child {
+    min-width: 0;
+  }
+  .topbar__crumbs {
+    overflow: hidden;
+  }
+  .topbar__crumbs span {
+    white-space: nowrap;
+  }
+  .topbar__title {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  /* نفس الحكاية في هيدر الصفحة الرئيسية */
+  .landing__nav-actions .theme-switch > span,
+  .landing__nav-actions .lang-switch > span:not(.lang-switch__code) {
+    display: none;
+  }
+  .landing__nav {
+    gap: 10px;
+  }
+  .landing__brand {
+    min-width: 0;
+  }
+  .landing__brand > span {
+    min-width: 0;
+    overflow: hidden;
+  }
+  .landing__brand-name,
+  .landing__brand-sub {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: block;
+  }
 }

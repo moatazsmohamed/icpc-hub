@@ -1,5 +1,13 @@
 // الشريط العلوي والقائمة الجانبية والعناصر المشتركة
 export default {
+  'فتح قائمة التنقل': 'Open navigation menu',
+  'التنقّل': 'Navigation',
+  'قائمة التنقل': 'Navigation menu',
+  'إغلاق القائمة': 'Close menu',
+  'روابط المنصة': 'Platform links',
+  'ديمو': 'Demo',
+  'الصفحة مش موجودة': 'Page not found',
+  'رجوع لبنك المسائل': 'Back to problem bank',
   'الـ API مش متاح دلوقتي': 'The API is not available right now',
   'الـ API اتأخر في الرد': 'The API took too long to respond',
   'مش قادر أوصل للـ API': "Can't reach the API right now",

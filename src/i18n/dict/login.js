@@ -27,6 +27,8 @@ export default {
   'لو الـ API مش شغال، استخدم «دخول بوضع الديمو» عشان تشوف المنصة بالبيانات التجريبية.':
     'If the API is not running, use "Demo mode sign-in" to see the platform with sample data.',
   'نوع الحساب': 'Account type',
+  'الدخول واحد للطالب والمدرب — الدور بيتحدد وقت إنشاء الحساب.':
+    'Sign-in is the same for students and coaches — the role is set when the account is created.',
   'طالب': 'Student',
   'تدريب ومحاكاة': 'Practice & contests',
   'مدرب': 'Coach',

@@ -76,6 +76,14 @@ async function withToken(token, fn) {
   }
 }
 
+/** نسيت كلمة المرور: السيرفر بيطلب من Supabase يبعت رابط الاستعادة. */
+export const requestPasswordReset = (email) =>
+  api.post('/api/auth/forgot-password', { email }, { auth: false });
+
+/** تعيين كلمة مرور جديدة بتوكنات رابط الاستعادة اللي Supabase بعتها. */
+export const resetPassword = ({ access_token, refresh_token, password }) =>
+  api.post('/api/auth/reset-password', { access_token, refresh_token, password }, { auth: false });
+
 export async function logout() {
   try {
     await api.post('/api/auth/logout', undefined);

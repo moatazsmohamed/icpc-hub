@@ -45,6 +45,10 @@ const schema = z
 
     ALLOWED_ORIGINS: csv('http://localhost:5199'),
 
+    // عنوان الموقع العام اللي لينكات استعادة كلمة المرور بترجع له.
+    // لازم يطابق Site URL في إعدادات Supabase Auth.
+    PUBLIC_SITE_URL: z.string().url().default('https://icpc-hub.vercel.app'),
+
     JUDGE_BACKEND: z.enum(['auto', 'docker', 'piston', 'none']).default('auto'),
     JUDGE_SERVICE_URL: z.string().url().default('http://127.0.0.1:2358'),
     JUDGE_SERVICE_TOKEN: z.string().min(16, 'توكن الـ judge service لازم 16 حرف على الأقل'),

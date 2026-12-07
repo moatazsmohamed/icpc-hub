@@ -11,13 +11,20 @@
  */
 import { Router } from 'express';
 import { supabaseAdmin, supabaseAuth } from '../lib/supabase.js';
-import { loginSchema, parse, refreshSchema, registerSchema } from '../lib/validate.js';
-import { tooMany, unauthorized } from '../lib/errors.js';
+import { forgotPasswordSchema, loginSchema, parse, refreshSchema, registerSchema, resetPasswordSchema } from '../lib/validate.js';
+import { badRequest, tooMany, unauthorized } from '../lib/errors.js';
 import { clientIp } from '../lib/sanitize.js';
 import { log, securityEvent } from '../lib/logger.js';
 import { loginEmailThrottle, loginIpLimiter, loginThrottle, refreshLimiter, registerLimiter } from '../lib/rateLimit.js';
 import { buildCreateUserPayload, registerResponseBody } from '../lib/registration.js';
 import { requireAuth } from '../lib/auth.js';
+import { config } from '../config.js';
+import { createClient } from '@supabase/supabase-js';
+
+const RESET_REDIRECT = `${config.PUBLIC_SITE_URL}/reset-password`;
+// رد واحد للحالتين: الإيميل موجود أو لأ. مفيش أي فرق في الحالة ولا النص.
+const RESET_REQUEST_MESSAGE =
+  'لو الإيميل ده عليه حساب، هيوصلك رابط لإعادة تعيين كلمة المرور. افتح الرابط وحدد كلمة مرور جديدة.';
 
 export const authRouter = Router();
 
@@ -112,6 +119,63 @@ authRouter.post('/login', loginIpLimiter, async (req, res, next) => {
         expires_at: data.session.expires_at,
       },
     });
+  } catch (err) {
+    next(err);
+  }
+});
+
+/**
+ * نسيت كلمة المرور — بيطلب من Supabase يبعت رابط الاستعادة (Supabase Auth نفسه،
+ * مفيش جدول توكنات عندنا). الرد دايمًا 202 بنفس النص عشان ما نكشفش مين عنده حساب.
+ */
+authRouter.post('/forgot-password', loginIpLimiter, async (req, res, next) => {
+  try {
+    const body = parse(forgotPasswordSchema, req.body);
+    const ip = clientIp(req);
+    const emailDomain = body.email.split('@')[1];
+
+    const { error } = await supabaseAuth.auth.resetPasswordForEmail(body.email, {
+      redirectTo: RESET_REDIRECT,
+    });
+    if (error) {
+      // بنسجّل السبب من غير ما نبعته للعميل: الرد واحد في كل الحالات.
+      log.warn('auth.reset_request_failed', { ip, email_domain: emailDomain, reason: String(error.message ?? error) });
+    }
+    await audit('auth.password_reset_requested', { ip, meta: { email_domain: emailDomain } });
+    return res.status(202).json({ message: RESET_REQUEST_MESSAGE });
+  } catch (err) {
+    next(err);
+  }
+});
+
+/**
+ * تعيين كلمة مرور جديدة: بنستخدم توكنات الاستعادة اللي Supabase بعتها في
+ * الرابط، بنفتح بيها جلسة، وبنحدّث الباسورد. مفيش توكن خاص بينا.
+ */
+authRouter.post('/reset-password', registerLimiter, async (req, res, next) => {
+  try {
+    const body = parse(resetPasswordSchema, req.body);
+    const ip = clientIp(req);
+
+    const client = createClient(config.SUPABASE_URL, config.SUPABASE_ANON_KEY, {
+      auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
+    });
+    const { data: sessionData, error: sessionError } = await client.auth.setSession({
+      access_token: body.access_token,
+      refresh_token: body.refresh_token,
+    });
+    if (sessionError || !sessionData?.session) {
+      throw badRequest('الرابط انتهى أو مش صالح. اطلب رابط جديد من صفحة نسيت كلمة المرور.');
+    }
+
+    const { data: updated, error } = await client.auth.updateUser({ password: body.password });
+    if (error) {
+      log.warn('auth.reset_failed', { ip, reason: String(error.message ?? error) });
+      throw badRequest('مش قادرين نغيّر كلمة المرور بالرابط ده. اطلب رابط جديد وجرّب تاني.');
+    }
+
+    await audit('auth.password_reset', { userId: updated?.user?.id, ip });
+    return res.json({ ok: true, email: updated?.user?.email ?? null });
   } catch (err) {
     next(err);
   }

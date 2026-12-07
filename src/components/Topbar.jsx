@@ -25,8 +25,10 @@ export default function Topbar({ title, crumb }) {
         <div>
           <div className="topbar__crumbs">
             <Brand variant="lockup" className="topbar__brand" />
-            <span>/</span>
-            <span style={{ color: 'var(--muted)' }}>{crumb ? t(crumb) : t(title)}</span>
+            <span className="topbar__sep">/</span>
+            <span className="topbar__crumb" style={{ color: 'var(--muted)' }}>
+              {crumb ? t(crumb) : t(title)}
+            </span>
           </div>
           <div className="topbar__title">{t(title)}</div>
         </div>
@@ -55,7 +57,11 @@ export default function Topbar({ title, crumb }) {
           </span>
           <ThemeSwitch />
           <LanguageSwitch />
-          <button className="btn btn--ghost btn--sm" type="button" aria-label={t('التنبيهات')}>
+          <button
+            className="btn btn--ghost btn--sm topbar__bell"
+            type="button"
+            aria-label={t('التنبيهات')}
+          >
             <IconBell width={16} height={16} />
           </button>
         </div>

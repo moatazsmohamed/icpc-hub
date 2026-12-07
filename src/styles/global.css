@@ -2601,6 +2601,32 @@ button {
   .topbar__crumbs span {
     white-space: nowrap;
   }
+  /* الشريط على الموبايل: سطر واحد بس — اللوجو + مسار الصفحة.
+     سطر العنوان تحت بيعيد نفس الاسم، فبيتشال بدل ما يتصادم مع الـ crumbs. */
+  .topbar {
+    min-height: 52px;
+    padding-block: 8px;
+    gap: 10px;
+  }
+  .topbar__title {
+    display: none;
+  }
+  /* جرس التنبيهات لسه من غير وظيفة — مش واخد مكان على الموبايل */
+  .topbar__bell {
+    display: none;
+  }
+  .topbar__brand {
+    height: 18px;
+  }
+  .topbar__crumbs {
+    gap: 6px;
+    min-width: 0;
+  }
+  .topbar__crumb {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
   .topbar__title {
     white-space: nowrap;
     overflow: hidden;

@@ -1,4 +1,5 @@
-import { Routes, Route, Navigate } from 'react-router-dom';
+import { useEffect } from 'react';
+import { Routes, Route, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import Landing from './pages/Landing';
 import Login from './pages/Login';
 import ProblemBank from './pages/ProblemBank';
@@ -8,6 +9,25 @@ import LiveContest from './pages/LiveContest';
 import Profile from './pages/Profile';
 import AdminDashboard from './pages/AdminDashboard';
 import AdminRoute from './components/AdminRoute';
+import ForgotPassword from './pages/ForgotPassword';
+import ResetPassword from './pages/ResetPassword';
+
+/**
+ * رابط الاستعادة ممكن يرجع على أي مسار حسب Site URL في Supabase، والتوكنات
+ * بتبقى في الهاش. لو لقينا هاش استعادة، بنوديه لصفحة تعيين كلمة المرور.
+ */
+function RecoveryRedirect() {
+  const navigate = useNavigate();
+  const { pathname } = useLocation();
+  useEffect(() => {
+    if (pathname === '/reset-password') return;
+    const hash = String(window.location.hash || '');
+    if (/access_token=/.test(hash) && /type=recovery/.test(hash)) {
+      navigate('/reset-password' + hash, { replace: true });
+    }
+  }, [navigate, pathname]);
+  return null;
+}
 
 /**
  * المنصة بتفتح على صفحة رئيسية (landing) بالهوية، وزرار "دخول" فيها بيروح
@@ -16,9 +36,13 @@ import AdminRoute from './components/AdminRoute';
  */
 export default function App() {
   return (
-    <Routes>
+    <>
+      <RecoveryRedirect />
+      <Routes>
       <Route path="/" element={<Landing />} />
       <Route path="/login" element={<Login />} />
+      <Route path="/forgot-password" element={<ForgotPassword />} />
+      <Route path="/reset-password" element={<ResetPassword />} />
       <Route path="/problems" element={<ProblemBank />} />
       <Route path="/problem/:id" element={<ProblemSolve />} />
       <Route path="/coach" element={<CoachDashboard />} />
@@ -33,6 +57,7 @@ export default function App() {
         }
       />
       <Route path="*" element={<Navigate to="/" replace />} />
-    </Routes>
+      </Routes>
+    </>
   );
 }

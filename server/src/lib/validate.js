@@ -31,6 +31,22 @@ export const loginSchema = z.object({
   password: z.string().min(1).max(200),
 });
 
+// نسيت كلمة المرور: نفس فاليديشن الإيميل، ومفيش أي كشف إن كان مسجّل ولا لأ.
+export const forgotPasswordSchema = z.object({
+  email: z.string().email().max(200),
+});
+
+// تعيين كلمة مرور جديدة برابط الاستعادة: نفس قواعد التسجيل بالحرف.
+export const resetPasswordSchema = z.object({
+  access_token: z.string().min(10).max(4096),
+  refresh_token: z.string().min(10).max(4096),
+  password: z
+    .string()
+    .min(10, 'الباسورد 10 حروف على الأقل')
+    .max(200)
+    .refine((v) => !/[\s]/.test(v), 'الباسورد مينفعش فيه مسافات'),
+});
+
 export const refreshSchema = z.object({
   refresh_token: z.string().min(10).max(4096),
 });

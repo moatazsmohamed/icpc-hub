@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import Brand from '../components/Brand';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { IconCheck, IconBolt, IconTarget, IconUsers } from '../components/Icons';
 import { login, register } from '../lib/endpoints.js';
 import { setDemoMode } from '../lib/session.js';
@@ -281,13 +281,9 @@ export default function Login() {
               <input type="checkbox" defaultChecked />
               <span>{t('افتكرني على الجهاز ده')}</span>
             </label>
-            <span
-              className="auth-row__soon"
-              aria-disabled="true"
-              title={t('استرجاع كلمة المرور مش متاح لسه — بيتفعّل في تحديث جاي.')}
-            >
-              {t('نسيت كلمة المرور؟ (قريبًا)')}
-            </span>
+            <Link to="/forgot-password" className="auth-row__soon">
+              {t('نسيت كلمة المرور؟')}
+            </Link>
           </div>
 
           <button className="btn btn--primary btn--block" type="submit" disabled={busy}>

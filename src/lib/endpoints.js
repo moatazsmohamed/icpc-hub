@@ -16,15 +16,37 @@ export async function login({ email, password }) {
   return session;
 }
 
-export async function register({ email, password, name, handle, role, university }) {
-  const body = { email, password, name, role };
+/**
+ * إنشاء حساب.
+ *
+ * السيرفر بيرد `202 { message }` من غير جلسة: الحساب بيتعمل لكنه مقفول لحد ما
+ * الإيميل يتأكد. فالدالة بترجع `{ needsEmailConfirmation: true, message }`
+ * بدل جلسة، والواجهة بتوري الرسالة وتحوّل لوضع الدخول.
+ * لو البيئة رجعت جلسة مع الرد، بترجع `{ needsEmailConfirmation: false, session, user }`.
+ *
+ * مفيش `role` في الـ body عن قصد: السيرفر بيجبر student، والترقية لـ coach
+ * بتحصل من الأدمن.
+ */
+export async function register({ email, password, name, handle, university }) {
+  const body = { email, password, name };
   if (handle) body.handle = handle;
   if (university) body.university = university;
+
   const data = await api.post('/api/auth/register', body, { auth: false });
+
+  if (!data?.session?.access_token) {
+    return {
+      needsEmailConfirmation: true,
+      message:
+        data?.message ||
+        'لو الإيميل ده مش مستخدم قبل كده، اتعمل حسابك وهيوصلك إيميل تأكيد. فعّل الإيميل الأول وبعدها سجّل الدخول.',
+    };
+  }
+
   const profile = await withToken(data.session.access_token, () => api.get('/api/auth/me'));
   const session = { ...data.session, user: profile.user };
   saveSession(session);
-  return session;
+  return { needsEmailConfirmation: false, session, user: session.user };
 }
 
 /** نداء بتوكن لسه مش متسجل في التخزين (بعد التسجيل/الدخول مباشرة). */

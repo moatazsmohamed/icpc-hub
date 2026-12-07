@@ -4,6 +4,7 @@ import { listContests, getContest, getScoreboard, getContestFeed, myTeam } from 
 import { contestFromApi, contestFromMock, minutesToClock } from '../lib/adapters.js';
 import { useResource } from '../lib/hooks.js';
 import { IconClock, IconUsers, IconTrophy, IconBolt } from '../components/Icons';
+import { useT } from '../i18n/index.js';
 
 const pad = (n) => String(n).padStart(2, '0');
 
@@ -34,6 +35,7 @@ async function loadContest() {
 }
 
 export default function LiveContest() {
+  const t = useT();
   const { data: contest, source, loading, error } = useResource(loadContest, {
     fallback: contestFromMock,
     pollMs: 10000,
@@ -47,13 +49,13 @@ export default function LiveContest() {
 
   if (!contest) {
     return (
-      <AppShell title="المحاكاة الحية" crumb="المحاكاة الحية">
+      <AppShell title={t('المحاكاة الحية')} crumb="المحاكاة الحية">
         <div className="card empty">
           {loading
-            ? 'جاري تحميل المحاكاة…'
+            ? t('جاري تحميل المحاكاة…')
             : error
-              ? `مفيش محاكاة متاحة: ${error.message}`
-              : 'مفيش محاكاة منشورة دلوقتي. اعمل واحدة من لوحة المدرب أو شغّل seed المحاكاة.'}
+              ? t('مفيش محاكاة متاحة: {msg}', { msg: t(error.message) })
+              : t('مفيش محاكاة منشورة دلوقتي. اعمل واحدة من لوحة المدرب أو شغّل seed المحاكاة.')}
         </div>
       </AppShell>
     );
@@ -76,53 +78,52 @@ export default function LiveContest() {
   );
 
   return (
-    <AppShell title="المحاكاة الحية" crumb="المحاكاة الحية">
+    <AppShell title={t('المحاكاة الحية')} crumb="المحاكاة الحية">
       <div className="contest-head">
         <div>
           <div className="row" style={{ gap: 8 }}>
             <span className={`badge ${notStarted ? 'badge--muted' : finished ? 'badge--muted' : 'badge--live'}`}>
               {!notStarted && !finished && <span className="dot dot--live" />}
-              {notStarted ? 'لسه مابدأتش' : finished ? 'خلصت' : 'جارية الآن'}
+              {notStarted ? t('لسه مابدأتش') : finished ? t('خلصت') : t('جارية الآن')}
             </span>
-            <span className="badge badge--muted">{contest.problems.length} مسائل</span>
-            <span className="badge badge--muted">{contest.teams} فرق</span>
+            <span className="badge badge--muted">{t('{n} مسائل', { n: contest.problems.length })}</span>
+            <span className="badge badge--muted">{t('{n} فرق', { n: contest.teams })}</span>
           </div>
           <h1 className="page-title" style={{ marginTop: 10 }}>
-            {contest.name}
+            {t(contest.name)}
           </h1>
           <div className="contest-head__meta">
             <span>
-              <IconClock width={14} height={14} /> بدأت {startLabel} · مدة {Math.round(contest.durationMinutes / 60)} ساعات
+              <IconClock width={14} height={14} /> {t('بدأت {start} · مدة {h} ساعات', { start: startLabel, h: Math.round(contest.durationMinutes / 60) })}
             </span>
             <span>
-              <IconUsers width={14} height={14} /> فريقك: {myRow?.team ?? 'من غير فريق'}
+              <IconUsers width={14} height={14} /> {t('فريقك')}: {myRow?.team ?? t('من غير فريق')}
             </span>
             <span>
-              <IconTrophy width={14} height={14} /> المركز الحالي: {myRow ? `#${myRow.rank}` : '—'}
+              <IconTrophy width={14} height={14} /> {t('المركز الحالي')}: {myRow ? `#${myRow.rank}` : '—'}
             </span>
           </div>
         </div>
 
         <div className="timer">
-          <span className="timer__label">{notStarted ? 'البداية بعد' : 'الوقت المتبقي'}</span>
+          <span className="timer__label">{notStarted ? t('البداية بعد') : t('الوقت المتبقي')}</span>
           <span className="timer__value">
             {pad(h)}:{pad(m)}:{pad(s)}
           </span>
-          <span className="timer__label">من {contest.durationMinutes} دقيقة</span>
+          <span className="timer__label">{t('من {n} دقيقة', { n: contest.durationMinutes })}</span>
         </div>
       </div>
 
       <div className="card">
         <div className="card__head">
           <div>
-            <div className="card__title">لوحة النتائج</div>
+            <div className="card__title">{t('لوحة النتائج')}</div>
             <div className="card__hint">
-              الترتيب بعدد المسائل المحلولة ثم مجموع الجزاء · الـ scoreboard بيتجمّد في آخر{' '}
-              {Math.round((contest.durationMinutes - contest.freezeAfterMinutes) / 1)} دقيقة
+              {t('الترتيب بعدد المسائل المحلولة ثم مجموع الجزاء · الـ scoreboard بيتجمّد في آخر {n} دقيقة', { n: Math.round((contest.durationMinutes - contest.freezeAfterMinutes) / 1) })}
             </div>
           </div>
           <span className={`badge ${contest.frozen ? 'badge--warn' : 'badge--muted'}`} style={{ marginInlineStart: 'auto' }}>
-            {contest.frozen ? 'مجمّد' : `يتجمّد عند ${minutesToClock(contest.freezeAfterMinutes)}`}
+            {contest.frozen ? t('مجمّد') : t('يتجمّد عند {time}', { time: minutesToClock(contest.freezeAfterMinutes) })}
           </span>
         </div>
         <div className="table-wrap">
@@ -130,9 +131,9 @@ export default function LiveContest() {
             <thead>
               <tr>
                 <th>#</th>
-                <th>الفريق</th>
-                <th>محلولة</th>
-                <th>جزاء</th>
+                <th>{t('الفريق')}</th>
+                <th>{t('محلولة')}</th>
+                <th>{t('جزاء')}</th>
                 {contest.problems.map((c) => (
                   <th key={c} style={{ fontFamily: 'var(--font-display)' }}>
                     {c}
@@ -144,7 +145,7 @@ export default function LiveContest() {
               {contest.rows.length === 0 && (
                 <tr>
                   <td colSpan={contest.problems.length + 4} style={{ color: 'var(--muted)', textAlign: 'center' }}>
-                    مفيش فرق مسجّلة في المحاكاة دي لسه — أول تسليم هيظهر هنا.
+                    {t('مفيش فرق مسجّلة في المحاكاة دي لسه — أول تسليم هيظهر هنا.')}
                   </td>
                 </tr>
               )}
@@ -156,7 +157,7 @@ export default function LiveContest() {
                       <span className="avatar avatar--sm">{r.team.slice(0, 2)}</span>
                       <span>
                         <span className="scoreboard__team-name">{r.team}</span>
-                        <span className="scoreboard__team-uni">{r.university}</span>
+                        <span className="scoreboard__team-uni">{t(r.university)}</span>
                       </span>
                     </span>
                   </td>
@@ -200,16 +201,16 @@ export default function LiveContest() {
       <div className="two-col">
         <div className="card">
           <div className="card__head">
-            <div className="card__title">آخر التسليمات</div>
+            <div className="card__title">{t('آخر التسليمات')}</div>
             <span className={`badge ${source === 'demo' ? 'badge--muted' : 'badge--live'}`} style={{ marginInlineStart: 'auto' }}>
-              {source === 'demo' ? 'بيانات تجريبية' : <><span className="dot dot--live" />لحظي</>}
+              {source === 'demo' ? t('بيانات تجريبية') : <><span className="dot dot--live" />{t('لحظي')}</>}
             </span>
           </div>
           <div className="card__body">
             <div className="feed">
               {contest.feed.length === 0 && (
                 <div className="feed__row">
-                  <span className="feed__text">لسه مفيش تسليمات في المحاكاة دي.</span>
+                  <span className="feed__text">{t('لسه مفيش تسليمات في المحاكاة دي.')}</span>
                 </div>
               )}
               {contest.feed.map((f, index) => (
@@ -220,9 +221,9 @@ export default function LiveContest() {
                       f.kind === 'first' ? 'badge--easy' : f.kind === 'ok' ? 'badge--muted' : 'badge--danger'
                     }`}
                   >
-                    {f.kind === 'first' ? 'أول حل' : f.kind === 'ok' ? 'مقبول' : 'خطأ'}
+                    {f.kind === 'first' ? t('أول حل') : f.kind === 'ok' ? t('مقبول') : t('خطأ')}
                   </span>
-                  <span className="feed__text">{f.text}</span>
+                  <span className="feed__text">{t(f.text)}</span>
                 </div>
               ))}
             </div>
@@ -231,7 +232,7 @@ export default function LiveContest() {
 
         <div className="card">
           <div className="card__head">
-            <div className="card__title">حالة المسائل</div>
+            <div className="card__title">{t('حالة المسائل')}</div>
           </div>
           <div className="card__body">
             <div className="feed">
@@ -245,8 +246,11 @@ export default function LiveContest() {
                       {p.title}
                     </div>
                     <div className="feed__text" style={{ fontSize: 11.5, color: 'var(--muted-2)' }}>
-                      حلّها {p.solvedBy} من {contest.teams} فرق · أول حل{' '}
-                      {p.first ? `${p.first.team} عند ${p.first.time}` : 'لسه مفيش'}
+                      {t('حلّها {a} من {b} فرق · أول حل {who}', {
+                        a: p.solvedBy,
+                        b: contest.teams,
+                        who: p.first ? t('{team} عند {time}', { team: p.first.team, time: p.first.time }) : t('لسه مفيش'),
+                      })}
                     </div>
                   </div>
                 </div>
@@ -255,8 +259,8 @@ export default function LiveContest() {
             <div className="hints__foot" style={{ paddingTop: 12 }}>
               <IconBolt width={13} height={13} />
               {source === 'demo'
-                ? 'وضع الديمو: الأرقام تجريبية لأن الـ API مش متاح.'
-                : 'الأرقام دي محسوبة في السيرفر من التسليمات الفعلية، والواجهة بتحدّث نفسها كل 10 ثواني.'}
+                ? t('وضع الديمو: الأرقام تجريبية لأن الـ API مش متاح.')
+                : t('الأرقام دي محسوبة في السيرفر من التسليمات الفعلية، والواجهة بتحدّث نفسها كل 10 ثواني.')}
             </div>
           </div>
         </div>

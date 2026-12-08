@@ -62,7 +62,19 @@ export default function Leaderboard() {
         {loading && rows.length === 0 && <div className="board-empty">{t('جاري تحميل الترتيب…')}</div>}
         {!loading && rows.length === 0 && (
           <div className="board-empty">
-            {t(error ? 'مش قادر أجيب الترتيب دلوقتي، جرّب تحديث الصفحة.' : 'مفيش حد حل مسائل في الفترة دي لسه.')}
+            <p className="board-empty__title">
+              {t(error ? 'مش قادر أجيب الترتيب دلوقتي' : 'مفيش حد على اللوحة في الفترة دي لسه')}
+            </p>
+            <p className="board-empty__body">
+              {t(error
+                ? 'جرّب تحديث الصفحة بعد لحظة.'
+                : 'اللوحة بتتعبّى من التسليمات المقبولة في الفترة اللي فوق. أول ما حد يحل مسألة، اسمه بيظهر هنا.')}
+            </p>
+            {!error && (
+              <Link to="/problems" className="btn btn--secondary btn--sm">
+                {t('روح لبنك المسائل')}
+              </Link>
+            )}
           </div>
         )}
 

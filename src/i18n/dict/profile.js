@@ -36,4 +36,10 @@ export default {
   'المصدر': 'Source',
   'لسه مفيش مسائل مقبولة على حسابك.': 'No accepted problems on your account yet.',
   'وضع الديمو: الأرقام تجريبية لأن الـ API مش متاح.': 'Demo mode: the numbers are sample data because the API is not available.',
+  'مفيش حد على اللوحة في الفترة دي لسه': 'Nobody is on the board for this period yet',
+  'مش قادر أجيب الترتيب دلوقتي': 'Cannot load the standings right now',
+  'جرّب تحديث الصفحة بعد لحظة.': 'Try refreshing the page in a moment.',
+  'اللوحة بتتعبّى من التسليمات المقبولة في الفترة اللي فوق. أول ما حد يحل مسألة، اسمه بيظهر هنا.':
+    'The board fills up from accepted submissions in the period above. As soon as someone solves a problem, their name shows up here.',
+  'روح لبنك المسائل': 'Go to the problem bank',
 };

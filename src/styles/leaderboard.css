@@ -126,6 +126,21 @@
   text-align: center;
 }
 
+.board-empty__title {
+  margin: 0 0 8px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.board-empty__body {
+  margin: 0 auto 14px;
+  max-width: 520px;
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--muted);
+}
+
 .board-foot {
   color: var(--muted);
   font-size: 12px;

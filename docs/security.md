@@ -52,7 +52,7 @@ cd judge && sudo -u icpc-judge ./smoke-test.sh
 | طالب يعمل فريق بنفسه كمدرب ويضيف أي حد | `teams_insert_own` بتشترط `is_coach()`، و`coaches_user()` بتشترط دور المدرب، ومفيش أي كتابة على `team_members` من العميل | `0002_rls.sql` |
 | قراءة الحل المرجعي من غير ما تحل | سياسة `problem_solutions_select_solved` بتشترط تسليم `accepted` لنفس المستخدم | `0002_rls.sql` |
 
-**إزاي تتأكد:** `cd supabase/tests && npm test` → 38 اختبار، منهم 5 عن
+**إزاي تتأكد:** `cd supabase/tests && npm test` → 43 اختبار، منهم 5 عن
 تصعيد الصلاحيات والوصول لصفوف الغير.
 
 ---
@@ -245,7 +245,7 @@ systemctl stop icpc-judge
 **إزاي تعيد التجربة:**
 
 ```bash
-cd server && npm test                      # 121 اختبار
+cd server && npm test                      # 236 اختبار
 cd supabase/tests && npm test              # 43 اختبار RLS
 cd supabase/tests && node poc-rls-escalation.mjs
 cd judge/poc && python3 poc-judge-forgery.py

@@ -204,8 +204,8 @@ npm run import:problems -- --file ../content/problems.json
 ## الاختبارات
 
 ```bash
-cd server && npm test          # 33 اختبار: مخرجات، تصنيف، scoreboard، فاليديشن
-cd supabase/tests && npm test  # 38 اختبار RLS على Postgres حقيقي
+cd server && npm test          # 236 اختبار: مخرجات، تصنيف، scoreboard، فاليديشن، أخطاء HTTP
+cd supabase/tests && npm test  # 43 اختبار RLS على Postgres حقيقي
 cd judge && python3 runner.py < job.json   # اختبار الـ runner مباشرة
 ```
 

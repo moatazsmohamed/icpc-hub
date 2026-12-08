@@ -424,6 +424,11 @@ export default function ProblemSolve() {
                       {t('التصحيح مش متاح دلوقتي، والمشكلة مش في حلك. التسليم محفوظ في سجلك، وابعت تاني بعد شوية.')}
                     </p>
                   )}
+                  {verdict.status === 'pending' && (
+                    <p role="status" style={{ margin: '8px 0 0', fontSize: 13, lineHeight: 1.7, color: 'var(--muted)' }}>
+                      {t('التصحيح لسه شغال. النتيجة هتظهر هنا وفي')} <Link to="/submissions">{t('سجل التسليمات')}</Link>.
+                    </p>
+                  )}
                   <div className="console__row">
                     <span>{t('زمن التنفيذ')}</span>
                     <span className="num" style={{ color: 'var(--text-dim)' }}>

@@ -25,7 +25,7 @@ const VERDICT_AR = {
   memory_limit: 'تجاوز الذاكرة',
   runtime_error: 'خطأ وقت التشغيل',
   compilation_error: 'خطأ ترجمة',
-  pending: 'قيد التشغيل',
+  pending: 'بيتصحح',
   internal_error: 'التصحيح مش متاح',
 };
 

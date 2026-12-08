@@ -29,6 +29,7 @@ export default {
   'خطأ وقت التشغيل': 'Runtime Error',
   'خطأ ترجمة': 'Compilation Error',
   'قيد التشغيل': 'Pending',
+  'بيتصحح': 'Being judged',
   'خطأ داخلي': 'Internal Error',
   'Accepted': 'Accepted',
   'Wrong Answer': 'Wrong Answer',

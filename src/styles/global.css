@@ -85,6 +85,28 @@ button {
   min-height: 100vh;
 }
 
+/* رابط التخطي: أول حاجة بيوصلها كيبورد المستخدم، وبيظهر بس لما ياخد فوكس. */
+.skip-link {
+  position: absolute;
+  inset-inline-start: 8px;
+  top: -60px;
+  padding: 10px 14px;
+  background: var(--surface-2);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  color: inherit;
+  text-decoration: none;
+  z-index: 40;
+}
+
+.skip-link:focus {
+  top: 8px;
+}
+
+.page:focus {
+  outline: none;
+}
+
 .sidebar {
   position: sticky;
   top: 0;

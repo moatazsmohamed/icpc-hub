@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import AppShell from '../components/AppShell';
 import Stat from '../components/Stat';
 import DifficultyBadge from '../components/DifficultyBadge';
+import DeleteAccount from '../components/DeleteAccount';
 import { verdictStyle } from '../data/mock';
 import { profileFromApi, profileFromMock } from '../lib/adapters.js';
 import { me, mySubmissions, listProblems, leaderboard, myTeam } from '../lib/endpoints.js';
@@ -356,6 +357,8 @@ export default function Profile() {
           </div>
         )}
       </div>
+
+      <DeleteAccount />
     </AppShell>
   );
 }

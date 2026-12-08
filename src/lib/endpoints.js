@@ -102,6 +102,16 @@ export const listProblems = (params = {}) => {
   return api.get(`/api/problems?${qs}`);
 };
 
+/**
+ * حذف الحساب نهائيًا. السيرفر بيطلب كلمة المرور و`confirm: 'DELETE'`،
+ * وبعد نجاح الحذف بنمسح الجلسة من المتصفح.
+ */
+export async function deleteAccount({ password, confirm }) {
+  const data = await api.post('/api/auth/delete-account', { password, confirm });
+  clearSession();
+  return data;
+}
+
 export const getProblem = (slug) => api.get(`/api/problems/${encodeURIComponent(slug)}`);
 
 /**

@@ -1,0 +1,437 @@
+[
+  {
+    "slug": "isomorphic-strings-check",
+    "code": "A",
+    "title": "هل النصين متشابهين في البنية",
+    "title_en": "Isomorphic Strings",
+    "topic": "Strings",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك نصين s وt من حروف إنجليزية صغيرة وبنفس الطول. النصين متشابهين في البنية لو تقدر تبدل كل حرف في s بحرف واحد في t بشكل ثابت: نفس الحرف في s لازم يقابله نفس الحرف في t، ومفيش حرفين مختلفين في s يقابلهم نفس الحرف في t.\n\nمثال: \"egg\" و\"add\" → نعم، لأن e→a وg→d. و\"foo\" و\"bar\" → لا، لأن f→b وo→a بعدين o→r وده تناقض. و\"paper\" و\"title\" → نعم.\n\nاطبع YES لو متشابهين وNO لو لأ.",
+    "input_format": "السطر الأول فيه s. السطر التاني فيه t.",
+    "output_format": "اطبع YES أو NO.",
+    "constraints": [
+      "1 ≤ طول النص ≤ 200000",
+      "النصين بنفس الطول",
+      "حروف إنجليزية صغيرة",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "egg\nadd\n",
+        "output": "YES\n"
+      },
+      {
+        "input": "foo\nbar\n",
+        "output": "NO\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "egg\nadd\n",
+        "is_sample": true
+      },
+      {
+        "input": "foo\nbar\n",
+        "is_sample": true
+      },
+      {
+        "input": "paper\ntitle\n"
+      },
+      {
+        "input": "a\na\n"
+      },
+      {
+        "input": "ab\naa\n"
+      },
+      {
+        "input": "abca\nabcd\n"
+      },
+      {
+        "input": "abc\nxyz\n"
+      },
+      {
+        "input": "badc\nbaba\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "كل حرف لازم يقابله حرف واحد بس، والعكس كمان."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "خلي خريطة من s لـ t وخريطة تانية من t لـ s."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "امشي على المواضع، ولو أي خريطة اتعارضت اطبع NO فورًا."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst s=d[0].trim(), t=d[1].trim();\nif(s.length!==t.length){ console.log('NO'); process.exit(0); }\nconst m1=new Map(), m2=new Map();\nfor(let i=0;i<s.length;i++){\n  const a=s[i], b=t[i];\n  if(m1.has(a)){ if(m1.get(a)!==b){ console.log('NO'); process.exit(0); } } else m1.set(a,b);\n  if(m2.has(b)){ if(m2.get(b)!==a){ console.log('NO'); process.exit(0); } } else m2.set(b,a);\n}\nconsole.log('YES');",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst s=d[0].trim(), t=d[1].trim();\nif(s.length!==t.length){ console.log('NO'); process.exit(0); }\nlet ok=true;\nfor(let i=0;i<s.length&&ok;i++) for(let j=i+1;j<s.length;j++){\n  if((s[i]===s[j])!==(t[i]===t[j])){ ok=false; break; }\n}\nconsole.log(ok?'YES':'NO');"
+  },
+  {
+    "slug": "aggressive-cows-spacing",
+    "code": "B",
+    "title": "أكبر مسافة صغرى بين الأبقار",
+    "title_en": "Aggressive Cows",
+    "topic": "Binary Search",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك n حظيرة على خط مستقيم بمواضع مختلفة، وعندك k بقرة عايز تحطها في k حظيرة بحيث كل حظيرة فيها بقرة واحدة بس. عايز تكبّر أصغر مسافة بين أي بقرتين.\n\nمثال: المواضع 1 2 4 8 9 وk = 3 → لو حطينا 1 و4 و8 فأصغر مسافة 3، ومفيش ترتيب يوصل 4، فالجواب 3. ولو k = 2 مع نفس المواضع فالجواب 8 (1 و9).\n\nالحل: رتب المواضع واعمل بحث ثنائي على قيمة المسافة، وجرب تحط البقر جشع من أول حظيرة.",
+    "input_format": "السطر الأول فيه n وk. السطر التاني فيه n موضع.",
+    "output_format": "اطبع أكبر مسافة صغرى ممكنة.",
+    "constraints": [
+      "2 ≤ k ≤ n ≤ 200000",
+      "0 ≤ الموضع ≤ 10^9",
+      "المواضع مختلفة",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "5 3\n1 2 4 8 9\n",
+        "output": "3\n"
+      },
+      {
+        "input": "5 2\n1 2 8 4 9\n",
+        "output": "8\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "5 3\n1 2 4 8 9\n",
+        "is_sample": true
+      },
+      {
+        "input": "5 2\n1 2 8 4 9\n",
+        "is_sample": true
+      },
+      {
+        "input": "2 2\n1 100\n"
+      },
+      {
+        "input": "3 3\n1 2 3\n"
+      },
+      {
+        "input": "6 3\n10 20 30 40 50 60\n"
+      },
+      {
+        "input": "4 2\n1 5 6 7\n"
+      },
+      {
+        "input": "7 4\n1 3 6 10 15 21 28\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "الجواب مسافة، فجرب تعمل بحث على قيمة المسافة نفسها."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "لو مسافة g ممكنة، فكل مسافة أصغر منها ممكنة كمان، فده رتيب."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "رتب ثم بحث ثنائي على g، وجرب تحط البقر بأخذ أول حظيرة تبعد g على الأقل."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1];\nconst x=d.slice(2,2+n).sort((a,b)=>a-b);\nfunction can(g){\n  let c=1, last=x[0];\n  for(let i=1;i<n;i++){ if(x[i]-last>=g){ c++; last=x[i]; if(c>=k) return true; } }\n  return c>=k;\n}\nlet lo=0, hi=x[n-1]-x[0], ans=0;\nwhile(lo<=hi){ const mid=Math.floor((lo+hi)/2); if(can(mid)){ ans=mid; lo=mid+1; } else hi=mid-1; }\nconsole.log(ans);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1];\nconst x=d.slice(2,2+n);\nlet best=0;\nconst chosen=[];\nconst comb=(start)=>{\n  if(chosen.length===k){\n    const s=chosen.slice().sort((a,b)=>a-b);\n    let mn=Infinity;\n    for(let i=1;i<s.length;i++) mn=Math.min(mn,s[i]-s[i-1]);\n    if(mn>best) best=mn;\n    return;\n  }\n  for(let i=start;i<n;i++){ chosen.push(x[i]); comb(i+1); chosen.pop(); }\n};\ncomb(0);\nconsole.log(best);"
+  },
+  {
+    "slug": "rotting-oranges-minutes",
+    "code": "C",
+    "title": "دقائق تعفن البرتقال",
+    "title_en": "Rotting Oranges",
+    "topic": "Graphs",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك شبكة فيها r صف وc عمود، وكل خلية فيها:\n- 0 خلية فاضية\n- 1 برتقانة سليمة\n- 2 برتقانة متعفنة\n\nكل دقيقة، أي برتقانة سليمة جنب برتقانة متعفنة (فوق أو تحت أو يمين أو شمال) بتتعفن. المطلوب عدد الدقائق اللي بعدها كل البرتقال السليم يبقى متعفن، ولو ده مستحيل اطبع -1.\n\nمثال: الشبكة [[2,1,1],[1,1,0],[0,1,1]] → الجواب 4. والشبكة [[2,1,1],[0,1,1],[1,0,1]] → -1 لأن البرتقانة اللي تحت على الشمال معزولة. والشبكة [[0,2]] → 0 لأن مفيش برتقال سليم.\n\nالفكرة: ده انتشار متعدد المصادر، فابدأ من كل الخلايا المتعفنة في نفس الوقت.",
+    "input_format": "السطر الأول فيه r وc. بعدها r سطر، كل سطر فيه c أرقام.",
+    "output_format": "اطبع عدد الدقائق أو -1.",
+    "constraints": [
+      "1 ≤ r, c ≤ 200",
+      "كل خلية 0 أو 1 أو 2",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "3 3\n2 1 1\n1 1 0\n0 1 1\n",
+        "output": "4\n"
+      },
+      {
+        "input": "3 3\n2 1 1\n0 1 1\n1 0 1\n",
+        "output": "-1\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "3 3\n2 1 1\n1 1 0\n0 1 1\n",
+        "is_sample": true
+      },
+      {
+        "input": "3 3\n2 1 1\n0 1 1\n1 0 1\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 2\n0 2\n"
+      },
+      {
+        "input": "1 2\n2 1\n"
+      },
+      {
+        "input": "2 2\n1 1\n1 1\n"
+      },
+      {
+        "input": "2 3\n2 1 1\n1 1 2\n"
+      },
+      {
+        "input": "4 1\n2\n1\n0\n1\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "ده انتشار على الشبكة، والانتشار المتعدد المصادر بيحله."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "حط كل الخلايا المتعفنة في الطابور الأول، وبعدين اتحرك مستوى بمستوى."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "BFS بمستويات: كل مستوى = دقيقة، وعدّ البرتقال السليم اللي بيتعفن، وفي الآخر لو باقي سليم اطبع -1."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst r=d[p++], c=d[p++];\nconst g=[];\nfor(let i=0;i<r;i++){ g.push(d.slice(p,p+c)); p+=c; }\nlet q=[], fresh=0;\nfor(let i=0;i<r;i++) for(let j=0;j<c;j++){\n  if(g[i][j]===2) q.push([i,j]);\n  else if(g[i][j]===1) fresh++;\n}\nconst dirs=[[1,0],[-1,0],[0,1],[0,-1]];\nlet mins=0;\nwhile(q.length && fresh>0){\n  const nq=[];\n  for(const [i,j] of q){\n    for(const [di,dj] of dirs){\n      const ni=i+di, nj=j+dj;\n      if(ni>=0&&ni<r&&nj>=0&&nj<c&&g[ni][nj]===1){ g[ni][nj]=2; fresh--; nq.push([ni,nj]); }\n    }\n  }\n  q=nq;\n  mins++;\n}\nconsole.log(fresh>0?-1:mins);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst r=d[p++], c=d[p++];\nconst g=[];\nfor(let i=0;i<r;i++){ g.push(d.slice(p,p+c)); p+=c; }\nlet mins=0;\nfor(;;){\n  let cnt=0;\n  for(let i=0;i<r;i++) for(let j=0;j<c;j++) if(g[i][j]===1) cnt++;\n  if(cnt===0) break;\n  const marks=[];\n  for(let i=0;i<r;i++) for(let j=0;j<c;j++) if(g[i][j]===1){\n    const nb=[[1,0],[-1,0],[0,1],[0,-1]];\n    let rot=false;\n    for(const [di,dj] of nb){\n      const ni=i+di, nj=j+dj;\n      if(ni>=0&&ni<r&&nj>=0&&nj<c&&g[ni][nj]===2) rot=true;\n    }\n    if(rot) marks.push([i,j]);\n  }\n  if(marks.length===0){ mins=-1; break; }\n  for(const [i,j] of marks) g[i][j]=2;\n  mins++;\n}\nconsole.log(mins);"
+  },
+  {
+    "slug": "modular-inverse-mod-prime",
+    "code": "D",
+    "title": "المعكوس الضربي بمعامل أولي",
+    "title_en": "Modular Inverse Modulo a Prime",
+    "topic": "Number Theory",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك عددين a وp، بحيث p عدد أولي وa مش من مضاعفات p. المطلوب أصغر عدد صحيح x بين 1 وp-1 بحيث (a × x) mod p = 1. ولو a من مضاعفات p اطبع -1.\n\nمثال: a = 3 وp = 7 → x = 5 لأن 3 × 5 = 15 و15 mod 7 = 1. وa = 2 وp = 5 → x = 3. وa = 10 وp = 17 → x = 12 لأن 10 × 12 = 120 و120 mod 17 = 1.\n\nلأن p أولي، المعكوس دايمًا موجود لما a%p ≠ 0، وبيتحسب بـ a^(p-2) mod p. خلي بالك من الضرب الكبير، استخدم BigInt.",
+    "input_format": "سطر واحد فيه a وp.",
+    "output_format": "اطبع x أو -1.",
+    "constraints": [
+      "1 ≤ a ≤ 10^9",
+      "2 ≤ p ≤ 10^9 + 7",
+      "p عدد أولي",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "3 7\n",
+        "output": "5\n"
+      },
+      {
+        "input": "2 5\n",
+        "output": "3\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "3 7\n",
+        "is_sample": true
+      },
+      {
+        "input": "2 5\n",
+        "is_sample": true
+      },
+      {
+        "input": "10 17\n"
+      },
+      {
+        "input": "1 97\n"
+      },
+      {
+        "input": "5 5\n"
+      },
+      {
+        "input": "12 13\n"
+      },
+      {
+        "input": "1000 7\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "p أولي، ففيه نظرية بتديك المعكوس على طول."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "a^(p-2) mod p هو المعكوس لما p أولي."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "أُس سريع بـ BigInt، ولو a % p = 0 اطبع -1."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(BigInt);\nconst a=d[0], p=d[1];\nif(a % p === 0n){ console.log('-1'); process.exit(0); }\nlet e=p-2n, b=a%p, res=1n;\nwhile(e>0n){\n  if(e & 1n) res=res*b%p;\n  b=b*b%p;\n  e>>=1n;\n}\nconsole.log(res.toString());",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst a=d[0], p=d[1];\nif(a%p===0){ console.log('-1'); process.exit(0); }\nfor(let x=1;x<p;x++){ if((a*x)%p===1){ console.log(x); break; } }"
+  },
+  {
+    "slug": "minimum-cost-merge-stones",
+    "code": "E",
+    "title": "أقل تكلفة لدمج الحجارة",
+    "title_en": "Minimum Cost to Merge Stones",
+    "topic": "DP",
+    "difficulty": "Hard",
+    "statement_ar": "## المسألة\n\nعندك n كومة حجارة على صف، الكومة i فيها a[i] حجر. في الحركة الواحدة تختار k كوم متتالية وتدمجهم في كومة واحدة، وتكلفة الحركة = مجموع الحجارة فيهم. عايز تدمج كل الحجارة في كومة واحدة بأقل تكلفة كلية، ولو مستحيل اطبع -1.\n\nمستحيل لما (n - 1) مش من مضاعفات (k - 1)، لأن كل حركة بتقلل عدد الكوم بـ k-1.\n\nمثال: [3, 2, 4, 1] وk = 2 → ادمج 3 و2 بتكلفة 5، وادمج 4 و1 بتكلفة 5، وادمج 5 و5 بتكلفة 10 → الإجمالي 20. ومثال تاني: [3, 5, 1, 2, 6] وk = 3 → ادمج 5 و1 و2 بتكلفة 8، وبعدين 3 و8 و6 بتكلفة 17 → الإجمالي 25.\n\nالفكرة: DP على المجالات، وكل مجال لازم عدد عناصره يحقق (len - 1) % (k - 1) = 0.",
+    "input_format": "السطر الأول فيه n وk. السطر التاني فيه n عدد.",
+    "output_format": "اطبع أقل تكلفة أو -1.",
+    "constraints": [
+      "1 ≤ n ≤ 100",
+      "2 ≤ k ≤ n",
+      "1 ≤ a[i] ≤ 1000",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 400,
+    "samples": [
+      {
+        "input": "4 2\n3 2 4 1\n",
+        "output": "20\n"
+      },
+      {
+        "input": "5 3\n3 5 1 2 6\n",
+        "output": "25\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "4 2\n3 2 4 1\n",
+        "is_sample": true
+      },
+      {
+        "input": "5 3\n3 5 1 2 6\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 2\n7\n"
+      },
+      {
+        "input": "4 3\n3 2 4 1\n"
+      },
+      {
+        "input": "3 3\n1 2 3\n"
+      },
+      {
+        "input": "5 2\n1 2 3 4 5\n"
+      },
+      {
+        "input": "7 3\n1 2 3 4 5 6 7\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "فكر في المجالات المتتالية، مش في ترتيب الحركات."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "dp[l][r] أقل تكلفة لدمج [l..r] في كومة واحدة، وابني على طول المجال."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "قسّم المجال عند m بخطوات k-1، واجمع تكلفة الجزئين، وزوّد مجموع المجال لو اكتمل الدمج."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1];\nconst a=d.slice(2,2+n);\nif((n-1)%(k-1)!==0){ console.log('-1'); process.exit(0); }\nconst pre=[0];\nfor(let i=0;i<n;i++) pre.push(pre[i]+a[i]);\nconst sum=(l,r)=>pre[r+1]-pre[l];\nconst INF=Infinity;\nconst dp=Array.from({length:n},()=>new Array(n).fill(INF));\nfor(let i=0;i<n;i++) dp[i][i]=0;\nfor(let len=2;len<=n;len++){\n  for(let l=0;l+len-1<n;l++){\n    const r=l+len-1;\n    let best=INF;\n    for(let m=l;m<r;m+=(k-1)){\n      const v=dp[l][m]+dp[m+1][r];\n      if(v<best) best=v;\n    }\n    if(best!==INF && (r-l)%(k-1)===0) best+=sum(l,r);\n    dp[l][r]=best;\n  }\n}\nconst ans=dp[0][n-1];\nconsole.log(ans===INF?-1:ans);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1];\nconst a=d.slice(2,2+n);\nconst pre=[0];\nfor(let i=0;i<n;i++) pre.push(pre[i]+a[i]);\nconst sum=(l,r)=>pre[r+1]-pre[l];\nconst memo=new Map();\nfunction go(l,r,parts){\n  const key=l+','+r+','+parts;\n  if(memo.has(key)) return memo.get(key);\n  let res;\n  if(l===r){\n    res = parts===1?0:Infinity;\n  } else if(parts===1){\n    if((r-l)%(k-1)!==0) res=Infinity;\n    else {\n      const inner=go(l,r,k);\n      res=inner===Infinity?Infinity:inner+sum(l,r);\n    }\n  } else {\n    let best=Infinity;\n    for(let m=l;m<r;m++){\n      const v=go(l,m,1)+go(m+1,r,parts-1);\n      if(v<best) best=v;\n    }\n    res=best;\n  }\n  memo.set(key,res);\n  return res;\n}\nconst ans=go(0,n-1,1);\nconsole.log(ans===Infinity?-1:ans);"
+  },
+  {
+    "slug": "negative-cycle-detect",
+    "code": "F",
+    "title": "كشف الدورة السالبة",
+    "title_en": "Detect Negative Cycle",
+    "topic": "Graphs",
+    "difficulty": "Hard",
+    "statement_ar": "## المسألة\n\nعندك رسم بياني موجه فيه n عقدة وm حافة، كل حافة من u لـ v بوزن w (ممكن يكون سالب). عايز تعرف لو فيه دورة (مسار بيبدأ وينتهي في نفس العقدة) مجموع أوزانها سالب، والدورة دي لازم تكون قابلة للوصول من العقدة 1.\n\nاطبع YES لو فيه دورة سالبة قابلة للوصول من 1، وغير كده NO.\n\nمثال: n = 3 والحواف 1→2 بوزن 1، 2→3 بوزن -3، 3→1 بوزن 1 → مجموع الدورة 1 + (-3) + 1 = -1، فالجواب YES. ومثال تاني: 1→2 بوزن 2، 2→3 بوزن 3، 1→3 بوزن 10 → مفيش أي دورة، فالجواب NO.\n\nالفكرة: خوارزمية بيلمان-فورد من العقدة 1، ولو لسه فيه تحسين بعد n-1 لفة يبقى فيه دورة سالبة.",
+    "input_format": "السطر الأول فيه n وm. بعدها m سطر، كل سطر فيه u وv وw.",
+    "output_format": "اطبع YES أو NO.",
+    "constraints": [
+      "2 ≤ n ≤ 2000",
+      "1 ≤ m ≤ 5000",
+      "-10^4 ≤ w ≤ 10^4",
+      "العقد مرقمة من 1 لـ n",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 400,
+    "samples": [
+      {
+        "input": "3 3\n1 2 1\n2 3 -3\n3 1 1\n",
+        "output": "YES\n"
+      },
+      {
+        "input": "3 3\n1 2 2\n2 3 3\n1 3 10\n",
+        "output": "NO\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "3 3\n1 2 1\n2 3 -3\n3 1 1\n",
+        "is_sample": true
+      },
+      {
+        "input": "3 3\n1 2 2\n2 3 3\n1 3 10\n",
+        "is_sample": true
+      },
+      {
+        "input": "2 2\n1 2 -1\n2 1 0\n"
+      },
+      {
+        "input": "4 3\n1 2 5\n3 4 -1\n4 3 -1\n"
+      },
+      {
+        "input": "2 1\n1 2 5\n"
+      },
+      {
+        "input": "3 2\n1 2 0\n2 2 -1\n"
+      },
+      {
+        "input": "5 5\n1 2 4\n2 3 -2\n3 2 5\n3 4 3\n4 5 1\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "خلي بالك إنك بتبدأ من العقدة 1 بس."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "بيلمان-فورد بيعمل n-1 لفة، ولو فيه تحسين بعديهم يبقى فيه دورة سالبة."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "شغّل الاسترخاء من 1، وتجاهل العقد اللي مسافتها لسه لا نهائية، وبعد اللفات افحص أي حافة بتتحسن."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst n=d[p++], m=d[p++];\nconst E=[];\nfor(let i=0;i<m;i++){\n  const u=d[p++]-1, v=d[p++]-1, w=d[p++];\n  E.push([u,v,w]);\n}\nconst INF=Infinity;\nconst dist=new Array(n).fill(INF);\ndist[0]=0;\nfor(let it=0;it<n-1;it++){\n  let changed=false;\n  for(const [u,v,w] of E){\n    if(dist[u]!==INF && dist[u]+w<dist[v]){ dist[v]=dist[u]+w; changed=true; }\n  }\n  if(!changed) break;\n}\nlet neg=false;\nfor(const [u,v,w] of E){\n  if(dist[u]!==INF && dist[u]+w<dist[v]){ neg=true; break; }\n}\nconsole.log(neg?'YES':'NO');",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst n=d[p++], m=d[p++];\nconst adj=Array.from({length:n},()=>[]);\nfor(let i=0;i<m;i++){\n  const u=d[p++]-1, v=d[p++]-1, w=d[p++];\n  adj[u].push([v,w]);\n}\nconst reach=new Array(n).fill(false);\nconst st=[0];\nreach[0]=true;\nwhile(st.length){\n  const u=st.pop();\n  for(const [v] of adj[u]) if(!reach[v]){ reach[v]=true; st.push(v); }\n}\nlet found=false;\nfor(let s=0;s<n&&!found;s++){\n  if(!reach[s]) continue;\n  const path=[s];\n  const dfs=(u,sum,depth)=>{\n    if(found) return;\n    for(const [v,w] of adj[u]){\n      if(v===s && sum+w<0){ found=true; return; }\n      if(depth<n && !path.includes(v)){ path.push(v); dfs(v,sum+w,depth+1); path.pop(); }\n    }\n  };\n  dfs(s,0,1);\n}\nconsole.log(found?'YES':'NO');"
+  }
+]

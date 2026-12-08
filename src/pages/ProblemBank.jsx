@@ -1,5 +1,5 @@
-import { useMemo, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useEffect, useMemo, useState } from 'react';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import AppShell from '../components/AppShell';
 import ProblemCard from '../components/ProblemCard';
 import Stat from '../components/Stat';
@@ -7,7 +7,17 @@ import { difficultyAr } from '../data/mock';
 import { listProblems, mySubmissions, leaderboard } from '../lib/endpoints.js';
 import { problemListFromApi, problemListFromMock } from '../lib/adapters.js';
 import { useResource } from '../lib/hooks.js';
-import { IconSearch, IconGrid, IconCheck, IconFlame, IconTrophy, IconBolt } from '../components/Icons';
+import {
+  activeFilterCount,
+  clearFilters,
+  countStatuses,
+  countsBy,
+  filterProblems,
+  readFilters,
+  writeFilters,
+} from '../lib/bankFilter.js';
+import { getSession } from '../lib/session.js';
+import { IconSearch, IconGrid, IconCheck, IconFlame, IconTrophy, IconBolt, IconClose } from '../components/Icons';
 import { useT } from '../i18n/index.js';
 
 /** بنك المسائل: كل حاجة من /api/problems — ونسبة الحل محسوبة من التسليمات الفعلية. */
@@ -25,36 +35,30 @@ export default function ProblemBank() {
   const navigate = useNavigate();
   const { data, source, loading, error } = useResource(loadBank, { fallback: problemListFromMock });
 
-  const [topic, setTopic] = useState('الكل');
-  const [diff, setDiff] = useState('الكل');
-  const [query, setQuery] = useState('');
-  const [sort, setSort] = useState('default');
+  // الفلاتر بتتقرأ من الرابط الأول (?topic=&level=&status=&q=&sort=) عشان
+  // الطالب يبعت رابط الفلتر لزميله، وبعدها بتتزامن مع الرابط مع كل تغيير.
+  const [searchParams, setSearchParams] = useSearchParams();
+  const [filters, setFilters] = useState(() => readFilters(searchParams));
+  const { topic, difficulty: diff, status, query, sort } = filters;
+  const setTopic = (value) => setFilters((f) => ({ ...f, topic: value }));
+  const setDiff = (value) => setFilters((f) => ({ ...f, difficulty: value }));
+  const setStatus = (value) => setFilters((f) => ({ ...f, status: value }));
+  const setQuery = (value) => setFilters((f) => ({ ...f, query: value }));
+  const setSort = (value) => setFilters((f) => ({ ...f, sort: value }));
+
+  useEffect(() => {
+    setSearchParams(writeFilters(filters), { replace: true });
+  }, [filters, setSearchParams]);
 
   const items = data?.items ?? [];
   const topics = useMemo(() => [...new Set(items.map((p) => p.topic))], [items]);
   const difficulties = ['Easy', 'Medium', 'Hard'];
 
-  const filtered = useMemo(() => {
-    let list = items.filter((p) => {
-      const byTopic = topic === 'الكل' || p.topic === topic;
-      const byDiff = diff === 'الكل' || p.difficulty === diff;
-      const q = query.trim();
-      const byQuery =
-        !q ||
-        p.title.includes(q) ||
-        String(p.en).toLowerCase().includes(q.toLowerCase()) ||
-        p.tags.some((t) => String(t).toLowerCase().includes(q.toLowerCase()));
-      return byTopic && byDiff && byQuery;
-    });
-
-    if (sort === 'rate') list = [...list].sort((a, b) => b.solveRate - a.solveRate);
-    if (sort === 'rate-asc') list = [...list].sort((a, b) => a.solveRate - b.solveRate);
-    if (sort === 'hard') {
-      const order = { Easy: 0, Medium: 1, Hard: 2 };
-      list = [...list].sort((a, b) => order[b.difficulty] - order[a.difficulty]);
-    }
-    return list;
-  }, [items, topic, diff, query, sort]);
+  const filtered = useMemo(() => filterProblems(items, filters), [items, filters]);
+  const diffCounts = useMemo(() => countsBy(items, 'difficulty'), [items]);
+  const statusCounts = useMemo(() => countStatuses(items), [items]);
+  const activeCount = activeFilterCount(filters);
+  const canFilterStatus = Boolean(getSession()?.user) || items.some((p) => p.solved);
 
   const stats = data?.stats ?? { solved: 0, total: 0, acceptance: 0, attempts: 0, streak: 0, rank: null };
 
@@ -146,6 +150,16 @@ export default function ProblemBank() {
           <span className="filters__label" style={{ marginInlineStart: 'auto' }}>
             {t('{n} مسألة', { n: filtered.length })}
           </span>
+          {activeCount > 0 && (
+            <button
+              type="button"
+              className="btn btn--secondary btn--sm"
+              onClick={() => setFilters(clearFilters())}
+            >
+              <IconClose width={14} height={14} />
+              {t('امسح الفلاتر ({n})', { n: activeCount })}
+            </button>
+          )}
         </div>
 
         <div className="filters__row">
@@ -190,11 +204,40 @@ export default function ProblemBank() {
                 onClick={() => setDiff(d)}
               >
                 {t(difficultyAr[d])}
-                <span className="chip__count">{items.filter((p) => p.difficulty === d).length}</span>
+                <span className="chip__count">{diffCounts[d] ?? 0}</span>
               </button>
             ))}
           </div>
         </div>
+
+        {canFilterStatus && (
+          <div className="filters__row">
+            <span className="filters__label">{t('حالة الحل')}</span>
+            <div className="chips">
+              <button
+                type="button"
+                className={`chip ${status === 'all' ? 'chip--active' : ''}`}
+                onClick={() => setStatus('all')}
+              >
+                {t('الكل')} <span className="chip__count">{statusCounts.all}</span>
+              </button>
+              <button
+                type="button"
+                className={`chip ${status === 'solved' ? 'chip--active' : ''}`}
+                onClick={() => setStatus('solved')}
+              >
+                {t('محلولة')} <span className="chip__count">{statusCounts.solved}</span>
+              </button>
+              <button
+                type="button"
+                className={`chip ${status === 'unsolved' ? 'chip--active' : ''}`}
+                onClick={() => setStatus('unsolved')}
+              >
+                {t('مش محلولة')} <span className="chip__count">{statusCounts.unsolved}</span>
+              </button>
+            </div>
+          </div>
+        )}
       </div>
 
       {loading && !items.length && <div className="card empty">{t('جاري تحميل المسائل من الـ API…')}</div>}

@@ -1,5 +1,9 @@
 // بنك المسائل
 export default {
+  'حالة الحل': 'Progress',
+  'محلولة': 'Solved',
+  'مش محلولة': 'Unsolved',
+  'امسح الفلاتر ({n})': 'Clear filters ({n})',
   '{n} مسألة مصنّفة بالموضوع والمستوى — من ECPC و ICPC القاهرة وتدريبات داخلية.':
     '{n} problems sorted by topic and level — from ECPC, ICPC Cairo and internal training.',
   'مسألة عشوائية': 'Random problem',

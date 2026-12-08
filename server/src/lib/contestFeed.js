@@ -9,6 +9,20 @@
  */
 import { freezeCutoff, formatMinutes } from './scoreboard.js';
 
+/**
+ * آخر لحظة مسموح تظهر في الـ feed كـ ISO، أو null لو مفيش قطع.
+ *
+ * ليه في الداتابيز مش بعد الجلب؟ عشان الاستعلام بياخد آخر ٦٠ صف بس. لو الستين
+ * صف الجداد كلهم جوه نافذة الـ freeze، الفلترة بعد الجلب كانت هتطلع قايمة فاضية
+ * لغير الأدمن رغم إن فيه تسليمات ظاهرة قبلهم. القطع في الاستعلام نفسه بيخلي
+ * الستين صف دول آخر ٦٠ صف **ظاهرين**.
+ */
+export function feedCutoffIso({ contest, isAdmin = false, now = new Date() } = {}) {
+  const cutoff = freezeCutoff({ contest, isAdmin, now });
+  if (!Number.isFinite(cutoff)) return null;
+  return new Date(cutoff).toISOString();
+}
+
 export function buildFeedItems({
   contest,
   links = [],

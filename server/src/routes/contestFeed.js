@@ -16,7 +16,7 @@ import { supabaseAdmin } from '../lib/supabase.js';
 import { notFound } from '../lib/errors.js';
 import { requireAuth, isAdmin } from '../lib/auth.js';
 import { canAccessContest } from '../lib/contestAccess.js';
-import { buildFeedItems } from '../lib/contestFeed.js';
+import { buildFeedItems, feedCutoffIso } from '../lib/contestFeed.js';
 
 export const contestFeedRouter = Router();
 
@@ -32,13 +32,18 @@ contestFeedRouter.get('/:slug/feed', requireAuth, async (req, res, next) => {
 
     const [{ data: links }, { data: submissions }, { data: teams }, { data: members }] = await Promise.all([
       supabaseAdmin.from('contest_problems').select('code, problem_id').eq('contest_id', contest.id),
-      supabaseAdmin
-        .from('submissions')
-        .select('id, user_id, problem_id, verdict, created_at')
-        .eq('contest_id', contest.id)
-        .neq('verdict', 'pending')
-        .order('created_at', { ascending: false })
-        .limit(60),
+      (() => {
+        // القطع في الاستعلام نفسه: بناخد آخر ٦٠ تسليم **ظاهر**، مش آخر ٦٠
+        // تسليم وبعدين نفلتر — وإلا الـ feed يفضى في آخر دقايق مسابقة مزدحمة.
+        const cutoffIso = feedCutoffIso({ contest, isAdmin: isAdmin(req.user) });
+        let query = supabaseAdmin
+          .from('submissions')
+          .select('id, user_id, problem_id, verdict, created_at')
+          .eq('contest_id', contest.id)
+          .neq('verdict', 'pending');
+        if (cutoffIso) query = query.lte('created_at', cutoffIso);
+        return query.order('created_at', { ascending: false }).limit(60);
+      })(),
       supabaseAdmin.from('teams').select('id, name'),
       supabaseAdmin.from('team_members').select('team_id, user_id'),
     ]);

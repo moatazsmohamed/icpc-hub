@@ -107,3 +107,55 @@ test('5xx من غير expose لسه رسالة عامة (مفيش تسريب)', 
   assert.equal(res.statusCode, 502);
   assert.equal(res.body.error.message, 'حصل خطأ في السيرفر');
 });
+
+/* ============ أخطاء المكتبات (body-parser) ============ */
+
+// نفس الشكل اللي body-parser بيرميه: SyntaxError + status 400 + type + expose
+function parserError(type, message, status = 400) {
+  return Object.assign(new SyntaxError(message), { status, type, expose: true });
+}
+
+test('JSON مكسور = 400 invalid_json، ومفيش أي نص من الـ parser', () => {
+  const err = parserError('entity.parse.failed', "Expected property name or '}' in JSON at position 1");
+  const res = fakeRes();
+  withQuietLog(() => errorHandler(err, { id: 'r-json', method: 'POST', path: '/api/auth/login' }, res, () => {}));
+
+  assert.equal(res.statusCode, 400, 'JSON مكسور مش خطأ سيرفر');
+  assert.equal(res.body.error.code, 'invalid_json');
+  assert.equal(res.body.error.request_id, 'r-json');
+  assert.doesNotMatch(JSON.stringify(res.body), /Expected property name|SyntaxError|position 1/);
+});
+
+test('طلب أكبر من الحد = 413 payload_too_large مش 500', () => {
+  const err = parserError('entity.too.large', 'request entity too large', 413);
+  const res = fakeRes();
+  withQuietLog(() => errorHandler(err, { id: 'r-big', method: 'POST', path: '/api/auth/login' }, res, () => {}));
+
+  assert.equal(res.statusCode, 413);
+  assert.equal(res.body.error.code, 'payload_too_large');
+  assert.doesNotMatch(JSON.stringify(res.body), /entity too large/i);
+});
+
+test('content-type غير مدعوم = 415 برسالة عربية', () => {
+  const err = parserError('charset.unsupported', 'unsupported charset "ISO-8859-1"', 415);
+  const res = fakeRes();
+  withQuietLog(() => errorHandler(err, { id: 'r-cs', method: 'POST', path: '/api/x' }, res, () => {}));
+  assert.equal(res.statusCode, 415);
+  assert.equal(res.body.error.code, 'unsupported_charset');
+});
+
+test('أي خطأ http-errors بـ 4xx = نفس الحالة ورسالة عامة آمنة', () => {
+  const err = Object.assign(new Error('validation failed on field user_private_note'), { status: 422, expose: true });
+  const res = fakeRes();
+  withQuietLog(() => errorHandler(err, { id: 'r-422', method: 'POST', path: '/api/x' }, res, () => {}));
+  assert.equal(res.statusCode, 422);
+  assert.equal(res.body.error.code, 'bad_request');
+  assert.doesNotMatch(JSON.stringify(res.body), /user_private_note/);
+});
+
+test('خطأ قبل ميدلوير الـ request-id برضه بيرجع request_id', () => {
+  const res = fakeRes();
+  withQuietLog(() => errorHandler(parserError('entity.parse.failed', 'bad json'), { method: 'POST', path: '/api/x' }, res, () => {}));
+  assert.equal(res.statusCode, 400);
+  assert.match(String(res.body.error.request_id), /^[0-9a-f-]{36}$/, 'request_id مولّد في الرد');
+});

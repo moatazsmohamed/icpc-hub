@@ -2,7 +2,7 @@
  * أخطاء الـ API. القاعدة: العميل يشوف رسالة قصيرة ومفيدة، والسيرفر يسجّل
  * التفاصيل. ممنوع أي stack أو رسالة من قاعدة البيانات تخرج للعميل.
  */
-import { log } from './logger.js';
+import { log, newRequestId } from './logger.js';
 
 export class ApiError extends Error {
   constructor(status, code, message, details) {
@@ -32,9 +32,58 @@ export function notFoundHandler(req, res) {
   res.status(404).json({ error: { code: 'not_found', message: 'المسار ده مش موجود' } });
 }
 
+/**
+ * أخطاء المكتبات (body-parser / http-errors) بتوصل هنا كأخطاء عادية بـ `type`
+ * و`status`، مش ApiError. قبل كده أي خطأ منهم كان بيتحوّل 500، ورسالة الـ
+ * parser نفسها كانت بتطلع للعميل (body-parser بيحط expose = true)، فـ JSON
+ * مكسور كان بيرجّع 500 "Expected property name..." بدل 400 مفهومة.
+ */
+const LIBRARY_ERRORS = {
+  'entity.parse.failed': [400, 'invalid_json', 'الـ JSON اللي في الطلب مش صالح'],
+  'entity.too.large': [413, 'payload_too_large', 'الطلب أكبر من الحد المسموح'],
+  'charset.unsupported': [415, 'unsupported_charset', 'ترميز النص مش مدعوم'],
+  'encoding.unsupported': [415, 'unsupported_encoding', 'ترميز الضغط مش مدعوم'],
+  'request.aborted': [400, 'request_aborted', 'الطلب اتقطع قبل ما يكتمل'],
+};
+
+/**
+ * تصنيف الخطأ لـ (status, code, message, details) قبل ما يتبعت للعميل.
+ * القاعدة: العميل يشوف رسالة قصيرة ومفيدة، والمكتبات ما تسرّبش نصها الداخلي.
+ */
+export function classifyError(err) {
+  if (err instanceof ApiError) {
+    const serverError = err.status >= 500;
+    return {
+      status: err.status,
+      code: err.code,
+      // 5xx: رسالة عامة إلا لو إحنا كاتبينها ومعلّمينها expose
+      message: serverError && err.expose !== true ? 'حصل خطأ في السيرفر' : err.message,
+      details: serverError ? undefined : err.details,
+    };
+  }
+
+  const mapped = LIBRARY_ERRORS[err?.type];
+  if (mapped) {
+    const [status, code, message] = mapped;
+    return { status, code, message, details: undefined };
+  }
+
+  // أي خطأ تاني بـ status رقمي في نطاق 4xx (http-errors) بيتحوّل لرسالة عامة
+  // آمنة؛ من غير status أو في نطاق 5xx = خطأ سيرفر من غير أي تفاصيل.
+  const raw = Number(err?.status ?? err?.statusCode);
+  if (Number.isInteger(raw) && raw >= 400 && raw < 500) {
+    return { status: raw, code: 'bad_request', message: 'الطلب مش صالح', details: undefined };
+  }
+  return { status: 500, code: 'internal_error', message: 'حصل خطأ في السيرفر', details: undefined };
+}
+
 export function errorHandler(err, req, res, _next) {
-  const status = err instanceof ApiError ? err.status : 500;
-  const code = err instanceof ApiError ? err.code : 'internal_error';
+  // الأخطاء اللي بتحصل قبل ميدلوير الـ request-id (زي جسم JSON مكسور) بتوصل
+  // هنا من غير req.id، فبنولّد واحد عشان الرد دايمًا يبقى فيه request_id.
+  const requestId = req.id || newRequestId();
+  req.id = requestId;
+
+  const { status, code, message, details } = classifyError(err);
   const serverError = status >= 500;
 
   if (serverError) {
@@ -64,13 +113,13 @@ export function errorHandler(err, req, res, _next) {
       code,
       // 5xx: رسالة عامة بس + request_id — العميل مش بيشوف stack ولا تفاصيل
       // داخلية. الاستثناء الوحيد: رسالة كتبناها إحنا ومعلّمة expose.
-      message: serverError && err.expose !== true ? 'حصل خطأ في السيرفر' : err.message,
-      request_id: req.id,
+      message,
+      request_id: requestId,
     },
   };
 
   // تفاصيل الأخطاء اللي إحنا عاملينها بنفسنا (4xx) مفيدة للعميل؛ تفاصيل 5xx لأ
-  if (!serverError && err.details) body.error.details = err.details;
+  if (!serverError && details) body.error.details = details;
 
   res.status(status).json(body);
 }

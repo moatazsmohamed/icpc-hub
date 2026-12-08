@@ -292,3 +292,25 @@ cd judge/poc && python3 poc-judge-forgery.py
    والموقع بيفضل شغال (fail open للحد مش للخدمة).
 5. **الكومبايلر مش محدود بـ RLIMIT_AS** — قوالب C++ تقيلة تقدر تطلع
    `compilation_error` بدل ما تقتل الحاوية على الأغلب، لكن مش مضمونة 100%.
+
+---
+
+## 15) بعد مراجعة الـ API الحقيقي (9 ديسمبر 2026)
+
+فحص أسود (black-box) على `https://icpc-hub-api.vercel.app` لقى إن أخطاء
+قراءة جسم الطلب كانت بتطلع 500 برسالة المكتبة الداخلية:
+
+| # | المشكلة | الدليل قبل الإصلاح | الإصلاح | الاختبار |
+| --- | --- | --- | --- | --- |
+| 1 | JSON مكسور = `500 internal_error` ونص `Expected property name or '}' in JSON at position 1` للعميل | `curl -X POST -H 'content-type: application/json' -d '{' /api/auth/login` | `classifyError()` في `lib/errors.js`: `entity.parse.failed` → `400 invalid_json` برسالة عربية، ومن غير أي نص من المكتبة | `test/errors.test.mjs` + `test/http-errors.test.mjs` |
+| 2 | جسم أكبر من 96KB = `500` ونص `request entity too large` | نفس النداء بجسم 200KB | `entity.too.large` → `413 payload_too_large` | نفس الملفين |
+| 3 | خطأ قبل ميدلوير الـ request-id كان بيرد من غير `request_id` | الرد 500 كان من غير `request_id` خالص | `req.id` بقى بيتحدد في أول ميدلوير في `app.js`، و`errorHandler` بيولّد واحد لو مش موجود | `test/http-errors.test.mjs` (بيتحقق من الهيدر والجسم) |
+| 4 | أي خطأ مش `ApiError` كان بيتحوّل 500 حتى لو حالته 4xx | — | `classifyError()` بيحترم `status` في نطاق 4xx ويرجّع رسالة عامة آمنة (من غير نص المكتبة) | `test/errors.test.mjs` |
+
+**إزاي تتأكد:**
+
+```bash
+cd server && npm test                    # 231 اختبار
+curl -s -o - -w '\n%{http_code}\n' -X POST -H 'content-type: application/json' -d '{' https://icpc-hub-api.vercel.app/api/auth/login
+# لازم: 400 {"error":{"code":"invalid_json",...}}
+```

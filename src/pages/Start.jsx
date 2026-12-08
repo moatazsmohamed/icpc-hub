@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import AppShell from '../components/AppShell';
-import { difficultyAr } from '../data/mock';
+import { difficultyAr } from '../lib/uiMaps.js';
 import { listProblems } from '../lib/endpoints.js';
-import { problemListFromApi, problemListFromMock } from '../lib/adapters.js';
+import { problemListFromApi } from '../lib/adapters.js';
 import { useResource } from '../lib/hooks.js';
 import { LEVELS, STEPS, firstTip, savedLevel, saveLevel, starterPicks } from '../lib/onboarding.js';
 import { IconCheck, IconArrow, IconSpark, IconTarget, IconBolt } from '../components/Icons';
@@ -21,7 +21,7 @@ async function loadBank() {
 
 export default function Start() {
   const t = useT();
-  const { data } = useResource(loadBank, { fallback: problemListFromMock });
+  const { data } = useResource(loadBank);
   const [level, setLevel] = useState('beginner');
 
   useEffect(() => {

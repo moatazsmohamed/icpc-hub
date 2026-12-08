@@ -44,7 +44,9 @@ async function loadContest() {
 
 export default function LiveContest() {
   const t = useT();
+
   const { data: contest, source, loading, error, reload } = useResource(loadContest, {
+
     pollMs: 10000,
   });
 
@@ -224,8 +226,9 @@ export default function LiveContest() {
         <div className="card">
           <div className="card__head">
             <div className="card__title">{t('آخر التسليمات')}</div>
-            <span className={`badge ${source === 'demo' ? 'badge--muted' : 'badge--live'}`} style={{ marginInlineStart: 'auto' }}>
-              {source === 'demo' ? t('بيانات تجريبية') : <><span className="dot dot--live" />{t('لحظي')}</>}
+            <span className="badge badge--live" style={{ marginInlineStart: 'auto' }}>
+              <span className="dot dot--live" />
+              {t('لحظي')}
             </span>
           </div>
           <div className="card__body">
@@ -280,9 +283,7 @@ export default function LiveContest() {
             </div>
             <div className="hints__foot" style={{ paddingTop: 12 }}>
               <IconBolt width={13} height={13} />
-              {source === 'demo'
-                ? t('وضع الديمو: الأرقام تجريبية لأن الـ API مش متاح.')
-                : t('الأرقام دي محسوبة في السيرفر من التسليمات الفعلية، والواجهة بتحدّث نفسها كل 10 ثواني.')}
+              {t('الأرقام دي محسوبة في السيرفر من التسليمات الفعلية، والواجهة بتحدّث نفسها كل 10 ثواني.')}
             </div>
           </div>
         </div>

@@ -1,29 +1,14 @@
 /**
- * هوك تحميل البيانات: بينادي الـ API، ولو الـ API مش متاح بيرجع للبيانات
- * التجريبية (fallback) عشان العرض ما يقعش. كل صفحة بتعرف منه:
+ * هوك تحميل البيانات: بينادي الـ API وبيرجّع:
  *   data    → الشكل اللي الصفحة بتعرضه
- *   source  → 'api' ولا 'demo'
+ *   source  → 'api' بعد أول تحميل ناجح
  *   error   → آخر خطأ (لو فيه) عشان الصفحة تقدر تقول السبب
  */
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { setDataSource } from './mode.js';
 
-const FALLBACK_CODES = new Set([
-  'unauthorized',
-  'forbidden',
-  'not_found',
-  'too_many_requests',
-  'error',
-  'internal_error',
-]);
-
-function shouldFallback(error) {
-  // أي خطأ غير فاليديشن (400) معناه إن البيانات الحقيقية مش في المتناول
-  return !(error && error.status === 400);
-}
-
-export function useResource(load, { fallback = null, deps = [], enabled = true, pollMs = 0 } = {}) {
+export function useResource(load, { deps = [], enabled = true, pollMs = 0 } = {}) {
   const [state, setState] = useState({
     data: null,
     source: 'loading',
@@ -33,8 +18,6 @@ export function useResource(load, { fallback = null, deps = [], enabled = true, 
 
   const loadRef = useRef(load);
   loadRef.current = load;
-  const fallbackRef = useRef(fallback);
-  fallbackRef.current = fallback;
   const mounted = useRef(true);
 
   useEffect(() => {
@@ -53,15 +36,7 @@ export function useResource(load, { fallback = null, deps = [], enabled = true, 
       setDataSource('api');
     } catch (error) {
       if (!mounted.current) return;
-      const fb = typeof fallbackRef.current === 'function' ? fallbackRef.current(error) : fallbackRef.current;
-      const canFallback = fb != null && shouldFallback(error);
-      if (canFallback) {
-        setState({ data: fb, source: 'demo', loading: false, error });
-        setDataSource('demo');
-      } else {
-        setState({ data: fb ?? null, source: 'api', loading: false, error });
-        setDataSource('api');
-      }
+      setState((prev) => ({ data: prev.data, source: 'api', loading: false, error }));
     }
   }, []);
 

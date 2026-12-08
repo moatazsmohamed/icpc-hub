@@ -3,9 +3,10 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 import AppShell from '../components/AppShell';
 import ProblemCard from '../components/ProblemCard';
 import Stat from '../components/Stat';
-import { difficultyAr } from '../data/mock';
+import { difficultyAr } from '../lib/uiMaps.js';
 import { listAllProblems, mySubmissions, publicLeaderboard } from '../lib/endpoints.js';
 import { ApiUnavailable } from '../lib/api.js';
+
 import { problemListFromApi } from '../lib/adapters.js';
 import { useResource } from '../lib/hooks.js';
 import {
@@ -50,9 +51,11 @@ async function loadBank() {
 export default function ProblemBank() {
   const t = useT();
   const navigate = useNavigate();
+
   // مفيش fallback لبيانات تجريبية هنا: بنك المسائل لازم يوري الحقيقة، ولو الـ API
   // وقع بنطلع خطأ واضح بزر «حاول تاني» بدل ما نعرض مسائل ديمو كأنها حقيقية.
   const { data, source, loading, error, reload } = useResource(loadBank);
+
 
   // الفلاتر بتتقرأ من الرابط الأول (?topic=&level=&status=&q=&sort=) عشان
   // الطالب يبعت رابط الفلتر لزميله، وبعدها بتتزامن مع الرابط مع كل تغيير.
@@ -294,9 +297,7 @@ export default function ProblemBank() {
           {t('بتشوف')} <b style={{ color: 'var(--text-dim)' }}>{filtered.length}</b> {t('من {n} مسألة', { n: items.length })}
         </span>
         <span>
-          {source === 'demo'
-            ? t('وضع الديمو: البيانات تجريبية لأن الـ API مش متاح')
-            : t('نسب الحل محسوبة من التسليمات الحقيقية على المنصة')}
+          {t('نسب الحل محسوبة من التسليمات الحقيقية على المنصة')}
         </span>
       </div>
     </AppShell>

@@ -6,10 +6,11 @@
 import { Router } from 'express';
 import { supabaseAdmin } from '../lib/supabase.js';
 import { parse, problemFilterSchema } from '../lib/validate.js';
-import { conflict, notFound } from '../lib/errors.js';
+import { conflict, forbidden, notFound } from '../lib/errors.js';
 import { optionalAuth, requireAuth, isAdmin } from '../lib/auth.js';
 import { submissionLimiter } from '../lib/rateLimit.js';
 import { clientIp } from '../lib/sanitize.js';
+import { SEALED_MESSAGE, loadSealedProblemIds, problemSealDecision } from '../lib/contestSeal.js';
 import { log } from '../lib/logger.js';
 import {
   HINT_ACTION,
@@ -34,6 +35,12 @@ problemsRouter.get('/', optionalAuth, async (req, res, next) => {
       .eq('is_published', true)
       .order('code', { ascending: true })
       .range(query.offset, query.offset + query.limit - 1);
+
+    // مسائل مسابقة لسه مابدأتش مش بتظهر في البنك لحد غير الأدمن.
+    if (!isAdmin(req.user)) {
+      const sealedIds = await loadSealedProblemIds(supabaseAdmin);
+      if (sealedIds.size) builder = builder.not('id', 'in', `(${[...sealedIds].join(',')})`);
+    }
 
     if (query.topic) builder = builder.eq('topic', query.topic);
     if (query.difficulty) builder = builder.eq('difficulty', query.difficulty);
@@ -98,6 +105,12 @@ problemsRouter.get('/:slug', optionalAuth, async (req, res, next) => {
       .maybeSingle();
     if (error) throw error;
     if (!problem || (!problem.is_published && !isAdmin(req.user))) throw notFound('المسألة مش موجودة');
+
+    // مسألة مسابقة لسه مابدأتش: مفيش نص ولا أمثلة ولا تلميحات لحد غير الأدمن.
+    if (!isAdmin(req.user)) {
+      const sealedIds = await loadSealedProblemIds(supabaseAdmin);
+      if (problemSealDecision({ problemId: problem.id, sealedIds }).sealed) throw forbidden(SEALED_MESSAGE);
+    }
 
     const [{ data: samples }, { data: hints }] = await Promise.all([
       supabaseAdmin

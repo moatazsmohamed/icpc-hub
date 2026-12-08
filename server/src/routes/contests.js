@@ -10,6 +10,7 @@ import { notFound } from '../lib/errors.js';
 import { optionalAuth, requireAuth, isAdmin } from '../lib/auth.js';
 import { computeScoreboard, formatMinutes } from '../lib/scoreboard.js';
 import { canAccessContest, onlyParticipatingTeams } from '../lib/contestAccess.js';
+import { SEALED_MESSAGE, isContestSealed } from '../lib/contestSeal.js';
 
 export const contestsRouter = Router();
 
@@ -66,10 +67,16 @@ contestsRouter.get('/:slug', optionalAuth, async (req, res, next) => {
       mine = data ?? [];
     }
 
+    // مسابقة لسه مابدأتش: صفحة المسابقة بتفتح، لكن قايمة المسائل ما بتخرجش
+    // لحد غير الأدمن — وده المسار المجهول اللي كان بيسرّب المسائل قبل البداية.
+    const sealed = isContestSealed(contest) && !isAdmin(req.user);
+
     res.json({
       contest,
-      problems: (links ?? []).map((l) => ({ code: l.code, ...l.problem })),
-      my_submissions: mine,
+      problems: sealed ? [] : (links ?? []).map((l) => ({ code: l.code, ...l.problem })),
+      my_submissions: sealed ? [] : mine,
+      sealed,
+      sealed_message: sealed ? SEALED_MESSAGE : null,
     });
   } catch (err) {
     next(err);

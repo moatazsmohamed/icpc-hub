@@ -7,16 +7,18 @@
  *   • حد عام لكل IP على كل الـ API.
  *   • التجديد (refresh): لكل IP، عشان مايتضربش بلا حد.
  *
- * القيود دي في الذاكرة (in-memory) — يعني بتشتغل بدقة على نسخة واحدة من
- * السيرفر. لو شغّلنا أكتر من نسخة (Vercel serverless مثلًا) كل نسخة بتحسب
- * لوحدها، والقفل الحقيقي ساعتها لازم يكون في Redis أو جدول في الداتابيز.
- * ده مكتوب صريح في docs/security.md تحت "حدود معروفة".
+ * القيود دي بتتخزن في قاعدة البيانات لما RATE_LIMIT_STORE=db (الافتراضي):
+ * جدول rate_limit_hits + دوال rate_limit_hit/peek/clear، وقفل الدخول في
+ * login_attempts/login_lockouts. كده العدّاد واحد لكل النسخ على Vercel،
+ * ومهاجم مش بياخد حد جديد من كل نسخة. لو الداتابيز وقعت، بيرجع للذاكرة
+ * (الحد بيخف، والموقع بيفضل شغال). الاختبارات بتشتغل في الذاكرة دايمًا.
  */
 import rateLimit from 'express-rate-limit';
 import { config } from '../config.js';
 import { tooMany } from './errors.js';
 import { log, securityEvent } from './logger.js';
 import { clientIp } from './sanitize.js';
+import * as durable from './durableStore.js';
 
 function handlerFactory(name) {
   return (req, res, next, options) => {
@@ -32,6 +34,37 @@ function handlerFactory(name) {
   };
 }
 
+/**
+ * مخزن express-rate-limit على قاعدة البيانات.
+ * العقد: init(options) + increment(key) → {totalHits, resetTime}.
+ * لو الداتابيز وقعت بيرجّع عدّاد 1 (يعني يعدّي) بدل ما يقفل الموقع.
+ */
+export class SupabaseStore {
+  constructor(bucket) {
+    this.bucket = bucket;
+    this.windowMs = 60_000;
+    this.localKeys = false;
+  }
+
+  init(options) {
+    this.windowMs = options?.windowMs ?? this.windowMs;
+  }
+
+  async increment(key) {
+    const result = await durable.hit(this.bucket, key, this.windowMs);
+    if (!result) return { totalHits: 1, resetTime: new Date(Date.now() + this.windowMs) };
+    return { totalHits: result.hits, resetTime: result.resetAt };
+  }
+
+  async decrement() {}
+
+  async resetKey(key) {
+    await durable.clear(this.bucket, key);
+  }
+}
+
+const storeFor = (bucket) => (durable.durableLimitsEnabled() ? new SupabaseStore(bucket) : undefined);
+
 const shared = {
   standardHeaders: 'draft-7',
   legacyHeaders: false,
@@ -44,6 +77,7 @@ export const submissionLimiter = rateLimit({
   ...shared,
   windowMs: config.SUBMISSION_RATE_WINDOW_MS,
   limit: config.SUBMISSION_RATE_LIMIT,
+  store: storeFor('submissions'),
   keyGenerator: (req) => (req.user ? `u:${req.user.id}` : `ip:${clientIp(req)}`),
   handler: handlerFactory('submissions'),
 });
@@ -53,6 +87,7 @@ export const loginIpLimiter = rateLimit({
   ...shared,
   windowMs: config.LOGIN_WINDOW_MS,
   limit: config.LOGIN_MAX_ATTEMPTS * 4,
+  store: storeFor('login-ip'),
   keyGenerator: (req) => `login:${clientIp(req)}`,
   handler: handlerFactory('login-ip'),
 });
@@ -62,6 +97,7 @@ export const registerLimiter = rateLimit({
   ...shared,
   windowMs: config.REGISTER_RATE_WINDOW_MS,
   limit: config.REGISTER_RATE_LIMIT,
+  store: storeFor('register'),
   keyGenerator: (req) => `register:${clientIp(req)}`,
   handler: handlerFactory('register'),
 });
@@ -71,6 +107,7 @@ export const refreshLimiter = rateLimit({
   ...shared,
   windowMs: config.REFRESH_RATE_WINDOW_MS,
   limit: config.REFRESH_RATE_LIMIT,
+  store: storeFor('refresh'),
   keyGenerator: (req) => `refresh:${clientIp(req)}`,
   handler: handlerFactory('refresh'),
 });
@@ -84,6 +121,7 @@ export const globalLimiter = rateLimit({
   ...shared,
   windowMs: config.GLOBAL_RATE_WINDOW_MS,
   limit: config.GLOBAL_RATE_LIMIT,
+  store: storeFor('global'),
   keyGenerator: (req) => `ip:${clientIp(req)}`,
   handler: handlerFactory('global'),
 });
@@ -215,8 +253,80 @@ export class EmailThrottle {
   }
 }
 
-export const loginThrottle = new LoginThrottle();
-export const loginEmailThrottle = new EmailThrottle();
+/**
+ * نسخة قاعدة البيانات من قفل الدخول: نفس القواعد بالظبط، بس العدّاد في
+ * الداتابيز عشان كل النسخ تشوفه. أي فشل في الداتابيز بيرجع للنسخة اللي في
+ * الذاكرة بدل ما يمنع الدخول.
+ */
+export class DbLoginThrottle {
+  constructor(options = {}) {
+    this.settings = {
+      windowMs: options.windowMs ?? config.LOGIN_WINDOW_MS,
+      maxAttempts: options.maxAttempts ?? config.LOGIN_MAX_ATTEMPTS,
+      lockoutMs: options.lockoutMs ?? config.LOGIN_LOCKOUT_MS,
+    };
+    this.fallback = new LoginThrottle(options);
+  }
+
+  async check(email, ip) {
+    const result = await durable.loginCheck(durable.throttleKey(email, ip));
+    return result ?? this.fallback.check(email, ip);
+  }
+
+  async fail(email, ip) {
+    const result = await durable.loginAttempt(durable.throttleKey(email, ip), this.settings);
+    if (result) return result;
+    return this.fallback.fail(email, ip);
+  }
+
+  async reset(email, ip) {
+    await durable.loginReset(durable.throttleKey(email, ip));
+    this.fallback.reset(email, ip);
+  }
+
+  sweep() {
+    this.fallback.sweep();
+  }
+}
+
+/** نفس فكرة التأخير التدريجي على الإيميل، بعدّاد في الداتابيز. */
+export class DbEmailThrottle {
+  constructor(options = {}) {
+    this.settings = {
+      softLimit: options.softLimit ?? config.LOGIN_EMAIL_SOFT_LIMIT,
+      windowMs: options.windowMs ?? config.LOGIN_WINDOW_MS,
+      maxDelayMs: options.maxDelayMs ?? config.LOGIN_EMAIL_MAX_DELAY_MS,
+      baseDelayMs: options.baseDelayMs ?? 250,
+    };
+    this.fallback = new EmailThrottle(options);
+  }
+
+  async check(email) {
+    const hits = await durable.peek('login-email', durable.throttleKey(email, ''), this.settings.windowMs);
+    if (hits === null) return this.fallback.check(email);
+    return { delayMs: durable.emailDelayFromHits(hits, this.settings) };
+  }
+
+  async fail(email) {
+    const result = await durable.hit('login-email', durable.throttleKey(email, ''), this.settings.windowMs);
+    if (!result) return this.fallback.fail(email);
+    return { delayMs: durable.emailDelayFromHits(result.hits, this.settings) };
+  }
+
+  async reset(email) {
+    await durable.clear('login-email', durable.throttleKey(email, ''));
+    this.fallback.reset(email);
+  }
+
+  sweep() {
+    this.fallback.sweep();
+  }
+}
+
+const useDurableThrottles = durable.durableLimitsEnabled();
+
+export const loginThrottle = useDurableThrottles ? new DbLoginThrottle() : new LoginThrottle();
+export const loginEmailThrottle = useDurableThrottles ? new DbEmailThrottle() : new EmailThrottle();
 // كل 10 دقايق نشيل المدخلات القديمة
 const sweepTimer = setInterval(() => {
   loginThrottle.sweep();
@@ -229,6 +339,7 @@ export const postLimiter = rateLimit({
   ...shared,
   windowMs: 10 * 60 * 1000,
   limit: 20,
+  store: storeFor('posts'),
   keyGenerator: (req) => (req.user ? `post:${req.user.id}` : `post-ip:${clientIp(req)}`),
   handler: handlerFactory('community-posts'),
 });

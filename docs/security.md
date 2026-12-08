@@ -270,8 +270,11 @@ cd judge/poc && python3 poc-judge-forgery.py
 
 ## حدود معروفة (بنقولها قبل ما حد يسأل)
 
-1. **قفل الدخول في الذاكرة** — بيحمي مسار الـ API بس؛ أي حد يقدر يكلم مشروع
-   Supabase مباشرة. الحل الكامل: قفل في قاعدة البيانات أو WAF.
+1. **قفل الدخول بقى في قاعدة البيانات** — `login_attempts` + `login_lockouts`
+   ودوال `login_attempt` / `login_check` / `login_reset`، فعدّاد المحاولات واحد
+   على كل النسخ (Vercel serverless). اللي بيفضل: أي حد يقدر يكلم مشروع Supabase
+   مباشرة من غير ما يعدي على الـ API، فالقفل بيحمي المسار الرسمي بس؛ الحل
+   الكامل WAF على مستوى المشروع.
 2. **Piston العام** — بقى مقفول افتراضيًا (`JUDGE_FALLBACK_TO_PISTON=0`)، والتستات
    المخفية مش بتعدي له إلا بمفتاح `PISTON_ALLOW_HIDDEN_TESTS=1` صريح. في وضع
    `JUDGE_BACKEND=piston` التسليمات اللي فيها تستات مخفية بتفشل بـ internal_error.
@@ -282,6 +285,10 @@ cd judge/poc && python3 poc-judge-forgery.py
 4. **كود الطالب بيقدر يقتل الـ runner** (نفس المستخدم جوه الحاوية) — أسوأ حالة
    تسليم فاشل بـ `internal_error`، مش نتيجة مزوّرة (التوقيع + `PR_SET_DUMPABLE`).
    لو عايز فصل مستخدمين كامل، ده يحتاج `SETUID` تاني ويرجّع الحاوية لـ root.
-4. **حدود المعدل في الذاكرة** (زي البند 1) — نسخة واحدة بس.
+4. **حدود المعدل بقت في قاعدة البيانات** — جدول `rate_limit_hits` ودوال
+   `rate_limit_hit` / `rate_limit_peek` / `rate_limit_clear`، والمخزن متوصّل
+   بـ express-rate-limit (`server/src/lib/rateLimit.js`). الافتراضي
+   `RATE_LIMIT_STORE=db`؛ لو الداتابيز وقعت بيرجع للذاكرة، يعني الحد بيخف
+   والموقع بيفضل شغال (fail open للحد مش للخدمة).
 5. **الكومبايلر مش محدود بـ RLIMIT_AS** — قوالب C++ تقيلة تقدر تطلع
    `compilation_error` بدل ما تقتل الحاوية على الأغلب، لكن مش مضمونة 100%.

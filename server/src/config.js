@@ -89,6 +89,9 @@ const schema = z
     // بعد LOGIN_EMAIL_SOFT_LIMIT فشل، التأخير بيزيد لحد LOGIN_EMAIL_MAX_DELAY_MS (من غير قفل).
     LOGIN_EMAIL_SOFT_LIMIT: z.coerce.number().int().min(1).max(100).default(5),
     LOGIN_EMAIL_MAX_DELAY_MS: z.coerce.number().int().min(0).max(30000).default(5000),
+    // فين بيتخزن عدّاد حدود الاستخدام: db = جدول في قاعدة البيانات (الافتراضي
+    // عشان يبقى عدّاد واحد على كل النسخ)، memory = ذاكرة العملية (للتطوير).
+    RATE_LIMIT_STORE: z.enum(['db', 'memory']).default('db'),
     REGISTER_RATE_LIMIT: z.coerce.number().int().min(1).max(100).default(5),
     REGISTER_RATE_WINDOW_MS: z.coerce.number().int().min(1000).default(60 * 60 * 1000),
     REFRESH_RATE_LIMIT: z.coerce.number().int().min(1).max(1000).default(120),

@@ -33,7 +33,11 @@ problemsRouter.get('/', optionalAuth, async (req, res, next) => {
       .from('problems')
       .select(LIST_COLUMNS, { count: 'exact' })
       .eq('is_published', true)
+      // الترتيب لازم يكون حتمي: كود المسألة (A، B، …) متكرر على عشرات المسائل،
+      // و`code` لوحده بيخلي Postgres يرجّع الصفوف بترتيب مختلف بين صفحة وصفحة،
+      // فالصفحات بتكرر مسائل وتفوت مسائل تانية. `id` بيكسر التعادل.
       .order('code', { ascending: true })
+      .order('id', { ascending: true })
       .range(query.offset, query.offset + query.limit - 1);
 
     // مسائل مسابقة لسه مابدأتش مش بتظهر في البنك لحد غير الأدمن.

@@ -1,0 +1,423 @@
+[
+  {
+    "slug": "k-closest-points-to-origin",
+    "code": "A",
+    "title": "أقرب k نقطة للأصل",
+    "title_en": "K Closest Points to Origin",
+    "topic": "Data Structures",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك n نقطة في المستوى بإحداثيات صحيحة، وعدد k. عايز أقرب k نقطة للنقطة (0,0). المسافة بنستخدم مربعها (x² + y²) عشان نتجنب الجذور.\n\nاطبع النقط المختارة مرتبة من الأقرب للأبعد، ولو نقطتين ليهم نفس المسافة الأقرب الأول هي اللي إحداثي x بتاعها أصغر، ولو اتساووا في x يبقى الأصغر في y.\n\nمثال: النقط (1,3) و(-2,2) وk = 1 → الأقرب (-2,2) لأن مربع مسافتها 8 ومربع مسافة التانية 10. ومثال تاني: النقط (3,3) و(5,-1) و(-2,4) وk = 2 → النقطتين (3,3) و(-2,4).",
+    "input_format": "السطر الأول فيه n وk. بعدها n سطر، كل سطر فيه x وy.",
+    "output_format": "اطبع k سطر، كل سطر فيه x وy للنقطة.",
+    "constraints": [
+      "1 ≤ k ≤ n ≤ 1000",
+      "-10^4 ≤ x, y ≤ 10^4",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "2 1\n1 3\n-2 2\n",
+        "output": "-2 2\n"
+      },
+      {
+        "input": "3 2\n3 3\n5 -1\n-2 4\n",
+        "output": "3 3\n-2 4\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "2 1\n1 3\n-2 2\n",
+        "is_sample": true
+      },
+      {
+        "input": "3 2\n3 3\n5 -1\n-2 4\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 1\n0 0\n"
+      },
+      {
+        "input": "2 2\n1 1\n-1 -1\n"
+      },
+      {
+        "input": "3 3\n0 5\n5 0\n3 4\n"
+      },
+      {
+        "input": "4 2\n1 2\n2 1\n0 0\n-3 -3\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "قارن بمربع المسافة، مش بالمسافة نفسها."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "احسب x*x + y*y لكل نقطة ورتب على الأساس ده."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "رتب بمقارنة (المسافة، ثم x، ثم y) واطبع أول k نقطة."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst n=d[p++], k=d[p++];\nconst pts=[];\nfor(let i=0;i<n;i++){ const x=d[p++], y=d[p++]; pts.push([x,y]); }\npts.sort((a,b)=>{\n  const da=a[0]*a[0]+a[1]*a[1], db=b[0]*b[0]+b[1]*b[1];\n  if(da!==db) return da-db;\n  if(a[0]!==b[0]) return a[0]-b[0];\n  return a[1]-b[1];\n});\nconsole.log(pts.slice(0,k).map(q=>q[0]+' '+q[1]).join('\\n'));",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst n=d[p++], k=d[p++];\nlet pts=[];\nfor(let i=0;i<n;i++){ const x=d[p++], y=d[p++]; pts.push([x,y]); }\nconst out=[];\nfor(let t=0;t<k;t++){\n  let bi=0, bd=Infinity;\n  for(let i=0;i<pts.length;i++){\n    const dd=pts[i][0]*pts[i][0]+pts[i][1]*pts[i][1];\n    if(dd<bd || (dd===bd && (pts[i][0]<pts[bi][0] || (pts[i][0]===pts[bi][0] && pts[i][1]<pts[bi][1])))){\n      bd=dd; bi=i;\n    }\n  }\n  out.push(pts[bi][0]+' '+pts[bi][1]);\n  pts=pts.filter((_,i)=>i!==bi);\n}\nconsole.log(out.join('\\n'));"
+  },
+  {
+    "slug": "partition-labels",
+    "code": "B",
+    "title": "تقسيم النص لأكبر عدد أجزاء",
+    "title_en": "Partition Labels",
+    "topic": "Greedy",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك نص s من حروف إنجليزية صغيرة. عايز تقسيمه لأكبر عدد ممكن من الأجزاء المتتالية، بشرط إن كل حرف يظهر في جزء واحد بس. المطلوب عدد الأجزاء وأطوال كل جزء.\n\nمثال: \"ababcbacadefegdehijhklij\" → الأجزاء \"ababcbaca\" و\"defegde\" و\"hijhklij\"، يعني 3 أجزاء بأطوال 9 و7 و8. ومثال \"eccbbbbdec\" → جزء واحد طوله 10، لأن حرف e بيظهر في أول النص وآخره.\n\nالفكرة: سجّل آخر ظهور لكل حرف، وامشي على النص موسّعًا نهاية الجزء الحالي لأبعد آخر ظهور لأي حرف فيه.",
+    "input_format": "سطر واحد فيه النص s.",
+    "output_format": "السطر الأول فيه عدد الأجزاء. السطر التاني فيه أطوال الأجزاء مفصولة بمسافة.",
+    "constraints": [
+      "1 ≤ طول النص ≤ 15",
+      "حروف إنجليزية صغيرة",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "ababcbacadefegdehijhklij\n",
+        "output": "3\n9 7 8\n"
+      },
+      {
+        "input": "eccbbbbdec\n",
+        "output": "1\n10\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "ababcbacadefegdehijhklij\n",
+        "is_sample": true
+      },
+      {
+        "input": "eccbbbbdec\n",
+        "is_sample": true
+      },
+      {
+        "input": "abc\n"
+      },
+      {
+        "input": "a\n"
+      },
+      {
+        "input": "aaaa\n"
+      },
+      {
+        "input": "abac\n"
+      },
+      {
+        "input": "aab\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "الجزء يقفل لما تعدّي آخر ظهور لكل حرف فيه."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "خريطة آخر ظهور لكل حرف، وبعدين امشي ووسّع النهاية."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "end = max(end, last[s[i]])، ولما i == end اقفل جزء بطوله end-start+1 وابدأ جديد."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconst last=new Map();\nfor(let i=0;i<s.length;i++) last.set(s[i],i);\nconst sizes=[];\nlet start=0, end=0;\nfor(let i=0;i<s.length;i++){\n  end=Math.max(end, last.get(s[i]));\n  if(i===end){ sizes.push(end-start+1); start=i+1; }\n}\nconsole.log(sizes.length);\nconsole.log(sizes.join(' '));",
+    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconst n=s.length;\nlet bestCount=-1, bestSizes=null;\nfor(let mask=0;mask<(1<<(n-1));mask++){\n  const sizes=[];\n  let cur=0;\n  const parts=[];\n  let st=0;\n  for(let i=0;i<n-1;i++){\n    cur++;\n    if(mask&(1<<i)){ parts.push([st,st+cur-1]); st=st+cur; cur=0; }\n  }\n  cur++;\n  parts.push([st,st+cur-1]);\n  const owner=new Map();\n  let ok=true;\n  for(let pi=0;pi<parts.length&&ok;pi++){\n    const [a,b]=parts[pi];\n    for(let i=a;i<=b;i++){\n      const ch=s[i];\n      if(owner.has(ch)){ if(owner.get(ch)!==pi){ ok=false; break; } }\n      else owner.set(ch,pi);\n    }\n  }\n  if(!ok) continue;\n  if(parts.length>bestCount){ bestCount=parts.length; bestSizes=parts.map(([a,b])=>b-a+1); }\n}\nconsole.log(bestCount);\nconsole.log(bestSizes.join(' '));"
+  },
+  {
+    "slug": "task-scheduler-min-interval",
+    "code": "C",
+    "title": "أقل وقت لتنفيذ المهام مع تهدئة",
+    "title_en": "Task Scheduler Minimum Interval",
+    "topic": "Greedy",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك قائمة مهام، كل مهمة حرف. المعالج بينفذ مهمة واحدة في كل وحدة وقت. بين أي مهمتين من نفس النوع لازم يكون فاصل زمني لا يقل عن n وحدة (الوحدات الفاضية بتتسمى انتظار). المطلوب أقل عدد وحدات وقت لازم لتنفيذ كل المهام.\n\nمثال: المهام \"AAABBB\" وn = 2 → الترتيب A B انتظار A B انتظار A B → 8 وحدات. ونفس المهام بـ n = 0 → 6 وحدات. ومثال تاني: \"AAABBC\" وn = 2 → 8.\n\nالفكرة: أكتر مهمة تكرارًا هي اللي بتحكم الترتيب، والصيغة: (أكبر تكرار - 1) × (n + 1) + عدد المهام اللي عندها أكبر تكرار، وخد الأكبر بينها وبين عدد المهام.",
+    "input_format": "السطر الأول فيه المهام كنص من حروف كبيرة. السطر التاني فيه n.",
+    "output_format": "اطبع أقل عدد وحدات وقت.",
+    "constraints": [
+      "1 ≤ عدد المهام ≤ 20",
+      "0 ≤ n ≤ 5",
+      "المهام حروف إنجليزية كبيرة",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "AAABBB\n2\n",
+        "output": "8\n"
+      },
+      {
+        "input": "AAABBB\n0\n",
+        "output": "6\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "AAABBB\n2\n",
+        "is_sample": true
+      },
+      {
+        "input": "AAABBB\n0\n",
+        "is_sample": true
+      },
+      {
+        "input": "AAABBC\n2\n"
+      },
+      {
+        "input": "A\n1\n"
+      },
+      {
+        "input": "AAABBBCCCDDD\n2\n"
+      },
+      {
+        "input": "AAAAA\n3\n"
+      },
+      {
+        "input": "ABCDEF\n2\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "المهمة اللي بتتكرر أكتر من غيرها هي اللي بتحدد شكل الجدول."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "عدّ تكرار كل مهمة وخد أكبر تكرار m وعدد المهام اللي عندها m."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "الجواب = max(عدد المهام، (m-1)*(n+1) + عدد المهام اللي عندها m)."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst tasks=lines[0].trim();\nconst n=Number(lines[1]);\nconst cnt=new Map();\nfor(const ch of tasks) cnt.set(ch,(cnt.get(ch)||0)+1);\nlet maxc=0;\nfor(const v of cnt.values()) if(v>maxc) maxc=v;\nlet howMany=0;\nfor(const v of cnt.values()) if(v===maxc) howMany++;\nconst formula=(maxc-1)*(n+1)+howMany;\nconsole.log(Math.max(tasks.length, formula));",
+    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst tasks=lines[0].trim();\nconst n=Number(lines[1]);\nconst rem=new Map();\nfor(const ch of tasks) rem.set(ch,(rem.get(ch)||0)+1);\nconst readyAt=new Map();\nlet time=0, done=0;\nconst total=tasks.length;\nwhile(done<total){\n  let pick=null, bestC=0;\n  for(const [ch,c] of rem){\n    if(c<=0) continue;\n    const r=readyAt.get(ch)||0;\n    if(time<r) continue;\n    if(c>bestC || (c===bestC && pick!==null && ch<pick)){ bestC=c; pick=ch; }\n  }\n  if(pick===null){ time++; continue; }\n  rem.set(pick, rem.get(pick)-1);\n  readyAt.set(pick, time+n+1);\n  done++;\n  time++;\n}\nconsole.log(time);"
+  },
+  {
+    "slug": "top-k-frequent-elements",
+    "code": "D",
+    "title": "أكتر k عنصر متكرر",
+    "title_en": "Top K Frequent Elements",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة أعداد صحيحة وعدد k. عايز أكتر k عنصر متكرر فيها، مرتبين من الأكثر تكرارًا للأقل. ولو عنصرين ليهم نفس التكرار، الأصغر قيمة بييجي الأول.\n\nمثال: [1, 1, 1, 2, 2, 3] وk = 2 → العنصر 1 بيتكرر 3 مرات والعنصر 2 بيتكرر مرتين → \"1 2\". ومثال [5, 5, 6, 6, 7] وk = 2 → 5 و6 بيتكرروا مرتين، و7 مرة واحدة، والتعادل بينهم بيتحل بالأصغر → \"5 6\".\n\nالفكرة: عدّ تكرار كل عنصر، وبعدين رتب على (التكرار تنازليًا، القيمة تصاعديًا).",
+    "input_format": "السطر الأول فيه n وk. السطر التاني فيه n عدد.",
+    "output_format": "اطبع k عدد مفصولين بمسافة.",
+    "constraints": [
+      "1 ≤ k ≤ عدد العناصر المختلفة ≤ n ≤ 200000",
+      "-10^9 ≤ القيم ≤ 10^9",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "6 2\n1 1 1 2 2 3\n",
+        "output": "1 2\n"
+      },
+      {
+        "input": "5 2\n5 5 6 6 7\n",
+        "output": "5 6\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "6 2\n1 1 1 2 2 3\n",
+        "is_sample": true
+      },
+      {
+        "input": "5 2\n5 5 6 6 7\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 1\n4\n"
+      },
+      {
+        "input": "4 1\n4 4 4 4\n"
+      },
+      {
+        "input": "4 2\n-1 -1 2 2\n"
+      },
+      {
+        "input": "5 3\n1 2 3 4 5\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "الترتيب على التكرار الأول، والقيمة بتفصل في التعادل."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "خريطة تكرارات، وبعدين رتب العناصر على أساسها."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "رتب بمقارنة (count desc, value asc) واطبع أول k عنصر."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1];\nconst a=d.slice(2,2+n);\nconst cnt=new Map();\nfor(const x of a) cnt.set(x,(cnt.get(x)||0)+1);\nconst keys=[...cnt.keys()];\nkeys.sort((x,y)=>{\n  const cx=cnt.get(x), cy=cnt.get(y);\n  if(cx!==cy) return cy-cx;\n  return x-y;\n});\nconsole.log(keys.slice(0,k).join(' '));",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1];\nconst a=d.slice(2,2+n);\nconst vals=[...new Set(a)];\nconst count=(v)=>{ let c=0; for(const x of a) if(x===v) c++; return c; };\nconst out=[];\nconst pool=vals.slice();\nfor(let t=0;t<k;t++){\n  let bi=0;\n  for(let i=1;i<pool.length;i++){\n    const ci=count(pool[i]), cb=count(pool[bi]);\n    if(ci>cb || (ci===cb && pool[i]<pool[bi])) bi=i;\n  }\n  out.push(pool[bi]);\n  pool.splice(bi,1);\n}\nconsole.log(out.join(' '));"
+  },
+  {
+    "slug": "stock-with-cooldown",
+    "code": "E",
+    "title": "أعلى ربح بالأسهم مع يوم تهدئة",
+    "title_en": "Stock With Cooldown",
+    "topic": "DP",
+    "difficulty": "Hard",
+    "statement_ar": "## المسألة\n\nعندك أسعار سهم لكل يوم. تقدر تشتري سهم واحد وتبيعه أي عدد من المرات، بس بعد ما تبيع في يوم لازم تستنى يوم كامل قبل ما تشتري تاني (يوم التهدئة). المطلوب أعلى ربح ممكن في الآخر.\n\nمثال: الأسعار [1, 2, 3, 0, 2] → اشتري بـ1 وبيع بـ3 (ربح 2)، وبعدها يوم تهدئة، وبعدين اشتري بـ0 وبيع بـ2 (ربح 2) → الإجمالي 3. ومثال [2, 1, 4] → اشتري بـ1 وبيع بـ4 → 3.\n\nالفكرة: ثلاث حالات لكل يوم: مش ماسك سهم ومرتاح، مش ماسك سهم وفي تهدئة، وماسك سهم.",
+    "input_format": "السطر الأول فيه n. السطر التاني فيه n سعر.",
+    "output_format": "اطبع أعلى ربح.",
+    "constraints": [
+      "1 ≤ n ≤ 10",
+      "0 ≤ السعر ≤ 1000",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 400,
+    "samples": [
+      {
+        "input": "5\n1 2 3 0 2\n",
+        "output": "3\n"
+      },
+      {
+        "input": "3\n2 1 4\n",
+        "output": "3\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "5\n1 2 3 0 2\n",
+        "is_sample": true
+      },
+      {
+        "input": "3\n2 1 4\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n5\n"
+      },
+      {
+        "input": "2\n1 2\n"
+      },
+      {
+        "input": "4\n6 1 3 2\n"
+      },
+      {
+        "input": "6\n1 3 2 8 4 9\n"
+      },
+      {
+        "input": "5\n5 4 3 2 1\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "التهدئة بتخلي الحالة بعد البيع مختلفة عن الحالة العادية."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "خلي three حالات: راحة، تهدئة، وماسك سهم، وحدّثهم كل يوم."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "rest[i] = max(rest[i-1], cool[i-1])، cool[i] = hold[i-1] + price، hold[i] = max(hold[i-1], rest[i-1] - price)."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst p=d.slice(1,1+n);\nif(n===0){ console.log(0); process.exit(0); }\nlet rest=0, cool=-Infinity, hold=-p[0];\nfor(let i=1;i<n;i++){\n  const nr=Math.max(rest,cool);\n  const nc=hold+p[i];\n  const nh=Math.max(hold, rest-p[i]);\n  rest=nr; cool=nc; hold=nh;\n}\nconsole.log(Math.max(rest,cool));",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst p=d.slice(1,1+n);\nlet best=0;\nconst go=(day, holding, boughtPrice, profit, cooldown)=>{\n  if(day>=n){\n    if(holding){ const v=profit + (p[n-1]-boughtPrice); if(v>best) best=v; }\n    else if(profit>best) best=profit;\n    return;\n  }\n  if(holding){\n    if(p[day]>boughtPrice) go(day+2, false, 0, profit + (p[day]-boughtPrice), false);\n    go(day+1, true, boughtPrice, profit, false);\n  } else {\n    if(!cooldown) go(day+1, true, p[day], profit, false);\n    go(day+1, false, 0, profit, false);\n  }\n};\ngo(0,false,0,0,false);\nconsole.log(best);"
+  },
+  {
+    "slug": "median-of-stream",
+    "code": "F",
+    "title": "الوسيط بعد كل إضافة",
+    "title_en": "Median After Each Insert",
+    "topic": "Data Structures",
+    "difficulty": "Hard",
+    "statement_ar": "## المسألة\n\nعندك سلسلة أعداد بتتضاف واحدة واحدة. بعد كل إضافة اطبع وسيط كل الأعداد اللي اتضافت لحد دلوقتي.\n\nالوسيط: لو عدد الأعداد فردي فهو العدد اللي في النص بعد الترتيب. ولو زوجي فهو متوسط العددين اللي في النص.\n\nطريقة الطباعة: لو الوسيط عدد صحيح اطبعه كده (مثل 2)، ولو فيه نصف اطبعه بعلامة عشرية واحدة (مثل 1.5).\n\nمثال: الأعداد 2 و1 و5 و3 → بعد 2 الوسيط 2، بعد 1 الوسيط 1.5، بعد 5 الوسيط 2، بعد 3 الوسيط 2.5. ومثال: 1 و2 → 1 ثم 1.5.\n\nالفكرة: خلي الأعداد مرتبة باستمرار، والوسيط بيتقرأ من النص في خطوة واحدة.",
+    "input_format": "السطر الأول فيه n. السطر التاني فيه n عدد.",
+    "output_format": "اطبع n سطر، كل سطر فيه الوسيط بعد الإضافة.",
+    "constraints": [
+      "1 ≤ n ≤ 2000",
+      "-10^9 ≤ القيم ≤ 10^9",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 400,
+    "samples": [
+      {
+        "input": "4\n2 1 5 3\n",
+        "output": "2\n1.5\n2\n2.5\n"
+      },
+      {
+        "input": "2\n1 2\n",
+        "output": "1\n1.5\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "4\n2 1 5 3\n",
+        "is_sample": true
+      },
+      {
+        "input": "2\n1 2\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n7\n"
+      },
+      {
+        "input": "3\n5 5 5\n"
+      },
+      {
+        "input": "4\n1 2 3 4\n"
+      },
+      {
+        "input": "5\n-1 -2 -3 0 4\n"
+      },
+      {
+        "input": "3\n1000000000 -1000000000 0\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "محتاج تعرف العددين اللي في النص بعد كل إضافة."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "حافظ على مصفوفة مرتبة، وأضف كل عدد في مكانه."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "إدخال ببحث ثنائي في مصفوفة مرتبة، والوسيط من النص (ومتوسط الاتنين لو العدد زوجي)."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nconst arr=[];\nconst out=[];\nfor(const x of a){\n  let lo=0, hi=arr.length;\n  while(lo<hi){ const mid=Math.floor((lo+hi)/2); if(arr[mid]<x) lo=mid+1; else hi=mid; }\n  arr.splice(lo,0,x);\n  const m=arr.length;\n  const med = m%2===1 ? arr[(m-1)/2] : (arr[m/2-1]+arr[m/2])/2;\n  out.push(String(med));\n}\nconsole.log(out.join('\\n'));",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nconst seen=[];\nconst out=[];\nfor(const x of a){\n  seen.push(x);\n  const s=seen.slice().sort((p,q)=>p-q);\n  const m=s.length;\n  const med = m%2===1 ? s[(m-1)/2] : (s[m/2-1]+s[m/2])/2;\n  out.push(String(med));\n}\nconsole.log(out.join('\\n'));"
+  }
+]

@@ -98,7 +98,7 @@ export default function PublicProfile() {
         <div className="board-bars">
           {bars.map((item) => (
             <div className="board-bar-row" key={item.key}>
-              <DifficultyBadge difficulty={item.key} />
+              <DifficultyBadge level={item.key} />
               <div className="board-bar">
                 <span style={{ width: `${Math.round((item.value / maxBar) * 100)}%` }} />
               </div>
@@ -119,7 +119,7 @@ export default function PublicProfile() {
                 <Link to={`/problem/${encodeURIComponent(item.problem_id)}`} className="board-link">
                   {item.title}
                 </Link>
-                <DifficultyBadge difficulty={item.difficulty} />
+                <DifficultyBadge level={item.difficulty} />
                 <span className="board-recent__points">+{item.points ?? 0}</span>
               </li>
             ))}

@@ -1,6 +1,6 @@
 [
  {
-  "slug": "range-sum-queries",
+  "slug": "sum-of-range-queries",
   "code": "A",
   "title": "مجموع النطاق",
   "title_en": "Range Sum Queries",
@@ -69,7 +69,7 @@
   "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet k=0;\nconst n=d[k++], q=d[k++];\nconst a=d.slice(k,k+n); k+=n;\nconst out=[];\nfor(let i=0;i<q;i++){const l=d[k++], r=d[k++]; let s=0; for(let j=l-1;j<r;j++) s+=a[j]; out.push(s);}\nconsole.log(out.join('\\n'));"
  },
  {
-  "slug": "count-pairs-with-sum",
+  "slug": "pairs-with-given-sum",
   "code": "B",
   "title": "عدد الأزواج بمجموع معين",
   "title_en": "Count Pairs With Sum",
@@ -138,7 +138,7 @@
   "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], s=d[1];\nconst a=d.slice(2,2+n);\nlet c=0;\nfor(let i=0;i<n;i++) for(let j=i+1;j<n;j++) if(a[i]+a[j]===s) c++;\nconsole.log(c);"
  },
  {
-  "slug": "ship-within-days",
+  "slug": "min-ship-capacity-days",
   "code": "C",
   "title": "أقل سعة للنقل",
   "title_en": "Ship Within D Days",
@@ -207,7 +207,7 @@
   "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], days=d[1];\nconst w=d.slice(2,2+n);\nfunction need(cap){let c=1, cur=0; for(const x of w){ if(cur+x>cap){c++; cur=x;} else cur+=x; } return c;}\nconst total=w.reduce((a,b)=>a+b,0);\nfor(let cap=Math.max(...w); cap<=total; cap++) if(need(cap)<=days){ console.log(cap); break; }"
  },
  {
-  "slug": "min-coins-greedy",
+  "slug": "fewest-notes-greedy",
   "code": "D",
   "title": "أقل عدد أوراق",
   "title_en": "Fewest Notes",
@@ -275,7 +275,7 @@
   "brute": "const fs=require('fs');\nconst m=Number(fs.readFileSync(0,'utf8').trim());\nconst coins=[1,5,10,50,100];\nconst dp=new Array(m+1).fill(Infinity);\ndp[0]=0;\nfor(let x=1;x<=m;x++) for(const v of coins) if(x>=v) dp[x]=Math.min(dp[x], dp[x-v]+1);\nconsole.log(dp[m]);"
  },
  {
-  "slug": "first-unique-char",
+  "slug": "first-non-repeating-letter",
   "code": "E",
   "title": "أول حرف مش متكرر",
   "title_en": "First Unique Character",
@@ -343,7 +343,7 @@
   "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nlet ans=-1;\nfor(let i=0;i<s.length;i++){\n  let c=0;\n  for(let j=0;j<s.length;j++) if(s[j]===s[i]) c++;\n  if(c===1){ ans=i+1; break; }\n}\nconsole.log(ans);"
  },
  {
-  "slug": "gcd-of-array",
+  "slug": "array-gcd",
   "code": "F",
   "title": "القاسم المشترك الأكبر للمصفوفة",
   "title_en": "GCD Of Array",

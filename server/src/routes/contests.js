@@ -9,6 +9,7 @@ import { supabaseAdmin } from '../lib/supabase.js';
 import { notFound } from '../lib/errors.js';
 import { optionalAuth, requireAuth, isAdmin } from '../lib/auth.js';
 import { computeScoreboard, formatMinutes } from '../lib/scoreboard.js';
+import { remember } from '../lib/microCache.js';
 import { canAccessContest, onlyParticipatingTeams } from '../lib/contestAccess.js';
 import { SEALED_MESSAGE, isContestSealed } from '../lib/contestSeal.js';
 
@@ -88,50 +89,58 @@ contestsRouter.get('/:slug/scoreboard', requireAuth, async (req, res, next) => {
     const contest = await loadContest(req.params.slug);
     if (!(await canAccessContest(supabaseAdmin, req.user, contest))) throw notFound('المسابقة مش موجودة');
 
-    const [{ data: links }, { data: teams }, { data: members }, { data: submissions }] = await Promise.all([
-      supabaseAdmin
-        .from('contest_problems')
-        .select('code, problem_id')
-        .eq('contest_id', contest.id)
-        .order('ordinal'),
-      supabaseAdmin.from('teams').select('id, name, university'),
-      supabaseAdmin.from('team_members').select('team_id, user_id'),
-      supabaseAdmin
-        .from('submissions')
-        .select('user_id, problem_id, verdict, created_at')
-        .eq('contest_id', contest.id),
-    ]);
+    const viewerIsAdmin = isAdmin(req.user);
+    const live = Date.now() < new Date(contest.end_time).getTime();
+    // كاش قصير + dedupe: كل الطلبات المتزامنة لنفس المسابقة ونفس نوع المشاهد
+    // بتتحسب مرة واحدة بدل ٤٠ مرة. الصلاحية بتتفحص فوق قبل الكاش كل مرة.
+    const payload = await remember(`scoreboard:${contest.id}:${viewerIsAdmin ? 'admin' : 'team'}:${live ? 'live' : 'ended'}`, async () => {
+      const [{ data: links }, { data: teams }, { data: members }, { data: submissions }] = await Promise.all([
+        supabaseAdmin
+          .from('contest_problems')
+          .select('code, problem_id')
+          .eq('contest_id', contest.id)
+          .order('ordinal'),
+        supabaseAdmin.from('teams').select('id, name, university'),
+        supabaseAdmin.from('team_members').select('team_id, user_id'),
+        supabaseAdmin
+          .from('submissions')
+          .select('user_id, problem_id, verdict, created_at')
+          .eq('contest_id', contest.id),
+      ]);
 
-    // الفرق اللي عندها تسليم في المسابقة دي بس — مش كل فرق المنصة.
-    const contestTeams = onlyParticipatingTeams({
-      teams: teams ?? [],
-      members: members ?? [],
-      submissions: submissions ?? [],
+      // الفرق اللي عندها تسليم في المسابقة دي بس — مش كل فرق المنصة.
+      const contestTeams = onlyParticipatingTeams({
+        teams: teams ?? [],
+        members: members ?? [],
+        submissions: submissions ?? [],
+      });
+
+      const rows = computeScoreboard({
+        contest,
+        problems: (links ?? []).map((l) => ({ code: l.code, problem_id: l.problem_id })),
+        teams: contestTeams,
+        members: members ?? [],
+        submissions: submissions ?? [],
+        isAdmin: viewerIsAdmin,
+      });
+
+      return {
+        contest: { id: contest.id, name: contest.name, start_time: contest.start_time, end_time: contest.end_time },
+        columns: (links ?? []).map((l) => l.code),
+        rows: rows.map((row) => ({
+          ...row,
+          cells: Object.fromEntries(
+            Object.entries(row.cells).map(([code, cell]) => [
+              code,
+              { ...cell, display: cell.status === 'solved' ? formatMinutes(cell.time) : cell.attempts || '' },
+            ]),
+          ),
+        })),
+        frozen: !viewerIsAdmin && live,
+      };
     });
 
-    const rows = computeScoreboard({
-      contest,
-      problems: (links ?? []).map((l) => ({ code: l.code, problem_id: l.problem_id })),
-      teams: contestTeams,
-      members: members ?? [],
-      submissions: submissions ?? [],
-      isAdmin: isAdmin(req.user),
-    });
-
-    res.json({
-      contest: { id: contest.id, name: contest.name, start_time: contest.start_time, end_time: contest.end_time },
-      columns: (links ?? []).map((l) => l.code),
-      rows: rows.map((row) => ({
-        ...row,
-        cells: Object.fromEntries(
-          Object.entries(row.cells).map(([code, cell]) => [
-            code,
-            { ...cell, display: cell.status === 'solved' ? formatMinutes(cell.time) : cell.attempts || '' },
-          ]),
-        ),
-      })),
-      frozen: !isAdmin(req.user) && new Date() < new Date(contest.end_time),
-    });
+    res.json(payload);
   } catch (err) {
     next(err);
   }

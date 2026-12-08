@@ -1,0 +1,423 @@
+[
+  {
+    "slug": "count-negatives-in-sorted-matrix",
+    "code": "A",
+    "title": "عدد الأعداد السالبة في مصفوفة مرتبة",
+    "title_en": "Count Negatives in a Sorted Matrix",
+    "topic": "Binary Search",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n صف وm عمود، كل صف مرتب تنازليًا (من الأكبر للأصغر)، وكل عمود مرتب تنازليًا كمان. المطلوب عدد الأعداد السالبة في المصفوفة.\n\nمثال لمصفوفة 2×3:\n4 3 -1\n1 -1 -2\nفيها 3 أعداد سالبة.\n\nالمرور على كل خانة بيمشي بس بيكلّف n×m. فكّر إن الترتيب بيسمحلك تلاقي أول عدد سالب في كل صف بسرعة، وإن الصفوف مرتبة فممكن تستغل ده بين الصفوف كمان.",
+    "input_format": "السطر الأول فيه n و m. بعدهم n سطر، كل سطر فيه m عدد صحيح مرتب تنازليًا.",
+    "output_format": "اطبع عدد الأعداد السالبة.",
+    "constraints": [
+      "1 ≤ n, m ≤ 500",
+      "-10^9 ≤ القيم ≤ 10^9",
+      "كل صف وكل عمود مرتب تنازليًا",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "2 3\n4 3 -1\n1 -1 -2\n",
+        "output": "3\n"
+      },
+      {
+        "input": "2 2\n1 2\n3 4\n",
+        "output": "0\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "2 3\n4 3 -1\n1 -1 -2\n",
+        "is_sample": true
+      },
+      {
+        "input": "2 2\n1 2\n3 4\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 1\n-5\n"
+      },
+      {
+        "input": "1 4\n1 -1 -2 -3\n"
+      },
+      {
+        "input": "3 3\n3 -1 -2\n2 -3 -4\n1 -5 -6\n"
+      },
+      {
+        "input": "2 4\n0 -1 -2 -3\n-1 -2 -3 -4\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "المرور على كل خانة بيمشي، بس الترتيب بيسمح بأسرع."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "في كل صف، الأعداد السالبة في الآخر، فمحتاج أول موضع سالب."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "binary search في كل صف لأول موضع سالب، أو امشي من آخر عمود وقلّله مع كل صف عشان تستغل ترتيب الأعمدة."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet k=0;\nconst n=d[k++], m=d[k++];\nconst g=[];\nfor(let i=0;i<n;i++){ g.push(d.slice(k,k+m)); k+=m; }\nlet count=0;\nfor(let i=0;i<n;i++){\n  let lo=0, hi=m;\n  while(lo<hi){ const mid=(lo+hi)>>1; if(g[i][mid]>=0) lo=mid+1; else hi=mid; }\n  count += m-lo;\n}\nconsole.log(count);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet k=0;\nconst n=d[k++], m=d[k++];\nlet count=0;\nfor(let i=0;i<n*m;i++) if(d[k+i]<0) count++;\nconsole.log(count);"
+  },
+  {
+    "slug": "sort-colors-dutch-flag",
+    "code": "B",
+    "title": "ترتيب الألوان 0 و1 و2",
+    "title_en": "Sort Colors",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد، كل عدد منهم 0 أو 1 أو 2 بس (بيمثّلوا تلات ألوان). المطلوب ترتيب المصفوفة تصاعديًا: كل الأصفار الأول، بعدها الواحدات، بعدها الاثنينات.\n\nمثال: [2, 0, 2, 1, 1, 0] بعد الترتيب [0, 0, 1, 1, 2, 2].\n\nالترتيب العادي بيمشي، بس هنا محتاج حل بمرور واحد على المصفوفة ومن غير ذاكرة إضافية تقريبًا. فكّر في تلات مؤشرات: واحد لآخر صفر، وواحد لأول اثنين، وواحد بيمشي على المصفوفة.",
+    "input_format": "السطر الأول فيه n. السطر التاني فيه n عدد (0 أو 1 أو 2).",
+    "output_format": "اطبع المصفوفة بعد الترتيب، بين الأرقام مسافة.",
+    "constraints": [
+      "1 ≤ n ≤ 200000",
+      "القيم: 0 أو 1 أو 2 بس",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "6\n2 0 2 1 1 0\n",
+        "output": "0 0 1 1 2 2\n"
+      },
+      {
+        "input": "3\n2 2 2\n",
+        "output": "2 2 2\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "6\n2 0 2 1 1 0\n",
+        "is_sample": true
+      },
+      {
+        "input": "3\n2 2 2\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n0\n"
+      },
+      {
+        "input": "5\n1 1 1 1 1\n"
+      },
+      {
+        "input": "4\n2 1 0 1\n"
+      },
+      {
+        "input": "7\n0 2 1 2 0 1 2\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "الترتيب العادي بيمشي، بس المطلوب مرور واحد وذاكرة ثابتة."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "خلي مؤشر للصفر الجاي ومؤشر للاثنين الجاي، وواحد بيفحص."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "لو القيمة 0 بدّلها مع مؤشر الأصفار وحرّك الاتنين، لو 2 بدّلها مع مؤشر الاثنينات وقلّل الاتنين، لو 1 حرّك الفاحص بس."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nlet low=0, mid=0, high=n-1;\nwhile(mid<=high){\n  if(a[mid]===0){ [a[low],a[mid]]=[a[mid],a[low]]; low++; mid++; }\n  else if(a[mid]===2){ [a[mid],a[high]]=[a[high],a[mid]]; high--; }\n  else mid++;\n}\nconsole.log(a.join(' '));",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nconst c=[0,0,0];\nfor(const x of a) c[x]++;\nconst out=[];\nfor(let v=0;v<3;v++) for(let i=0;i<c[v];i++) out.push(v);\nconsole.log(out.join(' '));"
+  },
+  {
+    "slug": "string-compression-length",
+    "code": "C",
+    "title": "طول النص بعد الضغط",
+    "title_en": "String Compression Length",
+    "topic": "Strings",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك نص من حروف إنجليزي صغيرة. الضغط بيعمل كده: كل سلسلة حروف متكررة بتتحول للحرف بعدها عدد تكراره. مثال: \"aaabbc\" بتتحول لـ \"a3b2c1\".\n\nالمطلوب طول النص بعد الضغط، مش النص نفسه.\n\nمثال: \"aaabbc\" طوله بعد الضغط 6 (a3b2c1). و\"abc\" بيبقى \"a1b1c1\" وطوله 6. و\"aaaa\" بيبقى \"a4\" وطوله 2.\n\nخد بالك: العدد بيتكتب بأرقامه العادية، فالتكرار 12 بياخد خانتين.",
+    "input_format": "سطر واحد فيه النص.",
+    "output_format": "اطبع طول النص بعد الضغط.",
+    "constraints": [
+      "1 ≤ طول النص ≤ 200000",
+      "الحروف: a-z بس",
+      "العدد بيتكتب بأرقامه العادية",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "aaabbc\n",
+        "output": "6\n"
+      },
+      {
+        "input": "abc\n",
+        "output": "6\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "aaabbc\n",
+        "is_sample": true
+      },
+      {
+        "input": "abc\n",
+        "is_sample": true
+      },
+      {
+        "input": "a\n"
+      },
+      {
+        "input": "aaaa\n"
+      },
+      {
+        "input": "aaaaaaaaaaaa\n"
+      },
+      {
+        "input": "aabbaa\n"
+      },
+      {
+        "input": "abababab\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "محتاج تعدّ كل سلسلة حروف متكررة وتحسب طول الحرف + طول رقم التكرار."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "امشي على النص واحسب طول كل سلسلة متكررة، وبعدها طول رقمها = عدد خاناته."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "لكل سلسلة: زوّد 1 للحرف وزوّد String(count).length، وكمّل من آخر موضع."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').replace(/\\r/g,'').trim();\nlet total=0, i=0;\nwhile(i<s.length){\n  let j=i;\n  while(j<s.length && s[j]===s[i]) j++;\n  total += 1 + String(j-i).length;\n  i=j;\n}\nconsole.log(total);",
+    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').replace(/\\r/g,'').trim();\nconst runs=s.match(/(.)\\1*/g) ?? [];\nlet out='';\nfor(const run of runs) out += run[0] + String(run.length);\nconsole.log(out.length);"
+  },
+  {
+    "slug": "two-sum-indices",
+    "code": "D",
+    "title": "زوج بمجموع معين (المواضع)",
+    "title_en": "Two Sum Indices",
+    "topic": "Data Structures",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح، وعندك هدف T. المطلوب أول زوج مواضع (i, j) بحيث i < j وa[i] + a[j] = T، ولو فيه أكتر من زوج اختار الزوج اللي i بتاعه أصغر، ولو اتساوى اختار اللي j بتاعه أصغر.\n\nلو مفيش أي زوج اطبع -1.\n\nمثال: [2, 7, 11, 15] وT = 9 → الزوج (1, 2) لأن 2 + 7 = 9. و[3, 2, 4] وT = 6 → الزوج (2, 3) لأن 2 + 4 = 6.\n\nالمواضع بتبدأ من 1.",
+    "input_format": "السطر الأول فيه n و T. السطر التاني فيه n عدد صحيح.",
+    "output_format": "اطبع موضعين بينهم مسافة، أو -1 لو مفيش زوج.",
+    "constraints": [
+      "2 ≤ n ≤ 200000",
+      "-10^9 ≤ القيم و T ≤ 10^9",
+      "المواضع من 1",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "4 9\n2 7 11 15\n",
+        "output": "1 2\n"
+      },
+      {
+        "input": "3 6\n3 2 4\n",
+        "output": "2 3\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "4 9\n2 7 11 15\n",
+        "is_sample": true
+      },
+      {
+        "input": "3 6\n3 2 4\n",
+        "is_sample": true
+      },
+      {
+        "input": "2 3\n1 2\n"
+      },
+      {
+        "input": "2 5\n1 2\n"
+      },
+      {
+        "input": "5 6\n1 2 3 4 5\n"
+      },
+      {
+        "input": "4 0\n-1 1 2 3\n"
+      },
+      {
+        "input": "6 8\n4 4 4 4 4 4\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "تجريب كل الأزواج O(n²) بطيء، ومحتاج أول زوج بترتيب معين."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "امشي على المصفوفة بالترتيب، وخلي قاموس بأول موضع ظهر فيه كل رقم."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "لكل i: لو T - a[i] موجود في القاموس اطبع موضعه وi واقف، وإلا سجّل a[i] لو مش مسجّل."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\\\s+/).map(Number);\nconst n=d[0], T=d[1];\nconst pos=new Map();\nfor(let i=0;i<n;i++){\n  const x=d[2+i];\n  if(!pos.has(x)) pos.set(x,[]);\n  pos.get(x).push(i);\n}\nlet out='-1';\nfor(let i=0;i<n && out==='-1';i++){\n  const need=T-d[2+i];\n  const arr=pos.get(need);\n  if(!arr) continue;\n  // أصغر موضع أكبر من i\n  let lo=0, hi=arr.length;\n  while(lo<hi){ const mid=(lo+hi)>>1; if(arr[mid]<=i) lo=mid+1; else hi=mid; }\n  if(lo<arr.length) out=(i+1)+' '+(arr[lo]+1);\n}\nconsole.log(out);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], T=d[1];\nlet out='-1';\nfor(let i=0;i<n && out==='-1';i++) for(let j=i+1;j<n;j++) if(d[2+i]+d[2+j]===T){ out=(i+1)+' '+(j+1); break; }\nconsole.log(out);"
+  },
+  {
+    "slug": "missing-number-in-range",
+    "code": "E",
+    "title": "العدد الغايب في المدى",
+    "title_en": "Missing Number",
+    "topic": "Math",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك n عدد صحيح مختلف، كلهم من 1 لـ n+1، وفي عدد واحد من المدى ده غايب. المطلوب تلاقي العدد الغايب.\n\nمثال: [1, 2, 4, 5] المدى من 1 لـ 5، والغايب 3. و[2, 3] المدى من 1 لـ 3، والغايب 1.\n\nممكن تحط الأرقام في مجموعة وتدور على الغايب، بس فيه طريقة أسرع بكتير: مجموع الأعداد من 1 لـ n+1 معروف بصيغة، والفرق بينه وبين مجموع اللي عندك هو الغايب.",
+    "input_format": "السطر الأول فيه n. السطر التاني فيه n عدد صحيح مختلف.",
+    "output_format": "اطبع العدد الغايب.",
+    "constraints": [
+      "1 ≤ n ≤ 200000",
+      "الأرقام من 1 لـ n+1 ومختلفة",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "4\n1 2 4 5\n",
+        "output": "3\n"
+      },
+      {
+        "input": "2\n2 3\n",
+        "output": "1\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "4\n1 2 4 5\n",
+        "is_sample": true
+      },
+      {
+        "input": "2\n2 3\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n1\n"
+      },
+      {
+        "input": "1\n2\n"
+      },
+      {
+        "input": "3\n1 2 3\n"
+      },
+      {
+        "input": "5\n1 3 4 5 6\n"
+      },
+      {
+        "input": "4\n2 3 4 5\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "مجموعة الأرقام بتمشي، بس فيه طريقة حسابية مباشرة."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "مجموع 1..k = k(k+1)/2، والمدى هنا 1..n+1."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "اطرح مجموع الأرقام اللي عندك من (n+1)(n+2)/2، والناتج هو الغايب."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nlet sum=0;\nfor(let i=0;i<n;i++) sum+=d[1+i];\nconst total=(n+1)*(n+2)/2;\nconsole.log(total-sum);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst set=new Set(d.slice(1,1+n));\nfor(let x=1;x<=n+1;x++) if(!set.has(x)){ console.log(x); break; }"
+  },
+  {
+    "slug": "min-window-substring-len",
+    "code": "F",
+    "title": "أصغر نافذة فيها كل الحروف",
+    "title_en": "Minimum Window Substring Length",
+    "topic": "Strings",
+    "difficulty": "Hard",
+    "statement_ar": "## المسألة\n\nعندك نصين: s وt. المطلوب طول أصغر جزء متصل من s بيحتوي على كل حروف t بنفس عدد التكرار (يعني لو t فيها حرف مرتين، لازم يبقى موجود في الجزء مرتين على الأقل).\n\nلو مفيش جزء كده اطبع -1.\n\nمثال: s = \"ADOBECODEBANC\" وt = \"ABC\" أصغر جزء \"BANC\" وطوله 4. وs = \"a\" وt = \"aa\" مفيش جزء، فالجواب -1.\n\nفكّر في نافذة بتكبر لما ينقص حرف وبتصغر لما يبقى فيها كل الحروف.",
+    "input_format": "السطر الأول فيه النص s. السطر التاني فيه النص t.",
+    "output_format": "اطبع طول أصغر نافذة، أو -1 لو مفيش.",
+    "constraints": [
+      "1 ≤ طول s ≤ 100000",
+      "1 ≤ طول t ≤ 100000",
+      "حروف إنجليزي كبيرة وصغيرة",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 300,
+    "samples": [
+      {
+        "input": "ADOBECODEBANC\nABC\n",
+        "output": "4\n"
+      },
+      {
+        "input": "a\naa\n",
+        "output": "-1\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "ADOBECODEBANC\nABC\n",
+        "is_sample": true
+      },
+      {
+        "input": "a\naa\n",
+        "is_sample": true
+      },
+      {
+        "input": "a\na\n"
+      },
+      {
+        "input": "aa\naa\n"
+      },
+      {
+        "input": "abc\ncba\n"
+      },
+      {
+        "input": "aabbcc\nabc\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "تجريب كل الأجزاء O(n²) بطيء. محتاج نافذة بتكبر وتصغر."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "خلي عدّاد لكل حرف محتاجينه، وعدّاد للحروف اللي اكتمل عددها في النافذة."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "وسّع النافذة بـ r لحد ما تكتمل، وبعدها صغّرها بـ l وسجّل أصغر طول، وكرر."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst raw=fs.readFileSync(0,'utf8').split('\\n');\nconst s=(raw[0]??'').replace(/\\r/g,'').trim();\nconst t=(raw[1]??'').replace(/\\r/g,'').trim();\nconst need=new Map();\nfor(const ch of t) need.set(ch,(need.get(ch)??0)+1);\nconst have=new Map();\nlet formed=0, required=need.size, best=Infinity, l=0;\nfor(let r=0;r<s.length;r++){\n  const ch=s[r];\n  have.set(ch,(have.get(ch)??0)+1);\n  if(need.has(ch) && have.get(ch)===need.get(ch)) formed++;\n  while(formed===required){\n    if(r-l+1<best) best=r-l+1;\n    const lc=s[l];\n    have.set(lc,(have.get(lc)??0)-1);\n    if(need.has(lc) && have.get(lc)<need.get(lc)) formed--;\n    l++;\n  }\n}\nconsole.log(best===Infinity?-1:best);",
+    "brute": "const fs=require('fs');\nconst raw=fs.readFileSync(0,'utf8').split('\\n');\nconst s=(raw[0]??'').replace(/\\r/g,'').trim();\nconst t=(raw[1]??'').replace(/\\r/g,'').trim();\nconst need={};\nfor(const ch of t) need[ch]=(need[ch]??0)+1;\nconst ok=(sub)=>{ const c={}; for(const ch of sub) c[ch]=(c[ch]??0)+1; for(const k in need) if((c[k]??0)<need[k]) return false; return true; };\nlet best=Infinity;\nfor(let i=0;i<s.length;i++) for(let j=i;j<s.length;j++){\n  if(j-i+1<best && ok(s.slice(i,j+1))) best=j-i+1;\n}\nconsole.log(best===Infinity?-1:best);"
+  }
+]

@@ -1,0 +1,411 @@
+[
+  {
+    "slug": "is-pangram",
+    "code": "A",
+    "title": "هل النص فيه كل الحروف؟",
+    "title_en": "Is Pangram",
+    "topic": "Strings",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك نص مكوّن من حروف إنجليزية صغيرة ومسافات. المطلوب تعرف هل النص فيه كل حروف الأبجدية الإنجليزية الـ26 مرة واحدة على الأقل.\n\nمثال: \"thequickbrownfoxjumpsoverthelazydog\" → YES. و\"abc\" → NO.\n\nعدّ الحروف المختلفة اللي ظهرت، ولو 26 يبقى YES.",
+    "input_format": "سطر واحد فيه النص.",
+    "output_format": "اطبع YES أو NO.",
+    "constraints": [
+      "1 ≤ الطول ≤ 200000",
+      "حروف إنجليزية صغيرة ومسافات",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "thequickbrownfoxjumpsoverthelazydog\n",
+        "output": "YES\n"
+      },
+      {
+        "input": "abc\n",
+        "output": "NO\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "thequickbrownfoxjumpsoverthelazydog\n",
+        "is_sample": true
+      },
+      {
+        "input": "abc\n",
+        "is_sample": true
+      },
+      {
+        "input": "abcdefghijklmnopqrstuvwxyz\n"
+      },
+      {
+        "input": "a\n"
+      },
+      {
+        "input": "abcdefghijklmnopqrstuvwxy\n"
+      },
+      {
+        "input": "the quick brown fox jumps over the lazy dog\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "محتاج 26 حرف مختلف."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "مجموعة الحروف أو مصفوفة 26."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "سجّل كل حرف شفته، ولو عدد الحروف المختلفة 26 اطبع YES."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconst seen=new Set();\nfor(const ch of s) if(ch>='a'&&ch<='z') seen.add(ch);\nconsole.log(seen.size===26?'YES':'NO');",
+    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nlet count=0;\nfor(let c=97;c<=122;c++){\n  if(s.includes(String.fromCharCode(c))) count++;\n}\nconsole.log(count===26?'YES':'NO');"
+  },
+  {
+    "slug": "sum-of-even-digits",
+    "code": "B",
+    "title": "مجموع الأرقام الزوجية",
+    "title_en": "Sum of Even Digits",
+    "topic": "Math",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك عدد صحيح غير سالب n. المطلوب مجموع الأرقام الزوجية فيه (0 و2 و4 و6 و8).\n\nمثال: 1234 → 2 + 4 = 6. و7 → 0. و246 → 2 + 4 + 6 = 12. و0 → 0.\n\nمر على أرقام العدد واحد واحد واجمع الزوجي منهم.",
+    "input_format": "سطر واحد فيه العدد n.",
+    "output_format": "اطبع مجموع الأرقام الزوجية.",
+    "constraints": [
+      "0 ≤ n ≤ 10^18",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "1234\n",
+        "output": "6\n"
+      },
+      {
+        "input": "246\n",
+        "output": "12\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "1234\n",
+        "is_sample": true
+      },
+      {
+        "input": "246\n",
+        "is_sample": true
+      },
+      {
+        "input": "0\n"
+      },
+      {
+        "input": "7\n"
+      },
+      {
+        "input": "111\n"
+      },
+      {
+        "input": "9876543210\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "كل رقم لوحده."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "خد باقي القسمة على 10 لكل رقم."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "طالما n > 0: d = n % 10، لو زوجي ضيفه، وn = n / 10."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nlet sum=0;\nfor(const ch of s){ const d=Number(ch); if(d%2===0) sum+=d; }\nconsole.log(sum);",
+    "brute": "const fs=require('fs');\nlet n=BigInt(fs.readFileSync(0,'utf8').trim());\nlet sum=0;\nwhile(n>0n){ const d=Number(n%10n); if(d%2===0) sum+=d; n/=10n; }\nconsole.log(sum);"
+  },
+  {
+    "slug": "check-arithmetic-progression",
+    "code": "C",
+    "title": "هل يمكن ترتيبها كمتتالية حسابية؟",
+    "title_en": "Can Form Arithmetic Progression",
+    "topic": "Data Structures",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح. المطلوب تعرف هل يمكن ترتيب عناصرها بحيث تبقى متتالية حسابية (الفرق بين كل عنصرين متتاليين ثابت).\n\nمثال: [3, 1, 5] → YES (1, 3, 5 بفرق 2). و[1, 2, 4] → NO. و[1, 1, 1] → YES (الفرق 0). و[5] → YES.\n\nرتّب المصفوفة، والفرق بين أول عنصرين لازم يفضل ثابت مع كل عنصرين متتاليين.",
+    "input_format": "السطر الأول فيه n. السطر التاني فيه n عدد صحيح.",
+    "output_format": "اطبع YES أو NO.",
+    "constraints": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ القيم ≤ 10^9",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "3\n3 1 5\n",
+        "output": "YES\n"
+      },
+      {
+        "input": "3\n1 2 4\n",
+        "output": "NO\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "3\n3 1 5\n",
+        "is_sample": true
+      },
+      {
+        "input": "3\n1 2 4\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n5\n"
+      },
+      {
+        "input": "3\n1 1 1\n"
+      },
+      {
+        "input": "4\n9 1 7 3\n"
+      },
+      {
+        "input": "4\n1 2 3 5\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "الترتيب بيوضّح الفرق."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "رتّب وقارن الفروق المتتالية."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "الفرق = a[1]-a[0]، ولو أي فرق مختلف اطبع NO."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n).sort((x,y)=>x-y);\nlet ok=true;\nconst diff=n>1?a[1]-a[0]:0;\nfor(let i=1;i<n;i++) if(a[i]-a[i-1]!==diff) ok=false;\nconsole.log(ok?'YES':'NO');",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nconst sorted=[...a].sort((x,y)=>x-y);\nlet ok=true;\nif(n>1){\n  const diff=sorted[1]-sorted[0];\n  for(let i=1;i<n;i++) if(sorted[i]-sorted[i-1]!==diff) ok=false;\n}\nconsole.log(ok?'YES':'NO');"
+  },
+  {
+    "slug": "max-sum-after-k-negations",
+    "code": "D",
+    "title": "أكبر مجموع بعد k قلب إشارة",
+    "title_en": "Max Sum After K Negations",
+    "topic": "Greedy",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح، وعدد k. تقدر تعكس إشارة أي عنصر (تحوله من موجب لسالب أو العكس) لحد k مرة، وأي عنصر ممكن تختاره أكتر من مرة. المطلوب أكبر مجموع ممكن للمصفوفة.\n\nمثال: [4, 2, 3] وk = 1 → اقلب أصغر عنصر (2) فيبقى -2، والمجموع 4 - 2 + 3 = 5. و[3, -1, 0, 2] وk = 3 → اقلب -1 لـ1، وبعدها القلبين الفاضلين على 0 (مش بيتغير) → 3 + 1 + 0 + 2 = 6.\n\nالفكرة: اقلب كل الأعداد السالبة الأول، ولو فضل قلب فردي اقلبه على أصغر قيمة مطلقة.",
+    "input_format": "السطر الأول فيه n وk. السطر التاني فيه n عدد صحيح.",
+    "output_format": "اطبع أكبر مجموع.",
+    "constraints": [
+      "1 ≤ n ≤ 200000",
+      "1 ≤ k ≤ 10^9",
+      "-10^9 ≤ القيم ≤ 10^9",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "3 1\n4 2 3\n",
+        "output": "5\n"
+      },
+      {
+        "input": "4 3\n3 -1 0 2\n",
+        "output": "6\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "3 1\n4 2 3\n",
+        "is_sample": true
+      },
+      {
+        "input": "4 3\n3 -1 0 2\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 1\n-5\n"
+      },
+      {
+        "input": "2 2\n-1 -2\n"
+      },
+      {
+        "input": "3 100\n1 2 3\n"
+      },
+      {
+        "input": "4 1\n-4 -3 1 2\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "القلب على الأعداد السالبة بيكسب أولًا."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "رتّب المصفوفة وابدأ بالسالبة."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "اقلب السالب لحد ما k تخلص، ولو فضل قلب فردي اقلب أصغر قيمة مطلقة."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nlet k=d[1];\nconst a=d.slice(2,2+n);\nfor(let i=0;i<n&&k>0;i++){\n  if(a[i]<0){ a[i]=-a[i]; k--; }\n}\nif(k%2===1){\n  let idx=0;\n  for(let i=1;i<n;i++) if(Math.abs(a[i])<Math.abs(a[idx])) idx=i;\n  a[idx]=-a[idx];\n}\nconsole.log(a.reduce((s,x)=>s+x,0));",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nlet k=d[1];\nconst a=d.slice(2,2+n);\n// flip greedily one at a time: each step flip the smallest value (most negative)\nfor(let step=0;step<Math.min(k,1000);step++){\n  let idx=0;\n  for(let i=1;i<n;i++) if(a[i]<a[idx]) idx=i;\n  a[idx]=-a[idx];\n}\nconsole.log(a.reduce((s,x)=>s+x,0));"
+  },
+  {
+    "slug": "max-consecutive-gap",
+    "code": "E",
+    "title": "أكبر فرق بين قيمتين متتاليتين",
+    "title_en": "Maximum Consecutive Gap",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح. رتّب القيم تصاعديًا (مع تكرار القيم زي ما هي)، والمطلوب أكبر فرق بين قيمتين متتاليتين في الترتيب.\n\nمثال: [3, 6, 9, 1] → الترتيب 1, 3, 6, 9 والفروق 2, 3, 3 → الجواب 3. و[10] → 0. و[5, 5] → 0.\n\nالترتيب بيحل المسألة، بس ممكن كمان تحل بذاكرة أقل عن طريق تقسيم القيم لنطاقات (buckets).",
+    "input_format": "السطر الأول فيه n. السطر التاني فيه n عدد صحيح.",
+    "output_format": "اطبع أكبر فرق.",
+    "constraints": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ القيم ≤ 10^9",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "4\n3 6 9 1\n",
+        "output": "3\n"
+      },
+      {
+        "input": "1\n10\n",
+        "output": "0\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "4\n3 6 9 1\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n10\n",
+        "is_sample": true
+      },
+      {
+        "input": "2\n5 5\n"
+      },
+      {
+        "input": "3\n1 2 3\n"
+      },
+      {
+        "input": "5\n-5 0 5 10 15\n"
+      },
+      {
+        "input": "4\n100 1 50 25\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "الترتيب هو أبسط طريق."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "بعد الترتيب، مر على الفروق المتتالية."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "sort، وبعدها أكبر a[i]-a[i-1]."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n).sort((x,y)=>x-y);\nlet best=0;\nfor(let i=1;i<n;i++) best=Math.max(best, a[i]-a[i-1]);\nconsole.log(best);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nlet best=0;\nfor(let i=0;i<n;i++){\n  let next=Infinity;\n  for(let j=0;j<n;j++) if(a[j]>a[i]&&a[j]<next) next=a[j];\n  if(next!==Infinity) best=Math.max(best, next-a[i]);\n}\nconsole.log(best);"
+  },
+  {
+    "slug": "count-ways-to-split-into-three",
+    "code": "F",
+    "title": "طرق تقسيم المصفوفة لثلاثة أجزاء متساوية",
+    "title_en": "Ways to Split Into Three Equal Parts",
+    "topic": "Math",
+    "difficulty": "Hard",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح غير سالب. المطلوب عدد الطرق لتقسيمها لثلاثة أجزاء متصلة غير فاضية مجموع كل جزء منهم متساوي، باقي القسمة على 1,000,000,007.\n\nمثال: [1, 1, 1] → تقسيمة واحدة (كل جزء عنصر) → 1. و[1, 2, 3, 0, 3] → 2 (التقسيم عند (0|1..2|3..4) و(0|1..3|4)). و[1, 2] → 0.\n\nلو المجموع الكلي مش بيقبل القسمة على 3 يبقى 0. غير كده، عدّ مواضع البادئة اللي بتساوي ثلث المجموع، وأي بادئة بتساوي ثلثين بتضيف عدد المواضع اللي قبلها.",
+    "input_format": "السطر الأول فيه n. السطر التاني فيه n عدد صحيح غير سالب.",
+    "output_format": "اطبع عدد الطرق باقي القسمة على 1,000,000,007.",
+    "constraints": [
+      "1 ≤ n ≤ 200000",
+      "0 ≤ القيم ≤ 10^4",
+      "الأجزاء غير فاضية",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 400,
+    "samples": [
+      {
+        "input": "3\n1 1 1\n",
+        "output": "1\n"
+      },
+      {
+        "input": "2\n1 2\n",
+        "output": "0\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "3\n1 1 1\n",
+        "is_sample": true
+      },
+      {
+        "input": "2\n1 2\n",
+        "is_sample": true
+      },
+      {
+        "input": "5\n1 2 3 0 3\n"
+      },
+      {
+        "input": "1\n0\n"
+      },
+      {
+        "input": "4\n0 0 0 0\n"
+      },
+      {
+        "input": "4\n1 2 3 4\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجه عام",
+        "text": "المجموع لازم يقبل القسمة على 3."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "عدّ البادئات اللي بتساوي ثلث المجموع."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "امشي: لو البادئة = ثلثين، أضف عدّاد البادئات اللي كانت ثلث؛ ولو = ثلث، زوّد العدّاد (مع استثناء آخر موضع)."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nconst MOD=1000000007n;\nlet total=0n;\nfor(const x of a) total+=BigInt(x);\nif(total%3n!==0n){ console.log(0); process.exit(0); }\nconst third=total/3n;\nlet pre=0n, countThird=0n, ways=0n;\nfor(let i=0;i<n-1;i++){\n  pre+=BigInt(a[i]);\n  if(pre===2n*third){ ways=(ways+countThird)%MOD; }\n  if(pre===third){ countThird=(countThird+1n)%MOD; }\n}\nconsole.log(String(ways));",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nlet ways=0;\nfor(let i=1;i<n;i++) for(let j=i+1;j<n;j++){\n  let s1=0,s2=0,s3=0;\n  for(let k=0;k<i;k++) s1+=a[k];\n  for(let k=i;k<j;k++) s2+=a[k];\n  for(let k=j;k<n;k++) s3+=a[k];\n  if(s1===s2&&s2===s3) ways++;\n}\nconsole.log(ways%1000000007);"
+  }
+]

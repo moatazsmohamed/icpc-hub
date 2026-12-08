@@ -1,11 +1,11 @@
 /**
- * مصدر البيانات الحالي (API حقيقي ولا وضع الديمو) — عشان الشريط العلوي
- * يوضّح للمستخدم هو شايف إيه، من غير ما كل صفحة تبلغه بنفسها.
+ * مصدر البيانات الحالي — عشان الشريط العلوي يوضّح للمستخدم إن الأرقام جاية
+ * من الـ API، من غير ما كل صفحة تبلغه بنفسها.
  */
 
 import { useSyncExternalStore } from 'react';
 
-let source = 'unknown'; // 'api' | 'demo' | 'unknown'
+let source = 'unknown'; // 'api' | 'unknown'
 const listeners = new Set();
 
 function subscribe(listener) {

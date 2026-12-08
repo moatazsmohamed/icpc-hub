@@ -10,7 +10,6 @@
  */
 
 const SESSION_KEY = 'icpc.session';
-const DEMO_KEY = 'icpc.demo';
 
 function safeStorage() {
   try {
@@ -52,18 +51,6 @@ export function getRefreshToken() {
 
 export function currentUser() {
   return getSession()?.user ?? null;
-}
-
-export function isDemoMode() {
-  const store = safeStorage();
-  return store ? store.getItem(DEMO_KEY) === '1' : false;
-}
-
-export function setDemoMode(on) {
-  const store = safeStorage();
-  if (!store) return;
-  if (on) store.setItem(DEMO_KEY, '1');
-  else store.removeItem(DEMO_KEY);
 }
 
 export function initialsOf(name) {

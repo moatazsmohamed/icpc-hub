@@ -38,6 +38,7 @@ async function loadTeam() {
 export default function CoachDashboard() {
   const t = useT();
   const { data, loading, error } = useResource(loadTeam);
+
   const [memberId, setMemberId] = useState(null);
   const signedIn = Boolean(getSession()?.user);
 
@@ -57,6 +58,7 @@ export default function CoachDashboard() {
       </AppShell>
     );
   }
+
 
   if (!data || data.empty) {
     return (

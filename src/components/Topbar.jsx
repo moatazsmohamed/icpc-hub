@@ -15,7 +15,6 @@ import Brand from './Brand';
  */
 export default function Topbar({ title, crumb }) {
   const source = useDataSource();
-  const demo = source === 'demo';
   const t = useT();
   const [navOpen, setNavOpen] = useState(false);
   const menuRef = useRef(null);
@@ -49,15 +48,12 @@ export default function Topbar({ title, crumb }) {
           >
             <IconMenu width={18} height={18} />
           </button>
-          <span
-            className={`badge ${demo ? 'badge--warn' : 'badge--muted'} topbar__source`}
-            title={demo ? t('وضع الديمو · بيانات تجريبية') : t('بيانات حقيقية · API')}
-          >
-            <span className="topbar__source-full">
-              {demo ? t('وضع الديمو · بيانات تجريبية') : t('بيانات حقيقية · API')}
+          {source === 'api' && (
+            <span className="badge badge--muted topbar__source" title={t('بيانات حقيقية · API')}>
+              <span className="topbar__source-full">{t('بيانات حقيقية · API')}</span>
+              <span className="topbar__source-short">API</span>
             </span>
-            <span className="topbar__source-short">{demo ? t('ديمو') : 'API'}</span>
-          </span>
+          )}
           <div className="topbar__switches">
             <ThemeSwitch />
             <LanguageSwitch />

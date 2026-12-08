@@ -1,0 +1,426 @@
+[
+  {
+    "slug": "divisible-by-11-check",
+    "code": "A",
+    "title": "هل العدد يقبل القسمة على 11",
+    "title_en": "Divisible by 11",
+    "topic": "Math",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك عدد صحيح كبير مكتوب كنص، وممكن يكون طويل جدًا. عايز تعرف لو بيقبل القسمة على 11. اطبع YES لو بيقبل وNO غير كده.\n\nالقاعدة: العدد بيقبل القسمة على 11 لو الفرق بين مجموع الأرقام في المواضع الفردية ومجموع الأرقام في المواضع الزوجية من مضاعفات 11 (بما فيهم الصفر).\n\nمثال: 121 → 1 - 2 + 1 = 0 → YES. و1234 → 1 - 2 + 3 - 4 = -2 → NO. و0 → YES. و1001 → 1 - 0 + 0 - 1 = 0 → YES.\n\nمش مسموح تحوّل النص لعدد عادي لو طوله كبير، امشي على الأرقام حرف حرف.",
+    "input_format": "سطر واحد فيه العدد كنص (من غير إشارة سالبة).",
+    "output_format": "اطبع YES أو NO.",
+    "constraints": [
+      "1 ≤ عدد الأرقام ≤ 100000",
+      "العدد غير سالب",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "121\n",
+        "output": "YES\n"
+      },
+      {
+        "input": "1234\n",
+        "output": "NO\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "121\n",
+        "is_sample": true
+      },
+      {
+        "input": "1234\n",
+        "is_sample": true
+      },
+      {
+        "input": "0\n"
+      },
+      {
+        "input": "11\n"
+      },
+      {
+        "input": "1001\n"
+      },
+      {
+        "input": "12345678901234567890\n"
+      },
+      {
+        "input": "99\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "في قاعدة قسمة على 11 بتستخدم مجموع الأرقام في مواضع معينة."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "اجمع الأرقام في المواضع الزوجية واطرح منهم مجموع المواضع الفردية."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "امشي على الأرقام، اجمع واطرح بالتناوب، وفي الآخر افحص لو الفرق يقبل القسمة على 11."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nlet diff=0;\nfor(let i=0;i<s.length;i++){\n  const v=s.charCodeAt(i)-48;\n  diff += (i%2===0)? v : -v;\n}\nconsole.log(diff%11===0?'YES':'NO');",
+    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconst v=BigInt(s);\nconsole.log(v%11n===0n?'YES':'NO');"
+  },
+  {
+    "slug": "linear-congruence-solutions",
+    "code": "B",
+    "title": "عدد حلول معادلة التطابق الخطي",
+    "title_en": "Number of Solutions of a Linear Congruence",
+    "topic": "Number Theory",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك ثلاثة أعداد صحيحة a وb وm، وعايز عدد الحلول المختلفة لمعادلة التطابق:\n\na × x ≡ b (mod m)\n\nبحيث x بين 0 وm-1. اطبع عدد الحلول، ولو مفيش حل اطبع 0.\n\nمثال: a = 4، b = 6، m = 10 → الحلول x = 4 و9 (لأن 4×4 = 16 ≡ 6 و4×9 = 36 ≡ 6)، يعني 2. وa = 3، b = 1، m = 6 → مفيش حل لأن gcd(3,6) = 3 و1 مش من مضاعفاته، فالجواب 0. وa = 5، b = 3، m = 7 → حل واحد بس (x = 2).\n\nالفكرة: المعادلة ليها حل لو b من مضاعفات gcd(a, m)، وعدد الحلول = gcd(a, m).",
+    "input_format": "سطر واحد فيه a وb وm.",
+    "output_format": "اطبع عدد الحلول.",
+    "constraints": [
+      "1 ≤ a, b, m ≤ 10^9",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "4 6 10\n",
+        "output": "2\n"
+      },
+      {
+        "input": "3 1 6\n",
+        "output": "0\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "4 6 10\n",
+        "is_sample": true
+      },
+      {
+        "input": "3 1 6\n",
+        "is_sample": true
+      },
+      {
+        "input": "5 3 7\n"
+      },
+      {
+        "input": "1 0 5\n"
+      },
+      {
+        "input": "12 18 24\n"
+      },
+      {
+        "input": "7 7 7\n"
+      },
+      {
+        "input": "999999 3 1000000\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "ابدأ بحساب gcd(a, m)، هو مفتاح المسألة."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "لو b مش من مضاعفات gcd يبقى صفر حلول."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "لو b % gcd(a,m) = 0 اطبع gcd(a,m)، وإلا اطبع 0."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(BigInt);\nconst a=d[0], b=d[1], m=d[2];\nfunction gcd(x,y){ x=x<0n?-x:x; y=y<0n?-y:y; while(y){ const t=x%y; x=y; y=t; } return x; }\nconst g=gcd(a,m);\nconsole.log((b%g===0n)? g.toString() : '0');",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst a=d[0], b=d[1], m=d[2];\nlet c=0;\nfor(let x=0;x<m;x++) if(((a%m)*(x%m))%m===b%m) c++;\nconsole.log(c);"
+  },
+  {
+    "slug": "range-sum-2d-query",
+    "code": "C",
+    "title": "مجموع مستطيل في مصفوفة",
+    "title_en": "2D Range Sum Query",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة r صف وc عمود، وعندك q استعلام. كل استعلام بيدي مستطيل بـ (x1, y1) للركن الأعلى شمالًا و(x2, y2) للركن الأسفل يمينًا، وعايز مجموع كل الأرقام جوه المستطيل ده (بما فيهم الحدود).\n\nمثال: المصفوفة [[1,2,3],[4,5,6],[7,8,9]] والاستعلام (0,0)-(1,1) → 1+2+4+5 = 12. والاستعلام (1,1)-(2,2) → 5+6+8+9 = 28. والاستعلام (0,2)-(2,2) → 3+6+9 = 18.\n\nلو في استعلامات كتير، جمع البادئات ثنائي الأبعاد بيخلي كل استعلام في وقت ثابت.",
+    "input_format": "السطر الأول فيه r وc. بعدها r سطر كل سطر فيه c عدد. بعدهم سطر فيه q. بعدها q سطر، كل سطر فيه x1 y1 x2 y2.",
+    "output_format": "اطبع q سطر، كل سطر فيه مجموع المستطيل.",
+    "constraints": [
+      "1 ≤ r, c ≤ 200",
+      "1 ≤ q ≤ 1000",
+      "0 ≤ القيم ≤ 1000",
+      "الاستعلامات بإحداثيات صحيحة داخل المصفوفة",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "3 3\n1 2 3\n4 5 6\n7 8 9\n3\n0 0 1 1\n1 1 2 2\n0 2 2 2\n",
+        "output": "12\n28\n18\n"
+      },
+      {
+        "input": "1 2\n5 6\n1\n0 0 0 1\n",
+        "output": "11\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "3 3\n1 2 3\n4 5 6\n7 8 9\n3\n0 0 1 1\n1 1 2 2\n0 2 2 2\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 2\n5 6\n1\n0 0 0 1\n",
+        "is_sample": true
+      },
+      {
+        "input": "2 2\n1 1\n1 1\n2\n0 0 1 1\n1 1 1 1\n"
+      },
+      {
+        "input": "1 1\n7\n1\n0 0 0 0\n"
+      },
+      {
+        "input": "3 2\n1 2\n3 4\n5 6\n2\n0 0 2 0\n0 1 2 1\n"
+      },
+      {
+        "input": "2 3\n10 20 30\n40 50 60\n2\n0 1 1 2\n1 0 1 0\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "الجمع المباشر لكل استعلام هيكون بطيء لو الاستعلامات كتير."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "ابني مصفوفة بادئات: pre[i][j] = مجموع المستطيل من (0,0) لـ (i-1,j-1)."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "المجموع = pre[x2+1][y2+1] - pre[x1][y2+1] - pre[x2+1][y1] + pre[x1][y1]."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst r=d[p++], c=d[p++];\nconst pre=Array.from({length:r+1},()=>new Array(c+1).fill(0));\nfor(let i=1;i<=r;i++) for(let j=1;j<=c;j++){\n  const v=d[p++];\n  pre[i][j]=v+pre[i-1][j]+pre[i][j-1]-pre[i-1][j-1];\n}\nconst q=d[p++];\nconst out=[];\nfor(let t=0;t<q;t++){\n  const x1=d[p++], y1=d[p++], x2=d[p++], y2=d[p++];\n  const s=pre[x2+1][y2+1]-pre[x1][y2+1]-pre[x2+1][y1]+pre[x1][y1];\n  out.push(s);\n}\nconsole.log(out.join('\\n'));",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst r=d[p++], c=d[p++];\nconst g=[];\nfor(let i=0;i<r;i++){ g.push(d.slice(p,p+c)); p+=c; }\nconst q=d[p++];\nconst out=[];\nfor(let t=0;t<q;t++){\n  const x1=d[p++], y1=d[p++], x2=d[p++], y2=d[p++];\n  let s=0;\n  for(let i=x1;i<=x2;i++) for(let j=y1;j<=y2;j++) s+=g[i][j];\n  out.push(s);\n}\nconsole.log(out.join('\\n'));"
+  },
+  {
+    "slug": "floyd-warshall-all-pairs",
+    "code": "D",
+    "title": "أقصر مسافة بين كل زوج عقد",
+    "title_en": "All Pairs Shortest Paths",
+    "topic": "Graphs",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك رسم بياني موجه فيه n عقدة وm حافة، كل حافة ليها وزن موجب. عايز أقصر مسافة من كل عقدة لكل عقدة تانية.\n\nاطبع مصفوفة n×n: الصف i والعمود j فيه أقصر مسافة من العقدة i+1 للعقدة j+1. لو مفيش طريق اطبع -1، والمسافة من العقدة لنفسها 0.\n\nمثال: 3 عقد وحواف 1→2 بوزن 4، 1→3 بوزن 1، 3→2 بوزن 2 → أقصر مسافة من 1 لـ 2 هي 3 (عن طريق 3)، ومن 2 لأي عقدة تانية مفيش طريق.\n\nالفكرة: خوارزمية فلويد-وارشال، بتمرير كل عقدة كوسيط بين كل زوجين.",
+    "input_format": "السطر الأول فيه n وm. بعدها m سطر، كل سطر فيه u وv وw.",
+    "output_format": "اطبع n سطر، كل سطر فيه n عدد مفصولين بمسافة.",
+    "constraints": [
+      "1 ≤ n ≤ 5",
+      "0 ≤ m ≤ 20",
+      "1 ≤ w ≤ 100",
+      "العقد مرقمة من 1 لـ n",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "3 3\n1 2 4\n1 3 1\n3 2 2\n",
+        "output": "0 3 1\n-1 0 -1\n-1 2 0\n"
+      },
+      {
+        "input": "2 1\n1 2 5\n",
+        "output": "0 5\n-1 0\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "3 3\n1 2 4\n1 3 1\n3 2 2\n",
+        "is_sample": true
+      },
+      {
+        "input": "2 1\n1 2 5\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 0\n"
+      },
+      {
+        "input": "3 2\n2 3 7\n1 3 9\n"
+      },
+      {
+        "input": "4 4\n1 2 1\n2 3 1\n3 4 1\n1 4 10\n"
+      },
+      {
+        "input": "3 4\n1 2 5\n2 3 2\n1 3 9\n3 1 4\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "محتاج أقصر مسافة بين كل زوج، مش من مصدر واحد."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "ابدأ بمصفوفة الأوزان المباشرة، واستخدم كل عقدة كوسيط بالترتيب."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "dist[i][j] = min(dist[i][j], dist[i][k] + dist[k][j]) لكل k، وفي الآخر حوّل اللانهائي لـ -1."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst n=d[p++], m=d[p++];\nconst INF=Infinity;\nconst dist=Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>i===j?0:INF));\nfor(let i=0;i<m;i++){\n  const u=d[p++]-1, v=d[p++]-1, w=d[p++];\n  if(w<dist[u][v]) dist[u][v]=w;\n}\nfor(let k=0;k<n;k++) for(let i=0;i<n;i++) for(let j=0;j<n;j++){\n  if(dist[i][k]!==INF && dist[k][j]!==INF && dist[i][k]+dist[k][j]<dist[i][j]) dist[i][j]=dist[i][k]+dist[k][j];\n}\nconsole.log(dist.map(row=>row.map(v=>v===INF?-1:v).join(' ')).join('\\n'));",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst n=d[p++], m=d[p++];\nconst E=[];\nfor(let i=0;i<m;i++){ const u=d[p++]-1, v=d[p++]-1, w=d[p++]; E.push([u,v,w]); }\nconst INF=Infinity;\nconst out=[];\nfor(let s=0;s<n;s++){\n  const dist=new Array(n).fill(INF);\n  dist[s]=0;\n  for(let it=0;it<n-1;it++){\n    for(const [u,v,w] of E){\n      if(dist[u]!==INF && dist[u]+w<dist[v]) dist[v]=dist[u]+w;\n    }\n  }\n  out.push(dist.map(v=>v===INF?-1:v).join(' '));\n}\nconsole.log(out.join('\\n'));"
+  },
+  {
+    "slug": "burst-balloons-max-coins",
+    "code": "E",
+    "title": "أكبر عدد عملات من تفجير البالونات",
+    "title_en": "Burst Balloons Max Coins",
+    "topic": "DP",
+    "difficulty": "Hard",
+    "statement_ar": "## المسألة\n\nعندك صف من البالونات، كل بالون عليه رقم. لما تفجّر بالون i بتكسب عملات = (الرقم اللي على البالون اللي قبله) × (رقم البالون نفسه) × (رقم البالون اللي بعده). البالونات اللي على الأطراف بيعتبر اللي برّاهم رقمه 1. بعد التفجير البالون بيختفي، والبالونات اللي حواليه بيبقوا جيران.\n\nعايز أكبر عدد عملات ممكن من تفجير كل البالونات.\n\nمثال: [3, 1, 5, 8] → أفضل ترتيب بيجيب 167. ومثال [1, 5] → 10.\n\nالفكرة: بدل ما تفكر في أول بالون بيتفجّر، فكر في آخر بالون بيتفجّر في كل مجال، وده اللي يخلي الـ DP يشتغل.",
+    "input_format": "السطر الأول فيه n. السطر التاني فيه n عدد.",
+    "output_format": "اطبع أكبر عدد عملات.",
+    "constraints": [
+      "1 ≤ n ≤ 7",
+      "0 ≤ رقم البالون ≤ 100",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 400,
+    "samples": [
+      {
+        "input": "4\n3 1 5 8\n",
+        "output": "167\n"
+      },
+      {
+        "input": "2\n1 5\n",
+        "output": "10\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "4\n3 1 5 8\n",
+        "is_sample": true
+      },
+      {
+        "input": "2\n1 5\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n7\n"
+      },
+      {
+        "input": "3\n1 1 1\n"
+      },
+      {
+        "input": "3\n5 0 5\n"
+      },
+      {
+        "input": "4\n2 4 6 8\n"
+      },
+      {
+        "input": "5\n1 2 3 4 5\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "فكر في آخر بالون بيتفجّر في المجال، مش أول واحد."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "ضيف 1 على الطرفين، وخلي dp[l][r] أقصى عملات للمجال بين l وr."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "dp[l][r] = max(dp[l][k-1] + dp[k+1][r] + a[l-1]*a[k]*a[r+1]) على كل k."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst raw=d.slice(1,1+n);\nconst a=[1,...raw,1];\nconst m=a.length;\nconst dp=Array.from({length:m},()=>new Array(m).fill(0));\nfor(let len=1;len<=n;len++){\n  for(let l=1;l+len-1<=n;l++){\n    const r=l+len-1;\n    let best=0;\n    for(let k=l;k<=r;k++){\n      const v=dp[l][k-1]+dp[k+1][r]+a[l-1]*a[k]*a[r+1];\n      if(v>best) best=v;\n    }\n    dp[l][r]=best;\n  }\n}\nconsole.log(dp[1][n]);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst nums=d.slice(1,1+n);\nlet best=0;\nconst go=(arr,coins)=>{\n  if(arr.length===0){ if(coins>best) best=coins; return; }\n  for(let i=0;i<arr.length;i++){\n    const left=i-1>=0?arr[i-1]:1;\n    const right=i+1<arr.length?arr[i+1]:1;\n    const gain=left*arr[i]*right;\n    const next=arr.slice(0,i).concat(arr.slice(i+1));\n    go(next, coins+gain);\n  }\n};\ngo(nums,0);\nconsole.log(best);"
+  },
+  {
+    "slug": "partition-to-k-equal-subsets",
+    "code": "F",
+    "title": "تقسيم المصفوفة لـ k مجموعات متساوية",
+    "title_en": "Partition to K Equal Sum Subsets",
+    "topic": "Bitmask",
+    "difficulty": "Hard",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة أعداد صحيحة موجبة وعدد k. عايز تعرف لو ممكن تقسيم كل عناصر المصفوفة لـ k مجموعات، مجموع كل مجموعة يساوي نفس القيمة، وكل عنصر يدخل مجموعة واحدة بس.\n\nاطبع YES لو ممكن وNO لو مستحيل.\n\nمثال: [4, 3, 2, 3, 5, 2, 1] وk = 4 → مجموع العناصر 20، وكل مجموعة لازم تبقى 5 → YES. ومثال [1, 2, 3, 4] وk = 3 → المجموع 10 ومش بيقبل القسمة على 3 → NO.\n\nالفكرة: لو مجموع المصفوفة مش بيقبل القسمة على k يبقى مستحيل على طول، وإلا دوّر على مجموعات مجموعها sum/k.",
+    "input_format": "السطر الأول فيه n وk. السطر التاني فيه n عدد.",
+    "output_format": "اطبع YES أو NO.",
+    "constraints": [
+      "1 ≤ n ≤ 10",
+      "1 ≤ k ≤ n",
+      "1 ≤ القيم ≤ 100",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 400,
+    "samples": [
+      {
+        "input": "7 4\n4 3 2 3 5 2 1\n",
+        "output": "YES\n"
+      },
+      {
+        "input": "4 3\n1 2 3 4\n",
+        "output": "NO\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "7 4\n4 3 2 3 5 2 1\n",
+        "is_sample": true
+      },
+      {
+        "input": "4 3\n1 2 3 4\n",
+        "is_sample": true
+      },
+      {
+        "input": "2 2\n1 1\n"
+      },
+      {
+        "input": "3 2\n1 2 3\n"
+      },
+      {
+        "input": "1 1\n5\n"
+      },
+      {
+        "input": "5 3\n2 2 2 2 4\n"
+      },
+      {
+        "input": "6 2\n10 10 10 10 10 10\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "أول حاجة: مجموع المصفوفة لازم يقبل القسمة على k."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "الهدف لكل مجموعة = المجموع / k، ودوّر على مجموعات بتحقق الهدف."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "backtracking: جرّب تحط كل عنصر في مجموعة ناقصة، وارجع لو المجموع عدّى الهدف."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1];\nconst a=d.slice(2,2+n);\nconst total=a.reduce((s,x)=>s+x,0);\nif(total%k!==0){ console.log('NO'); process.exit(0); }\nconst target=total/k;\na.sort((x,y)=>y-x);\nif(a[0]>target){ console.log('NO'); process.exit(0); }\nconst groups=new Array(k).fill(0);\nconst used=new Array(n).fill(false);\nfunction go(idx){\n  if(idx===n) return true;\n  for(let g=0;g<k;g++){\n    if(groups[g]+a[idx]<=target){\n      groups[g]+=a[idx];\n      if(go(idx+1)) return true;\n      groups[g]-=a[idx];\n    }\n    if(groups[g]===0) break;\n  }\n  return false;\n}\nconsole.log(go(0)?'YES':'NO');",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1];\nconst a=d.slice(2,2+n);\nconst total=a.reduce((s,x)=>s+x,0);\nif(total%k!==0){ console.log('NO'); process.exit(0); }\nconst target=total/k;\nconst assign=new Array(n).fill(0);\nlet ok=false;\nconst rec=(i)=>{\n  if(ok) return;\n  if(i===n){\n    const sums=new Array(k).fill(0);\n    for(let t=0;t<n;t++) sums[assign[t]]+=a[t];\n    if(sums.every(s=>s===target)) ok=true;\n    return;\n  }\n  for(let g=0;g<k;g++){ assign[i]=g; rec(i+1); if(ok) return; }\n};\nrec(0);\nconsole.log(ok?'YES':'NO');"
+  }
+]

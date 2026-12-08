@@ -1,0 +1,411 @@
+[
+  {
+    "slug": "check-if-two-arrays-equal",
+    "code": "A",
+    "title": "هل المصفوفتين متساويتين؟",
+    "title_en": "Check Two Arrays Equal",
+    "topic": "Data Structures",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك مصفوفتين. المطلوب تعرف هل هما نفس المجموعة من القيم بنفس التكرار (يعني الترتيب مش مهم، والتكرار مهم).\n\nمثال: [1, 2, 3] و[3, 1, 2] → YES. و[1, 1, 2] و[1, 2, 2] → NO. و[1, 2] و[1, 2, 3] → NO.\n\nعدّ تكرار كل قيمة في المصفوفتين وقارن العدّادات.",
+    "input_format": "السطر الأول فيه n وm. السطر التاني فيه n عدد. السطر التالت فيه m عدد.",
+    "output_format": "اطبع YES أو NO.",
+    "constraints": [
+      "1 ≤ n, m ≤ 200000",
+      "-10^9 ≤ القيم ≤ 10^9",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "3 3\n1 2 3\n3 1 2\n",
+        "output": "YES\n"
+      },
+      {
+        "input": "2 2\n1 1\n1 2\n",
+        "output": "NO\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "3 3\n1 2 3\n3 1 2\n",
+        "is_sample": true
+      },
+      {
+        "input": "2 2\n1 1\n1 2\n",
+        "is_sample": true
+      },
+      {
+        "input": "2 3\n1 2\n1 2 3\n"
+      },
+      {
+        "input": "1 1\n5\n5\n"
+      },
+      {
+        "input": "3 3\n-1 0 1\n1 0 -1\n"
+      },
+      {
+        "input": "3 3\n1 2 2\n2 1 1\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "الترتيب مش مهم، التكرار هو المهم."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "قاموس تكرارات لكل مصفوفة وقارن."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "لو الأطوال مختلفة يبقى NO، وإلا عدّ وقارن كل قيمة."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst n=d[p++], m=d[p++];\nconst A=d.slice(p,p+n); p+=n;\nconst B=d.slice(p,p+m);\nif(n!==m){ console.log('NO'); process.exit(0); }\nconst ca=new Map(), cb=new Map();\nfor(const x of A) ca.set(x,(ca.get(x)??0)+1);\nfor(const x of B) cb.set(x,(cb.get(x)??0)+1);\nlet ok=ca.size===cb.size;\nfor(const [k,v] of ca) if(cb.get(k)!==v) ok=false;\nconsole.log(ok?'YES':'NO');",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst n=d[p++], m=d[p++];\nconst A=d.slice(p,p+n).sort((x,y)=>x-y); p+=n;\nconst B=d.slice(p,p+m).sort((x,y)=>x-y);\nconsole.log(A.length===B.length && A.every((x,i)=>x===B[i])?'YES':'NO');"
+  },
+  {
+    "slug": "is-perfect-cube",
+    "code": "B",
+    "title": "هل العدد مكعب كامل؟",
+    "title_en": "Perfect Cube",
+    "topic": "Math",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك عدد صحيح موجب n. المطلوب تعرف هل هو مكعب كامل، يعني هل n = k³ لعدد صحيح k.\n\nمثال: 27 = 3³ → YES. و1 = 1³ → YES. و8 → YES. و9 → NO. و30 → NO.\n\nالمرور على كل الأعداد لحد الجذر بطيء، فاستخدم البحث الثنائي على قيمة k بين 1 وn.",
+    "input_format": "سطر واحد فيه العدد n.",
+    "output_format": "اطبع YES أو NO.",
+    "constraints": [
+      "1 ≤ n ≤ 10^18",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "27\n",
+        "output": "YES\n"
+      },
+      {
+        "input": "9\n",
+        "output": "NO\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "27\n",
+        "is_sample": true
+      },
+      {
+        "input": "9\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n"
+      },
+      {
+        "input": "8\n"
+      },
+      {
+        "input": "1000000000000000000\n"
+      },
+      {
+        "input": "999999999999999999\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "k بين 1 وn."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "بحث ثنائي على k وقارن k³ بـn."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "استخدم BigInt في المقارنة عشان متفقدش دقة الأعداد الكبيرة."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst n=BigInt(fs.readFileSync(0,'utf8').trim());\nlet lo=1n, hi=n;\nwhile(lo<=hi){\n  const mid=(lo+hi)/2n;\n  const cube=mid*mid*mid;\n  if(cube===n){ console.log('YES'); process.exit(0); }\n  if(cube<n) lo=mid+1n; else hi=mid-1n;\n}\nconsole.log('NO');",
+    "brute": "const fs=require('fs');\nconst n=BigInt(fs.readFileSync(0,'utf8').trim());\nfor(let k=1n;k*k*k<=n;k++) if(k*k*k===n){ console.log('YES'); process.exit(0); }\nconsole.log('NO');"
+  },
+  {
+    "slug": "find-pivot-index",
+    "code": "C",
+    "title": "موضع التوازن في المصفوفة",
+    "title_en": "Find Pivot Index",
+    "topic": "Data Structures",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح. موضع التوازن هو موضع مجموع العناصر اللي على شماله بيساوي مجموع العناصر اللي على يمينه (بدون حساب العنصر نفسه). المطلوب أصغر موضع توازن، أو -1 لو مفيش.\n\nمثال: [1, 7, 3, 6, 5, 6] → الموضع 3 (بالترقيم من 0): شماله 1+7+3 = 11 ويمينه 5+6 = 11. و[1, 2, 3] → -1. و[2, 1, -1] → 0 (الشمال فاضي مجموعه 0، واليمين 1 + (-1) = 0).\n\nاحسب المجموع الكلي الأول، وبعدها امشي وانت عارف مجموع الشمال.",
+    "input_format": "السطر الأول فيه n. السطر التاني فيه n عدد صحيح.",
+    "output_format": "اطبع موضع التوازن أو -1.",
+    "constraints": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ القيم ≤ 10^9",
+      "الترقيم من 0",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "6\n1 7 3 6 5 6\n",
+        "output": "3\n"
+      },
+      {
+        "input": "3\n1 2 3\n",
+        "output": "-1\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "6\n1 7 3 6 5 6\n",
+        "is_sample": true
+      },
+      {
+        "input": "3\n1 2 3\n",
+        "is_sample": true
+      },
+      {
+        "input": "3\n2 1 -1\n"
+      },
+      {
+        "input": "1\n5\n"
+      },
+      {
+        "input": "4\n0 0 0 0\n"
+      },
+      {
+        "input": "5\n-1 -1 0 1 1\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "مجموع اليمين = الكلي - مجموع الشمال - العنصر."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "امشي من الشمال وحتفظ بمجموع الشمال."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "لكل i: لو left === total - left - a[i] اطبع i، وبعدها left += a[i]."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nlet total=0;\nfor(const x of a) total+=x;\nlet left=0;\nfor(let i=0;i<n;i++){\n  if(left===total-left-a[i]){ console.log(i); process.exit(0); }\n  left+=a[i];\n}\nconsole.log(-1);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nfor(let i=0;i<n;i++){\n  let l=0, r=0;\n  for(let j=0;j<i;j++) l+=a[j];\n  for(let j=i+1;j<n;j++) r+=a[j];\n  if(l===r){ console.log(i); process.exit(0); }\n}\nconsole.log(-1);"
+  },
+  {
+    "slug": "is-valid-palindrome-ii",
+    "code": "D",
+    "title": "هل ممكن يبقى متناظر بحذف حرف؟",
+    "title_en": "Valid Palindrome With One Deletion",
+    "topic": "Strings",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك نص مكوّن من حروف إنجليزية صغيرة. المطلوب تعرف هل تقدر تحذف حرف واحد على الأكثر عشان النص يبقى متناظر.\n\nمثال: \"aba\" → YES (متناظر أصلًا). و\"abca\" → YES (احذف c). و\"abc\" → NO.\n\nاستخدم مؤشرين من الطرفين، وأول مرة تلاقي حرفين مختلفين جرّب تحذف واحد منهم وشوف الباقي متناظر ولا لأ.",
+    "input_format": "سطر واحد فيه النص.",
+    "output_format": "اطبع YES أو NO.",
+    "constraints": [
+      "1 ≤ الطول ≤ 200000",
+      "حروف إنجليزية صغيرة",
+      "حذف صفر أو حرف واحد",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "aba\n",
+        "output": "YES\n"
+      },
+      {
+        "input": "abc\n",
+        "output": "NO\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "aba\n",
+        "is_sample": true
+      },
+      {
+        "input": "abc\n",
+        "is_sample": true
+      },
+      {
+        "input": "abca\n"
+      },
+      {
+        "input": "a\n"
+      },
+      {
+        "input": "abba\n"
+      },
+      {
+        "input": "abcba\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "حرف واحد بس مسموح تحذفه."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "مؤشرين، ولما يختلفوا جرّب تحذف الشمال أو اليمين."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "دالة مساعدة تفحص نطاق متناظر، وأول اختلاف: افحص (l+1, r) أو (l, r-1)."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nfunction isPal(l,r){ while(l<r){ if(s[l]!==s[r]) return false; l++; r--; } return true; }\nlet l=0, r=s.length-1, ok=true;\nwhile(l<r){\n  if(s[l]!==s[r]){ ok = isPal(l+1,r) || isPal(l,r-1); break; }\n  l++; r--;\n}\nconsole.log(ok?'YES':'NO');",
+    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nfunction isPal(t){ return t===t.split('').reverse().join(''); }\nif(isPal(s)){ console.log('YES'); process.exit(0); }\nfor(let i=0;i<s.length;i++){\n  const t=s.slice(0,i)+s.slice(i+1);\n  if(isPal(t)){ console.log('YES'); process.exit(0); }\n}\nconsole.log('NO');"
+  },
+  {
+    "slug": "count-pairs-with-sum-in-range",
+    "code": "E",
+    "title": "أزواج مجموعها في نطاق",
+    "title_en": "Pairs With Sum in Range",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح، وعددين L وR. المطلوب عدد الأزواج (i < j) اللي مجموعها بين L وR (شامل الطرفين).\n\nمثال: [1, 2, 3, 4] وL = 3 وR = 5: الأزواج (1,2)=3 و(1,3)=4 و(1,4)=5 و(2,3)=5 → 4. و[5, 5] وL = 1 وR = 5 → 0.\n\nلو عرفت عدد الأزواج اللي مجموعها ≤ X، الجواب = (≤ R) - (≤ L-1). والعدّ ده بيتعمل بمؤشرين بعد الترتيب.",
+    "input_format": "السطر الأول فيه n وL وR. السطر التاني فيه n عدد صحيح.",
+    "output_format": "اطبع عدد الأزواج.",
+    "constraints": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ القيم، L، R ≤ 10^9",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "4 3 5\n1 2 3 4\n",
+        "output": "4\n"
+      },
+      {
+        "input": "2 1 5\n5 5\n",
+        "output": "0\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "4 3 5\n1 2 3 4\n",
+        "is_sample": true
+      },
+      {
+        "input": "2 1 5\n5 5\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 0 10\n5\n"
+      },
+      {
+        "input": "3 0 0\n-1 0 1\n"
+      },
+      {
+        "input": "5 10 20\n1 2 3 4 5\n"
+      },
+      {
+        "input": "3 5 5\n2 3 5\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "حوّل النطاق لفرق بين حدّين."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "دالة تعدّ الأزواج بمجموع ≤ X."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "بعد الترتيب، مؤشرين: لو a[l]+a[r] ≤ X يبقى كل الأزواج من l مع l+1..r تنفع → أضف r-l وحرّك l."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], L=d[1], R=d[2];\nconst a=d.slice(3,3+n).sort((x,y)=>x-y);\nfunction atMost(x){\n  let l=0, r=n-1, c=0;\n  while(l<r){\n    if(a[l]+a[r]<=x){ c+=r-l; l++; }\n    else r--;\n  }\n  return c;\n}\nconsole.log(atMost(R)-atMost(L-1));",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], L=d[1], R=d[2];\nconst a=d.slice(3,3+n);\nlet c=0;\nfor(let i=0;i<n;i++) for(let j=i+1;j<n;j++){ const s=a[i]+a[j]; if(s>=L&&s<=R) c++; }\nconsole.log(c);"
+  },
+  {
+    "slug": "count-subarrays-with-bounded-max",
+    "code": "F",
+    "title": "أجزاء أكبر عنصر فيها في نطاق",
+    "title_en": "Subarrays With Bounded Maximum",
+    "topic": "Data Structures",
+    "difficulty": "Hard",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح موجب، وعددين L وR. المطلوب عدد الأجزاء المتصلة اللي أكبر عنصر فيها بين L وR (شامل الطرفين).\n\nمثال: [2, 1, 4, 3] وL = 2 وR = 3: الأجزاء المناسبة [2]، [2,1]، [3] → 3. و[4, 5] وL = 1 وR = 3 → 0.\n\nالفكرة: عدّ الأجزاء اللي كل عناصرها ≤ R، واطرح منها الأجزاء اللي كل عناصرها ≤ L-1. الاتنين بيتحسبوا بنافذة بسيطة.",
+    "input_format": "السطر الأول فيه n وL وR. السطر التاني فيه n عدد صحيح موجب.",
+    "output_format": "اطبع عدد الأجزاء.",
+    "constraints": [
+      "1 ≤ n ≤ 200000",
+      "1 ≤ القيم، L، R ≤ 10^9",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 400,
+    "samples": [
+      {
+        "input": "4 2 3\n2 1 4 3\n",
+        "output": "3\n"
+      },
+      {
+        "input": "2 1 3\n4 5\n",
+        "output": "0\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "4 2 3\n2 1 4 3\n",
+        "is_sample": true
+      },
+      {
+        "input": "2 1 3\n4 5\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 1 1\n1\n"
+      },
+      {
+        "input": "3 1 10\n1 2 3\n"
+      },
+      {
+        "input": "5 5 5\n5 5 5 5 5\n"
+      },
+      {
+        "input": "3 2 2\n1 2 3\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "الأجزاء اللي أكبر عنصر ≤ X بتتحسب بسهولة."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "الجواب = (≤ R) - (≤ L-1)."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "لكل عنصر > X صفّر العدّاد، وإلا زوّد العدّاد واجمعه (عدد الأجزاء المنتهية هنا)."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], L=d[1], R=d[2];\nconst a=d.slice(3,3+n);\nfunction countAtMost(x){\n  let run=0, total=0;\n  for(let i=0;i<n;i++){\n    if(a[i]<=x){ run++; total+=run; }\n    else run=0;\n  }\n  return total;\n}\nconsole.log(countAtMost(R)-countAtMost(L-1));",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], L=d[1], R=d[2];\nconst a=d.slice(3,3+n);\nlet c=0;\nfor(let i=0;i<n;i++){\n  let mx=-Infinity;\n  for(let j=i;j<n;j++){\n    mx=Math.max(mx,a[j]);\n    if(mx>=L&&mx<=R) c++;\n  }\n}\nconsole.log(c);"
+  }
+]

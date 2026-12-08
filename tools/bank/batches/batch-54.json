@@ -1,0 +1,436 @@
+[
+  {
+    "slug": "longest-harmonious-subsequence",
+    "code": "A",
+    "title": "أطول تتابع متناغم",
+    "title_en": "Longest Harmonious Subsequence",
+    "topic": "Data Structures",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة أعداد صحيحة. التتابع المتناغم هو تتابع (مش لازم متصل) أكبر قيمة فيه ناقص أصغر قيمة فيه بتساوي 1 بالظبط. المطلوب طول أطول تتابع متناغم، ولو مفيش يبقى 0.\n\nمثال: [1, 3, 2, 2, 5, 2, 3, 7] → أطول تتابع هو [3, 2, 2, 2, 3] وطوله 5. و[1, 2, 3, 4] → أطول تتابع فيه قيمتين بس بيفرقوا 1، وطوله 2. و[1, 1, 1] → 0 لأن كل القيم واحدة.\n\nالفكرة: عدّ تكرار كل قيمة، وبعدين لكل قيمة x شوف count[x] + count[x+1].",
+    "input_format": "السطر الأول فيه n. السطر التاني فيه n عدد صحيح.",
+    "output_format": "اطبع طول أطول تتابع متناغم.",
+    "constraints": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ القيم ≤ 10^9",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "8\n1 3 2 2 5 2 3 7\n",
+        "output": "5\n"
+      },
+      {
+        "input": "4\n1 2 3 4\n",
+        "output": "2\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "8\n1 3 2 2 5 2 3 7\n",
+        "is_sample": true
+      },
+      {
+        "input": "4\n1 2 3 4\n",
+        "is_sample": true
+      },
+      {
+        "input": "3\n1 1 1\n"
+      },
+      {
+        "input": "4\n1 2 2 1\n"
+      },
+      {
+        "input": "2\n1 2\n"
+      },
+      {
+        "input": "5\n3 3 2 2 1\n"
+      },
+      {
+        "input": "5\n1 4 1 3 1\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "التتابع مش لازم يكون متصل، فالترتيب مش مهم."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "عدّ كل قيمة كام مرة، وبعدين بص على كل قيمة والقيمة اللي بعدها."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "خريطة تكرارات، والإجابة = أكبر count[x] + count[x+1]."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nconst cnt=new Map();\nfor(const x of a) cnt.set(x,(cnt.get(x)||0)+1);\nlet best=0;\nfor(const [x,c] of cnt){\n  const c2=cnt.get(x+1);\n  if(c2) best=Math.max(best,c+c2);\n}\nconsole.log(best);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nlet best=0;\nfor(let i=0;i<n;i++){\n  for(let j=i;j<n;j++){\n    const x=a[i], y=a[j];\n    if(Math.abs(x-y)!==1) continue;\n    const lo=Math.min(x,y), hi=Math.max(x,y);\n    let c=0;\n    for(let t=0;t<n;t++) if(a[t]===lo||a[t]===hi) c++;\n    if(c>best) best=c;\n  }\n}\nconsole.log(best);"
+  },
+  {
+    "slug": "kth-missing-positive-number",
+    "code": "B",
+    "title": "العدد المفقود رقم k",
+    "title_en": "Kth Missing Positive Number",
+    "topic": "Binary Search",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة مرتبة تصاعديًا فيها أعداد صحيحة موجبة مختلفة، وعدد k. عايز العدد الموجب رقم k اللي مش موجود في المصفوفة، وانت بتحسب الأعداد الموجبة من 1.\n\nمثال: المصفوفة [2, 3, 4, 7, 11] وk = 5 → الأعداد المفقودة 1، 5، 6، 8، 9 → الخامس هو 9. والمصفوفة [1, 2, 3, 4] وk = 2 → المفقودة 5، 6 → التاني هو 6.\n\nالحل المباشر: امشي على المصفوفة وعدّ المفقود قبل كل عنصر، ولو العدّ وصل k ارجع القيمة. وفيه حل بحث ثنائي أسرع.",
+    "input_format": "السطر الأول فيه n وk. السطر التاني فيه n عدد مرتب تصاعديًا.",
+    "output_format": "اطبع العدد المفقود رقم k.",
+    "constraints": [
+      "1 ≤ n ≤ 100000",
+      "1 ≤ k ≤ 10^9",
+      "1 ≤ a[i] ≤ 10^9",
+      "المصفوفة مرتبة وبدون تكرار",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "5 5\n2 3 4 7 11\n",
+        "output": "9\n"
+      },
+      {
+        "input": "4 2\n1 2 3 4\n",
+        "output": "6\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "5 5\n2 3 4 7 11\n",
+        "is_sample": true
+      },
+      {
+        "input": "4 2\n1 2 3 4\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 1\n1\n"
+      },
+      {
+        "input": "1 1\n2\n"
+      },
+      {
+        "input": "2 1\n1 3\n"
+      },
+      {
+        "input": "3 3\n5 6 7\n"
+      },
+      {
+        "input": "3 2\n1 4 9\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "لو مفيش أي عنصر في المصفوفة، العدد رقم k هو k نفسه."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "قبل العنصر a[i] عدد المفقود = a[i] - i - 1."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "دوّر على أول موضع عدد المفقود قبله >= k، والجواب k + عدد العناصر اللي قبله."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1];\nconst a=d.slice(2,2+n);\nlet lo=0, hi=n;\nwhile(lo<hi){\n  const mid=Math.floor((lo+hi)/2);\n  if(a[mid]-mid-1 < k) lo=mid+1;\n  else hi=mid;\n}\nconsole.log(lo+k);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1];\nconst a=d.slice(2,2+n);\nconst set=new Set(a);\nlet c=0;\nfor(let x=1;;x++){\n  if(!set.has(x)){ c++; if(c===k){ console.log(x); break; } }\n}"
+  },
+  {
+    "slug": "stone-game-winner",
+    "code": "C",
+    "title": "مين بيكسب في لعبة الحجارة",
+    "title_en": "Stone Game Winner",
+    "topic": "DP",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك صف من أكوام الحجارة، كل كومة فيها عدد حجر. لاعبان بيلعبوا بالدور: في كل دور اللاعب ياخد الكومة اللي على أول الصف أو اللي على آخره، ويضيفها لمجموعه. اللعبة بتخلص لما الأكوام تخلص. اللاعب الأول بيبدأ.\n\nالاتنين بيلعبوا بأفضل طريقة ممكنة. عايز تعرف لو اللاعب الأول هيكسب (مجموعه أكبر من مجموع التاني) ولا لأ.\n\nمثال: [1, 5, 233, 7] → اللاعب الأول بيكسب. و[1, 1] → تعادل، فاللاعب الأول مش كاسب. و[1, 2] → الأول ياخد 2 والتاني 1، فبيكسب.\n\nالفكرة: dp[l][r] = أفضل فرق (مجموع اللاعب اللي عليه الدور ناقص التاني) للمجال من l لـ r.",
+    "input_format": "السطر الأول فيه n. السطر التاني فيه n عدد.",
+    "output_format": "اطبع YES لو اللاعب الأول يكسب، وNO غير كده.",
+    "constraints": [
+      "2 ≤ n ≤ 100",
+      "1 ≤ كل كومة ≤ 1000",
+      "اللاعب الأول يبدأ",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "4\n1 5 233 7\n",
+        "output": "YES\n"
+      },
+      {
+        "input": "2\n1 1\n",
+        "output": "NO\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "4\n1 5 233 7\n",
+        "is_sample": true
+      },
+      {
+        "input": "2\n1 1\n",
+        "is_sample": true
+      },
+      {
+        "input": "2\n1 2\n"
+      },
+      {
+        "input": "4\n5 3 4 5\n"
+      },
+      {
+        "input": "4\n8 15 3 7\n"
+      },
+      {
+        "input": "3\n1 2 3\n"
+      },
+      {
+        "input": "6\n1 2 3 4 5 6\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "فكر في الفرق بين مجموع اللاعبين، مش في المجموع لوحده."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "dp[l][r] = أفضل فرق للمجال، والخيار: تاخد a[l] ولا a[r]."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "dp[l][r] = max(a[l] - dp[l+1][r], a[r] - dp[l][r-1])، والجواب YES لو dp[0][n-1] > 0."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nconst dp=Array.from({length:n},()=>new Array(n).fill(0));\nfor(let i=0;i<n;i++) dp[i][i]=a[i];\nfor(let len=2;len<=n;len++){\n  for(let l=0;l+len-1<n;l++){\n    const r=l+len-1;\n    dp[l][r]=Math.max(a[l]-dp[l+1][r], a[r]-dp[l][r-1]);\n  }\n}\nconsole.log(dp[0][n-1]>0?'YES':'NO');",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nconst memo=new Map();\nfunction best(l,r){\n  if(l>r) return 0;\n  const key=l+','+r;\n  if(memo.has(key)) return memo.get(key);\n  const v=Math.max(a[l]-best(l+1,r), a[r]-best(l,r-1));\n  memo.set(key,v);\n  return v;\n}\nconsole.log(best(0,n-1)>0?'YES':'NO');"
+  },
+  {
+    "slug": "min-arrows-burst-balloons",
+    "code": "D",
+    "title": "أقل سهام لتفجير البالونات",
+    "title_en": "Minimum Arrows to Burst Balloons",
+    "topic": "Greedy",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك بالونات على خط، كل بالون بيتوصف بمدى أفقي [start, end]. السهم بيتضرب رأسيًا عند أي إحداثي x، وبيبقي بالون لو x بين start وend (بما فيهم الطرفين). عايز أقل عدد سهام بحيث كل البالونات تنفجر.\n\nمثال: البالونات [[10,16],[2,8],[1,6],[7,12]] → سهمين كفاية: واحد عند 6 (بيفجّر [1,6] و[2,8]) وواحد عند 11 (بيفجّر [7,12] و[10,16]). ومثال [[1,2],[3,4],[5,6],[7,8]] → 4 سهام لأن مفيش بالونين بيتقاطعوا. ومثال [[1,2],[2,3],[3,4],[4,5]] → سهمين (عند 2 وعند 4).\n\nالفكرة: رتب حسب نهاية كل بالون، واضرب السهم عند النهاية كل ما تلاقي بالون لسه منفجرش.",
+    "input_format": "السطر الأول فيه n. بعدها n سطر، كل سطر فيه start وend.",
+    "output_format": "اطبع أقل عدد سهام.",
+    "constraints": [
+      "1 ≤ n ≤ 10000",
+      "-10^4 ≤ start ≤ end ≤ 10^4",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "4\n10 16\n2 8\n1 6\n7 12\n",
+        "output": "2\n"
+      },
+      {
+        "input": "4\n1 2\n3 4\n5 6\n7 8\n",
+        "output": "4\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "4\n10 16\n2 8\n1 6\n7 12\n",
+        "is_sample": true
+      },
+      {
+        "input": "4\n1 2\n3 4\n5 6\n7 8\n",
+        "is_sample": true
+      },
+      {
+        "input": "4\n1 2\n2 3\n3 4\n4 5\n"
+      },
+      {
+        "input": "1\n1 5\n"
+      },
+      {
+        "input": "3\n1 10\n2 3\n4 5\n"
+      },
+      {
+        "input": "5\n1 5\n2 6\n3 7\n8 9\n9 10\n"
+      },
+      {
+        "input": "3\n-5 -1\n-3 2\n1 4\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "السهم اللي عند نهاية بالون بيفجّر أكتر بالونات ممكنة."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "رتب البالونات حسب نهاية كل واحد منهم."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "امشي بالترتيب: لو البالون لسه منفجرش اضرب سهم عند نهايته وزوّد العدّاد."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst n=d[p++];\nconst pts=[];\nfor(let i=0;i<n;i++){ const s=d[p++], e=d[p++]; pts.push([s,e]); }\npts.sort((a,b)=>a[1]-b[1]);\nlet arrows=0, last=-Infinity;\nfor(const [s,e] of pts){\n  if(s>last){ arrows++; last=e; }\n}\nconsole.log(arrows);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst n=d[p++];\nconst pts=[];\nfor(let i=0;i<n;i++){ const s=d[p++], e=d[p++]; pts.push([s,e]); }\nconst cand=[...new Set(pts.flat())];\nlet best=n;\nconst m=cand.length;\nfor(let mask=1;mask<(1<<m);mask++){\n  let bits=0;\n  for(let i=0;i<m;i++) if(mask&(1<<i)) bits++;\n  if(bits>=best) continue;\n  let all=true;\n  for(const [s,e] of pts){\n    let hit=false;\n    for(let i=0;i<m;i++) if(mask&(1<<i)){ const x=cand[i]; if(x>=s&&x<=e){ hit=true; break; } }\n    if(!hit){ all=false; break; }\n  }\n  if(all) best=bits;\n}\nconsole.log(best);"
+  },
+  {
+    "slug": "max-points-on-a-line",
+    "code": "E",
+    "title": "أكبر عدد نقط على خط واحد",
+    "title_en": "Max Points on a Line",
+    "topic": "Math",
+    "difficulty": "Hard",
+    "statement_ar": "## المسألة\n\nعندك n نقطة في المستوى بإحداثيات صحيحة ومختلفة. المطلوب أكبر عدد نقط بتقع على خط مستقيم واحد.\n\nمثال: النقط (1,1) و(2,2) و(3,3) → كلهم على خط واحد، فالجواب 3. والنقط (1,1) و(3,2) و(5,3) و(4,1) و(2,3) و(1,4) → الجواب 4، لأن (1,1) و(3,2) و(5,3) على خط واحد ومعاهم (4,1) لأ، لكن (4,1) و(3,2) و(2,3) و(1,4) على خط واحد.\n\nالفكرة: لكل نقطة احسب الميل بينها وبين كل نقطة تانية في صورة كسر مختصر بـ gcd، وأشهر ميل هو الجواب. خلي بالك من الخط الرأسي.",
+    "input_format": "السطر الأول فيه n. بعدها n سطر، كل سطر فيه x وy.",
+    "output_format": "اطبع أكبر عدد نقط على خط واحد.",
+    "constraints": [
+      "1 ≤ n ≤ 300",
+      "-10^4 ≤ x, y ≤ 10^4",
+      "كل النقط مختلفة",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 400,
+    "samples": [
+      {
+        "input": "3\n1 1\n2 2\n3 3\n",
+        "output": "3\n"
+      },
+      {
+        "input": "6\n1 1\n3 2\n5 3\n4 1\n2 3\n1 4\n",
+        "output": "4\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "3\n1 1\n2 2\n3 3\n",
+        "is_sample": true
+      },
+      {
+        "input": "6\n1 1\n3 2\n5 3\n4 1\n2 3\n1 4\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n0 0\n"
+      },
+      {
+        "input": "2\n0 0\n1 1\n"
+      },
+      {
+        "input": "3\n1 1\n1 2\n1 3\n"
+      },
+      {
+        "input": "4\n0 0\n1 0\n0 1\n1 1\n"
+      },
+      {
+        "input": "5\n0 0\n1 2\n2 4\n3 6\n1 1\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "أي خط بيمر بنقطة واحدة على الأقل، فابدأ من كل نقطة."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "من النقطة i احسب الميل لكل نقطة j بعدها، وشوف أكثر ميل متكرر."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "اختصر dy/dx بـ gcd وخزنه كنص dx,dy، والخط الرأسي خزنه كـ 0,1."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst n=d[p++];\nconst pts=[];\nfor(let i=0;i<n;i++){ const x=d[p++], y=d[p++]; pts.push([x,y]); }\nif(n<=2){ console.log(n); process.exit(0); }\nfunction gcd(a,b){ a=Math.abs(a); b=Math.abs(b); while(b){ const t=a%b; a=b; b=t; } return a; }\nlet best=1;\nfor(let i=0;i<n;i++){\n  const m=new Map();\n  let dup=0, local=1;\n  for(let j=0;j<n;j++){\n    if(i===j) continue;\n    let dx=pts[j][0]-pts[i][0], dy=pts[j][1]-pts[i][1];\n    if(dx===0&&dy===0){ dup++; continue; }\n    const g=gcd(dx,dy);\n    dx/=g; dy/=g;\n    if(dx<0||(dx===0&&dy<0)){ dx=-dx; dy=-dy; }\n    const key=dx+','+dy;\n    const c=(m.get(key)||0)+1;\n    m.set(key,c);\n    if(c+1>local) local=c+1;\n  }\n  if(local+dup>best) best=local+dup;\n}\nconsole.log(best);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst n=d[p++];\nconst pts=[];\nfor(let i=0;i<n;i++){ const x=d[p++], y=d[p++]; pts.push([x,y]); }\nlet best=1;\nfor(let i=0;i<n;i++){\n  for(let j=i+1;j<n;j++){\n    let c=0;\n    const dx=pts[j][0]-pts[i][0], dy=pts[j][1]-pts[i][1];\n    for(let t=0;t<n;t++){\n      const cx=pts[t][0]-pts[i][0], cy=pts[t][1]-pts[i][1];\n      if(dx*cy-dy*cx===0) c++;\n    }\n    if(c>best) best=c;\n  }\n}\nconsole.log(best);"
+  },
+  {
+    "slug": "wildcard-pattern-match",
+    "code": "F",
+    "title": "مطابقة نمط بعلامات بدل",
+    "title_en": "Wildcard Pattern Matching",
+    "topic": "DP",
+    "difficulty": "Hard",
+    "statement_ar": "## المسألة\n\nعندك نص s ونمط p. في النمط:\n- الحرف العادي لازم يطابق نفس الحرف في s\n- '?' بيطابق أي حرف واحد\n- '*' بيطابق أي تسلسل حروف، حتى تسلسل فاضي\n\nعايز تعرف لو النمط بيطابق النص كله من أوله لآخره. اطبع YES لو بيطابق وNO غير كده.\n\nمثال: s = \"adceb\" وp = \"*a*b\" → YES (النجمة الأولى بتاخد \"\" والتانية بتاخد \"dce\"). وs = \"acdcb\" وp = \"a*c?b\" → NO. وs = \"cb\" وp = \"?a\" → NO.\n\nالفكرة: dp[i][j] معناها أول i حرف من s بيطابقوا أول j حرف من p، و'*' بياخد إما صفر حرف أو حرف إضافي.",
+    "input_format": "السطر الأول فيه s. السطر التاني فيه p.",
+    "output_format": "اطبع YES أو NO.",
+    "constraints": [
+      "0 ≤ طول s ≤ 2000",
+      "0 ≤ طول p ≤ 2000",
+      "حروف إنجليزية صغيرة و? و* فقط",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 400,
+    "samples": [
+      {
+        "input": "adceb\n*a*b\n",
+        "output": "YES\n"
+      },
+      {
+        "input": "acdcb\na*c?b\n",
+        "output": "NO\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "adceb\n*a*b\n",
+        "is_sample": true
+      },
+      {
+        "input": "acdcb\na*c?b\n",
+        "is_sample": true
+      },
+      {
+        "input": "aa\na\n"
+      },
+      {
+        "input": "aa\n*\n"
+      },
+      {
+        "input": "cb\n?a\n"
+      },
+      {
+        "input": "\n*\n"
+      },
+      {
+        "input": "abc\nabc\n"
+      },
+      {
+        "input": "abc\nab\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "النجمة هي الصعوبة الوحيدة، لأنها بتاخد أي طول."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "فكر في الجدول dp[i][j] لأول i حرف وأول j حرف من النمط."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "لو p[j-1] = * فـ dp[i][j] = dp[i-1][j] أو dp[i][j-1]، ولو ? أو حرف مطابق فـ dp[i-1][j-1]."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').replace(/\\n$/,'').split('\\n');\nconst s=lines[0].trim(), p=(lines[1]||'').trim();\nconst n=s.length, m=p.length;\nconst dp=Array.from({length:n+1},()=>new Array(m+1).fill(false));\ndp[0][0]=true;\nfor(let j=1;j<=m;j++) if(p[j-1]==='*') dp[0][j]=dp[0][j-1];\nfor(let i=1;i<=n;i++){\n  for(let j=1;j<=m;j++){\n    const pc=p[j-1];\n    if(pc==='*') dp[i][j]=dp[i-1][j]||dp[i][j-1];\n    else if(pc==='?'||pc===s[i-1]) dp[i][j]=dp[i-1][j-1];\n  }\n}\nconsole.log(dp[n][m]?'YES':'NO');",
+    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').replace(/\\n$/,'').split('\\n');\nconst s=lines[0].trim(), p=(lines[1]||'').trim();\nfunction match(i,j){\n  if(j===p.length) return i===s.length;\n  const pc=p[j];\n  if(pc==='*'){\n    if(match(i,j+1)) return true;\n    if(i<s.length && match(i+1,j)) return true;\n    return false;\n  }\n  if(i<s.length && (pc==='?'||pc===s[i])) return match(i+1,j+1);\n  return false;\n}\nconsole.log(match(0,0)?'YES':'NO');"
+  }
+]

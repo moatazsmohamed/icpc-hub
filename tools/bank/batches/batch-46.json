@@ -1,0 +1,411 @@
+[
+  {
+    "slug": "is-happy-number",
+    "code": "A",
+    "title": "هل العدد سعيد؟",
+    "title_en": "Happy Number",
+    "topic": "Math",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nالعدد السعيد هو اللي لو جمعت مربعات أرقامه وكررت العملية على الناتج، توصل في الآخر للعدد 1. لو دخلت في دورة ومش هتوصل لـ1، يبقى مش سعيد.\n\nمثال: 19 → 1 + 81 = 82 → 68 → 100 → 1، فالجواب YES. و2 → 4 → 16 → 37 → 58 → 89 → 145 → 42 → 20 → 4 (دورة)، فالجواب NO.\n\nلازم تسجّل الأعداد اللي ظهرت عشان تعرف إنك دخلت دورة ومتلفش للأبد.",
+    "input_format": "سطر واحد فيه العدد n.",
+    "output_format": "اطبع YES أو NO.",
+    "constraints": [
+      "1 ≤ n ≤ 10^9",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "19\n",
+        "output": "YES\n"
+      },
+      {
+        "input": "2\n",
+        "output": "NO\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "19\n",
+        "is_sample": true
+      },
+      {
+        "input": "2\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n"
+      },
+      {
+        "input": "7\n"
+      },
+      {
+        "input": "4\n"
+      },
+      {
+        "input": "100\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "كرر جمع مربعات الأرقام."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "سجّل الأعداد في مجموعة، ولو اتكرر عدد يبقى دورة."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "طالما n != 1 وn مش في المجموعة: ضيف n للمجموعة، n = مجموع مربعات أرقامه. ولو وصلت 1 اطبع YES."
+      }
+    ],
+    "solution": "const fs=require('fs');\nlet n=Number(fs.readFileSync(0,'utf8').trim());\nconst seen=new Set();\nwhile(n!==1 && !seen.has(n)){\n  seen.add(n);\n  let s=0;\n  for(const ch of String(n)) s+=Number(ch)**2;\n  n=s;\n}\nconsole.log(n===1?'YES':'NO');",
+    "brute": "const fs=require('fs');\nlet n=Number(fs.readFileSync(0,'utf8').trim());\nconst seen=[];\nwhile(n!==1){\n  if(seen.indexOf(n)!==-1){ console.log('NO'); process.exit(0); }\n  seen.push(n);\n  const digits=String(n).split('').map(Number);\n  let s=0;\n  for(const d of digits) s+=d*d;\n  n=s;\n}\nconsole.log('YES');"
+  },
+  {
+    "slug": "is-power-of-four",
+    "code": "B",
+    "title": "هل العدد قوة للعدد 4؟",
+    "title_en": "Power of Four",
+    "topic": "Bitmask",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك عدد صحيح n. المطلوب تعرف هل هو قوة للعدد 4، يعني هل n = 4^k لعدد صحيح k ≥ 0.\n\nمثال: 16 = 4² → YES. و1 = 4⁰ → YES. و8 → NO. و5 → NO.\n\nالعدد اللي قوة للـ4 لازم يكون قوة للـ2، وكمان البت المساوي 1 بتاعه لازم يكون في موضع زوجي (0, 2, 4, ...).",
+    "input_format": "سطر واحد فيه العدد n.",
+    "output_format": "اطبع YES أو NO.",
+    "constraints": [
+      "1 ≤ n ≤ 10^18",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "16\n",
+        "output": "YES\n"
+      },
+      {
+        "input": "8\n",
+        "output": "NO\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "16\n",
+        "is_sample": true
+      },
+      {
+        "input": "8\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n"
+      },
+      {
+        "input": "4\n"
+      },
+      {
+        "input": "5\n"
+      },
+      {
+        "input": "1073741824\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "جرب تقسم على 4 لحد ما متقدرش."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "n لازم تكون قوة للـ2 الأول."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "طالما n % 4 == 0 اقسم على 4، وفي الآخر لو n == 1 اطبع YES (أو استخدم قناع بتات)."
+      }
+    ],
+    "solution": "const fs=require('fs');\nlet n=BigInt(fs.readFileSync(0,'utf8').trim());\nwhile(n%4n===0n) n/=4n;\nconsole.log(n===1n?'YES':'NO');",
+    "brute": "const fs=require('fs');\nconst n=BigInt(fs.readFileSync(0,'utf8').trim());\nlet p=1n;\nwhile(p<n) p*=4n;\nconsole.log(p===n?'YES':'NO');"
+  },
+  {
+    "slug": "min-difference-between-two-arrays",
+    "code": "C",
+    "title": "أقل فرق بين مصفوفتين",
+    "title_en": "Minimum Difference Between Two Arrays",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك مصفوفتين. المطلوب أقل قيمة ممكنة لـ |a - b| بحيث a من المصفوفة الأولى وb من التانية.\n\nمثال: [1, 5, 9] و[3, 8] → أقرب زوجين 5 و3 (فرق 2) أو 9 و8 (فرق 1) → الجواب 1. و[10] و[1] → 9.\n\nتجريب كل الأزواج O(n×m). لو رتّبت المصفوفتين، مؤشرين بيمشوا مع بعض بيلاقوا أقرب زوج في O(n+m).",
+    "input_format": "السطر الأول فيه n وm. السطر التاني فيه n عدد. السطر التالت فيه m عدد.",
+    "output_format": "اطبع أقل فرق.",
+    "constraints": [
+      "1 ≤ n, m ≤ 200000",
+      "-10^9 ≤ القيم ≤ 10^9",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "3 2\n1 5 9\n3 8\n",
+        "output": "1\n"
+      },
+      {
+        "input": "1 1\n10\n1\n",
+        "output": "9\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "3 2\n1 5 9\n3 8\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 1\n10\n1\n",
+        "is_sample": true
+      },
+      {
+        "input": "2 2\n1 2\n3 4\n"
+      },
+      {
+        "input": "3 3\n5 5 5\n5 5 5\n"
+      },
+      {
+        "input": "2 3\n-1 10\n0 20 30\n"
+      },
+      {
+        "input": "1 2\n7\n7 9\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "رتّب المصفوفتين الأول."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "مؤشرين: واحد في كل مصفوفة، وحرّك اللي قيمته أصغر."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "في كل خطوة حدّث أقل فرق، وحرّك المؤشر اللي على القيمة الأصغر."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst n=d[p++], m=d[p++];\nconst A=d.slice(p,p+n); p+=n;\nconst B=d.slice(p,p+m);\nA.sort((x,y)=>x-y); B.sort((x,y)=>x-y);\nlet i=0, j=0, best=Infinity;\nwhile(i<n&&j<m){\n  const diff=Math.abs(A[i]-B[j]);\n  if(diff<best) best=diff;\n  if(A[i]<B[j]) i++; else j++;\n}\nconsole.log(best);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst n=d[p++], m=d[p++];\nconst A=d.slice(p,p+n); p+=n;\nconst B=d.slice(p,p+m);\nlet best=Infinity;\nfor(const x of A) for(const y of B){ const diff=Math.abs(x-y); if(diff<best) best=diff; }\nconsole.log(best);"
+  },
+  {
+    "slug": "max-length-bitonic-subarray",
+    "code": "D",
+    "title": "أطول جزء جبلي متصل",
+    "title_en": "Longest Bitonic Subarray",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح. المطلوب طول أطول جزء متصل بيزيد بشكل صارم بعدين يقل بشكل صارم (جزء جبلي). الجزء اللي بيزيد بس أو بيقل بس طوله محسوب كجزء من غير قمة.\n\nمثال: [1, 3, 5, 4, 2] كله جبلي فالجواب 5. و[1, 2, 3] الجواب 3 (زيادة بس). و[1, 2, 2, 1] الجواب 2 لأن الزيادة والنقصان لازم صارمين.\n\nالفكرة: احسب لكل موضع طول السلسلة المتزايدة المنتهية عنده، وطول السلسلة المتناقصة اللي بتبدأ منه، وأطول جزء جبلي عند أي قمة = الاتنين - 1.",
+    "input_format": "السطر الأول فيه n. السطر التاني فيه n عدد صحيح.",
+    "output_format": "اطبع أطول طول.",
+    "constraints": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ القيم ≤ 10^9",
+      "الزيادة والنقصان صارمين",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "5\n1 3 5 4 2\n",
+        "output": "5\n"
+      },
+      {
+        "input": "3\n1 2 3\n",
+        "output": "3\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "5\n1 3 5 4 2\n",
+        "is_sample": true
+      },
+      {
+        "input": "3\n1 2 3\n",
+        "is_sample": true
+      },
+      {
+        "input": "4\n1 2 2 1\n"
+      },
+      {
+        "input": "1\n5\n"
+      },
+      {
+        "input": "6\n1 4 5 3 2 0\n"
+      },
+      {
+        "input": "4\n4 3 2 1\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "كل جزء جبلي ليه قمة."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "مصفوفتين: طول الزيادة لحد كل موضع، وطول النقصان من كل موضع."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "inc[i] وdec[i]، والجواب = أقصى (inc[i] + dec[i] - 1)."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nconst inc=new Array(n).fill(1), dec=new Array(n).fill(1);\nfor(let i=1;i<n;i++) if(a[i]>a[i-1]) inc[i]=inc[i-1]+1;\nfor(let i=n-2;i>=0;i--) if(a[i]>a[i+1]) dec[i]=dec[i+1]+1;\nlet best=1;\nfor(let i=0;i<n;i++) best=Math.max(best, inc[i]+dec[i]-1);\nconsole.log(best);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nlet best=1;\nfor(let i=0;i<n;i++){\n  for(let peak=i;peak<n;peak++){\n    let ok=true;\n    for(let j=i;j<peak;j++) if(!(a[j]<a[j+1])){ ok=false; break; }\n    if(!ok) break;\n    for(let end=peak;end<n;end++){\n      if(end>peak && !(a[end-1]>a[end])) break;\n      if(end-i+1>best) best=end-i+1;\n    }\n  }\n}\nconsole.log(best);"
+  },
+  {
+    "slug": "count-ways-to-split-array-equal-sum",
+    "code": "E",
+    "title": "عدد طرق تقسيم المصفوفة بمجموعين متساويين",
+    "title_en": "Split Array Equal Sum",
+    "topic": "Math",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح. المطلوب عدد المواضع اللي تقدر تقسم عندها المصفوفة لجزئين غير فاضيين بحيث مجموع الجزئين متساوي.\n\nمثال: [1, 1, 1, 1] مجموع الكل 4، فمحتاج مجموع 2 لكل جزء: التقسيم بعد العنصر التاني وبس → 1. و[1, 2, 3] → 1 (بعد 1+2=3). و[1, 2, 4] → 0.\n\nالمجموع الكلي لازم يكون زوجي، وبعدها تعدّ المواضع اللي مجموع البادئة عندها نص المجموع.",
+    "input_format": "السطر الأول فيه n. السطر التاني فيه n عدد صحيح.",
+    "output_format": "اطبع عدد المواضع.",
+    "constraints": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ القيم ≤ 10^9",
+      "الجزئين لازم يكونوا غير فاضيين",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "4\n1 1 1 1\n",
+        "output": "1\n"
+      },
+      {
+        "input": "3\n1 2 4\n",
+        "output": "0\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "4\n1 1 1 1\n",
+        "is_sample": true
+      },
+      {
+        "input": "3\n1 2 4\n",
+        "is_sample": true
+      },
+      {
+        "input": "3\n1 2 3\n"
+      },
+      {
+        "input": "1\n0\n"
+      },
+      {
+        "input": "2\n0 0\n"
+      },
+      {
+        "input": "5\n2 2 2 2 2\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "احسب مجموع الكل الأول."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "لو المجموع فردي مفيش حل."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "مر على البادئات (من غير آخر عنصر)، وعدّ المرات اللي البادئة = المجموع/2."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nlet total=0;\nfor(const x of a) total+=x;\nif(total%2!==0){ console.log(0); process.exit(0); }\nconst half=total/2;\nlet pre=0, count=0;\nfor(let i=0;i<n-1;i++){ pre+=a[i]; if(pre===half) count++; }\nconsole.log(count);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nlet count=0;\nfor(let i=1;i<n;i++){\n  let l=0, r=0;\n  for(let j=0;j<i;j++) l+=a[j];\n  for(let j=i;j<n;j++) r+=a[j];\n  if(l===r) count++;\n}\nconsole.log(count);"
+  },
+  {
+    "slug": "min-cost-to-cut-stick",
+    "code": "F",
+    "title": "أقل تكلفة لتقطيع عصا",
+    "title_en": "Minimum Cost to Cut a Stick",
+    "topic": "DP",
+    "difficulty": "Hard",
+    "statement_ar": "## المسألة\n\nعندك عصا طولها n، وعندك مواضع معينة لازم تقطع عندها. كل قطعة بتقطعها بتكلّف طولها وقت القطع، والمطلوب أقل تكلفة كلية لتقطيع كل المواضع المطلوبة.\n\nمثال: عصا طولها 7 والمواضع [1, 3, 4, 5]: لو قطعت عند 3 الأول (تكلفة 7)، وبعدها عند 1 (تكلفة 3)، وعند 5 (تكلفة 4)، وعند 4 (تكلفة 2) → المجموع 16.\n\nالفكرة: أضف 0 وn كحدود، وخلي dp[i][j] أقل تكلفة لتقطيع الجزء بين الموضعين i وj عند كل المواضع اللي بينهم.",
+    "input_format": "السطر الأول فيه n وعدد المواضع k. السطر التاني فيه k موضع.",
+    "output_format": "اطبع أقل تكلفة.",
+    "constraints": [
+      "1 ≤ n ≤ 10^6",
+      "1 ≤ k ≤ 50",
+      "0 < كل موضع < n والمواضع مختلفة",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 400,
+    "samples": [
+      {
+        "input": "7 4\n1 3 4 5\n",
+        "output": "16\n"
+      },
+      {
+        "input": "9 1\n5\n",
+        "output": "9\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "7 4\n1 3 4 5\n",
+        "is_sample": true
+      },
+      {
+        "input": "9 1\n5\n",
+        "is_sample": true
+      },
+      {
+        "input": "5 2\n1 3\n"
+      },
+      {
+        "input": "10 3\n2 4 7\n"
+      },
+      {
+        "input": "3 1\n1\n"
+      },
+      {
+        "input": "20 4\n5 10 15 18\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "القطع الأول بيقسّم العصا لقطعتين مستقلتين."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "dp على نطاق المواضع: أي قطعة بين موضعين."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "رتّب المواضع وأضف 0 وn، وdp[i][j] = (pos[j]-pos[i]) + أصغر dp[i][m]+dp[m][j] لكل m بينهم."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1];\nconst cuts=[0].concat(d.slice(2,2+k).sort((x,y)=>x-y)).concat([n]);\nconst m=cuts.length;\nconst dp=Array.from({length:m},()=>new Array(m).fill(0));\nfor(let len=2;len<m;len++){\n  for(let i=0;i+len<m;i++){\n    const j=i+len;\n    let best=Infinity;\n    for(let mid=i+1;mid<j;mid++) best=Math.min(best, dp[i][mid]+dp[mid][j]);\n    dp[i][j]=best===Infinity?0:best+(cuts[j]-cuts[i]);\n  }\n}\nconsole.log(dp[0][m-1]);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1];\nconst cuts=d.slice(2,2+k);\nfunction go(left, right, points){\n  if(points.length===0) return 0;\n  let best=Infinity;\n  for(let i=0;i<points.length;i++){\n    const p=points[i];\n    const rest=points.slice(0,i).concat(points.slice(i+1));\n    const cost=(right-left)+go(left,p,rest.filter((x)=>x<left+(p-left)))+go(p,right,rest.filter((x)=>x>p&&x<right));\n    if(cost<best) best=cost;\n  }\n  return best;\n}\nconsole.log(go(0,n,cuts));"
+  }
+]

@@ -1084,6 +1084,21 @@ button {
   font-family: var(--font-mono);
 }
 
+/* المحرر بيتحمّل بعد ما الصفحة تظهر (lazy). الحالة دي بتحجز نفس ارتفاع المحرر
+   عشان الصفحة ما تقفزش لما يوصل. */
+.editor-host--loading {
+  direction: rtl;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 330px;
+  color: var(--muted);
+  background: var(--editor-bg);
+  border-radius: var(--radius-md);
+  font-size: 13px;
+}
+
 .editor-host .cm-editor {
   background: var(--editor-bg) !important;
   font-size: 13px;

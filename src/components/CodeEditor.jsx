@@ -5,10 +5,13 @@ import { java } from '@codemirror/lang-java';
 import { oneDark } from '@codemirror/theme-one-dark';
 import { EditorView } from '@codemirror/view';
 
+import { languages as languageMeta } from '../lib/languages.js';
+
+// الامتدادات (حزم اللغات) بتتحمّل مع المحرر نفسه، مش مع أي صفحة بتستورد الأسماء.
 const languages = {
-  cpp: { label: 'C++17', ext: cpp() },
-  python: { label: 'Python 3', ext: python() },
-  java: { label: 'Java 17', ext: java() },
+  cpp: { ...languageMeta.cpp, ext: cpp() },
+  python: { ...languageMeta.python, ext: python() },
+  java: { ...languageMeta.java, ext: java() },
 };
 
 /**

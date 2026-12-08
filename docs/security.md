@@ -245,7 +245,7 @@ systemctl stop icpc-judge
 **إزاي تعيد التجربة:**
 
 ```bash
-cd server && npm test                      # 238 اختبار
+cd server && npm test                      # 244 اختبار
 cd supabase/tests && npm test              # 43 اختبار RLS
 cd supabase/tests && node poc-rls-escalation.mjs
 cd judge/poc && python3 poc-judge-forgery.py

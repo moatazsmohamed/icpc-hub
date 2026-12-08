@@ -121,7 +121,7 @@ icpc-hub/
 │   ├── src/similarity/      # كشف التشابه بين التسليمات
 │   ├── src/lib/             # النقاط · الترتيب · لوحة الفريق · المراجعة الساكنة
 │   ├── scripts/             # similarity-report · import-problem-bank · merge-problem-bank · pentest
-│   └── test/                # 217 اختبار
+│   └── test/                # 236 اختبار
 ├── judge/                   # خدمة التصحيح على الـ VPS: Dockerfile.cpp/python/java · runner.py · server.mjs · systemd
 ├── supabase/
 │   ├── migrations/          # 0001_schema · 0002_rls · 0003_submission_hints

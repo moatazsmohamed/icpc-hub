@@ -343,6 +343,12 @@ export default function Landing() {
             <li>
               <Link to="/login?mode=register">{t('إنشاء حساب')}</Link>
             </li>
+            <li>
+              <Link to="/terms">{t('شروط الاستخدام')}</Link>
+            </li>
+            <li>
+              <Link to="/privacy">{t('سياسة الخصوصية')}</Link>
+            </li>
           </ul>
 
           <p className="lp-footer__meta">

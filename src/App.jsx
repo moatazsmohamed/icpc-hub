@@ -16,6 +16,8 @@ import AdminDashboard from './pages/AdminDashboard';
 import AdminRoute from './components/AdminRoute';
 import ForgotPassword from './pages/ForgotPassword';
 import ResetPassword from './pages/ResetPassword';
+import Terms from './pages/Terms';
+import Privacy from './pages/Privacy';
 
 /**
  * رابط الاستعادة ممكن يرجع على أي مسار حسب Site URL في Supabase، والتوكنات
@@ -56,6 +58,8 @@ export default function App() {
       <Route path="/profile" element={<Profile />} />
       <Route path="/leaderboard" element={<Leaderboard />} />
       <Route path="/u/:handle" element={<PublicProfile />} />
+      <Route path="/terms" element={<Terms />} />
+      <Route path="/privacy" element={<Privacy />} />
       <Route path="/community" element={<Community />} />
       <Route path="/submissions" element={<Submissions />} />
       <Route

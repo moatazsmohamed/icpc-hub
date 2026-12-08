@@ -237,8 +237,10 @@ function penaltyFromCost(cost) {
 
 export function contestFromApi({ detail, board, feed, myTeamId }) {
   const contest = board?.contest ?? detail?.contest;
-  const columns = board?.columns ?? [];
   const apiProblems = detail?.problems ?? [];
+  // لوحة النتائج بترجع 401 لغير المسجلين، ومسائل المسابقة نفسها بترجع في
+  // التفاصيل — فالأعمدة بتتبني منها بدل ما الصفحة تقول "0 مسائل".
+  const columns = board?.columns?.length ? board.columns : apiProblems.map((p) => p.code);
 
   const rows = (board?.rows ?? []).map((row) => ({
     rank: row.rank,
@@ -287,6 +289,9 @@ export function contestFromApi({ detail, board, feed, myTeamId }) {
     durationMinutes: Math.round((end - start) / 60000),
     freezeAfterMinutes: Math.max(0, Math.round((end - start) / 60000) - (contest.freeze_minutes ?? 0)),
     frozen: Boolean(board?.frozen),
+    // الفلاجز دي بتفرّق بين "مفيش بيانات" و"مش مسجّل" في الحالة الفاضية.
+    boardAvailable: Boolean(board),
+    feedAvailable: Boolean(feed),
     teams: rows.length,
     problems: columns,
     problemList,

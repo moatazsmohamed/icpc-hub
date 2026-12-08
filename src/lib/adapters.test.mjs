@@ -180,6 +180,8 @@ test('contestFromApi بيبني صفوف اللوحة والتغذية من رد
   assert.equal(data.freezeAfterMinutes, 240);
   assert.equal(data.frozen, false);
   assert.equal(data.teams, 2);
+  assert.equal(data.boardAvailable, true, 'اللوحة موجودة = الحالة الفاضية تقول مفيش فرق مش سجّل الدخول');
+  assert.equal(data.feedAvailable, true);
 
   const [first, second] = data.rows;
   assert.equal(first.me, true);
@@ -278,4 +280,38 @@ test('teamFromApi بينقل الخط الزمني وإحصاء المواضيع
   assert.equal(data.members[0].timeline[0].attempts, 2);
   assert.equal(data.topicStats[0].mastery, 33);
   assert.equal(data.topicStats[0].membersUnder60, 2);
+});
+
+test('contestFromApi: زائر مش مسجل — المسائل بتيجي من تفاصيل المسابقة مش من اللوحة', () => {
+  const contest = {
+    id: 'c1',
+    slug: 'demo-round-3',
+    name: 'محاكاة القاهرة التجريبية #3',
+    start_time: '2026-12-07T18:00:00.000Z',
+    end_time: '2026-12-07T23:00:00.000Z',
+    freeze_minutes: 60,
+  };
+
+  // نفس اللي بيحصل مع زائر: /scoreboard و /feed بيرجعوا 401، فبتبقى null.
+  const data = contestFromApi({
+    detail: {
+      contest,
+      problems: [
+        { code: 'A', title: 'فاتورة الكهرباء' },
+        { code: 'B', title: 'جدول التدريبات' },
+      ],
+    },
+    board: null,
+    feed: null,
+    myTeamId: null,
+  });
+
+  assert.deepEqual(data.problems, ['A', 'B'], 'المسائل بتظهر حتى من غير لوحة نتائج');
+  assert.equal(data.problemList.length, 2);
+  assert.equal(data.problemList[1].title, 'جدول التدريبات');
+  assert.equal(data.problemList[0].solvedBy, 0);
+  assert.equal(data.teams, 0);
+  assert.equal(data.rows.length, 0);
+  assert.equal(data.boardAvailable, false);
+  assert.equal(data.feedAvailable, false);
 });

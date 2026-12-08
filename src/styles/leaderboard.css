@@ -238,7 +238,7 @@
     font-size: 13px;
   }
 
-  .board-handle {
+  .board-row .board-handle {
     display: none;
   }
 

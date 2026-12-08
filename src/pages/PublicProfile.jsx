@@ -53,7 +53,11 @@ export default function PublicProfile() {
         <div>
           <h1 className="profile-head__name">{user.name}</h1>
           <div className="profile-head__meta">
-            {user.handle && <span>@{user.handle}</span>}
+            {user.handle && (
+              <span className="board-handle" dir="ltr">
+                @{user.handle}
+              </span>
+            )}
             {user.university && (
               <>
                 <span>·</span>

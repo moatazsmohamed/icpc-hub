@@ -89,7 +89,11 @@ export default function Leaderboard() {
                   ) : (
                     row.name
                   )}
-                  {row.handle && <span className="board-handle">@{row.handle}</span>}
+                  {row.handle && (
+                    <span className="board-handle" dir="ltr">
+                      @{row.handle}
+                    </span>
+                  )}
                 </span>
                 <span role="cell" className="board-score">
                   <IconStar width={14} height={14} /> {row.score}

@@ -1,0 +1,421 @@
+[
+  {
+    "slug": "can-place-flowers",
+    "code": "A",
+    "title": "هل ينفع تزرع n وردة",
+    "title_en": "Can Place Flowers",
+    "topic": "Greedy",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك حوض ورد على شكل مصفوفة فيها 0 (فاضي) و1 (فيه وردة). مينفعش تزرع وردتين جنب بعض. عندك n وردة عايز تزرعهم. اطبع YES لو ممكن وNO لو مستحيل.\n\nمثال: [1, 0, 0, 0, 1] وn = 1 → YES (تزرع في الموضع اللي في النص). ونفس الحوض بـ n = 2 → NO، لأن الموضعين الفاضيين اللي في النص جنب بعض. ومثال [1, 0, 0, 0, 0, 1] وn = 2 → YES.\n\nالفكرة: امشي على الحوض، وكل موضع فاضي وجيرانه فاضيين زارع فيه وكمّل.",
+    "input_format": "السطر الأول فيه طول الحوض n. السطر التاني فيه عناصر الحوض. السطر التالت فيه عدد الوردات المطلوب.",
+    "output_format": "اطبع YES أو NO.",
+    "constraints": [
+      "1 ≤ طول الحوض ≤ 20000",
+      "0 ≤ عدد الوردات المطلوب ≤ طول الحوض",
+      "الحوض فيه 0 و1 بس",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "5\n1 0 0 0 1\n1\n",
+        "output": "YES\n"
+      },
+      {
+        "input": "5\n1 0 0 0 1\n2\n",
+        "output": "NO\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "5\n1 0 0 0 1\n1\n",
+        "is_sample": true
+      },
+      {
+        "input": "5\n1 0 0 0 1\n2\n",
+        "is_sample": true
+      },
+      {
+        "input": "6\n1 0 0 0 0 1\n2\n"
+      },
+      {
+        "input": "1\n0\n1\n"
+      },
+      {
+        "input": "1\n0\n2\n"
+      },
+      {
+        "input": "3\n0 0 0\n2\n"
+      },
+      {
+        "input": "4\n0 0 0 0\n2\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "الموضع ينفع للزرع لو هو وجيرانه فاضيين."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "امشي على الحوض من الشمال، وكل مرة تزرع اعتبر الموضع مشغول."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "لو bed[i] = 0 وجيرانه (لو موجودين) أصفار، ازرع وزوّد العدّاد، وفي الآخر قارن بـ n."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst len=Number(lines[0].trim());\nconst bed=lines[1].trim().split(/\\s+/).map(Number);\nlet need=Number(lines[2].trim());\nlet planted=0;\nfor(let i=0;i<len;i++){\n  if(bed[i]!==0) continue;\n  const leftOk = i===0 || bed[i-1]===0;\n  const rightOk = i===len-1 || bed[i+1]===0;\n  if(leftOk&&rightOk){ bed[i]=1; planted++; if(planted>=need) break; }\n}\nconsole.log(planted>=need?'YES':'NO');",
+    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst len=Number(lines[0].trim());\nconst bed=lines[1].trim().split(/\\s+/).map(Number);\nconst need=Number(lines[2].trim());\nlet best=0;\nconst go=(i,placed)=>{\n  if(i>=len){ if(placed>best) best=placed; return; }\n  go(i+1,placed);\n  if(bed[i]===0 && (i===0||bed[i-1]===0) && (i===len-1||bed[i+1]===0)){\n    bed[i]=1; go(i+1,placed+1); bed[i]=0;\n  }\n};\ngo(0,0);\nconsole.log(best>=need?'YES':'NO');"
+  },
+  {
+    "slug": "is-subsequence-check",
+    "code": "B",
+    "title": "هل النص تتابع من التاني",
+    "title_en": "Is Subsequence",
+    "topic": "Strings",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك نصين s وt. عايز تعرف لو s تتابع من t، يعني تقدر تلاقي حروف s كلها في t بنفس الترتيب من غير ما تغيّر ترتيب أي حرف، بس مش لازم يكونوا ورا بعض. اطبع YES لو s تتابع من t وNO غير كده.\n\nمثال: s = \"abc\" وt = \"ahbgdc\" → YES (a في الأول، وبعده b، وبعده c). ومثال s = \"axc\" وt = \"ahbgdc\" → NO لأن مفيش x. ومثال s = \"\" وt = \"abc\" → YES لأن النص الفاضي تتابع من أي نص.\n\nالفكرة: مؤشرين، واحد على s وواحد على t، وكل ما تلاقي حرف من s في t قدّم مؤشر s.",
+    "input_format": "السطر الأول فيه s. السطر التاني فيه t.",
+    "output_format": "اطبع YES أو NO.",
+    "constraints": [
+      "0 ≤ طول s ≤ 100000",
+      "0 ≤ طول t ≤ 100000",
+      "حروف إنجليزية صغيرة",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "abc\nahbgdc\n",
+        "output": "YES\n"
+      },
+      {
+        "input": "axc\nahbgdc\n",
+        "output": "NO\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "abc\nahbgdc\n",
+        "is_sample": true
+      },
+      {
+        "input": "axc\nahbgdc\n",
+        "is_sample": true
+      },
+      {
+        "input": "\nabc\n"
+      },
+      {
+        "input": "abc\nabc\n"
+      },
+      {
+        "input": "abc\nacb\n"
+      },
+      {
+        "input": "aa\naaa\n"
+      },
+      {
+        "input": "ab\nba\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "الترتيب مهم، لكن المسافات بين الحروف مش مهمة."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "مؤشر على s ومؤشر على t، وقدمهم مع بعض."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "امشي على t، ولو الحرف يساوي s[i] زوّد i، وفي الآخر اطبع YES لو i خلص s."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').replace(/\\n$/,'').split('\\n');\nconst s=(lines[0]||'').trim();\nconst t=(lines[1]||'').trim();\nlet i=0;\nfor(let j=0;j<t.length && i<s.length;j++) if(t[j]===s[i]) i++;\nconsole.log(i===s.length?'YES':'NO');",
+    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').replace(/\\n$/,'').split('\\n');\nconst s=(lines[0]||'').trim();\nconst t=(lines[1]||'').trim();\nconst memo=new Map();\nconst go=(i,j)=>{\n  if(i===s.length) return true;\n  if(j===t.length) return false;\n  const key=i+','+j;\n  if(memo.has(key)) return memo.get(key);\n  let res=go(i,j+1);\n  if(!res && s[i]===t[j]) res=go(i+1,j+1);\n  memo.set(key,res);\n  return res;\n};\nconsole.log(go(0,0)?'YES':'NO');"
+  },
+  {
+    "slug": "search-in-2d-matrix",
+    "code": "C",
+    "title": "البحث في مصفوفة مرتبة",
+    "title_en": "Search a 2D Matrix",
+    "topic": "Binary Search",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة r صف وc عمود، كل صف مرتب تصاعديًا، وأول عنصر في كل صف أكبر من آخر عنصر في الصف اللي قبله. يعني لو قرأت المصفوفة كلها صف ورا صف هتلاقيها مرتبة تصاعديًا. عندك عدد target، عايز تعرف لو موجود في المصفوفة. اطبع YES أو NO.\n\nمثال: [[1,3,5,7],[10,11,16,20],[23,30,34,60]] وtarget = 3 → YES. ونفس المصفوفة وtarget = 13 → NO.\n\nالفكرة: حول البحث لبحث ثنائي على المصفوفة كلها كأنها مصفوفة واحدة طويلة، والموضع mid بيتحول لصف وعمود.",
+    "input_format": "السطر الأول فيه r وc. بعدها r سطر، كل سطر فيه c عدد. بعدهم سطر فيه target.",
+    "output_format": "اطبع YES أو NO.",
+    "constraints": [
+      "1 ≤ r, c ≤ 1000",
+      "-10^9 ≤ القيم ≤ 10^9",
+      "المصفوفة مرتبة كما هو موضح",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "3 4\n1 3 5 7\n10 11 16 20\n23 30 34 60\n3\n",
+        "output": "YES\n"
+      },
+      {
+        "input": "3 4\n1 3 5 7\n10 11 16 20\n23 30 34 60\n13\n",
+        "output": "NO\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "3 4\n1 3 5 7\n10 11 16 20\n23 30 34 60\n3\n",
+        "is_sample": true
+      },
+      {
+        "input": "3 4\n1 3 5 7\n10 11 16 20\n23 30 34 60\n13\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 1\n5\n5\n"
+      },
+      {
+        "input": "1 1\n5\n4\n"
+      },
+      {
+        "input": "2 2\n1 2\n3 4\n4\n"
+      },
+      {
+        "input": "2 3\n1 5 9\n10 11 12\n1\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "المصفوفة كلها مرتبة لو قريتها بالترتيب ده."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "استخدم بحث ثنائي على n×m عنصر، وحوّل الموضع لصف وعمود."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "row = mid / c وcol = mid % c، وكمّل البحث الثنائي عادي."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst r=d[p++], c=d[p++];\nconst g=[];\nfor(let i=0;i<r;i++){ g.push(d.slice(p,p+c)); p+=c; }\nconst target=d[p++];\nlet lo=0, hi=r*c-1, found=false;\nwhile(lo<=hi){\n  const mid=Math.floor((lo+hi)/2);\n  const v=g[Math.floor(mid/c)][mid%c];\n  if(v===target){ found=true; break; }\n  if(v<target) lo=mid+1; else hi=mid-1;\n}\nconsole.log(found?'YES':'NO');",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst r=d[p++], c=d[p++];\nconst g=[];\nfor(let i=0;i<r;i++){ g.push(d.slice(p,p+c)); p+=c; }\nconst target=d[p++];\nlet found=false;\nfor(let i=0;i<r;i++) for(let j=0;j<c;j++) if(g[i][j]===target) found=true;\nconsole.log(found?'YES':'NO');"
+  },
+  {
+    "slug": "h-index",
+    "code": "D",
+    "title": "مؤشر h للاقتباسات",
+    "title_en": "H-Index",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك عالم وبحث، ولكل بحث عدد الاقتباسات. مؤشر h معناه إن فيه h بحث كل واحد منهم اتقتبس h مرة على الأقل، والباقي مش أكتر من h مرة. المطلوب أكبر h ممكن.\n\nمثال: [3, 0, 6, 1, 5] → مؤشر h = 3، لأن فيه 3 أبحاث عندهم 3 اقتباسات أو أكتر (6 و5 و3)، والباقي 1 و0. ومثال [1, 2, 3] → 2. ومثال [0] → 0.\n\nالفكرة: رتب الاقتباسات تنازليًا، وأول موضع i فيه citations[i] أصغر من i+1 هو الجواب i.",
+    "input_format": "السطر الأول فيه n. السطر التاني فيه n عدد اقتباسات.",
+    "output_format": "اطبع مؤشر h.",
+    "constraints": [
+      "1 ≤ n ≤ 100000",
+      "0 ≤ عدد الاقتباسات ≤ 10^6",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "5\n3 0 6 1 5\n",
+        "output": "3\n"
+      },
+      {
+        "input": "3\n1 2 3\n",
+        "output": "2\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "5\n3 0 6 1 5\n",
+        "is_sample": true
+      },
+      {
+        "input": "3\n1 2 3\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n0\n"
+      },
+      {
+        "input": "1\n100\n"
+      },
+      {
+        "input": "4\n0 0 0 0\n"
+      },
+      {
+        "input": "4\n10 10 10 10\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "محتاج أكتر عدد أبحاث كل واحد منهم اتقتبس على الأقل بنفس العدد."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "رتب الاقتباسات من الكبير للصغير وامشي بالترتيب."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "لو citations[i] >= i+1 كمّل، وأول مرة الشرط يفشل الجواب i."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n).sort((x,y)=>y-x);\nlet h=0;\nfor(let i=0;i<n;i++){\n  if(a[i]>=i+1) h=i+1;\n  else break;\n}\nconsole.log(h);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nlet best=0;\nfor(let h=0;h<=n;h++){\n  let c=0;\n  for(const x of a) if(x>=h) c++;\n  if(c>=h && h>best) best=h;\n}\nconsole.log(best);"
+  },
+  {
+    "slug": "longest-arithmetic-subsequence",
+    "code": "E",
+    "title": "أطول تتابع حسابي",
+    "title_en": "Longest Arithmetic Subsequence",
+    "topic": "DP",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة أعداد صحيحة. التتابع الحسابي هو تتابع (مش لازم متصل) الفرق بين أي عنصرين ورا بعض فيه ثابت. المطلوب طول أطول تتابع حسابي.\n\nمثال: [3, 6, 9, 12] → التتابع كله فرقه 3 → 4. ومثال [9, 4, 7, 2, 10] → أطول واحد طوله 3 (مثل 4 و7 و10). ومثال [20, 1, 15, 3, 10, 5, 8] → 4.\n\nالفكرة: dp[i][diff] = طول أطول تتابع حسابي بينتهي عند i وفرقه diff، وكل عنصر بيبص على اللي قبله.",
+    "input_format": "السطر الأول فيه n. السطر التاني فيه n عدد.",
+    "output_format": "اطبع طول أطول تتابع حسابي.",
+    "constraints": [
+      "1 ≤ n ≤ 10",
+      "-1000 ≤ القيم ≤ 1000",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "4\n3 6 9 12\n",
+        "output": "4\n"
+      },
+      {
+        "input": "5\n9 4 7 2 10\n",
+        "output": "3\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "4\n3 6 9 12\n",
+        "is_sample": true
+      },
+      {
+        "input": "5\n9 4 7 2 10\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n5\n"
+      },
+      {
+        "input": "2\n1 2\n"
+      },
+      {
+        "input": "3\n1 2 4\n"
+      },
+      {
+        "input": "7\n20 1 15 3 10 5 8\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "الفرق الثابت هو المفتاح، فخزّن الطول لكل فرق."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "لكل زوج (j, i) بحيث j < i، الفرق = a[i] - a[j]."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "dp[i][diff] = dp[j][diff] + 1، والجواب أكبر قيمة في الجدول (وأقل حاجة 1)."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nif(n<=1){ console.log(n); process.exit(0); }\nconst dp=Array.from({length:n},()=>new Map());\nlet best=1;\nfor(let i=0;i<n;i++){\n  for(let j=0;j<i;j++){\n    const diff=a[i]-a[j];\n    const prev=dp[j].get(diff)||1;\n    const val=prev+1;\n    if(val>(dp[i].get(diff)||0)) dp[i].set(diff,val);\n    if(val>best) best=val;\n  }\n}\nconsole.log(best);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nlet best=1;\nfor(let mask=1;mask<(1<<n);mask++){\n  const idx=[];\n  for(let i=0;i<n;i++) if(mask&(1<<i)) idx.push(i);\n  if(idx.length<=best) continue;\n  let ok=true;\n  if(idx.length>=3){\n    const diff=a[idx[1]]-a[idx[0]];\n    for(let t=2;t<idx.length;t++) if(a[idx[t]]-a[idx[t-1]]!==diff){ ok=false; break; }\n  }\n  if(ok) best=idx.length;\n}\nconsole.log(best);"
+  },
+  {
+    "slug": "chinese-remainder-solve",
+    "code": "F",
+    "title": "حل نظام تطابقات صيني",
+    "title_en": "Chinese Remainder Theorem",
+    "topic": "Number Theory",
+    "difficulty": "Hard",
+    "statement_ar": "## المسألة\n\nعندك نظام من n معادلة تطابق:\n\nx ≡ a[i] (mod m[i])\n\nبحيث كل m[i] أولية فيما بينها (أي اتنين منهم gcd بتاعهم 1). عايز أصغر عدد صحيح غير سالب x بيحقق كل المعادلات.\n\nمثال: x ≡ 2 (mod 3)، x ≡ 3 (mod 5)، x ≡ 2 (mod 7) → الجواب 23 (لأن 23 % 3 = 2، و23 % 5 = 3، و23 % 7 = 2). ومثال: x ≡ 1 (mod 2)، x ≡ 2 (mod 3) → 5.\n\nالفكرة: نظرية الباقي الصينية بتبني الحل تدريجيًا بدمج معادلتين في واحدة.",
+    "input_format": "السطر الأول فيه n. بعدها n سطر، كل سطر فيه a وm.",
+    "output_format": "اطبع أصغر x غير سالب.",
+    "constraints": [
+      "1 ≤ n ≤ 3",
+      "2 ≤ m[i] ≤ 100",
+      "0 ≤ a[i] < m[i]",
+      "كل m[i] أولية فيما بينها",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 400,
+    "samples": [
+      {
+        "input": "3\n2 3\n3 5\n2 7\n",
+        "output": "23\n"
+      },
+      {
+        "input": "2\n1 2\n2 3\n",
+        "output": "5\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "3\n2 3\n3 5\n2 7\n",
+        "is_sample": true
+      },
+      {
+        "input": "2\n1 2\n2 3\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n0 5\n"
+      },
+      {
+        "input": "1\n4 9\n"
+      },
+      {
+        "input": "2\n0 2\n0 3\n"
+      },
+      {
+        "input": "3\n1 4\n2 9\n3 25\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "ابدأ بمعادلة واحدة، وضيف معادلة كل مرة."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "لو x ≡ a (mod m) وx ≡ b (mod n) فالحل المشترك بيتكرر كل m×n."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "جرّب x من a بخطوات m لحد ما يتحقق الشرط الجديد، وحدّث m لـ m×n."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nlet x=0, mod=1;\nlet p=1;\nfor(let i=0;i<n;i++){\n  const a=d[p++], m=d[p++];\n  while(x%m!==a%m) x+=mod;\n  mod*=m;\n}\nconsole.log(x);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst eq=[];\nlet p=1, M=1;\nfor(let i=0;i<n;i++){ const a=d[p++], m=d[p++]; eq.push([a,m]); M*=m; }\nlet ans=0;\nfor(let x=0;x<M;x++){\n  let ok=true;\n  for(const [a,m] of eq) if(x%m!==a%m){ ok=false; break; }\n  if(ok){ ans=x; break; }\n}\nconsole.log(ans);"
+  }
+]

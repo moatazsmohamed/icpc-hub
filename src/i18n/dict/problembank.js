@@ -33,6 +33,8 @@ export default {
   'الـ API مش متاح والبيانات التجريبية فاضية.': 'The API is unavailable and the sample data is empty.',
   'استورد بنك المسائل بالأمر: npm run import:problems': 'Import the problem bank with: npm run import:problems',
   'حاول تاني': 'Try again',
+  'معرفناش نحمّل المسائل من الـ API. اتأكد من الاتصال وجرّب تاني.':
+    'We could not load the problems from the API. Check your connection and try again.',
   'مفيش مسائل مطابقة للفلتر ده. جرّب تشيل فلتر أو تغيّر كلمة البحث.':
     'No problems match this filter. Try removing a filter or changing the search.',
   'بتشوف': 'Showing',

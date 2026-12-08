@@ -15,6 +15,7 @@ import { useT } from '../i18n/index.js';
 export default function ProblemDiscussion({ problemId }) {
   const t = useT();
   const user = getSession()?.user ?? null;
+  const userId = user?.id ?? null;
   const role = user?.role ?? null;
 
   const [threads, setThreads] = useState([]);
@@ -29,6 +30,11 @@ export default function ProblemDiscussion({ problemId }) {
 
   const load = useCallback(async () => {
     if (!problemId) return;
+    // من غير تسجيل دخول مفيش طلب خالص: السيرفر بيرجّع 401 والملاحظة تحت كفاية.
+    if (!userId) {
+      setLoading(false);
+      return;
+    }
     setLoading(true);
     setError(null);
     try {
@@ -40,7 +46,7 @@ export default function ProblemDiscussion({ problemId }) {
     } finally {
       setLoading(false);
     }
-  }, [problemId]);
+  }, [problemId, userId]);
 
   useEffect(() => {
     load();
@@ -278,8 +284,8 @@ export default function ProblemDiscussion({ problemId }) {
         </div>
       )}
 
-      {loading && <p className="cd-empty">{t('بيحمّل…')}</p>}
-      {!loading && !threads.length && !error && <p className="cd-empty">{t('مفيش أسئلة لسه.')}</p>}
+      {loading && user && <p className="cd-empty">{t('بيحمّل…')}</p>}
+      {user && !loading && !threads.length && !error && <p className="cd-empty">{t('مفيش أسئلة لسه.')}</p>}
 
       <div className="cd-threads">
         {threads.map((thread) => (

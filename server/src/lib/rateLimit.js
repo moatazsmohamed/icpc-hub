@@ -123,6 +123,30 @@ export const refreshLimiter = rateLimit({
   handler: handlerFactory('refresh'),
 });
 
+/** حد المراجعات: 20 مراجعة في الساعة لكل مستخدم — ضد سبام الكتابة على حلول الزملاء. */
+export const reviewLimiter = rateLimit({
+  ...shared,
+  windowMs: 60 * 60 * 1000,
+  limit: 20,
+  store: storeFor('reviews'),
+  keyGenerator: (req) => (req.user ? `u:${req.user.id}` : `ip:${clientIp(req)}`),
+  handler: handlerFactory('reviews'),
+});
+
+/**
+ * حد عمليات الفرق (إنشاء فريق / انضمام / خروج): 15 في الساعة لكل مستخدم.
+ * من غير حد، حد يقدر يلف على فرق ويحاول ينضم/يخرج بلا سقف، وكل محاولة
+ * بتكتب في قاعدة البيانات.
+ */
+export const teamActionLimiter = rateLimit({
+  ...shared,
+  windowMs: 60 * 60 * 1000,
+  limit: 15,
+  store: storeFor('team-actions'),
+  keyGenerator: (req) => (req.user ? `u:${req.user.id}` : `ip:${clientIp(req)}`),
+  handler: handlerFactory('team-actions'),
+});
+
 /**
  * حد عام لكل الـ API — ضد الغرق (DoS) البسيط.
  * بيتركّب قبل optionalAuth في app.js، فـ req.user لسه مش متحدد هنا:

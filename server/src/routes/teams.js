@@ -13,6 +13,7 @@ import { Router } from 'express';
 import { supabaseAdmin } from '../lib/supabase.js';
 import { createTeamSchema, joinTeamSchema, parse } from '../lib/validate.js';
 import { forbidden, notFound, conflict } from '../lib/errors.js';
+import { teamActionLimiter } from '../lib/rateLimit.js';
 import { requireAuth, requireRole, isAdmin } from '../lib/auth.js';
 import { log } from '../lib/logger.js';
 import { buildTeamDashboard } from '../lib/teamStats.js';
@@ -170,7 +171,7 @@ teamsRouter.get('/:id', requireAuth, async (req, res, next) => {
  * قرار منتج: مدرب واحد = فريق واحد. الفريق التاني بيرجع 409 بدل ما
  * لوحة المدرب تبقى غامضة (بترجع أول فريق بس).
  */
-teamsRouter.post('/', requireAuth, requireRole('coach', 'admin'), async (req, res, next) => {
+teamsRouter.post('/', requireAuth, requireRole('coach', 'admin'), teamActionLimiter, async (req, res, next) => {
   try {
     const body = parse(createTeamSchema, req.body);
 
@@ -200,7 +201,7 @@ teamsRouter.post('/', requireAuth, requireRole('coach', 'admin'), async (req, re
   }
 });
 
-teamsRouter.post('/leave', requireAuth, async (req, res, next) => {
+teamsRouter.post('/leave', requireAuth, teamActionLimiter, async (req, res, next) => {
   try {
     const { data, error } = await supabaseAdmin
       .from('team_members')
@@ -217,7 +218,7 @@ teamsRouter.post('/leave', requireAuth, async (req, res, next) => {
   }
 });
 
-teamsRouter.post('/join', requireAuth, async (req, res, next) => {
+teamsRouter.post('/join', requireAuth, teamActionLimiter, async (req, res, next) => {
   try {
     const { invite_code } = parse(joinTeamSchema, req.body);
 

@@ -10,6 +10,7 @@ import { globalLimiter } from './lib/rateLimit.js';
 import { errorHandler, notFoundHandler } from './lib/errors.js';
 import { optionalAuth } from './lib/auth.js';
 import { clientIp } from './lib/sanitize.js';
+import { markNoStore, noStoreForUsers } from './lib/cache.js';
 import { authRouter } from './routes/auth.js';
 import { problemsRouter } from './routes/problems.js';
 import { submissionsRouter } from './routes/submissions.js';
@@ -144,6 +145,15 @@ export function createApp() {
   // هوية اختيارية: لو فيه توكن بنعرفه (عشان الـ log والـ solved flags)،
   // ولو مفيش بنكمل كزائر. المسارات اللي بتحتاج دخول بتستخدم requireAuth.
   app.use(optionalAuth);
+
+  // ردود المستخدمين المسجّلين مايتخزنوش في أي كاش (شوف lib/cache.js).
+  app.use(noStoreForUsers);
+
+  // كل مسارات المصادقة (فيها توكنات وجلسات) no-store دايمًا، حتى للزائر.
+  app.use('/api/auth', (_req, res, next) => {
+    markNoStore(res);
+    next();
+  });
 
   // ---------------------------------------------------------------------------
   // 7) المسارات

@@ -69,75 +69,77 @@
     "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet k=0;\nconst n=d[k++], q=d[k++];\nconst a=d.slice(k,k+n); k+=n;\nconst out=[];\nfor(let i=0;i<q;i++){\n  const x=d[k++];\n  let pos=-1;\n  for(let j=0;j<n;j++) if(a[j]===x){ pos=j+1; break; }\n  out.push(pos);\n}\nconsole.log(out.join('\\n'));"
   },
   {
-    "slug": "gcd-and-lcm",
+    "slug": "count-divisors-of-number",
     "code": "B",
-    "title": "القاسم المشترك والمضاعف المشترك",
-    "title_en": "GCD and LCM",
+    "title": "عدد قواسم العدد",
+    "title_en": "Count Divisors of a Number",
     "topic": "Number Theory",
     "difficulty": "Easy",
-    "statement_ar": "## المسألة\n\nعندك عددين صحيحين موجبين a وb، والمطلوب تطبع القاسم المشترك الأكبر (GCD) والمضاعف المشترك الأصغر (LCM) بينهم.\n\nمثال: a = 12 وb = 18، القاسم المشترك الأكبر 6، والمضاعف المشترك الأصغر 36.\n\nطريقة القسمة المتكررة على كل الأعداد الصغيرة بتشتغل، بس فيه طريقة أسرع بكتير: خوارزمية إقليدس، اللي بتستبدل العددين بباقي قسمة الكبير على الصغير لحد ما الباقي يبقى صفر. وبعد ما تلاقي القاسم، المضاعف المشترك = a × b ÷ القاسم.",
-    "input_format": "سطر واحد فيه a و b.",
-    "output_format": "اطبع عددين في سطر واحد: القاسم المشترك الأكبر ثم المضاعف المشترك الأصغر.",
+    "statement_ar": "## المسألة\n\nعندك عدد صحيح موجب n، والمطلوب عدد القواسم الموجبة بتاعته: كل الأعداد الصحيحة الموجبة اللي بتقسم n من غير باقي.\n\nمثال: قواسم 12 هي 1 و2 و3 و4 و6 و12، فالجواب 6. وقواسم 7 هي 1 و7، فالجواب 2. والعدد 1 قاسمه واحد بس.\n\nالمرور على كل الأعداد من 1 لـ n بيمشي مع الأعداد الصغيرة، بس n هنا ممكن تكون كبيرة جدًا. فكّر إن القواسم بتيجي أزواج: لو d قاسم، فـ n/d قاسم كمان، وواحد منهم دايمًا أصغر من أو يساوي الجذر التربيعي.",
+    "input_format": "سطر واحد فيه العدد الصحيح n.",
+    "output_format": "اطبع عدد صحيح واحد: عدد القواسم الموجبة لـ n.",
     "constraints": [
-      "1 ≤ a, b ≤ 10^9",
-      "الجواب ممكن يكون كبير، فاطبعه كعدد صحيح عادي",
+      "1 ≤ n ≤ 10^12",
       "الزمن المتاح: 1 ثانية"
     ],
     "points": 100,
     "samples": [
       {
-        "input": "12 18\n",
-        "output": "6 36\n"
+        "input": "12\n",
+        "output": "6\n"
       },
       {
-        "input": "7 7\n",
-        "output": "7 7\n"
+        "input": "7\n",
+        "output": "2\n"
       }
     ],
     "tests": [
       {
-        "input": "12 18\n",
+        "input": "12\n",
         "is_sample": true
       },
       {
-        "input": "7 7\n",
+        "input": "7\n",
         "is_sample": true
       },
       {
-        "input": "1 1\n"
+        "input": "1\n"
       },
       {
-        "input": "1 1000000000\n"
+        "input": "2\n"
       },
       {
-        "input": "999999937 999999937\n"
+        "input": "36\n"
       },
       {
-        "input": "123456 7890\n"
+        "input": "97\n"
       },
       {
-        "input": "1000000000 999999999\n"
+        "input": "1000000\n"
+      },
+      {
+        "input": "999983\n"
       }
     ],
     "hints": [
       {
         "level": 0,
         "title": "توجيه عام",
-        "text": "التجريب على كل الأعداد الصغيرة بطيء مع الأعداد الكبيرة."
+        "text": "المرور لحد n نفسه بطيء جدًا لما n تبقى كبيرة."
       },
       {
         "level": 10,
         "title": "أقرب للحل",
-        "text": "gcd(a, b) = gcd(b, a mod b)، وده اللي بيخلي الحل سريع."
+        "text": "كل قاسم d ليه شريك n/d، وواحد منهم مش هيكبر على جذر n."
       },
       {
         "level": 20,
         "title": "الحل",
-        "text": "طبّق إقليدس لحد ما b تبقى صفر، والقاسم هو a، وبعدها lcm = a*b/gcd (احسبها بـ BigInt عشان الأرقام الكبيرة)."
+        "text": "امشي من 1 لحد جذر n: لو d قاسم زوّد 2، ولو d×d = n زوّد 1 بس."
       }
     ],
-    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst A=BigInt(d[0]), B=BigInt(d[1]);\nconst gcd=(x,y)=>{ while(y>0n){ const t=x%y; x=y; y=t; } return x; };\nconst g=gcd(A,B);\nconst l=(A/g)*B;\nconsole.log(String(g)+' '+String(l));",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst A=BigInt(d[0]), B=BigInt(d[1]);\nlet g=1n;\nfor(let i=1n;i*i<=A && i*i<=B;i++){\n  if(A%i===0n && B%i===0n) g=i;\n}\n// نجرّب كمان الأزواج المكمّلة\nfor(let i=1n;i*i<=A && i*i<=B;i++){\n  if(A%i===0n && B%i===0n){ const other=A/i; if(B%other===0n && other>g) g=other; }\n}\nlet l=A/g*B;\nconsole.log(String(g)+' '+String(l));"
+    "solution": "const fs=require('fs');\nconst n=BigInt(fs.readFileSync(0,'utf8').trim());\nlet count=0;\nfor(let d=1n; d*d<=n; d++){\n  if(n%d===0n){ count += (d*d===n) ? 1 : 2; }\n}\nconsole.log(count);",
+    "brute": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nlet count=0;\nfor(let d=1; d<=n; d++) if(n%d===0) count++;\nconsole.log(count);"
   },
   {
     "slug": "grid-min-path-sum",

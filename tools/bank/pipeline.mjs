@@ -117,6 +117,30 @@ if (!apply) {
   console.log('dry run: مفيش أي حاجة اتكتبت في الداتابيز (استخدم --apply).');
   process.exit(0);
 }
+// حماية: لو الـ slug موجود بالفعل في البنك، الإدخال هيفشل على مفتاح الاختبارات
+// (on conflict do nothing بيخلي الصف القديم، والتستات بتتصادم). بنفحص قبل أي كتابة.
+const connForCheck = process.env.BANK_PG_CONN;
+if (apply && connForCheck && accepted.length) {
+  const slugList = accepted.map((p) => `'${p.slug}'`).join(',');
+  let existing = '';
+  try {
+    existing = execFileSync(
+      'psql',
+      [connForCheck, '-Atc', `select slug from problems where slug in (${slugList})`],
+      { encoding: 'utf8' },
+    ).trim();
+  } catch (err) {
+    console.error('مش قادر أتأكد من الـ slugs الموجودة:', String(err.message).slice(0, 200));
+    process.exit(1);
+  }
+  if (existing) {
+    const taken = existing.split('\n').filter(Boolean);
+    console.error(`إدخال متوقف: الـ slugs دي موجودة بالفعل في البنك — ${taken.join(', ')}`);
+    console.error('غيّر الـ slug أو استخدم slug جديد للمسألة، وبعدها أعد التشغيل.');
+    process.exit(1);
+  }
+}
+
 if (!accepted.length) {
   console.log('مفيش مسائل مقبولة، مفيش إدخال.');
   process.exit(0);

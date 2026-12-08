@@ -1,0 +1,412 @@
+[
+  {
+    "slug": "is-ugly-number",
+    "code": "A",
+    "title": "هل العدد قبيح؟",
+    "title_en": "Ugly Number",
+    "topic": "Math",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nالعدد القبيح هو عدد صحيح موجب كل عوامله الأولية محصورة في 2 و3 و5. عندك عدد n والمطلوب تقول هل هو قبيح ولا لأ.\n\nمثال: 6 → YES (2×3). و8 → YES (2×2×2). و14 → NO (فيه عامل 7). و1 → YES (مفيش عوامل، فبيتحسب قبيح).\n\nالطريقة: اقسم على 2 و3 و5 لحد ما متقدرش، ولو الناتج النهائي 1 يبقى العدد قبيح.",
+    "input_format": "سطر واحد فيه العدد n.",
+    "output_format": "اطبع YES أو NO.",
+    "constraints": [
+      "1 ≤ n ≤ 10^18",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "6\n",
+        "output": "YES\n"
+      },
+      {
+        "input": "14\n",
+        "output": "NO\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "6\n",
+        "is_sample": true
+      },
+      {
+        "input": "14\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n"
+      },
+      {
+        "input": "8\n"
+      },
+      {
+        "input": "30\n"
+      },
+      {
+        "input": "1000000000000000000\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "العوامل المسموحة 2 و3 و5 بس."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "اقسم على كل واحد منهم طالما يقبل القسمة."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "بعد القسمة الكاملة، لو الناتج 1 اطبع YES وإلا NO (استخدم BigInt)."
+      }
+    ],
+    "solution": "const fs=require('fs');\nlet n=BigInt(fs.readFileSync(0,'utf8').trim());\nfor(const p of [2n,3n,5n]) while(n%p===0n) n/=p;\nconsole.log(n===1n?'YES':'NO');",
+    "brute": "const fs=require('fs');\nlet n=Number(fs.readFileSync(0,'utf8').trim());\nwhile(n%2===0) n/=2;\nwhile(n%3===0) n/=3;\nwhile(n%5===0) n/=5;\nconsole.log(n===1?'YES':'NO');"
+  },
+  {
+    "slug": "count-vowels-in-range",
+    "code": "B",
+    "title": "عدد الحروف المتحركة في نطاق",
+    "title_en": "Vowel Count in Ranges",
+    "topic": "Strings",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك نص مكوّن من حروف إنجليزية صغيرة، وعندك q استعلام. كل استعلام بيديك l وr والمطلوب عدد الحروف المتحركة (a, e, i, o, u) في الجزء من l لـ r بالترقيم من 1.\n\nمثال: النص \"banana\" والاستعلام (1, 3) على \"ban\" فيه حرف a واحد → 1. والاستعلام (1, 6) → 3.\n\nالعدّ لكل استعلام من الأول بطيء. جهّز عدد الحروف المتحركة لحد كل موضع مرة واحدة، وأي نطاق يبقى فرق بين اتنين.",
+    "input_format": "السطر الأول فيه النص. السطر التاني فيه q. بعدهم q سطر، كل سطر فيه l وr.",
+    "output_format": "اطبع q سطر، كل سطر فيه عدد الحروف المتحركة في النطاق.",
+    "constraints": [
+      "1 ≤ طول النص ≤ 200000",
+      "1 ≤ q ≤ 200000",
+      "1 ≤ l ≤ r ≤ الطول",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "banana\n2\n1 3\n1 6\n",
+        "output": "1\n3\n"
+      },
+      {
+        "input": "xyz\n1\n1 3\n",
+        "output": "0\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "banana\n2\n1 3\n1 6\n",
+        "is_sample": true
+      },
+      {
+        "input": "xyz\n1\n1 3\n",
+        "is_sample": true
+      },
+      {
+        "input": "aeiou\n1\n1 5\n"
+      },
+      {
+        "input": "a\n1\n1 1\n"
+      },
+      {
+        "input": "programming\n2\n1 4\n5 11\n"
+      },
+      {
+        "input": "bbb\n2\n1 2\n2 3\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "محتاج إجابة سريعة لكل نطاق."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "مصفوفة بادئات فيها عدد الحروف المتحركة لحد كل موضع."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "pre[i] = pre[i-1] + (الحرف متحرك ? 1 : 0)، وجواب (l, r) = pre[r] - pre[l-1]."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst s=lines[0].trim();\nconst q=Number(lines[1].trim());\nconst pre=new Array(s.length+1).fill(0);\nfor(let i=1;i<=s.length;i++) pre[i]=pre[i-1]+('aeiou'.includes(s[i-1])?1:0);\nconst out=[];\nfor(let i=0;i<q;i++){\n  const [l,r]=lines[2+i].trim().split(/\\s+/).map(Number);\n  out.push(pre[r]-pre[l-1]);\n}\nconsole.log(out.join('\\n'));",
+    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst s=lines[0].trim();\nconst q=Number(lines[1].trim());\nconst out=[];\nfor(let i=0;i<q;i++){\n  const [l,r]=lines[2+i].trim().split(/\\s+/).map(Number);\n  let c=0;\n  for(let j=l-1;j<r;j++) if('aeiou'.includes(s[j])) c++;\n  out.push(c);\n}\nconsole.log(out.join('\\n'));"
+  },
+  {
+    "slug": "kth-factor-of-n",
+    "code": "C",
+    "title": "العامل رقم k للعدد",
+    "title_en": "Kth Factor of N",
+    "topic": "Math",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك عددين n وk. المطلوب العامل رقم k للعدد n بترتيب تصاعدي (من 1)، أو -1 لو عدد العوامل أقل من k.\n\nمثال: n = 12 وk = 3 → عوامل 12 هي 1, 2, 3, 4, 6, 12، فالعامل التالت 3. وn = 12 وk = 7 → -1.\n\nالمرور لحد n كله بطيء مع الأعداد الكبيرة. العوامل بتيجي في أزواج، فتكفي المرور لحد جذر n وتجميع العوامل.",
+    "input_format": "سطر واحد فيه n وk.",
+    "output_format": "اطبع العامل رقم k أو -1.",
+    "constraints": [
+      "1 ≤ n ≤ 10^12",
+      "1 ≤ k ≤ 10^6",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "12 3\n",
+        "output": "3\n"
+      },
+      {
+        "input": "12 7\n",
+        "output": "-1\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "12 3\n",
+        "is_sample": true
+      },
+      {
+        "input": "12 7\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 1\n"
+      },
+      {
+        "input": "7 2\n"
+      },
+      {
+        "input": "100 5\n"
+      },
+      {
+        "input": "36 9\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "العوامل بتيجي في أزواج (d وn/d)."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "اجمع العوامل الصغيرة، والعوامل الكبيرة تبقى n/d."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "مر لحد جذر n واجمع العوامل في مصفوفتين (صغيرة تصاعدي وكبيرة تنازلي)، وبعدها اطبع العنصر رقم k-1."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst [n,k]=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst small=[], big=[];\nfor(let d=1;d*d<=n;d++){\n  if(n%d===0){ small.push(d); if(d!==n/d) big.push(n/d); }\n}\nbig.reverse();\nconst all=small.concat(big);\nconsole.log(k<=all.length?all[k-1]:-1);",
+    "brute": "const fs=require('fs');\nconst [n,k]=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst all=[];\nfor(let d=1;d<=n;d++) if(n%d===0) all.push(d);\nconsole.log(k<=all.length?all[k-1]:-1);"
+  },
+  {
+    "slug": "count-subsets-with-even-sum",
+    "code": "D",
+    "title": "مجموعات جزئية مجموعها زوجي",
+    "title_en": "Subsets With Even Sum",
+    "topic": "Math",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح. المطلوب عدد المجموعات الجزئية (أي اختيار لعناصر، وممكن تكون فاضية) اللي مجموعها زوجي، باقي القسمة على 1,000,000,007.\n\nمثال: [1, 2, 3] المجموعات اللي مجموعها زوجي: {}، {2}، {1,3}، {1,2,3} → 4. و[2, 4] → 4 (كل المجموعات).\n\nلو كل الأعداد زوجية، كل المجموعات مجموعها زوجي. لو فيه عدد فردي واحد على الأقل، نص المجموعات زوجية ونص فردية.",
+    "input_format": "السطر الأول فيه n. السطر التاني فيه n عدد صحيح.",
+    "output_format": "اطبع عدد المجموعات باقي القسمة على 1,000,000,007.",
+    "constraints": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ القيم ≤ 10^9",
+      "المجموعة الفاضية محسوبة",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "3\n1 2 3\n",
+        "output": "4\n"
+      },
+      {
+        "input": "2\n2 4\n",
+        "output": "4\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "3\n1 2 3\n",
+        "is_sample": true
+      },
+      {
+        "input": "2\n2 4\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n1\n"
+      },
+      {
+        "input": "1\n2\n"
+      },
+      {
+        "input": "4\n1 1 1 1\n"
+      },
+      {
+        "input": "5\n-2 -4 6 8 10\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "المجموع الزوجي بيعتمد على وجود عدد فردي."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "لو مفيش ولا عدد فردي، كل المجموعات زوجية."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "الجواب = 2^n لو كلهم زوجي، وإلا 2^(n-1)، باقي 1e9+7 بقوة سريعة."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst MOD=1000000007n;\nlet hasOdd=false;\nfor(let i=0;i<n;i++) if(Math.abs(d[1+i])%2===1){ hasOdd=true; break; }\nfunction power(b,e){ let r=1n; b%=MOD; while(e>0n){ if(e&1n) r=(r*b)%MOD; b=(b*b)%MOD; e>>=1n; } return r; }\nconst exp=hasOdd?BigInt(n-1):BigInt(n);\nconsole.log(String(power(2n,exp)));",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nlet c=0;\nfor(let mask=0;mask<(1<<n);mask++){\n  let s=0;\n  for(let i=0;i<n;i++) if((mask>>i)&1) s+=a[i];\n  if(((s%2)+2)%2===0) c++;\n}\nconsole.log(c%1000000007);"
+  },
+  {
+    "slug": "longest-substring-at-most-k-distinct",
+    "code": "E",
+    "title": "أطول جزء بـ k حرف مختلف على الأكثر",
+    "title_en": "Longest Substring With At Most K Distinct",
+    "topic": "Strings",
+    "difficulty": "Hard",
+    "statement_ar": "## المسألة\n\nعندك نص مكوّن من حروف إنجليزية صغيرة، وعدد k. المطلوب طول أطول جزء متصل فيه على الأكثر k حرف مختلف.\n\nمثال: \"eceba\" وk = 2 → أطول جزء \"ece\" وطوله 3. و\"aa\" وk = 1 → 2. و\"abc\" وk = 1 → 1.\n\nالفكرة نافذة متحركة: وسّع من اليمين، ولما عدد الحروف المختلفة يعدّي k قلّص من الشمال لحد ما يرجع، وسجّل أطول طول.",
+    "input_format": "السطر الأول فيه النص. السطر التاني فيه k.",
+    "output_format": "اطبع أطول طول.",
+    "constraints": [
+      "1 ≤ طول النص ≤ 200000",
+      "1 ≤ k ≤ 26",
+      "حروف إنجليزية صغيرة",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 400,
+    "samples": [
+      {
+        "input": "eceba\n2\n",
+        "output": "3\n"
+      },
+      {
+        "input": "abc\n1\n",
+        "output": "1\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "eceba\n2\n",
+        "is_sample": true
+      },
+      {
+        "input": "abc\n1\n",
+        "is_sample": true
+      },
+      {
+        "input": "aa\n1\n"
+      },
+      {
+        "input": "abaccc\n2\n"
+      },
+      {
+        "input": "a\n1\n"
+      },
+      {
+        "input": "abcabcabc\n3\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "نافذة فيها على الأكثر k حرف مختلف."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "خريطة تكرارات لكل حرف في النافذة."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "وسّع، ولما الخريطة تكبر عن k شيل من الشمال لحد ما تصغر، وحدّث أطول طول."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst s=lines[0].trim();\nconst k=Number(lines[1].trim());\nconst cnt=new Map();\nlet left=0, best=0;\nfor(let right=0;right<s.length;right++){\n  cnt.set(s[right],(cnt.get(s[right])??0)+1);\n  while(cnt.size>k){\n    const c=s[left];\n    const v=cnt.get(c)-1;\n    if(v===0) cnt.delete(c); else cnt.set(c,v);\n    left++;\n  }\n  if(right-left+1>best) best=right-left+1;\n}\nconsole.log(best);",
+    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst s=lines[0].trim();\nconst k=Number(lines[1].trim());\nlet best=0;\nfor(let i=0;i<s.length;i++){\n  const set=new Set();\n  for(let j=i;j<s.length;j++){\n    set.add(s[j]);\n    if(set.size>k) break;\n    if(j-i+1>best) best=j-i+1;\n  }\n}\nconsole.log(best);"
+  },
+  {
+    "slug": "max-sum-rectangle",
+    "code": "F",
+    "title": "أكبر مجموع مستطيل",
+    "title_en": "Maximum Sum Rectangle",
+    "topic": "DP",
+    "difficulty": "Hard",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة ثنائية الأبعاد بحجم n×m فيها أعداد صحيحة موجبة وسالبة. المطلوب أكبر مجموع ممكن لمستطيل جزئي غير فاضي.\n\nمثال: [[1, 2, -1], [-3, 4, 5]] أكبر مجموع مستطيل هو 10 من العمودين التاني والتالت في الصفين مع بعض: 2 + (-1) + 4 + 5 = 10. و[[-5, -2], [-3, -4]] أكبر مجموع -2 (خلية واحدة).\n\nالفكرة: ثبّت بداية العمود ونهايته، واجمع الصفوف بينهم في مصفوفة واحدة، وبعدها أكبر مجموع جزء متصل (كادين) على الأعمدة المضغوطة.",
+    "input_format": "السطر الأول فيه n وm. بعدهم n سطر، كل سطر فيه m عدد صحيح.",
+    "output_format": "اطبع أكبر مجموع مستطيل.",
+    "constraints": [
+      "1 ≤ n, m ≤ 200",
+      "-10^4 ≤ القيم ≤ 10^4",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 400,
+    "samples": [
+      {
+        "input": "2 3\n1 2 -1\n-3 4 5\n",
+        "output": "10\n"
+      },
+      {
+        "input": "2 2\n-5 -2\n-3 -4\n",
+        "output": "-2\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "2 3\n1 2 -1\n-3 4 5\n",
+        "is_sample": true
+      },
+      {
+        "input": "2 2\n-5 -2\n-3 -4\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 1\n7\n"
+      },
+      {
+        "input": "2 2\n1 2\n3 4\n"
+      },
+      {
+        "input": "3 3\n1 -2 3\n-4 5 -6\n7 -8 9\n"
+      },
+      {
+        "input": "1 3\n-1 -2 -3\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "المستطيل ليه بداية ونهاية عمود."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "ثبّت الأعمدة واضغط الصفوف لمصفوفة واحدة، وبعدها كادين."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "لكل زوج أعمدة (left, right): اجمع كل صف بينهم، وبعدها أكبر مجموع جزء متصل على الناتج، وخد الأكبر."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst n=d[p++], m=d[p++];\nconst g=[];\nfor(let i=0;i<n;i++){ const row=[]; for(let j=0;j<m;j++) row.push(d[p++]); g.push(row); }\nlet best=-Infinity;\nfor(let left=0;left<m;left++){\n  const sums=new Array(n).fill(0);\n  for(let right=left;right<m;right++){\n    for(let i=0;i<n;i++) sums[i]+=g[i][right];\n    let cur=sums[0], mx=sums[0];\n    for(let i=1;i<n;i++){ cur=Math.max(sums[i],cur+sums[i]); if(cur>mx) mx=cur; }\n    if(mx>best) best=mx;\n  }\n}\nconsole.log(best);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst n=d[p++], m=d[p++];\nconst g=[];\nfor(let i=0;i<n;i++){ const row=[]; for(let j=0;j<m;j++) row.push(d[p++]); g.push(row); }\nlet best=-Infinity;\nfor(let r1=0;r1<n;r1++) for(let r2=r1;r2<n;r2++) for(let c1=0;c1<m;c1++) for(let c2=c1;c2<m;c2++){\n  let s=0;\n  for(let i=r1;i<=r2;i++) for(let j=c1;j<=c2;j++) s+=g[i][j];\n  if(s>best) best=s;\n}\nconsole.log(best);"
+  }
+]

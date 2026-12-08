@@ -2255,10 +2255,15 @@ button {
 }
 
 /* رابط معطّل بوضوح بدل لينك ميت (استرجاع كلمة المرور) */
-.auth-row__soon {
-  color: var(--muted-2);
+.auth-row__link {
+  color: var(--accent);
   font-weight: 600;
-  cursor: default;
+  text-decoration: none;
+}
+
+.auth-row__link:hover,
+.auth-row__link:focus-visible {
+  text-decoration: underline;
 }
 
 /* ============================================================

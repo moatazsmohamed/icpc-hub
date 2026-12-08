@@ -92,7 +92,7 @@ export default function ForgotPassword() {
           </button>
 
           <div className="auth-row">
-            <Link to="/login" className="auth-row__soon">
+            <Link to="/login" className="auth-row__link">
               {t('رجوع لتسجيل الدخول')}
             </Link>
           </div>

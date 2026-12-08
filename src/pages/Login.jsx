@@ -284,7 +284,7 @@ export default function Login() {
               <input type="checkbox" defaultChecked />
               <span>{t('افتكرني على الجهاز ده')}</span>
             </label>
-            <Link to="/forgot-password" className="auth-row__soon">
+            <Link to="/forgot-password" className="auth-row__link">
               {t('نسيت كلمة المرور؟')}
             </Link>
           </div>

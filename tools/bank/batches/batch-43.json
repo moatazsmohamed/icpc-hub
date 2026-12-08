@@ -1,0 +1,410 @@
+[
+  {
+    "slug": "count-equal-pairs",
+    "code": "A",
+    "title": "عدد الأزواج المتساوية",
+    "title_en": "Count Equal Pairs",
+    "topic": "Data Structures",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح. المطلوب عدد الأزواج (i < j) اللي فيها القيمتين متساويتين.\n\nمثال: [1, 1, 1] كل الأزواج متساوية: (0,1) و(0,2) و(1,2) → 3. و[1, 2, 3] → 0. و[2, 2, 3, 2] → 3 أزواج من القيمة 2.\n\nتجريب كل الأزواج O(n²). لو عدّيت تكرار كل قيمة، فكل قيمة ظهرت c مرة بتضيف c×(c-1)/2 زوج.",
+    "input_format": "السطر الأول فيه n. السطر التاني فيه n عدد صحيح.",
+    "output_format": "اطبع عدد الأزواج.",
+    "constraints": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ القيم ≤ 10^9",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "3\n1 1 1\n",
+        "output": "3\n"
+      },
+      {
+        "input": "3\n1 2 3\n",
+        "output": "0\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "3\n1 1 1\n",
+        "is_sample": true
+      },
+      {
+        "input": "3\n1 2 3\n",
+        "is_sample": true
+      },
+      {
+        "input": "4\n2 2 3 2\n"
+      },
+      {
+        "input": "1\n5\n"
+      },
+      {
+        "input": "5\n-1 -1 0 0 0\n"
+      },
+      {
+        "input": "6\n1 2 1 2 1 2\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "عدّ تكرار كل قيمة."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "قيمة ظهرت c مرة بتعمل c×(c-1)/2 زوج."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "قاموس تكرارات، وبعدها اجمع c×(c-1)/2 لكل قيمة."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst cnt=new Map();\nfor(let i=0;i<n;i++){ const x=d[1+i]; cnt.set(x,(cnt.get(x)??0)+1); }\nlet res=0;\nfor(const c of cnt.values()) res+=c*(c-1)/2;\nconsole.log(res);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nlet c=0;\nfor(let i=0;i<n;i++) for(let j=i+1;j<n;j++) if(a[i]===a[j]) c++;\nconsole.log(c);"
+  },
+  {
+    "slug": "count-subarrays-with-even-sum",
+    "code": "B",
+    "title": "أجزاء مجموعها زوجي",
+    "title_en": "Subarrays With Even Sum",
+    "topic": "Math",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح. المطلوب عدد الأجزاء المتصلة اللي مجموعها عدد زوجي.\n\nمثال: [1, 2, 3] الأجزاء: [1] فردي، [2] زوجي، [3] فردي، [1,2] فردي، [2,3] فردي، [1,2,3] زوجي → 2. و[2, 4] → 3 (كل الأجزاء).\n\nمجموع جزء زوجي لو بدايته ونهايته من نفس النوع (زوجي/فردي)، فعدّ البادئات الزوجية والفردية.",
+    "input_format": "السطر الأول فيه n. السطر التاني فيه n عدد صحيح.",
+    "output_format": "اطبع عدد الأجزاء.",
+    "constraints": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ القيم ≤ 10^9",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "3\n1 2 3\n",
+        "output": "2\n"
+      },
+      {
+        "input": "2\n2 4\n",
+        "output": "3\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "3\n1 2 3\n",
+        "is_sample": true
+      },
+      {
+        "input": "2\n2 4\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n1\n"
+      },
+      {
+        "input": "1\n2\n"
+      },
+      {
+        "input": "4\n1 1 1 1\n"
+      },
+      {
+        "input": "5\n-2 -1 0 3 4\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "المجموع الزوجي بيعتمد على نوع البادئة."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "عدد البادئات الزوجية والفردية (ابدأ بزوجية واحدة للفراغ)."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "الجواب = C(عدد الزوجية, 2) + C(عدد الفردية, 2)."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nlet even=1, odd=0, sum=0;\nfor(let i=0;i<n;i++){\n  sum+=d[1+i];\n  if(((sum%2)+2)%2===0) even++; else odd++;\n}\nconsole.log(even*(even-1)/2 + odd*(odd-1)/2);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nlet c=0;\nfor(let i=0;i<n;i++){ let s=0; for(let j=i;j<n;j++){ s+=a[j]; if(((s%2)+2)%2===0) c++; } }\nconsole.log(c);"
+  },
+  {
+    "slug": "number-complement",
+    "code": "C",
+    "title": "مكمّل العدد الثنائي",
+    "title_en": "Number Complement",
+    "topic": "Bitmask",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك عدد صحيح موجب n. المطلوب تعكس كل بتات تمثيله الثنائي (من غير الأصفار اللي على الشمال) وتطبع الناتج كعدد عشري.\n\nمثال: 5 ثنائي 101 → 010 = 2. و1 ثنائي 1 → 0. و10 ثنائي 1010 → 0101 = 5.\n\nتقدر تحوّل لنص وتقلب الحروف، أو تعمل قناع من نفس عدد البتات وتعمل XOR.",
+    "input_format": "سطر واحد فيه العدد n.",
+    "output_format": "اطبع الناتج العشري.",
+    "constraints": [
+      "1 ≤ n ≤ 10^18",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "5\n",
+        "output": "2\n"
+      },
+      {
+        "input": "1\n",
+        "output": "0\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "5\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n",
+        "is_sample": true
+      },
+      {
+        "input": "10\n"
+      },
+      {
+        "input": "7\n"
+      },
+      {
+        "input": "2\n"
+      },
+      {
+        "input": "1000000000000000000\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "عدد البتات اللي تعكسها = طول التمثيل الثنائي."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "قناع فيه نفس عدد البتات كلها 1، وبعدها XOR مع العدد."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "mask = (1 << len) - 1، والناتج n ^ mask (استخدم BigInt)."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst n=BigInt(fs.readFileSync(0,'utf8').trim());\nconst bits=n.toString(2).length;\nconst mask=(1n<<BigInt(bits))-1n;\nconsole.log(String(n^mask));",
+    "brute": "const fs=require('fs');\nconst s=BigInt(fs.readFileSync(0,'utf8').trim()).toString(2);\nlet out='';\nfor(const c of s) out += c==='1'?'0':'1';\nconsole.log(String(BigInt('0b'+out)));"
+  },
+  {
+    "slug": "find-duplicate-number",
+    "code": "D",
+    "title": "القيمة المكررة الوحيدة",
+    "title_en": "Find the Duplicate Number",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n+1 عدد صحيح، كل قيمة بين 1 وn، وكل قيمة بتظهر مرة واحدة بس ما عدا قيمة واحدة بتظهر مرتين. المطلوب تلاقي القيمة المكررة.\n\nمثال: [1, 3, 4, 2, 2] → 2. و[3, 1, 3, 4, 2] → 3. و[1, 1] → 1.\n\nتقدر تعدّ التكرارات في قاموس، أو تستغل إن القيم كلها في نطاق محدود وتعامل المصفوفة كروابط وتلاقي الدورة بمؤشرين.",
+    "input_format": "السطر الأول فيه n+1 (عدد العناصر). السطر التاني فيه العناصر.",
+    "output_format": "اطبع القيمة المكررة.",
+    "constraints": [
+      "2 ≤ عدد العناصر ≤ 200001",
+      "1 ≤ القيم ≤ n",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "5\n1 3 4 2 2\n",
+        "output": "2\n"
+      },
+      {
+        "input": "2\n1 1\n",
+        "output": "1\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "5\n1 3 4 2 2\n",
+        "is_sample": true
+      },
+      {
+        "input": "2\n1 1\n",
+        "is_sample": true
+      },
+      {
+        "input": "5\n3 1 3 4 2\n"
+      },
+      {
+        "input": "3\n2 2 2\n"
+      },
+      {
+        "input": "4\n1 2 3 1\n"
+      },
+      {
+        "input": "6\n4 4 1 2 3 5\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "القيم في نطاق 1..n، ودي ميزة."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "القاموس شغال، بس فيه حل بذاكرة ثابتة."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "مؤشرين بطيء وسريع: البطيء يمشي a[i] والسرعة a[a[i]]، ولما يتقابلوا لف من البداية لحد ما يتقابلوا تاني — دي القيمة المكررة."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nlet slow=a[0], fast=a[0];\ndo { slow=a[slow]; fast=a[a[fast]]; } while(slow!==fast);\nslow=a[0];\nwhile(slow!==fast){ slow=a[slow]; fast=a[fast]; }\nconsole.log(slow);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nconst seen=new Set();\nfor(const x of a){ if(seen.has(x)){ console.log(x); break; } seen.add(x); }"
+  },
+  {
+    "slug": "count-increasing-triplets",
+    "code": "E",
+    "title": "ثلاثيات متزايدة",
+    "title_en": "Increasing Triplets",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح. المطلوب عدد الثلاثيات (i < j < k) اللي فيها a[i] < a[j] < a[k].\n\nمثال: [1, 2, 3, 4] الثلاثيات: (0,1,2)، (0,1,3)، (0,2,3)، (1,2,3) → 4. و[4, 3, 2, 1] → 0. و[1, 2, 2] → 0 لأن التزايد لازم صارم.\n\nتجريب كل الثلاثيات O(n³). لو خليت j في النص وعدّيت الأصغر منه على الشمال والأكبر منه على اليمين، الوقت يبقى O(n²).",
+    "input_format": "السطر الأول فيه n. السطر التاني فيه n عدد صحيح.",
+    "output_format": "اطبع عدد الثلاثيات.",
+    "constraints": [
+      "1 ≤ n ≤ 2000",
+      "-10^9 ≤ القيم ≤ 10^9",
+      "التزايد صارم",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "4\n1 2 3 4\n",
+        "output": "4\n"
+      },
+      {
+        "input": "4\n4 3 2 1\n",
+        "output": "0\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "4\n1 2 3 4\n",
+        "is_sample": true
+      },
+      {
+        "input": "4\n4 3 2 1\n",
+        "is_sample": true
+      },
+      {
+        "input": "3\n1 2 2\n"
+      },
+      {
+        "input": "1\n5\n"
+      },
+      {
+        "input": "5\n1 2 3 2 4\n"
+      },
+      {
+        "input": "5\n-2 -1 0 1 2\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "كل ثلاثية ليها عنصر في النص."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "لكل j: كام قيمة أصغر منه على الشمال، وكام أكبر منه على اليمين؟"
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "لكل j احسب العدّين بمرور، والمساهمة = أصغر × أكبر."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nlet res=0;\nfor(let j=0;j<n;j++){\n  let smaller=0, bigger=0;\n  for(let i=0;i<j;i++) if(a[i]<a[j]) smaller++;\n  for(let k=j+1;k<n;k++) if(a[k]>a[j]) bigger++;\n  res+=smaller*bigger;\n}\nconsole.log(res);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nlet c=0;\nfor(let i=0;i<n;i++) for(let j=i+1;j<n;j++) for(let k=j+1;k<n;k++) if(a[i]<a[j]&&a[j]<a[k]) c++;\nconsole.log(c);"
+  },
+  {
+    "slug": "delete-operation-two-strings",
+    "code": "F",
+    "title": "أقل حذف لتوحيد نصين",
+    "title_en": "Delete Operations for Two Strings",
+    "topic": "DP",
+    "difficulty": "Hard",
+    "statement_ar": "## المسألة\n\nعندك نصين مكوّنين من حروف إنجليزية صغيرة. تقدر تحذف حرف من أي نص في خطوة واحدة. المطلوب أقل عدد خطوات تخلي بيه النصين متساويين.\n\nمثال: \"sea\" و\"eat\" → نحذف s من الأول وt من التاني فيبقى \"ea\"، فالجواب 2. و\"abc\" و\"abc\" → 0. و\"abc\" و\"def\" → 6.\n\nالنصين لازم يفضلوا بنفس الترتيب، فاللي بيفضل في الآخر هو أطول جزء مشترك بينهم. فالجواب = طول الأول + طول التاني - 2 × طول أطول جزء مشترك.",
+    "input_format": "السطر الأول فيه النص الأول. السطر التاني فيه النص التاني.",
+    "output_format": "اطبع أقل عدد خطوات.",
+    "constraints": [
+      "1 ≤ طول كل نص ≤ 2000",
+      "حروف إنجليزية صغيرة",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 400,
+    "samples": [
+      {
+        "input": "sea\neat\n",
+        "output": "2\n"
+      },
+      {
+        "input": "abc\nabc\n",
+        "output": "0\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "sea\neat\n",
+        "is_sample": true
+      },
+      {
+        "input": "abc\nabc\n",
+        "is_sample": true
+      },
+      {
+        "input": "abc\ndef\n"
+      },
+      {
+        "input": "a\na\n"
+      },
+      {
+        "input": "abcd\nbc\n"
+      },
+      {
+        "input": "aab\naba\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "اللي بيفضل لازم يكون موجود في الاتنين."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "احسب أطول جزء مشترك (مش متصل بالضرورة)."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "dp[i][j] = طول أطول جزء مشترك لأول i من الأول وأول j من التاني، والجواب n+m-2×dp[n][m]."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst t=fs.readFileSync(0,'utf8').trim().split('\\n').map((x)=>x.trim());\nconst a=t[0], b=t[1];\nconst n=a.length, m=b.length;\nlet prev=new Array(m+1).fill(0);\nfor(let i=1;i<=n;i++){\n  const cur=new Array(m+1).fill(0);\n  for(let j=1;j<=m;j++){\n    if(a[i-1]===b[j-1]) cur[j]=prev[j-1]+1;\n    else cur[j]=Math.max(prev[j],cur[j-1]);\n  }\n  prev=cur;\n}\nconsole.log(n+m-2*prev[m]);",
+    "brute": "const fs=require('fs');\nconst t=fs.readFileSync(0,'utf8').trim().split('\\n').map((x)=>x.trim());\nconst a=t[0], b=t[1];\nfunction lcs(i,j){\n  if(i===a.length||j===b.length) return 0;\n  if(a[i]===b[j]) return 1+lcs(i+1,j+1);\n  return Math.max(lcs(i+1,j), lcs(i,j+1));\n}\nconsole.log(a.length+b.length-2*lcs(0,0));"
+  }
+]

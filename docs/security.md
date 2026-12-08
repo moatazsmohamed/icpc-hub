@@ -314,3 +314,22 @@ cd server && npm test                    # 231 اختبار
 curl -s -o - -w '\n%{http_code}\n' -X POST -H 'content-type: application/json' -d '{' https://icpc-hub-api.vercel.app/api/auth/login
 # لازم: 400 {"error":{"code":"invalid_json",...}}
 ```
+
+---
+
+## 16) سياسة الكاش وحدود المسارات الحسّاسة (9 ديسمبر 2026)
+
+| # | المشكلة | الإصلاح | الاختبار |
+| --- | --- | --- | --- |
+| 1 | ردود المستخدمين المسجّلين (وفيها ردود `/api/auth/login` اللي فيها `access_token` و`refresh_token`) كانت بتطلع بـ `Cache-Control` الافتراضي من Vercel (`public, max-age=0, must-revalidate`) — يعني كاش وسيط مسموح له يخزّنها | `lib/cache.js`: `noStoreForUsers` بعد `optionalAuth`، و`markNoStore` على كل `/api/auth/*`، مع `Vary: Authorization, Origin` | `test/cache-headers.test.mjs` |
+| 2 | `POST /api/reviews` من غير أي حد استخدام — أي مستخدم يقدر يكتب مراجعات بلا سقف | `reviewLimiter`: 20 مراجعة/ساعة لكل مستخدم | نفس الملف (وبيتأكد إن الميدلوير مركّب على المسار) |
+| 3 | `POST /api/teams` و`/join` و`/leave` من غير حد — لفة على الفرق بتكتب في الداتابيز بلا سقف | `teamActionLimiter`: 15 عملية/ساعة لكل مستخدم | نفس الملف |
+
+**إزاي تتأكد:**
+
+```bash
+cd server && npm test
+curl -sI -X POST -H 'content-type: application/json' -d '{"email":"a@b.c","password":"x"}' \
+  https://icpc-hub-api.vercel.app/api/auth/login | grep -i cache-control
+# لازم: cache-control: no-store, no-cache, must-revalidate, private
+```

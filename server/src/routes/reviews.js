@@ -12,6 +12,7 @@ import { supabaseAdmin } from '../lib/supabase.js';
 import { parse, paginationSchema, reviewSchema } from '../lib/validate.js';
 import { conflict, forbidden, notFound } from '../lib/errors.js';
 import { requireAuth, isAdmin } from '../lib/auth.js';
+import { reviewLimiter } from '../lib/rateLimit.js';
 import { cleanText } from '../lib/sanitize.js';
 import { securityEvent } from '../lib/logger.js';
 
@@ -72,7 +73,7 @@ reviewsRouter.get('/', requireAuth, async (req, res, next) => {
   }
 });
 
-reviewsRouter.post('/', requireAuth, async (req, res, next) => {
+reviewsRouter.post('/', requireAuth, reviewLimiter, async (req, res, next) => {
   try {
     const body = parse(reviewSchema, req.body);
 

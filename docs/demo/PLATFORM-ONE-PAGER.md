@@ -77,3 +77,7 @@ landing, start, problem bank, leaderboard, terms.
 | `bank-1440.png` / `bank-390.png` | بنك المسائل |
 | `leaderboard-1440.png` / `leaderboard-390.png` | الترتيب العام |
 | `terms-1440.png` / `terms-390.png` | الشروط |
+
+English pass of the same five screens (same build, LTR, English interface):
+`landing-en-1440.png`, `start-en-1440.png`, `bank-en-1440.png`,
+`leaderboard-en-1440.png`, `terms-en-1440.png` and the matching `-en-390` files.

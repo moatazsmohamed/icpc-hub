@@ -116,7 +116,7 @@ export default function Landing() {
 
           <nav className="lp-nav__links" aria-label={t('روابط الصفحة')}>
             <Link to="/problems">{t('بنك المسائل')}</Link>
-            <Link to="/contest">{t('المسابقة')}</Link>
+            <Link to="/contest">{t('المسابقات')}</Link>
             <Link to="/coach">{t('لوحة المدرب')}</Link>
           </nav>
 
@@ -133,7 +133,7 @@ export default function Landing() {
       <main id="lp-main">
         <section className="lp-hero">
           <div className="lp__container lp-hero__inner">
-            <div>
+            <div className="lp-hero__copy">
               <span className="lp-eyebrow">
                 <IconBolt width={14} height={14} />
                 {t('هاكاثون JudgeCraft 2026 · مجتمع BATU ICPC')}
@@ -179,21 +179,21 @@ export default function Landing() {
 
             {stats && (
               <section aria-label={t('أرقام المنصة')}>
-                <ul className="lp-numbers">
-                  <li className="lp-number">
-                    <span className="lp-number__value">{problems}</span>
-                    <span className="lp-number__label">{t('مسألة منشورة في البنك')}</span>
+                <ul className="lp-stats">
+                  <li className="lp-stat">
+                    <span className="lp-stat__value">{problems}</span>
+                    <span className="lp-stat__label">{t('مسألة منشورة في البنك')}</span>
                   </li>
-                  <li className="lp-number">
-                    <span className="lp-number__value">{tests}</span>
-                    <span className="lp-number__label">{t('اختبار بيتحسب عليه الحل')}</span>
+                  <li className="lp-stat">
+                    <span className="lp-stat__value">{tests}</span>
+                    <span className="lp-stat__label">{t('اختبار بيتحسب عليه الحل')}</span>
                   </li>
-                  <li className="lp-number">
-                    <span className="lp-number__value">{contests}</span>
-                    <span className="lp-number__label">{t('مسابقة عامة')}</span>
+                  <li className="lp-stat">
+                    <span className="lp-stat__value">{contests}</span>
+                    <span className="lp-stat__label">{t('مسابقة عامة')}</span>
                   </li>
                 </ul>
-                <p className="lp-numbers__note">
+                <p className="lp-stats__note">
                   {t('الأرقام بتتقرأ من الـ API وقت فتح الصفحة، مش مكتوبة في الكود.')}
                 </p>
               </section>
@@ -329,7 +329,7 @@ export default function Landing() {
               <Link to="/problems">{t('بنك المسائل')}</Link>
             </li>
             <li>
-              <Link to="/contest">{t('المسابقة')}</Link>
+              <Link to="/contest">{t('المسابقات')}</Link>
             </li>
             <li>
               <Link to="/coach">{t('لوحة المدرب')}</Link>

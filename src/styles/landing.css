@@ -108,14 +108,23 @@ html[lang='en'] .lp {
 }
 
 /* ---------- الهيرو ---------- */
+/* المسافة فوق الهيرو قصيرة عن قصد: العنوان هو أول حاجة تتقرأ بعد الشريط. */
 .lp-hero {
-  padding-block: clamp(32px, 6vw, 64px) var(--lp-section);
+  padding-block: clamp(14px, 2.2vw, 26px) var(--lp-section);
 }
 
+/* عمود واحد: النسخ والأزرار والأرقام كلهم على نفس الشبكة، فالأرقام
+   بتبقى جزء من الهيرو مش بلوك طاير على الحيطة. */
 .lp-hero__inner {
   display: grid;
-  gap: var(--lp-gap);
+  gap: clamp(18px, 2.4vw, 26px);
   align-items: start;
+}
+
+.lp-hero__copy {
+  display: grid;
+  gap: 0;
+  min-width: 0;
 }
 
 .lp-eyebrow {
@@ -190,42 +199,47 @@ html[lang='en'] .lp {
   color: var(--accent);
 }
 
-/* ---------- الأرقام الحقيقية ---------- */
-.lp-numbers {
+/* ---------- الأرقام الحقيقية: شريط جوه الهيرو ---------- */
+.lp-stats {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--lp-gap);
+  grid-template-columns: repeat(3, 1fr);
   padding: 0;
   margin: 0;
   list-style: none;
-}
-
-.lp-number {
-  padding: 18px 20px;
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   background: var(--surface);
+  overflow: hidden;
 }
 
-.lp-number__value {
+.lp-stat {
+  padding: 14px clamp(10px, 1.6vw, 18px);
+  min-width: 0;
+}
+
+.lp-stat + .lp-stat {
+  border-inline-start: 1px solid var(--border);
+}
+
+.lp-stat__value {
   display: block;
   font-family: var(--font-display), var(--font-ar);
-  font-size: clamp(26px, 4.4vw, 34px);
+  font-size: clamp(19px, 3.4vw, 27px);
   font-weight: 700;
-  line-height: 1.1;
+  line-height: 1.15;
   font-variant-numeric: tabular-nums;
 }
 
-.lp-number__label {
+.lp-stat__label {
   display: block;
-  margin-top: 6px;
-  font-size: 13px;
+  margin-top: 4px;
+  font-size: 11.5px;
   color: var(--muted);
-  line-height: 1.6;
+  line-height: 1.5;
 }
 
-.lp-numbers__note {
-  margin: 12px 0 0;
+.lp-stats__note {
+  margin: 10px 0 0;
   font-size: 12.5px;
   color: var(--muted-2);
   line-height: 1.7;
@@ -525,10 +539,6 @@ html[lang='en'] .lp {
     display: flex;
   }
 
-  .lp-numbers {
-    grid-template-columns: repeat(3, 1fr);
-  }
-
   .lp-units {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -548,11 +558,6 @@ html[lang='en'] .lp {
 }
 
 @media (min-width: 1000px) {
-  .lp-hero__inner {
-    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-    gap: clamp(24px, 4vw, 56px);
-  }
-
   .lp-units {
     grid-template-columns: repeat(4, 1fr);
   }

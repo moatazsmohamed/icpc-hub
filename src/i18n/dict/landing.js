@@ -5,6 +5,7 @@ export default {
   'روابط الصفحة': 'Page links',
   'بنك المسائل': 'Problem bank',
   'المسابقة': 'Contest',
+  'المسابقات': 'Contests',
   'لوحة المدرب': 'Coach dashboard',
   'دخول': 'Sign in',
   'هاكاثون JudgeCraft 2026 · مجتمع BATU ICPC': 'JudgeCraft 2026 hackathon · BATU ICPC community',

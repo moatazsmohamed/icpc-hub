@@ -1,0 +1,429 @@
+[
+  {
+    "slug": "longest-palindromic-substring-len",
+    "code": "A",
+    "title": "طول أطول نص متناظر",
+    "title_en": "Longest Palindromic Substring Length",
+    "topic": "Strings",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك نص من حروف إنجليزي صغيرة. النص المتناظر هو اللي بيتقرا زي ما هو من الشمال لليمين ومن اليمين للشمال. المطلوب طول أطول جزء متصل من النص بيبقى متناظر.\n\nمثال: \"babad\" أطول جزء متناظر فيه \"bab\" أو \"aba\" وطوله 3. و\"cbbd\" أطول جزء متناظر \"bb\" وطوله 2. والحرف الواحد دايمًا متناظر، فأقل جواب ممكن هو 1.\n\nالحل الساذج بيجرب كل الأجزاء ويتأكد من التناظر، وده بطيء. فكّر في طريقة توسّع من مركز التناظر بدل ما تجرب كل الأجزاء.",
+    "input_format": "سطر واحد فيه النص.",
+    "output_format": "اطبع طول أطول جزء متصل متناظر.",
+    "constraints": [
+      "1 ≤ طول النص ≤ 2000",
+      "الحروف: a-z بس",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "babad\n",
+        "output": "3\n"
+      },
+      {
+        "input": "cbbd\n",
+        "output": "2\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "babad\n",
+        "is_sample": true
+      },
+      {
+        "input": "cbbd\n",
+        "is_sample": true
+      },
+      {
+        "input": "a\n"
+      },
+      {
+        "input": "aaaa\n"
+      },
+      {
+        "input": "abcda\n"
+      },
+      {
+        "input": "forgeeksskeegfor\n"
+      },
+      {
+        "input": "abacdfgdcaba\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "تجريب كل الأجزاء بيكلّفك O(n³) وده كتير."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "كل جزء متناظر ليه مركز: حرف واحد، أو بين حرفين متساويين."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "لكل مركز وسّع خطوتين لحد ما الحرفين يختلفوا، وخد أكبر طول في كل الحالات (فردي وزوجي)."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').replace(/\\r/g,'').trim();\nlet best=0;\nconst expand=(l,r)=>{ while(l>=0 && r<s.length && s[l]===s[r]){ l--; r++; } return r-l-1; };\nfor(let i=0;i<s.length;i++){\n  best=Math.max(best, expand(i,i), expand(i,i+1));\n}\nconsole.log(best);",
+    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').replace(/\\r/g,'').trim();\nconst isPal=(a,b)=>{ while(a<b){ if(s[a]!==s[b]) return false; a++; b--; } return true; };\nlet best=0;\nfor(let i=0;i<s.length;i++) for(let j=i;j<s.length;j++) if(j-i+1>best && isPal(i,j)) best=j-i+1;\nconsole.log(best);"
+  },
+  {
+    "slug": "shortest-path-unweighted-bfs",
+    "code": "B",
+    "title": "أقصر مسار في رسم بياني بدون أوزان",
+    "title_en": "Shortest Path in an Unweighted Graph",
+    "topic": "Graphs",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك رسم بياني غير موجّه فيه n رأس مرقّمين من 1 لـ n، وm ضلع، ومفيش أوزان على الضلوع. المطلوب أقصر مسافة (بعدد الضلوع) من الرأس 1 للرأس n.\n\nلو مفيش أي مسار بينهم اطبع -1. ولو 1 = n فالمسافة صفر.\n\nمثال: 4 رؤوس وضلوع (1-2) و(2-4) و(1-3): المسار من 1 لـ 4 عبر 2 طوله ضلعين، فالجواب 2.\n\nالمسافة بتتحسب بعدد الضلوع، فالمسار اللي فيه ضلوع أقل هو الأقصر دايمًا، وده اللي بيخلي الانتشار بالمستويات (BFS) هو الأداة الصح.",
+    "input_format": "السطر الأول فيه n و m. بعدهم m سطر، كل سطر فيه رأسين بينهم ضلع.",
+    "output_format": "اطبع أقصر مسافة من 1 لـ n، أو -1 لو مفيش مسار.",
+    "constraints": [
+      "1 ≤ n ≤ 200000",
+      "0 ≤ m ≤ 200000",
+      "مفيش ضلع بيوصل رأس بنفسه",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "4 3\n1 2\n2 4\n1 3\n",
+        "output": "2\n"
+      },
+      {
+        "input": "3 1\n1 2\n",
+        "output": "-1\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "4 3\n1 2\n2 4\n1 3\n",
+        "is_sample": true
+      },
+      {
+        "input": "3 1\n1 2\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 0\n"
+      },
+      {
+        "input": "2 1\n1 2\n"
+      },
+      {
+        "input": "5 4\n1 2\n2 3\n3 4\n4 5\n"
+      },
+      {
+        "input": "6 4\n1 2\n2 3\n4 5\n5 6\n"
+      },
+      {
+        "input": "4 4\n1 2\n1 3\n1 4\n2 3\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "كل الضلوع بنفس التكلفة، فمحتاج تزور الأقرب الأول."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "BFS: ابدأ من 1 وخلي dist[1] = 0، وكل جار جديد بياخد dist + 1."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "طابور بسيط، علّم كل رأس أول ما تدخله، واطبع dist[n] أو -1 لو ماوصلتوش."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], m=d[1];\nconst adj=Array.from({length:n+1},()=>[]);\nfor(let i=0;i<m;i++){ const a=d[2+2*i], b=d[3+2*i]; adj[a].push(b); adj[b].push(a); }\nconst dist=new Int32Array(n+1).fill(-1);\ndist[1]=0;\nconst q=[1];\nfor(let h=0;h<q.length;h++){\n  const v=q[h];\n  for(const w of adj[v]) if(dist[w]===-1){ dist[w]=dist[v]+1; q.push(w); }\n}\nconsole.log(dist[n]);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], m=d[1];\nconst adj=Array.from({length:n+1},()=>[]);\nfor(let i=0;i<m;i++){ const a=d[2+2*i], b=d[3+2*i]; adj[a].push(b); adj[b].push(a); }\n// DFS على كل المسارات البسيطة ونجيب الأقل\nlet best=Infinity;\nconst seen=new Uint8Array(n+1);\nconst go=(v, len)=>{\n  if(len>=best) return;\n  if(v===n){ best=len; return; }\n  for(const w of adj[v]) if(!seen[w]){ seen[w]=1; go(w,len+1); seen[w]=0; }\n};\nseen[1]=1;\ngo(1,0);\nconsole.log(best===Infinity?-1:best);"
+  },
+  {
+    "slug": "max-subarray-sum-kadane",
+    "code": "C",
+    "title": "أكبر مجموع جزء متصل",
+    "title_en": "Maximum Subarray Sum",
+    "topic": "DP",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح، فيها موجب وسالب. المطلوب أكبر مجموع ممكن لجزء متصل منها (عنصر واحد على الأقل).\n\nمثال: [-2, 1, -3, 4, -1, 2, 1, -5, 4] أكبر مجموع 6، والجزء هو [4, -1, 2, 1]. ومصفوفة كلها سالبة زي [-5, -2, -9] أكبر مجموع -2 (عنصر واحد).\n\nالحل الساذج بيجرب كل الأجزاء وده O(n²). فكّر إيه أحسن مجموع ممكن ينتهي عند كل موضع.",
+    "input_format": "السطر الأول فيه n. السطر التاني فيه n عدد صحيح.",
+    "output_format": "اطبع أكبر مجموع جزء متصل.",
+    "constraints": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ القيم ≤ 10^9",
+      "الجزء لازم يكون فيه عنصر واحد على الأقل",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "9\n-2 1 -3 4 -1 2 1 -5 4\n",
+        "output": "6\n"
+      },
+      {
+        "input": "3\n-5 -2 -9\n",
+        "output": "-2\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "9\n-2 1 -3 4 -1 2 1 -5 4\n",
+        "is_sample": true
+      },
+      {
+        "input": "3\n-5 -2 -9\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n7\n"
+      },
+      {
+        "input": "1\n-7\n"
+      },
+      {
+        "input": "5\n1 2 3 4 5\n"
+      },
+      {
+        "input": "6\n-1 -1 -1 -1 -1 -1\n"
+      },
+      {
+        "input": "4\n5 -10 5 -1\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "تجريب كل الأجزاء بطيء. فكّر في قرار واحد لكل عنصر."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "خلي cur أكبر مجموع بينتهي عند الموضع الحالي، وbest أكبر مجموع شفته."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "cur = max(a[i], cur + a[i]) وbest = max(best, cur)، وابدأ من أول عنصر عشان الأجزاء السالبة."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nlet cur=d[1], best=d[1];\nfor(let i=1;i<n;i++){\n  const x=d[1+i];\n  cur = Math.max(x, cur + x);\n  if(cur>best) best=cur;\n}\nconsole.log(best);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nlet best=-Infinity;\nfor(let i=0;i<n;i++){\n  let sum=0;\n  for(let j=i;j<n;j++){ sum+=d[1+j]; if(sum>best) best=sum; }\n}\nconsole.log(best);"
+  },
+  {
+    "slug": "search-insert-position",
+    "code": "D",
+    "title": "موضع الإدخال في مصفوفة مرتبة",
+    "title_en": "Search Insert Position",
+    "topic": "Binary Search",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة مرتبة تصاعديًا فيها n عدد صحيح مختلف، وعندك رقم x. لو x موجود في المصفوفة، اطبع موضعه (بمفاتيح تبدأ من 1). ولو مش موجود، اطبع الموضع اللي لو حطيته فيه تفضل المصفوفة مرتبة.\n\nمثال: المصفوفة [1, 3, 5, 6]: الرقم 5 موجود في الموضع 3، والرقم 2 المفروض يتحط في الموضع 2، والرقم 7 يتحط في الموضع 5 (آخر المصفوفة)، والرقم 0 في الموضع 1.\n\nالمطلوب تستغل إن المصفوفة مرتبة بدل المرور عليها من الأول.",
+    "input_format": "السطر الأول فيه n و x. السطر التاني فيه n عدد صحيح مرتب تصاعديًا.",
+    "output_format": "اطبع الموضع (من 1 لـ n+1).",
+    "constraints": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ القيم و x ≤ 10^9",
+      "المصفوفة مرتبة والقيم مختلفة",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "4 5\n1 3 5 6\n",
+        "output": "3\n"
+      },
+      {
+        "input": "4 2\n1 3 5 6\n",
+        "output": "2\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "4 5\n1 3 5 6\n",
+        "is_sample": true
+      },
+      {
+        "input": "4 2\n1 3 5 6\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 0\n5\n"
+      },
+      {
+        "input": "1 10\n5\n"
+      },
+      {
+        "input": "1 5\n5\n"
+      },
+      {
+        "input": "5 4\n1 2 3 5 6\n"
+      },
+      {
+        "input": "3 -5\n-9 -7 -1\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "المرور من الأول بيمشي، بس المصفوفة مرتبة فتقدر تنصّف البحث."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "محتاج أول موضع قيمته ≥ x."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "lower bound بالنص: لو a[mid] < x حرّك البداية، غير كده حرّك النهاية، والموضع النهائي + 1 هو الجواب."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], x=d[1];\nconst a=d.slice(2,2+n);\nlet lo=0, hi=n;\nwhile(lo<hi){ const mid=(lo+hi)>>1; if(a[mid]<x) lo=mid+1; else hi=mid; }\nconsole.log(lo+1);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], x=d[1];\nconst a=d.slice(2,2+n);\nlet pos=n+1;\nfor(let i=0;i<n;i++) if(a[i]>=x){ pos=i+1; break; }\nconsole.log(pos);"
+  },
+  {
+    "slug": "min-stack-operations",
+    "code": "E",
+    "title": "أصغر قيمة في مكدس",
+    "title_en": "Minimum in a Stack",
+    "topic": "Data Structures",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك سلسلة عمليات على مكدس، وكل عملية في سطر:\n\n- push x: حط x فوق المكدس.\n- pop: شيل اللي فوق المكدس (مضمون إن المكدس مش فاضي وقتها).\n- min: اطبع أصغر قيمة موجودة في المكدس دلوقتي.\n\nالمطلوب تطبع سطر لكل عملية min.\n\nمثال: push 5، push 2، min → 2، pop، min → 5.\n\nالمطلوب إن عملية min تبقى سريعة، مش تمر على كل عناصر المكدس كل مرة. فكّر إزاي تحفظ معلومات إضافية مع كل عنصر تدخله.",
+    "input_format": "السطر الأول فيه عدد العمليات n. بعدهم n سطر، كل سطر فيه عملية (push x أو pop أو min).",
+    "output_format": "اطبع سطر لكل عملية min، فيه أصغر قيمة في المكدس في اللحظة دي.",
+    "constraints": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ x ≤ 10^9",
+      "pop مش بيجي على مكدس فاضي",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "5\npush 5\npush 2\nmin\npop\nmin\n",
+        "output": "2\n5\n"
+      },
+      {
+        "input": "3\npush -3\nmin\nmin\n",
+        "output": "-3\n-3\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "5\npush 5\npush 2\nmin\npop\nmin\n",
+        "is_sample": true
+      },
+      {
+        "input": "3\npush -3\nmin\nmin\n",
+        "is_sample": true
+      },
+      {
+        "input": "2\npush 1\nmin\n"
+      },
+      {
+        "input": "6\npush 3\npush 1\npush 2\nmin\npop\nmin\n"
+      },
+      {
+        "input": "5\npush 0\npush 0\nmin\npop\nmin\n"
+      },
+      {
+        "input": "7\npush 5\npush 4\npush 3\nmin\npop\nmin\nmin\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "المرور على كل عنصر في كل min بطيء مع عمليات كتير."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "خزّن مع كل عنصر أصغر قيمة في المكدس لحد ما وصل هو."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "مكدس تاني للميني: كل push بيحط min(x, آخر ميني)، وكل pop بيشيل من الاتنين، فـ min بيبقى O(1)."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').split('\\n');\nconst n=Number(lines[0].trim());\nconst stack=[]; const mins=[];\nconst out=[];\nfor(let i=1;i<=n;i++){\n  const line=(lines[i]??'').replace(/\\r$/,'').trim();\n  if(!line) continue;\n  if(line.startsWith('push')){\n    const x=Number(line.split(/\\s+/)[1]);\n    stack.push(x);\n    mins.push(mins.length ? Math.min(x, mins[mins.length-1]) : x);\n  } else if(line==='pop'){\n    stack.pop(); mins.pop();\n  } else if(line==='min'){\n    out.push(mins[mins.length-1]);\n  }\n}\nconsole.log(out.join('\\n'));",
+    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').split('\\n');\nconst n=Number(lines[0].trim());\nconst stack=[];\nconst out=[];\nfor(let i=1;i<=n;i++){\n  const line=(lines[i]??'').replace(/\\r$/,'').trim();\n  if(!line) continue;\n  if(line.startsWith('push')) stack.push(Number(line.split(/\\s+/)[1]));\n  else if(line==='pop') stack.pop();\n  else if(line==='min') out.push(Math.min(...stack));\n}\nconsole.log(out.join('\\n'));"
+  },
+  {
+    "slug": "fibonacci-modulo",
+    "code": "F",
+    "title": "عدد فيبوناتشي مع باقي القسمة",
+    "title_en": "Fibonacci Modulo",
+    "topic": "Math",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nأعداد فيبوناتشي بتبدأ F(0) = 0 وF(1) = 1، وكل عدد بعد كده مجموع اللي قبله واللي قبله باثنين.\n\nالمطلوب F(n) باقي القسمة على 1,000,000,007.\n\nمثال: F(10) = 55، فالجواب 55. وF(0) = 0.\n\nالأعداد بتكبر بسرعة رهيبة، فحساب F(n) كعدد عادي بيطلع أكبر من أي نوع بيانات مع n كبيرة. خد الباقي في كل خطوة عشان تفضل الأرقام صغيرة.",
+    "input_format": "سطر واحد فيه العدد n.",
+    "output_format": "اطبع F(n) باقي القسمة على 1,000,000,007.",
+    "constraints": [
+      "0 ≤ n ≤ 10^6",
+      "الباقي على 1,000,000,007",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "10\n",
+        "output": "55\n"
+      },
+      {
+        "input": "0\n",
+        "output": "0\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "10\n",
+        "is_sample": true
+      },
+      {
+        "input": "0\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n"
+      },
+      {
+        "input": "2\n"
+      },
+      {
+        "input": "20\n"
+      },
+      {
+        "input": "1000\n"
+      },
+      {
+        "input": "100000\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "العدد الحقيقي بيكبر جدًا، فمتحسبهوش كامل."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "خد الباقي على 1e9+7 في كل خطوة، الناتج النهائي مش بيتأثر."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "حافظ على آخر عددين بس (a, b) وحدّثهم n مرة، والجواب a بعد التحديث الأخير."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nconst MOD=1000000007n;\nlet a=0n, b=1n;\nfor(let i=0;i<n;i++){ const t=(a+b)%MOD; a=b; b=t; }\nconsole.log(String(a%MOD));",
+    "brute": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nconst MOD=1000000007n;\nconst f=[0n,1n];\nfor(let i=2;i<=n;i++) f.push(f[i-1]+f[i-2]);\nconsole.log(String((f[n]??0n)%MOD));"
+  }
+]

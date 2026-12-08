@@ -1,11 +1,15 @@
-import { useEffect, useState } from 'react';
+import { Suspense, lazy, useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import AppShell from '../components/AppShell';
 import NotFound from '../components/NotFound';
-import CodeEditor, { languages } from '../components/CodeEditor';
+import { languages } from '../lib/languages.js';
 import DifficultyBadge from '../components/DifficultyBadge';
 import ProblemDiscussion from '../components/ProblemDiscussion';
 import { starterCode } from '../lib/uiMaps.js';
+
+// المحرر (CodeMirror + لغات) بيتحمّل لما الصفحة تكون ظاهرة: البيان والعدادات
+// بيظهروا فورًا، والمحرر بيلحقه. قبل كده كان بيقعد في نفس الحزمة (650KB).
+const CodeEditor = lazy(() => import('../components/CodeEditor.jsx'));
 
 import {
   getProblem,
@@ -353,11 +357,20 @@ export default function ProblemSolve() {
                 {t('تسليم')}
               </button>
             </div>
-            <CodeEditor
-              value={code}
-              onChange={(value) => setCodes((prev) => ({ ...prev, [language]: value }))}
-              language={language}
-            />
+            <Suspense
+              fallback={
+                <div className="editor-host editor-host--loading" aria-busy="true">
+                  <span className="spinner" />
+                  <span>{t('بنحمّل المحرر…')}</span>
+                </div>
+              }
+            >
+              <CodeEditor
+                value={code}
+                onChange={(value) => setCodes((prev) => ({ ...prev, [language]: value }))}
+                language={language}
+              />
+            </Suspense>
           </div>
 
           <div className={`console ${verdict?.label === 'Accepted' ? 'console--ok' : ''}`}>

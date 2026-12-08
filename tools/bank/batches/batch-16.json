@@ -1,0 +1,815 @@
+[
+  {
+    "slug": "count-divisible-by-k",
+    "code": "A",
+    "title": "عدد العناصر المقبولة القسمة",
+    "title_en": "Count Divisible by K",
+    "topic": "Data Structures",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة أعداد صحيحة وعدد صحيح موجب k. المطلوب عدد العناصر اللي بتقبل القسمة على k من غير باقي.\n\nالصفر بيقبل القسمة على أي عدد موجب فبيتحسب لو ظهر في المصفوفة. الأعداد السالبة بتتحسب بنفس الطريقة لو باقيها صفر.\n\nمثال: المصفوفة [3, 6, 9, 10, 12] و k = 3، العناصر المقبولة 3 و 6 و 9 و 12 فالجواب 4.",
+    "input_format": "السطر الأول فيه n و k، والسطر التاني فيه n عدد صحيح.",
+    "output_format": "اطبع عدد العناصر.",
+    "constraints": [
+      "1 ≤ n ≤ 200000",
+      "1 ≤ k ≤ 10^9",
+      "-10^9 ≤ ai ≤ 10^9",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "5 3\n3 6 9 10 12\n",
+        "output": "4\n"
+      },
+      {
+        "input": "3 7\n1 2 3\n",
+        "output": "0\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "5 3\n3 6 9 10 12\n",
+        "is_sample": true
+      },
+      {
+        "input": "3 7\n1 2 3\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 5\n0\n"
+      },
+      {
+        "input": "4 2\n-4 -2 2 3\n"
+      },
+      {
+        "input": "3 1000000000\n1000000000 2000000000 5\n"
+      },
+      {
+        "input": "2 1\n7 -7\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "عدّاد بيزيد كل مرة باقي القسمة على k يساوي صفر."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "الصفر بيقبل القسمة على أي k موجب."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "مرور واحد على المصفوفة بشرط x % k === 0."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1], a=d.slice(2,2+n);\nlet c=0;\nfor(const x of a) if(x%k===0) c++;\nconsole.log(c);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1], a=d.slice(2,2+n);\nconsole.log(a.filter(x=>x%k===0).length);"
+  },
+  {
+    "slug": "array-max-index",
+    "code": "B",
+    "title": "موضع أكبر قيمة",
+    "title_en": "Index of Maximum",
+    "topic": "Data Structures",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة أعداد صحيحة. المطلوب موضع أكبر قيمة فيها، والعد من صفر.\n\nلو أكبر قيمة متكررة في أكتر من موضع، اطبع أول موضع ظهرت فيه.\n\nمثال: [1, 5, 3, 5, 2] أكبر قيمة 5 وأول موضع ليها 1 فالجواب 1.",
+    "input_format": "السطر الأول فيه n، والسطر التاني فيه n عدد صحيح.",
+    "output_format": "اطبع موضع أكبر قيمة.",
+    "constraints": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ ai ≤ 10^9",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "5\n1 5 3 5 2\n",
+        "output": "1\n"
+      },
+      {
+        "input": "1\n7\n",
+        "output": "0\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "5\n1 5 3 5 2\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n7\n",
+        "is_sample": true
+      },
+      {
+        "input": "3\n-5 -1 -9\n"
+      },
+      {
+        "input": "4\n2 2 2 2\n"
+      },
+      {
+        "input": "3\n1 2 3\n"
+      },
+      {
+        "input": "4\n9 8 9 1\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "حافظ على أكبر قيمة وموضعها وانت ماشي."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "حدّث الموضع بس لما تلاقي قيمة أكبر بشكل صارم."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "الشرط الصارم بيضمن إنك تحتفظ بأول موضع عند التعادل."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nlet idx=0;\nfor(let i=1;i<n;i++) if(a[i]>a[idx]) idx=i;\nconsole.log(idx);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nlet mx=-Infinity;\nfor(const x of a) if(x>mx) mx=x;\nconsole.log(a.indexOf(mx));"
+  },
+  {
+    "slug": "count-consonants",
+    "code": "C",
+    "title": "عدد الحروف الساكنة",
+    "title_en": "Count Consonants",
+    "topic": "Strings",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك نص مكون من حروف إنجليزي صغيرة. الحروف الساكنة هي كل الحروف ما عدا حروف العلة a و e و i و o و u.\n\nالمطلوب عدد الحروف الساكنة في النص، والمسافات مش بتتحسب.\n\nمثال: \"hello\" فيها h و l و l سواكن فالجواب 3، و \"aeiou\" كلها حروف علة فالجواب 0.",
+    "input_format": "سطر واحد فيه النص.",
+    "output_format": "اطبع عدد الحروف الساكنة.",
+    "constraints": [
+      "1 ≤ طول النص ≤ 100000",
+      "النص حروف إنجليزي صغيرة ومسافات بس"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "hello\n",
+        "output": "3\n"
+      },
+      {
+        "input": "aeiou\n",
+        "output": "0\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "hello\n",
+        "is_sample": true
+      },
+      {
+        "input": "aeiou\n",
+        "is_sample": true
+      },
+      {
+        "input": "xyz\n"
+      },
+      {
+        "input": "banana\n"
+      },
+      {
+        "input": "a b\n"
+      },
+      {
+        "input": "q\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "عدّ الحروف اللي مش من الخمسة المشهورة ومش مسافة."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "ممكن تطرح عدد حروف العلة من عدد الحروف."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "امشي على النص وعدّ كل حرف مش من aeiou ومش مسافة."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nlet c=0;\nfor(const ch of s) if(ch!==' '&&!'aeiou'.includes(ch)) c++;\nconsole.log(c);",
+    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconst vowels=new Set(['a','e','i','o','u',' ']);\nlet c=0;\nfor(let i=0;i<s.length;i++) if(!vowels.has(s[i])) c++;\nconsole.log(c);"
+  },
+  {
+    "slug": "prefix-check",
+    "code": "D",
+    "title": "هل النص بادئة للتاني",
+    "title_en": "Prefix Check",
+    "topic": "Strings",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك نصين. المطلوب تعرف لو النص الأول بادئة للنص التاني، يعني لو التاني بيبدأ بكل حروف الأول بنفس الترتيب.\n\nلو النص الأول أطول من التاني فمستحيل يكون بادئة ليه.\n\nمثال: \"abc\" بادئة لـ \"abcdef\" فالجواب YES، لكن \"abc\" مش بادئة لـ \"abd\" فالجواب NO.",
+    "input_format": "السطر الأول فيه النص الأول، والسطر التاني فيه النص التاني.",
+    "output_format": "اطبع YES أو NO.",
+    "constraints": [
+      "1 ≤ طول كل نص ≤ 100000",
+      "النصوص حروف إنجليزي صغيرة بس"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "abc\nabcdef\n",
+        "output": "YES\n"
+      },
+      {
+        "input": "abc\nabd\n",
+        "output": "NO\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "abc\nabcdef\n",
+        "is_sample": true
+      },
+      {
+        "input": "abc\nabd\n",
+        "is_sample": true
+      },
+      {
+        "input": "a\na\n"
+      },
+      {
+        "input": "abcd\nabc\n"
+      },
+      {
+        "input": "x\nxyz\n"
+      },
+      {
+        "input": "ab\nab\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "قارن أول حروف النص التاني بحروف النص الأول."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "لو الطول الأول أكبر من التاني يبقى الجواب NO على طول."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "قارن الحرف بحرف لحد ما تخلص النص الأول."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst a=lines[0].trim(), b=lines[1].trim();\nconsole.log(b.startsWith(a)?'YES':'NO');",
+    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst a=lines[0].trim(), b=lines[1].trim();\nlet ok=a.length<=b.length;\nif(ok) for(let i=0;i<a.length;i++) if(a[i]!==b[i]){ ok=false; break; }\nconsole.log(ok?'YES':'NO');"
+  },
+  {
+    "slug": "longest-common-substring",
+    "code": "E",
+    "title": "أطول نص فرعي مشترك",
+    "title_en": "Longest Common Substring",
+    "topic": "DP",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك نصين. المطلوب طول أطول نص فرعي مشترك بينهم، والنص الفرعي لازم يكون متصل في الاتنين.\n\nده مختلف عن التسلسل المشترك لأن الحروف لازم تكون ورا بعضها من غير فجوات.\n\nمثال: \"abcdxyz\" و \"xyzabcd\" أطول نص فرعي مشترك طوله 4 وهو \"abcd\".",
+    "input_format": "السطر الأول فيه النص الأول، والسطر التاني فيه النص التاني.",
+    "output_format": "اطبع طول أطول نص فرعي مشترك.",
+    "constraints": [
+      "1 ≤ طول كل نص ≤ 1000",
+      "النصوص حروف إنجليزي صغيرة بس",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "abcdxyz\nxyzabcd\n",
+        "output": "4\n"
+      },
+      {
+        "input": "abc\nabc\n",
+        "output": "3\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "abcdxyz\nxyzabcd\n",
+        "is_sample": true
+      },
+      {
+        "input": "abc\nabc\n",
+        "is_sample": true
+      },
+      {
+        "input": "abc\ndef\n"
+      },
+      {
+        "input": "a\na\n"
+      },
+      {
+        "input": "ababc\nbabca\n"
+      },
+      {
+        "input": "aaaa\naa\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "خد بالك إن القطع لازم تكون متصلة، فلو حصل اختلاف القطعة بتخلص."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "dp[i][j] = طول أطول قطعة مشتركة بتنتهي عند الحرف i من الأول و j من التاني."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "لو الحرفين متساويين dp[i][j] = dp[i−1][j−1] + 1، وغير كده صفر، والجواب أكبر قيمة."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst s=lines[0].trim(), t=lines[1].trim();\nconst n=s.length, m=t.length;\nlet prev=new Array(m+1).fill(0);\nlet best=0;\nfor(let i=1;i<=n;i++){\n  const cur=new Array(m+1).fill(0);\n  for(let j=1;j<=m;j++){\n    if(s[i-1]===t[j-1]){ cur[j]=prev[j-1]+1; if(cur[j]>best) best=cur[j]; }\n  }\n  prev=cur;\n}\nconsole.log(best);",
+    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst s=lines[0].trim(), t=lines[1].trim();\nlet best=0;\nfor(let i=0;i<s.length;i++){\n  for(let j=0;j<t.length;j++){\n    let len=0;\n    while(i+len<s.length && j+len<t.length && s[i+len]===t[j+len]) len++;\n    if(len>best) best=len;\n  }\n}\nconsole.log(best);"
+  },
+  {
+    "slug": "count-paths-grid",
+    "code": "F",
+    "title": "عدد المسارات في شبكة",
+    "title_en": "Count Grid Paths",
+    "topic": "DP",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك شبكة بعدد r صف و c عمود، وبتبدأ من الخلية اللي فوق على الشمال وعايز توصل للخلية اللي تحت على اليمين.\n\nالمسموح تتحرك لليمين أو لتحت بس، والمطلوب عدد المسارات المختلفة.\n\nمثال: شبكة 3×3 فيها 6 مسارات مختلفة، وشبكة 1×1 فيها مسار واحد بس.",
+    "input_format": "سطر واحد فيه r و c.",
+    "output_format": "اطبع عدد المسارات.",
+    "constraints": [
+      "1 ≤ r, c ≤ 15",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "3 3\n",
+        "output": "6\n"
+      },
+      {
+        "input": "1 1\n",
+        "output": "1\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "3 3\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 1\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 5\n"
+      },
+      {
+        "input": "5 1\n"
+      },
+      {
+        "input": "2 2\n"
+      },
+      {
+        "input": "4 4\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "كل خلية ممكن تتوصل من فوق أو من الشمال."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "dp[i][j] = عدد المسارات للخلية i و j = مجموع اللي فوق واللي شمال."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "الصف الأول والعمود الأول كلهم 1، والباقي مجموع الخليتين اللي قبله."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst r=d[0], c=d[1];\nconst dp=new Array(c).fill(1);\nfor(let i=1;i<r;i++) for(let j=1;j<c;j++) dp[j]+=dp[j-1];\nconsole.log(dp[c-1]);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst r=d[0], c=d[1];\nfunction go(i,j){\n  if(i===r-1&&j===c-1) return 1;\n  let t=0;\n  if(i+1<r) t+=go(i+1,j);\n  if(j+1<c) t+=go(i,j+1);\n  return t;\n}\nconsole.log(go(0,0));"
+  },
+  {
+    "slug": "neighbors-of-node",
+    "code": "G",
+    "title": "جيران عقدة",
+    "title_en": "Neighbors of a Node",
+    "topic": "Graphs",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك رسم غير موجه بعدد n عقدة و m ضلع، وعندك عقدة معينة.\n\nالمطلوب تطبع كل العقد المتصلة بيها بضلع مباشر، مرتبة تصاعديًا وبينهم مسافة. لو مفيش جيران اطبع -1.\n\nمثال: رسم فيه 1-2 و 2-3 و 2-4، جيران العقدة 2 هم 1 و 3 و 4.",
+    "input_format": "السطر الأول فيه n و m، وبعده m سطر كل واحد فيه u و v، وبعدهم سطر فيه العقدة المطلوبة.",
+    "output_format": "اطبع جيران العقدة مرتبين، أو -1.",
+    "constraints": [
+      "1 ≤ n ≤ 200000",
+      "0 ≤ m ≤ 200000",
+      "1 ≤ u, v ≤ n",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "4 3\n1 2\n2 3\n2 4\n2\n",
+        "output": "1 3 4\n"
+      },
+      {
+        "input": "3 0\n1\n",
+        "output": "-1\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "4 3\n1 2\n2 3\n2 4\n2\n",
+        "is_sample": true
+      },
+      {
+        "input": "3 0\n1\n",
+        "is_sample": true
+      },
+      {
+        "input": "2 1\n1 2\n1\n"
+      },
+      {
+        "input": "5 4\n1 2\n2 3\n3 4\n4 5\n3\n"
+      },
+      {
+        "input": "3 3\n1 2\n2 3\n3 1\n2\n"
+      },
+      {
+        "input": "4 2\n1 2\n3 4\n4\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "كل ضلع بيضيف جار للطرفين."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "اجمع جيران كل عقدة في قائمة، وبعدها رتب قائمة العقدة المطلوبة."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "لو القائمة فاضية اطبع -1، وغير كده اطبعها مرتبة."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], m=d[1];\nconst adj=Array.from({length:n+1},()=>[]);\nlet p=2;\nfor(let i=0;i<m;i++){ const u=d[p++], v=d[p++]; adj[u].push(v); adj[v].push(u); }\nconst node=d[p];\nconst list=adj[node].slice().sort((x,y)=>x-y);\nconsole.log(list.length?list.join(' '):'-1');",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], m=d[1];\nconst edges=[];\nlet p=2;\nfor(let i=0;i<m;i++) edges.push([d[p++],d[p++]]);\nconst node=d[p];\nconst list=[];\nfor(const [u,v] of edges){\n  if(u===node) list.push(v);\n  if(v===node) list.push(u);\n}\nlist.sort((x,y)=>x-y);\nconsole.log(list.length?list.join(' '):'-1');"
+  },
+  {
+    "slug": "toggle-bit",
+    "code": "H",
+    "title": "تبديل بت معين",
+    "title_en": "Toggle a Bit",
+    "topic": "Bitmask",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك عدد صحيح غير سالب n وموضع بت k، والعد من صفر يعني البت صفر هو أقل بت.\n\nالمطلوب تبدل قيمة البت ده: لو كان 1 يبقى 0، ولو كان 0 يبقى 1، وباقي البتات تفضل زي ما هي.\n\nمثال: 10 بالثنائي 1010، وتبديل البت رقم 1 بيغير القيمة لـ 1000 اللي هي 8.",
+    "input_format": "سطر واحد فيه n و k.",
+    "output_format": "اطبع العدد بعد التبديل.",
+    "constraints": [
+      "0 ≤ n < 2^30",
+      "0 ≤ k < 30",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "10 1\n",
+        "output": "8\n"
+      },
+      {
+        "input": "0 0\n",
+        "output": "1\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "10 1\n",
+        "is_sample": true
+      },
+      {
+        "input": "0 0\n",
+        "is_sample": true
+      },
+      {
+        "input": "7 0\n"
+      },
+      {
+        "input": "7 2\n"
+      },
+      {
+        "input": "1 0\n"
+      },
+      {
+        "input": "1023 5\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "عملية XOR مع قناع فيه البت المطلوب بس هي اللي بتعمل التبديل."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "القناع = 1 مزحوف لليسار k مرة."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "الجواب = n XOR (1 << k)."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1];\nconsole.log(n^(1<<k));",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1];\nlet v=0;\nfor(let b=0;b<30;b++){\n  let bit=Math.floor(n/Math.pow(2,b))%2;\n  if(b===k) bit=1-bit;\n  if(bit) v+=Math.pow(2,b);\n}\nconsole.log(v);"
+  },
+  {
+    "slug": "upper-bound-index",
+    "code": "I",
+    "title": "أول موضع أكبر من قيمة",
+    "title_en": "Upper Bound Index",
+    "topic": "Binary Search",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة مرتبة تصاعديًا وقيمة x. المطلوب أول موضع فيه قيمة أكبر من x بشكل صارم، والعد من صفر.\n\nلو كل العناصر أصغر من أو تساوي x، اطبع عدد عناصر المصفوفة.\n\nمثال: [1, 2, 2, 2, 3, 4] والقيمة 2، أول موضع أكبر من 2 هو 4 لأن قيمته 3.",
+    "input_format": "السطر الأول فيه n و x، والسطر التاني فيه n عدد صحيح مرتب تصاعديًا.",
+    "output_format": "اطبع أول موضع أكبر من x.",
+    "constraints": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ ai, x ≤ 10^9",
+      "المصفوفة مرتبة تصاعديًا",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "6 2\n1 2 2 2 3 4\n",
+        "output": "4\n"
+      },
+      {
+        "input": "3 9\n1 2 3\n",
+        "output": "3\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "6 2\n1 2 2 2 3 4\n",
+        "is_sample": true
+      },
+      {
+        "input": "3 9\n1 2 3\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 5\n5\n"
+      },
+      {
+        "input": "4 0\n1 2 3 4\n"
+      },
+      {
+        "input": "5 -1\n-3 -2 -1 0 1\n"
+      },
+      {
+        "input": "2 1\n1 2\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "المطلوب أول عنصر قيمته أكبر من x بشكل صارم."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "بحث ثنائي على الشرط a[mid] > x."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "لو مفيش عنصر بيحقق الشرط، الجواب بيبقى n."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], x=d[1], a=d.slice(2,2+n);\nlet lo=0, hi=n;\nwhile(lo<hi){ const mid=(lo+hi)>>1; if(a[mid]>x) hi=mid; else lo=mid+1; }\nconsole.log(lo);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], x=d[1], a=d.slice(2,2+n);\nlet ans=n;\nfor(let i=0;i<n;i++) if(a[i]>x){ ans=i; break; }\nconsole.log(ans);"
+  },
+  {
+    "slug": "absolute-difference",
+    "code": "J",
+    "title": "الفرق المطلق بين عددين",
+    "title_en": "Absolute Difference",
+    "topic": "Math",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك عددين صحيحين. المطلوب الفرق المطلق بينهم، يعني الفرق من غير إشارة، فدائمًا بيطلع صفر أو موجب.\n\nالترتيب مش مهم، الفرق بين 5 و 12 زي الفرق بين 12 و 5.\n\nمثال: الفرق بين 5 و 12 هو 7، والفرق بين 3 و 3 هو 0.",
+    "input_format": "سطر واحد فيه عددين بينهم مسافة.",
+    "output_format": "اطبع الفرق المطلق.",
+    "constraints": [
+      "-10^9 ≤ a, b ≤ 10^9",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "5 12\n",
+        "output": "7\n"
+      },
+      {
+        "input": "3 3\n",
+        "output": "0\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "5 12\n",
+        "is_sample": true
+      },
+      {
+        "input": "3 3\n",
+        "is_sample": true
+      },
+      {
+        "input": "-5 5\n"
+      },
+      {
+        "input": "0 -7\n"
+      },
+      {
+        "input": "-1000000000 1000000000\n"
+      },
+      {
+        "input": "12 5\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "اطرح الأصغر من الأكبر أو خد القيمة المطلقة للفرق."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "دالة القيمة المطلقة بتحل الحالتين."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "الجواب = |a − b|."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconsole.log(Math.abs(d[0]-d[1]));",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst a=d[0], b=d[1];\nconsole.log(a>b?a-b:b-a);"
+  },
+  {
+    "slug": "gcd-of-three",
+    "code": "K",
+    "title": "القاسم المشترك الأكبر لتلات أعداد",
+    "title_en": "GCD of Three Numbers",
+    "topic": "Number Theory",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك تلات أعداد صحيحة موجبة. المطلوب القاسم المشترك الأكبر بينهم، يعني أكبر عدد بيقبل القسمة على التلاتة من غير باقي.\n\nممكن تحسب القاسم بين أول عددين، وبعدها القاسم بين الناتج والعدد التالت.\n\nمثال: 12 و 18 و 24 القاسم المشترك الأكبر بينهم 6، و 7 و 11 و 13 الجواب 1.",
+    "input_format": "سطر واحد فيه تلات أعداد بينهم مسافة.",
+    "output_format": "اطبع القاسم المشترك الأكبر.",
+    "constraints": [
+      "1 ≤ a, b, c ≤ 10^9",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "12 18 24\n",
+        "output": "6\n"
+      },
+      {
+        "input": "7 11 13\n",
+        "output": "1\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "12 18 24\n",
+        "is_sample": true
+      },
+      {
+        "input": "7 11 13\n",
+        "is_sample": true
+      },
+      {
+        "input": "5 5 5\n"
+      },
+      {
+        "input": "1 1 1\n"
+      },
+      {
+        "input": "1000000000 500000000 250000000\n"
+      },
+      {
+        "input": "6 10 15\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "القاسم المشترك الأكبر عملية بتتجمع، فتقدر تحسبها على مرتين."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "g = gcd(a, b) وبعدها gcd(g, c)."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "خوارزمية إقليدس كفاية لكل خطوة."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nfunction gcd(x,y){ while(y){ const t=x%y; x=y; y=t; } return x; }\nconsole.log(gcd(gcd(d[0],d[1]),d[2]));",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst [a,b,c]=d;\nlet g=1;\nfor(let x=1;x<=Math.min(a,b,c);x++) if(a%x===0&&b%x===0&&c%x===0) g=x;\nconsole.log(g);"
+  },
+  {
+    "slug": "vowel-count-per-word",
+    "code": "L",
+    "title": "عدد حروف العلة في كل كلمة",
+    "title_en": "Vowels Per Word",
+    "topic": "Strings",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك جملة فيها كلمات بينهم مسافات. المطلوب لكل كلمة عدد حروف العلة فيها، وحروف العلة هي a و e و i و o و u.\n\nاطبع الأعداد بالترتيب اللي بتيجي بيه الكلمات، بينهم مسافة، وممكن يكون العدد صفر لكلمة.\n\nمثال: \"hello world\" الكلمة الأولى فيها e و o فعددها 2، والتانية فيها o فعددها 1، فالناتج 2 و 1.",
+    "input_format": "سطر واحد فيه الجملة.",
+    "output_format": "اطبع عدد حروف العلة لكل كلمة بينهم مسافة.",
+    "constraints": [
+      "1 ≤ طول الجملة ≤ 100000",
+      "الجملة حروف إنجليزي صغيرة ومسافات بس"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "hello world\n",
+        "output": "2 1\n"
+      },
+      {
+        "input": "abc def\n",
+        "output": "1 1\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "hello world\n",
+        "is_sample": true
+      },
+      {
+        "input": "abc def\n",
+        "is_sample": true
+      },
+      {
+        "input": "xyz\n"
+      },
+      {
+        "input": "aeiou bcd\n"
+      },
+      {
+        "input": "a a a\n"
+      },
+      {
+        "input": "programming is fun\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "اقسم الجملة لكلمات، وعدّ حروف العلة في كل كلمة لوحدها."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "دالة مساعدة بتعد حروف العلة في نص واحد."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "طبّق الدالة على كل كلمة واجمع الأعداد بمسافة."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconst words=s.split(/\\s+/).filter(Boolean);\nconst out=words.map(w=>{\n  let c=0;\n  for(const ch of w) if('aeiou'.includes(ch)) c++;\n  return c;\n});\nconsole.log(out.join(' '));",
+    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconst words=s.split(/\\s+/).filter(Boolean);\nconst set=new Set(['a','e','i','o','u']);\nconst out=[];\nfor(const w of words){\n  let c=0;\n  for(let i=0;i<w.length;i++) if(set.has(w[i])) c++;\n  out.push(c);\n}\nconsole.log(out.join(' '));"
+  }
+]

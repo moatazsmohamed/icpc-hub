@@ -15,14 +15,19 @@
 import { Router } from 'express';
 import { supabaseAdmin } from '../lib/supabase.js';
 import { parse, paginationSchema, submissionSchema } from '../lib/validate.js';
-import { conflict, forbidden, notFound, tooMany } from '../lib/errors.js';
+import { conflict, forbidden, notFound, tooMany, unavailable } from '../lib/errors.js';
 import { requireAuth, isAdmin } from '../lib/auth.js';
-import { submissionLimiter } from '../lib/rateLimit.js';
+import { submissionLimiter, recheckLimiter } from '../lib/rateLimit.js';
 import { clientIp } from '../lib/sanitize.js';
 import { log, securityEvent } from '../lib/logger.js';
-import { enqueueSubmission, queueHasRoom } from '../judge/worker.js';
+import { enqueueSubmission, judgeNow, queueHasRoom } from '../judge/worker.js';
+import { isServerlessEnv } from '../lib/runtime.js';
+import { judgingEnabled } from '../judge/policy.js';
 import { config } from '../config.js';
 import { generateReview } from '../lib/codereview.js';
+import { canAccessContest } from '../lib/contestAccess.js';
+import { loadOpenedLevel } from '../lib/hintAccess.js';
+import { shouldRecheck, staleClaimIso } from '../lib/recheck.js';
 
 export const submissionsRouter = Router();
 
@@ -41,6 +46,15 @@ async function canViewSubmission(user, submission) {
 
 submissionsRouter.post('/', requireAuth, submissionLimiter, async (req, res, next) => {
   try {
+    // التصحيح مقفول على السيرفر ده (JUDGE_BACKEND=none): بنرفض قبل أي صف في
+    // الداتابيز وقبل أي شغل، برسالة الواجهة تقدر تعرضها زي ما هي.
+    if (!judgingEnabled(config.JUDGE_BACKEND)) {
+      throw unavailable(
+        'judge_disabled',
+        'التصحيح مش متفعل على السيرفر ده لسه. التسليم هيتاح أول ما محرك التصحيح يتوصل، وباقي الموقع شغال عادي.',
+      );
+    }
+
     const body = parse(submissionSchema, req.body);
     const ip = clientIp(req);
 
@@ -55,10 +69,20 @@ submissionsRouter.post('/', requireAuth, submissionLimiter, async (req, res, nex
     if (body.contest_id) {
       const { data: contest } = await supabaseAdmin
         .from('contests')
-        .select('id, start_time, end_time')
+        .select('id, start_time, end_time, is_public, created_by')
         .eq('id', body.contest_id)
         .maybeSingle();
       if (!contest) throw notFound('المسابقة مش موجودة');
+
+      // مسابقة مش بتاعته (خاصة لمدرب تاني) = مش موجودة بالنسبة له. من غير
+      // الفحص ده أي حد معاه الـ contest_id كان يبعت تسليم جواها.
+      if (!(await canAccessContest(supabaseAdmin, req.user, contest))) {
+        await securityEvent('contest.unauthorized_submission', {
+          user_id: req.user.id,
+          contest_id: contest.id,
+        });
+        throw notFound('المسابقة مش موجودة');
+      }
 
       const now = Date.now();
       if (now < new Date(contest.start_time).getTime()) throw conflict('المسابقة لسه مابدأتش');
@@ -72,6 +96,14 @@ submissionsRouter.post('/', requireAuth, submissionLimiter, async (req, res, nex
         .maybeSingle();
       if (!link) throw notFound('المسألة مش ضمن المسابقة دي');
     }
+
+    // التلميحات: بنقرا المستوى من سجل السيرفر (audit_log) مش من الـ body.
+    // `body.hint_level` لسه مقبول في الفاليديشن للتوافق، بس بيتجاهل تمامًا —
+    // من غير كده أي طالب يقرا التلميحات ويبعت 0 وياخد النقاط كاملة.
+    const hintLevel = await loadOpenedLevel(supabaseAdmin, {
+      userId: req.user.id,
+      problemId: problem.id,
+    });
 
     // بنسأل الطابور قبل ما نعمل الصف — من غير كده الصف بيتعمل pending وبعدين
     // الـ enqueue بيرمي، والصف يفضل pending للأبد (#9).
@@ -89,7 +121,7 @@ submissionsRouter.post('/', requireAuth, submissionLimiter, async (req, res, nex
         language: body.language,
         code: body.code,
         verdict: 'pending',
-        hint_level: body.hint_level,
+        hint_level: hintLevel,
         client_ip: ip,
       })
       .select('id, created_at')
@@ -106,7 +138,8 @@ submissionsRouter.post('/', requireAuth, submissionLimiter, async (req, res, nex
         contest_id: body.contest_id ?? null,
         language: body.language,
         code_bytes: Buffer.byteLength(body.code, 'utf8'),
-        hint_level: body.hint_level,
+        hint_level: hintLevel,
+        hint_level_from_client: body.hint_level,
       },
     });
 
@@ -116,6 +149,35 @@ submissionsRouter.post('/', requireAuth, submissionLimiter, async (req, res, nex
       problem_id: body.problem_id,
       language: body.language,
     });
+
+    // serverless: مفيش عملية طويلة العمر تكمّل الطابور، فالتصحيح بيحصل هنا
+    // جوه الطلب بميزانية وقت. اللي يعدّي الميزانية بيفضل pending، ودالة
+    // الكنس (/api/internal/judge/sweep) بتاخده.
+    if (isServerlessEnv()) {
+      const inline = await judgeNow(inserted.id, { budgetMs: config.JUDGE_INLINE_BUDGET_MS });
+      const { data: fresh } = await supabaseAdmin
+        .from('submissions')
+        .select('id, verdict, points, judged_at')
+        .eq('id', inserted.id)
+        .maybeSingle();
+
+      log.info('submission.inline_judge', {
+        submission_id: inserted.id,
+        status: inline.status,
+        elapsed_ms: inline.elapsed_ms,
+      });
+
+      return res.status(202).json({
+        id: inserted.id,
+        verdict: fresh?.verdict ?? 'pending',
+        judged_inline: inline.status === 'done',
+        created_at: inserted.created_at,
+        message:
+          inline.status === 'done'
+            ? 'التسليم اتصحح'
+            : 'التسليم اتسجل وجاري التصحيح',
+      });
+    }
 
     try {
       enqueueSubmission(inserted.id);
@@ -224,6 +286,78 @@ submissionsRouter.post('/:id/review', requireAuth, async (req, res, next) => {
     });
 
     res.json({ submission_id: submission.id, ...review });
+  } catch (err) {
+    next(err);
+  }
+});
+
+/**
+ * POST /api/submissions/:id/recheck
+ *
+ * التسليم اللي فضل pending (عدّى ميزانية وقت الطلب، أو العملية اتجمّدت) بيتاخد
+ * تاني لما صاحبه يطلب — من غير cron ومن غير ما نطلب من الطالب يعمل حاجة.
+ * الحجز على judged_at شرطي، فلو حد تاني بيصححه دلوقتي الطلب بيرجع زي ما هو.
+ */
+submissionsRouter.post('/:id/recheck', requireAuth, recheckLimiter, async (req, res, next) => {
+  try {
+    if (!judgingEnabled(config.JUDGE_BACKEND)) {
+      throw unavailable(
+        'judge_disabled',
+        'التصحيح مش متفعل على السيرفر ده لسه. التسليم هيتاح أول ما محرك التصحيح يتوصل، وباقي الموقع شغال عادي.',
+      );
+    }
+
+    const { data: row, error } = await supabaseAdmin
+      .from('submissions')
+      .select('id, user_id, verdict, judged_at, created_at')
+      .eq('id', req.params.id)
+      .maybeSingle();
+    if (error) throw error;
+    if (!row) throw notFound('التسليم مش موجود');
+    if (row.user_id !== req.user.id && !isAdmin(req.user)) throw notFound('التسليم مش موجود');
+
+    const readFresh = async () => {
+      const { data: fresh } = await supabaseAdmin
+        .from('submissions')
+        .select('id, verdict, judged_at')
+        .eq('id', row.id)
+        .maybeSingle();
+      return fresh ?? { id: row.id, verdict: row.verdict, judged_at: row.judged_at };
+    };
+
+    if (!shouldRecheck(row)) {
+      const fresh = await readFresh();
+      return res.json({ id: fresh.id, verdict: fresh.verdict, claimed: false });
+    }
+
+    const { data: claimed, error: claimError } = await supabaseAdmin
+      .from('submissions')
+      .update({ judged_at: new Date().toISOString() })
+      .eq('id', row.id)
+      .eq('verdict', 'pending')
+      .or(`judged_at.is.null,judged_at.lt.${staleClaimIso()}`)
+      .select('id');
+    if (claimError) throw claimError;
+
+    if (!Array.isArray(claimed) || claimed.length === 0) {
+      const fresh = await readFresh();
+      return res.json({ id: fresh.id, verdict: fresh.verdict, claimed: false });
+    }
+
+    const result = await judgeNow(row.id, { budgetMs: config.JUDGE_INLINE_BUDGET_MS });
+    const fresh = await readFresh();
+    log.info('submission.recheck', {
+      submission_id: row.id,
+      status: result.status,
+      elapsed_ms: result.elapsed_ms,
+      verdict: fresh.verdict,
+    });
+    res.json({
+      id: fresh.id,
+      verdict: fresh.verdict,
+      claimed: true,
+      judged_inline: result.status === 'done',
+    });
   } catch (err) {
     next(err);
   }

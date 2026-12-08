@@ -17,9 +17,14 @@ import { contestsRouter } from './routes/contests.js';
 import { contestFeedRouter } from './routes/contestFeed.js';
 import { teamsRouter } from './routes/teams.js';
 import { reviewsRouter } from './routes/reviews.js';
+import { communityRouter } from './routes/community.js';
 import { featuresRouter } from './routes/features.js';
+import { statsRouter } from './routes/stats.js';
 import { leaderboardRouter } from './routes/leaderboard.js';
+import { usersRouter } from './routes/users.js';
 import { healthRouter } from './routes/health.js';
+import { adminRouter } from './routes/admin.js';
+import { internalRouter } from './routes/internal.js';
 
 export function createApp() {
   const app = express();
@@ -124,6 +129,7 @@ export function createApp() {
 
   // ---------------------------------------------------------------------------
   // 6) حد عام لكل IP قبل أي شغل
+  // (بيتركّب قبل optionalAuth، فالمفتاح هنا IP بس، مش المستخدم)
   // ---------------------------------------------------------------------------
   app.use(globalLimiter);
 
@@ -136,6 +142,7 @@ export function createApp() {
   // ---------------------------------------------------------------------------
   app.use('/healthz', healthRouter);
   app.use('/api/features', featuresRouter);
+  app.use('/api/stats', statsRouter);
   app.use('/api/auth', authRouter);
   app.use('/api/problems', problemsRouter);
   app.use('/api/submissions', submissionsRouter);
@@ -143,7 +150,13 @@ export function createApp() {
   app.use('/api/contests', contestsRouter);
   app.use('/api/teams', teamsRouter);
   app.use('/api/reviews', reviewsRouter);
+  app.use('/api/community', communityRouter);
   app.use('/api/leaderboard', leaderboardRouter);
+  app.use('/api/users', usersRouter);
+  // لوحة الإدارة: كل مساراتها أدمن بس (الحماية جوه الراوتر نفسه).
+  app.use('/api/admin', adminRouter);
+  // مسارات داخلية (كنس التصحيح على serverless) — بتتحمي بتوكن، مش بجلسة.
+  app.use('/api/internal', internalRouter);
 
   app.get('/', (_req, res) => {
     res.json({
@@ -159,6 +172,8 @@ export function createApp() {
         '/api/teams',
         '/api/reviews',
         '/api/leaderboard',
+        '/api/leaderboard/public',
+        '/api/users/:handle',
       ],
     });
   });

@@ -1,0 +1,411 @@
+[
+  {
+    "slug": "min-common-value-two-arrays",
+    "code": "A",
+    "title": "أصغر قيمة مشتركة",
+    "title_en": "Minimum Common Value",
+    "topic": "Data Structures",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك مصفوفتين. المطلوب أصغر قيمة موجودة في الاتنين مع بعض، أو -1 لو مفيش قيمة مشتركة.\n\nمثال: [1, 5, 3] و[4, 3, 2] → 3. و[7, 9] و[9, 7] → 7. و[1, 2] و[3, 4] → -1.\n\nحط قيم مصفوفة في مجموعة، ومر على التانية وخد أصغر قيمة موجودة في المجموعة.",
+    "input_format": "السطر الأول فيه n وm. السطر التاني فيه n عدد. السطر التالت فيه m عدد.",
+    "output_format": "اطبع أصغر قيمة مشتركة أو -1.",
+    "constraints": [
+      "1 ≤ n, m ≤ 200000",
+      "-10^9 ≤ القيم ≤ 10^9",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "3 3\n1 5 3\n4 3 2\n",
+        "output": "3\n"
+      },
+      {
+        "input": "2 2\n1 2\n3 4\n",
+        "output": "-1\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "3 3\n1 5 3\n4 3 2\n",
+        "is_sample": true
+      },
+      {
+        "input": "2 2\n1 2\n3 4\n",
+        "is_sample": true
+      },
+      {
+        "input": "2 2\n7 9\n9 7\n"
+      },
+      {
+        "input": "1 1\n5\n5\n"
+      },
+      {
+        "input": "3 3\n-5 0 5\n5 0 -5\n"
+      },
+      {
+        "input": "2 3\n10 20\n30 40 50\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "محتاج تعرف القيم المشتركة الأول."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "مجموعة (set) بقيم مصفوفة واحدة."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "مر على التانية وخد أصغر قيمة موجودة في المجموعة."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst n=d[p++], m=d[p++];\nconst set=new Set();\nfor(let i=0;i<n;i++) set.add(d[p++]);\nlet best=Infinity;\nfor(let i=0;i<m;i++){ const x=d[p++]; if(set.has(x)&&x<best) best=x; }\nconsole.log(best===Infinity?-1:best);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst n=d[p++], m=d[p++];\nconst A=d.slice(p,p+n); p+=n;\nconst B=d.slice(p,p+m);\nlet best=Infinity;\nfor(const x of A) for(const y of B) if(x===y&&x<best) best=x;\nconsole.log(best===Infinity?-1:best);"
+  },
+  {
+    "slug": "sum-of-unique-elements",
+    "code": "B",
+    "title": "مجموع العناصر اللي بتظهر مرة واحدة",
+    "title_en": "Sum of Unique Elements",
+    "topic": "Data Structures",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح. المطلوب مجموع القيم اللي بتظهر مرة واحدة بس في المصفوفة.\n\nمثال: [1, 2, 3, 2] القيم اللي بتظهر مرة واحدة: 1 و3 → المجموع 4. و[1, 1, 1, 1] → 0. و[5] → 5.\n\nعدّ تكرار كل قيمة الأول، وبعدها اجمع اللي تكراره 1.",
+    "input_format": "السطر الأول فيه n. السطر التاني فيه n عدد صحيح.",
+    "output_format": "اطبع المجموع.",
+    "constraints": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ القيم ≤ 10^9",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "4\n1 2 3 2\n",
+        "output": "4\n"
+      },
+      {
+        "input": "4\n1 1 1 1\n",
+        "output": "0\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "4\n1 2 3 2\n",
+        "is_sample": true
+      },
+      {
+        "input": "4\n1 1 1 1\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n5\n"
+      },
+      {
+        "input": "3\n-1 -1 2\n"
+      },
+      {
+        "input": "5\n7 7 8 9 9\n"
+      },
+      {
+        "input": "3\n0 0 0\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "محتاج تكرار كل قيمة."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "قاموس تكرارات."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "اجمع كل قيمة تكرارها 1."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst cnt=new Map();\nfor(let i=0;i<n;i++){ const x=d[1+i]; cnt.set(x,(cnt.get(x)??0)+1); }\nlet sum=0;\nfor(const [v,c] of cnt) if(c===1) sum+=v;\nconsole.log(sum);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nlet sum=0;\nfor(let i=0;i<n;i++){\n  let c=0;\n  for(let j=0;j<n;j++) if(a[j]===a[i]) c++;\n  if(c===1) sum+=a[i];\n}\nconsole.log(sum);"
+  },
+  {
+    "slug": "is-valid-sudoku",
+    "code": "C",
+    "title": "هل لوحة السودوكو صحيحة؟",
+    "title_en": "Valid Sudoku",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك لوحة سودوكو 9×9 مملوءة جزئيًا بالأرقام من 1 لـ9، والخانات الفاضية بتبقى 0. المطلوب تعرف هل اللوحة صحيحة: مفيش رقم متكرر في نفس الصف، ولا نفس العمود، ولا نفس المربع 3×3.\n\nمثال: لوحة فيها 5 في نفس الصف مرتين → NO. ولوحة فيها تكرار في نفس المربع 3×3 → NO. والخانات الفاضية (0) مش بتتحسب.\n\nاطبع YES أو NO.",
+    "input_format": "تسعة سطور، كل سطر فيه 9 أرقام من 0 لـ9 مفصولة بمسافة.",
+    "output_format": "اطبع YES أو NO.",
+    "constraints": [
+      "اللوحة 9×9 دايمًا",
+      "القيم من 0 لـ9",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "5 3 0 0 7 0 0 0 0\n6 0 0 1 9 5 0 0 0\n0 9 8 0 0 0 0 6 0\n8 0 0 0 6 0 0 0 3\n4 0 0 8 0 3 0 0 1\n7 0 0 0 2 0 0 0 6\n0 6 0 0 0 0 2 8 0\n0 0 0 4 1 9 0 0 5\n0 0 0 0 8 0 0 7 9\n",
+        "output": "YES\n"
+      },
+      {
+        "input": "8 3 0 0 7 0 0 0 0\n6 0 0 1 9 5 0 0 0\n0 9 8 0 0 0 0 6 0\n8 0 0 0 6 0 0 0 3\n4 0 0 8 0 3 0 0 1\n7 0 0 0 2 0 0 0 6\n0 6 0 0 0 0 2 8 0\n0 0 0 4 1 9 0 0 5\n0 0 0 0 8 0 0 7 9\n",
+        "output": "NO\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "5 3 0 0 7 0 0 0 0\n6 0 0 1 9 5 0 0 0\n0 9 8 0 0 0 0 6 0\n8 0 0 0 6 0 0 0 3\n4 0 0 8 0 3 0 0 1\n7 0 0 0 2 0 0 0 6\n0 6 0 0 0 0 2 8 0\n0 0 0 4 1 9 0 0 5\n0 0 0 0 8 0 0 7 9\n",
+        "is_sample": true
+      },
+      {
+        "input": "8 3 0 0 7 0 0 0 0\n6 0 0 1 9 5 0 0 0\n0 9 8 0 0 0 0 6 0\n8 0 0 0 6 0 0 0 3\n4 0 0 8 0 3 0 0 1\n7 0 0 0 2 0 0 0 6\n0 6 0 0 0 0 2 8 0\n0 0 0 4 1 9 0 0 5\n0 0 0 0 8 0 0 7 9\n",
+        "is_sample": true
+      },
+      {
+        "input": "0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0\n"
+      },
+      {
+        "input": "1 2 3 4 5 6 7 8 9\n4 5 6 7 8 9 1 2 3\n7 8 9 1 2 3 4 5 6\n2 3 4 5 6 7 8 9 1\n5 6 7 8 9 1 2 3 4\n8 9 1 2 3 4 5 6 7\n3 4 5 6 7 8 9 1 2\n6 7 8 9 1 2 3 4 5\n9 1 2 3 4 5 6 7 8\n"
+      },
+      {
+        "input": "1 1 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0\n"
+      },
+      {
+        "input": "1 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0\n0 0 1 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "ثلاث فحوصات: صفوف، أعمدة، مربعات 3×3."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "استخدم مجموعات للتحقق من التكرار."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "مر على كل خانة غير صفرية وسجّل (الصف، الرقم) و(العمود، الرقم) و(المربع، الرقم) في مجموعات، ولو أي واحد اتكرر يبقى NO."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst rows=fs.readFileSync(0,'utf8').trim().split('\\n').map((l)=>l.trim().split(/\\s+/).map(Number));\nconst seen=new Set();\nlet ok=true;\nfor(let i=0;i<9;i++) for(let j=0;j<9;j++){\n  const v=rows[i][j];\n  if(v===0) continue;\n  const keys=[`r${i}-${v}`, `c${j}-${v}`, `b${Math.floor(i/3)}-${Math.floor(j/3)}-${v}`];\n  for(const k of keys){ if(seen.has(k)) ok=false; seen.add(k); }\n}\nconsole.log(ok?'YES':'NO');",
+    "brute": "const fs=require('fs');\nconst g=fs.readFileSync(0,'utf8').trim().split('\\n').map((l)=>l.trim().split(/\\s+/).map(Number));\nlet ok=true;\nfor(let i=0;i<9;i++) for(let j=0;j<9;j++){\n  if(g[i][j]===0) continue;\n  for(let k=0;k<9;k++){\n    if(k!==j && g[i][k]===g[i][j]) ok=false;\n    if(k!==i && g[k][j]===g[i][j]) ok=false;\n  }\n  const bi=Math.floor(i/3)*3, bj=Math.floor(j/3)*3;\n  for(let r=bi;r<bi+3;r++) for(let c=bj;c<bj+3;c++) if((r!==i||c!==j) && g[r][c]===g[i][j]) ok=false;\n}\nconsole.log(ok?'YES':'NO');"
+  },
+  {
+    "slug": "min-steps-to-anagram",
+    "code": "D",
+    "title": "أقل خطوات لتحويل نصين لجناس",
+    "title_en": "Min Steps to Anagram",
+    "topic": "Strings",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك نصين بنفس الطول مكوّنين من حروف إنجليزية صغيرة. في كل خطوة تقدر تبدّل حرف في النص الأول بأي حرف تاني. المطلوب أقل عدد خطوات تخلي بيه النص الأول جناس للنص التاني (نفس الحروف بنفس التكرار).\n\nمثال: \"bab\" و\"aba\" → الحروف مختلفة في حرفين؟ التكرار في الأول b:2,a:1 وفي التاني a:2,b:1، فمحتاج خطوة واحدة (بدّل b بـa) → 1. و\"abc\" و\"cba\" → 0.\n\nالفكرة: لكل حرف، عدد الحروف اللي مش متطابقة = الطول - مجموع أقل تكرار بين النصين لكل حرف.",
+    "input_format": "السطر الأول فيه النص الأول. السطر التاني فيه النص التاني.",
+    "output_format": "اطبع أقل عدد خطوات.",
+    "constraints": [
+      "1 ≤ الطول ≤ 200000",
+      "النصين بنفس الطول",
+      "حروف إنجليزية صغيرة",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "bab\naba\n",
+        "output": "1\n"
+      },
+      {
+        "input": "abc\ncba\n",
+        "output": "0\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "bab\naba\n",
+        "is_sample": true
+      },
+      {
+        "input": "abc\ncba\n",
+        "is_sample": true
+      },
+      {
+        "input": "a\nb\n"
+      },
+      {
+        "input": "aa\nbb\n"
+      },
+      {
+        "input": "abc\nabc\n"
+      },
+      {
+        "input": "aab\nabb\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "كل حرف بتكراره في النصين."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "الحروف اللي بتتقابل صح مش محتاجة خطوات."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "عدّ تكرار كل حرف في النصين، واجمع أقل تكرار لكل حرف، والجواب = الطول - المجموع."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst t=fs.readFileSync(0,'utf8').trim().split('\\n').map((x)=>x.trim());\nconst a=t[0], b=t[1];\nconst ca=new Array(26).fill(0), cb=new Array(26).fill(0);\nfor(const ch of a) ca[ch.charCodeAt(0)-97]++;\nfor(const ch of b) cb[ch.charCodeAt(0)-97]++;\nlet same=0;\nfor(let i=0;i<26;i++) same+=Math.min(ca[i],cb[i]);\nconsole.log(a.length-same);",
+    "brute": "const fs=require('fs');\nconst t=fs.readFileSync(0,'utf8').trim().split('\\n').map((x)=>x.trim());\nconst a=t[0], b=t[1];\nconst pool=b.split('');\nlet matched=0;\nfor(const ch of a){\n  const idx=pool.indexOf(ch);\n  if(idx!==-1){ pool.splice(idx,1); matched++; }\n}\nconsole.log(a.length-matched);"
+  },
+  {
+    "slug": "count-numbers-with-unique-digits",
+    "code": "E",
+    "title": "أعداد بأرقام مختلفة",
+    "title_en": "Numbers With Unique Digits",
+    "topic": "Math",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك عدد n. المطلوب عدد الأعداد الصحيحة الموجبة اللي عدد أرقامها من 1 لـ n وكل رقم فيها مختلف عن التاني (من غير صفر في أول العدد).\n\nمثال: n = 1 → الأعداد 1 لـ9 → 9. وn = 2 → 9 + 81 = 90. وn = 3 → 9 + 81 + 648 = 738.\n\nالعدد اللي فيه k رقم: أول رقم فيه 9 اختيارات (1-9)، وكل رقم بعده أقل بواحد، فبيبقى 9×9×8×... .",
+    "input_format": "سطر واحد فيه n.",
+    "output_format": "اطبع العدد الكلي.",
+    "constraints": [
+      "1 ≤ n ≤ 9",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "2\n",
+        "output": "90\n"
+      },
+      {
+        "input": "1\n",
+        "output": "9\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "2\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n",
+        "is_sample": true
+      },
+      {
+        "input": "3\n"
+      },
+      {
+        "input": "4\n"
+      },
+      {
+        "input": "5\n"
+      },
+      {
+        "input": "6\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "احسب لكل طول عدد الأعداد الممكنة."
+      },
+      {
+        "level": 1,
+        "title": "أقرب للحل",
+        "text": "أول رقم 9 اختيارات، وكل رقم بعده أقل بواحد."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "لكل طول k: 9 × 9 × 8 × ... (k رقم)، واجمع من 1 لـ n."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nconst mult=[9,9,8,7,6,5,4,3,2];\nlet total=0, cur=1;\nfor(let k=1;k<=n;k++){ cur*=mult[k-1]; total+=cur; }\nconsole.log(total);",
+    "brute": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nlet limit=1;\nfor(let i=0;i<n;i++) limit*=10;\nlet c=0;\nfor(let x=1;x<limit;x++){\n  const s=String(x);\n  if(new Set(s).size===s.length) c++;\n}\nconsole.log(c);"
+  },
+  {
+    "slug": "max-sum-two-non-overlapping",
+    "code": "F",
+    "title": "أكبر مجموع لجزئين غير متداخلين",
+    "title_en": "Maximum Sum of Two Non-Overlapping Subarrays",
+    "topic": "DP",
+    "difficulty": "Hard",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح، وطولين L وM. المطلوب أكبر مجموع ممكن لجزئين متصلين غير متداخلين، واحد طوله L والتاني طوله M، بأي ترتيب.\n\nمثال: [0, 6, 5, 2, 2, 5, 1, 9, 4] وL = 1 وM = 2: أفضل اختيار جزء طوله 1 هو [9] وجزء طوله 2 هو [6,5] → 9 + 11 = 20.\n\nالفكرة: احسب مجاميع كل النوافذ بطول L وM، وبعدها أكبر مجموع بادئة لنافذة وأكبر مجموع لاحقة، وجرّب الحالتين (L قبل M وM قبل L).",
+    "input_format": "السطر الأول فيه n وL وM. السطر التاني فيه n عدد صحيح.",
+    "output_format": "اطبع أكبر مجموع.",
+    "constraints": [
+      "1 ≤ L, M ≤ n ≤ 200000",
+      "0 ≤ القيم ≤ 10^4",
+      "الجزئين غير متداخلين",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 400,
+    "samples": [
+      {
+        "input": "9 1 2\n0 6 5 2 2 5 1 9 4\n",
+        "output": "20\n"
+      },
+      {
+        "input": "3 1 1\n1 2 3\n",
+        "output": "5\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "9 1 2\n0 6 5 2 2 5 1 9 4\n",
+        "is_sample": true
+      },
+      {
+        "input": "3 1 1\n1 2 3\n",
+        "is_sample": true
+      },
+      {
+        "input": "2 1 1\n5 5\n"
+      },
+      {
+        "input": "4 2 2\n1 2 3 4\n"
+      },
+      {
+        "input": "5 1 3\n0 0 0 0 0\n"
+      },
+      {
+        "input": "6 2 1\n1 1 1 1 1 1\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "محتاج أكبر مجموع نافذة على شمال وأكبر على يمين."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "احسب مجاميع كل نوافذ الطولين بمجاميع بادئات."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "لكل موضع: أفضل نافذة L تنتهي قبله + أفضل نافذة M تبدأ عنده، والعكس، وخد الأكبر."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], L=d[1], M=d[2];\nconst a=d.slice(3,3+n);\nconst pre=[0];\nfor(let i=0;i<n;i++) pre.push(pre[i]+a[i]);\nfunction win(len){\n  const res=new Array(n-len+1).fill(0);\n  for(let i=0;i+len<=n;i++) res[i]=pre[i+len]-pre[i];\n  return res;\n}\nconst wl=win(L), wm=win(M);\nfunction bestForward(A,B,lenA){\n  const pref=new Array(A.length).fill(-Infinity);\n  let mx=-Infinity;\n  for(let i=0;i<A.length;i++){ mx=Math.max(mx,A[i]); pref[i]=mx; }\n  let best=-Infinity;\n  for(let j=0;j<B.length;j++){\n    const idx=j-lenA;\n    if(idx>=0 && idx<A.length && pref[idx]>-Infinity) best=Math.max(best, pref[idx]+B[j]);\n  }\n  return best;\n}\nconsole.log(Math.max(bestForward(wl,wm,L), bestForward(wm,wl,M)));",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], L=d[1], M=d[2];\nconst a=d.slice(3,3+n);\nfunction sum(i,len){ let s=0; for(let k=i;k<i+len;k++) s+=a[k]; return s; }\nlet best=-Infinity;\nfor(let i=0;i+L<=n;i++){\n  const s1=sum(i,L);\n  for(let j=0;j+M<=n;j++){\n    if(j<i+L && i<j+M) continue;\n    best=Math.max(best, s1+sum(j,M));\n  }\n}\nconsole.log(best);"
+  }
+]

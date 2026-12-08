@@ -1,0 +1,411 @@
+[
+  {
+    "slug": "gcd-range-query",
+    "code": "A",
+    "title": "قاسم مشترك أكبر لنطاق",
+    "title_en": "Range GCD Queries",
+    "topic": "Number Theory",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح موجب، وعندك q استعلام. كل استعلام بيديك l وr والمطلوب القاسم المشترك الأكبر لكل العناصر من l لـ r (بالترقيم من 1، والنطاق شامل الطرفين).\n\nمثال: المصفوفة [12, 18, 24] والاستعلام (1, 3) → 6، والاستعلام (2, 3) → 6.\n\nحساب القاسم لكل استعلام من الأول بطيء مع كثرة الاستعلامات. القاسم المشترك الأكبر ميزة بتتكرر، فتقدر تجهّز جدول قواسم لنطاقات بطول قوة من 2 وتجاوب كل استعلام بخطوتين.",
+    "input_format": "السطر الأول فيه n وq. السطر التاني فيه n عدد صحيح موجب. بعدهم q سطر، كل سطر فيه l وr.",
+    "output_format": "اطبع q سطر، كل سطر فيه القاسم المشترك الأكبر للنطاق.",
+    "constraints": [
+      "1 ≤ n, q ≤ 200000",
+      "1 ≤ l ≤ r ≤ n",
+      "1 ≤ القيم ≤ 10^9",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "3 2\n12 18 24\n1 3\n2 3\n",
+        "output": "6\n6\n"
+      },
+      {
+        "input": "1 1\n5\n1 1\n",
+        "output": "5\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "3 2\n12 18 24\n1 3\n2 3\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 1\n5\n1 1\n",
+        "is_sample": true
+      },
+      {
+        "input": "4 2\n6 10 15 7\n1 2\n3 4\n"
+      },
+      {
+        "input": "2 1\n1000000000 500000000\n1 2\n"
+      },
+      {
+        "input": "5 3\n2 4 8 16 32\n1 5\n2 4\n4 5\n"
+      },
+      {
+        "input": "3 1\n9 9 9\n1 3\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "القاسم المشترك الأكبر لعنصرين بيتحسب بإقليدس بسرعة، بس الاستعلامات كتير."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "جهّز قواسم نطاقات طولها 1، 2، 4، 8 ..."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "جدول قفز: st[k][i] = gcd لـ 2^k عنصر من i، والاستعلام = gcd(st[k][l], st[k][r-2^k+1]) حيث k = floor(log2(len))."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst n=d[p++], q=d[p++];\nfunction gcd(a,b){ while(b){ const t=a%b; a=b; b=t; } return a; }\nconst a=[];\nfor(let i=0;i<n;i++) a.push(d[p++]);\nconst LOG=Math.floor(Math.log2(n))+1;\nconst st=[a.slice()];\nfor(let k=1;k<LOG;k++){\n  const len=1<<k, half=len>>1;\n  const row=new Array(n-len+1);\n  for(let i=0;i+len<=n;i++) row[i]=gcd(st[k-1][i],st[k-1][i+half]);\n  st.push(row);\n}\nconst logOf=new Array(n+1).fill(0);\nfor(let i=2;i<=n;i++) logOf[i]=logOf[i>>1]+1;\nconst out=[];\nfor(let i=0;i<q;i++){\n  const l=d[p++]-1, r=d[p++]-1;\n  const k=logOf[r-l+1];\n  out.push(gcd(st[k][l], st[k][r-(1<<k)+1]));\n}\nconsole.log(out.join('\\n'));",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst n=d[p++], q=d[p++];\nconst a=[];\nfor(let i=0;i<n;i++) a.push(d[p++]);\nfunction gcd(x,y){ while(y){ const t=x%y; x=y; y=t; } return x; }\nconst out=[];\nfor(let i=0;i<q;i++){\n  const l=d[p++]-1, r=d[p++]-1;\n  let g=0;\n  for(let j=l;j<=r;j++) g=gcd(g,a[j]);\n  out.push(g);\n}\nconsole.log(out.join('\\n'));"
+  },
+  {
+    "slug": "integer-sqrt-binary-search",
+    "code": "B",
+    "title": "الجذر التربيعي الصحيح",
+    "title_en": "Integer Square Root",
+    "topic": "Binary Search",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك عدد صحيح غير سالب x. المطلوب أكبر عدد صحيح y بحيث y×y لا يزيد عن x، يعني الجذر التربيعي مقطوع لأقرب عدد صحيح تحته.\n\nمثال: x = 8 → 2×2 = 4 ≤ 8 و3×3 = 9 > 8، فالجواب 2. وx = 16 → الجواب 4. وx = 0 → 0.\n\nx ممكن يكون كبير جدًا (لحد 10^18)، والمرور على كل الأعداد لحد الجذر بطيء. فكّر في البحث الثنائي على قيمة y.",
+    "input_format": "سطر واحد فيه العدد x.",
+    "output_format": "اطبع أكبر y بحيث y×y ≤ x.",
+    "constraints": [
+      "0 ≤ x ≤ 10^18",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "8\n",
+        "output": "2\n"
+      },
+      {
+        "input": "16\n",
+        "output": "4\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "8\n",
+        "is_sample": true
+      },
+      {
+        "input": "16\n",
+        "is_sample": true
+      },
+      {
+        "input": "0\n"
+      },
+      {
+        "input": "1\n"
+      },
+      {
+        "input": "1000000000000\n"
+      },
+      {
+        "input": "15\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "الجواب بين 0 وx."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "اختبر الوسط: لو وسطه² ≤ x يبقى الجواب هو أو أكبر."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "بحث ثنائي على y من 0 لـ x، وحدّث أفضل جواب كل مرة، مع استخدام BigInt لتجنّب الفقدان."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst x=BigInt(fs.readFileSync(0,'utf8').trim());\nlet lo=0n, hi=x, ans=0n;\nwhile(lo<=hi){\n  const mid=(lo+hi)/2n;\n  if(mid*mid<=x){ ans=mid; lo=mid+1n; } else hi=mid-1n;\n}\nconsole.log(String(ans));",
+    "brute": "const fs=require('fs');\nconst x=BigInt(fs.readFileSync(0,'utf8').trim());\nlet y=0n;\nwhile((y+1n)*(y+1n)<=x) y++;\nconsole.log(String(y));"
+  },
+  {
+    "slug": "activity-selection-count",
+    "code": "C",
+    "title": "أكبر عدد أنشطة متوافقة",
+    "title_en": "Activity Selection",
+    "topic": "Greedy",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك n نشاط، كل نشاط ليه وقت بداية ووقت نهاية. المطلوب أكبر عدد أنشطة تقدر تحضرها من غير ما يتعارضوا، يعني النشاط اللي بيبدأ بعد أو في نفس وقت نهاية اللي قبله مقبول.\n\nمثال: الأنشطة (1,4) و(3,5) و(5,7): تختار (1,4) و(5,7) فالجواب 2. لو خدت (3,5) مش هتقدر تاخد (1,4) ولا (5,7) بنفس الفايدة.\n\nالفكرة الجشعة: رتّب النشاطات بوقت النهاية، وخد أول نشاط، وبعدها كل نشاط بيبدأ بعد آخر نهاية خدتها.",
+    "input_format": "السطر الأول فيه n. بعدهم n سطر، كل سطر فيه وقت البداية ووقت النهاية.",
+    "output_format": "اطبع أكبر عدد أنشطة متوافقة.",
+    "constraints": [
+      "1 ≤ n ≤ 200000",
+      "0 ≤ البداية < النهاية ≤ 10^9",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "3\n1 4\n3 5\n5 7\n",
+        "output": "2\n"
+      },
+      {
+        "input": "2\n1 2\n2 3\n",
+        "output": "2\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "3\n1 4\n3 5\n5 7\n",
+        "is_sample": true
+      },
+      {
+        "input": "2\n1 2\n2 3\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n0 1\n"
+      },
+      {
+        "input": "4\n1 10\n2 3\n4 5\n6 7\n"
+      },
+      {
+        "input": "3\n1 2\n1 2\n1 2\n"
+      },
+      {
+        "input": "5\n5 9\n1 2\n3 4\n0 6\n7 8\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "الاختيار الأمثل مش دايمًا الأقصر ولا الأبدر بداية."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "النشاط اللي بينتهي أبدر بيسيب مساحة أكبر لغيره."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "رتّب بوقت النهاية، وامشي بالترتيب وعدّ كل نشاط بدايته ≥ نهاية آخر نشاط مختار."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst acts=[];\nfor(let i=0;i<n;i++) acts.push([d[1+2*i],d[2+2*i]]);\nacts.sort((a,b)=>a[1]-b[1]);\nlet count=0, last=-Infinity;\nfor(const [s,e] of acts){ if(s>=last){ count++; last=e; } }\nconsole.log(count);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst acts=[];\nfor(let i=0;i<n;i++) acts.push([d[1+2*i],d[2+2*i]]);\nfunction go(idx,lastEnd){\n  if(idx===n) return 0;\n  let best=go(idx+1,lastEnd);\n  if(acts[idx][0]>=lastEnd) best=Math.max(best,1+go(idx+1,acts[idx][1]));\n  return best;\n}\nconsole.log(go(0,-Infinity));"
+  },
+  {
+    "slug": "prefix-sum-range-query",
+    "code": "D",
+    "title": "مجموع نطاق باستعلامات",
+    "title_en": "Range Sum Queries",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح، وعندك q استعلام. كل استعلام بيديك l وr والمطلوب مجموع العناصر من l لـ r (بالترقيم من 1، والنطاق شامل الطرفين).\n\nمثال: المصفوفة [3, 1, 4, 1, 5] والاستعلام (2, 4) → 1 + 4 + 1 = 6.\n\nلو جمعت لكل استعلام من الأول، الوقت بيتضاعف مع عدد الاستعلامات. فكّر إزاي تجهّز مجاميع البدايات مرة واحدة وتجيب أي نطاق بطرح.",
+    "input_format": "السطر الأول فيه n وq. السطر التاني فيه n عدد صحيح. بعدهم q سطر، كل سطر فيه l وr.",
+    "output_format": "اطبع q سطر، كل سطر فيه مجموع النطاق.",
+    "constraints": [
+      "1 ≤ n, q ≤ 200000",
+      "1 ≤ l ≤ r ≤ n",
+      "-10^9 ≤ القيم ≤ 10^9",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "5 1\n3 1 4 1 5\n2 4\n",
+        "output": "6\n"
+      },
+      {
+        "input": "1 1\n7\n1 1\n",
+        "output": "7\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "5 1\n3 1 4 1 5\n2 4\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 1\n7\n1 1\n",
+        "is_sample": true
+      },
+      {
+        "input": "3 2\n1 2 3\n1 3\n2 2\n"
+      },
+      {
+        "input": "4 2\n-1 -2 -3 -4\n1 4\n3 4\n"
+      },
+      {
+        "input": "2 1\n1000000000 1000000000\n1 2\n"
+      },
+      {
+        "input": "5 3\n1 1 1 1 1\n1 5\n1 1\n4 5\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "الجمع المباشر لكل استعلام بطيء."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "مصفوفة بادئات: مجموع أول i عنصر."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "prefix[i] = prefix[i-1] + a[i]، وجواب (l, r) = prefix[r] - prefix[l-1]."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet k=0;\nconst n=d[k++], q=d[k++];\nconst pre=new Array(n+1).fill(0);\nfor(let i=1;i<=n;i++) pre[i]=pre[i-1]+d[k++];\nconst out=[];\nfor(let i=0;i<q;i++){ const l=d[k++], r=d[k++]; out.push(pre[r]-pre[l-1]); }\nconsole.log(out.join('\\n'));",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet k=0;\nconst n=d[k++], q=d[k++];\nconst a=d.slice(k,k+n); k+=n;\nconst out=[];\nfor(let i=0;i<q;i++){ const l=d[k++], r=d[k++]; let s=0; for(let j=l;j<=r;j++) s+=a[j-1]; out.push(s); }\nconsole.log(out.join('\\n'));"
+  },
+  {
+    "slug": "max-xor-of-two-numbers",
+    "code": "E",
+    "title": "أكبر XOR بين عددين",
+    "title_en": "Maximum XOR of Two Numbers",
+    "topic": "Bitmask",
+    "difficulty": "Hard",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح غير سالب. المطلوب أكبر قيمة ممكنة لـ a[i] XOR a[j] بحيث i ≠ j.\n\nمثال: [3, 10, 5, 25, 2, 8] أكبر XOR هو 5 XOR 25 = 28. و[1, 2] الجواب 3. و[7] مفيش زوجين مختلفين، فالجواب 0.\n\nتجريب كل الأزواج O(n²) وبيتأخر. فكّر إنك تبني شجرة ثنائية على البتات (trie)، وكل عدد تدور له على العدد اللي بيعطي عكس بتاته بأعلى قيمة ممكنة.",
+    "input_format": "السطر الأول فيه n. السطر التاني فيه n عدد صحيح غير سالب.",
+    "output_format": "اطبع أكبر قيمة XOR بين عددين مختلفين في المصفوفة (0 لو مفيش زوجين).",
+    "constraints": [
+      "1 ≤ n ≤ 200000",
+      "0 ≤ القيم ≤ 10^9",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 400,
+    "samples": [
+      {
+        "input": "6\n3 10 5 25 2 8\n",
+        "output": "28\n"
+      },
+      {
+        "input": "2\n1 2\n",
+        "output": "3\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "6\n3 10 5 25 2 8\n",
+        "is_sample": true
+      },
+      {
+        "input": "2\n1 2\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n7\n"
+      },
+      {
+        "input": "3\n0 0 0\n"
+      },
+      {
+        "input": "4\n8 1 2 4\n"
+      },
+      {
+        "input": "3\n1000000000 0 1\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "أعلى بت هو اللي بيحدد أكبر قيمة، فابدأ منه."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "trie على البتات من الأعلى للأقل، وكل عدد دوّر على الطريق المعاكس."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "ابنِ trie، ولكل عدد امشي عكس البت لو موجود (بيزوّد الناتج)، وإلا خد نفس البت، وسجّل أعلى نتيجة."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nif(n<2){ console.log(0); process.exit(0); }\nconst ch=[[-1,-1]];\nfunction insert(x){\n  let node=0;\n  for(let b=30;b>=0;b--){\n    const bit=(x>>b)&1;\n    if(ch[node][bit]===-1){ ch.push([-1,-1]); ch[node][bit]=ch.length-1; }\n    node=ch[node][bit];\n  }\n}\nfunction best(x){\n  let node=0, val=0;\n  for(let b=30;b>=0;b--){\n    const bit=(x>>b)&1;\n    const want=bit^1;\n    if(ch[node][want]!==-1){ val|=(1<<b); node=ch[node][want]; }\n    else node=ch[node][bit];\n  }\n  return val;\n}\nlet res=0;\ninsert(a[0]);\nfor(let i=1;i<n;i++){ const v=best(a[i]); if(v>res) res=v; insert(a[i]); }\nconsole.log(res);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nlet res=0;\nfor(let i=0;i<n;i++) for(let j=i+1;j<n;j++){ const v=a[i]^a[j]; if(v>res) res=v; }\nconsole.log(res);"
+  },
+  {
+    "slug": "edit-distance-dp",
+    "code": "F",
+    "title": "أقل عدد تعديلات بين نصين",
+    "title_en": "Edit Distance",
+    "topic": "DP",
+    "difficulty": "Hard",
+    "statement_ar": "## المسألة\n\nعندك نصين a وb مكوّنين من حروف إنجليزية صغيرة. المطلوب أقل عدد عمليات تحوّل بيه a لـ b. العمليات المسموحة: تحذف حرف، تضيف حرف، أو تبدّل حرف بحرف تاني، وكل عملية بتتحسب واحدة.\n\nمثال: a = \"cat\" وb = \"cut\" → عملية واحدة (بدّل a بـ u) فالجواب 1. وa = \"abc\" وb = \"abc\" → 0. وa = \"abc\" وb = \"yabd\" → الجواب 2.\n\nالحل بيبني جدول: أقل عدد تعديلات بين أول i حرف من a وأول j حرف من b، وكل خلية بتتبني من اللي قبلها.",
+    "input_format": "السطر الأول فيه النص a. السطر التاني فيه النص b.",
+    "output_format": "اطبع أقل عدد عمليات.",
+    "constraints": [
+      "1 ≤ طول كل نص ≤ 2000",
+      "حروف إنجليزية صغيرة",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 400,
+    "samples": [
+      {
+        "input": "cat\ncut\n",
+        "output": "1\n"
+      },
+      {
+        "input": "abc\nabc\n",
+        "output": "0\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "cat\ncut\n",
+        "is_sample": true
+      },
+      {
+        "input": "abc\nabc\n",
+        "is_sample": true
+      },
+      {
+        "input": "abc\nyabd\n"
+      },
+      {
+        "input": "a\nb\n"
+      },
+      {
+        "input": "kitten\nsitting\n"
+      },
+      {
+        "input": "ab\nba\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "قارن أول حرف في كل نص، وخد أفضل اختيار من التلاتة."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "dp[i][j] = أقل تعديلات بين أول i من a وأول j من b."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "لو الحرفين متساويين dp[i][j] = dp[i-1][j-1]، وإلا 1 + أصغر (حذف، إضافة، تبديل). والأساس dp[i][0] = i وdp[0][j] = j."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst t=fs.readFileSync(0,'utf8').trim().split('\\n').map((s)=>s.trim());\nconst a=t[0], b=t[1];\nconst n=a.length, m=b.length;\nlet prev=new Array(m+1);\nfor(let j=0;j<=m;j++) prev[j]=j;\nfor(let i=1;i<=n;i++){\n  const cur=new Array(m+1);\n  cur[0]=i;\n  for(let j=1;j<=m;j++){\n    if(a[i-1]===b[j-1]) cur[j]=prev[j-1];\n    else cur[j]=1+Math.min(prev[j-1],prev[j],cur[j-1]);\n  }\n  prev=cur;\n}\nconsole.log(prev[m]);",
+    "brute": "const fs=require('fs');\nconst t=fs.readFileSync(0,'utf8').trim().split('\\n').map((s)=>s.trim());\nconst a=t[0], b=t[1];\nfunction go(i,j){\n  if(i===a.length) return b.length-j;\n  if(j===b.length) return a.length-i;\n  if(a[i]===b[j]) return go(i+1,j+1);\n  return 1+Math.min(go(i+1,j), go(i,j+1), go(i+1,j+1));\n}\nconsole.log(go(0,0));"
+  }
+]

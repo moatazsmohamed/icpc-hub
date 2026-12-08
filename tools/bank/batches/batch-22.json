@@ -1,0 +1,433 @@
+[
+  {
+    "slug": "binary-search-first-occurrence",
+    "code": "A",
+    "title": "أول ظهور في مصفوفة مرتبة",
+    "title_en": "First Occurrence in a Sorted Array",
+    "topic": "Binary Search",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة مرتبة تصاعديًا فيها n عدد صحيح، وفيها أرقام مكررة. عندك كمان q استعلام، كل استعلام بيديك رقم x، والمطلوب أول موضع (بمفاتيح تبدأ من 1) فيه الرقم x، أو -1 لو الرقم مش موجود.\n\nمثال: المصفوفة [1, 3, 3, 3, 7] والاستعلام 3 جوابه 2، والاستعلام 5 جوابه -1.\n\nالمرور على المصفوفة من الأول لكل استعلام بيمشي، بس المطلوب هنا تستغل إن المصفوفة مرتبة وتوصل للموضع في خطوات قليلة.",
+    "input_format": "السطر الأول فيه n و q. السطر التاني فيه n عدد صحيح مرتب تصاعديًا. بعدهم q سطر، كل سطر فيه رقم x.",
+    "output_format": "اطبع q سطر، كل سطر فيه أول موضع للرقم أو -1.",
+    "constraints": [
+      "1 ≤ n, q ≤ 200000",
+      "-10^9 ≤ القيم ≤ 10^9",
+      "المصفوفة مرتبة تصاعديًا",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "5 2\n1 3 3 3 7\n3\n5\n",
+        "output": "2\n-1\n"
+      },
+      {
+        "input": "1 1\n4\n4\n",
+        "output": "1\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "5 2\n1 3 3 3 7\n3\n5\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 1\n4\n4\n",
+        "is_sample": true
+      },
+      {
+        "input": "4 2\n1 2 2 2\n1\n2\n"
+      },
+      {
+        "input": "3 3\n-5 -5 -1\n-5\n-1\n0\n"
+      },
+      {
+        "input": "6 2\n1 1 1 1 1 1\n1\n2\n"
+      },
+      {
+        "input": "5 3\n2 4 6 8 10\n2\n10\n5\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "المرور من الأول لكل استعلام هو O(n) لكل واحد، وده بطيء مع q كبير."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "محتاج أول موضع، فمش أي موضع يكفي: لازم أول واحد يطابق الشرط."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "lower bound: دوّر على أول موضع قيمته ≥ x، وبعد كده اتأكد إن القيمة في الموضع ده = x."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet k=0;\nconst n=d[k++], q=d[k++];\nconst a=d.slice(k,k+n); k+=n;\nconst out=[];\nfor(let i=0;i<q;i++){\n  const x=d[k++];\n  let lo=0, hi=n;\n  while(lo<hi){ const mid=(lo+hi)>>1; if(a[mid]>=x) hi=mid; else lo=mid+1; }\n  out.push(lo<n && a[lo]===x ? lo+1 : -1);\n}\nconsole.log(out.join('\\n'));",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet k=0;\nconst n=d[k++], q=d[k++];\nconst a=d.slice(k,k+n); k+=n;\nconst out=[];\nfor(let i=0;i<q;i++){\n  const x=d[k++];\n  let pos=-1;\n  for(let j=0;j<n;j++) if(a[j]===x){ pos=j+1; break; }\n  out.push(pos);\n}\nconsole.log(out.join('\\n'));"
+  },
+  {
+    "slug": "count-divisors-of-number",
+    "code": "B",
+    "title": "عدد قواسم العدد",
+    "title_en": "Count Divisors of a Number",
+    "topic": "Number Theory",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك عدد صحيح موجب n، والمطلوب عدد القواسم الموجبة بتاعته: كل الأعداد الصحيحة الموجبة اللي بتقسم n من غير باقي.\n\nمثال: قواسم 12 هي 1 و2 و3 و4 و6 و12، فالجواب 6. وقواسم 7 هي 1 و7، فالجواب 2. والعدد 1 قاسمه واحد بس.\n\nالمرور على كل الأعداد من 1 لـ n بيمشي مع الأعداد الصغيرة، بس n هنا ممكن تكون كبيرة جدًا. فكّر إن القواسم بتيجي أزواج: لو d قاسم، فـ n/d قاسم كمان، وواحد منهم دايمًا أصغر من أو يساوي الجذر التربيعي.",
+    "input_format": "سطر واحد فيه العدد الصحيح n.",
+    "output_format": "اطبع عدد صحيح واحد: عدد القواسم الموجبة لـ n.",
+    "constraints": [
+      "1 ≤ n ≤ 10^12",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "12\n",
+        "output": "6\n"
+      },
+      {
+        "input": "7\n",
+        "output": "2\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "12\n",
+        "is_sample": true
+      },
+      {
+        "input": "7\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n"
+      },
+      {
+        "input": "2\n"
+      },
+      {
+        "input": "36\n"
+      },
+      {
+        "input": "97\n"
+      },
+      {
+        "input": "1000000\n"
+      },
+      {
+        "input": "999983\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "المرور لحد n نفسه بطيء جدًا لما n تبقى كبيرة."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "كل قاسم d ليه شريك n/d، وواحد منهم مش هيكبر على جذر n."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "امشي من 1 لحد جذر n: لو d قاسم زوّد 2، ولو d×d = n زوّد 1 بس."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst n=BigInt(fs.readFileSync(0,'utf8').trim());\nlet count=0;\nfor(let d=1n; d*d<=n; d++){\n  if(n%d===0n){ count += (d*d===n) ? 1 : 2; }\n}\nconsole.log(count);",
+    "brute": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nlet count=0;\nfor(let d=1; d<=n; d++) if(n%d===0) count++;\nconsole.log(count);"
+  },
+  {
+    "slug": "grid-min-path-sum",
+    "code": "C",
+    "title": "أقل مجموع مسار في شبكة",
+    "title_en": "Minimum Path Sum in a Grid",
+    "topic": "DP",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك شبكة فيها n صف وm عمود، كل خانة فيها عدد صحيح غير سالب. بتبدأ من الخانة اللي فوق شمال وتوصل للخانة اللي تحت يمين، وكل خطوة ممكن تنزل لتحت أو تروح يمين بس.\n\nالمطلوب أقل مجموع أرقام ممكن تجمعه في مسار من البداية للنهاية، ومجموع البداية والنهاية داخل الحساب.\n\nمثال: الشبكة [[1,3,1],[1,5,1],[4,2,1]] أقل مجموع 7، والمسار 1 → 3 → 1 → 1 → 1.\n\nعدد المسارات بينمو بسرعة جدًا، فالتجريب الكامل مش هيوصل. فكّر إيه أقل مجموع ممكن توصل بيه لكل خانة.",
+    "input_format": "السطر الأول فيه n و m. بعدهم n سطر، كل سطر فيه m عدد صحيح.",
+    "output_format": "اطبع أقل مجموع مسار من الخانة الأولى للخانة الأخيرة.",
+    "constraints": [
+      "1 ≤ n, m ≤ 200",
+      "0 ≤ قيمة الخانة ≤ 1000",
+      "الحركة: تحت أو يمين بس",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "3 3\n1 3 1\n1 5 1\n4 2 1\n",
+        "output": "7\n"
+      },
+      {
+        "input": "1 1\n5\n",
+        "output": "5\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "3 3\n1 3 1\n1 5 1\n4 2 1\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 1\n5\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 4\n1 2 3 4\n"
+      },
+      {
+        "input": "4 1\n1\n2\n3\n4\n"
+      },
+      {
+        "input": "2 2\n0 0\n0 0\n"
+      },
+      {
+        "input": "2 3\n9 9 9\n1 1 1\n"
+      },
+      {
+        "input": "3 2\n0 5\n4 0\n1 9\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "عدد المسارات كبير جدًا، فمتحاولش تجرب كلهم."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "خلي dp[i][j] أقل مجموع توصل بيه للخانة (i, j)."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "dp[i][j] = قيمة الخانة + min(dp[i-1][j], dp[i][j-1])، والحدود بتتعامل بحرص في أول صف وأول عمود."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet k=0;\nconst n=d[k++], m=d[k++];\nconst g=[];\nfor(let i=0;i<n;i++){ g.push(d.slice(k,k+m)); k+=m; }\nconst INF=Number.MAX_SAFE_INTEGER;\nconst dp=Array.from({length:n},()=>new Array(m).fill(0));\nfor(let i=0;i<n;i++) for(let j=0;j<m;j++){\n  const up = i>0 ? dp[i-1][j] : INF;\n  const left = j>0 ? dp[i][j-1] : INF;\n  dp[i][j] = g[i][j] + (i===0 && j===0 ? 0 : Math.min(up,left));\n}\nconsole.log(dp[n-1][m-1]);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet k=0;\nconst n=d[k++], m=d[k++];\nconst g=[];\nfor(let i=0;i<n;i++){ g.push(d.slice(k,k+m)); k+=m; }\nlet best=Infinity;\nconst go=(i,j,sum)=>{\n  if(i===n-1 && j===m-1){ if(sum+g[i][j]<best) best=sum+g[i][j]; return; }\n  if(sum+g[i][j]>=best) return;\n  if(i+1<n) go(i+1,j,sum+g[i][j]);\n  if(j+1<m) go(i,j+1,sum+g[i][j]);\n};\ngo(0,0,0);\nconsole.log(best);"
+  },
+  {
+    "slug": "count-pairs-with-sum",
+    "code": "D",
+    "title": "عدد الأزواج بمجموع معين",
+    "title_en": "Count Pairs With Sum",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح (فيها سالب وصفر ومكرر)، وعندك هدف T. المطلوب عدد الأزواج (i, j) بحيث i < j وa[i] + a[j] = T.\n\nمثال: المصفوفة [1, 5, 3, 3, 3] والهدف 6: الأزواج اللي مجموعها 6 هي (1,5) مرة، و(3,3) تلات مرات، فالجواب 4.\n\nالحل الساذج بيجرب كل زوج وده O(n²) وبيبطأ مع n كبيرة. فكّر إزاي تعرف بسرعة كام رقم محتاجينه لكل رقم بتمرّ عليه.",
+    "input_format": "السطر الأول فيه n و T. السطر التاني فيه n عدد صحيح.",
+    "output_format": "اطبع عدد صحيح واحد: عدد الأزواج اللي مجموعها T.",
+    "constraints": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ القيم و T ≤ 10^9",
+      "الجواب ممكن يوصل لـ n×(n-1)/2",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "5 6\n1 5 3 3 3\n",
+        "output": "4\n"
+      },
+      {
+        "input": "4 0\n-2 2 0 0\n",
+        "output": "2\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "5 6\n1 5 3 3 3\n",
+        "is_sample": true
+      },
+      {
+        "input": "4 0\n-2 2 0 0\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 5\n5\n"
+      },
+      {
+        "input": "3 10\n1 2 3\n"
+      },
+      {
+        "input": "4 4\n2 2 2 2\n"
+      },
+      {
+        "input": "5 -3\n-1 -2 -3 -4 0\n"
+      },
+      {
+        "input": "6 1\n0 1 1 0 -1 2\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "تجريب كل زوج O(n²) بطيء مع 200 ألف رقم."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "لكل رقم x، اللي محتاجه هو T - x، فلو عارف عدد مرات ظهوره خلصت."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "امشي على المصفوفة وخلي قاموس بالعدادات اللي شفتها قبل كده، واجمع عدد مرات (T - x) قبل ما تضيف x نفسه."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], T=d[1];\nconst seen=new Map();\nlet pairs=0;\nfor(let i=0;i<n;i++){\n  const x=d[2+i];\n  pairs += seen.get(T-x) ?? 0;\n  seen.set(x,(seen.get(x)??0)+1);\n}\nconsole.log(pairs);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], T=d[1];\nlet pairs=0;\nfor(let i=0;i<n;i++) for(let j=i+1;j<n;j++) if(d[2+i]+d[2+j]===T) pairs++;\nconsole.log(pairs);"
+  },
+  {
+    "slug": "median-of-two-sorted-arrays",
+    "code": "E",
+    "title": "وسيط مصفوفتين مرتبتين",
+    "title_en": "Median of Two Sorted Arrays",
+    "topic": "Binary Search",
+    "difficulty": "Hard",
+    "statement_ar": "## المسألة\n\nعندك مصفوفتين مرتبتين تصاعديًا، أطوالهم n وm. المطلوب العنصر اللي في النص لو دمجت المصفوفتين في مصفوفة واحدة مرتبة (الوسيط).\n\nلو مجموع الطولين فردي، الوسيط هو العنصر اللي في النص بالظبط. ولو زوجي، الوسيط هو العنصر رقم (الطول/2) بعد الترتيب (يعني العنصر الأصغر من العنصرين اللي في النص). الطول الكلي دايمًا ≥ 1.\n\nمثال: [1, 3] و[2] الدمج المرتب [1, 2, 3] والوسيط 2. و[1, 2] و[3, 4] الدمج [1, 2, 3, 4] والوسيط هو العنصر رقم 2 وهو 2.\n\nالحل البسيط بيدمج ويرتب، وده O((n+m) log). المطلوب حل أسرع بيستخدم إن المصفوفتين مرتبتين أصلًا.",
+    "input_format": "السطر الأول فيه n و m. السطر التاني فيه n عدد صحيح. السطر التالت فيه m عدد صحيح (ممكن يكون فاضي لو m = 0).",
+    "output_format": "اطبع العنصر الوسيط.",
+    "constraints": [
+      "0 ≤ n, m ≤ 100000",
+      "1 ≤ n + m",
+      "-10^9 ≤ القيم ≤ 10^9",
+      "المصفوفتين مرتبتين تصاعديًا",
+      "الزمن المتاح: 2 ثانية"
+    ],
+    "points": 300,
+    "samples": [
+      {
+        "input": "2 1\n1 3\n2\n",
+        "output": "2\n"
+      },
+      {
+        "input": "2 2\n1 2\n3 4\n",
+        "output": "3\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "2 1\n1 3\n2\n",
+        "is_sample": true
+      },
+      {
+        "input": "2 2\n1 2\n3 4\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 0\n5\n\n"
+      },
+      {
+        "input": "0 3\n\n1 2 3\n"
+      },
+      {
+        "input": "3 3\n1 5 9\n2 6 10\n"
+      },
+      {
+        "input": "1 1\n1\n1\n"
+      },
+      {
+        "input": "4 2\n-10 -5 0 5\n-3 3\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "الدمج والترتيب بيمشي، بس المطلوب يستغل إن الاتنين مرتبين من الأول."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "الوسيط هو أصغر عنصر عنده على الأقل (الطول الكلي / 2) عنصر أقل منه أو يساويه."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "binary search على قيمة: عدّ كام عنصر ≤ القيمة في كل مصفوفة (lower/upper bound)، وأول قيمة عدّها كافي هي الوسيط."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst raw=fs.readFileSync(0,'utf8').split('\\n');\nconst [n,m]=raw[0].trim().split(/\\s+/).map(Number);\nconst A=raw[1]&&raw[1].trim()?raw[1].trim().split(/\\s+/).map(Number).slice(0,n):[];\nconst B=raw[2]&&raw[2].trim()?raw[2].trim().split(/\\s+/).map(Number).slice(0,m):[];\nconst total=n+m;\nconst need=Math.floor(total/2); // عدد العناصر المطلوب تكون أصغر من الوسيط أو تساويه - 1\nconst countLE=(arr,v)=>{ let lo=0,hi=arr.length; while(lo<hi){ const mid=(lo+hi)>>1; if(arr[mid]<=v) lo=mid+1; else hi=mid; } return lo; };\nlet lo=-1000000000, hi=1000000000;\nwhile(lo<hi){\n  const mid=Math.floor((lo+hi)/2);\n  if(countLE(A,mid)+countLE(B,mid) > need) hi=mid; else lo=mid+1;\n}\nconsole.log(lo);",
+    "brute": "const fs=require('fs');\nconst raw=fs.readFileSync(0,'utf8').split('\\n');\nconst [n,m]=raw[0].trim().split(/\\s+/).map(Number);\nconst A=raw[1]&&raw[1].trim()?raw[1].trim().split(/\\s+/).map(Number).slice(0,n):[];\nconst B=raw[2]&&raw[2].trim()?raw[2].trim().split(/\\s+/).map(Number).slice(0,m):[];\nconst all=[...A,...B].sort((x,y)=>x-y);\nconsole.log(all[Math.floor((n+m)/2)]);"
+  },
+  {
+    "slug": "most-frequent-word",
+    "code": "F",
+    "title": "الكلمة الأكثر تكرارًا",
+    "title_en": "Most Frequent Word",
+    "topic": "Strings",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك n كلمة، كل كلمة في سطر، وكلها حروف إنجليزي صغيرة. المطلوب الكلمة اللي بتتكرر أكتر من غيرها.\n\nلو فيه أكتر من كلمة بنفس عدد التكرار، اطبع الأصغر حسب الترتيب الأبجدي (اللي بيبدأ بحرف أبجدي أقدم).\n\nمثال: [\"apple\", \"banana\", \"apple\", \"cherry\", \"banana\", \"apple\"] كلمة apple اتكررت 3 مرات وbanana مرتين، فالجواب apple. و[\"b\", \"a\", \"b\", \"a\"] الاتنين اتكروا مرتين، فالجواب a لأنها الأصغر أبجديًا.",
+    "input_format": "السطر الأول فيه n. بعدهم n سطر، كل سطر فيه كلمة واحدة.",
+    "output_format": "اطبع الكلمة الأكثر تكرارًا (ولو فيه تعادل، الأصغر أبجديًا).",
+    "constraints": [
+      "1 ≤ n ≤ 100000",
+      "1 ≤ طول الكلمة ≤ 50",
+      "الحروف: a-z بس",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "6\napple\nbanana\napple\ncherry\nbanana\napple\n",
+        "output": "apple\n"
+      },
+      {
+        "input": "4\nb\na\nb\na\n",
+        "output": "a\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "6\napple\nbanana\napple\ncherry\nbanana\napple\n",
+        "is_sample": true
+      },
+      {
+        "input": "4\nb\na\nb\na\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\nzebra\n"
+      },
+      {
+        "input": "3\nx\ny\nz\n"
+      },
+      {
+        "input": "5\nq\nq\nq\nr\nr\n"
+      },
+      {
+        "input": "4\naa\nab\naa\nab\n"
+      },
+      {
+        "input": "6\nm\nm\nn\nn\no\np\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "محتاج تعرف تكرار كل كلمة، وبعدها تختار الأكبر مع مراعاة الترتيب الأبجدي في التعادل."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "خلي قاموس بالتكرارات، وبعدها قارن: التكرار الأكبر الأول، ولو متساوي الأصغر أبجديًا."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "عدّ كل كلمة في قاموس، وامشي على القاموس واختار الأفضل بمقارنة (count, word)."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').split('\\n');\nconst n=Number(lines[0].trim());\nconst cnt=new Map();\nfor(let i=1;i<=n;i++){\n  const w=(lines[i]??'').replace(/\\r$/,'').trim();\n  if(!w) continue;\n  cnt.set(w,(cnt.get(w)??0)+1);\n}\nlet best=null, bestC=-1;\nfor(const [w,c] of cnt){\n  if(c>bestC || (c===bestC && w<best)){ best=w; bestC=c; }\n}\nconsole.log(best);",
+    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').split('\\n');\nconst n=Number(lines[0].trim());\nconst words=[];\nfor(let i=1;i<=n;i++){ const w=(lines[i]??'').replace(/\\r$/,'').trim(); if(w) words.push(w); }\nwords.sort();\nlet best=null,bestC=-1,i=0;\nwhile(i<words.length){\n  let j=i; while(j<words.length && words[j]===words[i]) j++;\n  const c=j-i;\n  if(c>bestC){ bestC=c; best=words[i]; }\n  i=j;\n}\nconsole.log(best);"
+  }
+]

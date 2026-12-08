@@ -1,13 +1,14 @@
 import CodeMirror from '@uiw/react-codemirror';
 import { cpp } from '@codemirror/lang-cpp';
 import { python } from '@codemirror/lang-python';
+import { java } from '@codemirror/lang-java';
 import { oneDark } from '@codemirror/theme-one-dark';
 import { EditorView } from '@codemirror/view';
 
 const languages = {
   cpp: { label: 'C++17', ext: cpp() },
   python: { label: 'Python 3', ext: python() },
-  java: { label: 'Java 17', ext: [] },
+  java: { label: 'Java 17', ext: java() },
 };
 
 /**

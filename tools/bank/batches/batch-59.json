@@ -1,0 +1,425 @@
+[
+  {
+    "slug": "contains-duplicate-within-k",
+    "code": "A",
+    "title": "تكرار قريب المسافة",
+    "title_en": "Contains Duplicate Within K",
+    "topic": "Data Structures",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة أعداد صحيحة وعدد k. عايز تعرف لو فيه عنصرين متساويين في القيمة والمسافة بين مواضعهم لا تزيد عن k. اطبع YES لو موجود وNO لو لأ.\n\nمثال: [1, 2, 3, 1] وk = 3 → YES لأن العنصر 1 بيتكرر في الموضع 0 والموضع 3، والمسافة 3. ومثال [1, 2, 3, 1, 2, 3] وk = 2 → NO، لأن أقرب تكرار مسافته 3. ومثال [1, 0, 1, 1] وk = 1 → YES.\n\nالفكرة: خلي آخر موضع شفته لكل قيمة، ولو المسافة بين الموضع الحالي وآخر موضع صغيرة كفاية يبقى فيه تكرار قريب.",
+    "input_format": "السطر الأول فيه n وk. السطر التاني فيه n عدد.",
+    "output_format": "اطبع YES أو NO.",
+    "constraints": [
+      "1 ≤ n ≤ 100000",
+      "0 ≤ k ≤ n",
+      "-10^9 ≤ القيم ≤ 10^9",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "4 3\n1 2 3 1\n",
+        "output": "YES\n"
+      },
+      {
+        "input": "6 2\n1 2 3 1 2 3\n",
+        "output": "NO\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "4 3\n1 2 3 1\n",
+        "is_sample": true
+      },
+      {
+        "input": "6 2\n1 2 3 1 2 3\n",
+        "is_sample": true
+      },
+      {
+        "input": "4 1\n1 0 1 1\n"
+      },
+      {
+        "input": "1 0\n5\n"
+      },
+      {
+        "input": "2 0\n7 7\n"
+      },
+      {
+        "input": "5 4\n1 2 3 4 1\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "محتاج أقرب تكرار لكل قيمة، مش أي تكرار."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "خريطة من القيمة لآخر موضع ظهرت فيه."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "لكل عنصر افحص لو i - last[value] <= k، وحدّث last[value] = i."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1];\nconst a=d.slice(2,2+n);\nconst last=new Map();\nlet found=false;\nfor(let i=0;i<n;i++){\n  const v=a[i];\n  if(last.has(v) && i-last.get(v)<=k){ found=true; break; }\n  last.set(v,i);\n}\nconsole.log(found?'YES':'NO');",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1];\nconst a=d.slice(2,2+n);\nlet found=false;\nfor(let i=0;i<n&&!found;i++) for(let j=i+1;j<n&&j-i<=k;j++){\n  if(a[i]===a[j]){ found=true; break; }\n}\nconsole.log(found?'YES':'NO');"
+  },
+  {
+    "slug": "zigzag-conversion",
+    "code": "B",
+    "title": "تحويل النص بشكل متعرج",
+    "title_en": "Zigzag Conversion",
+    "topic": "Strings",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك نص s وعدد صفوف r. عايز تكتب حروف النص بشكل متعرج على r صف: الحرف الأول في الصف الأول، وبعدها تنزل صف صف لحد الصف الأخير، وبعدها تطلع صف صف لحد الأول، وهكذا. بعد ما تخلص، اقرأ النص صف صف من الأول للآخر.\n\nمثال: \"PAYPALISHIRING\" مع r = 3 → الصفوف بتبقى \"PAHN\" و\"APLSIIG\" و\"YIR\"، والناتج \"PAHNAPLSIIGYIR\". ونفس النص مع r = 4 → \"PINALSIGYAHRPI\". ولو r = 1 الناتج هو نفس النص.\n\nالفكرة: امشي على الحروف وانت بتغيّر اتجاهك عند الصف الأول والصف الأخير.",
+    "input_format": "السطر الأول فيه النص s. السطر التاني فيه r.",
+    "output_format": "اطبع النص بعد التحويل.",
+    "constraints": [
+      "1 ≤ طول النص ≤ 1000",
+      "1 ≤ r ≤ 20",
+      "حروف إنجليزية كبيرة",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "PAYPALISHIRING\n3\n",
+        "output": "PAHNAPLSIIGYIR\n"
+      },
+      {
+        "input": "PAYPALISHIRING\n4\n",
+        "output": "PINALSIGYAHRPI\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "PAYPALISHIRING\n3\n",
+        "is_sample": true
+      },
+      {
+        "input": "PAYPALISHIRING\n4\n",
+        "is_sample": true
+      },
+      {
+        "input": "A\n1\n"
+      },
+      {
+        "input": "ABC\n1\n"
+      },
+      {
+        "input": "ABC\n2\n"
+      },
+      {
+        "input": "ABCDE\n5\n"
+      },
+      {
+        "input": "ABCDEF\n3\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "تخيل إنك بتكتب الحروف في صفوف، والحرف بيمشي صف صف."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "خلي لكل صف نص، وامشي على الحروف بترتيب مع اتجاه بيتقلب عند الأطراف."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "لو r = 1 اطبع النص زي ما هو، وإلا اجمع كل صف في نص وبعدين ادمجهم بالترتيب."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst s=lines[0].trim();\nconst r=Number(lines[1]);\nif(r===1){ console.log(s); process.exit(0); }\nconst rows=Array.from({length:r},()=>'');\nlet row=0, dir=1;\nfor(const ch of s){\n  rows[row]+=ch;\n  if(row===0) dir=1;\n  else if(row===r-1) dir=-1;\n  row+=dir;\n}\nconsole.log(rows.join(''));",
+    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst s=lines[0].trim();\nconst r=Number(lines[1]);\nif(r===1){ console.log(s); process.exit(0); }\nconst grid=[];\nconst rows=Array.from({length:r},()=>[]);\nlet row=0, down=true;\nfor(let i=0;i<s.length;i++){\n  rows[row].push(s[i]);\n  if(down){\n    if(row===r-1){ down=false; row--; }\n    else row++;\n  } else {\n    if(row===0){ down=true; row++; }\n    else row--;\n  }\n}\nconsole.log(rows.map(x=>x.join('')).join(''));"
+  },
+  {
+    "slug": "remove-k-digits-min",
+    "code": "C",
+    "title": "أصغر عدد بعد حذف k رقم",
+    "title_en": "Smallest Number After Removing K Digits",
+    "topic": "Greedy",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك عدد مكتوب كنص من أرقام، وعدد k. عايز تحذف k رقم من العدد بحيث الناتج يبقى أصغر عدد ممكن، والأصفار اللي في الأول بتتشال. لو الناتج فاضي أو كله أصفار اطبع 0.\n\nمثال: \"1432219\" وk = 3 → نحذف 4 و3 و2 فيبقى \"1219\". ومثال \"10200\" وk = 1 → نحذف 1 فيبقى \"200\". ومثال \"10\" وk = 2 → الناتج فاضي → 0.\n\nالفكرة: لو الرقم اللي بعده أصغر، فحذف الرقم الحالي بيصغّر العدد، فاستخدم stack وشيل منه.",
+    "input_format": "السطر الأول فيه العدد كنص. السطر التاني فيه k.",
+    "output_format": "اطبع أصغر عدد ممكن.",
+    "constraints": [
+      "1 ≤ عدد الأرقام ≤ 100000",
+      "0 ≤ k ≤ عدد الأرقام",
+      "الأرقام من 0 لـ 9",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "1432219\n3\n",
+        "output": "1219\n"
+      },
+      {
+        "input": "10200\n1\n",
+        "output": "200\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "1432219\n3\n",
+        "is_sample": true
+      },
+      {
+        "input": "10200\n1\n",
+        "is_sample": true
+      },
+      {
+        "input": "10\n2\n"
+      },
+      {
+        "input": "112\n1\n"
+      },
+      {
+        "input": "1000\n2\n"
+      },
+      {
+        "input": "4321\n2\n"
+      },
+      {
+        "input": "12345\n0\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "الرقم الأصغر في أول العدد بيأثر أكتر من أي رقم بعده."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "امشي على الأرقام، ولو الرقم الحالي أصغر من اللي قبله في الـ stack احذف اللي قبله."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "stack مع حذف لحد k مرة، وبعدين شيل الأصفار من الأول (واطبع 0 لو فاضي)."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst s=lines[0].trim();\nlet k=Number(lines[1]);\nconst st=[];\nfor(const ch of s){\n  while(k>0 && st.length && st[st.length-1]>ch){ st.pop(); k--; }\n  st.push(ch);\n}\nwhile(k>0 && st.length){ st.pop(); k--; }\nlet out=st.join('').replace(/^0+/,'');\nconsole.log(out===''?'0':out);",
+    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst s=lines[0].trim();\nconst k=Number(lines[1]);\nconst n=s.length;\nconst keep=n-k;\nlet best=null;\nconst rec=(i, cur)=>{\n  if(cur.length===keep){\n    const v=cur.replace(/^0+/,'') || '0';\n    if(best===null) best=v;\n    else {\n      if(v.length<best.length) best=v;\n      else if(v.length===best.length && v<best) best=v;\n    }\n    return;\n  }\n  if(i>=n) return;\n  if(n-i < keep-cur.length) return;\n  rec(i+1, cur+s[i]);\n  rec(i+1, cur);\n};\nrec(0,'');\nconsole.log(best);"
+  },
+  {
+    "slug": "number-of-enclaves",
+    "code": "D",
+    "title": "عدد الخلايا المعزولة عن الحدود",
+    "title_en": "Number of Enclaves",
+    "topic": "Graphs",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك شبكة r صف وc عمود، كل خلية إما 0 (مياه) أو 1 (أرض). الأرض بتتصل بأربع جهات. الخلية الأرضية بتقدر تخرج من الشبكة لو فيه طريق من الأرض المتصلة بيها لحد أي خلية على حدود الشبكة.\n\nعايز عدد الخلايا الأرضية اللي مش بتقدر تخرج من الشبكة.\n\nمثال: [[0,0,0,0],[1,0,1,0],[0,1,1,0],[0,0,0,0]] → 3، لأن الأرض اللي في (1,0) على الحد فهي بتخرج، والتلاتة اللي في النص معزولة. ومثال [[0,1,1,0],[0,0,1,0],[0,0,1,0],[0,0,0,0]] → 0، لأن كل الأرض موصولة بحد الشبكة.\n\nالفكرة: ابدأ من كل أرض على الحدود وامشي على المتصل بيها، وكل أرض مااتوصلتش بيهم هي الجواب.",
+    "input_format": "السطر الأول فيه r وc. بعدها r سطر، كل سطر فيه c أرقام (0 أو 1).",
+    "output_format": "اطبع عدد الخلايا المعزولة.",
+    "constraints": [
+      "1 ≤ r, c ≤ 200",
+      "كل خلية 0 أو 1",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "4 4\n0 0 0 0\n1 0 1 0\n0 1 1 0\n0 0 0 0\n",
+        "output": "3\n"
+      },
+      {
+        "input": "4 4\n0 1 1 0\n0 0 1 0\n0 0 1 0\n0 0 0 0\n",
+        "output": "0\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "4 4\n0 0 0 0\n1 0 1 0\n0 1 1 0\n0 0 0 0\n",
+        "is_sample": true
+      },
+      {
+        "input": "4 4\n0 1 1 0\n0 0 1 0\n0 0 1 0\n0 0 0 0\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 1\n1\n"
+      },
+      {
+        "input": "1 1\n0\n"
+      },
+      {
+        "input": "3 3\n1 1 1\n1 1 1\n1 1 1\n"
+      },
+      {
+        "input": "3 3\n0 0 0\n0 1 0\n0 0 0\n"
+      },
+      {
+        "input": "3 3\n1 0 1\n0 1 0\n1 0 1\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "اسأل نفسك: مين اللي بيقدر يوصل للحدود؟"
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "ابدأ من أرض الحدود كلها وامشي على المتصل بيها."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "BFS من كل أرض على الحدود، وبعدين عدّ الأرض اللي مااتزارتش."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst r=d[p++], c=d[p++];\nconst g=[];\nfor(let i=0;i<r;i++){ g.push(d.slice(p,p+c)); p+=c; }\nconst seen=Array.from({length:r},()=>new Array(c).fill(false));\nconst dirs=[[1,0],[-1,0],[0,1],[0,-1]];\nconst st=[];\nfor(let i=0;i<r;i++) for(let j=0;j<c;j++){\n  if(g[i][j]===1 && (i===0||j===0||i===r-1||j===c-1) && !seen[i][j]){ seen[i][j]=true; st.push([i,j]); }\n}\nwhile(st.length){\n  const [i,j]=st.pop();\n  for(const [di,dj] of dirs){\n    const ni=i+di, nj=j+dj;\n    if(ni>=0&&ni<r&&nj>=0&&nj<c&&g[ni][nj]===1&&!seen[ni][nj]){ seen[ni][nj]=true; st.push([ni,nj]); }\n  }\n}\nlet ans=0;\nfor(let i=0;i<r;i++) for(let j=0;j<c;j++) if(g[i][j]===1&&!seen[i][j]) ans++;\nconsole.log(ans);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst r=d[p++], c=d[p++];\nconst g=[];\nfor(let i=0;i<r;i++){ g.push(d.slice(p,p+c)); p+=c; }\nconst dirs=[[1,0],[-1,0],[0,1],[0,-1]];\nlet ans=0;\nfor(let i=0;i<r;i++) for(let j=0;j<c;j++){\n  if(g[i][j]!==1) continue;\n  const seen=Array.from({length:r},()=>new Array(c).fill(false));\n  const st=[[i,j]];\n  seen[i][j]=true;\n  let escapes=false;\n  while(st.length){\n    const [x,y]=st.pop();\n    if(x===0||y===0||x===r-1||y===c-1){ escapes=true; break; }\n    for(const [dx,dy] of dirs){\n      const nx=x+dx, ny=y+dy;\n      if(nx>=0&&nx<r&&ny>=0&&ny<c&&g[nx][ny]===1&&!seen[nx][ny]){ seen[nx][ny]=true; st.push([nx,ny]); }\n    }\n  }\n  if(!escapes) ans++;\n}\nconsole.log(ans);"
+  },
+  {
+    "slug": "candy-distribution",
+    "code": "E",
+    "title": "توزيع الحلوى على الأطفال",
+    "title_en": "Candy Distribution",
+    "topic": "Greedy",
+    "difficulty": "Hard",
+    "statement_ar": "## المسألة\n\nعندك أطفال واقفين في صف، ولكل طفل تقييم. عايز توزع حلوى بحيث:\n- كل طفل ياخد حلوى واحدة على الأقل\n- أي طفل تقييمه أعلى من اللي جنبه ياخد حلوى أكتر منه\n\nالمطلوب أقل عدد حلوى كلي.\n\nمثال: التقييمات [1, 0, 2] → التوزيع 2 و1 و2 → المجموع 5. ومثال [1, 2, 2] → التوزيع 1 و2 و1 → المجموع 4، لأن الطفلين اللي تقييمهم 2 مش أعلى من بعض. ومثال [1, 2, 3] → 1 و2 و3 → 6.\n\nالفكرة: لفة من الشمال للّيمين، ولفة من اليمين للشمال، وخد الأكبر في كل موضع.",
+    "input_format": "السطر الأول فيه n. السطر التاني فيه n تقييم.",
+    "output_format": "اطبع أقل عدد حلوى كلي.",
+    "constraints": [
+      "1 ≤ n ≤ 100000",
+      "0 ≤ التقييم ≤ 10^4",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 400,
+    "samples": [
+      {
+        "input": "3\n1 0 2\n",
+        "output": "5\n"
+      },
+      {
+        "input": "3\n1 2 2\n",
+        "output": "4\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "3\n1 0 2\n",
+        "is_sample": true
+      },
+      {
+        "input": "3\n1 2 2\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n5\n"
+      },
+      {
+        "input": "3\n1 2 3\n"
+      },
+      {
+        "input": "4\n4 3 2 1\n"
+      },
+      {
+        "input": "5\n1 3 2 2 1\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "الجار الأصغر بيأثر على الجار الأكبر في الاتجاهين."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "لفة من الأول للآخر بتخلي كل طفل أكبر من اللي قبله ياخد زيادة."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "لفتين، في كل واحدة خد max، والمجموع في الآخر."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nconst c=new Array(n).fill(1);\nfor(let i=1;i<n;i++) if(a[i]>a[i-1]) c[i]=c[i-1]+1;\nfor(let i=n-2;i>=0;i--) if(a[i]>a[i+1]) c[i]=Math.max(c[i], c[i+1]+1);\nlet total=0;\nfor(const x of c) total+=x;\nconsole.log(total);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nconst c=new Array(n).fill(1);\nlet changed=true;\nwhile(changed){\n  changed=false;\n  for(let i=0;i<n;i++){\n    if(i>0 && a[i]>a[i-1] && c[i]<=c[i-1]){ c[i]=c[i-1]+1; changed=true; }\n    if(i<n-1 && a[i]>a[i+1] && c[i]<=c[i+1]){ c[i]=c[i+1]+1; changed=true; }\n  }\n}\nlet total=0;\nfor(const x of c) total+=x;\nconsole.log(total);"
+  },
+  {
+    "slug": "cheapest-flights-k-stops",
+    "code": "F",
+    "title": "أرخص رحلة بعدد محطات محدد",
+    "title_en": "Cheapest Flight With K Stops",
+    "topic": "Graphs",
+    "difficulty": "Hard",
+    "statement_ar": "## المسألة\n\nعندك n مدينة وm رحلة جوية، كل رحلة من مدينة u لمدينة v بتكلفة w. عندك مدينة بداية ومدينة نهاية وعدد أقصى للمحطات k. المحطة هي أي مدينة بتعدي عليها في النص (مش البداية ولا النهاية).\n\nعايز أقل تكلفة للوصول من البداية للنهاية بعدد محطات لا يزيد عن k، ولو مستحيل اطبع -1.\n\nمثال: 3 مدن، رحلات 1→2 بـ100 و2→3 بـ100 و1→3 بـ500، من 1 لـ3 وk = 1 → أرخص رحلة 1→2→3 بتكلفة 200. وبنفس الرحلات لو k = 0 → 500 (طيران مباشر بس). ومثال تاني: 3 مدن، رحلة 1→2 بـ100 بس، من 1 لـ3 وk = 2 → -1.\n\nالفكرة: دي أقصر مسافة بعدد حواف محدود، فاستخدم DP على عدد الرحلات أو بيلمان-فورد بعدد لفات محدود.",
+    "input_format": "السطر الأول فيه n وm. بعدها m سطر، كل سطر فيه u وv وw. بعدهم سطر فيه البداية والنهاية وk.",
+    "output_format": "اطبع أقل تكلفة أو -1.",
+    "constraints": [
+      "2 ≤ n ≤ 100",
+      "0 ≤ m ≤ 1000",
+      "1 ≤ w ≤ 10^4",
+      "0 ≤ k ≤ 10",
+      "المدن مرقمة من 1 لـ n",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 400,
+    "samples": [
+      {
+        "input": "3 3\n1 2 100\n2 3 100\n1 3 500\n1 3 1\n",
+        "output": "200\n"
+      },
+      {
+        "input": "3 3\n1 2 100\n2 3 100\n1 3 500\n1 3 0\n",
+        "output": "500\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "3 3\n1 2 100\n2 3 100\n1 3 500\n1 3 1\n",
+        "is_sample": true
+      },
+      {
+        "input": "3 3\n1 2 100\n2 3 100\n1 3 500\n1 3 0\n",
+        "is_sample": true
+      },
+      {
+        "input": "3 1\n1 2 100\n1 3 2\n"
+      },
+      {
+        "input": "2 1\n1 2 50\n1 2 0\n"
+      },
+      {
+        "input": "2 0\n1 2 3\n"
+      },
+      {
+        "input": "4 4\n1 2 10\n2 3 10\n3 4 10\n1 4 100\n1 4 3\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "مش أقصر مسافة عادية، عدد الرحلات محدود."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "خلي dist[الخطوات][المدينة] أقل تكلفة للوصول بعدد خطوات معين."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "لفة على الخطوات من 0 لـ k+1، وكل مرة حدّث التكلفة لكل رحلة من مدينة متاحة."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst n=d[p++], m=d[p++];\nconst E=[];\nfor(let i=0;i<m;i++){ const u=d[p++]-1, v=d[p++]-1, w=d[p++]; E.push([u,v,w]); }\nconst src=d[p++]-1, dst=d[p++]-1, k=d[p++];\nconst INF=Infinity;\nlet dist=new Array(n).fill(INF);\ndist[src]=0;\nfor(let step=0;step<=k;step++){\n  const nd=dist.slice();\n  for(const [u,v,w] of E){\n    if(dist[u]!==INF && dist[u]+w<nd[v]) nd[v]=dist[u]+w;\n  }\n  dist=nd;\n}\nconsole.log(dist[dst]===INF?-1:dist[dst]);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst n=d[p++], m=d[p++];\nconst adj=Array.from({length:n},()=>[]);\nfor(let i=0;i<m;i++){ const u=d[p++]-1, v=d[p++]-1, w=d[p++]; adj[u].push([v,w]); }\nconst src=d[p++]-1, dst=d[p++]-1, k=d[p++];\nlet best=Infinity;\nconst dfs=(u, stops, cost)=>{\n  if(cost>=best) return;\n  if(u===dst){ best=cost; return; }\n  if(stops>k) return;\n  for(const [v,w] of adj[u]) dfs(v, stops+1, cost+w);\n};\ndfs(src, 0, 0);\nconsole.log(best===Infinity?-1:best);"
+  }
+]

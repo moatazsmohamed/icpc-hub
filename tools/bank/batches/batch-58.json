@@ -1,0 +1,430 @@
+[
+  {
+    "slug": "count-and-say-sequence",
+    "code": "A",
+    "title": "سلسلة العد والقول",
+    "title_en": "Count and Say",
+    "topic": "Strings",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nسلسلة العد والقول بتبدأ بـ \"1\"، وكل حد بعد كده بيتوصف بالحد اللي قبله: بتقرأ مجموعات الأرقام المتكررة وتقول عددها وبعدين الرقم نفسه.\n\nمثال: الحد الأول \"1\". الحد التاني: \"11\" (واحد واحد). الحد التالت: \"21\" (اتنين واحد). الحد الرابع: \"1211\" (واحد اتنين، واحد واحد). الحد الخامس: \"111221\".\n\nعندك n، اطبع الحد رقم n في السلسلة.",
+    "input_format": "سطر واحد فيه n.",
+    "output_format": "اطبع الحد رقم n.",
+    "constraints": [
+      "1 ≤ n ≤ 20",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "1\n",
+        "output": "1\n"
+      },
+      {
+        "input": "4\n",
+        "output": "1211\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "1\n",
+        "is_sample": true
+      },
+      {
+        "input": "4\n",
+        "is_sample": true
+      },
+      {
+        "input": "2\n"
+      },
+      {
+        "input": "3\n"
+      },
+      {
+        "input": "5\n"
+      },
+      {
+        "input": "6\n"
+      },
+      {
+        "input": "8\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "كل حد بيتحسب من الحد اللي قبله بس."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "امشي على الحد السابق وعدّ كل مجموعة أرقام متشابهة ورا بعض."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "لكل مجموعة اكتب عددها وبعدها الرقم، وكرر العملية n-1 مرة."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nlet cur='1';\nfor(let step=1;step<n;step++){\n  let out='';\n  let i=0;\n  while(i<cur.length){\n    let j=i;\n    while(j<cur.length && cur[j]===cur[i]) j++;\n    out += String(j-i) + cur[i];\n    i=j;\n  }\n  cur=out;\n}\nconsole.log(cur);",
+    "brute": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nlet cur='1';\nfor(let step=1;step<n;step++){\n  const runs=cur.match(/(\\d)\\1*/g) || [];\n  cur=runs.map(r=>String(r.length)+r[0]).join('');\n}\nconsole.log(cur);"
+  },
+  {
+    "slug": "evaluate-rpn-expression",
+    "code": "B",
+    "title": "حساب تعبير بولندي عكسي",
+    "title_en": "Evaluate Reverse Polish Notation",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك تعبير رياضي مكتوب بالطريقة البولندية العكسية (postfix): الأرقام بتيجي الأول وبعدها العملية. عندك العمليات + و- و* و/ بس، والقسمة بتقطع الكسر ناحية الصفر (مش بتقرّب).\n\nالمطلوب قيمة التعبير كلها كعدد صحيح.\n\nمثال: \"2 1 + 3 *\" → (2 + 1) × 3 = 9. و\"4 13 5 / +\" → 13 / 5 = 2، وبعدين 4 + 2 = 6. و\"3 -4 +\" → -1. و\"7 2 /\" → 3، و\"-7 2 /\" → -3.\n\nالفكرة: استخدم stack، ولما تلاقي عملية خد آخر رقمين واحسب.",
+    "input_format": "سطر واحد فيه التعبير، الرموز مفصولة بمسافة.",
+    "output_format": "اطبع قيمة التعبير.",
+    "constraints": [
+      "1 ≤ عدد الرموز ≤ 1000",
+      "-1000 ≤ الأرقام ≤ 1000",
+      "التعبير صحيح دايمًا",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "2 1 + 3 *\n",
+        "output": "9\n"
+      },
+      {
+        "input": "4 13 5 / +\n",
+        "output": "6\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "2 1 + 3 *\n",
+        "is_sample": true
+      },
+      {
+        "input": "4 13 5 / +\n",
+        "is_sample": true
+      },
+      {
+        "input": "3 -4 +\n"
+      },
+      {
+        "input": "7 2 /\n"
+      },
+      {
+        "input": "-7 2 /\n"
+      },
+      {
+        "input": "5\n"
+      },
+      {
+        "input": "2 3 4 * +\n"
+      },
+      {
+        "input": "10 3 - 2 *\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "التعبير ده بيتحسب بـ stack بشكل طبيعي."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "كل رقم ادفعه في الـ stack، وكل عملية اسحب اتنين."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "في العملية: b = pop، a = pop، والنتيجة a op b (بالترتيب ده مهم للطرح والقسمة)."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst tokens=fs.readFileSync(0,'utf8').trim().split(/\\s+/);\nconst st=[];\nfor(const tk of tokens){\n  if(tk==='+'||tk==='-'||tk==='*'||tk==='/'){\n    const b=st.pop(), a=st.pop();\n    let v=0;\n    if(tk==='+') v=a+b;\n    else if(tk==='-') v=a-b;\n    else if(tk==='*') v=a*b;\n    else v=Math.trunc(a/b);\n    st.push(v);\n  } else st.push(Number(tk));\n}\nconsole.log(st[st.length-1]);",
+    "brute": "const fs=require('fs');\nconst tokens=fs.readFileSync(0,'utf8').trim().split(/\\s+/);\nlet pos=tokens.length-1;\nconst parse=()=>{\n  const tk=tokens[pos--];\n  if(tk==='+'||tk==='-'||tk==='*'||tk==='/'){\n    const b=parse();\n    const a=parse();\n    if(tk==='+') return a+b;\n    if(tk==='-') return a-b;\n    if(tk==='*') return a*b;\n    return Math.trunc(a/b);\n  }\n  return Number(tk);\n};\nconsole.log(parse());"
+  },
+  {
+    "slug": "sum-of-pair-gcd",
+    "code": "C",
+    "title": "مجموع gcd لكل الأزواج",
+    "title_en": "Sum of GCD of All Pairs",
+    "topic": "Number Theory",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة أعداد صحيحة موجبة. عايز مجموع gcd (القاسم المشترك الأكبر) لكل زوج من العناصر، بحيث الزوج (i, j) بيتحسب مرة واحدة بس وi < j.\n\nمثال: [2, 4, 6] → gcd(2,4) = 2 وgcd(2,6) = 2 وgcd(4,6) = 2 → المجموع 6. ومثال [3, 3] → 3. ومثال [5, 7] → gcd = 1 → 1.\n\nالحل السريع: لكل قيمة g عدّ كام عنصر من مضاعفات g، وده يديك عدد الأزواج اللي gcd بتاعهم من مضاعفات g، وبعدين استخدم مبدأ التسامح من الكبير للصغير.",
+    "input_format": "السطر الأول فيه n. السطر التاني فيه n عدد.",
+    "output_format": "اطبع المجموع.",
+    "constraints": [
+      "2 ≤ n ≤ 2000",
+      "1 ≤ القيم ≤ 100000",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "3\n2 4 6\n",
+        "output": "6\n"
+      },
+      {
+        "input": "2\n5 7\n",
+        "output": "1\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "3\n2 4 6\n",
+        "is_sample": true
+      },
+      {
+        "input": "2\n5 7\n",
+        "is_sample": true
+      },
+      {
+        "input": "2\n3 3\n"
+      },
+      {
+        "input": "4\n1 1 1 1\n"
+      },
+      {
+        "input": "3\n6 9 12\n"
+      },
+      {
+        "input": "5\n2 3 4 5 6\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "مش لازم تجرب كل زوج، فكر في القيم اللي بتقسم الأرقام."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "لكل g احسب كام عنصر من مضاعفات g، وعدد الأزواج = c×(c-1)/2."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "من أكبر قيمة لـ 1: exact[g] = pairs(g) - sum(exact[2g], exact[3g], ...)، والمجموع += g × exact[g]."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nlet maxv=0;\nfor(const x of a) if(x>maxv) maxv=x;\nconst freq=new Array(maxv+1).fill(0);\nfor(const x of a) freq[x]++;\nconst mult=new Array(maxv+1).fill(0);\nfor(let g=1;g<=maxv;g++){\n  let c=0;\n  for(let m=g;m<=maxv;m+=g) c+=freq[m];\n  mult[g]=c;\n}\nconst exact=new Array(maxv+1).fill(0);\nlet total=0;\nfor(let g=maxv;g>=1;g--){\n  let pairs=mult[g]*(mult[g]-1)/2;\n  for(let m=2*g;m<=maxv;m+=g) pairs-=exact[m];\n  exact[g]=pairs;\n  total+=g*pairs;\n}\nconsole.log(total);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nfunction gcd(x,y){ while(y){ const t=x%y; x=y; y=t; } return x; }\nlet total=0;\nfor(let i=0;i<n;i++) for(let j=i+1;j<n;j++) total+=gcd(a[i],a[j]);\nconsole.log(total);"
+  },
+  {
+    "slug": "insert-interval-merge",
+    "code": "D",
+    "title": "إدخال مجال ودمج المتقاطع",
+    "title_en": "Insert and Merge Interval",
+    "topic": "Greedy",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك قائمة مجالات مرتبة تصاعديًا ومش متقاطعة، كل مجال [start, end]. وعندك مجال جديد. عايز تحطه في مكانه الصح وتدمج أي مجال بيتقاطع معاه، وتطلع القائمة النهائية مرتبة ومش متقاطعة.\n\nمثال: المجالات [[1,3],[6,9]] والمجال الجديد [2,5] → النتيجة [[1,5],[6,9]]. ومثال [[1,2],[3,5],[6,7],[8,10],[12,16]] والمجال [4,8] → النتيجة [[1,2],[3,10],[12,16]]، لأن [4,8] بيتقاطع مع [3,5] و[6,7] و[8,10] فبقوا مجال واحد.\n\nلو المجال الجديد بعيد عن الكل، بيتضاف زي ما هو في مكانه.",
+    "input_format": "السطر الأول فيه n. بعدها n سطر، كل سطر فيه start وend. بعدهم سطر فيه بداية ونهاية المجال الجديد.",
+    "output_format": "السطر الأول فيه عدد المجالات النهائية. بعدها سطر لكل مجال، فيه start وend.",
+    "constraints": [
+      "0 ≤ n ≤ 100",
+      "0 ≤ start ≤ end ≤ 10^4",
+      "المجالات مرتبة ومش متقاطعة",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "2\n1 3\n6 9\n2 5\n",
+        "output": "2\n1 5\n6 9\n"
+      },
+      {
+        "input": "5\n1 2\n3 5\n6 7\n8 10\n12 16\n4 8\n",
+        "output": "3\n1 2\n3 10\n12 16\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "2\n1 3\n6 9\n2 5\n",
+        "is_sample": true
+      },
+      {
+        "input": "5\n1 2\n3 5\n6 7\n8 10\n12 16\n4 8\n",
+        "is_sample": true
+      },
+      {
+        "input": "0\n5 7\n"
+      },
+      {
+        "input": "1\n1 5\n2 3\n"
+      },
+      {
+        "input": "2\n1 2\n5 6\n3 4\n"
+      },
+      {
+        "input": "3\n1 2\n4 5\n7 8\n9 12\n"
+      },
+      {
+        "input": "2\n1 5\n6 10\n7 8\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "المجالات مرتبة، فمحتاج تمشي عليها مرة واحدة بس."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "ضيف كل مجال بيخلص قبل بداية المجال الجديد، وبعدين ادمج المتقاطع."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "خد min للبداية وmax للنهاية مع كل مجال بيتقاطع، وبعد ما الدمج يخلص ضيف الباقي."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst n=d[p++];\nconst iv=[];\nfor(let i=0;i<n;i++){ const s=d[p++], e=d[p++]; iv.push([s,e]); }\nlet ns=d[p++], ne=d[p++];\nconst out=[];\nlet i=0;\nwhile(i<n && iv[i][1]<ns){ out.push(iv[i]); i++; }\nwhile(i<n && iv[i][0]<=ne){\n  ns=Math.min(ns, iv[i][0]);\n  ne=Math.max(ne, iv[i][1]);\n  i++;\n}\nout.push([ns,ne]);\nwhile(i<n){ out.push(iv[i]); i++; }\nconsole.log(out.length);\nconsole.log(out.map(x=>x[0]+' '+x[1]).join('\\n'));",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst n=d[p++];\nconst iv=[];\nfor(let i=0;i<n;i++){ const s=d[p++], e=d[p++]; iv.push([s,e]); }\niv.push([d[p++], d[p++]]);\niv.sort((a,b)=>a[0]-b[0]);\nconst out=[];\nfor(const cur of iv){\n  if(out.length && cur[0]<=out[out.length-1][1]) out[out.length-1][1]=Math.max(out[out.length-1][1], cur[1]);\n  else out.push([cur[0],cur[1]]);\n}\nconsole.log(out.length);\nconsole.log(out.map(x=>x[0]+' '+x[1]).join('\\n'));"
+  },
+  {
+    "slug": "min-cost-to-connect-points",
+    "code": "E",
+    "title": "أقل تكلفة لتوصيل النقط",
+    "title_en": "Min Cost to Connect Points",
+    "topic": "Graphs",
+    "difficulty": "Hard",
+    "statement_ar": "## المسألة\n\nعندك n نقطة في المستوى بإحداثيات صحيحة. تقدر توصل أي نقطتين بسلك، وتكلفة السلك = المسافة بينهم بطريقة مانهاتن (|x1-x2| + |y1-y2|). عايز توصّل كل النقط ببعض بأقل تكلفة كلية، بحيث يكون فيه طريق بين أي نقطتين.\n\nمثال: النقط [[0,0],[2,2],[3,10],[5,2],[7,0]] → أقل تكلفة 20. ومثال [[3,12],[-2,5],[-4,1]] → 18.\n\nالفكرة: ده أقل شجرة ممتدة (MST) على رسم كامل، وتقدر تحلها بخوارزمية بريم من غير ما تبني كل الحواف.",
+    "input_format": "السطر الأول فيه n. بعدها n سطر، كل سطر فيه x وy.",
+    "output_format": "اطبع أقل تكلفة.",
+    "constraints": [
+      "1 ≤ n ≤ 1000",
+      "-10^6 ≤ x, y ≤ 10^6",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 400,
+    "samples": [
+      {
+        "input": "5\n0 0\n2 2\n3 10\n5 2\n7 0\n",
+        "output": "20\n"
+      },
+      {
+        "input": "3\n3 12\n-2 5\n-4 1\n",
+        "output": "18\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "5\n0 0\n2 2\n3 10\n5 2\n7 0\n",
+        "is_sample": true
+      },
+      {
+        "input": "3\n3 12\n-2 5\n-4 1\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n0 0\n"
+      },
+      {
+        "input": "2\n0 0\n3 4\n"
+      },
+      {
+        "input": "3\n0 0\n0 5\n5 0\n"
+      },
+      {
+        "input": "4\n0 0\n1 1\n2 2\n3 3\n"
+      },
+      {
+        "input": "4\n0 0\n10 0\n0 10\n10 10\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "ده أقل شجرة ممتدة، مش أقصر مسار."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "بريم بيبدأ من نقطة ويضيف أقرب نقطة لسه مش متوصلة كل مرة."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "خلي best[i] أقل تكلفة لتوصيل النقطة i بالشجرة، وكل مرة اختر الأقل وحدّث الباقي."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst n=d[p++];\nconst pts=[];\nfor(let i=0;i<n;i++){ const x=d[p++], y=d[p++]; pts.push([x,y]); }\nif(n<=1){ console.log(0); process.exit(0); }\nconst INF=Infinity;\nconst best=new Array(n).fill(INF);\nconst used=new Array(n).fill(false);\nbest[0]=0;\nlet total=0;\nfor(let it=0;it<n;it++){\n  let v=-1;\n  for(let i=0;i<n;i++) if(!used[i] && (v===-1 || best[i]<best[v])) v=i;\n  used[v]=true;\n  total+=best[v];\n  for(let j=0;j<n;j++){\n    if(used[j]) continue;\n    const dist=Math.abs(pts[v][0]-pts[j][0])+Math.abs(pts[v][1]-pts[j][1]);\n    if(dist<best[j]) best[j]=dist;\n  }\n}\nconsole.log(total);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst n=d[p++];\nconst pts=[];\nfor(let i=0;i<n;i++){ const x=d[p++], y=d[p++]; pts.push([x,y]); }\nif(n<=1){ console.log(0); process.exit(0); }\nconst edges=[];\nfor(let i=0;i<n;i++) for(let j=i+1;j<n;j++){\n  edges.push([i,j,Math.abs(pts[i][0]-pts[j][0])+Math.abs(pts[i][1]-pts[j][1])]);\n}\nlet best=Infinity;\nconst m=edges.length;\nfor(let mask=0;mask<(1<<m);mask++){\n  let bits=0, cost=0;\n  for(let i=0;i<m;i++) if(mask&(1<<i)){ bits++; cost+=edges[i][2]; }\n  if(bits!==n-1 || cost>=best) continue;\n  const par=Array.from({length:n},(_,i)=>i);\n  const find=(x)=>{ while(par[x]!==x) x=par[x]; return x; };\n  let ok=true;\n  for(let i=0;i<m;i++){\n    if(!(mask&(1<<i))) continue;\n    const a=find(edges[i][0]), b=find(edges[i][1]);\n    if(a===b){ ok=false; break; }\n    par[a]=b;\n  }\n  if(!ok) continue;\n  const root=find(0);\n  for(let i=1;i<n;i++) if(find(i)!==root){ ok=false; break; }\n  if(ok) best=cost;\n}\nconsole.log(best);"
+  },
+  {
+    "slug": "minimum-window-subsequence",
+    "code": "F",
+    "title": "أقصر نافذة تحتوي تتابع",
+    "title_en": "Minimum Window Subsequence",
+    "topic": "Strings",
+    "difficulty": "Hard",
+    "statement_ar": "## المسألة\n\nعندك نصين s وt. عايز أقصر جزء متصل من s (substring) بيحتوي t كتتابع (subsequence)، يعني حروف t بتظهر فيه بنفس الترتيب بس مش لازم متجاورة. اطبع طول أقصر جزء زي ده، ولو مفيش اطبع -1.\n\nمثال: s = \"abcdebdde\" وt = \"bde\" → أقصر جزء هو \"bcde\" وطوله 4 (فيه b وبعده d وبعده e). ومثال s = \"abc\" وt = \"d\" → -1. ومثال s = \"ab\" وt = \"ab\" → 2.\n\nخلي بالك إن الجزء لازم يكون متصل، فمش أي تتابع ينفع.",
+    "input_format": "السطر الأول فيه s. السطر التاني فيه t.",
+    "output_format": "اطبع طول أقصر نافذة أو -1.",
+    "constraints": [
+      "1 ≤ طول s ≤ 20",
+      "1 ≤ طول t ≤ 20",
+      "حروف إنجليزية صغيرة",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 400,
+    "samples": [
+      {
+        "input": "abcdebdde\nbde\n",
+        "output": "4\n"
+      },
+      {
+        "input": "abc\nd\n",
+        "output": "-1\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "abcdebdde\nbde\n",
+        "is_sample": true
+      },
+      {
+        "input": "abc\nd\n",
+        "is_sample": true
+      },
+      {
+        "input": "ab\nab\n"
+      },
+      {
+        "input": "aaaa\naa\n"
+      },
+      {
+        "input": "abc\nabc\n"
+      },
+      {
+        "input": "xyz\nxy\n"
+      },
+      {
+        "input": "abac\nbc\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "جرب كل بداية ممكنة في s، وشوف أول نهاية بتكمل t كتتابع."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "لكل موضع بداية، امشي على s لحد ما تكمّل حروف t بالترتيب."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "حلقتين: حلقة على البداية وحلقة على النهاية، وسجّل أقصر طول لقيت."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst s=lines[0].trim(), t=lines[1].trim();\nlet best=Infinity;\nfor(let i=0;i<s.length;i++){\n  if(s[i]!==t[0]) continue;\n  let k=0;\n  for(let j=i;j<s.length;j++){\n    if(s[j]===t[k]) k++;\n    if(k===t.length){ if(j-i+1<best) best=j-i+1; break; }\n  }\n}\nconsole.log(best===Infinity?-1:best);",
+    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst s=lines[0].trim(), t=lines[1].trim();\nconst isSub=(sub)=>{\n  let k=0;\n  for(const ch of sub){ if(k<t.length && ch===t[k]) k++; }\n  return k===t.length;\n};\nlet best=-1;\nfor(let i=0;i<s.length;i++){\n  for(let j=i;j<s.length;j++){\n    const sub=s.slice(i,j+1);\n    if(isSub(sub)){\n      const len=j-i+1;\n      if(best===-1 || len<best) best=len;\n    }\n  }\n}\nconsole.log(best);"
+  }
+]

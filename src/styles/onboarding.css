@@ -1,0 +1,218 @@
+/* صفحة البداية: خطوات، اختيار المستوى، وأول 3 مسائل. */
+
+.start-h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0 0 12px;
+  color: var(--text);
+}
+
+.start-steps,
+.start-level,
+.start-picks {
+  margin-top: 26px;
+}
+
+.start-steps__list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.start-step {
+  display: flex;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.start-step__num,
+.start-pick__num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--accent-soft, rgba(16, 122, 87, 0.12));
+  color: var(--accent, #107a57);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.start-step__title {
+  margin: 2px 0 6px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.start-step__body {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.start-level__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.start-level__card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--text);
+  text-align: start;
+  cursor: pointer;
+}
+
+.start-level__card:hover {
+  border-color: var(--accent, #107a57);
+}
+
+.start-level__card.is-on {
+  border-color: var(--accent, #107a57);
+  box-shadow: inset 0 0 0 1px var(--accent, #107a57);
+}
+
+.start-level__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.start-level__blurb {
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.start-tip {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin-top: 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface-2, var(--surface));
+  color: var(--muted);
+}
+
+.start-tip p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.start-picks__note,
+.start-picks__empty {
+  margin: 0 0 10px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.start-picks__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.start-pick {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  font-size: 14px;
+}
+
+.start-pick + .start-pick {
+  border-top: 1px solid var(--line);
+}
+
+.start-pick__title {
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.start-pick__title:hover {
+  text-decoration: underline;
+}
+
+.start-pick__diff {
+  font-size: 12px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  color: var(--muted);
+}
+
+.start-pick__topic {
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.start-picks__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+@media (max-width: 900px) {
+  .start-steps__list,
+  .start-level__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .start-pick {
+    grid-template-columns: 24px minmax(0, 1fr) auto;
+    grid-template-areas:
+      'num title diff'
+      'num topic topic';
+    row-gap: 4px;
+  }
+
+  .start-pick__num {
+    grid-area: num;
+    align-self: start;
+  }
+
+  .start-pick__title {
+    grid-area: title;
+  }
+
+  .start-pick__diff {
+    grid-area: diff;
+  }
+
+  .start-pick__topic {
+    grid-area: topic;
+  }
+}

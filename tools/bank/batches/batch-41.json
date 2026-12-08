@@ -1,0 +1,410 @@
+[
+  {
+    "slug": "add-two-binary-strings",
+    "code": "A",
+    "title": "جمع نصين ثنائيين",
+    "title_en": "Add Binary Strings",
+    "topic": "Strings",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك نصين بيمثّلوا أعداد ثنائية. المطلوب تجمعهم وتطبع الناتج كنص ثنائي من غير أصفار زيادة على الشمال.\n\nمثال: \"1011\" + \"1101\" = \"11000\". و\"0\" + \"0\" = \"0\". و\"1\" + \"11\" = \"100\".\n\nتقدر تحوّلهم لأرقام وتجمع، أو تجمع رقم رقم من اليمين زي الجمع اليدوي مع الاحتفاظ بالحمل (carry).",
+    "input_format": "السطر الأول فيه النص الثنائي الأول. السطر التاني فيه النص الثنائي التاني.",
+    "output_format": "اطبع الناتج كنص ثنائي.",
+    "constraints": [
+      "1 ≤ طول كل نص ≤ 100000",
+      "النصوص من 0 و1 بس",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "1011\n1101\n",
+        "output": "11000\n"
+      },
+      {
+        "input": "0\n0\n",
+        "output": "0\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "1011\n1101\n",
+        "is_sample": true
+      },
+      {
+        "input": "0\n0\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n11\n"
+      },
+      {
+        "input": "111\n1\n"
+      },
+      {
+        "input": "0\n101\n"
+      },
+      {
+        "input": "1000\n1000\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "ابدأ من آخر رقم في النصين."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "لكل موضع: مجموع الرقمين + الحمل، واكتب الباقي من 2 واحتفظ بالقسمة."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "مؤشرين من الآخر، وابنِ الناتج بالعكس ثم اقلبه، وشيل الأصفار الزايدة."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst t=fs.readFileSync(0,'utf8').trim().split('\\n').map((x)=>x.trim());\nlet a=t[0], b=t[1];\nlet i=a.length-1, j=b.length-1, carry=0;\nconst out=[];\nwhile(i>=0||j>=0||carry){\n  const x=i>=0?Number(a[i]):0;\n  const y=j>=0?Number(b[j]):0;\n  const s=x+y+carry;\n  out.push(String(s%2));\n  carry=s>=2?1:0;\n  i--; j--;\n}\nlet res=out.reverse().join('').replace(/^0+(?=\\d)/,'');\nconsole.log(res.length?res:'0');",
+    "brute": "const fs=require('fs');\nconst t=fs.readFileSync(0,'utf8').trim().split('\\n').map((x)=>x.trim());\nconst sum=BigInt('0b'+t[0])+BigInt('0b'+t[1]);\nconsole.log(sum.toString(2));"
+  },
+  {
+    "slug": "number-to-roman",
+    "code": "B",
+    "title": "تحويل العدد لأرقام رومانية",
+    "title_en": "Number to Roman",
+    "topic": "Strings",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك عدد صحيح من 1 لـ 3999. المطلوب تحوّله لأرقام رومانية.\n\nالقيم: I = 1، V = 5، X = 10، L = 50، C = 100، D = 500، M = 1000. والحالات الخاصة IV = 4، IX = 9، XL = 40، XC = 90، CD = 400، CM = 900.\n\nمثال: 1994 → MCMXCIV. و4 → IV. و9 → IX. و3999 → MMMCMXCIX.\n\nالفكرة: من الأكبر للأصغر، كل مرة تشيل أكبر قيمة ممكنة وتكتب رمزها.",
+    "input_format": "سطر واحد فيه العدد n.",
+    "output_format": "اطبع التمثيل الروماني.",
+    "constraints": [
+      "1 ≤ n ≤ 3999",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "1994\n",
+        "output": "MCMXCIV\n"
+      },
+      {
+        "input": "4\n",
+        "output": "IV\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "1994\n",
+        "is_sample": true
+      },
+      {
+        "input": "4\n",
+        "is_sample": true
+      },
+      {
+        "input": "9\n"
+      },
+      {
+        "input": "58\n"
+      },
+      {
+        "input": "3999\n"
+      },
+      {
+        "input": "1\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "ابدأ بأكبر قيمة ممكنة."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "رتّب القيم من الأكبر للأصغر ومعاها الرموز، وخد أكبر قيمة تنفع في كل خطوة."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "لكل (قيمة، رمز) في الجدول: طالما n >= القيمة اطرحها وضيف الرمز."
+      }
+    ],
+    "solution": "const fs=require('fs');\nlet n=Number(fs.readFileSync(0,'utf8').trim());\nconst table=[[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']];\nlet out='';\nfor(const [v,sym] of table){ while(n>=v){ out+=sym; n-=v; } }\nconsole.log(out);",
+    "brute": "const fs=require('fs');\nlet n=Number(fs.readFileSync(0,'utf8').trim());\nconst digits=[['','I','II','III','IV','V','VI','VII','VIII','IX'],['','X','XX','XXX','XL','L','LX','LXX','LXXX','XC'],['','C','CC','CCC','CD','D','DC','DCC','DCCC','CM'],['','M','MM','MMM']];\nlet out='';\nout+=digits[3][Math.floor(n/1000)%10];\nout+=digits[2][Math.floor(n/100)%10];\nout+=digits[1][Math.floor(n/10)%10];\nout+=digits[0][n%10];\nconsole.log(out);"
+  },
+  {
+    "slug": "roman-to-number",
+    "code": "C",
+    "title": "تحويل الأرقام الرومانية لعدد",
+    "title_en": "Roman to Number",
+    "topic": "Strings",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك نص فيه رقم روماني صحيح. المطلوب تحوّله لعدد صحيح.\n\nالقاعدة: لو الرمز الأصغر قبل الأكبر بيطرح منه (زي IV = 4 وIX = 9)، غير كده بتجمع القيم.\n\nمثال: \"MCMXCIV\" = 1994. و\"IV\" = 4. و\"LVIII\" = 58. و\"MMMCMXCIX\" = 3999.\n\nاقرأ الرمز وقرينه اللي بعده: لو اللي بعده أكبر، اطرح، وإلا اجمع.",
+    "input_format": "سطر واحد فيه الرقم الروماني.",
+    "output_format": "اطبع العدد الصحيح.",
+    "constraints": [
+      "1 ≤ الطول ≤ 20",
+      "الرموز من I, V, X, L, C, D, M",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "MCMXCIV\n",
+        "output": "1994\n"
+      },
+      {
+        "input": "IV\n",
+        "output": "4\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "MCMXCIV\n",
+        "is_sample": true
+      },
+      {
+        "input": "IV\n",
+        "is_sample": true
+      },
+      {
+        "input": "LVIII\n"
+      },
+      {
+        "input": "MMMCMXCIX\n"
+      },
+      {
+        "input": "I\n"
+      },
+      {
+        "input": "IX\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "قارن كل رمز بالرمز اللي بعده."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "لو قيمة الرمز أصغر من اللي بعده، اطرحها."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "قاموس قيم، ومرور واحد: قارن بالرمز التالي واجمع أو اطرح."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconst val={I:1,V:5,X:10,L:50,C:100,D:500,M:1000};\nlet total=0;\nfor(let i=0;i<s.length;i++){\n  const cur=val[s[i]];\n  const next=i+1<s.length?val[s[i+1]]:0;\n  total += cur<next ? -cur : cur;\n}\nconsole.log(total);",
+    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconst val={I:1,V:5,X:10,L:50,C:100,D:500,M:1000};\nlet total=0;\nfor(let i=0;i<s.length;i++){\n  if(i+1<s.length && val[s[i]]<val[s[i+1]]){ total+=val[s[i+1]]-val[s[i]]; i++; }\n  else total+=val[s[i]];\n}\nconsole.log(total);"
+  },
+  {
+    "slug": "product-except-self",
+    "code": "D",
+    "title": "حاصل ضرب الباقي لكل عنصر",
+    "title_en": "Product Except Self",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح. لكل عنصر، المطلوب حاصل ضرب كل عناصر المصفوفة ما عدا هو، باقي القسمة على 1,000,000,007.\n\nمثال: [1, 2, 3, 4] → [24, 12, 8, 6]. و[0, 1, 2] → [2, 0, 0].\n\nالقسمة مش مسموحة لأن فيه أصفار، وكمان الأرقام بتكبر. فكرّ في حاصل ضرب اللي على الشمال وحاصل ضرب اللي على اليمين لكل موضع.",
+    "input_format": "السطر الأول فيه n. السطر التاني فيه n عدد صحيح.",
+    "output_format": "اطبع n عدد مفصولة بمسافة.",
+    "constraints": [
+      "1 ≤ n ≤ 200000",
+      "0 ≤ القيم ≤ 10^9",
+      "الباقي على 1,000,000,007",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "4\n1 2 3 4\n",
+        "output": "24 12 8 6\n"
+      },
+      {
+        "input": "3\n0 1 2\n",
+        "output": "2 0 0\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "4\n1 2 3 4\n",
+        "is_sample": true
+      },
+      {
+        "input": "3\n0 1 2\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n5\n"
+      },
+      {
+        "input": "2\n0 0\n"
+      },
+      {
+        "input": "3\n2 3 4\n"
+      },
+      {
+        "input": "5\n1000000000 1000000000 1 1 1\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "حاصل ضرب الكل ÷ العنصر مش شغال مع الأصفار."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "لكل موضع: حاصل ضرب اللي قبله × حاصل ضرب اللي بعده."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "مرة من الشمال تجمع البادئات، ومرة من اليمين تجمع اللواحق، واضربهم مع بعض."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nconst MOD=1000000007n;\nconst res=new Array(n).fill(1n);\nlet pre=1n;\nfor(let i=0;i<n;i++){ res[i]=pre; pre=(pre*BigInt(a[i]))%MOD; }\nlet suf=1n;\nfor(let i=n-1;i>=0;i--){ res[i]=(res[i]*suf)%MOD; suf=(suf*BigInt(a[i]))%MOD; }\nconsole.log(res.map(String).join(' '));",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nconst MOD=1000000007n;\nconst out=[];\nfor(let i=0;i<n;i++){\n  let p=1n;\n  for(let j=0;j<n;j++) if(j!==i) p=(p*BigInt(a[j]))%MOD;\n  out.push(String(p));\n}\nconsole.log(out.join(' '));"
+  },
+  {
+    "slug": "min-insertions-for-palindrome",
+    "code": "E",
+    "title": "أقل إضافات لتحويل النص لمتناظر",
+    "title_en": "Min Insertions for Palindrome",
+    "topic": "DP",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك نص مكوّن من حروف إنجليزية صغيرة. المطلوب أقل عدد حروف تضيفها في أي مكان عشان النص يبقى متناظر (يتقرأ زي ما هو من الاتجاهين).\n\nمثال: \"ab\" محتاج حرف واحد (\"aba\" أو \"bab\") فالجواب 1. و\"aa\" الجواب 0. و\"abcda\" الجواب 2.\n\nالطريقة: أطول جزء متناظر جزئي (مش لازم متصل) طوله L، فالباقي n - L هو اللي محتاج إضافة.",
+    "input_format": "سطر واحد فيه النص.",
+    "output_format": "اطبع أقل عدد حروف مطلوبة.",
+    "constraints": [
+      "1 ≤ طول النص ≤ 2000",
+      "حروف إنجليزية صغيرة",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "ab\n",
+        "output": "1\n"
+      },
+      {
+        "input": "aa\n",
+        "output": "0\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "ab\n",
+        "is_sample": true
+      },
+      {
+        "input": "aa\n",
+        "is_sample": true
+      },
+      {
+        "input": "abcda\n"
+      },
+      {
+        "input": "a\n"
+      },
+      {
+        "input": "abcd\n"
+      },
+      {
+        "input": "racecar\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "قارن الطرفين: لو متساويين كمّل جوه."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "لو مختلفين، محتاج تضيف حرف جهة واحدة منهم وكمّل."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "dp[i][j] = أقل إضافات للنص من i لـ j: لو s[i]==s[j] يبقى dp[i+1][j-1]، وإلا 1 + أصغر(dp[i+1][j], dp[i][j-1])."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconst n=s.length;\nconst dp=Array.from({length:n},()=>new Array(n).fill(0));\nfor(let len=2;len<=n;len++){\n  for(let i=0;i+len-1<n;i++){\n    const j=i+len-1;\n    if(s[i]===s[j]) dp[i][j]=len===2?0:dp[i+1][j-1];\n    else dp[i][j]=1+Math.min(dp[i+1][j], dp[i][j-1]);\n  }\n}\nconsole.log(n?dp[0][n-1]:0);",
+    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nfunction go(i,j){\n  if(i>=j) return 0;\n  if(s[i]===s[j]) return go(i+1,j-1);\n  return 1+Math.min(go(i+1,j), go(i,j-1));\n}\nconsole.log(go(0,s.length-1));"
+  },
+  {
+    "slug": "count-smaller-after-self",
+    "code": "F",
+    "title": "عدد الأصغر اللي بعد كل عنصر",
+    "title_en": "Count Smaller After Self",
+    "topic": "Data Structures",
+    "difficulty": "Hard",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح. لكل عنصر، المطلوب عدد العناصر اللي على يمينه وأصغر منه.\n\nمثال: [5, 2, 6, 1] → العنصر 5 عنده 2 و1 (اثنين)، و2 عنده 1 (واحد)، و6 عنده 1 (واحد)، و1 عنده صفر → [2, 1, 1, 0].\n\nالعدّ المباشر O(n²). مع n كبيرة محتاج تمر من اليمين للشمال وتحتفظ بعدد القيم اللي شفتها أصغر من الحالي، وشجرة مؤشرات أو merge sort بيعملوا كده.",
+    "input_format": "السطر الأول فيه n. السطر التاني فيه n عدد صحيح.",
+    "output_format": "اطبع n عدد مفصولة بمسافة.",
+    "constraints": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ القيم ≤ 10^9",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 400,
+    "samples": [
+      {
+        "input": "4\n5 2 6 1\n",
+        "output": "2 1 1 0\n"
+      },
+      {
+        "input": "1\n7\n",
+        "output": "0\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "4\n5 2 6 1\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n7\n",
+        "is_sample": true
+      },
+      {
+        "input": "3\n3 2 1\n"
+      },
+      {
+        "input": "3\n1 2 3\n"
+      },
+      {
+        "input": "4\n2 2 2 2\n"
+      },
+      {
+        "input": "5\n-1 5 -2 0 3\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "امشي من اليمين للشمال."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "محتاج تعرف كام قيمة أصغر من الحالية ظهرت لحد دلوقتي."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "ضغط القيم (coordinate compression) + شجرة مؤشرات (Fenwick): اسأل عن مجموع الأصغر من القيمة الحالية، وبعدها ضيف القيمة."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nconst sorted=[...new Set(a)].sort((x,y)=>x-y);\nconst rank=new Map();\nfor(let i=0;i<sorted.length;i++) rank.set(sorted[i],i+1);\nconst size=sorted.length;\nconst bit=new Array(size+1).fill(0);\nfunction update(i){ for(;i<=size;i+=i&-i) bit[i]++; }\nfunction query(i){ let s=0; for(;i>0;i-=i&-i) s+=bit[i]; return s; }\nconst res=new Array(n).fill(0);\nfor(let i=n-1;i>=0;i--){\n  const r=rank.get(a[i]);\n  res[i]=query(r-1);\n  update(r);\n}\nconsole.log(res.join(' '));",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nconst res=[];\nfor(let i=0;i<n;i++){\n  let c=0;\n  for(let j=i+1;j<n;j++) if(a[j]<a[i]) c++;\n  res.push(c);\n}\nconsole.log(res.join(' '));"
+  }
+]

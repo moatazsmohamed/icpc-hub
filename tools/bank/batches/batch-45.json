@@ -1,0 +1,412 @@
+[
+  {
+    "slug": "count-substrings-starting-ending-same",
+    "code": "A",
+    "title": "أجزاء أولها وآخرها نفس الحرف",
+    "title_en": "Substrings With Same First and Last Char",
+    "topic": "Strings",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك نص مكوّن من حروف إنجليزية صغيرة. المطلوب عدد الأجزاء المتصلة اللي أول حرف فيها نفس آخر حرف.\n\nمثال: \"aba\" الأجزاء: a, b, a, ab, ba, aba → اللي أولها وآخرها زي بعض: a, b, a, aba → 4. و\"abc\" → 3 (كل حرف لوحده).\n\nأي حرف ظهر c مرة بيعمل c×(c+1)/2 جزء بيبدأ وينتهي بيه، فمحتاج بس تعد تكرار كل حرف.",
+    "input_format": "سطر واحد فيه النص.",
+    "output_format": "اطبع عدد الأجزاء.",
+    "constraints": [
+      "1 ≤ طول النص ≤ 200000",
+      "حروف إنجليزية صغيرة",
+      "الجزء اللي طوله حرف واحد محسوب",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "aba\n",
+        "output": "4\n"
+      },
+      {
+        "input": "abc\n",
+        "output": "3\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "aba\n",
+        "is_sample": true
+      },
+      {
+        "input": "abc\n",
+        "is_sample": true
+      },
+      {
+        "input": "a\n"
+      },
+      {
+        "input": "aaa\n"
+      },
+      {
+        "input": "abca\n"
+      },
+      {
+        "input": "aabb\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "كل حرف بيعمل أجزاء بتبدأ وتنتهي بيه."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "عدّ تكرار كل حرف."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "لكل حرف ظهر c مرة: أضف c×(c+1)/2، والمجموع هو الجواب."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconst cnt=new Array(26).fill(0);\nfor(const ch of s) cnt[ch.charCodeAt(0)-97]++;\nlet res=0;\nfor(const c of cnt) res+=c*(c+1)/2;\nconsole.log(res);",
+    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nlet c=0;\nfor(let i=0;i<s.length;i++) for(let j=i;j<s.length;j++) if(s[i]===s[j]) c++;\nconsole.log(c);"
+  },
+  {
+    "slug": "count-pairs-with-given-xor",
+    "code": "B",
+    "title": "أزواج بـ XOR معين",
+    "title_en": "Count Pairs With Given XOR",
+    "topic": "Bitmask",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح غير سالب، وعدد k. المطلوب عدد الأزواج (i < j) اللي a[i] XOR a[j] بيساوي k.\n\nمثال: [1, 2, 3, 4, 5] وk = 3: الزوج الوحيد اللي XOR بتاعه 3 هو (1,2)، فالجواب 1. و[5, 5, 5] وk = 0 → 3 أزواج.\n\nالفكرة: لو a[i] ^ a[j] = k يبقى a[j] = a[i] ^ k. فتقدر تمر مرة واحدة وتشوف كل قيمة شفتها قبل كده.",
+    "input_format": "السطر الأول فيه n وk. السطر التاني فيه n عدد صحيح غير سالب.",
+    "output_format": "اطبع عدد الأزواج.",
+    "constraints": [
+      "1 ≤ n ≤ 200000",
+      "0 ≤ k ≤ 10^9",
+      "0 ≤ القيم ≤ 10^9",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "5 3\n1 2 3 4 5\n",
+        "output": "1\n"
+      },
+      {
+        "input": "3 0\n5 5 5\n",
+        "output": "3\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "5 3\n1 2 3 4 5\n",
+        "is_sample": true
+      },
+      {
+        "input": "3 0\n5 5 5\n",
+        "is_sample": true
+      },
+      {
+        "input": "2 0\n1 2\n"
+      },
+      {
+        "input": "4 1\n1 2 3 4\n"
+      },
+      {
+        "input": "1 5\n7\n"
+      },
+      {
+        "input": "4 7\n0 7 0 7\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "لو a ^ b = k يبقى b = a ^ k."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "قاموس بعدد مرات ظهور كل قيمة شفتها."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "لكل عنصر: أضف عدد مرات (x ^ k) اللي شفتها، وبعدها سجّل x."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1];\nconst cnt=new Map();\nlet res=0;\nfor(let i=0;i<n;i++){\n  const x=d[2+i];\n  res += cnt.get(x^k)??0;\n  cnt.set(x,(cnt.get(x)??0)+1);\n}\nconsole.log(res);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1];\nconst a=d.slice(2,2+n);\nlet c=0;\nfor(let i=0;i<n;i++) for(let j=i+1;j<n;j++) if((a[i]^a[j])===k) c++;\nconsole.log(c);"
+  },
+  {
+    "slug": "sum-of-absolute-differences",
+    "code": "C",
+    "title": "مجموع فروق كل الأزواج",
+    "title_en": "Sum of Absolute Differences",
+    "topic": "Math",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح. المطلوب مجموع |a[i] - a[j]| لكل الأزواج اللي فيها i < j.\n\nمثال: [1, 3, 5] الأزواج: |1-3| + |1-5| + |3-5| = 2 + 4 + 2 = 8. و[2, 2] → 0.\n\nتجريب كل الأزواج O(n²). لو رتّبت المصفوفة، كل عنصر بيساهم بمجموع (قيمته × عدد اللي قبله - مجموع اللي قبله)، وده بيتحسب بمجاميع بادئات.",
+    "input_format": "السطر الأول فيه n. السطر التاني فيه n عدد صحيح.",
+    "output_format": "اطبع مجموع الفروق.",
+    "constraints": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ القيم ≤ 10^9",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "3\n1 3 5\n",
+        "output": "8\n"
+      },
+      {
+        "input": "2\n2 2\n",
+        "output": "0\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "3\n1 3 5\n",
+        "is_sample": true
+      },
+      {
+        "input": "2\n2 2\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n7\n"
+      },
+      {
+        "input": "4\n1 2 3 4\n"
+      },
+      {
+        "input": "3\n-1 0 1\n"
+      },
+      {
+        "input": "5\n10 1 5 2 8\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "الترتيب بيشيل القيمة المطلقة."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "لكل عنصر في الترتيب: مجموع اللي قبله معروف."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "رتّب، وخلي pre مجموع البادئة: المساهمة = a[i]×i - pre، وبعدها pre += a[i]."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n).sort((x,y)=>x-y);\nlet pre=0n, res=0n;\nfor(let i=0;i<n;i++){\n  res += BigInt(a[i])*BigInt(i) - pre;\n  pre += BigInt(a[i]);\n}\nconsole.log(String(res));",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nlet s=0n;\nfor(let i=0;i<n;i++) for(let j=i+1;j<n;j++) s+=BigInt(Math.abs(a[i]-a[j]));\nconsole.log(String(s));"
+  },
+  {
+    "slug": "count-triplets-with-sum-less-than",
+    "code": "D",
+    "title": "ثلاثيات مجموعها أقل من k",
+    "title_en": "Triplets With Sum Less Than K",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح، وعدد k. المطلوب عدد الثلاثيات (i < j < t) اللي مجموعها أقل من k.\n\nمثال: [1, 2, 3, 4] وk = 7: الثلاثيات (1,2,3) = 6 ✓، (1,2,4) = 7 ✗، (1,3,4) = 8 ✗، (2,3,4) = 9 ✗ → 1.\n\nتجريب كل الثلاثيات O(n³). لو رتّبت، تقدر لكل بداية تستخدم مؤشرين وتحسب كل الأزواج دفعة واحدة.",
+    "input_format": "السطر الأول فيه n وk. السطر التاني فيه n عدد صحيح.",
+    "output_format": "اطبع عدد الثلاثيات.",
+    "constraints": [
+      "1 ≤ n ≤ 2000",
+      "-10^9 ≤ القيم و k ≤ 10^9",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "4 7\n1 2 3 4\n",
+        "output": "1\n"
+      },
+      {
+        "input": "3 0\n1 2 3\n",
+        "output": "0\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "4 7\n1 2 3 4\n",
+        "is_sample": true
+      },
+      {
+        "input": "3 0\n1 2 3\n",
+        "is_sample": true
+      },
+      {
+        "input": "2 10\n1 2\n"
+      },
+      {
+        "input": "5 100\n1 2 3 4 5\n"
+      },
+      {
+        "input": "4 5\n-1 0 1 2\n"
+      },
+      {
+        "input": "3 6\n1 2 3\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "الترتيب بيسهّل العدّ."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "لكل i، محتاج عدد الأزواج بعد i اللي مجموعهم أقل من k - a[i]."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "بعد الترتيب: لكل i مؤشرين l=i+1 وr=n-1، ولو a[i]+a[l]+a[r] < k يبقى كل الأزواج من l لـ r-1 تنفع → أضف r-l وحرّك l."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1];\nconst a=d.slice(2,2+n).sort((x,y)=>x-y);\nlet res=0;\nfor(let i=0;i<n-2;i++){\n  let l=i+1, r=n-1;\n  while(l<r){\n    if(a[i]+a[l]+a[r]<k){ res+=r-l; l++; }\n    else r--;\n  }\n}\nconsole.log(res);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1];\nconst a=d.slice(2,2+n);\nlet c=0;\nfor(let i=0;i<n;i++) for(let j=i+1;j<n;j++) for(let t=j+1;t<n;t++) if(a[i]+a[j]+a[t]<k) c++;\nconsole.log(c);"
+  },
+  {
+    "slug": "spiral-matrix-generate",
+    "code": "E",
+    "title": "توليد مصفوفة حلزونية",
+    "title_en": "Spiral Matrix Generation",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك عددين n وm. المطلوب تكوّن مصفوفة بحجم n×m وتملاها بالأعداد من 1 لـ n×m بالترتيب الحلزوني: تبدأ من أعلى الشمال وتمشي يمين، بعدين تحت، بعدين شمال، بعدين فوق، وهكذا لحد ما تخلص.\n\nمثال: 3×3 → الصف الأول 1 2 3، التاني 8 9 4، التالت 7 6 5.\n\nالفكرة: أربع حدود (فوق، تحت، شمال، يمين) وكل لفة بتقلّص حد منهم.",
+    "input_format": "سطر واحد فيه n وm.",
+    "output_format": "اطبع n سطر، كل سطر فيه m عدد مفصولة بمسافة.",
+    "constraints": [
+      "1 ≤ n, m ≤ 500",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "3 3\n",
+        "output": "1 2 3\n8 9 4\n7 6 5\n"
+      },
+      {
+        "input": "1 4\n",
+        "output": "1 2 3 4\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "3 3\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 4\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 1\n"
+      },
+      {
+        "input": "2 2\n"
+      },
+      {
+        "input": "4 1\n"
+      },
+      {
+        "input": "2 3\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "خلي أربع حدود للمصفوفة."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "امشي في الاتجاهات الأربعة بالترتيب وقلّص الحد بعد كل اتجاه."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "top/bottom/left/right: املا الصف العلوي، ثم العمود الأيمن، ثم الصف السفلي بالعكس، ثم العمود الأيسر، وكرر."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst [n,m]=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst g=Array.from({length:n},()=>new Array(m).fill(0));\nlet top=0, bottom=n-1, left=0, right=m-1, val=1;\nwhile(top<=bottom&&left<=right){\n  for(let j=left;j<=right;j++) g[top][j]=val++;\n  top++;\n  for(let i=top;i<=bottom;i++) g[i][right]=val++;\n  right--;\n  if(top<=bottom){ for(let j=right;j>=left;j--) g[bottom][j]=val++; bottom--; }\n  if(left<=right){ for(let i=bottom;i>=top;i--) g[i][left]=val++; left++; }\n}\nconsole.log(g.map((r)=>r.join(' ')).join('\\n'));",
+    "brute": "const fs=require('fs');\nconst [n,m]=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst g=Array.from({length:n},()=>new Array(m).fill(0));\nlet r=0, c=0, dr=0, dc=1, val=1;\nconst dirs=[[0,1],[1,0],[0,-1],[-1,0]];\nfor(let k=0;k<n*m;k++){\n  g[r][c]=val++;\n  const nr=r+dirs[dr][0], nc=c+dirs[dr][1];\n  if(nr<0||nr>=n||nc<0||nc>=m||g[nr][nc]!==0){ dr=(dr+1)%4; }\n  r+=dirs[dr][0]; c+=dirs[dr][1];\n}\nconsole.log(g.map((x)=>x.join(' ')).join('\\n'));"
+  },
+  {
+    "slug": "subarray-sum-closest-to-k",
+    "code": "F",
+    "title": "جزء مجموعه أقرب ما يمكن لـ k",
+    "title_en": "Subarray Sum Closest to K",
+    "topic": "Binary Search",
+    "difficulty": "Hard",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح (ممكن سالب)، وعدد k. المطلوب مجموع الجزء المتصل اللي أقرب ما يمكن لـ k. لو فيه أكتر من جزء بنفس القرب، اطبع الأصغر بينهم.\n\nمثال: [1, 3, 5] وk = 6: مجموعات الأجزاء 1, 3, 5, 4, 8, 9 → الأقرب لـ6 هو 5 بفرق 1، فالجواب 5. و[2, -1, 2] وk = 3 → الجزء [2,-1,2] مجموعه 3 فالجواب 3.\n\nالفكرة: مجموع أي جزء = فرق بادئتين. رتّب البادئات ودوّر بالبحث الثنائي على أقرب فرق لـ k.",
+    "input_format": "السطر الأول فيه n وk. السطر التاني فيه n عدد صحيح.",
+    "output_format": "اطبع مجموع الجزء الأقرب لـ k.",
+    "constraints": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ القيم و k ≤ 10^9",
+      "الجزء غير فاضي",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 400,
+    "samples": [
+      {
+        "input": "3 6\n1 3 5\n",
+        "output": "5\n"
+      },
+      {
+        "input": "3 3\n2 -1 2\n",
+        "output": "3\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "3 6\n1 3 5\n",
+        "is_sample": true
+      },
+      {
+        "input": "3 3\n2 -1 2\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 10\n5\n"
+      },
+      {
+        "input": "4 0\n1 -1 2 -2\n"
+      },
+      {
+        "input": "3 -5\n-2 -2 -2\n"
+      },
+      {
+        "input": "5 100\n1 2 3 4 5\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "مجموع جزء = بادئة[j] - بادئة[i]."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "محتاج زوج بادئات فرقهم أقرب لـ k."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "رتّب البادئات، ولكل بادئة دور بالبحث الثنائي على أقرب قيمة ليها + k، وحدّث أفضل فرق (مع كسر التعادل بالأصغر)."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1];\nconst pre=[0];\nfor(let i=0;i<n;i++) pre.push(pre[i]+d[2+i]);\nconst sorted=pre.slice().sort((a,b)=>a-b);\nlet best=Infinity, bestDiff=Infinity;\nfor(const v of sorted){\n  const target=v+k;\n  let lo=0, hi=sorted.length-1, idx=sorted.length;\n  while(lo<=hi){\n    const mid=(lo+hi)>>1;\n    if(sorted[mid]>=target){ idx=mid; hi=mid-1; } else lo=mid+1;\n  }\n  for(const j of [idx-1, idx]){\n    if(j<0||j>=sorted.length) continue;\n    const sum=sorted[j]-v;\n    const diff=Math.abs(sum-k);\n    if(diff<bestDiff || (diff===bestDiff && sum<best)){ bestDiff=diff; best=sum; }\n  }\n}\nconsole.log(best);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1];\nconst a=d.slice(2,2+n);\nlet best=Infinity, bestDiff=Infinity;\nfor(let i=0;i<n;i++){\n  let s=0;\n  for(let j=i;j<n;j++){\n    s+=a[j];\n    const diff=Math.abs(s-k);\n    if(diff<bestDiff || (diff===bestDiff && s<best)){ bestDiff=diff; best=s; }\n  }\n}\nconsole.log(best);"
+  }
+]

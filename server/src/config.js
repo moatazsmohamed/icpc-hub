@@ -45,7 +45,11 @@ const schema = z
 
     ALLOWED_ORIGINS: csv('http://localhost:5199'),
 
-    JUDGE_BACKEND: z.enum(['auto', 'docker', 'piston']).default('auto'),
+    // عنوان الموقع العام اللي لينكات استعادة كلمة المرور بترجع له.
+    // لازم يطابق Site URL في إعدادات Supabase Auth.
+    PUBLIC_SITE_URL: z.string().url().default('https://icpc-hub.vercel.app'),
+
+    JUDGE_BACKEND: z.enum(['auto', 'docker', 'piston', 'judge0', 'none']).default('auto'),
     JUDGE_SERVICE_URL: z.string().url().default('http://127.0.0.1:2358'),
     JUDGE_SERVICE_TOKEN: z.string().min(16, 'توكن الـ judge service لازم 16 حرف على الأقل'),
     JUDGE_TIMEOUT_MS: z.coerce.number().int().min(1000).max(300000).default(60000),
@@ -58,8 +62,40 @@ const schema = z
     PISTON_ALLOW_HIDDEN_TESTS: bool(false),
     PISTON_URL: z.string().url().default('https://emkc.org/api/v2/piston'),
     PISTON_TIMEOUT_MS: z.coerce.number().int().min(1000).max(120000).default(20000),
+    // ميزانية استخدام Piston لما يتفتح: أقصى عدد نداءات في النافذة. بعدها
+    // النداء مايتعملش (التسليم بيرجع judge_error) — عشان عطل في الـ VPS ما
+    // يحوّلش كل التسليمات لخدمة عامة.
+    PISTON_MAX_CALLS: z.coerce.number().int().min(1).max(10000).default(30),
+    PISTON_WINDOW_MS: z.coerce.number().int().min(1000).max(24 * 60 * 60 * 1000).default(60 * 60 * 1000),
+
+    // ---- Judge0 CE (مستضاف مجاني، من غير سيرفر) --------------------------
+    // الأساسي لما مفيش VPS: ce.judge0.com بيرجّع verdict حقيقي ووقت وذاكرة.
+    // نفس قواعد Piston: مفيش استخدام إلا بتفعيل صريح، والتستات المخفية مقفولة
+    // إلا بمفتاح JUDGE0_ALLOW_HIDDEN_TESTS.
+    JUDGE_FALLBACK_TO_JUDGE0: bool(false),
+    JUDGE0_URL: z.string().url().default('https://ce.judge0.com'),
+    // مفتاح اختياري: نسخ Judge0 اللي بتطلب X-Auth-Token (RapidAPI أو نسخة
+    // مستضافة بنفسها). ce.judge0.com العام مش بيطلبه.
+    JUDGE0_API_KEY: z.string().optional().or(z.literal('')),
+    // سقف زمني لنداء واحد (الدفعة كلها بتستنى جوه النداء الواحد).
+    JUDGE0_TIMEOUT_MS: z.coerce.number().int().min(1000).max(120000).default(45000),
+    // مفتاح هروب صريح: يبعت التستات المخفية لخدمة عامة. معناه إن أسئلة
+    // المسابقة بتطلع لجهة مش تحت سيطرتنا — مش بيتفعّل إلا بقرار واعي.
+    JUDGE0_ALLOW_HIDDEN_TESTS: bool(false),
+    // ميزانية: أقصى عدد دفعات في النافذة. كل تسليم = دفعة واحدة مهما كان
+    // عدد تستاته (الدفعة الواحدة بتاخد 20 تست).
+    JUDGE0_MAX_CALLS: z.coerce.number().int().min(1).max(100000).default(600),
+    JUDGE0_WINDOW_MS: z.coerce.number().int().min(1000).max(24 * 60 * 60 * 1000).default(60 * 60 * 1000),
     // توكن قراءة تفاصيل /healthz (حالة الـ docker والطابور). الزائر بياخد {ok}.
     JUDGE_STATUS_TOKEN: z.string().min(16).optional().or(z.literal('')),
+
+    // serverless (Vercel): ميزانية التصحيح جوه الطلب نفسه. أي تسليم عدّى
+    // الميزانية بيفضل pending وبتاخده دالة الكنس. على سيرفر طويل العمر
+    // القيمة دي مش مستعملة (الطابور شغال في الخلفية).
+    JUDGE_INLINE_BUDGET_MS: z.coerce.number().int().min(1000).max(60000).default(20000),
+    // توكن مسار الكنس /api/internal/judge/sweep. على Vercel بيبقى نفس قيمة
+    // CRON_SECRET، لأن Vercel بيبعت Authorization: Bearer <CRON_SECRET>.
+    JUDGE_SWEEP_TOKEN: z.string().min(16).optional().or(z.literal('')),
 
     SUBMISSION_RATE_LIMIT: z.coerce.number().int().min(1).max(120).default(10),
     SUBMISSION_RATE_WINDOW_MS: z.coerce.number().int().min(1000).default(60000),
@@ -69,12 +105,16 @@ const schema = z
     LOGIN_WINDOW_MS: z.coerce.number().int().min(1000).default(15 * 60 * 1000),
     LOGIN_LOCKOUT_MS: z.coerce.number().int().min(1000).default(15 * 60 * 1000),
     // عدّاد على الإيميل لوحده (مهاجم بيوزّع المحاولات على IPs): تأخير تدريجي
-    // بعد LOGIN_EMAIL_SOFT_LIMIT فشل، وقفل بعد LOGIN_EMAIL_HARD_LIMIT.
+    // بعد LOGIN_EMAIL_SOFT_LIMIT فشل، التأخير بيزيد لحد LOGIN_EMAIL_MAX_DELAY_MS (من غير قفل).
     LOGIN_EMAIL_SOFT_LIMIT: z.coerce.number().int().min(1).max(100).default(5),
-    LOGIN_EMAIL_HARD_LIMIT: z.coerce.number().int().min(2).max(200).default(25),
     LOGIN_EMAIL_MAX_DELAY_MS: z.coerce.number().int().min(0).max(30000).default(5000),
+    // فين بيتخزن عدّاد حدود الاستخدام: db = جدول في قاعدة البيانات (الافتراضي
+    // عشان يبقى عدّاد واحد على كل النسخ)، memory = ذاكرة العملية (للتطوير).
+    RATE_LIMIT_STORE: z.enum(['db', 'memory']).default('db'),
     REGISTER_RATE_LIMIT: z.coerce.number().int().min(1).max(100).default(5),
     REGISTER_RATE_WINDOW_MS: z.coerce.number().int().min(1000).default(60 * 60 * 1000),
+    REFRESH_RATE_LIMIT: z.coerce.number().int().min(1).max(1000).default(120),
+    REFRESH_RATE_WINDOW_MS: z.coerce.number().int().min(1000).default(15 * 60 * 1000),
     MAX_CODE_BYTES: z.coerce.number().int().min(1024).max(1024 * 1024).default(65536),
 
     SIMILARITY_ENABLED: bool(true),
@@ -116,6 +156,22 @@ const schema = z
       ctx.addIssue({
         code: 'custom',
         message: 'JUDGE_FALLBACK_TO_PISTON في الإنتاج بلا فايدة: التستات المخفية مش بتعدي لـ Piston. سيبها 0.',
+      });
+    }
+    // Judge0 هو المحرك الأساسي لما مفيش VPS. من غير مفتاح التستات المخفية
+    // كل مسألة حقيقية (تستات مش عينة) هتترفض، يعني المنصة مش بتصحح حاجة.
+    // عشان كده النشر في الإنتاج لازم يقررها صريح، مش بالغلط.
+    if (cfg.NODE_ENV === 'production' && cfg.JUDGE_BACKEND === 'judge0' && !cfg.JUDGE0_ALLOW_HIDDEN_TESTS) {
+      ctx.addIssue({
+        code: 'custom',
+        message:
+          'JUDGE_BACKEND=judge0 في الإنتاج محتاج JUDGE0_ALLOW_HIDDEN_TESTS=1، وإلا كل مسألة بتستات مخفية هتترفض. القرار ده معناه إن تستات المسائل بتطلع لخدمة عامة.',
+      });
+    }
+    if (cfg.NODE_ENV === 'production' && cfg.JUDGE_FALLBACK_TO_JUDGE0 && !cfg.JUDGE0_ALLOW_HIDDEN_TESTS) {
+      ctx.addIssue({
+        code: 'custom',
+        message: 'JUDGE_FALLBACK_TO_JUDGE0 في الإنتاج بلا فايدة: التستات المخفية مش بتعدي لـ Judge0. سيبها 0.',
       });
     }
   });

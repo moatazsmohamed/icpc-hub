@@ -1,10 +1,15 @@
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import AppShell from '../components/AppShell';
 import Stat from '../components/Stat';
 import Sparkline from '../components/Sparkline';
-import { teamFromApi, teamFromMock } from '../lib/adapters.js';
+import { teamFromApi } from '../lib/adapters.js';
 import { myTeam } from '../lib/endpoints.js';
 import { useResource } from '../lib/hooks.js';
 import { IconAlert, IconUsers, IconCheck, IconClock, IconTarget } from '../components/Icons';
+import { useT } from '../i18n/index.js';
+import { getSession } from '../lib/session.js';
+import '../styles/coach-analytics.css';
 
 const statusBadge = {
   active: { cls: 'badge--live', label: 'نشط' },
@@ -13,11 +18,11 @@ const statusBadge = {
 };
 
 const heatStyle = (v) => {
-  if (v >= 75) return { background: 'rgba(34,211,174,0.92)', color: '#04231d' };
-  if (v >= 60) return { background: 'rgba(34,211,174,0.62)', color: '#04231d' };
-  if (v >= 45) return { background: 'rgba(34,211,174,0.3)', color: '#d7fbf1' };
-  if (v >= 32) return { background: 'rgba(232,178,74,0.32)', color: '#ffe3ad' };
-  return { background: 'rgba(242,100,90,0.3)', color: '#ffd3ce' };
+  if (v >= 75) return { background: 'rgba(34,211,174,0.92)', color: 'var(--on-accent)' };
+  if (v >= 60) return { background: 'rgba(34,211,174,0.62)', color: 'var(--on-accent)' };
+  if (v >= 45) return { background: 'rgba(34,211,174,0.3)', color: 'var(--text)' };
+  if (v >= 32) return { background: 'rgba(232,178,74,0.32)', color: 'var(--text)' };
+  return { background: 'rgba(242,100,90,0.3)', color: 'var(--text)' };
 };
 
 /** لوحة المدرب: الفريق والأعضاء وإتقان المواضيع من /api/teams/mine. */
@@ -31,23 +36,51 @@ async function loadTeam() {
 }
 
 export default function CoachDashboard() {
-  const { data, source, loading, error } = useResource(loadTeam, { fallback: teamFromMock });
+  const t = useT();
+  const { data, loading, error } = useResource(loadTeam);
+  const [memberId, setMemberId] = useState(null);
+  const signedIn = Boolean(getSession()?.user);
 
-  if (!data || data.empty) {
+  // زائر مش مسجل: مفيش بيانات نجيبها، ورسالة الخطأ "محتاج تسجيل دخول" كانت
+  // بتتقري كعطل. بنقوله المطلوب منه بدل كده.
+  if (!signedIn) {
     return (
-      <AppShell title="لوحة المدرب" crumb="لوحة المدرب">
+      <AppShell title={t('لوحة المدرب')} crumb="لوحة المدرب">
         <div className="card empty">
-          {loading
-            ? 'جاري تحميل بيانات الفريق…'
-            : data?.empty
-              ? 'إنت مش عضو في فريق لسه. انضم بكود دعوة المدرب عشان اللوحة تعرض بيانات الفريق.'
-              : `مش قادر أجيب بيانات الفريق: ${error?.message ?? 'خطأ غير معروف'}`}
+          <p style={{ margin: '0 0 12px', lineHeight: 1.8 }}>
+            {t('لوحة المدرب بتبان بعد تسجيل الدخول — سجّل دخول بحساب المدرب وهتشوف تقدم كل عضو على حدة.')}
+          </p>
+          <Link to="/login" className="btn btn--primary btn--sm">
+            {t('سجّل الدخول')}
+          </Link>
         </div>
       </AppShell>
     );
   }
 
-  const { team, members, topics, mastery, alerts, weeklyActivity, stats } = data;
+  if (!data || data.empty) {
+    return (
+      <AppShell title={t('لوحة المدرب')} crumb="لوحة المدرب">
+        <div className="card empty">
+          {loading
+            ? t('جاري تحميل بيانات الفريق…')
+            : data?.empty
+              ? t('إنت مش عضو في فريق لسه. انضم بكود دعوة المدرب عشان اللوحة تعرض بيانات الفريق.')
+              : `${t('مش قادر أجيب بيانات الفريق')}: ${t(error?.message) ?? t('خطأ غير معروف')}`}
+        </div>
+      </AppShell>
+    );
+  }
+
+  const { team, members, topics, mastery, alerts, weeklyActivity, stats, topicStats = [] } = data;
+  const activeMember = members.find((m) => m.id === memberId) ?? members[0] ?? null;
+  const activeTimeline = activeMember?.timeline ?? [];
+  const maxAttempts = Math.max(1, ...activeTimeline.map((d) => d.attempts));
+  const timelineTotals = activeTimeline.reduce(
+    (acc, d) => ({ attempts: acc.attempts + d.attempts, accepted: acc.accepted + d.accepted }),
+    { attempts: 0, accepted: 0 },
+  );
+  const weakTopics = topicStats.slice(0, 5);
   const maxDay = Math.max(1, ...weeklyActivity.map((d) => d.solved));
   const weakestTopic = topics
     .map((topic) => ({
@@ -57,60 +90,60 @@ export default function CoachDashboard() {
     .sort((a, b) => a.avg - b.avg)[0];
   const updatedAt = new Date();
   const updatedLabel = `${updatedAt.getHours() % 12 || 12}:${String(updatedAt.getMinutes()).padStart(2, '0')} ${
-    updatedAt.getHours() < 12 ? 'ص' : 'م'
+    updatedAt.getHours() < 12 ? t('ص') : t('م')
   }`;
 
   return (
-    <AppShell title="لوحة المدرب" crumb="لوحة المدرب">
+    <AppShell title={t('لوحة المدرب')} crumb="لوحة المدرب">
       <div className="page-head">
         <div className="page-head__text">
-          <h1 className="page-title">لوحة المدرب</h1>
+          <h1 className="page-title">{t('لوحة المدرب')}</h1>
           <p className="page-sub">
-            {team.name} · {team.university} · المدرب {team.coach}
+            {t(team.name)} · {t(team.university)} · {t('المدرب')} {t(team.coach)}
           </p>
         </div>
         <div className="page-head__actions">
           <span className="badge badge--muted">
             <IconClock width={13} height={13} />
-            آخر تحديث: {updatedLabel}
+            {t('آخر تحديث')}: {updatedLabel}
           </span>
           <button className="btn btn--secondary btn--sm" type="button">
-            تصدير التقرير
+            {t('تصدير التقرير')}
           </button>
         </div>
       </div>
 
       <div className="kpi-row">
         <Stat
-          label="أعضاء نشطين"
-          value={`${stats.active} من ${members.length}`}
-          hint={<span>{members.length - stats.active} أعضاء محتاجين متابعة</span>}
+          label={t('أعضاء نشطين')}
+          value={t('{a} من {b}', { a: stats.active, b: members.length })}
+          hint={<span>{t('{n} أعضاء محتاجين متابعة', { n: members.length - stats.active })}</span>}
           icon={<IconUsers width={14} height={14} />}
         />
         <Stat
-          label="مسائل الفريق"
+          label={t('مسائل الفريق')}
           value={stats.totalSolved.toLocaleString('en-US')}
           hint={
             <span>
-              هذا الأسبوع <b>+{stats.weekTotal}</b>
+              {t('هذا الأسبوع')} <b>+{stats.weekTotal}</b>
             </span>
           }
           icon={<IconCheck width={14} height={14} />}
         />
         <Stat
-          label="متوسط نسبة القبول"
+          label={t('متوسط نسبة القبول')}
           value={`${stats.avgAcceptance}%`}
-          hint={<span>محسوب من تسليمات الأعضاء</span>}
+          hint={<span>{t('محسوب من تسليمات الأعضاء')}</span>}
           icon={<IconTarget width={14} height={14} />}
         />
         <Stat
-          label="ترتيب الفريق"
+          label={t('ترتيب الفريق')}
           value={team.rank ? `#${team.rank}` : '—'}
           hint={
             team.rankTotal ? (
-              <span>من {team.rankTotal} فريق في الدوري</span>
+              <span>{t('من {n} فريق في الدوري', { n: team.rankTotal })}</span>
             ) : (
-              <span>بيظهر بعد أول محاكاة</span>
+              <span>{t('بيظهر بعد أول محاكاة')}</span>
             )
           }
           icon={<IconAlert width={14} height={14} />}
@@ -121,20 +154,20 @@ export default function CoachDashboard() {
         <div className="card">
           <div className="card__head">
             <div>
-              <div className="card__title">أداء أعضاء الفريق</div>
-              <div className="card__hint">نسبة الحل وآخر نشاط لكل عضو — البيانات جاية من تسليماتهم</div>
+              <div className="card__title">{t('أداء أعضاء الفريق')}</div>
+              <div className="card__hint">{t('نسبة الحل وآخر نشاط لكل عضو — البيانات جاية من تسليماتهم')}</div>
             </div>
           </div>
           <div className="table-wrap">
             <table className="table">
               <thead>
                 <tr>
-                  <th>العضو</th>
-                  <th>مسائل محلولة</th>
-                  <th>نسبة القبول</th>
-                  <th>آخر نشاط</th>
-                  <th>الحالة</th>
-                  <th>آخر 7 أيام</th>
+                  <th>{t('العضو')}</th>
+                  <th>{t('مسائل محلولة')}</th>
+                  <th>{t('نسبة القبول')}</th>
+                  <th>{t('آخر نشاط')}</th>
+                  <th>{t('الحالة')}</th>
+                  <th>{t('آخر 7 أيام')}</th>
                 </tr>
               </thead>
               <tbody>
@@ -145,7 +178,7 @@ export default function CoachDashboard() {
                       <td>
                         <span className="table__person">
                           <span className="avatar avatar--sm">{m.initials}</span>
-                          <span className="table__person-name">{m.name}</span>
+                          <span className="table__person-name">{t(m.name)}</span>
                         </span>
                       </td>
                       <td className="num">{m.solved}</td>
@@ -159,9 +192,9 @@ export default function CoachDashboard() {
                           </div>
                         </div>
                       </td>
-                      <td style={{ color: 'var(--muted)', whiteSpace: 'nowrap' }}>{m.lastActive}</td>
+                      <td style={{ color: 'var(--muted)', whiteSpace: 'nowrap' }}>{t(m.lastActive)}</td>
                       <td>
-                        <span className={`badge ${st.cls}`}>{st.label}</span>
+                        <span className={`badge ${st.cls}`}>{t(st.label)}</span>
                       </td>
                       <td>
                         <Sparkline
@@ -180,14 +213,14 @@ export default function CoachDashboard() {
         <div className="card">
           <div className="card__head">
             <div>
-              <div className="card__title">تنبيهات المدرب</div>
-              <div className="card__hint">مولّدة من بيانات التدريب نفسها</div>
+              <div className="card__title">{t('تنبيهات المدرب')}</div>
+              <div className="card__hint">{t('مولّدة من بيانات التدريب نفسها')}</div>
             </div>
           </div>
           <div className="card__body">
             <div className="alert-list">
               {alerts.length === 0 && (
-                <div className="alert__text">مفيش تنبيهات دلوقتي — الفريق ماشي كويس.</div>
+                <div className="alert__text">{t('مفيش تنبيهات دلوقتي — الفريق ماشي كويس.')}</div>
               )}
               {alerts.map((a) => (
                 <div key={a.title} className={`alert ${a.level === 'danger' ? 'alert--danger' : ''}`}>
@@ -195,10 +228,10 @@ export default function CoachDashboard() {
                     <IconAlert width={16} height={16} />
                   </span>
                   <div style={{ minWidth: 0 }}>
-                    <div className="alert__title">{a.title}</div>
-                    <div className="alert__text">{a.text}</div>
+                    <div className="alert__title">{t(a.title)}</div>
+                    <div className="alert__text">{t(a.text)}</div>
                     <button className="btn btn--ghost btn--sm" type="button" style={{ marginTop: 8 }}>
-                      {a.action}
+                      {t(a.action)}
                     </button>
                   </div>
                 </div>
@@ -212,23 +245,24 @@ export default function CoachDashboard() {
         <div className="card">
           <div className="card__head">
             <div>
-              <div className="card__title">خريطة إتقان المواضيع</div>
-              <div className="card__hint">نسبة الإتقان لكل عضو في كل موضوع (0–100)</div>
+              <div className="card__title">{t('خريطة إتقان المواضيع')}</div>
+              <div className="card__hint">{t('نسبة الإتقان لكل عضو في كل موضوع (0–100)')}</div>
             </div>
-            {weakestTopic && <span className="card__link">{weakestTopic.topic} أضعف موضوع</span>}
+            {weakestTopic && <span className="card__link">{t('{topic} أضعف موضوع', { topic: t(weakestTopic.topic) })}</span>}
           </div>
           <div className="card__body">
+            <div className="heat-scroll">
             <div className="heat" style={{ gridTemplateColumns: `132px repeat(${topics.length}, minmax(0, 1fr))` }}>
               <div className="heat__row-label" />
-              {topics.map((t) => (
-                <div key={t} className="heat__col-label">
-                  {t}
+              {topics.map((topic) => (
+                <div key={topic} className="heat__col-label">
+                  {t(topic)}
                 </div>
               ))}
 
               {members.map((m) => (
                 <div key={m.id} style={{ display: 'contents' }}>
-                  <div className="heat__row-label">{m.name}</div>
+                  <div className="heat__row-label">{t(m.name)}</div>
                   {(mastery[m.id] ?? topics.map(() => 0)).map((v, i) => (
                     <div key={i} className="heat__cell" style={heatStyle(v)}>
                       {v}
@@ -237,14 +271,15 @@ export default function CoachDashboard() {
                 </div>
               ))}
             </div>
+            </div>
             <div className="activity__legend" style={{ gap: 10 }}>
-              <span>ضعيف</span>
+              <span>{t('ضعيف')}</span>
               <span className="activity__day" style={{ background: 'rgba(242,100,90,0.35)' }} />
               <span className="activity__day" style={{ background: 'rgba(232,178,74,0.35)' }} />
               <span className="activity__day" style={{ background: 'rgba(34,211,174,0.32)' }} />
               <span className="activity__day" style={{ background: 'rgba(34,211,174,0.62)' }} />
               <span className="activity__day" style={{ background: 'rgba(34,211,174,0.92)' }} />
-              <span>قوي</span>
+              <span>{t('قوي')}</span>
             </div>
           </div>
         </div>
@@ -252,8 +287,8 @@ export default function CoachDashboard() {
         <div className="card">
           <div className="card__head">
             <div>
-              <div className="card__title">نشاط الأسبوع</div>
-              <div className="card__hint">عدد المسائل المحلولة يوميًا</div>
+              <div className="card__title">{t('نشاط الأسبوع')}</div>
+              <div className="card__hint">{t('عدد المسائل المحلولة يوميًا')}</div>
             </div>
             <span className="badge badge--live" style={{ marginInlineStart: 'auto' }}>
               +{stats.weekTotal}
@@ -270,19 +305,119 @@ export default function CoachDashboard() {
                     className={`chart__bar ${d.solved < maxDay * 0.6 ? 'chart__bar--dim' : ''}`}
                     style={{ height: `${(d.solved / maxDay) * 100}%` }}
                   />
-                  <span className="chart__label">{d.day}</span>
+                  <span className="chart__label">{t(d.day)}</span>
                 </div>
               ))}
             </div>
             <div className="hints__foot" style={{ paddingTop: 12 }}>
               <IconClock width={13} height={13} />
-              {source === 'demo'
-                ? 'وضع الديمو: بيانات تجريبية لأن الـ API مش متاح.'
-                : 'محسوب من تسليمات أعضاء الفريق في آخر 7 أيام.'}
+              {t('محسوب من تسليمات أعضاء الفريق في آخر 7 أيام.')}
             </div>
           </div>
         </div>
       </div>
+      <div className="two-col">
+        <div className="card">
+          <div className="card__head">
+            <div>
+              <div className="card__title">{t('خط زمني للتسليمات')}</div>
+              <div className="card__hint">{t('محاولات ومقبول لكل عضو في آخر 14 يوم')}</div>
+            </div>
+          </div>
+          <div className="card__body">
+            <div className="ct-picker" role="tablist" aria-label={t('اختر عضو')}>
+              {members.map((m) => (
+                <button
+                  key={m.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={activeMember?.id === m.id}
+                  className={`ct-pick ${activeMember?.id === m.id ? 'ct-pick--on' : ''}`}
+                  onClick={() => setMemberId(m.id)}
+                >
+                  {t(m.name)}
+                </button>
+              ))}
+            </div>
+
+            {activeMember && (
+              <>
+                <div className="ct-strip">
+                  {activeTimeline.map((d) => {
+                    const h = Math.round((d.attempts / maxAttempts) * 100);
+                    const ok = d.attempts ? Math.round((d.accepted / d.attempts) * 100) : 0;
+                    return (
+                      <div className="ct-col" key={d.date} title={`${d.date} · ${d.attempts}`}>
+                        <div className="ct-bar" style={{ height: `${d.attempts ? Math.max(h, 8) : 3}%` }}>
+                          <div className="ct-bar__ok" style={{ height: `${ok}%` }} />
+                        </div>
+                        <span className="ct-col__num num">{d.attempts || ''}</span>
+                        <span className="ct-col__label">{t(d.day)}</span>
+                      </div>
+                    );
+                  })}
+                </div>
+                <div className="ct-legend">
+                  <span className="ct-legend__dot ct-legend__dot--ok" />
+                  {t('مقبول')}
+                  <span className="ct-legend__dot ct-legend__dot--try" />
+                  {t('محاولات')}
+                  <span className="ct-total">
+                    {t('محاولات: {n} · مقبول: {a}', { n: timelineTotals.attempts, a: timelineTotals.accepted })}
+                  </span>
+                </div>
+                {timelineTotals.attempts === 0 && (
+                  <p className="ct-empty">{t('مفيش تسليمات من العضو ده في آخر 14 يوم.')}</p>
+                )}
+              </>
+            )}
+          </div>
+        </div>
+
+        <div className="card">
+          <div className="card__head">
+            <div>
+              <div className="card__title">{t('أضعف المواضيع')}</div>
+              <div className="card__hint">{t('مواضيع الفريق مرتبة من الأضعف إتقانًا')}</div>
+            </div>
+          </div>
+          <div className="card__body">
+            {weakTopics.length === 0 && (
+              <p className="ct-empty">{t('مفيش مواضيع عليها محاولات لسه.')}</p>
+            )}
+            <div className="wt-list">
+              {weakTopics.map((tp) => (
+                <div className="wt-row" key={tp.topic}>
+                  <div className="wt-row__top">
+                    <span className="wt-row__name">{t(tp.topic)}</span>
+                    <span className="num wt-row__pct">{tp.mastery}%</span>
+                  </div>
+                  <div className="bar">
+                    <div
+                      className="bar__fill"
+                      style={{
+                        width: `${tp.mastery}%`,
+                        background:
+                          tp.mastery < 45
+                            ? 'var(--danger)'
+                            : tp.mastery < 60
+                              ? 'rgba(232,178,74,0.9)'
+                              : 'var(--accent)',
+                      }}
+                    />
+                  </div>
+                  <div className="wt-row__meta">
+                    {t('{n} من {m} أعضاء تحت 60%', { n: tp.membersUnder60, m: tp.membersAttempted })}
+                    {' · '}
+                    {t('محاولات: {n}', { n: tp.attempts })}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+
     </AppShell>
   );
 }

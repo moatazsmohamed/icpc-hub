@@ -1,0 +1,410 @@
+[
+  {
+    "slug": "count-frequency-of-element",
+    "code": "A",
+    "title": "عدد مرات ظهور قيمة",
+    "title_en": "Frequency of a Value",
+    "topic": "Data Structures",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح، وعندك q استعلام، كل استعلام بيديك قيمة x والمطلوب عدد مرات ظهورها في المصفوفة.\n\nمثال: المصفوفة [1, 2, 2, 3, 2] والاستعلام 2 → الجواب 3. والاستعلام 5 → 0.\n\nالمرور على المصفوفة لكل استعلام بطيء مع q كبير. فكّر إزاي تجهّز الإجابات مرة واحدة قبل ما تبدأ.",
+    "input_format": "السطر الأول فيه n و q. السطر التاني فيه n عدد صحيح. بعدهم q سطر، كل سطر فيه قيمة x.",
+    "output_format": "اطبع q سطر، كل سطر فيه عدد مرات ظهور x.",
+    "constraints": [
+      "1 ≤ n, q ≤ 200000",
+      "-10^9 ≤ القيم ≤ 10^9",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "5 2\n1 2 2 3 2\n2\n5\n",
+        "output": "3\n0\n"
+      },
+      {
+        "input": "1 1\n7\n7\n",
+        "output": "1\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "5 2\n1 2 2 3 2\n2\n5\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 1\n7\n7\n",
+        "is_sample": true
+      },
+      {
+        "input": "3 3\n1 1 1\n1\n2\n3\n"
+      },
+      {
+        "input": "4 2\n-1 0 -1 5\n-1\n0\n"
+      },
+      {
+        "input": "2 1\n9 9\n9\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "المرور لكل استعلام O(nq) بطيء."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "احسب تكرار كل قيمة مرة واحدة في قاموس."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "قاموس من القيمة لعدد مراتها، وكل استعلام جوابه من القاموس مباشرة (0 لو مش موجود)."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet k=0;\nconst n=d[k++], q=d[k++];\nconst cnt=new Map();\nfor(let i=0;i<n;i++){ const x=d[k++]; cnt.set(x,(cnt.get(x)??0)+1); }\nconst out=[];\nfor(let i=0;i<q;i++){ const x=d[k++]; out.push(cnt.get(x)??0); }\nconsole.log(out.join('\\n'));",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet k=0;\nconst n=d[k++], q=d[k++];\nconst a=d.slice(k,k+n); k+=n;\nconst out=[];\nfor(let i=0;i<q;i++){ const x=d[k++]; let c=0; for(const v of a) if(v===x) c++; out.push(c); }\nconsole.log(out.join('\\n'));"
+  },
+  {
+    "slug": "reverse-array-in-place",
+    "code": "B",
+    "title": "عكس المصفوفة",
+    "title_en": "Reverse an Array",
+    "topic": "Data Structures",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح. المطلوب تعكس ترتيب عناصرها وتطبعها.\n\nمثال: [1, 2, 3, 4] بتتحول لـ [4, 3, 2, 1]. و[5] بتفضل [5]. و[1, 2] بتتحول لـ [2, 1].\n\nممكن تعمل مصفوفة جديدة وتحط العناصر بالعكس، أو تبدّل العناصر من الطرفين ناحية النص.",
+    "input_format": "السطر الأول فيه n. السطر التاني فيه n عدد صحيح.",
+    "output_format": "اطبع المصفوفة معكوسة، بين الأرقام مسافة.",
+    "constraints": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ القيم ≤ 10^9",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "4\n1 2 3 4\n",
+        "output": "4 3 2 1\n"
+      },
+      {
+        "input": "1\n5\n",
+        "output": "5\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "4\n1 2 3 4\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n5\n",
+        "is_sample": true
+      },
+      {
+        "input": "2\n1 2\n"
+      },
+      {
+        "input": "3\n-1 0 1\n"
+      },
+      {
+        "input": "5\n7 7 7 7 7\n"
+      },
+      {
+        "input": "3\n9 8 7\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "العنصر الأول يروح آخر مكان، والأخير أول مكان."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "مؤشرين من الطرفين، بدّل واتحرك لجوه."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "while المؤشر الأول أصغر من التاني: بدّل العنصرين وقدّم الاتنين."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nlet i=0, j=n-1;\nwhile(i<j){ const t=a[i]; a[i]=a[j]; a[j]=t; i++; j--; }\nconsole.log(a.join(' '));",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst out=[];\nfor(let i=n-1;i>=0;i--) out.push(d[1+i]);\nconsole.log(out.join(' '));"
+  },
+  {
+    "slug": "count-common-elements-two-arrays",
+    "code": "C",
+    "title": "عدد العناصر المشتركة",
+    "title_en": "Count Common Elements",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك مصفوفتين. المطلوب عدد القيم المختلفة اللي بتظهر في الاتنين مع بعض (القيم المشتركة بينهم، ومتتحسبش مرتين لو اتكررت).\n\nمثال: [1, 2, 3, 3] و[3, 4, 2] القيم المشتركة هي 2 و3، فالجواب 2. و[1, 2] و[3, 4] مفيش مشترك، فالجواب 0.\n\nتجريب كل الأزواج بطيء. فكّر إزاي تحفظ قيم مصفوفة وتدور في التانية بسرعة.",
+    "input_format": "السطر الأول فيه n و m. السطر التاني فيه n عدد صحيح. السطر التالت فيه m عدد صحيح.",
+    "output_format": "اطبع عدد القيم المختلفة المشتركة.",
+    "constraints": [
+      "1 ≤ n, m ≤ 200000",
+      "-10^9 ≤ القيم ≤ 10^9",
+      "القيمة المشتركة بتتحسب مرة واحدة",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "4 3\n1 2 3 3\n3 4 2\n",
+        "output": "2\n"
+      },
+      {
+        "input": "2 2\n1 2\n3 4\n",
+        "output": "0\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "4 3\n1 2 3 3\n3 4 2\n",
+        "is_sample": true
+      },
+      {
+        "input": "2 2\n1 2\n3 4\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 1\n5\n5\n"
+      },
+      {
+        "input": "3 3\n1 1 1\n1 1 1\n"
+      },
+      {
+        "input": "3 3\n-1 0 1\n1 2 3\n"
+      },
+      {
+        "input": "4 4\n1 2 3 4\n4 3 2 1\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "كل الأزواج O(n×m) بطيء."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "حط قيم المصفوفة الأولى في مجموعة (set)."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "مر على قيم التانية، ولو موجودة في المجموعة ضيفها لمجموعة تانية عشان متتكررش، والجواب حجمها."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet k=0;\nconst n=d[k++], m=d[k++];\nconst A=new Set();\nfor(let i=0;i<n;i++) A.add(d[k++]);\nconst common=new Set();\nfor(let i=0;i<m;i++){ const x=d[k++]; if(A.has(x)) common.add(x); }\nconsole.log(common.size);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet k=0;\nconst n=d[k++], m=d[k++];\nconst A=d.slice(k,k+n); k+=n;\nconst B=d.slice(k,k+m);\nlet c=0;\nconst seen=new Set();\nfor(const x of A) for(const y of B) if(x===y && !seen.has(x)){ seen.add(x); c++; }\nconsole.log(c);"
+  },
+  {
+    "slug": "product-of-array-elements",
+    "code": "D",
+    "title": "حاصل ضرب عناصر المصفوفة",
+    "title_en": "Product of Array Elements",
+    "topic": "Math",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح. المطلوب حاصل ضرب كل العناصر باقي القسمة على 1,000,000,007.\n\nمثال: [2, 3, 4] حاصل الضرب 24، فالجواب 24. و[1, 1, 1] الجواب 1.\n\nحاصل الضرب بيكبر بسرعة رهيبة مع n كبيرة، فخد الباقي في كل خطوة عشان الأرقام تفضل صغيرة.",
+    "input_format": "السطر الأول فيه n. السطر التاني فيه n عدد صحيح.",
+    "output_format": "اطبع حاصل الضرب باقي القسمة على 1,000,000,007.",
+    "constraints": [
+      "1 ≤ n ≤ 200000",
+      "0 ≤ القيم ≤ 10^9",
+      "الباقي على 1,000,000,007",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "3\n2 3 4\n",
+        "output": "24\n"
+      },
+      {
+        "input": "2\n0 5\n",
+        "output": "0\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "3\n2 3 4\n",
+        "is_sample": true
+      },
+      {
+        "input": "2\n0 5\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n7\n"
+      },
+      {
+        "input": "3\n1 1 1\n"
+      },
+      {
+        "input": "4\n1000000000 1000000000 1000000000 1000000000\n"
+      },
+      {
+        "input": "2\n10 20\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "الضرب المباشر بيطلع أرقام ضخمة."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "خد الباقي بعد كل ضربة، الناتج النهائي مش بيتغير."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "prod = 1، ولكل عنصر prod = (prod × x) % MOD (استخدم BigInt)."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst MOD=1000000007n;\nlet prod=1n;\nfor(let i=0;i<n;i++) prod=(prod*BigInt(d[1+i]))%MOD;\nconsole.log(String(prod));",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nlet prod=1n;\nfor(let i=0;i<n;i++) prod*=BigInt(d[1+i]);\nconsole.log(String(prod%1000000007n));"
+  },
+  {
+    "slug": "longest-increasing-subarray-len",
+    "code": "E",
+    "title": "أطول جزء متزايد متصل",
+    "title_en": "Longest Increasing Subarray",
+    "topic": "Data Structures",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح. المطلوب طول أطول جزء متصل كل عنصر فيه أكبر من اللي قبله (تزايد صارم).\n\nمثال: [1, 2, 3, 1, 2] أطول جزء متزايد متصل هو [1, 2, 3] وطوله 3. و[5, 4, 3] أطول جزء طوله 1. و[2, 2, 2] كمان 1 لأن التزايد لازم يكون صارم.\n\nالمرور من الأول بيكفي: كمّل السلسلة طالما العنصر أكبر من اللي قبله.",
+    "input_format": "السطر الأول فيه n. السطر التاني فيه n عدد صحيح.",
+    "output_format": "اطبع طول أطول جزء متزايد متصل.",
+    "constraints": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ القيم ≤ 10^9",
+      "التزايد صارم",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "5\n1 2 3 1 2\n",
+        "output": "3\n"
+      },
+      {
+        "input": "3\n5 4 3\n",
+        "output": "1\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "5\n1 2 3 1 2\n",
+        "is_sample": true
+      },
+      {
+        "input": "3\n5 4 3\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n7\n"
+      },
+      {
+        "input": "4\n1 2 3 4\n"
+      },
+      {
+        "input": "3\n2 2 2\n"
+      },
+      {
+        "input": "6\n-1 0 1 -5 0 1\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "محتاج أطول جزء متصل، مش تتابع."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "خلي عدّاد للطول الحالي: يزيد لو العنصر أكبر من اللي قبله، ويترجع 1 لو لأ."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "مرور واحد، وحدّث أفضل طول بعد كل خطوة."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nlet best=1, cur=1;\nfor(let i=1;i<n;i++){\n  if(d[1+i]>d[i]) cur++; else cur=1;\n  if(cur>best) best=cur;\n}\nconsole.log(best);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nlet best=0;\nfor(let i=0;i<n;i++){\n  let len=1;\n  for(let j=i+1;j<n;j++){ if(d[1+j]>d[j]) len++; else break; }\n  if(len>best) best=len;\n}\nconsole.log(best);"
+  },
+  {
+    "slug": "count-subarrays-with-odd-sum",
+    "code": "F",
+    "title": "أجزاء مجموعها فردي",
+    "title_en": "Subarrays With Odd Sum",
+    "topic": "Math",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح موجب. المطلوب عدد الأجزاء المتصلة اللي مجموعها عدد فردي.\n\nمثال: [1, 2, 3] الأجزاء اللي مجموعها فردي: [1] و[1,2] و[2,3] و[3]، فالجواب 4.\n\nمجموع جزء فردي لو بدايته ونهايته ليهم بواقي مختلفة بالنسبة للقسمة على 2. فكّر إزاي تعدّ البادئات الزوجية والفردية بدل ما تجرب كل الأجزاء.",
+    "input_format": "السطر الأول فيه n. السطر التاني فيه n عدد صحيح موجب.",
+    "output_format": "اطبع عدد الأجزاء اللي مجموعها فردي.",
+    "constraints": [
+      "1 ≤ n ≤ 200000",
+      "1 ≤ القيم ≤ 10^9",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "3\n1 2 3\n",
+        "output": "4\n"
+      },
+      {
+        "input": "2\n2 4\n",
+        "output": "0\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "3\n1 2 3\n",
+        "is_sample": true
+      },
+      {
+        "input": "2\n2 4\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n1\n"
+      },
+      {
+        "input": "1\n2\n"
+      },
+      {
+        "input": "4\n1 1 1 1\n"
+      },
+      {
+        "input": "5\n2 1 2 1 2\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "تجريب كل الأجزاء O(n²)."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "الجزء مجموعه فردي لو باقي بادئتين مختلف (زوجي/فردي)."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "عدّ البادئات الزوجية والفردية (ابدأ بزوجية = 1)، والجواب = even×oddPairs… يعني sum of evenCount×oddCount تراكميًا: لكل بادئة زوّد عدّاد النوع المعاكس."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nlet even=1, odd=0, sum=0, res=0;\nfor(let i=0;i<n;i++){\n  sum += d[1+i];\n  if(sum%2===0){ res+=odd; even++; } else { res+=even; odd++; }\n}\nconsole.log(res);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nlet res=0;\nfor(let i=0;i<n;i++){ let s=0; for(let j=i;j<n;j++){ s+=d[1+j]; if(s%2===1) res++; } }\nconsole.log(res);"
+  }
+]

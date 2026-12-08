@@ -1,0 +1,18 @@
+import shell from './shell.js';
+import landing from './landing.js';
+import login from './login.js';
+import problembank from './problembank.js';
+import coach from './coach.js';
+import profile from './profile.js';
+import live from './live.js';
+import solve from './solve.js';
+import data from './data.js';
+import admin from './admin.js';
+import reset from './reset.js';
+import community from './community.js';
+import submissions from './submissions.js';
+import start from './start.js';
+import legal from './legal.js';
+
+// كل القاموس: المفتاح هو النص العربي الأصلي كما هو في الكود، والقيمة الإنجليزي.
+export const EN_DICT = Object.assign({}, shell, landing, login, reset, problembank, coach, profile, live, solve, data, admin, community, submissions, start, legal);

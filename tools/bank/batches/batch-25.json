@@ -1,0 +1,431 @@
+[
+  {
+    "slug": "count-inversions-merge-sort",
+    "code": "A",
+    "title": "عدد الانقلابات في مصفوفة",
+    "title_en": "Count Inversions",
+    "topic": "Data Structures",
+    "difficulty": "Hard",
+    "statement_ar": "## المسألة\n\nالانقلاب في مصفوفة هو زوج مواضع (i, j) بحيث i < j وa[i] > a[j]. المطلوب عدد الانقلابات كلها في المصفوفة.\n\nمثال: [2, 4, 1, 3, 5] الانقلابات هي (2,1) و(4,1) و(4,3)، فالجواب 3. والمصفوفة المرتبة تصاعديًا عدد انقلاباتها صفر، والمصفوفة المقلوبة كل أزواجها انقلابات.\n\nالعدّ المباشر لكل زوج بيكلّف O(n²) وده بطيء مع n كبيرة. فكّر إزاي تحسب العدد وإنت بترتب المصفوفة بطريقة تقسيم ودمج.",
+    "input_format": "السطر الأول فيه n. السطر التاني فيه n عدد صحيح.",
+    "output_format": "اطبع عدد الانقلابات.",
+    "constraints": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ القيم ≤ 10^9",
+      "الجواب ممكن يكون كبير، اطبعه كعدد صحيح عادي",
+      "الزمن المتاح: 2 ثانية"
+    ],
+    "points": 300,
+    "samples": [
+      {
+        "input": "5\n2 4 1 3 5\n",
+        "output": "3\n"
+      },
+      {
+        "input": "4\n4 3 2 1\n",
+        "output": "6\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "5\n2 4 1 3 5\n",
+        "is_sample": true
+      },
+      {
+        "input": "4\n4 3 2 1\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n7\n"
+      },
+      {
+        "input": "3\n1 2 3\n"
+      },
+      {
+        "input": "5\n5 5 5 5 5\n"
+      },
+      {
+        "input": "6\n3 1 2 6 5 4\n"
+      },
+      {
+        "input": "4\n-1 -5 0 -3\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "عدّ كل زوج O(n²) بطيء. محتاج طريقة بتحسب وإنت بترتب."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "في الدمج بين نصين مرتبين، كل عنصر في النص اليمين أصغر من عنصر في الشمال بيكمّل انقلابات."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "merge sort: وقت الدمج، لما تاخد عنصر من اليمين قبل باقي الشمال، زوّد العدد بمقدار اللي فاضل في الشمال."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nlet inv=0;\nconst sort=(arr)=>{\n  if(arr.length<2) return arr;\n  const mid=arr.length>>1;\n  const L=sort(arr.slice(0,mid)), R=sort(arr.slice(mid));\n  const out=[]; let i=0,j=0;\n  while(i<L.length && j<R.length){\n    if(L[i]<=R[j]) out.push(L[i++]);\n    else { inv += L.length-i; out.push(R[j++]); }\n  }\n  while(i<L.length) out.push(L[i++]);\n  while(j<R.length) out.push(R[j++]);\n  return out;\n};\nsort(a);\nconsole.log(inv);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nlet inv=0;\nfor(let i=0;i<n;i++) for(let j=i+1;j<n;j++) if(d[1+i]>d[1+j]) inv++;\nconsole.log(inv);"
+  },
+  {
+    "slug": "subarrays-with-sum-k",
+    "code": "C",
+    "title": "عدد الأجزاء المتصلة بمجموع k",
+    "title_en": "Count Subarrays With Sum K",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح (فيها سالب وصفر)، وعندك هدف k. المطلوب عدد الأجزاء المتصلة اللي مجموعها بالظبط k.\n\nمثال: المصفوفة [1, 2, 3] وk = 3: الأجزاء هي [1,2] و[3]، فالجواب 2. والمصفوفة [1, -1, 0] وk = 0: الأجزاء [1,-1] و[0] و[1,-1,0]، فالجواب 3.\n\nالحل الساذج بيجرب كل جزء وده O(n²). فكّر في علاقة بين مجموع الجزء ومجموع البادئات: مجموع الجزء من l لـ r هو pref[r] - pref[l-1].",
+    "input_format": "السطر الأول فيه n و k. السطر التاني فيه n عدد صحيح.",
+    "output_format": "اطبع عدد الأجزاء المتصلة اللي مجموعها k.",
+    "constraints": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ القيم و k ≤ 10^9",
+      "الجواب ممكن يكون كبير",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "3 3\n1 2 3\n",
+        "output": "2\n"
+      },
+      {
+        "input": "3 0\n1 -1 0\n",
+        "output": "3\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "3 3\n1 2 3\n",
+        "is_sample": true
+      },
+      {
+        "input": "3 0\n1 -1 0\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 5\n5\n"
+      },
+      {
+        "input": "1 5\n0\n"
+      },
+      {
+        "input": "5 2\n1 1 1 1 1\n"
+      },
+      {
+        "input": "4 -2\n-1 -1 0 0\n"
+      },
+      {
+        "input": "6 0\n0 0 0 0 0 0\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "تجريب كل الأجزاء بطيء. استخدم البادئات."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "لو مجموع البادئة لحد r هو S، محتاج تعرف كام بادئة قبل كده مجموعها S - k."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "امشي على المصفوفة بادئة بادئة، وخلي قاموس بعدد مرات كل مجموع بادئة، وابدأ بـ {0: 1}."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1];\nconst cnt=new Map([[0,1]]);\nlet sum=0, res=0;\nfor(let i=0;i<n;i++){\n  sum += d[2+i];\n  res += cnt.get(sum-k) ?? 0;\n  cnt.set(sum,(cnt.get(sum)??0)+1);\n}\nconsole.log(res);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1];\nlet res=0;\nfor(let i=0;i<n;i++){ let s=0; for(let j=i;j<n;j++){ s+=d[2+j]; if(s===k) res++; } }\nconsole.log(res);"
+  },
+  {
+    "slug": "distinct-prime-factors-count",
+    "code": "D",
+    "title": "عدد العوامل الأولية المختلفة",
+    "title_en": "Count Distinct Prime Factors",
+    "topic": "Number Theory",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك عدد صحيح موجب n، والمطلوب عدد العوامل الأولية المختلفة اللي بتقسمه.\n\nمثال: 12 = 2 × 2 × 3، فالعوامل الأولية المختلفة هي 2 و3، والجواب 2 (مع إن 2 اتكررت). والعدد 7 عامل أولي واحد، فالجواب 1. والعدد 1 مالوش عوامل أولية، فالجواب 0.\n\nالمرور على كل الأعداد من 2 لـ n بيمشي مع الأعداد الصغيرة، بس n ممكن تبقى كبيرة. فكّر إنك مش محتاج تدور أبعد من الجذر التربيعي، وأي حاجة بتفضل بعد كده بتبقى عامل أولي واحد.",
+    "input_format": "سطر واحد فيه العدد n.",
+    "output_format": "اطبع عدد العوامل الأولية المختلفة.",
+    "constraints": [
+      "1 ≤ n ≤ 10^12",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "12\n",
+        "output": "2\n"
+      },
+      {
+        "input": "7\n",
+        "output": "1\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "12\n",
+        "is_sample": true
+      },
+      {
+        "input": "7\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n"
+      },
+      {
+        "input": "2\n"
+      },
+      {
+        "input": "30\n"
+      },
+      {
+        "input": "97\n"
+      },
+      {
+        "input": "1000000000000\n"
+      },
+      {
+        "input": "999983\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "المرور لحد n نفسه بطيء جدًا. جذر n كفاية."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "اقسم على كل عدد صغير طالما بيقسم، وعدّ كل عامل أولي مرة واحدة بس."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "امشي d من 2 لحد d*d ≤ n: لو d بيقسم زوّد العدّاد واقسم كل مرات d، وبعد الحلقة لو n > 1 زوّد واحد."
+      }
+    ],
+    "solution": "const fs=require('fs');\nlet n=BigInt(fs.readFileSync(0,'utf8').trim());\nlet count=0;\nfor(let d=2n; d*d<=n; d++){\n  if(n%d===0n){\n    count++;\n    while(n%d===0n) n/=d;\n  }\n}\nif(n>1n) count++;\nconsole.log(count);",
+    "brute": "const fs=require('fs');\nlet n=BigInt(fs.readFileSync(0,'utf8').trim());\nconst factors=new Set();\nfor(let d=2n; d<=n; d++){\n  while(n%d===0n){ factors.add(d); n/=d; }\n}\nconsole.log(factors.size);"
+  },
+  {
+    "slug": "balanced-brackets-valid",
+    "code": "F",
+    "title": "هل الأقواس متوازنة",
+    "title_en": "Are the Brackets Balanced",
+    "topic": "Strings",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك نص مكوّن من أقواس: '(' و')' بس. المطلوب تعرف إذا كان النص متوازن ولا لأ.\n\nالنص متوازن لو كل قوس قافل بيقفل آخر قوس فاتح اتفتح، ومفيش لحظة بيبقى فيها عدد الأقواس القافلة أكتر من الفاتحة، وفي النهاية العددين متساويين.\n\nمثال: \"(())\" و\"()()\" متوازنين، فالجواب YES. و\"(()\" و\")(\" مش متوازنين، فالجواب NO.\n\nاطبع YES لو متوازن وNO لو مش متوازن.",
+    "input_format": "سطر واحد فيه النص.",
+    "output_format": "اطبع YES أو NO.",
+    "constraints": [
+      "1 ≤ طول النص ≤ 100000",
+      "الحروف: ( و ) بس",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "(())()\n",
+        "output": "YES\n"
+      },
+      {
+        "input": "(()\n",
+        "output": "NO\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "(())()\n",
+        "is_sample": true
+      },
+      {
+        "input": "(()\n",
+        "is_sample": true
+      },
+      {
+        "input": "()\n"
+      },
+      {
+        "input": ")(\n"
+      },
+      {
+        "input": "((((\n"
+      },
+      {
+        "input": "(())(())\n"
+      },
+      {
+        "input": "())(\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "محتاج تتأكد من التوازن في كل لحظة، مش في النهاية بس."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "عدّاد: +1 للفتح و-1 للقفل، ولو بقى سالب في أي لحظة يبقى مش متوازن."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "امشي على النص، ولو العدّاد بقى سالب اطبع NO، وفي الآخر الجواب YES لو العدّاد صفر."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').replace(/\\r/g,'').trim();\nlet bal=0;\nfor(const ch of s){ bal += ch==='(' ? 1 : -1; if(bal<0) break; }\nconsole.log(bal===0 ? 'YES' : 'NO');",
+    "brute": "const fs=require('fs');\nlet s=fs.readFileSync(0,'utf8').replace(/\\r/g,'').trim();\nlet prev=null;\nwhile(prev!==s){ prev=s; s=s.split('()').join(''); }\nconsole.log(s.length===0 ? 'YES' : 'NO');"
+  },
+  {
+    "slug": "longest-common-subsequence-len",
+    "code": "B",
+    "title": "طول أطول تتابع مشترك",
+    "title_en": "Longest Common Subsequence Length",
+    "topic": "DP",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك نصين. التتابع المشترك هو سلسلة حروف بتظهر في الاتنين بنفس الترتيب، بس مش لازم تكون متجاورة في أي واحد منهم. المطلوب طول أطول تتابع مشترك.\n\nمثال: \"abcde\" و\"ace\" أطول تتابع مشترك \"ace\" وطوله 3. و\"abc\" و\"def\" مفيش تتابع مشترك غير الفاضي، فالجواب 0.\n\nالتجريب الكامل لكل التتابعات بينفجر مع الأطوال الكبيرة، فالحل بيبني الجواب على بادئات النصين.",
+    "input_format": "السطر الأول فيه النص الأول. السطر التاني فيه النص التاني.",
+    "output_format": "اطبع طول أطول تتابع مشترك.",
+    "constraints": [
+      "0 ≤ طول أي نص ≤ 2000",
+      "الحروف: a-z بس",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "abcde\nace\n",
+        "output": "3\n"
+      },
+      {
+        "input": "abc\ndef\n",
+        "output": "0\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "abcde\nace\n",
+        "is_sample": true
+      },
+      {
+        "input": "abc\ndef\n",
+        "is_sample": true
+      },
+      {
+        "input": "\nabc\n"
+      },
+      {
+        "input": "a\na\n"
+      },
+      {
+        "input": "abcabc\nabc\n"
+      },
+      {
+        "input": "aaaa\naa\n"
+      },
+      {
+        "input": "xyz\nzyx\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "تجريب كل التتابعات مستحيل. فكّر في جدول على بادئات النصين."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "خلي dp[i][j] طول أطول تتابع مشترك بين أول i حرف وأول j حرف."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "لو الحرفين متساويين dp[i][j] = dp[i-1][j-1] + 1، غير كده max(dp[i-1][j], dp[i][j-1])."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst raw=fs.readFileSync(0,'utf8').split('\\n');\nconst A=(raw[0]??'').replace(/\\r/g,'').trim();\nconst B=(raw[1]??'').replace(/\\r/g,'').trim();\nconst n=A.length, m=B.length;\nlet prev=new Array(m+1).fill(0);\nfor(let i=1;i<=n;i++){\n  const cur=new Array(m+1).fill(0);\n  for(let j=1;j<=m;j++){\n    cur[j] = A[i-1]===B[j-1] ? prev[j-1]+1 : Math.max(prev[j], cur[j-1]);\n  }\n  prev=cur;\n}\nconsole.log(prev[m]);",
+    "brute": "const fs=require('fs');\nconst raw=fs.readFileSync(0,'utf8').split('\\n');\nconst A=(raw[0]??'').replace(/\\r/g,'').trim();\nconst B=(raw[1]??'').replace(/\\r/g,'').trim();\nconst memo=new Map();\nconst go=(i,j)=>{\n  if(i===A.length || j===B.length) return 0;\n  const key=i+','+j;\n  if(memo.has(key)) return memo.get(key);\n  const v = A[i]===B[j] ? 1+go(i+1,j+1) : Math.max(go(i+1,j), go(i,j+1));\n  memo.set(key,v);\n  return v;\n};\nconsole.log(go(0,0));"
+  },
+  {
+    "slug": "gray-code-value",
+    "code": "E",
+    "title": "قيمة الكود الرمادي",
+    "title_en": "Gray Code Value",
+    "topic": "Bitmask",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nالكود الرمادي تسلسل من الأعداد بحيث كل عددين متتاليين فيه بيختلفوا في بت واحد بس. التسلسل بيبدأ بـ 0 وبيتبني بالانعكاس: تاخد التسلسل الحالي، تضيف عليه نفس القيم مقلوبة مع بت أعلى مضبوط.\n\nمثال لأول 8 قيم: 0, 1, 3, 2, 6, 7, 5, 4.\n\nالمطلوب: عندك رقم الموضع i (بيبدأ من 0)، اطبع قيمة الكود الرمادي في الموضع ده.\n\nممكن تبني التسلسل كله، بس فيه علاقة مباشرة بين i وقيمته من غير بناء التسلسل.",
+    "input_format": "سطر واحد فيه العدد i.",
+    "output_format": "اطبع قيمة الكود الرمادي في الموضع i.",
+    "constraints": [
+      "0 ≤ i ≤ 10^6",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "5\n",
+        "output": "7\n"
+      },
+      {
+        "input": "0\n",
+        "output": "0\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "5\n",
+        "is_sample": true
+      },
+      {
+        "input": "0\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n"
+      },
+      {
+        "input": "7\n"
+      },
+      {
+        "input": "8\n"
+      },
+      {
+        "input": "1023\n"
+      },
+      {
+        "input": "1000000\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "بناء التسلسل كله بيمشي، بس فيه صيغة مباشرة."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "قارن i مع قيمته في التسلسل لأول 8 مواضع وشوف العلاقة بالبتّات."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "القيمة = i XOR (i >> 1)."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst i=Number(fs.readFileSync(0,'utf8').trim());\nconsole.log(i ^ (i >> 1));",
+    "brute": "const fs=require('fs');\nconst idx=Number(fs.readFileSync(0,'utf8').trim());\nlet seq=[0];\nwhile(seq.length<=idx){\n  const bit=1<<Math.round(Math.log2(seq.length));\n  const mirror=seq.slice().reverse().map((v)=>v+bit);\n  seq=seq.concat(mirror);\n}\nconsole.log(seq[idx]);"
+  }
+]

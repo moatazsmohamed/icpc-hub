@@ -1,0 +1,412 @@
+[
+  {
+    "slug": "sum-of-squares-of-digits",
+    "code": "A",
+    "title": "مجموع مربعات الأرقام",
+    "title_en": "Sum of Squares of Digits",
+    "topic": "Math",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك عدد صحيح n. المطلوب مجموع مربعات أرقامه.\n\nمثال: 123 → 1² + 4 + 9 = 14. و4 → 16. و1000 → 1.\n\nالعدد ممكن يكون كبير جدًا، فتعامل معه كنص أو رقم رقم عشان متخسرهوش.",
+    "input_format": "سطر واحد فيه العدد n.",
+    "output_format": "اطبع مجموع مربعات أرقام n.",
+    "constraints": [
+      "0 ≤ n ≤ 10^18",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "123\n",
+        "output": "14\n"
+      },
+      {
+        "input": "4\n",
+        "output": "16\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "123\n",
+        "is_sample": true
+      },
+      {
+        "input": "4\n",
+        "is_sample": true
+      },
+      {
+        "input": "0\n"
+      },
+      {
+        "input": "1000\n"
+      },
+      {
+        "input": "999999999999999999\n"
+      },
+      {
+        "input": "10\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "كل رقم لوحده، وربّع، واجمع."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "خد باقي القسمة على 10 يجيب آخر رقم، والقسمة على 10 تشيله."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "while n > 0: digit = n % 10، sum += digit*digit، n = n / 10 (بقسمة صحيحة)."
+      }
+    ],
+    "solution": "const s=require('fs').readFileSync(0,'utf8').trim();\nlet sum=0n;\nfor(const ch of s) sum += BigInt(ch)*BigInt(ch);\nconsole.log(String(sum));",
+    "brute": "const s=require('fs').readFileSync(0,'utf8').trim();\nlet sum=0;\nfor(const ch of s) sum += Number(ch)**2;\nconsole.log(sum);"
+  },
+  {
+    "slug": "count-vowels-in-string",
+    "code": "B",
+    "title": "عدد الحروف المتحركة",
+    "title_en": "Count Vowels",
+    "topic": "Strings",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك كلمة مكوّنة من حروف إنجليزية صغيرة. المطلوب عدد الحروف المتحركة فيها (a, e, i, o, u).\n\nمثال: \"banana\" فيها ثلاثة حروف a فالجواب 3. و\"sky\" مفيش فيها حرف متحرك فالجواب 0.\n\nمحتاج تمر على الحروف وتشوف كل حرف واحد من الخمسة ولا لأ.",
+    "input_format": "سطر واحد فيه الكلمة (حروف إنجليزية صغيرة بدون مسافات).",
+    "output_format": "اطبع عدد الحروف المتحركة.",
+    "constraints": [
+      "1 ≤ طول الكلمة ≤ 200000",
+      "الحروف صغيرة فقط",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "banana\n",
+        "output": "3\n"
+      },
+      {
+        "input": "sky\n",
+        "output": "0\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "banana\n",
+        "is_sample": true
+      },
+      {
+        "input": "sky\n",
+        "is_sample": true
+      },
+      {
+        "input": "a\n"
+      },
+      {
+        "input": "aeiou\n"
+      },
+      {
+        "input": "rhythms\n"
+      },
+      {
+        "input": "programming\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "خمسة حروف بس اللي بتتحسب."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "مر على الكلمة حرف حرف."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "لو الحرف موجود في \"aeiou\" زوّد العدّاد."
+      }
+    ],
+    "solution": "const s=require('fs').readFileSync(0,'utf8').trim();\nlet c=0;\nfor(const ch of s) if('aeiou'.includes(ch)) c++;\nconsole.log(c);",
+    "brute": "const s=require('fs').readFileSync(0,'utf8').trim();\nconst v=['a','e','i','o','u'];\nlet c=0;\nfor(let i=0;i<s.length;i++) if(v.indexOf(s[i])!==-1) c++;\nconsole.log(c);"
+  },
+  {
+    "slug": "second-largest-distinct",
+    "code": "C",
+    "title": "تاني أكبر قيمة مختلفة",
+    "title_en": "Second Largest Distinct",
+    "topic": "Data Structures",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح. المطلوب تاني أكبر قيمة مختلفة فيها. لو مفيش قيمتين مختلفتين على الأقل، اطبع -1.\n\nمثال: [5, 1, 5, 4] أكبر قيمة 5 وتاني أكبر مختلفة 4، فالجواب 4. و[3, 3, 3] مفيش تاني مختلفة فالجواب -1.\n\nخد بالك من التكرار: 5 و5 مش قيمتين مختلفتين.",
+    "input_format": "السطر الأول فيه n. السطر التاني فيه n عدد صحيح.",
+    "output_format": "اطبع تاني أكبر قيمة مختلفة، أو -1 لو مش موجودة.",
+    "constraints": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ القيم ≤ 10^9",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "4\n5 1 5 4\n",
+        "output": "4\n"
+      },
+      {
+        "input": "3\n3 3 3\n",
+        "output": "-1\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "4\n5 1 5 4\n",
+        "is_sample": true
+      },
+      {
+        "input": "3\n3 3 3\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n7\n"
+      },
+      {
+        "input": "2\n-1 -5\n"
+      },
+      {
+        "input": "5\n9 8 7 8 9\n"
+      },
+      {
+        "input": "3\n1 2 3\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "محتاج أكبر قيمة وتاني أكبر مختلفة عنها."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "خلي متغيرين: الأكبر، وتاني أكبر."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "لو x > الأكبر: تاني أكبر = الأكبر، والأكبر = x. لو x < الأكبر وx > تاني أكبر: تاني أكبر = x. لو مفيش تاني أكبر اطبع -1."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nlet first=-Infinity, second=-Infinity;\nfor(let i=0;i<n;i++){\n  const x=d[1+i];\n  if(x>first){ second=first; first=x; }\n  else if(x<first && x>second){ second=x; }\n}\nconsole.log(second===-Infinity?-1:second);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst s=[...new Set(d.slice(1,1+n))].sort((a,b)=>b-a);\nconsole.log(s.length<2?-1:s[1]);"
+  },
+  {
+    "slug": "count-words-starting-with-vowel",
+    "code": "D",
+    "title": "كلمات تبدأ بحرف متحرك",
+    "title_en": "Words Starting With a Vowel",
+    "topic": "Strings",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك جملة فيها كلمات إنجليزية صغيرة مفصولة بمسافة واحدة. المطلوب عدد الكلمات اللي بتبدأ بحرف متحرك (a, e, i, o, u).\n\nمثال: \"apple is a fruit\" الكلمات اللي بتبدأ بحرف متحرك: apple وis وa، فالجواب 3.\n\nالوسط بتاع الكلمة مش مهم، الحرف الأول بس هو اللي بيتحسب.",
+    "input_format": "سطر واحد فيه الجملة.",
+    "output_format": "اطبع عدد الكلمات اللي بتبدأ بحرف متحرك.",
+    "constraints": [
+      "1 ≤ عدد الكلمات ≤ 100000",
+      "حروف صغيرة ومسافات مفردة فقط",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "apple is a fruit\n",
+        "output": "3\n"
+      },
+      {
+        "input": "sky and sea\n",
+        "output": "1\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "apple is a fruit\n",
+        "is_sample": true
+      },
+      {
+        "input": "sky and sea\n",
+        "is_sample": true
+      },
+      {
+        "input": "umbrella\n"
+      },
+      {
+        "input": "x y z\n"
+      },
+      {
+        "input": "orange owl eat ice\n"
+      },
+      {
+        "input": "tree over under\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "اقسم الجملة لكلمات الأول."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "لكل كلمة شوف أول حرف فيها."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "قسّم على المسافات، وعدّ الكلمات اللي أول حرف فيها واحد من aeiou."
+      }
+    ],
+    "solution": "const s=require('fs').readFileSync(0,'utf8').trim();\nconst words=s.split(' ');\nlet c=0;\nfor(const w of words) if(w.length && 'aeiou'.includes(w[0])) c++;\nconsole.log(c);",
+    "brute": "const s=require('fs').readFileSync(0,'utf8').trim();\nconst v=['a','e','i','o','u'];\nconst words=s.split(' ');\nlet c=0;\nfor(let i=0;i<words.length;i++){ const w=words[i]; if(w.length>0 && v.indexOf(w.charAt(0))!==-1) c++; }\nconsole.log(c);"
+  },
+  {
+    "slug": "longest-subarray-sum-at-most-k",
+    "code": "E",
+    "title": "أطول جزء مجموعه لا يزيد عن k",
+    "title_en": "Longest Subarray With Sum At Most K",
+    "topic": "Math",
+    "difficulty": "Hard",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح موجب، وعدد k. المطلوب طول أطول جزء متصل مجموعه لا يزيد عن k.\n\nمثال: [1, 2, 1, 1, 3] وk = 4: أطول جزء مجموعه ≤ 4 هو [1, 2, 1] وطوله 3.\n\nتجريب كل الأجزاء O(n²) وبيتأخر مع n كبيرة. بما إن كل القيم موجبة، فتقدر تستخدم نافذة متحركة: وسّع من اليمين، وقلّص من الشمال لما المجموع يعدّي k.",
+    "input_format": "السطر الأول فيه n و k. السطر التاني فيه n عدد صحيح موجب.",
+    "output_format": "اطبع طول أطول جزء مجموعه ≤ k (0 لو مفيش جزء مناسب).",
+    "constraints": [
+      "1 ≤ n ≤ 200000",
+      "1 ≤ القيم ≤ 10^9",
+      "1 ≤ k ≤ 10^18",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 400,
+    "samples": [
+      {
+        "input": "5 4\n1 2 1 1 3\n",
+        "output": "3\n"
+      },
+      {
+        "input": "3 1\n5 5 5\n",
+        "output": "0\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "5 4\n1 2 1 1 3\n",
+        "is_sample": true
+      },
+      {
+        "input": "3 1\n5 5 5\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 10\n7\n"
+      },
+      {
+        "input": "4 100\n1 2 3 4\n"
+      },
+      {
+        "input": "5 6\n1 2 3 4 5\n"
+      },
+      {
+        "input": "6 5\n2 2 2 2 2 2\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "كل القيم موجبة، وده اللي بيسمح بالنافذة المتحركة."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "مؤشرين: بداية النافذة ونهايتها، ومجموع النافذة الحالية."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "وسّع النهاية وضيف للمجموع، وطالما المجموع > k قدّم البداية واطرح. بعدها حدّث أطول طول = النهاية - البداية + 1."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet k=0;\nconst n=d[k++];\nconst limit=BigInt(d[k++]);\nconst a=d.slice(k,k+n).map(BigInt);\nlet left=0, best=0;\nlet sum=0n;\nfor(let right=0;right<n;right++){\n  sum+=a[right];\n  while(sum>limit){ sum-=a[left]; left++; }\n  if(right-left+1>best) best=right-left+1;\n}\nconsole.log(best);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet k=0;\nconst n=d[k++];\nconst limit=d[k++];\nconst a=d.slice(k,k+n);\nlet best=0;\nfor(let i=0;i<n;i++){ let s=0; for(let j=i;j<n;j++){ s+=a[j]; if(s<=limit){ if(j-i+1>best) best=j-i+1; } else break; } }\nconsole.log(best);"
+  },
+  {
+    "slug": "dijkstra-shortest-path",
+    "code": "F",
+    "title": "أقصر مسافة من نقطة لكل النقط",
+    "title_en": "Shortest Paths From a Source",
+    "topic": "Graph",
+    "difficulty": "Hard",
+    "statement_ar": "## المسألة\n\nعندك رسم بياني غير موجّه فيه n عقدة (مرقّمة من 1 لـ n) وm حرف، كل حرف ليه وزن موجب. وعندك عقدة بداية s. المطلوب أقصر مسافة من s لكل عقدة.\n\nمثال: 4 عقد، الحروف 1-2 بوزن 1 و2-3 بوزن 2 و1-3 بوزن 5 و3-4 بوزن 1، والبداية 1 → المسافات 0 و1 و3 و4. لاحظ إن 1→3 مش مباشرة بـ5، الأقصر 1→2→3 = 3.\n\nلو عقدة مش موصولة بـs اطبع -1 مكان مسافتها.",
+    "input_format": "السطر الأول فيه n وm وs. بعدهم m سطر، كل سطر فيه u وv وw (حرف بين u وv بوزن w).",
+    "output_format": "اطبع n عدد مفصولة بمسافة: مسافة العقدة 1 ثم 2 وهكذا، و-1 للعقدة اللي مش موصولة.",
+    "constraints": [
+      "1 ≤ n ≤ 2000",
+      "0 ≤ m ≤ 20000",
+      "1 ≤ w ≤ 10^9",
+      "الرسم غير موجّه وأوزانه موجبة",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 400,
+    "samples": [
+      {
+        "input": "4 4 1\n1 2 1\n2 3 2\n1 3 5\n3 4 1\n",
+        "output": "0 1 3 4\n"
+      },
+      {
+        "input": "2 0 1\n",
+        "output": "0 -1\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "4 4 1\n1 2 1\n2 3 2\n1 3 5\n3 4 1\n",
+        "is_sample": true
+      },
+      {
+        "input": "2 0 1\n",
+        "is_sample": true
+      },
+      {
+        "input": "3 2 1\n1 2 4\n2 3 6\n"
+      },
+      {
+        "input": "1 0 1\n"
+      },
+      {
+        "input": "5 4 1\n1 2 1\n2 3 1\n3 4 1\n4 5 1\n"
+      },
+      {
+        "input": "4 3 1\n1 2 10\n2 3 1\n1 3 5\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "خلي مسافة البداية 0 والباقي ما لا نهاية، وحدّث الأقصر تدريجيًا."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "اختار كل مرة العقدة غير المُنهية اللي مسافتها أصغر."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "خوارزمية ديكسترا: اختار الأصغر، علّمها خلصت، وحدّث جيرانها لو المسافة الجديدة أقصر."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet k=0;\nconst n=d[k++], m=d[k++], s=d[k++];\nconst adj=Array.from({length:n+1},()=>[]);\nfor(let i=0;i<m;i++){ const u=d[k++], v=d[k++], w=d[k++]; adj[u].push([v,w]); adj[v].push([u,w]); }\nconst INF=Infinity;\nconst dist=new Array(n+1).fill(INF);\nconst done=new Array(n+1).fill(false);\ndist[s]=0;\nfor(let it=0;it<n;it++){\n  let u=-1, best=INF;\n  for(let i=1;i<=n;i++) if(!done[i]&&dist[i]<best){ best=dist[i]; u=i; }\n  if(u===-1) break;\n  done[u]=true;\n  for(const [v,w] of adj[u]) if(dist[u]+w<dist[v]) dist[v]=dist[u]+w;\n}\nconst out=[];\nfor(let i=1;i<=n;i++) out.push(dist[i]===INF?-1:dist[i]);\nconsole.log(out.join(' '));",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet k=0;\nconst n=d[k++], m=d[k++], s=d[k++];\nconst edges=[];\nfor(let i=0;i<m;i++){ const u=d[k++], v=d[k++], w=d[k++]; edges.push([u,v,w]); }\nconst INF=Number.MAX_SAFE_INTEGER;\nconst dist=new Array(n+1).fill(INF);\ndist[s]=0;\nfor(let it=0;it<n-1;it++) for(const [u,v,w] of edges){ if(dist[u]<INF&&dist[u]+w<dist[v]) dist[v]=dist[u]+w; if(dist[v]<INF&&dist[v]+w<dist[u]) dist[u]=dist[v]+w; }\nconst out=[];\nfor(let i=1;i<=n;i++) out.push(dist[i]===INF?-1:dist[i]);\nconsole.log(out.join(' '));"
+  }
+]

@@ -25,8 +25,9 @@ curl localhost:8787/healthz
 #    الخطوات كاملة في judge/README.md
 ```
 
-بدون الـ judge، الـ API بيصحح على Piston العام تلقائيًا (بطيء وأقل أمانًا،
-بس بيخلي الديمو شغال).
+بدون الـ judge، التسليم بيرجع `internal_error` واضح. Piston (خدمة عامة) مقفول
+افتراضيًا ومحتاج `JUDGE_FALLBACK_TO_PISTON=1` صريح — عشان مفيش كود طالب يطلع
+لخدمة برّه من غير قرار واعي.
 
 ## المسارات
 
@@ -40,7 +41,8 @@ curl localhost:8787/healthz
 | `/api/auth/logout` | POST | مسجّل | إلغاء الجلسة عند Supabase |
 | `/api/auth/me` | GET | مسجّل | بروفايل المستخدم الحالي (فيه الجامعة/الكلية وتاريخ الانضمام) |
 | `/api/problems` | GET | أي حد | بنك المسائل (فلترة topic/difficulty/q/solved) + محاولات/نسبة حل لكل مسألة |
-| `/api/problems/:slug` | GET | أي حد | بيان المسألة + العينات + التلميحات + نسبة القبول |
+| `/api/problems/:slug` | GET | أي حد | بيان المسألة + العينات + التلميحات **المفتوحة بس** + العدد الكلي ونسبة الخصم + نسبة القبول |
+| `/api/problems/:slug/hints` | POST | مسجّل | فتح التلميح اللي بعده: السيرفر بيحدد المستوى وبيسجّله في `audit_log` ويرجّع نص التلميح ده بس |
 | `/api/problems/:slug/stats` | GET | أي حد | نسبة القبول |
 | `/api/problems/:slug/solution` | GET | مسجّل حلّها | الحل المرجعي |
 | `/api/submissions` | POST | مسجّل | تسليم (حد 10/دقيقة) → `202 pending` |
@@ -50,7 +52,7 @@ curl localhost:8787/healthz
 | `/api/contests` | GET | أي حد | المسابقات |
 | `/api/contests/:slug` | GET | أي حد | مسائل المسابقة + تسليماتي |
 | `/api/contests/:slug/scoreboard` | GET | مسجّل | ترتيب الفرق (ICPC style + freeze) |
-| `/api/contests/:slug/feed` | GET | مسجّل | آخر 20 تسليم في المحاكاة (فريق + كود مسألة + نتيجة + وقت) بدون أي كود طالب |
+| `/api/contests/:slug/feed` | GET | مسجّل | آخر 20 تسليم في المحاكاة (فريق + كود مسألة + نتيجة + وقت) بدون أي كود طالب — بيحترم نفس **freeze** الـ scoreboard |
 | `/api/teams/mine` | GET | مسجّل | فريقك (كعضو أو مدرب) + أرقام الأعضاء + إتقان المواضيع + نشاط 7 أيام + ترتيب الفريق |
 | `/api/teams/:id` | GET | عضو/مدرب/أدمن | نفس لوحة الفريق لفريق محدد |
 | `/api/teams/join` | POST | مسجّل | انضمام بكود الدعوة |
@@ -65,13 +67,15 @@ POST /api/submissions
 Authorization: Bearer <access_token>
 Content-Type: application/json
 
-{ "problem_id": "uuid", "language": "cpp", "code": "int main(){…}", "hint_level": 2, "contest_id": "uuid (اختياري)" }
+{ "problem_id": "uuid", "language": "cpp", "code": "int main(){…}", "contest_id": "uuid (اختياري)" }
 ```
 
-`hint_level` = أعلى تلميح فتحه الطالب (0–5). النقاط بتتحسب في السيرفر:
+`hint_level` مش بيتاخد من الـ body: السيرفر بيقرا أعلى تلميح **اتفتح فعلًا** من
+`audit_log` (سجل فتح التلميحات) ويحسب بيه. العميل يقدر يبعت الحقل للتوافق بس
+قيمته بتتجاهل. النقاط:
 
 ```
-نقاط التسليم = نقاط المسألة × (1 − مجموع penalty_pct للتلميحات اللي لحد hint_level)
+نقاط التسليم = نقاط المسألة × (1 − مجموع penalty_pct للتلميحات المفتوحة)
 ```
 
 العميل عمره ما بيبعت `points` ولا `verdict` — أي حقل زيادة بيتشال في الفاليديشن.
@@ -113,11 +117,15 @@ GET /api/submissions/<id>
 | الوضع | متى | إيه اللي بيحصل |
 | --- | --- | --- |
 | `docker` (الأساسي) | الـ VPS شغال | حاوية معزولة لكل تسليم، `judge/README.md` |
-| `piston` (fallback) | الـ VPS وقع أو `JUDGE_BACKEND=piston` | Piston العام، طلب لكل تست |
+| `piston` (fallback) | `JUDGE_FALLBACK_TO_PISTON=1` أو `JUDGE_BACKEND=piston` — **مقفول افتراضيًا** | Piston العام، طلب لكل تست، بميزانية `PISTON_MAX_CALLS`/`PISTON_WINDOW_MS` |
 
 الاختيار في `JUDGE_BACKEND` (`auto` / `docker` / `piston`). في `auto` الـ API
-بيفحص `/healthz` بتاع الخدمة كل 30 ثانية، ولو فشل بيروح لـ Piston ويسجّل
-`judge.fallback_used` في اللوج.
+بيفحص `/healthz` بتاع الخدمة كل 30 ثانية. لو الـ service مش شغال والـ fallback
+مقفول، التسليم بيرجع `judge_unavailable` — مفيش أي إرسال برّه. لما الـ fallback
+يتفتح: `judge.piston_enabled` عند التشغيل، `judge.fallback_used` لكل مرة،
+و`judge.piston_budget_exhausted` لما الميزانية تخلص.
+
+**عقد الـ host بالتفصيل** — شكل الطلبات والردود، معرّفات اللغات، الأخطاء، والإعدادات، وقائمة تحقق بتتشغل بعد أي تغيير: `docs/judge-host.md`.
 
 **فرق لازم تعرفه:** العزل في Docker إحنا مسؤولين عنه ومتحكمين فيه. في Piston
 العام، العزل مسؤولية خدمة تانية، وفيه rate limit (حوالي 5 طلبات/ثانية)،

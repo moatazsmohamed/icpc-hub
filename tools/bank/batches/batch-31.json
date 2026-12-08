@@ -1,0 +1,421 @@
+[
+  {
+    "slug": "check-sorted-array",
+    "code": "A",
+    "title": "هل المصفوفة مرتبة",
+    "title_en": "Is the Array Sorted",
+    "topic": "Data Structures",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح. المطلوب تعرف إذا كانت مرتبة تصاعديًا (كل عنصر أصغر من أو يساوي اللي بعده) ولا لأ.\n\nمثال: [1, 2, 2, 5] مرتبة → YES. و[1, 3, 2] مش مرتبة → NO. ومصفوفة فيها عنصر واحد أو مفيش عناصر بتعتبر مرتبة.\n\nالقيم المتساوية مسموحة، المهم إن مفيش عنصر أكبر من اللي بعده.",
+    "input_format": "السطر الأول فيه n. السطر التاني فيه n عدد صحيح.",
+    "output_format": "اطبع YES لو مرتبة تصاعديًا، أو NO لو مش كده.",
+    "constraints": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ القيم ≤ 10^9",
+      "التساوي مسموح",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "4\n1 2 2 5\n",
+        "output": "YES\n"
+      },
+      {
+        "input": "3\n1 3 2\n",
+        "output": "NO\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "4\n1 2 2 5\n",
+        "is_sample": true
+      },
+      {
+        "input": "3\n1 3 2\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n5\n"
+      },
+      {
+        "input": "2\n1 1\n"
+      },
+      {
+        "input": "5\n5 4 3 2 1\n"
+      },
+      {
+        "input": "3\n-1 0 1\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "قارن كل عنصر باللي بعده."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "أول مرة تلاقي عنصر أكبر من اللي بعده يبقى الجواب NO."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "مرور واحد على المصفوفة ومقارنة كل زوج متجاور."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nlet ok=true;\nfor(let i=0;i+1<n;i++) if(d[1+i]>d[2+i]){ ok=false; break; }\nconsole.log(ok?'YES':'NO');",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nconst sorted=[...a].sort((x,y)=>x-y);\nconsole.log(JSON.stringify(a)===JSON.stringify(sorted)?'YES':'NO');"
+  },
+  {
+    "slug": "longest-word-in-sentence",
+    "code": "B",
+    "title": "أطول كلمة في جملة",
+    "title_en": "Longest Word in a Sentence",
+    "topic": "Strings",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك جملة فيها كلمات إنجليزي صغيرة بينها مسافة واحدة. المطلوب أطول كلمة في الجملة.\n\nلو فيه أكتر من كلمة بنفس أطول طول، اطبع أول واحدة فيهم (اللي بتيجي الأول في الجملة).\n\nمثال: \"the quick brown fox\" أطول كلمة \"quick\" وطولها 5. و\"aa bb cc\" أطول كلمة \"aa\" لأن كلهم طولهم 2 وأول واحدة هي aa.",
+    "input_format": "سطر واحد فيه الجملة.",
+    "output_format": "اطبع أطول كلمة.",
+    "constraints": [
+      "1 ≤ طول الجملة ≤ 100000",
+      "الحروف: a-z ومسافات بس",
+      "مسافة واحدة بين كل كلمتين",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "the quick brown fox\n",
+        "output": "quick\n"
+      },
+      {
+        "input": "aa bb cc\n",
+        "output": "aa\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "the quick brown fox\n",
+        "is_sample": true
+      },
+      {
+        "input": "aa bb cc\n",
+        "is_sample": true
+      },
+      {
+        "input": "a\n"
+      },
+      {
+        "input": "one two three\n"
+      },
+      {
+        "input": "abcde fghij\n"
+      },
+      {
+        "input": "z yy xxx\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "اقسم الجملة لكلمات وقارن أطوالهم."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "خلي أفضل كلمة وأفضل طول، وحدّثهم لما تلاقي أطول."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "split على المسافة، ومرور واحد بشرط length > bestLen (مش >=) عشان أول كلمة تفوز في التعادل."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst words=fs.readFileSync(0,'utf8').replace(/\\r/g,'').trim().split(' ');\nlet best=words[0], bestLen=best.length;\nfor(const w of words) if(w.length>bestLen){ best=w; bestLen=w.length; }\nconsole.log(best);",
+    "brute": "const fs=require('fs');\nconst words=fs.readFileSync(0,'utf8').replace(/\\r/g,'').trim().split(' ');\nlet bestLen=0;\nfor(const w of words) bestLen=Math.max(bestLen,w.length);\nfor(const w of words) if(w.length===bestLen){ console.log(w); break; }"
+  },
+  {
+    "slug": "sum-of-even-fibonacci",
+    "code": "C",
+    "title": "مجموع أعداد فيبوناتشي الزوجية",
+    "title_en": "Sum of Even Fibonacci Numbers",
+    "topic": "Math",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nأعداد فيبوناتشي بتبدأ 1 و1 و2 و3 و5 و8 و13 و21 وهكذا. المطلوب مجموع أعداد فيبوناتشي الزوجية اللي أصغر من أو تساوي حد معين n.\n\nمثال: لو n = 10، الأعداد الزوجية ≤ 10 هي 2 و8، فالمجموع 10. ولو n = 2 المجموع 2. ولو n = 1 مفيش أعداد زوجية فالمجموع 0.\n\nمتحسبش كل الأعداد لحد ما تطلع أكبر من n بطريقة عشوائية، امشي على التسلسل بالترتيب واجمع الزوجي بس.",
+    "input_format": "سطر واحد فيه العدد n.",
+    "output_format": "اطبع مجموع أعداد فيبوناتشي الزوجية اللي ≤ n.",
+    "constraints": [
+      "1 ≤ n ≤ 10^18",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "10\n",
+        "output": "10\n"
+      },
+      {
+        "input": "1\n",
+        "output": "0\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "10\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n",
+        "is_sample": true
+      },
+      {
+        "input": "2\n"
+      },
+      {
+        "input": "100\n"
+      },
+      {
+        "input": "4000000\n"
+      },
+      {
+        "input": "1000000000000000000\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "امشي على التسلسل وجمع الأعداد الزوجية بس."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "كل عدد زوجي في فيبوناتشي بيظهر كل 3 خطوات (2، 8، 34، …)."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "حافظ على آخر عددين، وكل مرة تطلع عدد جديد، لو زوجي و≤ n ضيفه للمجموع، واقف لما تتعدى n (استخدم BigInt)."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst n=BigInt(fs.readFileSync(0,'utf8').trim());\nlet a=1n, b=1n, sum=0n;\nwhile(b<=n){\n  if(b%2n===0n) sum+=b;\n  const t=a+b; a=b; b=t;\n}\nconsole.log(String(sum));",
+    "brute": "const fs=require('fs');\nconst n=BigInt(fs.readFileSync(0,'utf8').trim());\nconst seq=[1n,1n];\nwhile(seq[seq.length-1]<=n) seq.push(seq[seq.length-1]+seq[seq.length-2]);\nlet sum=0n;\nfor(const v of seq) if(v<=n && v%2n===0n) sum+=v;\nconsole.log(String(sum));"
+  },
+  {
+    "slug": "rotate-string-check",
+    "code": "D",
+    "title": "هل النص دوران للتاني",
+    "title_en": "Is the String a Rotation",
+    "topic": "Strings",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك نصين a وb. النص b بيعتبر دوران للنص a لو ممكن توصله بإنك تاخد آخر جزء من a وتحطه في الأول، أو بإنك تلف حروف a.\n\nمثال: a = \"abcde\" وb = \"cdeab\" → b دوران لـ a فالجواب YES. وa = \"abc\" وb = \"acb\" → NO.\n\nلو الطولين مختلفين الجواب NO على طول. فيه طريقة أنيقة: b دوران لـ a لو b موجودة جوه a + a.\n\nمتحاولش تجرب كل دورانات a واحدة واحدة لو مش محتاج.",
+    "input_format": "السطر الأول فيه النص a. السطر التاني فيه النص b.",
+    "output_format": "اطبع YES أو NO.",
+    "constraints": [
+      "1 ≤ طول أي نص ≤ 100000",
+      "الحروف: a-z بس",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "abcde\ncdeab\n",
+        "output": "YES\n"
+      },
+      {
+        "input": "abc\nacb\n",
+        "output": "NO\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "abcde\ncdeab\n",
+        "is_sample": true
+      },
+      {
+        "input": "abc\nacb\n",
+        "is_sample": true
+      },
+      {
+        "input": "a\na\n"
+      },
+      {
+        "input": "a\nb\n"
+      },
+      {
+        "input": "aa\naa\n"
+      },
+      {
+        "input": "abab\nabab\n"
+      },
+      {
+        "input": "abcd\nabcd\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "الطولين لازم يكونوا متساويين."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "كل دورانات a موجودة جوه a + a."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "لو الطولين متساويين، اطبع YES لو (a + a) فيها b."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst raw=fs.readFileSync(0,'utf8').split('\\n');\nconst a=(raw[0]??'').replace(/\\r/g,'').trim();\nconst b=(raw[1]??'').replace(/\\r/g,'').trim();\nconsole.log(a.length===b.length && (a+a).includes(b) ? 'YES' : 'NO');",
+    "brute": "const fs=require('fs');\nconst raw=fs.readFileSync(0,'utf8').split('\\n');\nconst a=(raw[0]??'').replace(/\\r/g,'').trim();\nconst b=(raw[1]??'').replace(/\\r/g,'').trim();\nif(a.length!==b.length){ console.log('NO'); }\nelse {\n  let ok=false;\n  for(let k=0;k<a.length;k++){\n    const rot=a.slice(k)+a.slice(0,k);\n    if(rot===b){ ok=true; break; }\n  }\n  console.log(ok?'YES':'NO');\n}"
+  },
+  {
+    "slug": "min-difference-pair",
+    "code": "E",
+    "title": "أصغر فرق بين زوج أرقام",
+    "title_en": "Minimum Difference Pair",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح. المطلوب أصغر فرق مطلق بين أي زوج من العناصر (عنصرين بمواضع مختلفة).\n\nمثال: [5, 3, 9, 1] الترتيب [1, 3, 5, 9] والفرق الأصغر بين 3 و5 = 2 (وكمان 1 و3 = 2)، فالجواب 2. و[10] مفيش زوج، فالجواب 0.\n\nتجريب كل الأزواج O(n²). فكّر إيه اللي بيخلي الفرق صغير: العناصر القريبة من بعض في الترتيب.",
+    "input_format": "السطر الأول فيه n. السطر التاني فيه n عدد صحيح.",
+    "output_format": "اطبع أصغر فرق مطلق (0 لو فيه عنصرين متساويين).",
+    "constraints": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ القيم ≤ 10^9",
+      "لو n = 1 اطبع 0",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "4\n5 3 9 1\n",
+        "output": "2\n"
+      },
+      {
+        "input": "2\n7 7\n",
+        "output": "0\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "4\n5 3 9 1\n",
+        "is_sample": true
+      },
+      {
+        "input": "2\n7 7\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n5\n"
+      },
+      {
+        "input": "3\n1 2 100\n"
+      },
+      {
+        "input": "5\n-5 0 5 10 15\n"
+      },
+      {
+        "input": "4\n10 20 30 41\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "كل الأزواج O(n²) بطيء."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "رتّب المصفوفة: أصغر فرق لازم يكون بين عنصرين متجاورين في الترتيب."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "بعد الترتيب، خد أصغر فرق بين كل عنصر واللي بعده."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n).sort((x,y)=>x-y);\nlet best=Infinity;\nfor(let i=1;i<n;i++) best=Math.min(best, a[i]-a[i-1]);\nconsole.log(n<2?0:best);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nlet best=Infinity;\nfor(let i=0;i<n;i++) for(let j=i+1;j<n;j++) best=Math.min(best, Math.abs(d[1+i]-d[1+j]));\nconsole.log(n<2?0:best);"
+  },
+  {
+    "slug": "count-elements-greater-than-k",
+    "code": "F",
+    "title": "عدد العناصر الأكبر من قيمة",
+    "title_en": "Count Elements Greater Than K",
+    "topic": "Binary Search",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة مرتبة تصاعديًا فيها n عدد صحيح، وعندك q استعلام، كل استعلام بيديك قيمة x. المطلوب لكل استعلام عدد العناصر الأكبر من x.\n\nمثال: المصفوفة [1, 3, 3, 5, 7] والاستعلام 3 → العناصر الأكبر من 3 هي 5 و7، فالجواب 2. والاستعلام 7 → 0. والاستعلام 0 → 5.\n\nالمرور على المصفوفة لكل استعلام بطيء مع q كبير، فاستغل إن المصفوفة مرتبة.",
+    "input_format": "السطر الأول فيه n و q. السطر التاني فيه n عدد صحيح مرتب تصاعديًا. بعدهم q سطر، كل سطر فيه قيمة x.",
+    "output_format": "اطبع q سطر، كل سطر فيه عدد العناصر الأكبر من x.",
+    "constraints": [
+      "1 ≤ n, q ≤ 200000",
+      "-10^9 ≤ القيم ≤ 10^9",
+      "المصفوفة مرتبة تصاعديًا",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "5 3\n1 3 3 5 7\n3\n7\n0\n",
+        "output": "2\n0\n5\n"
+      },
+      {
+        "input": "1 1\n4\n4\n",
+        "output": "0\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "5 3\n1 3 3 5 7\n3\n7\n0\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 1\n4\n4\n",
+        "is_sample": true
+      },
+      {
+        "input": "3 2\n1 2 3\n1\n2\n"
+      },
+      {
+        "input": "4 2\n-5 -1 0 9\n-2\n9\n"
+      },
+      {
+        "input": "2 2\n5 5\n5\n4\n"
+      },
+      {
+        "input": "5 2\n1 2 3 4 5\n5\n0\n",
+        "is_sample": false
+      },
+      {
+        "input": "3 1\n-1 -1 -1\n-2\n",
+        "is_sample": false
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "المرور على المصفوفة لكل استعلام O(nq) بطيء."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "محتاج أول موضع فيه قيمة أكبر من x، والباقي بعده كله أكبر."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "upper bound: أول موضع قيمته > x، والجواب n ناقص الموضع."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet k=0;\nconst n=d[k++], q=d[k++];\nconst a=d.slice(k,k+n); k+=n;\nconst out=[];\nfor(let i=0;i<q;i++){\n  const x=d[k++];\n  let lo=0, hi=n;\n  while(lo<hi){ const mid=(lo+hi)>>1; if(a[mid]<=x) lo=mid+1; else hi=mid; }\n  out.push(n-lo);\n}\nconsole.log(out.join('\\n'));",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet k=0;\nconst n=d[k++], q=d[k++];\nconst a=d.slice(k,k+n); k+=n;\nconst out=[];\nfor(let i=0;i<q;i++){\n  const x=d[k++];\n  let c=0;\n  for(const v of a) if(v>x) c++;\n  out.push(c);\n}\nconsole.log(out.join('\\n'));"
+  }
+]

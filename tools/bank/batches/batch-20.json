@@ -1,0 +1,445 @@
+[
+  {
+    "slug": "trailing-zeros-factorial",
+    "code": "A",
+    "title": "أصفار نهاية المضروب",
+    "title_en": "Trailing Zeros of Factorial",
+    "topic": "Math",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك عدد صحيح n، والمطلوب تعرف كام صفر في آخر ناتج n! (مضروب n) من غير ما تحسب المضروب نفسه.\n\nالمضروب بيكبر بسرعة رهيبة، فحسابه في العدد الصحيح العادي مستحيل لأي n كبير. فكّر في مصدر الأصفار: كل صفر في النهاية جاي من ضرب 2 في 5، وعدد عوامل 2 في المضروب دايمًا أكتر من عدد عوامل 5، فالسؤال الحقيقي هو: كام مرة الرقم 5 بيدخل في تحليل n!.\n\nمثال: 10! = 3628800، وفي آخره صفرين، والسبب إن عوامل 5 جوه الأرقام من 1 لـ 10 هي 5 و10 بس.",
+    "input_format": "سطر واحد فيه العدد الصحيح n.",
+    "output_format": "اطبع عدد صحيح واحد: عدد الأصفار في نهاية n!.",
+    "constraints": [
+      "0 ≤ n ≤ 10^9",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "10\n",
+        "output": "2\n"
+      },
+      {
+        "input": "25\n",
+        "output": "6\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "10\n",
+        "is_sample": true
+      },
+      {
+        "input": "25\n",
+        "is_sample": true
+      },
+      {
+        "input": "0\n"
+      },
+      {
+        "input": "1\n"
+      },
+      {
+        "input": "125\n"
+      },
+      {
+        "input": "1000\n"
+      },
+      {
+        "input": "4\n"
+      },
+      {
+        "input": "3000\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "متحسبش المضروب. فكّر إيه اللي بيعمل الصفر في آخر أي رقم."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "الصفر بيحتاج 2×5، وعوامل 2 أكتر، فعدّ عوامل 5 بس."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "العدد = n/5 + n/25 + n/125 + … لحد ما المقام يكبر على n."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nlet c=0;\nfor(let p=5;p<=n;p*=5) c+=Math.floor(n/p);\nconsole.log(c);",
+    "brute": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nlet f=1n;\nfor(let i=2n;i<=BigInt(n);i++) f*=i;\nconst s=f.toString();\nlet c=0;\nfor(let i=s.length-1;i>=0 && s[i]==='0';i--) c++;\nconsole.log(c);"
+  },
+  {
+    "slug": "longest-balanced-prefix",
+    "code": "B",
+    "title": "أطول بادئة متوازنة",
+    "title_en": "Longest Balanced Prefix",
+    "topic": "Strings",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك نص مكوّن من أقواس بس: '(' و ')'. البادئة معناها أول k حرف من النص.\n\nالبادئة بتتسمّى متوازنة لو عدد الأقواس الفاتحة فيها يساوي عدد الأقواس القافلة، وفي نفس الوقت أي بادئة جواها عمرها ما كان فيها أقواس قافلة أكتر من الفاتحة.\n\nمثال: في النص \"(()))(\" البادئة \"(()))\" مش متوازنة لأن عدد القوافل أكتر، والبادئة \"()\" متوازنة، والبادئة \"(() )\" (أول 4 حروف) عدد الفاتحة فيها 2 والقافلة 2 ومفيش لحظة زادت القوافل، فهي متوازنة.\n\nالمطلوب: طول أطول بادئة متوازنة، ولو مفيش أي بادئة متوازنة اطبع 0.",
+    "input_format": "سطر واحد فيه النص، وطوله من 1 لـ 10^6 حرف، وكل حروفه أقواس.",
+    "output_format": "اطبع عدد صحيح واحد: طول أطول بادئة متوازنة، أو 0 لو مفيش.",
+    "constraints": [
+      "1 ≤ طول النص ≤ 10^6",
+      "الحروف: ( و ) بس",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "(()))(\n",
+        "output": "4\n"
+      },
+      {
+        "input": "()())\n",
+        "output": "4\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "(()))(\n",
+        "is_sample": true
+      },
+      {
+        "input": "()())\n",
+        "is_sample": true
+      },
+      {
+        "input": ")\n"
+      },
+      {
+        "input": "(\n"
+      },
+      {
+        "input": "()\n"
+      },
+      {
+        "input": "(())\n"
+      },
+      {
+        "input": "()()()\n"
+      },
+      {
+        "input": "((())))(\n"
+      },
+      {
+        "input": ")(\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "امشي على النص مرة واحدة وحافظ على عدّاد بسيط."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "لو العدّاد وصل لأقل من صفر، أي بادئة بعد كده مش هتكون متوازنة."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "عدّاد +1 للفتح و-1 للقفل. كل مرة العدّاد يرجع صفر سجّل الموضع، وأول مرة يبقى سالب اقف."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nlet bal=0, best=0;\nfor(let i=0;i<s.length;i++){\n  bal += s[i]==='(' ? 1 : -1;\n  if(bal<0) break;\n  if(bal===0) best=i+1;\n}\nconsole.log(best);",
+    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nlet best=0;\nfor(let len=2;len<=s.length;len+=2){\n  let bal=0, ok=true;\n  for(let i=0;i<len;i++){ bal += s[i]==='('?1:-1; if(bal<0){ ok=false; break; } }\n  if(ok && bal===0) best=len;\n}\nconsole.log(best);"
+  },
+  {
+    "slug": "min-coins-to-amount",
+    "code": "C",
+    "title": "أقل عدد عملات",
+    "title_en": "Minimum Coins to Amount",
+    "topic": "DP",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك أنواع عملات بقيم مختلفة، وكل نوع متاح بعدد غير محدود. عندك مبلغ هدف T، والمطلوب أقل عدد عملات تجمع بيه المبلغ بالظبط.\n\nلو المبلغ مش ممكن تكوينه بأي تركيبة، اطبع -1.\n\nالطريقة الساذجة (نجرب كل تركيبة) بتنفجر بسرعة، فالمطلوب حل بيبني الإجابة خطوة بخطوة لكل مبلغ من 0 لحد T.\n\nمثال: العملات [1, 3, 4] والمبلغ 6، الحل مش 4+1+1 (تلات عملات) بل 3+3 (عملتين).",
+    "input_format": "السطر الأول فيه n و T. السطر التاني فيه n عدد صحيح: قيم العملات.",
+    "output_format": "اطبع أقل عدد عملات، أو -1 لو المبلغ مستحيل.",
+    "constraints": [
+      "1 ≤ n ≤ 100",
+      "0 ≤ T ≤ 10000",
+      "1 ≤ قيمة العملة ≤ 10000",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "3 6\n1 3 4\n",
+        "output": "2\n"
+      },
+      {
+        "input": "2 7\n2 4\n",
+        "output": "-1\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "3 6\n1 3 4\n",
+        "is_sample": true
+      },
+      {
+        "input": "2 7\n2 4\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 0\n5\n"
+      },
+      {
+        "input": "1 9\n3\n"
+      },
+      {
+        "input": "4 11\n1 5 6 8\n"
+      },
+      {
+        "input": "3 100\n1 2 5\n"
+      },
+      {
+        "input": "2 3\n4 6\n"
+      },
+      {
+        "input": "5 23\n2 3 7 11 13\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "التجريب العشوائي للتركيبات هيفشل. فكّر في جدول صغير بتحسبه بالترتيب."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "خلي dp[x] أصغر عدد عملات للمبلغ x، وابدأ من dp[0]=0."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "dp[x] = 1 + min(dp[x - coin]) على كل عملة أصغر من أو تساوي x، واللي يفضل لا نهائي يبقى -1."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], T=d[1], coins=d.slice(2,2+n);\nconst INF=1e9;\nconst dp=new Array(T+1).fill(INF); dp[0]=0;\nfor(let x=1;x<=T;x++) for(const c of coins) if(c<=x && dp[x-c]+1<dp[x]) dp[x]=dp[x-c]+1;\nconsole.log(dp[T]>=INF?-1:dp[T]);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], T=d[1], coins=d.slice(2,2+n);\n// BFS على المبالغ: كل مستوى = عدد عملات زيادة\nlet frontier=[0], seen=new Set([0]), steps=0;\nwhile(frontier.length){\n  if(frontier.includes(T)){ console.log(steps); process.exit(0); }\n  const next=[];\n  for(const x of frontier) for(const c of coins){ const y=x+c; if(y<=T && !seen.has(y)){ seen.add(y); next.push(y); } }\n  frontier=next; steps++;\n}\nconsole.log(T===0?0:-1);"
+  },
+  {
+    "slug": "smallest-missing-positive",
+    "code": "D",
+    "title": "أصغر عدد موجب غايب",
+    "title_en": "Smallest Missing Positive",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح، فيها أرقام سالبة وصفر وأرقام مكررة. المطلوب أصغر عدد صحيح موجب مش موجود في المصفوفة.\n\nمثال: المصفوفة [3, 4, -1, 1] الأعداد الموجبة اللي فيها 1 و3 و4، فأصغر موجب غايب هو 2. والمصفوفة [1, 2, 3] الجواب 4.\n\nخد بالك: الجواب دايمًا بين 1 و n+1، وده اللي بيخلي فيه حل بمساحة إضافية ثابتة ووقت خطي لو استغليت المصفوفة نفسها كمكان للتأشير.",
+    "input_format": "السطر الأول فيه n. السطر التاني فيه n عدد صحيح.",
+    "output_format": "اطبع عدد صحيح واحد: أصغر عدد موجب مش موجود في المصفوفة.",
+    "constraints": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ ai ≤ 10^9",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "4\n3 4 -1 1\n",
+        "output": "2\n"
+      },
+      {
+        "input": "3\n1 2 3\n",
+        "output": "4\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "4\n3 4 -1 1\n",
+        "is_sample": true
+      },
+      {
+        "input": "3\n1 2 3\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n1\n"
+      },
+      {
+        "input": "1\n7\n"
+      },
+      {
+        "input": "5\n2 2 2 2 2\n"
+      },
+      {
+        "input": "6\n7 8 9 11 12 -3\n"
+      },
+      {
+        "input": "5\n5 4 3 2 1\n"
+      },
+      {
+        "input": "4\n0 -1 -2 -3\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "الجواب مستحيل يعدي n+1، فالأرقام الكبيرة مش مهمة."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "حاول تحط كل رقم x بين 1 وn في المكان x-1 جوه المصفوفة نفسها."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "بدّل الأرقام لمكانها الصح، وبعدها أول مكان فيه رقم غلط هو الجواب، ولو كله صح يبقى n+1."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nfor(let i=0;i<n;i++){\n  while(a[i]>0 && a[i]<=n && a[a[i]-1]!==a[i]){\n    const j=a[i]-1; const t=a[i]; a[i]=a[j]; a[j]=t;\n  }\n}\nlet ans=n+1;\nfor(let i=0;i<n;i++) if(a[i]!==i+1){ ans=i+1; break; }\nconsole.log(ans);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nconst set=new Set(a);\nlet x=1;\nwhile(set.has(x)) x++;\nconsole.log(x);"
+  },
+  {
+    "slug": "kth-smallest-sorted-matrix",
+    "code": "E",
+    "title": "العنصر رقم k في مصفوفة مرتبة",
+    "title_en": "Kth Smallest in a Sorted Matrix",
+    "topic": "Binary Search",
+    "difficulty": "Hard",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة مربعة n×n، كل صف فيها مرتب تصاعديًا، وكل عمود فيها مرتب تصاعديًا كمان. المطلوب العنصر رقم k لو رتبنا كل عناصر المصفوفة تصاعديًا (k بيبدأ من 1).\n\nحل بسيط: اجمع كل العناصر ورتبهم واختار رقم k، وده O(n² log n) وبيمشي مع n صغيرة، بس المطلوب هنا حل أسرع بيستغل إن الصفوف والأعمدة مرتبة.\n\nالفكرة: بدل ما تدور على العنصر، دوّر على قيمة. لو عرفت كام عنصر أصغر من أو يساوي قيمة معينة، تقدر تقرر تصغّر المدى أو تكبّره.\n\nمثال: المصفوفة [[1,5,9],[10,11,13],[12,13,15]] والعنصر رقم 8 هو 13.",
+    "input_format": "السطر الأول فيه n و k. بعدهم n سطر، كل سطر فيه n عدد صحيح مرتب تصاعديًا.",
+    "output_format": "اطبع العنصر رقم k.",
+    "constraints": [
+      "1 ≤ n ≤ 500",
+      "1 ≤ k ≤ n²",
+      "-10^9 ≤ قيمة العنصر ≤ 10^9",
+      "كل صف وكل عمود مرتب تصاعديًا",
+      "الزمن المتاح: 2 ثانية"
+    ],
+    "points": 300,
+    "samples": [
+      {
+        "input": "3 8\n1 5 9\n10 11 13\n12 13 15\n",
+        "output": "13\n"
+      },
+      {
+        "input": "1 1\n-7\n",
+        "output": "-7\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "3 8\n1 5 9\n10 11 13\n12 13 15\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 1\n-7\n",
+        "is_sample": true
+      },
+      {
+        "input": "2 1\n1 2\n3 4\n"
+      },
+      {
+        "input": "2 4\n1 2\n3 4\n"
+      },
+      {
+        "input": "3 5\n1 2 3\n4 5 6\n7 8 9\n"
+      },
+      {
+        "input": "4 7\n0 0 1 1\n0 1 1 2\n1 1 2 2\n1 2 2 3\n"
+      },
+      {
+        "input": "3 9\n-5 -4 -3\n-2 -1 0\n1 2 3\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "متجمّعش المصفوفة. استغل إن كل صف مرتب."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "دور على القيمة نفسها: في كل خطوة احسب كام عنصر ≤ منتصف المدى."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "binary search على المدى بين أصغر وأكبر قيمة، والعدّ لكل صف بـ upper bound، وأول قيمة عدّها ≥ k هي الجواب."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet k=0;\nconst n=d[k++], kk=d[k++];\nconst m=[];\nfor(let i=0;i<n;i++){ m.push(d.slice(k,k+n)); k+=n; }\nlet lo=m[0][0], hi=m[n-1][n-1];\nconst countLE=(v)=>{ let c=0; for(let i=0;i<n;i++){ let a=0,b=n; while(a<b){ const mid=(a+b)>>1; if(m[i][mid]<=v) a=mid+1; else b=mid; } c+=a; } return c; };\nwhile(lo<hi){ const mid=Math.floor((lo+hi)/2); if(countLE(mid)>=kk) hi=mid; else lo=mid+1; }\nconsole.log(lo);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet k=0;\nconst n=d[k++], kk=d[k++];\nconst all=d.slice(k,k+n*n).sort((a,b)=>a-b);\nconsole.log(all[kk-1]);"
+  },
+  {
+    "slug": "max-non-overlapping-intervals",
+    "code": "F",
+    "title": "أكبر عدد فترات غير متداخلة",
+    "title_en": "Maximum Non-Overlapping Intervals",
+    "topic": "Greedy",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك n فترة، كل فترة ليها وقت بداية ووقت نهاية. الفترتين بيتقاطعوا لو فيه لحظة مشتركة بينهم، ولو نهاية واحدة تساوي بداية التانية مش بيتقاطعوا.\n\nالمطلوب أكبر عدد فترات تقدر تختارهم بحيث مفيش أي اتنين فيهم بيتقاطعوا.\n\nمثال: الفترات [1,3] و[3,5] و[2,4]: تختار [1,3] و[3,5] فتبقى 2، ومتقدرش تاخد التلاتة لأن [2,4] بيتقاطع مع الاتنين.\n\nفكّر إيه أفضل ترتيب تفحص بيه الفترات عشان قرار واحد في كل خطوة يكفي.",
+    "input_format": "السطر الأول فيه n. بعدهم n سطر، كل سطر فيه بداية الفترة ونهايتها.",
+    "output_format": "اطبع أكبر عدد فترات غير متداخلة.",
+    "constraints": [
+      "1 ≤ n ≤ 200000",
+      "0 ≤ بداية ≤ نهاية ≤ 10^9",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "3\n1 3\n3 5\n2 4\n",
+        "output": "2\n"
+      },
+      {
+        "input": "4\n1 2\n2 3\n3 4\n4 5\n",
+        "output": "4\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "3\n1 3\n3 5\n2 4\n",
+        "is_sample": true
+      },
+      {
+        "input": "4\n1 2\n2 3\n3 4\n4 5\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n5 9\n"
+      },
+      {
+        "input": "3\n1 10\n2 3\n4 5\n"
+      },
+      {
+        "input": "5\n1 4\n2 3\n3 5\n6 7\n7 8\n"
+      },
+      {
+        "input": "4\n0 0\n0 0\n1 1\n1 1\n"
+      },
+      {
+        "input": "3\n2 2\n1 5\n2 2\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "الاختيار الأمثل دايمًا بيبدأ بفترة بتخلص بدري."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "رتّب الفترات بنهاية الفترة، وامشي عليهم بالترتيب."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "خد الفترة اللي نهايتها أصغر وبدايتها ≥ نهاية آخر فترة مختارة، وكرر."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst iv=[];\nfor(let i=0;i<n;i++) iv.push([d[1+2*i], d[2+2*i]]);\niv.sort((a,b)=>a[1]-b[1] || a[0]-b[0]);\nlet count=0, lastEnd=-Infinity;\nfor(const [s,e] of iv){ if(s>=lastEnd){ count++; lastEnd=e; } }\nconsole.log(count);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst iv=[];\nfor(let i=0;i<n;i++) iv.push([d[1+2*i], d[2+2*i]]);\niv.sort((a,b)=>a[0]-b[0] || a[1]-b[1]);\n// dp[i] = أقصى عدد لو بدأنا من الفترة i (بعد ترتيب البدايات)\nconst memo=new Array(n).fill(-1);\nconst go=(i)=>{\n  if(i>=n) return 0;\n  if(memo[i]>=0) return memo[i];\n  let best=go(i+1);\n  let j=i+1;\n  while(j<n && iv[j][0] < iv[i][1]) j++;\n  best=Math.max(best, 1+go(j));\n  memo[i]=best; return best;\n};\nconsole.log(go(0));"
+  }
+]

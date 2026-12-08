@@ -128,10 +128,13 @@ const VERDICT_KEYS = {
   runtime_error: 'Runtime Error',
   compilation_error: 'Compilation Error',
   pending: 'Pending',
-  internal_error: 'Internal Error',
+  internal_error: 'Judging unavailable',
 };
 
-export const verdictKey = (verdict) => VERDICT_KEYS[verdict] ?? 'Wrong Answer';
+export const UNKNOWN_VERDICT = 'Unknown';
+
+/** أي verdict مش معروف مايتقالش عليه "جواب غلط" — الطالب مش غلطان. */
+export const verdictKey = (verdict) => VERDICT_KEYS[verdict] ?? UNKNOWN_VERDICT;
 
 const LANGUAGE_LABELS = { cpp: 'C++17', python: 'Python 3', java: 'Java 17' };
 
@@ -250,12 +253,15 @@ export function problemFromApiDetail(p) {
       constraints: p.constraints?.length ? p.constraints : paragraphsOf(sections['القيود'] ?? ''),
       samples,
     },
+    // الـ API بيرجّع التلميحات المفتوحة بس (نصها)، مع العدد الكلي والخصم الحالي.
     hints: (p.hints ?? []).map((h) => ({
       level: h.level,
       title: h.title,
       text: h.text,
       penalty: h.penalty_pct ?? 0,
     })),
+    hintsTotal: p.hints_total ?? (p.hints ?? []).length,
+    hintPenaltyPct: p.hints_penalty_pct ?? 0,
   };
 }
 
@@ -265,7 +271,12 @@ function penaltyFromCost(cost) {
 }
 
 export function problemFromMockDetail(idOrSlug) {
-  const found = mockProblems.find((p) => p.id === idOrSlug || p.slug === idOrSlug) || mockProblems[0];
+  // مسألة مش موجودة = null (الصفحة بتوري حالة «مش موجودة»)، مش أول مسألة في
+  // البنك — الأول كان بيرجع mockProblems[0] فأي slug غلط بيفتح p1.
+  const key = typeof idOrSlug === 'string' ? idOrSlug.trim() : '';
+  if (!key) return null;
+  const found = mockProblems.find((p) => p.id === key || (p.slug && p.slug === key));
+  if (!found) return null;
   return {
     ...problemFromMock(found),
     timeLimitMs: 2000,
@@ -284,6 +295,8 @@ export function problemFromMockDetail(idOrSlug) {
       text: h.text,
       penalty: penaltyFromCost(h.cost),
     })),
+    hintsTotal: (found.statement.hints ?? []).length,
+    hintPenaltyPct: 0,
   };
 }
 
@@ -455,6 +468,7 @@ export function teamFromApi(data) {
       idleDays: idleDays ?? 0,
       status: m.status ?? 'active',
       trend: (m.daily ?? []).slice(-7),
+      timeline: m.timeline ?? [],
       mastery: m.mastery ?? {},
     };
   });
@@ -474,6 +488,14 @@ export function teamFromApi(data) {
     },
     members,
     topics,
+    topicStats: (data.topic_stats ?? []).map((tp) => ({
+      topic: tp.topic,
+      attempts: tp.attempts ?? 0,
+      accepted: tp.accepted ?? 0,
+      mastery: tp.mastery ?? 0,
+      membersAttempted: tp.members_attempted ?? 0,
+      membersUnder60: tp.members_under_60 ?? 0,
+    })),
     mastery: Object.fromEntries(members.map((m) => [m.id, topics.map((t) => m.mastery[t] ?? 0)])),
     alerts: alertsFrom(members, topics),
     weeklyActivity: data.weekly_activity?.length ? data.weekly_activity : mockWeekly,

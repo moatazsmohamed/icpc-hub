@@ -1,0 +1,881 @@
+[
+  {
+    "slug": "lower-bound-index",
+    "code": "A",
+    "title": "أول عنصر أكبر من أو يساوي",
+    "title_en": "Lower Bound",
+    "topic": "Binary Search",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة مرتبة تصاعديًا (مش بالضرورة كل عناصرها مختلفة) وعدد x. عايز تعرف أول مكان في المصفوفة فيه عنصر أكبر من أو يساوي x.\n\nاطبع رقم المكان (بيبدأ من 0)، ولو كل العناصر أصغر من x اطبع n.\n\nده البحث الثنائي على الإجابة: الشرط a[i] ≥ x رتيب، بمجرد ما يبقى صح بيفضل صح لكل اللي بعده.\n\nمثال: [1, 3, 5, 7, 9] و x = 5 → أول مكان فيه 5 هو 2.",
+    "input_format": "السطر الأول فيه n و x، والسطر التاني فيه n عدد صحيح مرتب تصاعديًا.",
+    "output_format": "اطبع رقم أول مكان يحقق الشرط، أو n لو مفيش.",
+    "constraints": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ ai, x ≤ 10^9",
+      "المصفوفة مرتبة تصاعديًا",
+      "الزمن المتاح: 2 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "5 5\n1 3 5 7 9\n",
+        "output": "2\n"
+      },
+      {
+        "input": "5 10\n1 3 5 7 9\n",
+        "output": "5\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "5 5\n1 3 5 7 9\n",
+        "is_sample": true
+      },
+      {
+        "input": "5 10\n1 3 5 7 9\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 1\n1\n"
+      },
+      {
+        "input": "3 1\n1 1 1\n"
+      },
+      {
+        "input": "5 4\n2 4 4 4 6\n"
+      },
+      {
+        "input": "5 6\n2 4 4 4 6\n"
+      },
+      {
+        "input": "4 -5\n-9 -7 -3 0\n"
+      },
+      {
+        "input": "6 0\n-3 -2 -1 1 2 3\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "المرور على المصفوفة بيديك الإجابة، بس n ممكن توصل 200 ألف — عايز بحث ثنائي."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "خد مجال [0, n]، وكل خطوة شوف العنصر في النص: لو أكبر من أو يساوي x، الإجابة في النص أو قبله؛ لو أصغر، الإجابة بعده."
+      },
+      {
+        "level": 20,
+        "title": "شبه الحل",
+        "text": "lo=0, hi=n؛ طول ما lo<hi: mid=floor((lo+hi)/2)؛ لو a[mid]>=x يبقى hi=mid وإلا lo=mid+1؛ واطبع lo."
+      }
+    ],
+    "solution": "const d=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number); const n=d[0], x=d[1]; const a=d.slice(2,2+n); let lo=0, hi=n; while(lo<hi){ const mid=(lo+hi)>>1; if(a[mid]>=x) hi=mid; else lo=mid+1; } console.log(lo);",
+    "brute": "const d=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number); const n=d[0], x=d[1]; const a=d.slice(2,2+n); let ans=n; for(let i=0;i<n;i++){ if(a[i]>=x){ ans=i; break; } } console.log(ans);"
+  },
+  {
+    "slug": "container-most-water",
+    "code": "B",
+    "title": "أكبر كمية ماء بين عمودين",
+    "title_en": "Container With Most Water",
+    "topic": "Greedy",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك صف من الأعمدة بارتفاعات معينة، وعايز تختار عمودين يحبسوا أكبر كمية ماء بينهم. كمية الماء = المسافة بين العمودين × ارتفاع أقصر عمود فيهم.\n\nمعاك ارتفاعات الأعمدة بالترتيب، اطبع أكبر كمية ماء ممكنة.\n\nمثال: الارتفاعات [1, 8, 6, 2, 5, 4, 8, 3, 7] أفضل اختيار هو العمود 8 (مكان 1) والعمود 7 (مكان 8): المسافة 7 × الارتفاع 7 = 49.",
+    "input_format": "السطر الأول فيه n، والسطر التاني فيه n ارتفاع.",
+    "output_format": "اطبع أكبر كمية ماء.",
+    "constraints": [
+      "2 ≤ n ≤ 200000",
+      "0 ≤ ارتفاع العمود ≤ 10^9",
+      "الزمن المتاح: 2 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "9\n1 8 6 2 5 4 8 3 7\n",
+        "output": "49\n"
+      },
+      {
+        "input": "2\n1 1\n",
+        "output": "1\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "9\n1 8 6 2 5 4 8 3 7\n",
+        "is_sample": true
+      },
+      {
+        "input": "2\n1 1\n",
+        "is_sample": true
+      },
+      {
+        "input": "2\n0 100\n"
+      },
+      {
+        "input": "3\n1 2 3\n"
+      },
+      {
+        "input": "5\n5 5 5 5 5\n"
+      },
+      {
+        "input": "4\n1 2 4 3\n"
+      },
+      {
+        "input": "6\n2 3 10 5 7 8\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "لو جربت كل الأزواج هتاخد n² خطوة، وده كتير على 200 ألف عمود."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "ابدأ من أوسع زوج (أول عمود وآخر عمود)، وبعدين حرّك المؤشر اللي على العمود الأقصر — لأنه هو اللي بيمنع الكمية تكبر."
+      },
+      {
+        "level": 20,
+        "title": "شبه الحل",
+        "text": "l=0, r=n-1؛ كل خطوة احسب (r-l)*min(h[l],h[r]) وحدّث الأقصى، وبعدين لو h[l]<h[r] زوّد l وإلا قلل r."
+      }
+    ],
+    "solution": "const d=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number); const n=d[0]; const h=d.slice(1,1+n); let l=0,r=n-1,best=0; while(l<r){ const area=(r-l)*Math.min(h[l],h[r]); if(area>best) best=area; if(h[l]<h[r]) l++; else r--; } console.log(best);",
+    "brute": "const d=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number); const n=d[0]; const h=d.slice(1,1+n); let best=0; for(let i=0;i<n;i++) for(let j=i+1;j<n;j++){ const area=(j-i)*Math.min(h[i],h[j]); if(area>best) best=area; } console.log(best);"
+  },
+  {
+    "slug": "kth-two-sorted-arrays",
+    "code": "C",
+    "title": "العنصر رقم k في مصفوفتين مرتبتين",
+    "title_en": "Kth Element of Two Sorted Arrays",
+    "topic": "Binary Search",
+    "difficulty": "Hard",
+    "statement_ar": "## المسألة\n\nعندك مصفوفتين مرتبتين تصاعديًا، وعايز العنصر رقم k في الترتيب لو دمجتهم. k بيبدأ من 1.\n\nالدمج الكامل بيكلف O(n + m) وده مقبول، بس المطلوب الحل بالبحث الثنائي: قسّم العناصر بين المصفوفتين بحيث الشمال فيه k عنصر وكل عناصر الشمال أصغر من أو تساوي كل عناصر اليمين.\n\nمثال: [1, 3] و [2] و k = 2 → الدمج [1, 2, 3] والعنصر الثاني هو 2.",
+    "input_format": "السطر الأول فيه n و m و k، والسطر التاني فيه n عنصر، والسطر التالت فيه m عنصر.",
+    "output_format": "اطبع العنصر رقم k.",
+    "constraints": [
+      "1 ≤ n, m ≤ 100000",
+      "1 ≤ k ≤ n + m",
+      "-10^9 ≤ العناصر ≤ 10^9",
+      "الزمن المتاح: 2 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "2 1 2\n1 3\n2\n",
+        "output": "2\n"
+      },
+      {
+        "input": "2 2 4\n1 2\n3 4\n",
+        "output": "4\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "2 1 2\n1 3\n2\n",
+        "is_sample": true
+      },
+      {
+        "input": "2 2 4\n1 2\n3 4\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 1 1\n5\n1\n"
+      },
+      {
+        "input": "1 1 2\n5\n1\n"
+      },
+      {
+        "input": "3 3 3\n1 5 9\n2 6 10\n"
+      },
+      {
+        "input": "4 4 5\n1 2 3 4\n5 6 7 8\n"
+      },
+      {
+        "input": "5 1 6\n-10 -5 0 5 10\n7\n"
+      },
+      {
+        "input": "3 3 1\n1 1 1\n0 0 0\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "الدمج بسيط ومضمون، بس خد بالك إن المقصود حل أسرع: O(log(min(n, m)))."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "خد i عنصر من المصفوفة الأولى و k-i من التانية، وجرب تظبط i بالبحث الثنائي بحيث الحد الأقصى في الشمال ≤ الحد الأدنى في اليمين."
+      },
+      {
+        "level": 20,
+        "title": "شبه الحل",
+        "text": "لو i عنصر من a و j = k - i من b، الشرط: a[i-1] ≤ b[j] و b[j-1] ≤ a[i]؛ الإجابة max(a[i-1], b[j-1])."
+      }
+    ],
+    "solution": "const L=require('fs').readFileSync(0,'utf8').trim().split('\\n'); const [n,m,k]=L[0].trim().split(/\\s+/).map(Number); const a=L[1].trim().split(/\\s+/).map(Number); const b=L[2].trim().split(/\\s+/).map(Number); const NEG=-Infinity, POS=Infinity; const at=(arr,i)=> i<0?NEG : i>=arr.length?POS : arr[i]; let lo=Math.max(0,k-m), hi=Math.min(k,n); while(lo<=hi){ const i=(lo+hi)>>1, j=k-i; if(at(a,i-1)>at(b,j)) hi=i-1; else if(at(b,j-1)>at(a,i)) lo=i+1; else { console.log(Math.max(at(a,i-1), at(b,j-1))); break; } }",
+    "brute": "const L=require('fs').readFileSync(0,'utf8').trim().split('\\n'); const [n,m,k]=L[0].trim().split(/\\s+/).map(Number); const a=L[1].trim().split(/\\s+/).map(Number); const b=L[2].trim().split(/\\s+/).map(Number); const all=[...a,...b].sort((x,y)=>x-y); console.log(all[k-1]);"
+  },
+  {
+    "slug": "longest-common-prefix",
+    "code": "D",
+    "title": "أطول بادئة مشتركة",
+    "title_en": "Longest Common Prefix",
+    "topic": "Strings",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك مجموعة كلمات لاتينية صغيرة، وعايز أطول بادئة مشتركة بين كل الكلمات.\n\nالبادئة هي أول حروف من الكلمة. لو مفيش بادئة مشتركة غير الفاضي، اطبع - بدل ما تطبع سطر فاضي عشان الإجابة تبان.\n\nمثال: [\"flower\", \"flow\", \"flight\"] → أطول بادئة مشتركة هي \"fl\".",
+    "input_format": "السطر الأول فيه عدد الكلمات n، وبعده n سطر كل واحد فيه كلمة.",
+    "output_format": "اطبع أطول بادئة مشتركة، أو - لو مفيش.",
+    "constraints": [
+      "1 ≤ n ≤ 1000",
+      "1 ≤ طول الكلمة ≤ 200",
+      "الحروف لاتينية صغيرة",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "3\nflower\nflow\nflight\n",
+        "output": "fl\n"
+      },
+      {
+        "input": "2\ncat\ndog\n",
+        "output": "-\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "3\nflower\nflow\nflight\n",
+        "is_sample": true
+      },
+      {
+        "input": "2\ncat\ndog\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\nsolo\n"
+      },
+      {
+        "input": "2\nabc\nabc\n"
+      },
+      {
+        "input": "2\nabc\nab\n"
+      },
+      {
+        "input": "3\naaa\naab\naac\n"
+      },
+      {
+        "input": "2\na\nab\n"
+      },
+      {
+        "input": "4\nprefix\npre\npreach\nprelude\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "البادئة المشتركة بين كل الكلمات هي كمان بادئة مشتركة بين أي كلمتين منهم — خد أول كلمة كمرجع."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "ابدأ بالكلمة الأولى كبادئة مرشحة، وقلّصها من الآخر لحد ما تبقى بادئة لكل الكلمات."
+      },
+      {
+        "level": 20,
+        "title": "شبه الحل",
+        "text": "prefix = w[0]؛ لكل كلمة: طول ما مش بتبدأ بـ prefix قلل طول prefix بواحد؛ ولو فضل فاضي اطبع -."
+      }
+    ],
+    "solution": "const L=require('fs').readFileSync(0,'utf8').trim().split('\\n'); const n=Number(L[0]); const w=L.slice(1,1+n).map(s=>s.trim()); let p=w[0]; for(const s of w){ while(!s.startsWith(p)) p=p.slice(0,-1); if(!p) break; } console.log(p.length?p:'-');",
+    "brute": "const L=require('fs').readFileSync(0,'utf8').trim().split('\\n'); const n=Number(L[0]); const w=L.slice(1,1+n).map(s=>s.trim()); const minLen=Math.min(...w.map(s=>s.length)); let len=0; for(let i=0;i<minLen;i++){ let ok=true; for(const s of w) if(s[i]!==w[0][i]) ok=false; if(!ok) break; len++; } console.log(len?w[0].slice(0,len):'-');"
+  },
+  {
+    "slug": "palindrome-check",
+    "code": "E",
+    "title": "هل الكلمة متشابهة من الاتجاهين؟",
+    "title_en": "Palindrome Check",
+    "topic": "Strings",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nالكلمة المتشابهة من الاتجاهين هي اللي بتتقرا زي ما هي من الشمال لليمين ومن اليمين للشمال، زي level و racecar.\n\nمعاك كلمة من حروف لاتينية صغيرة، اطبع YES لو متشابهة من الاتجاهين، و NO لو لأ.\n\nمثال: \"level\" → YES، و \"icpc\" → NO.",
+    "input_format": "سطر واحد فيه كلمة من حروف لاتينية صغيرة.",
+    "output_format": "اطبع YES أو NO.",
+    "constraints": [
+      "1 ≤ طول الكلمة ≤ 200000",
+      "الحروف لاتينية صغيرة",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "level\n",
+        "output": "YES\n"
+      },
+      {
+        "input": "icpc\n",
+        "output": "NO\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "level\n",
+        "is_sample": true
+      },
+      {
+        "input": "icpc\n",
+        "is_sample": true
+      },
+      {
+        "input": "a\n"
+      },
+      {
+        "input": "ab\n"
+      },
+      {
+        "input": "aa\n"
+      },
+      {
+        "input": "racecar\n"
+      },
+      {
+        "input": "abccba\n"
+      },
+      {
+        "input": "abcdba\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "تقدر تعكس الكلمة وتقارنها بنفسها، أو تقارن الحرف الأول بالأخير وتقرب من النص."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "مؤشرين: واحد من الأول وواحد من الآخر، وطول ما هما مش متقابلين قارن الحرفين — أي اختلاف يبقى NO."
+      },
+      {
+        "level": 20,
+        "title": "شبه الحل",
+        "text": "let i=0, j=s.length-1; while(i<j){ if(s[i]!==s[j]) { print NO; stop } i++; j--; } print YES."
+      }
+    ],
+    "solution": "const s=require('fs').readFileSync(0,'utf8').trim(); let ok=true; for(let i=0,j=s.length-1;i<j;i++,j--){ if(s[i]!==s[j]){ ok=false; break; } } console.log(ok?'YES':'NO');",
+    "brute": "const s=require('fs').readFileSync(0,'utf8').trim(); const r=s.split('').reverse().join(''); console.log(s===r?'YES':'NO');"
+  },
+  {
+    "slug": "subset-sum-exists",
+    "code": "F",
+    "title": "هل فيه مجموعة جزئية بالمجموع ده؟",
+    "title_en": "Subset Sum",
+    "topic": "DP",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة أعداد صحيحة موجبة وهدف t. عايز تعرف لو فيه مجموعة جزئية من العناصر مجموعها يساوي t بالظبط، وكل عنصر يتستخدم مرة واحدة بس.\n\nاطبع YES لو موجودة، و NO لو لأ. المجموعة الفاضية مجموعها 0، فلو t = 0 الإجابة YES.\n\nمثال: [1, 2, 3] والهدف 5 → العناصر 2 و 3 مجموعهم 5، فالإجابة YES.",
+    "input_format": "السطر الأول فيه n و t، والسطر التاني فيه n عدد صحيح موجب.",
+    "output_format": "اطبع YES أو NO.",
+    "constraints": [
+      "1 ≤ n ≤ 100",
+      "1 ≤ ai ≤ 1000",
+      "0 ≤ t ≤ 100000",
+      "الزمن المتاح: 2 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "3 5\n1 2 3\n",
+        "output": "YES\n"
+      },
+      {
+        "input": "2 7\n2 4\n",
+        "output": "NO\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "3 5\n1 2 3\n",
+        "is_sample": true
+      },
+      {
+        "input": "2 7\n2 4\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 0\n5\n"
+      },
+      {
+        "input": "1 5\n5\n"
+      },
+      {
+        "input": "3 100\n50 50 1\n"
+      },
+      {
+        "input": "4 10\n1 2 3 4\n"
+      },
+      {
+        "input": "5 15\n5 5 5 5 5\n"
+      },
+      {
+        "input": "6 3\n2 4 6 8 10 12\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "تجربة كل المجموعات الجزئية 2^n — كتير. فكر في المبالغ الممكنة بدل المجموعات."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "خلي reachable[x] يقول هل المبلغ x ممكن. ابدأ إن 0 ممكن، ولكل عنصر حدّث المبالغ من الآخر للأول."
+      },
+      {
+        "level": 20,
+        "title": "شبه الحل",
+        "text": "reachable[0]=true؛ لكل a: for x from t down to a: لو reachable[x-a] يبقى reachable[x]=true — واللف من الآخر مهم عشان العنصر ميتحسبش مرتين."
+      }
+    ],
+    "solution": "const d=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number); const n=d[0], t=d[1]; const a=d.slice(2,2+n); const ok=new Uint8Array(t+1); ok[0]=1; for(const v of a){ for(let x=t;x>=v;x--){ if(ok[x-v]) ok[x]=1; } } console.log(ok[t]?'YES':'NO');",
+    "brute": "const d=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number); const n=d[0], t=d[1]; const a=d.slice(2,2+n); let sums=new Set([0]); for(const v of a){ const next=new Set(sums); for(const s of sums){ if(s+v<=t) next.add(s+v); } sums=next; } console.log(sums.has(t)?'YES':'NO');"
+  },
+  {
+    "slug": "grid-paths-with-blocks",
+    "code": "G",
+    "title": "عدد الطرق في شبكة فيها حواجز",
+    "title_en": "Grid Paths With Blocks",
+    "topic": "DP",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك شبكة فيها خلايا فاضية ('.') وخلايا مسدودة ('#'). بتبدأ من الخلية اللي فوق شمال وعايز توصل للخلية اللي تحت يمين، وتتحرك يمين أو تحت بس.\n\nاطبع عدد الطرق المختلفة للوصول، مقسوم على 1,000,000,007. لو الخلية الأخيرة مسدودة اطبع 0.\n\nمثال: شبكة 2×2 كلها فاضية → فيه طريقين: يمين-تحت، أو تحت-يمين.",
+    "input_format": "السطر الأول فيه عدد الصفوف r وعدد الأعمدة c، وبعدهم r سطر كل واحد فيه c حرف.",
+    "output_format": "اطبع عدد الطرق مقسوم على 1,000,000,007.",
+    "constraints": [
+      "1 ≤ r, c ≤ 1000",
+      "الخلايا إما '.' أو '#'",
+      "الزمن المتاح: 2 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "2 2\n..\n..\n",
+        "output": "2\n"
+      },
+      {
+        "input": "2 2\n.#\n#.\n",
+        "output": "0\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "2 2\n..\n..\n",
+        "is_sample": true
+      },
+      {
+        "input": "2 2\n.#\n#.\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 1\n.\n"
+      },
+      {
+        "input": "1 5\n.....\n"
+      },
+      {
+        "input": "3 3\n...\n.#.\n...\n"
+      },
+      {
+        "input": "3 3\n...\n...\n...\n"
+      },
+      {
+        "input": "2 3\n.#.\n...\n"
+      },
+      {
+        "input": "4 4\n....\n.##.\n.##.\n....\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "عدد الطرق للوصول لخلية = مجموع الطرق اللي جاية من فوق ومن الشمال."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "اعمل جدول بنفس حجم الشبكة، ابدأ الخلية الأولى بـ 1، وكل خلية مسدودة تساوي 0، والباقي مجموع اللي فوق واللي شمال."
+      },
+      {
+        "level": 20,
+        "title": "شبه الحل",
+        "text": "dp[0][0]=1؛ لكل خلية: لو '#' يبقى 0، وإلا (فوق + شمال) mod 1e9+7 — وخد بالك من الحدود."
+      }
+    ],
+    "solution": "const L=require('fs').readFileSync(0,'utf8').trim().split('\\n'); const [r,c]=L[0].trim().split(/\\s+/).map(Number); const g=L.slice(1,1+r).map(s=>s.trim()); const M=1000000007; const dp=Array.from({length:r},()=>new Array(c).fill(0)); for(let i=0;i<r;i++){ for(let j=0;j<c;j++){ if(g[i][j]==='#'){ dp[i][j]=0; continue; } if(i===0&&j===0){ dp[i][j]=1; continue; } let v=0; if(i>0) v+=dp[i-1][j]; if(j>0) v+=dp[i][j-1]; dp[i][j]=v%M; } } console.log(dp[r-1][c-1]%M);",
+    "brute": "const L=require('fs').readFileSync(0,'utf8').trim().split('\\n'); const [r,c]=L[0].trim().split(/\\s+/).map(Number); const g=L.slice(1,1+r).map(s=>s.trim()); let count=0; function go(i,j){ if(i>=r||j>=c) return; if(g[i][j]==='#') return; if(i===r-1&&j===c-1){ count++; return; } go(i+1,j); go(i,j+1); } go(0,0); console.log(count);"
+  },
+  {
+    "slug": "cycle-in-directed-graph",
+    "code": "H",
+    "title": "هل فيه دورة في الرسم الموجه؟",
+    "title_en": "Cycle In Directed Graph",
+    "topic": "Graphs",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك رسم موجه فيه n عقدة و m حرف (edge)، والعقد مرقمة من 1 لـ n. عايز تعرف لو فيه دورة: مسار يبدأ من عقدة ويرجع لها بنفس اتجاه الحروف.\n\nاطبع YES لو فيه دورة، و NO لو الرسم بدون دورات (DAG).\n\nمثال: 3 عقد و 3 حروف 1→2، 2→3، 3→1 فيها دورة، فالإجابة YES.",
+    "input_format": "السطر الأول فيه n و m، وبعده m سطر كل واحد فيه u v معناها حرف من u لـ v.",
+    "output_format": "اطبع YES أو NO.",
+    "constraints": [
+      "1 ≤ n ≤ 200000",
+      "0 ≤ m ≤ 200000",
+      "1 ≤ u, v ≤ n",
+      "الزمن المتاح: 2 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "3 3\n1 2\n2 3\n3 1\n",
+        "output": "YES\n"
+      },
+      {
+        "input": "3 2\n1 2\n2 3\n",
+        "output": "NO\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "3 3\n1 2\n2 3\n3 1\n",
+        "is_sample": true
+      },
+      {
+        "input": "3 2\n1 2\n2 3\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 0\n"
+      },
+      {
+        "input": "2 2\n1 2\n2 1\n"
+      },
+      {
+        "input": "2 1\n1 2\n"
+      },
+      {
+        "input": "4 4\n1 2\n2 3\n3 4\n4 2\n"
+      },
+      {
+        "input": "4 3\n1 2\n1 3\n1 4\n"
+      },
+      {
+        "input": "5 5\n1 2\n2 3\n3 1\n4 5\n5 4\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "الدورة معناها إنك مش قادر ترتب العقد بحيث كل حرف يروح من الأقدم للأحدث."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "استخدم ترتيب طوبولوجي: احسب دخول كل عقدة، وابدأ بالعقد اللي مدخلها صفر، وشيل حروفها — لو فضل عقد مش متشالة يبقى فيه دورة."
+      },
+      {
+        "level": 20,
+        "title": "شبه الحل",
+        "text": "Kahn: طابور بالعقد اللي indeg=0، وكل مرة تشيل عقدة قلل indeg لجيرانها؛ لو عدد اللي اتشال أقل من n يبقى YES."
+      }
+    ],
+    "solution": "const d=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number); const n=d[0], m=d[1]; const adj=Array.from({length:n+1},()=>[]); const indeg=new Array(n+1).fill(0); for(let i=0;i<m;i++){ const u=d[2+2*i], v=d[3+2*i]; adj[u].push(v); indeg[v]++; } const q=[]; for(let i=1;i<=n;i++) if(indeg[i]===0) q.push(i); let seen=0; for(let h=0;h<q.length;h++){ const u=q[h]; seen++; for(const v of adj[u]){ if(--indeg[v]===0) q.push(v); } } console.log(seen===n?'NO':'YES');",
+    "brute": "const d=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number); const n=d[0], m=d[1]; const adj=Array.from({length:n+1},()=>[]); for(let i=0;i<m;i++) adj[d[2+2*i]].push(d[3+2*i]); const color=new Array(n+1).fill(0); let cyc=false; function dfs(u){ color[u]=1; for(const v of adj[u]){ if(color[v]===1) cyc=true; else if(color[v]===0) dfs(v); } color[u]=2; } for(let i=1;i<=n&&!cyc;i++) if(color[i]===0) dfs(i); console.log(cyc?'YES':'NO');"
+  },
+  {
+    "slug": "largest-prime-factor",
+    "code": "I",
+    "title": "أكبر عامل أولي",
+    "title_en": "Largest Prime Factor",
+    "topic": "Number Theory",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nمعاك عدد صحيح n أكبر من 1، وعايز أكبر عدد أولي بيقسمه.\n\nالطريقة: اقسم على 2 طول ما العدد زوجي، وبعدين جرّب الأعداد الفردية من 3 لحد جذر العدد — وأي عامل تلقاه اقسم عليه للآخر. آخر عامل كبير تفضل بيه هو أكبر عامل أولي.\n\nمثال: n = 13195 → عوامله الأولية 5 و 7 و 13 و 29، وأكبرها 29.",
+    "input_format": "سطر واحد فيه عدد صحيح n.",
+    "output_format": "اطبع أكبر عامل أولي.",
+    "constraints": [
+      "2 ≤ n ≤ 10^12",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "13195\n",
+        "output": "29\n"
+      },
+      {
+        "input": "97\n",
+        "output": "97\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "13195\n",
+        "is_sample": true
+      },
+      {
+        "input": "97\n",
+        "is_sample": true
+      },
+      {
+        "input": "2\n"
+      },
+      {
+        "input": "4\n"
+      },
+      {
+        "input": "1000000000000\n"
+      },
+      {
+        "input": "999999999989\n"
+      },
+      {
+        "input": "600851475143\n"
+      },
+      {
+        "input": "36\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "مش محتاج تجرب كل عدد لحد n — كفاية لحد جذر n، لأن أي عدد مركب له عامل ≤ جذره."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "اقسم على كل عامل تلقاه للآخر، وبعدين كمّل على العامل اللي بعده — العدد بيصغر بسرعة."
+      },
+      {
+        "level": 20,
+        "title": "شبه الحل",
+        "text": "let best=1؛ لكل d من 2 لـ sqrt(n): طول ما n%d===0 { best=d; n/=d; } وفي الآخر لو n>1 يبقى best=max(best,n)."
+      }
+    ],
+    "solution": "let n=Number(require('fs').readFileSync(0,'utf8').trim()); let best=1; while(n%2===0){ best=2; n/=2; } for(let d=3; d*d<=n; d+=2){ while(n%d===0){ best=d; n/=d; } } if(n>1) best=n; console.log(best);",
+    "brute": "const n0=Number(require('fs').readFileSync(0,'utf8').trim()); const isP=x=>{ if(x<2) return false; for(let d=2;d*d<=x;d++) if(x%d===0) return false; return true; }; let best=1; for(let d=2; d<=Math.sqrt(n0); d++){ if(n0%d===0){ if(isP(d)) best=Math.max(best,d); const other=n0/d; if(isP(other)) best=Math.max(best,other); } } if(isP(n0)) best=Math.max(best,n0); console.log(best);"
+  },
+  {
+    "slug": "single-number-xor",
+    "code": "J",
+    "title": "العدد اللي مكررش",
+    "title_en": "Single Number",
+    "topic": "Bitmask",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nفي قائمة أعداد، كل عدد بيظهر مرتين بالظبط ما عدا عدد واحد بيظهر مرة واحدة. عايز تلاقي العدد ده.\n\nالحل الذكي بيستخدم XOR: العدد XOR نفسه = 0، والعدد XOR 0 = نفسه. فلو عملت XOR لكل الأعداد، كل الأزواج بتلغي بعضها ويفضل العدد الفردي.\n\nمثال: [4, 1, 2, 1, 2] → 4.",
+    "input_format": "السطر الأول فيه n (عدد فردي)، والسطر التاني فيه n عدد صحيح.",
+    "output_format": "اطبع العدد اللي ظهر مرة واحدة.",
+    "constraints": [
+      "1 ≤ n ≤ 200001 و n فردي",
+      "-10^9 ≤ العناصر ≤ 10^9",
+      "كل عدد غير الفردي بيظهر مرتين بالظبط",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "5\n4 1 2 1 2\n",
+        "output": "4\n"
+      },
+      {
+        "input": "1\n7\n",
+        "output": "7\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "5\n4 1 2 1 2\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n7\n",
+        "is_sample": true
+      },
+      {
+        "input": "3\n0 0 5\n"
+      },
+      {
+        "input": "3\n-1 -1 9\n"
+      },
+      {
+        "input": "7\n1 1 2 2 3 3 100\n"
+      },
+      {
+        "input": "5\n-1000000000 -1000000000 1000000000 7 7\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "العدّ بـ Map بيحل المسألة، بس فيه حل بيستخدم ذاكرة ثابتة: XOR."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "x XOR x = 0 و x XOR 0 = x، فكل زوج متكرر بيلغي نفسه."
+      },
+      {
+        "level": 20,
+        "title": "شبه الحل",
+        "text": "let r=0; for(const v of a) r ^= v; واطبع r — خد بالك من الأعداد السالبة، XOR بيشتغل عليها في JS بـ 32 بت بس، فاستخدم BigInt لو الحدود أكبر."
+      }
+    ],
+    "solution": "const d=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(BigInt); const n=Number(d[0]); let r=0n; for(let i=1;i<=n;i++) r^=d[i]; console.log(r.toString());",
+    "brute": "const d=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/); const n=Number(d[0]); const count=new Map(); for(let i=1;i<=n;i++){ const v=d[i]; count.set(v,(count.get(v)??0)+1); } for(const [k,c] of count) if(c===1){ console.log(k); break; }"
+  },
+  {
+    "slug": "sliding-window-maximum",
+    "code": "K",
+    "title": "أكبر قيمة في كل نافذة",
+    "title_en": "Sliding Window Maximum",
+    "topic": "Data Structures",
+    "difficulty": "Hard",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة وعدد k، وعايز أكبر قيمة في كل نافذة متصلة طولها k. النوافذ بتتحرك خطوة واحدة، وعددها n − k + 1.\n\nاطبع أكبر قيمة لكل نافذة بالترتيب على سطر واحد.\n\nمثال: [1, 3, -1, -3, 5, 3, 6, 7] و k = 3 → النوافذ: [1,3,-1] → 3، [3,-1,-3] → 3، [-1,-3,5] → 5، [-3,5,3] → 5، [5,3,6] → 6، [3,6,7] → 7.",
+    "input_format": "السطر الأول فيه n و k، والسطر التاني فيه n عدد صحيح.",
+    "output_format": "اطبع أكبر قيمة في كل نافذة مفصولة بمسافة.",
+    "constraints": [
+      "1 ≤ k ≤ n ≤ 200000",
+      "-10^9 ≤ العناصر ≤ 10^9",
+      "الزمن المتاح: 2 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "8 3\n1 3 -1 -3 5 3 6 7\n",
+        "output": "3 3 5 5 6 7\n"
+      },
+      {
+        "input": "2 1\n4 2\n",
+        "output": "4 2\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "8 3\n1 3 -1 -3 5 3 6 7\n",
+        "is_sample": true
+      },
+      {
+        "input": "2 1\n4 2\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 1\n-5\n"
+      },
+      {
+        "input": "5 5\n1 2 3 4 5\n"
+      },
+      {
+        "input": "5 5\n5 4 3 2 1\n"
+      },
+      {
+        "input": "6 2\n-1 -2 -3 -4 -5 -6\n"
+      },
+      {
+        "input": "7 3\n9 8 7 6 5 4 3\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "لو حسبت أكبر قيمة لكل نافذة من الأول، التكلفة n×k — كتير على 200 ألف."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "استخدم طابور مزدوج (deque) بيحتفظ بأرقام الأماكن بقيم متناقصة: الأكبر دايمًا في الأول، واللي خرج من النافذة بيتشال."
+      },
+      {
+        "level": 20,
+        "title": "شبه الحل",
+        "text": "لكل i: شيل من الآخر كل اللي قيمته ≤ a[i]، ضيف i، شيل من الأول أي مكان < i-k+1، ولو i ≥ k-1 اطبع a[deque[0]]."
+      }
+    ],
+    "solution": "const d=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number); const n=d[0], k=d[1]; const a=d.slice(2,2+n); const dq=[]; const out=[]; for(let i=0;i<n;i++){ while(dq.length && a[dq[dq.length-1]]<=a[i]) dq.pop(); dq.push(i); while(dq[0] < i-k+1) dq.shift(); if(i>=k-1) out.push(a[dq[0]]); } console.log(out.join(' '));",
+    "brute": "const d=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number); const n=d[0], k=d[1]; const a=d.slice(2,2+n); const out=[]; for(let i=0;i+k<=n;i++){ let best=-Infinity; for(let j=i;j<i+k;j++) if(a[j]>best) best=a[j]; out.push(best); } console.log(out.join(' '));"
+  },
+  {
+    "slug": "power-mod",
+    "code": "L",
+    "title": "القوة مع باقي القسمة",
+    "title_en": "Power Mod",
+    "topic": "Math",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nمعاك ثلاثة أعداد a و b و m، وعايز (a^b) mod m بدون ما تحسب a^b كامل، لأن الرقم بيكبر بسرعة فظيعة (a^b ممكن يوصل لملايين الأرقام).\n\nاستخدم الأُس السريع: a^b = (a^(b/2))² لو b زوجي، و a × a^(b-1) لو b فردي. كل خطوة بتاخد باقي القسمة على m.\n\nمثال: 2^10 = 1024، و 1024 mod 1000 = 24.",
+    "input_format": "سطر واحد فيه a و b و m.",
+    "output_format": "اطبع (a^b) mod m.",
+    "constraints": [
+      "0 ≤ a ≤ 10^9",
+      "0 ≤ b ≤ 200000",
+      "1 ≤ m ≤ 10^9",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "2 10 1000\n",
+        "output": "24\n"
+      },
+      {
+        "input": "3 0 7\n",
+        "output": "1\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "2 10 1000\n",
+        "is_sample": true
+      },
+      {
+        "input": "3 0 7\n",
+        "is_sample": true
+      },
+      {
+        "input": "0 5 13\n"
+      },
+      {
+        "input": "5 1 7\n"
+      },
+      {
+        "input": "7 3 10\n"
+      },
+      {
+        "input": "123456789 200000 1000000007\n"
+      },
+      {
+        "input": "10 18 1000000000\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "الضرب المباشر b مرة بطيء جدًا مع b = 10^9، والأرقام هتفيض — لازم باقي القسمة في كل خطوة."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "افصل b لنصين: لو زوجي احسب (a^(b/2))² mod m، ولو فردي احسب a × a^(b-1) mod m."
+      },
+      {
+        "level": 20,
+        "title": "شبه الحل",
+        "text": "while(b>0){ if(b&1) res=res*a%m; a=a*a%m; b>>=1; } — وابدا res=1. في JS استخدم BigInt عشان m² أكبر من 2^53."
+      }
+    ],
+    "solution": "const [a0,b0,m0]=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(BigInt); let a=a0%m0, b=b0, m=m0, res=1n; while(b>0n){ if(b&1n) res=res*a%m; a=a*a%m; b>>=1n; } console.log(res.toString());",
+    "brute": "const [a0,b0,m0]=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(BigInt); let r=1n; for(let i=0n;i<b0;i++) r=(r*(a0%m0))%m0; console.log(r.toString());"
+  }
+]

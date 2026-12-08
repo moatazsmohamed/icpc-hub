@@ -1,0 +1,413 @@
+[
+  {
+    "slug": "lcm-of-three",
+    "code": "A",
+    "title": "المضاعف المشترك الأصغر لثلاثة أعداد",
+    "title_en": "LCM of Three Numbers",
+    "topic": "Number Theory",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك ثلاثة أعداد صحيحة موجبة. عايز المضاعف المشترك الأصغر (LCM) بتاعهم، يعني أصغر عدد موجب بيقبل القسمة على التلاتة.\n\nمثال: 4 و6 و8 → 24. و3 و5 و7 → 105. و2 و4 و8 → 8.\n\nالفكرة: lcm(a, b) = a × b / gcd(a, b)، وبعدين lcm(lcm(a, b), c).",
+    "input_format": "سطر واحد فيه ثلاثة أعداد.",
+    "output_format": "اطبع المضاعف المشترك الأصغر.",
+    "constraints": [
+      "1 ≤ كل عدد ≤ 10^4",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "4 6 8\n",
+        "output": "24\n"
+      },
+      {
+        "input": "3 5 7\n",
+        "output": "105\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "4 6 8\n",
+        "is_sample": true
+      },
+      {
+        "input": "3 5 7\n",
+        "is_sample": true
+      },
+      {
+        "input": "2 4 8\n"
+      },
+      {
+        "input": "1 1 1\n"
+      },
+      {
+        "input": "6 10 15\n"
+      },
+      {
+        "input": "7 11 13\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "ابدأ بحساب LCM لعددين، وبعدين ضيف التالت."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "lcm(x, y) = x*y / gcd(x, y)، فمحتاج دالة gcd."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "g = gcd(a,b)، ثم L = a/g*b، وبعدين L/gcd(L,c)*c."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst [a,b,c]=d;\nfunction gcd(x,y){ while(y){ const t=x%y; x=y; y=t; } return x; }\nfunction lcm(x,y){ return x/gcd(x,y)*y; }\nconsole.log(lcm(lcm(a,b),c));",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst [a,b,c]=d;\nconst limit=a*b*c;\nlet ans=limit;\nfor(let x=1;x<=limit;x++){\n  if(x%a===0 && x%b===0 && x%c===0){ ans=x; break; }\n}\nconsole.log(ans);"
+  },
+  {
+    "slug": "koko-eating-bananas",
+    "code": "B",
+    "title": "أقل سرعة لأكل الموز",
+    "title_en": "Minimum Eating Speed",
+    "topic": "Binary Search",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك n كومة موز، الكومة i فيها piles[i] موزة. عندك h ساعة. كل ساعة بتختار كومة وتاكل منها سرعة k موزة (لو الكومة أقل من k بتخلصها وتستنى باقي الساعة). عايز أقل سرعة k تخليك تخلص كل الموز في h ساعة أو أقل.\n\nمثال: [3, 6, 7, 11] وh = 8 → السرعة 4 كفاية (بتحتاج 1+2+2+3 = 8 ساعات). ومثال [30, 11, 23, 4, 20] وh = 5 → 30. ونفس الكوم مع h = 6 → 23.\n\nالفكرة: لو سرعة معينة كفاية، فكل سرعة أكبر منها كفاية كمان، فالبحث الثنائي على k شغال.",
+    "input_format": "السطر الأول فيه n وh. السطر التاني فيه n عدد.",
+    "output_format": "اطبع أقل سرعة.",
+    "constraints": [
+      "1 ≤ n ≤ 10000",
+      "n ≤ h ≤ 10^9",
+      "1 ≤ piles[i] ≤ 10^9",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "4 8\n3 6 7 11\n",
+        "output": "4\n"
+      },
+      {
+        "input": "5 5\n30 11 23 4 20\n",
+        "output": "30\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "4 8\n3 6 7 11\n",
+        "is_sample": true
+      },
+      {
+        "input": "5 5\n30 11 23 4 20\n",
+        "is_sample": true
+      },
+      {
+        "input": "5 6\n30 11 23 4 20\n"
+      },
+      {
+        "input": "1 1\n7\n"
+      },
+      {
+        "input": "3 3\n1 1 1\n"
+      },
+      {
+        "input": "2 4\n10 10\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "السرعة الكبيرة دايمًا كفاية، والسرعة الصغيرة لأ، ففيه رتابة."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "بحث ثنائي على k بين 1 وأكبر كومة."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "لكل k احسب مجموع ceil(pile/k) وقارنه بـ h، وحرّك البحث."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], h=d[1];\nconst piles=d.slice(2,2+n);\nlet lo=1, hi=Math.max(...piles), ans=hi;\nconst can=(k)=>{\n  let hours=0;\n  for(const p of piles){ hours+=Math.ceil(p/k); if(hours>h) return false; }\n  return hours<=h;\n};\nwhile(lo<=hi){\n  const mid=Math.floor((lo+hi)/2);\n  if(can(mid)){ ans=mid; hi=mid-1; } else lo=mid+1;\n}\nconsole.log(ans);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], h=d[1];\nconst piles=d.slice(2,2+n);\nconst mx=Math.max(...piles);\nlet ans=mx;\nfor(let k=1;k<=mx;k++){\n  let hours=0;\n  for(const p of piles) hours+=Math.ceil(p/k);\n  if(hours<=h){ ans=k; break; }\n}\nconsole.log(ans);"
+  },
+  {
+    "slug": "number-of-provinces",
+    "code": "C",
+    "title": "عدد المقاطعات المتصلة",
+    "title_en": "Number of Provinces",
+    "topic": "Graphs",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك n مدينة، وعندك مصفوفة n×n بتقول لو مدينة i متصلة بمدينة j (1 متصلة، 0 مش متصلة). الاتصال بينتقل: لو i متصلة بـ j وj متصلة بـ k يبقى i وk في نفس المجموعة. المقاطعة هي مجموعة مدن كلها متصلة ببعض. عايز عدد المقاطعات.\n\nمثال: [[1,1,0],[1,1,0],[0,0,1]] → 2 مقاطعة (الأولى فيها 1 و2، والتانية فيها 3). ومثال [[1,0,0],[0,1,0],[0,0,1]] → 3.\n\nالفكرة: ده عدّ مكونات متصلة، وتقدر تحله بـ DFS أو union-find.",
+    "input_format": "السطر الأول فيه n. بعدها n سطر، كل سطر فيه n رقم (0 أو 1).",
+    "output_format": "اطبع عدد المقاطعات.",
+    "constraints": [
+      "1 ≤ n ≤ 200",
+      "المصفوفة متماثلة والقطر كله 1",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "3\n1 1 0\n1 1 0\n0 0 1\n",
+        "output": "2\n"
+      },
+      {
+        "input": "3\n1 0 0\n0 1 0\n0 0 1\n",
+        "output": "3\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "3\n1 1 0\n1 1 0\n0 0 1\n",
+        "is_sample": true
+      },
+      {
+        "input": "3\n1 0 0\n0 1 0\n0 0 1\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n1\n"
+      },
+      {
+        "input": "2\n1 1\n1 1\n"
+      },
+      {
+        "input": "4\n1 1 0 0\n1 1 0 0\n0 0 1 1\n0 0 1 1\n"
+      },
+      {
+        "input": "4\n1 0 1 0\n0 1 0 0\n1 0 1 0\n0 0 0 1\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "كل مجموعة مدن متصلة ببعض هي مكون واحد."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "امشي على المدن، وأول مدينة مش متزارة اعمل منها DFS."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "عدّ مرات بدء DFS، وده عدد المكونات."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst n=d[p++];\nconst g=[];\nfor(let i=0;i<n;i++){ g.push(d.slice(p,p+n)); p+=n; }\nconst seen=new Array(n).fill(false);\nlet count=0;\nfor(let i=0;i<n;i++){\n  if(seen[i]) continue;\n  count++;\n  const st=[i];\n  seen[i]=true;\n  while(st.length){\n    const u=st.pop();\n    for(let v=0;v<n;v++) if(g[u][v]===1 && !seen[v]){ seen[v]=true; st.push(v); }\n  }\n}\nconsole.log(count);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst n=d[p++];\nconst g=[];\nfor(let i=0;i<n;i++){ g.push(d.slice(p,p+n)); p+=n; }\nconst reach=g.map(row=>row.slice());\nfor(let k=0;k<n;k++) for(let i=0;i<n;i++) for(let j=0;j<n;j++){\n  if(reach[i][k]===1 && reach[k][j]===1) reach[i][j]=1;\n}\nconst groups=new Set();\nfor(let i=0;i<n;i++){\n  let key='';\n  for(let j=0;j<n;j++) key+=reach[i][j];\n  groups.add(key);\n}\nconsole.log(groups.size);"
+  },
+  {
+    "slug": "find-k-pairs-smallest-sums",
+    "code": "D",
+    "title": "أصغر k زوج مجموعهم أقل",
+    "title_en": "K Pairs With Smallest Sums",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك مصفوفتين مرتبتين تصاعديًا. الزوج بيتكوّن من عنصر من الأولى وعنصر من التانية. عايز k زوج بأصغر مجموع، مرتبين من الأصغر للأكبر، ولو في تعادل في المجموع الأصغر في العنصر الأول بييجي الأول.\n\nمثال: المصفوفة الأولى [1, 7, 11] والتانية [2, 4, 6] وk = 3 → الأزواج (1,2) و(1,4) و(1,6). ولو k = 4 → نضيف (7,2).\n\nالفكرة: مش محتاج تجرب كل الأزواج، لأن المصفوفتين مرتبتين، فتقدر تستخدم طابور أولوية على الأزواج الواعدة.",
+    "input_format": "السطر الأول فيه طول المصفوفة الأولى وطول التانية وk. السطر التاني فيه عناصر الأولى. السطر التالت فيه عناصر التانية.",
+    "output_format": "اطبع k سطر، كل سطر فيه عنصرين الزوج مفصولين بمسافة.",
+    "constraints": [
+      "1 ≤ طول كل مصفوفة ≤ 1000",
+      "1 ≤ k ≤ 1000",
+      "المصفوفتين مرتبتين تصاعديًا",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "3 3 3\n1 7 11\n2 4 6\n",
+        "output": "1 2\n1 4\n1 6\n"
+      },
+      {
+        "input": "3 3 4\n1 7 11\n2 4 6\n",
+        "output": "1 2\n1 4\n1 6\n7 2\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "3 3 3\n1 7 11\n2 4 6\n",
+        "is_sample": true
+      },
+      {
+        "input": "3 3 4\n1 7 11\n2 4 6\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 1 1\n1\n2\n"
+      },
+      {
+        "input": "2 2 2\n1 2\n3 4\n"
+      },
+      {
+        "input": "2 3 3\n1 3\n2 4 6\n"
+      },
+      {
+        "input": "3 2 2\n5 6 7\n1 2\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "أصغر زوج دايمًا بيبدأ من أول عنصر في كل مصفوفة."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "استخدم طابور أولوية فيه (المجموع، i، j) وابدأ من (0,0)."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "اسحب الأصغر من الطابور وضيف (i+1,j) و(i,j+1) مع منع التكرار، وكرر k مرة."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst [na,nb,k]=lines[0].trim().split(/\\s+/).map(Number);\nconst a=lines[1].trim().split(/\\s+/).map(Number);\nconst b=lines[2].trim().split(/\\s+/).map(Number);\nconst heap=[[a[0]+b[0],0,0]];\nconst push=(item)=>{\n  heap.push(item);\n  let i=heap.length-1;\n  while(i>0){\n    const par=Math.floor((i-1)/2);\n    if(heap[par][0]>heap[i][0] || (heap[par][0]===heap[i][0] && (heap[par][1]>heap[i][1] || (heap[par][1]===heap[i][1] && heap[par][2]>heap[i][2])))){\n      const t=heap[par]; heap[par]=heap[i]; heap[i]=t; i=par;\n    } else break;\n  }\n};\nconst pop=()=>{\n  const top=heap[0];\n  const last=heap.pop();\n  if(heap.length){\n    heap[0]=last;\n    let i=0;\n    for(;;){\n      const l=2*i+1, r=2*i+2;\n      let best=i;\n      const less=(x,y)=>heap[x][0]<heap[y][0] || (heap[x][0]===heap[y][0] && (heap[x][1]<heap[y][1] || (heap[x][1]===heap[y][1] && heap[x][2]<heap[y][2])));\n      if(l<heap.length && less(l,best)) best=l;\n      if(r<heap.length && less(r,best)) best=r;\n      if(best===i) break;\n      const t=heap[best]; heap[best]=heap[i]; heap[i]=t; i=best;\n    }\n  }\n  return top;\n};\nconst seen=new Set(['0,0']);\nconst out=[];\nfor(let t=0;t<k && heap.length;t++){\n  const [s,i,j]=pop();\n  out.push(a[i]+' '+b[j]);\n  if(i+1<na && !seen.has((i+1)+','+j)){ seen.add((i+1)+','+j); push([a[i+1]+b[j],i+1,j]); }\n  if(j+1<nb && !seen.has(i+','+(j+1))){ seen.add(i+','+(j+1)); push([a[i]+b[j+1],i,j+1]); }\n}\nconsole.log(out.join('\\n'));",
+    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst [na,nb,k]=lines[0].trim().split(/\\s+/).map(Number);\nconst a=lines[1].trim().split(/\\s+/).map(Number);\nconst b=lines[2].trim().split(/\\s+/).map(Number);\nconst all=[];\nfor(let i=0;i<na;i++) for(let j=0;j<nb;j++) all.push([a[i]+b[j],a[i],b[j],i,j]);\nall.sort((x,y)=> x[0]-y[0] || x[1]-y[1] || x[3]-y[3] || x[4]-y[4]);\nconsole.log(all.slice(0,k).map(p=>p[1]+' '+p[2]).join('\\n'));"
+  },
+  {
+    "slug": "cherry-pickup-max",
+    "code": "E",
+    "title": "أكبر عدد كرز في رحلة الذهاب والعودة",
+    "title_en": "Cherry Pickup",
+    "topic": "DP",
+    "difficulty": "Hard",
+    "statement_ar": "## المسألة\n\nعندك شبكة r صف وc عمود، كل خلية فيها:\n- 0 خلية فاضية\n- 1 فيها حبة كرز\n- -1 فيها شوكة (ممنوع تعدي منها)\n\nعايز تمشي من (0,0) لـ (r-1,c-1) بحركة يمين أو تحت بس، وبعدين ترجع من (r-1,c-1) لـ (0,0) بحركة شمال أو فوق. الكرز اللي بتاخده في الرحلة الأولى بيتشال، فمش بتاخده تاني في الرجوع. عايز أكبر عدد كرز تجمعه في الاتجاهين، ولو مفيش طريق اطبع 0.\n\nمثال: [[0,1,-1],[1,0,-1],[1,1,1]] → 5. ومثال [[1,1,-1],[1,-1,1],[-1,1,1]] → 0.\n\nالفكرة: الرحلة ذهاب وعودة = مسارين بيمشوا في نفس الوقت من (0,0)، وبتاخد الكرز مرة واحدة لو المسارين على نفس الخلية.",
+    "input_format": "السطر الأول فيه r وc. بعدها r سطر، كل سطر فيه c رقم.",
+    "output_format": "اطبع أكبر عدد كرز أو 0.",
+    "constraints": [
+      "1 ≤ r, c ≤ 4",
+      "كل خلية 0 أو 1 أو -1",
+      "البداية والنهاية لازم يكونوا فاضيين",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 400,
+    "samples": [
+      {
+        "input": "3 3\n0 1 -1\n1 0 -1\n1 1 1\n",
+        "output": "5\n"
+      },
+      {
+        "input": "3 3\n1 1 -1\n1 -1 1\n-1 1 1\n",
+        "output": "0\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "3 3\n0 1 -1\n1 0 -1\n1 1 1\n",
+        "is_sample": true
+      },
+      {
+        "input": "3 3\n1 1 -1\n1 -1 1\n-1 1 1\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 1\n0\n"
+      },
+      {
+        "input": "2 2\n0 1\n1 0\n"
+      },
+      {
+        "input": "2 2\n0 -1\n-1 0\n"
+      },
+      {
+        "input": "3 2\n0 1\n1 1\n1 0\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "فكر في المسارين كإنهم بيمشوا مع بعض في نفس الوقت."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "الحالة: الخطوة s وموقع المسار الأول والثاني في نفس الخطوة."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "dp[s][i1][i2]، والكرز بيتحسب مرة واحدة لو i1 == i2، مع تجاهل الشوك."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst r=d[p++], c=d[p++];\nconst g=[];\nfor(let i=0;i<r;i++){ g.push(d.slice(p,p+c)); p+=c; }\nif(g[0][0]===-1 || g[r-1][c-1]===-1){ console.log(0); process.exit(0); }\nconst NEG=-Infinity;\nlet dp=Array.from({length:r},()=>new Array(r).fill(NEG));\ndp[0][0]=g[0][0];\nfor(let s=1;s<=r+c-2;s++){\n  const nd=Array.from({length:r},()=>new Array(r).fill(NEG));\n  for(let i1=0;i1<r;i1++){\n    const j1=s-i1;\n    if(j1<0||j1>=c) continue;\n    if(g[i1][j1]===-1) continue;\n    for(let i2=0;i2<r;i2++){\n      const j2=s-i2;\n      if(j2<0||j2>=c) continue;\n      if(g[i2][j2]===-1) continue;\n      let best=NEG;\n      for(const d1 of [0,1]) for(const d2 of [0,1]){\n        const pi1=i1-d1, pi2=i2-d2;\n        if(pi1<0||pi2<0) continue;\n        const pj1=s-1-pi1, pj2=s-1-pi2;\n        if(pj1<0||pj1>=c||pj2<0||pj2>=c) continue;\n        const v=dp[pi1][pi2];\n        if(v>best) best=v;\n      }\n      if(best===NEG) continue;\n      const add=(i1===i2&&j1===j2)? g[i1][j1] : g[i1][j1]+g[i2][j2];\n      nd[i1][i2]=Math.max(nd[i1][i2], best+add);\n    }\n  }\n  dp=nd;\n}\nconst ans=dp[r-1][r-1];\nconsole.log(ans===NEG?0:ans);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst r=d[p++], c=d[p++];\nconst g=[];\nfor(let i=0;i<r;i++){ g.push(d.slice(p,p+c)); p+=c; }\nconst paths=[];\nconst walk=(i,j,acc)=>{\n  if(i>=r||j>=c||g[i][j]===-1) return;\n  const cur=acc.concat(i*c+j);\n  if(i===r-1&&j===c-1){ paths.push(cur); return; }\n  walk(i+1,j,cur);\n  walk(i,j+1,cur);\n};\nwalk(0,0,[]);\nlet best=0;\nfor(const a of paths){\n  for(const b of paths){\n    const set=new Set(a.concat(b));\n    let sum=0;\n    for(const cell of set) sum+=g[Math.floor(cell/c)][cell%c];\n    if(sum>best) best=sum;\n  }\n}\nconsole.log(best);"
+  },
+  {
+    "slug": "stock-buy-sell-k-transactions",
+    "code": "F",
+    "title": "أعلى ربح بـ k صفقة",
+    "title_en": "Best Time to Buy and Sell Stock with K Transactions",
+    "topic": "DP",
+    "difficulty": "Hard",
+    "statement_ar": "## المسألة\n\nعندك أسعار سهم لكل يوم، وعدد أقصى للصفقات k. الصفقة الواحدة: تشتري في يوم وتبيع في يوم بعده أو أي يوم بعده. ممنوع تكون في صفقتين في نفس الوقت (لازم تبيع قبل ما تشتري تاني). عايز أعلى ربح كلي بعدد صفقات لا يزيد عن k.\n\nمثال: [2, 4, 1] وk = 2 → اشتري بـ2 وبيع بـ4 → ربح 2. ومثال [3, 2, 6, 5, 0, 3] وk = 2 → اشتري بـ2 وبيع بـ6 (ربح 4)، واشتري بـ0 وبيع بـ3 (ربح 3) → 7.\n\nالفكرة: dp[t][i] لأعلى ربح بعد t صفقة لحد اليوم i، وبتفرّق بين حالة ماسك سهم وحالة مش ماسك.",
+    "input_format": "السطر الأول فيه n وk. السطر التاني فيه n سعر.",
+    "output_format": "اطبع أعلى ربح.",
+    "constraints": [
+      "1 ≤ n ≤ 10",
+      "1 ≤ k ≤ 5",
+      "0 ≤ السعر ≤ 1000",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 400,
+    "samples": [
+      {
+        "input": "3 2\n2 4 1\n",
+        "output": "2\n"
+      },
+      {
+        "input": "6 2\n3 2 6 5 0 3\n",
+        "output": "7\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "3 2\n2 4 1\n",
+        "is_sample": true
+      },
+      {
+        "input": "6 2\n3 2 6 5 0 3\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 1\n5\n"
+      },
+      {
+        "input": "2 1\n1 2\n"
+      },
+      {
+        "input": "4 1\n7 1 5 3\n"
+      },
+      {
+        "input": "5 2\n1 2 3 4 5\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "عدد الصفقات محدود، فحالتك لازم تعرف استخدمت كام صفقة."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "خلي dpBuy[t][i] وdpSell[t][i] لكل عدد صفقات وكل يوم."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "dpBuy = max(dpBuy السابق، dpSell[t-1][i-1] - price)، وdpSell = max(السابق، dpBuy + price)."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1];\nconst pr=d.slice(2,2+n);\nconst NEG=-Infinity;\nconst buy=Array.from({length:k+1},()=>new Array(n).fill(NEG));\nconst sell=Array.from({length:k+1},()=>new Array(n).fill(0));\nfor(let t=1;t<=k;t++){\n  for(let i=0;i<n;i++){\n    const prevSell = i>0 ? sell[t-1][i-1] : 0;\n    const prevBuy = i>0 ? buy[t][i-1] : NEG;\n    buy[t][i] = Math.max(prevBuy, prevSell - pr[i]);\n    const prevSellSame = i>0 ? sell[t][i-1] : 0;\n    sell[t][i] = Math.max(prevSellSame, buy[t][i] + pr[i]);\n  }\n}\nconsole.log(sell[k][n-1]);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1];\nconst pr=d.slice(2,2+n);\nconst memo=new Map();\nconst go=(day, holding, bought, used)=>{\n  if(day>=n) return 0;\n  const key=day+','+holding+','+bought+','+used;\n  if(memo.has(key)) return memo.get(key);\n  let best=go(day+1, holding, bought, used);\n  if(holding){\n    const v=(pr[day]-bought)+go(day+1,false,0,used);\n    if(v>best) best=v;\n  } else if(used<k){\n    const v=go(day+1,true,pr[day],used+1);\n    if(v>best) best=v;\n  }\n  memo.set(key,best);\n  return best;\n};\nconsole.log(go(0,false,0,0));"
+  }
+]

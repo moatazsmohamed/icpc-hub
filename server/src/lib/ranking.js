@@ -57,3 +57,126 @@ export function teamLeaderboard({ submissions = [], members = [], teams = [], te
     solved: index >= 0 ? rows[index].solved : 0,
   };
 }
+
+/* ============================ الترتيب العام ============================ */
+
+/**
+ * الترتيب العام (public) — أي حد يقدر يشوفه من غير تسجيل دخول.
+ *
+ * المقياس: مجموع نقاط المسائل المختلفة اللي ليها تسليم مقبول. النقاط دي
+ * بتفرّق بين مسألة سهلة ومسألة صعبة، فحل 20 مسألة سهلة مش زي حل 20 مسألة
+ * صعبة. كل مسألة بتتحسب مرة واحدة بس مهما اتحلت كام مرة.
+ *
+ * التعادل بيتحل بالترتيب ده عشان الجدول يبقى ثابت ومفهوم:
+ *   عدد مسائل Hard، بعدين Medium، بعدين عدد المسائل، وبعدين الـ handle أبجديًا.
+ */
+export const BOARD_PERIODS = ['all', 'week'];
+const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
+
+/** نقاط المسألة: بنستخدم عمود points، ولو مش موجود نرجع لتقدير حسب الصعوبة. */
+export function problemPoints(problem) {
+  const points = Number(problem?.points);
+  if (Number.isFinite(points) && points > 0) return points;
+  const fallback = { Easy: 100, Medium: 200, Hard: 400 };
+  return fallback[problem?.difficulty] ?? 100;
+}
+
+/**
+ * صفوف الترتيب قبل ترقيمها. بيرجع لكل مستخدم: النقاط، عدد المسائل، وتوزيعها
+ * على الصعوبات، وآخر وقت حل. الترتيب هنا نهائي (comparator واحد).
+ */
+export function publicBoardRows({ accepted = [], problems = [], users = [], period = 'all', now = Date.now() } = {}) {
+  const problemsById = new Map(problems.map((p) => [p.id, p]));
+  const usersById = new Map(users.map((u) => [u.id, u]));
+  const cutoff = period === 'week' ? now - WEEK_MS : null;
+
+  const solvedByUser = new Map();
+  for (const row of accepted) {
+    if (row.verdict && row.verdict !== 'accepted') continue;
+    const when = row.judged_at ? Date.parse(row.judged_at) : NaN;
+    if (cutoff !== null && !(Number.isFinite(when) && when >= cutoff)) continue;
+    const problem = problemsById.get(row.problem_id);
+    if (!problem) continue;
+
+    const entry = solvedByUser.get(row.user_id) ?? { problems: new Map(), last: 0 };
+    if (!entry.problems.has(row.problem_id)) entry.problems.set(row.problem_id, problem);
+    if (Number.isFinite(when) && when > entry.last) entry.last = when;
+    solvedByUser.set(row.user_id, entry);
+  }
+
+  const rows = [];
+  for (const [userId, entry] of solvedByUser) {
+    const user = usersById.get(userId);
+    // مفيش بروفايل عام = مفيش صف في الجدول (مش بنعرض معرّفات مجهولة).
+    if (!user) continue;
+    let score = 0;
+    const byDifficulty = { Easy: 0, Medium: 0, Hard: 0 };
+    for (const problem of entry.problems.values()) {
+      score += problemPoints(problem);
+      const difficulty = problem.difficulty;
+      if (difficulty in byDifficulty) byDifficulty[difficulty] += 1;
+    }
+    rows.push({
+      user_id: userId,
+      handle: user.handle || null,
+      name: user.name || user.handle || 'طالب',
+      solved: entry.problems.size,
+      score,
+      easy: byDifficulty.Easy,
+      medium: byDifficulty.Medium,
+      hard: byDifficulty.Hard,
+      last_accepted_at: entry.last ? new Date(entry.last).toISOString() : null,
+    });
+  }
+
+  rows.sort(
+    (a, b) =>
+      b.score - a.score ||
+      b.hard - a.hard ||
+      b.medium - a.medium ||
+      b.solved - a.solved ||
+      String(a.handle || a.user_id).localeCompare(String(b.handle || b.user_id)),
+  );
+  return rows;
+}
+
+/** ترقيم الصفوف: التعادل التام بياخد نفس المركز، واللي بعده بياخد مركزه الحقيقي. */
+export function rankRows(rows) {
+  let previous = null;
+  return rows.map((row, index) => {
+    const same =
+      previous &&
+      previous.score === row.score &&
+      previous.hard === row.hard &&
+      previous.medium === row.medium &&
+      previous.solved === row.solved;
+    const rank = same ? previous.rank : index + 1;
+    const ranked = { ...row, rank };
+    previous = ranked;
+    return ranked;
+  });
+}
+
+/** ملخص بروفايل عام: نفس أرقام الجدول + المركز + آخر التسليمات المقبولة. */
+export function profileSummary({ user, boardRows = [], recent = [] } = {}) {
+  const ranked = rankRows(boardRows);
+  const mine = ranked.find((row) => row.user_id === user?.id) ?? null;
+  return {
+    user: {
+      id: user?.id ?? null,
+      handle: user?.handle ?? null,
+      name: user?.name ?? user?.handle ?? 'طالب',
+      university: user?.university ?? null,
+      faculty: user?.faculty ?? null,
+      joined_at: user?.created_at ?? null,
+    },
+    rank: mine?.rank ?? null,
+    total_ranked: ranked.length,
+    solved: mine?.solved ?? 0,
+    score: mine?.score ?? 0,
+    easy: mine?.easy ?? 0,
+    medium: mine?.medium ?? 0,
+    hard: mine?.hard ?? 0,
+    recent,
+  };
+}

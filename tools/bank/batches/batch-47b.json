@@ -1,0 +1,138 @@
+[
+  {
+    "slug": "count-numbers-with-unique-digits",
+    "code": "E",
+    "title": "أعداد بأرقام مختلفة",
+    "title_en": "Numbers With Unique Digits",
+    "topic": "Math",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك عدد n. المطلوب عدد الأعداد الصحيحة الموجبة اللي عدد أرقامها من 1 لـ n وكل رقم فيها مختلف عن التاني (من غير صفر في أول العدد).\n\nمثال: n = 1 → الأعداد 1 لـ9 → 9. وn = 2 → 9 + 81 = 90. وn = 3 → 9 + 81 + 648 = 738.\n\nالعدد اللي فيه k رقم: أول رقم فيه 9 اختيارات (1-9)، وكل رقم بعده أقل بواحد، فبيبقى 9×9×8×... .",
+    "input_format": "سطر واحد فيه n.",
+    "output_format": "اطبع العدد الكلي.",
+    "constraints": [
+      "1 ≤ n ≤ 9",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "2\n",
+        "output": "90\n"
+      },
+      {
+        "input": "1\n",
+        "output": "9\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "2\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n",
+        "is_sample": true
+      },
+      {
+        "input": "3\n"
+      },
+      {
+        "input": "4\n"
+      },
+      {
+        "input": "5\n"
+      },
+      {
+        "input": "6\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "احسب لكل طول عدد الأعداد الممكنة."
+      },
+      {
+        "level": 1,
+        "title": "أقرب للحل",
+        "text": "أول رقم 9 اختيارات، وكل رقم بعده أقل بواحد."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "لكل طول k: 9 × 9 × 8 × ... (k رقم)، واجمع من 1 لـ n."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nconst mult=[9,9,8,7,6,5,4,3,2];\nlet total=0, cur=1;\nfor(let k=1;k<=n;k++){ cur*=mult[k-1]; total+=cur; }\nconsole.log(total);",
+    "brute": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nlet limit=1;\nfor(let i=0;i<n;i++) limit*=10;\nlet c=0;\nfor(let x=1;x<limit;x++){\n  const s=String(x);\n  if(new Set(s).size===s.length) c++;\n}\nconsole.log(c);"
+  },
+  {
+    "slug": "max-sum-two-non-overlapping",
+    "code": "F",
+    "title": "أكبر مجموع لجزئين غير متداخلين",
+    "title_en": "Maximum Sum of Two Non-Overlapping Subarrays",
+    "topic": "DP",
+    "difficulty": "Hard",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح، وطولين L وM. المطلوب أكبر مجموع ممكن لجزئين متصلين غير متداخلين، واحد طوله L والتاني طوله M، بأي ترتيب.\n\nمثال: [0, 6, 5, 2, 2, 5, 1, 9, 4] وL = 1 وM = 2: أفضل اختيار جزء طوله 1 هو [9] وجزء طوله 2 هو [6,5] → 9 + 11 = 20.\n\nالفكرة: احسب مجاميع كل النوافذ بطول L وM، وبعدها أكبر مجموع بادئة لنافذة وأكبر مجموع لاحقة، وجرّب الحالتين (L قبل M وM قبل L).",
+    "input_format": "السطر الأول فيه n وL وM. السطر التاني فيه n عدد صحيح.",
+    "output_format": "اطبع أكبر مجموع.",
+    "constraints": [
+      "1 ≤ L, M ≤ n ≤ 200000",
+      "0 ≤ القيم ≤ 10^4",
+      "الجزئين غير متداخلين",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 400,
+    "samples": [
+      {
+        "input": "9 1 2\n0 6 5 2 2 5 1 9 4\n",
+        "output": "20\n"
+      },
+      {
+        "input": "3 1 1\n1 2 3\n",
+        "output": "5\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "9 1 2\n0 6 5 2 2 5 1 9 4\n",
+        "is_sample": true
+      },
+      {
+        "input": "3 1 1\n1 2 3\n",
+        "is_sample": true
+      },
+      {
+        "input": "2 1 1\n5 5\n"
+      },
+      {
+        "input": "4 2 2\n1 2 3 4\n"
+      },
+      {
+        "input": "5 1 3\n0 0 0 0 0\n"
+      },
+      {
+        "input": "6 2 1\n1 1 1 1 1 1\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "محتاج أكبر مجموع نافذة على شمال وأكبر على يمين."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "احسب مجاميع كل نوافذ الطولين بمجاميع بادئات."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "لكل موضع: أفضل نافذة L تنتهي قبله + أفضل نافذة M تبدأ عنده، والعكس، وخد الأكبر."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], L=d[1], M=d[2];\nconst a=d.slice(3,3+n);\nconst pre=[0];\nfor(let i=0;i<n;i++) pre.push(pre[i]+a[i]);\nfunction win(len){\n  const res=new Array(n-len+1).fill(0);\n  for(let i=0;i+len<=n;i++) res[i]=pre[i+len]-pre[i];\n  return res;\n}\nconst wl=win(L), wm=win(M);\nfunction bestForward(A,B,lenA){\n  const pref=new Array(A.length).fill(-Infinity);\n  let mx=-Infinity;\n  for(let i=0;i<A.length;i++){ mx=Math.max(mx,A[i]); pref[i]=mx; }\n  let best=-Infinity;\n  for(let j=0;j<B.length;j++){\n    const idx=j-lenA;\n    if(idx>=0 && idx<A.length && pref[idx]>-Infinity) best=Math.max(best, pref[idx]+B[j]);\n  }\n  return best;\n}\nconsole.log(Math.max(bestForward(wl,wm,L), bestForward(wm,wl,M)));",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], L=d[1], M=d[2];\nconst a=d.slice(3,3+n);\nfunction sum(i,len){ let s=0; for(let k=i;k<i+len;k++) s+=a[k]; return s; }\nlet best=-Infinity;\nfor(let i=0;i+L<=n;i++){\n  const s1=sum(i,L);\n  for(let j=0;j+M<=n;j++){\n    if(j<i+L && i<j+M) continue;\n    best=Math.max(best, s1+sum(j,M));\n  }\n}\nconsole.log(best);"
+  }
+]

@@ -1,0 +1,270 @@
+/* الترتيب العام والبروفايل العام — نفس الجاتر والحدود بتاعة باقي الصفحات. */
+
+.board-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.board-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 22px;
+  margin: 0 0 6px;
+}
+
+.board-sub {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  max-width: 52ch;
+}
+
+.board-tabs {
+  display: inline-flex;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  background: rgba(var(--tint), 0.04);
+}
+
+.board-tab {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  padding: 8px 14px;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.board-tab--on {
+  background: rgba(var(--tint), 0.14);
+  color: var(--text);
+}
+
+.board-card {
+  padding: 14px 16px;
+}
+
+.board-table {
+  display: flex;
+  flex-direction: column;
+}
+
+.board-row {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) 90px 80px 60px;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 4px;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+
+.board-row:last-child {
+  border-bottom: 0;
+}
+
+.board-row--head {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.board-rank {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+.board-user {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+}
+
+.board-user > .board-link {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.board-handle {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.board-score {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+.board-link {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(var(--tint), 0.35);
+}
+
+.board-link:hover {
+  border-bottom-color: rgba(var(--tint), 0.75);
+}
+
+.board-empty {
+  color: var(--muted);
+  font-size: 14px;
+  padding: 18px 4px;
+  text-align: center;
+}
+
+.board-empty__title {
+  margin: 0 0 8px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.board-empty__body {
+  margin: 0 auto 14px;
+  max-width: 520px;
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--muted);
+}
+
+.board-foot {
+  color: var(--muted);
+  font-size: 12px;
+  margin: 10px 2px 0;
+}
+
+.board-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.board-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px;
+  color: var(--muted);
+}
+
+.board-stat__value {
+  color: var(--text);
+  font-size: 22px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.board-stat__label {
+  font-size: 12px;
+}
+
+.board-section {
+  font-size: 15px;
+  margin: 0 0 12px;
+}
+
+.board-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.board-bar-row {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr) 44px;
+  align-items: center;
+  gap: 10px;
+}
+
+.board-bar {
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(var(--tint), 0.1);
+  overflow: hidden;
+}
+
+.board-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: rgba(var(--tint), 0.55);
+}
+
+.board-bar__value {
+  font-size: 13px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+.board-recent {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.board-recent li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.board-recent li:last-child {
+  border-bottom: 0;
+}
+
+.board-recent__points {
+  margin-inline-start: auto;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.board-back {
+  margin-inline-start: auto;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+@media (max-width: 720px) {
+  .board-row {
+    grid-template-columns: 48px minmax(0, 1fr) 74px 56px 44px;
+    gap: 8px;
+    font-size: 13px;
+  }
+
+  .board-row .board-handle {
+    display: none;
+  }
+
+  .board-user > .board-link {
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    line-height: 1.35;
+  }
+
+  .board-bar-row {
+    grid-template-columns: 80px minmax(0, 1fr) 36px;
+  }
+}

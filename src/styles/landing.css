@@ -1,0 +1,593 @@
+/* ============================================================
+   الصفحة الرئيسية العامة (product page)
+   قواعد التصميم: أيقونات بتوصف الحاجة نفسها، مفيش وميض ولا glow قوي،
+   مسافة جانب واحدة (--lp-gutter) في كل الأقسام، وقراءة مريحة على 390.
+   الألوان كلها من tokens.css فالوضعين الداكن والفاتح بيتبعوا نفس الهوية.
+   ============================================================ */
+
+.lp {
+  --lp-gutter: clamp(16px, 4.5vw, 40px);
+  --lp-max: 1120px;
+  --lp-gap: clamp(16px, 2.2vw, 24px);
+  --lp-section: clamp(44px, 6vw, 76px);
+
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-ar);
+}
+
+html[lang='en'] .lp {
+  font-family: var(--font-en);
+}
+
+.lp__container {
+  width: 100%;
+  max-width: var(--lp-max);
+  margin: 0 auto;
+  padding-inline: var(--lp-gutter);
+}
+
+.lp a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.lp__skip {
+  position: absolute;
+  inset-inline-start: 8px;
+  top: -60px;
+  padding: 10px 14px;
+  background: var(--surface-2);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  z-index: 10;
+}
+
+.lp__skip:focus {
+  top: 8px;
+}
+
+/* ---------- الشريط العلوي ---------- */
+.lp-nav {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(6px);
+}
+
+.lp-nav__inner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 68px;
+  padding-block: 10px;
+}
+
+.lp-nav__brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.lp-nav__brand-sub {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.3;
+}
+
+.lp-nav__links {
+  display: none;
+  align-items: center;
+  gap: 4px;
+  margin-inline-start: 12px;
+}
+
+.lp-nav__links a {
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  color: var(--text-dim);
+}
+
+.lp-nav__links a:hover {
+  background: rgba(var(--tint), 0.06);
+  color: var(--text);
+}
+
+.lp-nav__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-inline-start: auto;
+}
+
+/* ---------- الهيرو ---------- */
+/* المسافة فوق الهيرو قصيرة عن قصد: العنوان هو أول حاجة تتقرأ بعد الشريط. */
+.lp-hero {
+  padding-block: clamp(14px, 2.2vw, 26px) var(--lp-section);
+}
+
+/* عمود واحد: النسخ والأزرار والأرقام كلهم على نفس الشبكة، فالأرقام
+   بتبقى جزء من الهيرو مش بلوك طاير على الحيطة. */
+.lp-hero__inner {
+  display: grid;
+  gap: clamp(18px, 2.4vw, 26px);
+  align-items: start;
+}
+
+.lp-hero__copy {
+  display: grid;
+  gap: 0;
+  min-width: 0;
+}
+
+.lp-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border: 1px solid var(--accent-line);
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 12.5px;
+  font-weight: 600;
+  width: fit-content;
+}
+
+.lp-title {
+  margin: 0;
+  font-family: var(--font-display), var(--font-ar);
+  font-size: clamp(28px, 5.4vw, 46px);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  font-weight: 700;
+  max-width: 22ch;
+}
+
+.lp-title em {
+  font-style: normal;
+  color: var(--accent);
+}
+
+.lp-lead {
+  margin: 0;
+  font-size: clamp(15px, 1.9vw, 17.5px);
+  line-height: 1.85;
+  color: var(--text-dim);
+  max-width: 62ch;
+}
+
+.lp-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.lp-cta .btn {
+  min-height: 46px;
+  padding-inline: 20px;
+  font-size: 15px;
+}
+
+.lp-facts {
+  display: grid;
+  gap: 10px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lp-facts li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--text-dim);
+}
+
+.lp-facts svg {
+  flex: none;
+  margin-top: 5px;
+  color: var(--accent);
+}
+
+/* ---------- الأرقام الحقيقية: شريط جوه الهيرو ---------- */
+.lp-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.lp-stat {
+  padding: 14px clamp(10px, 1.6vw, 18px);
+  min-width: 0;
+}
+
+.lp-stat + .lp-stat {
+  border-inline-start: 1px solid var(--border);
+}
+
+.lp-stat__value {
+  display: block;
+  font-family: var(--font-display), var(--font-ar);
+  font-size: clamp(19px, 3.4vw, 27px);
+  font-weight: 700;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+
+.lp-stat__label {
+  display: block;
+  margin-top: 4px;
+  font-size: 11.5px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.lp-stats__note {
+  margin: 10px 0 0;
+  font-size: 12.5px;
+  color: var(--muted-2);
+  line-height: 1.7;
+}
+
+/* ---------- عنوان قسم ---------- */
+.lp-section {
+  padding-block: var(--lp-section);
+  border-top: 1px solid var(--border);
+}
+
+.lp-section__head {
+  display: grid;
+  gap: 8px;
+  margin-bottom: var(--lp-gap);
+}
+
+.lp-section__title {
+  margin: 0;
+  font-family: var(--font-display), var(--font-ar);
+  font-size: clamp(20px, 3vw, 27px);
+  line-height: 1.35;
+  font-weight: 700;
+}
+
+.lp-section__note {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.8;
+  color: var(--text-dim);
+  max-width: 70ch;
+}
+
+/* ---------- الوحدات الأربع ---------- */
+.lp-units {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--lp-gap);
+}
+
+.lp-unit {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.lp-unit__head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.lp-unit__icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-sm);
+  background: var(--accent-soft);
+  color: var(--accent);
+  flex: none;
+}
+
+.lp-unit__name {
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.lp-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--muted);
+  margin-inline-start: auto;
+  white-space: nowrap;
+}
+
+.lp-chip--live {
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.lp-chip--partial {
+  border-color: rgba(232, 178, 74, 0.4);
+  background: rgba(232, 178, 74, 0.12);
+  color: var(--medium);
+}
+
+.lp-unit__line {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--text-dim);
+}
+
+.lp-unit__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 6px;
+}
+
+.lp-unit__list li {
+  display: flex;
+  gap: 8px;
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.lp-unit__list svg {
+  flex: none;
+  margin-top: 5px;
+}
+
+/* ---------- كيف بيشتغل ---------- */
+.lp-flow {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--lp-gap);
+}
+
+.lp-steps {
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.lp-steps__head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.lp-steps__title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.lp-steps ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 14px;
+  counter-reset: lp-step;
+}
+
+.lp-step {
+  display: grid;
+  grid-template-columns: 26px 1fr;
+  gap: 10px;
+  align-items: start;
+}
+
+.lp-step__num {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.lp-step__title {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.lp-step__line {
+  display: block;
+  font-size: 13.5px;
+  line-height: 1.75;
+  color: var(--muted);
+}
+
+/* ---------- الهاكاثون ---------- */
+.lp-hack {
+  display: grid;
+  gap: var(--lp-gap);
+  padding: clamp(20px, 3vw, 28px);
+  border: 1px solid var(--accent-line);
+  border-radius: var(--radius-xl);
+  background: var(--surface);
+}
+
+.lp-hack__title {
+  margin: 0;
+  font-family: var(--font-display), var(--font-ar);
+  font-size: clamp(19px, 2.6vw, 24px);
+  line-height: 1.4;
+}
+
+.lp-hack__line {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.85;
+  color: var(--text-dim);
+}
+
+.lp-hack__rows {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+}
+
+.lp-hack__row {
+  display: grid;
+  gap: 2px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.lp-hack__row dt {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+}
+
+.lp-hack__row dd {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* ---------- الفوتر ---------- */
+.lp-footer {
+  margin-top: auto;
+  border-top: 1px solid var(--border);
+  padding-block: 26px 34px;
+  background: var(--bg-soft);
+}
+
+.lp-footer__inner {
+  display: grid;
+  gap: 16px;
+}
+
+.lp-footer__brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.lp-footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lp-footer__links a {
+  font-size: 13.5px;
+  color: var(--text-dim);
+}
+
+.lp-footer__links a:hover {
+  color: var(--accent);
+}
+
+.lp-footer__meta {
+  font-size: 12.5px;
+  color: var(--muted-2);
+  line-height: 1.7;
+}
+
+/* ---------- شاشات أكبر ---------- */
+@media (min-width: 720px) {
+  .lp-nav__links {
+    display: flex;
+  }
+
+  .lp-units {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .lp-flow {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .lp-facts {
+    grid-template-columns: repeat(2, max-content);
+    gap: 10px 24px;
+  }
+
+  .lp-hack__rows {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 1000px) {
+  .lp-units {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* أيقونات وأرقام: بدون وميض أو حركة مفاجئة */
+@media (prefers-reduced-motion: reduce) {
+  .lp * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* ---------- اللوجو في الصفحة: مقاس محدد بدل المقاس الافتراضي الكبير ---------- */
+.lp-nav__brand .brand__img {
+  height: 32px;
+  width: auto;
+}
+
+.lp-footer__brand .brand__img {
+  height: 24px;
+  width: auto;
+}
+
+.lp-nav__brand-sub {
+  white-space: nowrap;
+}
+
+@media (max-width: 899px) {
+  .lp-nav__brand-sub {
+    display: none;
+  }
+}

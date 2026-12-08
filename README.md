@@ -15,7 +15,7 @@
 [![Node 20+](https://img.shields.io/badge/Node-%E2%89%A520-339933?style=flat-square&logo=node.js&logoColor=white)](#)
 [![Express 4](https://img.shields.io/badge/Express-4-000000?style=flat-square&logo=express&logoColor=white)](#)
 [![Supabase](https://img.shields.io/badge/Supabase-Postgres_%2B_Auth-3ECF8E?style=flat-square&logo=supabase&logoColor=white)](#)
-[![Judge](https://img.shields.io/badge/Judge-Docker_%2B_Piston-2496ED?style=flat-square&logo=docker&logoColor=white)](#)
+[![Judge](https://img.shields.io/badge/Judge-Docker_sandbox-2496ED?style=flat-square&logo=docker&logoColor=white)](#)
 [![عربي RTL](https://img.shields.io/badge/%D8%B9%D8%B1%D8%A8%D9%8A-RTL-22D3AE?style=flat-square)](#)
 
 **العربية** · [English](#english)
@@ -42,7 +42,7 @@ ICPC Hub منصة واحدة، عربي RTL، فيها الرحلة كاملة �
 
 | الوحدة | إيه اللي فيها | المكان في الكود |
 | --- | --- | --- |
-| **تدريب** | بنك 20 مسألة (سهل 8 · متوسط 8 · صعب 4) بفلترة بالموضوع والمستوى وبحث ونسبة حل، وصفحة حل فيها البيان والعينات والقيود، محرر كود، وتلميحات 3 مستويات بخصم 0/10/20%، وتصحيح على 256 تست كيس | `src/pages/ProblemBank.jsx` · `src/pages/ProblemSolve.jsx` · `server/src/routes/problems.js` · `server/src/routes/submissions.js` |
+| **تدريب** | بنك 500 مسألة على 9 مواضيع (سهل 192 · متوسط 234 · صعب 74) بفلترة بالموضوع والمستوى وبحث ونسبة حل، وصفحة حل فيها البيان والعينات والقيود، محرر كود، وتلميحات 3 مستويات بخصم 0/10/20%، وتصحيح على 3,625 تست كيس | `src/pages/ProblemBank.jsx` · `src/pages/ProblemSolve.jsx` · `server/src/routes/problems.js` · `server/src/routes/submissions.js` |
 | **تحليل (فرق)** | لوحة المدرب: أعضاء نشطين، متوسط نسبة القبول، خريطة إتقان المواضيع لكل عضو، تنبيهات مولّدة من بيانات التدريب، نشاط الأسبوع، وترتيب الفريق | `src/pages/CoachDashboard.jsx` · `server/src/routes/teams.js` · `server/src/lib/` |
 | **محاكاة** | مسابقة بتايمر من وقت البداية والنهاية الحقيقيين، لوحة نتائج ICPC (+20 دقيقة لكل محاولة غلط، وتجميد آخر `freeze_minutes`)، تغذية آخر التسليمات كل 10 ثواني، وحالة كل مسألة | `src/pages/LiveContest.jsx` · `server/src/routes/contests.js` · `contestFeed.js` · `leaderboard.js` |
 | **مجتمع** | مراجعات بين الزملاء على الحلول. الـ API موجود، والشاشة لسه معلّمة «قريبًا» على اللاندنج | `server/src/routes/reviews.js` |
@@ -54,7 +54,7 @@ ICPC Hub منصة واحدة، عربي RTL، فيها الرحلة كاملة �
 | الواجهة | React 18 · Vite 5 · React Router 6 · CodeMirror 6 (`@uiw/react-codemirror`) |
 | الـ API | Node 20+ · Express 4 · zod للفاليديشن · helmet · express-rate-limit |
 | البيانات والمصادقة | Supabase: Postgres + Auth (إيميل وباسورد) + RLS على كل جدول |
-| التصحيح | خدمة judge مستقلة على Docker sandbox (C++17 · Python · Java)، وPiston كـ fallback |
+| التصحيح | خدمة judge مستقلة على Docker sandbox (C++17 · Python · Java). Piston مقفول افتراضيًا (`JUDGE_FALLBACK_TO_PISTON=0`) ومش بديل شغال |
 | النشر | Vercel للواجهة (`vercel.json`: SPA rewrites + security headers) |
 
 ## طريقة التشغيل محليًا
@@ -100,11 +100,11 @@ cd judge                  # الخطوات الكاملة في judge/README.md
 ./build-images.sh         # 3 صور: icpc-judge-cpp · icpc-judge-python · icpc-judge-java
 ```
 
-من غير الـ judge، الـ API بيصحح على Piston العام في وضع `JUDGE_BACKEND=auto`. ده كافي للديمو، ومش مناسب للتحكيم (التستات المخفية مش بتعدي لخدمة عامة افتراضيًا).
+من غير الـ judge، مفيش تصحيح: التسليم بيرجع `internal_error` واضح، ومفيش كود طالب بيطلع لخدمة برّه. النشرة العامة شغالة بـ `JUDGE_BACKEND=none`، وPiston مقفول افتراضيًا (`JUDGE_FALLBACK_TO_PISTON=0`) لأن التستات المخفية مش بتعدي لخدمة عامة.
 
-### وضع الديمو
+### لما الـ API يقع
 
-كل صفحة بتقرا من الـ API الأول. لو الـ API مش متاح (شبكة، مهلة، 401، 404، 5xx) الصفحة بترجع للبيانات الاحتياطية في `src/data/mock.js`، والشريط العلوي بيكتب **«وضع الديمو · بيانات تجريبية»** بدل **«بيانات حقيقية · API»**. استثناء واحد مقصود: زرار التسليم في وضع الديمو بيقول إن التصحيح الحقيقي محتاج الـ API شغال، ومش بيعرض «Accepted» وهمي.
+كل صفحة بتقرا من الـ API بس، ومفيش بيانات احتياطية جوّه الواجهة. لو الطلب فشل (شبكة، مهلة، 401، 404، 5xx) الصفحة بتعرض كارت خطأ ظاهر بزرار **«حاول تاني»**، وبنك المسائل بيفضل يعيد المحاولة بدل ما يعرض صفر مسائل. ومفيش «Accepted» وهمي: التسليم بيتوقف لو الـ API مش شغال.
 
 ## هيكل المجلدات
 
@@ -114,21 +114,20 @@ icpc-hub/
 │   ├── components/          # AppShell · Sidebar · Topbar · CodeEditor · ProblemCard · Logo · Icons
 │   ├── pages/               # Landing · Login · ProblemBank · ProblemSolve · CoachDashboard · LiveContest · Profile
 │   ├── lib/                 # api · endpoints · adapters · hooks · session · mode
-│   ├── data/mock.js         # بيانات احتياطية لوضع الديمو
 │   └── styles/
 ├── server/                  # الـ API
 │   ├── src/routes/          # auth · problems · submissions · contests · contestFeed · teams · reviews · leaderboard · features · health
-│   ├── src/judge/           # المحرك: docker · piston · worker
+│   ├── src/judge/           # المحرك: docker · worker (piston ورا فلاج مقفول)
 │   ├── src/similarity/      # كشف التشابه بين التسليمات
 │   ├── src/lib/             # النقاط · الترتيب · لوحة الفريق · المراجعة الساكنة
 │   ├── scripts/             # similarity-report · import-problem-bank · merge-problem-bank · pentest
-│   └── test/                # 87 اختبار
+│   └── test/                # 217 اختبار
 ├── judge/                   # خدمة التصحيح على الـ VPS: Dockerfile.cpp/python/java · runner.py · server.mjs · systemd
 ├── supabase/
 │   ├── migrations/          # 0001_schema · 0002_rls · 0003_submission_hints
 │   ├── seed/                # 0001_dev_seed · 0002_demo_contest
 │   └── tests/               # اختبارات RLS على Postgres مؤقت
-├── data/problems/           # بنك المسائل: 20 مسألة · 256 تست · 60 تلميح · 20 حل C++17 + verify.py
+├── data/problems/           # بنك ديمو محلي: 20 مسألة · 256 تست · 60 تلميح · 20 حل C++17 + verify.py (بنك الإنتاج 500 مسألة في Supabase)
 ├── docs/                    # architecture · demo-script · submission-checklist · backend · frontend · security
 ├── scripts/shoot.mjs        # صور لكل الصفحات (puppeteer-core)
 └── vercel.json              # rewrites + security headers
@@ -142,15 +141,15 @@ icpc-hub/
 | [`docs/demo-script.md`](docs/demo-script.md) | سيناريو ديمو 3 إلى 5 دقايق خطوة بخطوة، مبني على الصفحات الموجودة فعلًا |
 | [`docs/submission-checklist.md`](docs/submission-checklist.md) | اللي ناقص قبل التسليم في الهاكاثون |
 | [`docs/backend.md`](docs/backend.md) | الـ API مسار بمسار، محرك التصحيح، كشف التشابه، استيراد بنك المسائل |
-| [`docs/frontend.md`](docs/frontend.md) | كل صفحة بتقرا من أنهي endpoint، ووضع الديمو |
+| [`docs/frontend.md`](docs/frontend.md) | كل صفحة بتقرا من أنهي endpoint، واللي بيحصل لما الـ API يقع |
 | [`docs/security.md`](docs/security.md) | كل بند في دليل الأمان ومكانه في الكود |
 | [`supabase/README.md`](supabase/README.md) | الجداول، سياسات RLS، وطريقة التشغيل |
 | [`judge/README.md`](judge/README.md) | تنصيب خدمة التصحيح على VPS خطوة بخطوة |
 
 ## حالة المشروع بصراحة
 
-- **جاهز:** الواجهة (7 صفحات عربي RTL)، قاعدة البيانات والـ RLS، الـ API، محرك التصحيح، كشف التشابه، المحاكاة الحية، وبنك 20 مسألة متحقَّق منها بـ `python3 data/problems/verify.py`.
-- **مش جاهز:** مفيش نشر ولا مشروع Supabase متصل، مفيش فيديو ديمو، وشاشة المجتمع لسه «قريبًا». القائمة الكاملة في [`docs/submission-checklist.md`](docs/submission-checklist.md).
+- **جاهز ومنشور:** الواجهة (7 صفحات عربي RTL) والـ API على Vercel، ومشروع Supabase متصل فيه **500 مسألة منشورة** (3,625 تست · 1,500 تلميح) على 9 مواضيع، مع الـ RLS وكشف التشابه والمحاكاة الحية.
+- **مش جاهز:** التصحيح التلقائي مقفول على النشرة العامة (`JUDGE_BACKEND=none`) لحد ما خدمة judge تتوصل، مفيش فيديو ديمو، وشاشة المجتمع لسه «قريبًا». القائمة الكاملة في [`docs/submission-checklist.md`](docs/submission-checklist.md).
 - **حدود معروفة:** طابور التصحيح وقفل الدخول في الذاكرة (مناسب لنسخة واحدة)، الـ scoreboard بيتحسب من التسليمات في كل طلب، ومراجعة الكود تحليل ساكن مش موديل لغوي.
 
 ---
@@ -182,7 +181,7 @@ One platform where a single submission feeds everything: practice stats, standin
 
 ### Stack
 
-React 18, Vite 5, React Router 6 and CodeMirror 6 on the front end. Node 20 with Express 4, zod, helmet and express-rate-limit behind it. Supabase provides Postgres, email/password auth and row level security on every table. Grading runs in a separate Docker-sandboxed judge service (C++17, Python, Java) with Piston as a fallback. The front end deploys to Vercel (`vercel.json` adds SPA rewrites and security headers).
+React 18, Vite 5, React Router 6 and CodeMirror 6 on the front end. Node 20 with Express 4, zod, helmet and express-rate-limit behind it. Supabase provides Postgres, email/password auth and row level security on every table. Grading is meant to run in a separate Docker-sandboxed judge service (C++17, Python, Java); Piston is off by default and the public deployment runs with grading disabled (`JUDGE_BACKEND=none`). The front end deploys to Vercel (`vercel.json` adds SPA rewrites and security headers).
 
 ### Run it locally
 
@@ -205,7 +204,7 @@ npm test
 cd judge && ./build-images.sh
 ```
 
-**Demo mode.** Every page calls the API first. When the API is unreachable the page falls back to `src/data/mock.js` and the top bar switches from "real data · API" to "demo mode · sample data". The one deliberate exception is submission: in demo mode it says real grading needs the API instead of showing a fake "Accepted".
+**No silent fallback.** Every page reads from the API only; there is no bundled sample data in the UI. When a request fails the page shows a visible error card with a retry button instead of zeros, and submission never shows a fake "Accepted".
 
 ### Documentation
 
@@ -213,4 +212,4 @@ cd judge && ./build-images.sh
 
 ### Status
 
-The front end, database with RLS, API, judge, similarity detection, live simulation and the 20-problem bank are built and tested locally. There is no deployment and no connected Supabase project yet, the demo video is not recorded, and the community screen is still a placeholder. See `docs/submission-checklist.md` for the full list.
+The front end and API are deployed on Vercel against a connected Supabase project holding 500 published problems (3,625 tests, 1,500 hints). Grading is disabled on the public deployment (`JUDGE_BACKEND=none`) until the judge service is wired, the demo video is not recorded yet, and the community screen is still a placeholder. See `docs/submission-checklist.md` for the full list.

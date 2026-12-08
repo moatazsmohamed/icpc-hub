@@ -1,0 +1,422 @@
+[
+  {
+    "slug": "matrix-transpose-print",
+    "code": "A",
+    "title": "طباعة منقول المصفوفة",
+    "title_en": "Print the Transpose of a Matrix",
+    "topic": "Data Structures",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n صف وm عمود. منقول المصفوفة هو مصفوفة جديدة فيها m صف وn عمود، بحيث العنصر اللي كان في الصف i والعمود j بيبقى في الصف j والعمود i.\n\nالمطلوب تطبع منقول المصفوفة: m سطر، كل سطر فيه n عدد.\n\nمثال لمصفوفة 2×3:\n1 2 3\n4 5 6\nمنقولها 3×2:\n1 4\n2 5\n3 6",
+    "input_format": "السطر الأول فيه n و m. بعدهم n سطر، كل سطر فيه m عدد صحيح.",
+    "output_format": "اطبع m سطر، كل سطر فيه n عدد بينهم مسافة.",
+    "constraints": [
+      "1 ≤ n, m ≤ 200",
+      "-10^9 ≤ القيم ≤ 10^9",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "2 3\n1 2 3\n4 5 6\n",
+        "output": "1 4\n2 5\n3 6\n"
+      },
+      {
+        "input": "1 1\n5\n",
+        "output": "5\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "2 3\n1 2 3\n4 5 6\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 1\n5\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 3\n1 2 3\n"
+      },
+      {
+        "input": "3 1\n1\n2\n3\n"
+      },
+      {
+        "input": "2 2\n1 2\n3 4\n"
+      },
+      {
+        "input": "3 3\n1 2 3\n4 5 6\n7 8 9\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "الصفوف والأعمدة بيتبدلوا في المنقول."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "العنصر في (i, j) بيروح لـ (j, i) في المنقول."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "لكل عمود j اطبع كل الصفوف i بالترتيب."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet k=0;\nconst n=d[k++], m=d[k++];\nconst g=[];\nfor(let i=0;i<n;i++){ g.push(d.slice(k,k+m)); k+=m; }\nconst out=[];\nfor(let j=0;j<m;j++){\n  const row=[];\n  for(let i=0;i<n;i++) row.push(g[i][j]);\n  out.push(row.join(' '));\n}\nconsole.log(out.join('\\n'));",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet k=0;\nconst n=d[k++], m=d[k++];\nconst flat=d.slice(k,k+n*m);\nconst out=[];\nfor(let j=0;j<m;j++){\n  const row=[];\n  for(let i=0;i<n;i++) row.push(flat[i*m+j]);\n  out.push(row.join(' '));\n}\nconsole.log(out.join('\\n'));"
+  },
+  {
+    "slug": "valid-palindrome-check",
+    "code": "B",
+    "title": "هل النص متناظر",
+    "title_en": "Is the String a Palindrome",
+    "topic": "Strings",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك نص من حروف إنجليزي صغيرة. النص بيتسمى متناظر لو بيتقرا زي ما هو من الشمال لليمين ومن اليمين للشمال.\n\nالمطلوب تطبع YES لو النص متناظر، أو NO لو مش كده.\n\nمثال: \"racecar\" متناظر → YES. و\"hello\" مش متناظر → NO. والنص اللي فيه حرف واحد متناظر دايمًا.\n\nالمقارنة بين أول حرف وآخر حرف، وبعدها اللي بعده واللي قبله، وهكذا.",
+    "input_format": "سطر واحد فيه النص.",
+    "output_format": "اطبع YES أو NO.",
+    "constraints": [
+      "1 ≤ طول النص ≤ 100000",
+      "الحروف: a-z بس",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "racecar\n",
+        "output": "YES\n"
+      },
+      {
+        "input": "hello\n",
+        "output": "NO\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "racecar\n",
+        "is_sample": true
+      },
+      {
+        "input": "hello\n",
+        "is_sample": true
+      },
+      {
+        "input": "a\n"
+      },
+      {
+        "input": "aa\n"
+      },
+      {
+        "input": "ab\n"
+      },
+      {
+        "input": "abba\n"
+      },
+      {
+        "input": "abca\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "قارن الأطراف ببعض من بره لداخل."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "مؤشرين: واحد من الأول وواحد من الآخر، واتحركوا لجوه."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "لو أي زوج حروف مختلف اطبع NO، ولو خلصت المقارنات يبقى YES."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').replace(/\\r/g,'').trim();\nlet i=0, j=s.length-1, ok=true;\nwhile(i<j){ if(s[i]!==s[j]){ ok=false; break; } i++; j--; }\nconsole.log(ok?'YES':'NO');",
+    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').replace(/\\r/g,'').trim();\nconsole.log(s===s.split('').reverse().join('') ? 'YES' : 'NO');"
+  },
+  {
+    "slug": "sum-of-digits-of-number",
+    "code": "C",
+    "title": "مجموع أرقام عدد",
+    "title_en": "Sum of Digits",
+    "topic": "Math",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك عدد صحيح غير سالب n، والمطلوب مجموع أرقامه.\n\nمثال: 1234 مجموع أرقامه 1+2+3+4 = 10. والعدد 0 مجموعه 0. والعدد 999 مجموعه 27.\n\nممكن تحوّل العدد لنص وتجمع الأرقام، أو تستخدم عمليات القسمة والباقي على 10.",
+    "input_format": "سطر واحد فيه العدد n.",
+    "output_format": "اطبع مجموع الأرقام.",
+    "constraints": [
+      "0 ≤ n ≤ 10^18",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "1234\n",
+        "output": "10\n"
+      },
+      {
+        "input": "0\n",
+        "output": "0\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "1234\n",
+        "is_sample": true
+      },
+      {
+        "input": "0\n",
+        "is_sample": true
+      },
+      {
+        "input": "9\n"
+      },
+      {
+        "input": "999\n"
+      },
+      {
+        "input": "1000000\n"
+      },
+      {
+        "input": "987654321\n"
+      },
+      {
+        "input": "1000000000000000000\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "تقدر تحوّل العدد لنص وتجمع خاناته."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "باقي القسمة على 10 بيديك آخر رقم، والقسمة على 10 بتشيله."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "كرر: sum += n % 10 و n = floor(n / 10) لحد ما n تبقى صفر (استخدم BigInt)."
+      }
+    ],
+    "solution": "const fs=require('fs');\nlet n=BigInt(fs.readFileSync(0,'utf8').trim());\nlet sum=0n;\nwhile(n>0n){ sum += n%10n; n/=10n; }\nconsole.log(String(sum));",
+    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nlet sum=0;\nfor(const ch of s) sum+=Number(ch);\nconsole.log(sum);"
+  },
+  {
+    "slug": "count-pairs-with-given-difference",
+    "code": "D",
+    "title": "عدد الأزواج بفرق معين",
+    "title_en": "Count Pairs With Given Difference",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح، وعندك فرق D (غير سالب). المطلوب عدد الأزواج (i, j) بحيث i < j و|a[i] - a[j]| = D.\n\nمثال: [1, 5, 3, 4, 2] وD = 2: الأزواج هي 1-3 و3-5 و2-4، فالجواب 3.\n\nالفرق ثابت، فلكل رقم x محتاج تعرف إذا كان x + D أو x - D موجود. فكّر إزاي تستغل ده من غير ما تجرب كل الأزواج.",
+    "input_format": "السطر الأول فيه n و D. السطر التاني فيه n عدد صحيح.",
+    "output_format": "اطبع عدد الأزواج.",
+    "constraints": [
+      "1 ≤ n ≤ 200000",
+      "0 ≤ D ≤ 10^9",
+      "-10^9 ≤ القيم ≤ 10^9",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "5 2\n1 5 3 4 2\n",
+        "output": "3\n"
+      },
+      {
+        "input": "3 0\n1 1 1\n",
+        "output": "3\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "5 2\n1 5 3 4 2\n",
+        "is_sample": true
+      },
+      {
+        "input": "3 0\n1 1 1\n",
+        "is_sample": true
+      },
+      {
+        "input": "2 5\n1 6\n"
+      },
+      {
+        "input": "2 5\n1 2\n"
+      },
+      {
+        "input": "4 0\n5 5 5 5\n"
+      },
+      {
+        "input": "5 3\n-1 2 5 8 11\n"
+      },
+      {
+        "input": "4 1\n4 1 2 3\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "تجريب كل الأزواج O(n²) بطيء."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "خلي قاموس بعدد مرات كل رقم، ولكل رقم x شوف x + D موجود كام مرة."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "امشي على الأرقام المختلفة فقط: لو D = 0 الجواب مجموع C(count, 2)، غير كده زوّد count[x] × count[x+D] لكل x."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], D=d[1];\nconst cnt=new Map();\nfor(let i=0;i<n;i++){ const x=d[2+i]; cnt.set(x,(cnt.get(x)??0)+1); }\nlet pairs=0;\nif(D===0){ for(const c of cnt.values()) pairs += c*(c-1)/2; }\nelse { for(const [x,c] of cnt) pairs += c * (cnt.get(x+D) ?? 0); }\nconsole.log(pairs);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], D=d[1];\nlet pairs=0;\nfor(let i=0;i<n;i++) for(let j=i+1;j<n;j++) if(Math.abs(d[2+i]-d[2+j])===D) pairs++;\nconsole.log(pairs);"
+  },
+  {
+    "slug": "subarray-sum-divisible-by-k",
+    "code": "E",
+    "title": "أجزاء مجموعها يقبل القسمة على k",
+    "title_en": "Subarrays Divisible by K",
+    "topic": "Math",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح، وعدد صحيح موجب k. المطلوب عدد الأجزاء المتصلة اللي مجموعها يقبل القسمة على k.\n\nمثال: [4, 5, 0, -2, -3, 1] وk = 5: الأجزاء اللي مجموعها يقبل القسمة على 5 هي [5] و[5,0] و[5,0,-2,-3] و[0] و[0,-2,-3] و[-2,-3] والمصفوفة كلها، فالجواب 7.\n\nمجموع الجزء من l لـ r = pref[r] - pref[l-1]. والفرق ده بيقبل القسمة على k لو باقي البادئتين متساوي. فكّر إزاي تعدّ البادئات اللي ليها نفس الباقي.",
+    "input_format": "السطر الأول فيه n و k. السطر التاني فيه n عدد صحيح.",
+    "output_format": "اطبع عدد الأجزاء.",
+    "constraints": [
+      "1 ≤ n ≤ 200000",
+      "1 ≤ k ≤ 10^9",
+      "-10^9 ≤ القيم ≤ 10^9",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "6 5\n4 5 0 -2 -3 1\n",
+        "output": "7\n"
+      },
+      {
+        "input": "3 2\n1 1 1\n",
+        "output": "2\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "6 5\n4 5 0 -2 -3 1\n",
+        "is_sample": true
+      },
+      {
+        "input": "3 2\n1 1 1\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 3\n6\n"
+      },
+      {
+        "input": "1 3\n5\n"
+      },
+      {
+        "input": "4 1\n5 -3 2 8\n"
+      },
+      {
+        "input": "5 4\n4 8 12 3 5\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "تجريب كل الأجزاء O(n²). استخدم البادئات وبواقي القسمة."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "الجزء بيقبل القسمة لو باقي البادئتين متساوي (مع تطبيع الباقي ليكون موجب)."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "قاموس بعدد مرات كل باقي: ابدأ {0: 1}، ولكل بادئة زوّد الجواب بعدد مرات باقيها الحالي وبعدها سجّل الباقي."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1];\nconst cnt=new Map([[0,1]]);\nlet sum=0, res=0;\nfor(let i=0;i<n;i++){\n  sum += d[2+i];\n  let r = sum % k;\n  if(r<0) r+=k;\n  res += cnt.get(r) ?? 0;\n  cnt.set(r,(cnt.get(r)??0)+1);\n}\nconsole.log(res);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1];\nlet res=0;\nfor(let i=0;i<n;i++){ let s=0; for(let j=i;j<n;j++){ s+=d[2+j]; if(s%k===0) res++; } }\nconsole.log(res);"
+  },
+  {
+    "slug": "merge-two-sorted-arrays",
+    "code": "F",
+    "title": "دمج مصفوفتين مرتبتين",
+    "title_en": "Merge Two Sorted Arrays",
+    "topic": "Data Structures",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك مصفوفتين مرتبتين تصاعديًا. المطلوب دمجهم في مصفوفة واحدة مرتبة تصاعديًا.\n\nمثال: [1, 3, 5] و[2, 4, 6] الدمج [1, 2, 3, 4, 5, 6]. و[1, 2] و[3, 4] الدمج [1, 2, 3, 4].\n\nالترتيب بعد الدمج بيمشي بس بيكلّف أكتر من اللازم. المطلوب تستغل إن الاتنين مرتبين أصلًا وتدمجهم في مرور واحد بمؤشرين.",
+    "input_format": "السطر الأول فيه n و m. السطر التاني فيه n عدد صحيح. السطر التالت فيه m عدد صحيح (ممكن يكون فاضي لو m = 0).",
+    "output_format": "اطبع المصفوفة المدموجة، بين الأرقام مسافة.",
+    "constraints": [
+      "0 ≤ n, m ≤ 200000",
+      "1 ≤ n + m",
+      "-10^9 ≤ القيم ≤ 10^9",
+      "المصفوفتين مرتبتين",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "3 3\n1 3 5\n2 4 6\n",
+        "output": "1 2 3 4 5 6\n"
+      },
+      {
+        "input": "2 2\n1 2\n3 4\n",
+        "output": "1 2 3 4\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "3 3\n1 3 5\n2 4 6\n",
+        "is_sample": true
+      },
+      {
+        "input": "2 2\n1 2\n3 4\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 1\n5\n7\n"
+      },
+      {
+        "input": "3 0\n1 2 3\n\n"
+      },
+      {
+        "input": "0 3\n\n4 5 6\n"
+      },
+      {
+        "input": "4 4\n1 1 2 2\n1 2 3 4\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "الترتيب بعد الدمج بيمشي، بس المطلوب أسرع."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "مؤشر لكل مصفوفة، وكل مرة خد الأصغر وحطّه في الناتج."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "while المؤشرين لسه جوه: خد الأصغر وقدّمه، وبعدها ضيف الباقي من المصفوفة اللي لسه فيها عناصر."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst raw=fs.readFileSync(0,'utf8').split('\\n');\nconst [n,m]=raw[0].trim().split(/\\s+/).map(Number);\nconst A=n>0 && raw[1] ? raw[1].trim().split(/\\s+/).map(Number).slice(0,n) : [];\nconst B=m>0 && raw[2] ? raw[2].trim().split(/\\s+/).map(Number).slice(0,m) : [];\nconst out=[];\nlet i=0,j=0;\nwhile(i<A.length && j<B.length){ if(A[i]<=B[j]) out.push(A[i++]); else out.push(B[j++]); }\nwhile(i<A.length) out.push(A[i++]);\nwhile(j<B.length) out.push(B[j++]);\nconsole.log(out.join(' '));",
+    "brute": "const fs=require('fs');\nconst raw=fs.readFileSync(0,'utf8').split('\\n');\nconst [n,m]=raw[0].trim().split(/\\s+/).map(Number);\nconst A=n>0 && raw[1] ? raw[1].trim().split(/\\s+/).map(Number).slice(0,n) : [];\nconst B=m>0 && raw[2] ? raw[2].trim().split(/\\s+/).map(Number).slice(0,m) : [];\nconst all=[...A,...B].sort((x,y)=>x-y);\nconsole.log(all.join(' '));"
+  }
+]

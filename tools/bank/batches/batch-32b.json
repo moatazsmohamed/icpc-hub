@@ -1,0 +1,73 @@
+[
+  {
+    "slug": "count-frequency-of-element",
+    "code": "A",
+    "title": "عدد مرات ظهور قيمة",
+    "title_en": "Frequency of a Value",
+    "topic": "Data Structures",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح، وعندك q استعلام، كل استعلام بيديك قيمة x والمطلوب عدد مرات ظهورها في المصفوفة.\n\nمثال: المصفوفة [1, 2, 2, 3, 2] والاستعلام 2 → الجواب 3. والاستعلام 5 → 0.\n\nالمرور على المصفوفة لكل استعلام بطيء مع q كبير. فكّر إزاي تجهّز الإجابات مرة واحدة قبل ما تبدأ.",
+    "input_format": "السطر الأول فيه n و q. السطر التاني فيه n عدد صحيح. بعدهم q سطر، كل سطر فيه قيمة x.",
+    "output_format": "اطبع q سطر، كل سطر فيه عدد مرات ظهور x.",
+    "constraints": [
+      "1 ≤ n, q ≤ 200000",
+      "-10^9 ≤ القيم ≤ 10^9",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "5 2\n1 2 2 3 2\n2\n5\n",
+        "output": "3\n0\n"
+      },
+      {
+        "input": "1 1\n7\n7\n",
+        "output": "1\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "5 2\n1 2 2 3 2\n2\n5\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 1\n7\n7\n",
+        "is_sample": true
+      },
+      {
+        "input": "3 3\n1 1 1\n1\n2\n3\n"
+      },
+      {
+        "input": "4 2\n-1 0 -1 5\n-1\n0\n"
+      },
+      {
+        "input": "2 1\n9 9\n9\n"
+      },
+      {
+        "input": "6 3\n1 2 3 1 2 1\n1\n2\n3\n"
+      },
+      {
+        "input": "5 1\n-5 -5 -5 -5 -5\n-5\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "المرور لكل استعلام O(nq) بطيء."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "احسب تكرار كل قيمة مرة واحدة في قاموس."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "قاموس من القيمة لعدد مراتها، وكل استعلام جوابه من القاموس مباشرة (0 لو مش موجود)."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet k=0;\nconst n=d[k++], q=d[k++];\nconst cnt=new Map();\nfor(let i=0;i<n;i++){ const x=d[k++]; cnt.set(x,(cnt.get(x)??0)+1); }\nconst out=[];\nfor(let i=0;i<q;i++){ const x=d[k++]; out.push(cnt.get(x)??0); }\nconsole.log(out.join('\\n'));",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet k=0;\nconst n=d[k++], q=d[k++];\nconst a=d.slice(k,k+n); k+=n;\nconst out=[];\nfor(let i=0;i<q;i++){ const x=d[k++]; let c=0; for(const v of a) if(v===x) c++; out.push(c); }\nconsole.log(out.join('\\n'));"
+  }
+]

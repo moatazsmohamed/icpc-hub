@@ -1,0 +1,435 @@
+[
+  {
+    "slug": "peak-element-index",
+    "code": "A",
+    "title": "موضع عنصر القمة",
+    "title_en": "Peak Element Index",
+    "topic": "Binary Search",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح مختلف. عنصر القمة هو عنصر أكبر من جيرانه: لو في النص لازم يكون أكبر من اللي قبله واللي بعده، ولو في أول المصفوفة يكفي إنه أكبر من اللي بعده، ولو في الآخر يكفي إنه أكبر من اللي قبله.\n\nالمصفوفة فيها قمة واحدة بالظبط، والمطلوب موضعها (بمفاتيح من 1).\n\nمثال: [1, 3, 2] القمة في الموضع 2 (القيمة 3). و[1, 5, 2] القمة في الموضع 2 (القيمة 5).\n\nالمرور من الأول بيمشي، بس المطلوب تستغل إنك محتاج أي قمة، فتقدر تنصّف البحث على أساس اتجاه الميل.",
+    "input_format": "السطر الأول فيه n. السطر التاني فيه n عدد صحيح مختلف.",
+    "output_format": "اطبع موضع عنصر القمة.",
+    "constraints": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ القيم ≤ 10^9",
+      "القيم مختلفة وفيها قمة واحدة",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "3\n1 3 2\n",
+        "output": "2\n"
+      },
+      {
+        "input": "3\n1 5 2\n",
+        "output": "2\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "3\n1 3 2\n",
+        "is_sample": true
+      },
+      {
+        "input": "3\n1 5 2\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n7\n"
+      },
+      {
+        "input": "2\n2 1\n"
+      },
+      {
+        "input": "4\n1 2 3 4\n"
+      },
+      {
+        "input": "4\n4 3 2 1\n"
+      },
+      {
+        "input": "5\n1 5 4 3 2\n"
+      },
+      {
+        "input": "5\n1 2 3 4 5\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "المرور من الأول بيمشي، بس فيه أسرع."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "لو a[mid] أصغر من اللي بعده، فيه قمة على اليمين، غير كده على الشمال."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "binary search: لو a[mid] < a[mid+1] اتحرك يمين، غير كده شمال، ولما lo = hi ده موضع قمة."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nlet lo=0, hi=n-1;\nwhile(lo<hi){\n  const mid=(lo+hi)>>1;\n  if(a[mid]<a[mid+1]) lo=mid+1; else hi=mid;\n}\nconsole.log(lo+1);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nfor(let i=0;i<n;i++){\n  const leftOk = i===0 || a[i]>a[i-1];\n  const rightOk = i===n-1 || a[i]>a[i+1];\n  if(leftOk && rightOk){ console.log(i+1); break; }\n}"
+  },
+  {
+    "slug": "bubble-sort-swap-count",
+    "code": "B",
+    "title": "عدد التبديلات في الترتيب الفقاعي",
+    "title_en": "Bubble Sort Swap Count",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nالترتيب الفقاعي بيمشي على المصفوفة وبيقارن كل عنصر باللي بعده، ولو الترتيب غلط بيبدّلهم. المطلوب عدد التبديلات اللي هيعملها الترتيب الفقاعي عشان يرتب المصفوفة تصاعديًا.\n\nمثال: [3, 1, 2] التبديلات: (3,1) ثم (3,2) → 2 تبديلات. و[1, 2, 3] مفيش تبديلات.\n\nعدد التبديلات ده بيساوي عدد الانقلابات في المصفوفة، لكن تنفيذ الترتيب الفقاعي نفسه O(n²) وبيبطأ مع n كبيرة. فكّر إزاي تعدّ الانقلابات بسرعة.",
+    "input_format": "السطر الأول فيه n. السطر التاني فيه n عدد صحيح.",
+    "output_format": "اطبع عدد التبديلات.",
+    "constraints": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ القيم ≤ 10^9",
+      "الجواب ممكن يكون كبير",
+      "الزمن المتاح: 2 ثانية"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "3\n3 1 2\n",
+        "output": "2\n"
+      },
+      {
+        "input": "3\n1 2 3\n",
+        "output": "0\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "3\n3 1 2\n",
+        "is_sample": true
+      },
+      {
+        "input": "3\n1 2 3\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n5\n"
+      },
+      {
+        "input": "2\n2 1\n"
+      },
+      {
+        "input": "4\n4 3 2 1\n"
+      },
+      {
+        "input": "5\n2 1 4 3 5\n"
+      },
+      {
+        "input": "4\n1 1 2 2\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "تنفيذ الترتيب الفقاعي نفسه بطيء. عدّ الانقلابات مباشرة."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "كل تبديل في الترتيب الفقاعي بيصلّح انقلاب واحد."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "استخدم merge sort وعدّ الانقلابات وقت الدمج (زي مسألة عدد الانقلابات)."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nlet swaps=0;\nconst sort=(arr)=>{\n  if(arr.length<2) return arr;\n  const mid=arr.length>>1;\n  const L=sort(arr.slice(0,mid)), R=sort(arr.slice(mid));\n  const out=[]; let i=0,j=0;\n  while(i<L.length && j<R.length){\n    if(L[i]<=R[j]) out.push(L[i++]);\n    else { swaps += L.length-i; out.push(R[j++]); }\n  }\n  while(i<L.length) out.push(L[i++]);\n  while(j<R.length) out.push(R[j++]);\n  return out;\n};\nsort(a);\nconsole.log(swaps);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nlet swaps=0;\nfor(let i=0;i<n;i++) for(let j=0;j+1<n-i;j++) if(a[j]>a[j+1]){ const t=a[j]; a[j]=a[j+1]; a[j+1]=t; swaps++; }\nconsole.log(swaps);"
+  },
+  {
+    "slug": "move-zeroes-end",
+    "code": "C",
+    "title": "نقل الأصفار للآخر",
+    "title_en": "Move Zeroes to the End",
+    "topic": "Data Structures",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح. المطلوب تحرّك كل الأصفار لآخر المصفوفة، مع الحفاظ على ترتيب باقي الأعداد زي ما هو.\n\nمثال: [0, 1, 0, 3, 12] بتتحول لـ [1, 3, 12, 0, 0]. و[1, 2, 3] بتفضل زي ما هي. و[0, 0, 0] بتفضل زي ما هي.\n\nممكن تعمل مصفوفة جديدة وتحط الأعداد بعدين الأصفار، بس فيه طريقة بمرور واحد على المصفوفة نفسها باستخدام مؤشرين.",
+    "input_format": "السطر الأول فيه n. السطر التاني فيه n عدد صحيح.",
+    "output_format": "اطبع المصفوفة بعد التحريك، بين الأرقام مسافة.",
+    "constraints": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ القيم ≤ 10^9",
+      "الترتيب النسبي لازم يتفضل زي ما هو",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "5\n0 1 0 3 12\n",
+        "output": "1 3 12 0 0\n"
+      },
+      {
+        "input": "3\n1 2 3\n",
+        "output": "1 2 3\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "5\n0 1 0 3 12\n",
+        "is_sample": true
+      },
+      {
+        "input": "3\n1 2 3\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n0\n"
+      },
+      {
+        "input": "1\n5\n"
+      },
+      {
+        "input": "4\n0 0 0 0\n"
+      },
+      {
+        "input": "5\n1 0 2 0 3\n"
+      },
+      {
+        "input": "4\n-1 0 -2 0\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "ممكن تعمل مصفوفة جديدة، بس الأفضل تتحرك جوه نفس المصفوفة."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "خلي مؤشر لأول مكان فاضي، وكل عدد غير صفر حطه هناك وقدّمه."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "مرور واحد: لو العنصر مش صفر بدّله مع موضع المؤشر وقدّمه، وفي الآخر الباقي أصفار."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nlet w=0;\nfor(let i=0;i<n;i++) if(a[i]!==0){ const t=a[w]; a[w]=a[i]; a[i]=t; w++; }\nconsole.log(a.join(' '));",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nconst out=a.filter((x)=>x!==0);\nwhile(out.length<n) out.push(0);\nconsole.log(out.join(' '));"
+  },
+  {
+    "slug": "count-vowels-consonants",
+    "code": "D",
+    "title": "عدد الحروف المتحركة والساكنة",
+    "title_en": "Count Vowels and Consonants",
+    "topic": "Strings",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك نص من حروف إنجليزي صغيرة. الحروف المتحركة هي a وe وi وo وu، وأي حرف تاني يعتبر ساكن.\n\nالمطلوب عدد الحروف المتحركة وعدد الحروف الساكنة في النص.\n\nمثال: \"hello\" فيها e وo (متحركين) وh وl وl (سواكن)، فالجواب \"2 3\". و\"aeiou\" الجواب \"5 0\".\n\nاطبع العددين في سطر واحد: المتحركة الأول بعدها الساكنة.",
+    "input_format": "سطر واحد فيه النص.",
+    "output_format": "اطبع عددين بينهم مسافة: عدد المتحركة ثم عدد السواكن.",
+    "constraints": [
+      "1 ≤ طول النص ≤ 100000",
+      "الحروف: a-z بس",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "hello\n",
+        "output": "2 3\n"
+      },
+      {
+        "input": "aeiou\n",
+        "output": "5 0\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "hello\n",
+        "is_sample": true
+      },
+      {
+        "input": "aeiou\n",
+        "is_sample": true
+      },
+      {
+        "input": "a\n"
+      },
+      {
+        "input": "b\n"
+      },
+      {
+        "input": "bcdfg\n"
+      },
+      {
+        "input": "programming\n"
+      },
+      {
+        "input": "zzzzeeee\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "محرد مرور واحد على الحروف وعدّ."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "اعمل مجموعة بالحروف المتحركة الخمسة واختبر كل حرف."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "لكل حرف: لو موجود في المجموعة زوّد عدّاد المتحركة، غير كده زوّد الساكنة."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').replace(/\\r/g,'').trim();\nconst vowels=new Set(['a','e','i','o','u']);\nlet v=0, c=0;\nfor(const ch of s){ if(vowels.has(ch)) v++; else c++; }\nconsole.log(v+' '+c);",
+    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').replace(/\\r/g,'').trim();\nconst v=(s.match(/[aeiou]/g) ?? []).length;\nconsole.log(v+' '+(s.length-v));"
+  },
+  {
+    "slug": "count-odd-even-numbers",
+    "code": "E",
+    "title": "عدد الأعداد الفردية والزوجية",
+    "title_en": "Count Odd and Even Numbers",
+    "topic": "Math",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح. المطلوب عدد الأعداد الزوجية وعدد الأعداد الفردية.\n\nالعدد الزوجي هو اللي بيقبل القسمة على 2 من غير باقي، والفردي عكس كده. الصفر يعتبر زوجي. والأعداد السالبة بتتبع نفس القاعدة: -4 زوجي و-3 فردي.\n\nاطبع العددين في سطر واحد: الزوجية الأول بعدها الفردية.\n\nمثال: [1, 2, 3, 4] → \"2 2\". و[-3, 0, 7] → \"1 2\".",
+    "input_format": "السطر الأول فيه n. السطر التاني فيه n عدد صحيح.",
+    "output_format": "اطبع عددين بينهم مسافة: الزوجية ثم الفردية.",
+    "constraints": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ القيم ≤ 10^9",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "4\n1 2 3 4\n",
+        "output": "2 2\n"
+      },
+      {
+        "input": "3\n-3 0 7\n",
+        "output": "1 2\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "4\n1 2 3 4\n",
+        "is_sample": true
+      },
+      {
+        "input": "3\n-3 0 7\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n0\n"
+      },
+      {
+        "input": "1\n-1\n"
+      },
+      {
+        "input": "5\n2 4 6 8 10\n"
+      },
+      {
+        "input": "4\n-2 -4 5 7\n"
+      },
+      {
+        "input": "3\n1000000000 -1000000000 999999999\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "مرور واحد يكفي، والباقي على 2 بيحدد النوع."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "خد بالك من الأعداد السالبة: الباقي في بعض اللغات بيطلع سالب."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "اختبر x % 2 === 0 بعد ما تاخد القيمة المطلقة، أو استخدم x % 2 !== 0 للفردي."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nlet even=0, odd=0;\nfor(let i=0;i<n;i++){\n  const x=d[1+i];\n  if(Math.abs(x)%2===0) even++; else odd++;\n}\nconsole.log(even+' '+odd);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nlet even=0, odd=0;\nfor(let i=0;i<n;i++){\n  const x=d[1+i];\n  let r=x;\n  while(r<0) r+=2;\n  while(r>=2) r-=2;\n  if(r===0) even++; else odd++;\n}\nconsole.log(even+' '+odd);"
+  },
+  {
+    "slug": "longest-consecutive-sequence-len",
+    "code": "F",
+    "title": "أطول سلسلة أعداد متتالية",
+    "title_en": "Longest Consecutive Sequence",
+    "topic": "Data Structures",
+    "difficulty": "Hard",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح غير مرتبة. المطلوب طول أطول سلسلة أعداد متتالية (زي x, x+1, x+2, ...) موجودة في المصفوفة، بغض النظر عن ترتيبها أو مواضعها.\n\nمثال: [100, 4, 200, 1, 3, 2] أطول سلسلة هي 1, 2, 3, 4 وطولها 4. و[10, 5, 12, 3] أطول سلسلة طولها 1.\n\nالترتيب بيمشي بس بيكلّف O(n log n). المطلوب حل بوقت خطي تقريبًا: فكّر إزاي تعرف بسرعة إن الرقم ده بداية سلسلة (يعني اللي قبله مش موجود).",
+    "input_format": "السطر الأول فيه n. السطر التاني فيه n عدد صحيح.",
+    "output_format": "اطبع طول أطول سلسلة متتالية.",
+    "constraints": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ القيم ≤ 10^9",
+      "القيم ممكن تتكرر",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 300,
+    "samples": [
+      {
+        "input": "6\n100 4 200 1 3 2\n",
+        "output": "4\n"
+      },
+      {
+        "input": "4\n10 5 12 3\n",
+        "output": "1\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "6\n100 4 200 1 3 2\n",
+        "is_sample": true
+      },
+      {
+        "input": "4\n10 5 12 3\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n7\n"
+      },
+      {
+        "input": "5\n1 2 3 4 5\n"
+      },
+      {
+        "input": "6\n1 1 2 2 3 3\n"
+      },
+      {
+        "input": "5\n-1 -2 -3 0 1\n"
+      },
+      {
+        "input": "7\n9 1 4 7 3 2 5\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "الترتيب بيمشي، بس فيه حل أسرع بمجموعة (set)."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "الرقم بيعتبر بداية سلسلة لو الرقم اللي قبله مش موجود في المجموعة."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "حط كل الأرقام في set، ولكل بداية سلسلة عدّ x+1, x+2 … لحد ما تقف، وخد أطول طول."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst set=new Set(d.slice(1,1+n));\nlet best=0;\nfor(const x of set){\n  if(set.has(x-1)) continue;\n  let len=1, y=x;\n  while(set.has(y+1)){ y++; len++; }\n  if(len>best) best=len;\n}\nconsole.log(best);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=[...new Set(d.slice(1,1+n))].sort((x,y)=>x-y);\nlet best=0, run=0;\nfor(let i=0;i<a.length;i++){\n  if(i>0 && a[i]===a[i-1]+1) run++; else run=1;\n  if(run>best) best=run;\n}\nconsole.log(best);"
+  }
+]

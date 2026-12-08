@@ -9,7 +9,6 @@ graph LR
     subgraph Browser["المتصفح (React 18 + Vite)"]
         UI["7 صفحات RTL<br/>CodeMirror 6"]
         LIB["src/lib<br/>api · adapters · session · mode"]
-        MOCK["src/data/mock.js<br/>بيانات احتياطية"]
     end
 
     subgraph API["الـ API (Node 20 + Express 4)"]
@@ -25,12 +24,11 @@ graph LR
 
     subgraph JUDGE["محرك التصحيح"]
         DOCKER["judge service<br/>Docker sandbox على VPS"]
-        PISTON["Piston العام<br/>fallback"]
+        PISTON["Piston العام<br/>مقفول افتراضيًا"]
     end
 
     UI --> LIB
     LIB -->|"fetch + Bearer token"| ROUTES
-    LIB -.->|"API مش متاح"| MOCK
     ROUTES --> AUTH
     ROUTES -->|"service_role"| PG
     ROUTES --> WORKER
@@ -135,7 +133,7 @@ sequenceDiagram
 | `PORT` | اختياري | 8787 افتراضيًا |
 | `TRUST_PROXY` | اختياري | عدد هوبات الـ proxy أو قايمة CIDR. في الإنتاج لازم يتحدد |
 | `ALLOWED_ORIGINS` | اختياري | أصول الـ CORS مفصولة بفواصل. ممنوع `*` |
-| `JUDGE_BACKEND` | اختياري | `auto` (افتراضي) · `docker` · `piston` |
+| `JUDGE_BACKEND` | اختياري | `auto` (افتراضي) · `docker` · `judge0` · `piston` · `none` — النشرة العامة شغالة بـ `none` |
 | `JUDGE_SERVICE_URL` | اختياري | عنوان خدمة التصحيح |
 | `JUDGE_TIMEOUT_MS` | اختياري | أقصى وقت لتسليمة واحدة |
 | `JUDGE_FALLBACK_TO_PISTON` | اختياري | الرجوع لـ Piston لو الـ VPS وقع. مقفول افتراضيًا |

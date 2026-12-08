@@ -11,9 +11,9 @@
  */
 import { Router } from 'express';
 import { supabaseAdmin } from '../lib/supabase.js';
-import { joinTeamSchema, parse } from '../lib/validate.js';
+import { createTeamSchema, joinTeamSchema, parse } from '../lib/validate.js';
 import { forbidden, notFound, conflict } from '../lib/errors.js';
-import { requireAuth, isAdmin } from '../lib/auth.js';
+import { requireAuth, requireRole, isAdmin } from '../lib/auth.js';
 import { log } from '../lib/logger.js';
 import { buildTeamDashboard } from '../lib/teamStats.js';
 import { teamLeaderboard } from '../lib/ranking.js';
@@ -159,6 +159,47 @@ teamsRouter.get('/:id', requireAuth, async (req, res, next) => {
  * سيبنا DELETE للعميل، لازم نسيب سياسة عليها، وأي سياسة على الجدول ده بتفتح
  * باب تصعيد. كل الكتابة بقت من هنا بمفتاح السيرفر، وكل واحد بيشيل نفسه بس.
  */
+/**
+ * إنشاء فريق — مدرب أو أدمن بس.
+ *
+ * ليه المسار ده موجود: من غير ما المدرب يقدر يعمل فريق، حساب المدرب
+ * الجديد مالوش أي استخدام — /api/teams/mine بيرجع 404 ومفيش كود دعوة
+ * يوزّعه على طلابه. الإنشاء هنا بمفتاح السيرفر، والـ coach_id دايمًا
+ * المستخدم نفسه (مفيش طريقة تعمل فريق باسم حد تاني).
+ *
+ * قرار منتج: مدرب واحد = فريق واحد. الفريق التاني بيرجع 409 بدل ما
+ * لوحة المدرب تبقى غامضة (بترجع أول فريق بس).
+ */
+teamsRouter.post('/', requireAuth, requireRole('coach', 'admin'), async (req, res, next) => {
+  try {
+    const body = parse(createTeamSchema, req.body);
+
+    const { data: existing } = await supabaseAdmin
+      .from('teams')
+      .select('id, name')
+      .eq('coach_id', req.user.id)
+      .limit(1)
+      .maybeSingle();
+    if (existing) throw conflict('عندك فريق بالفعل');
+
+    const { data, error } = await supabaseAdmin
+      .from('teams')
+      .insert({
+        name: body.name,
+        university: body.university ?? req.user.university ?? null,
+        coach_id: req.user.id,
+      })
+      .select('id, name, university, invite_code, created_at')
+      .maybeSingle();
+    if (error) throw error;
+
+    log.info('team.created', { user_id: req.user.id, team_id: data.id });
+    res.status(201).json({ team: data });
+  } catch (err) {
+    next(err);
+  }
+});
+
 teamsRouter.post('/leave', requireAuth, async (req, res, next) => {
   try {
     const { data, error } = await supabaseAdmin

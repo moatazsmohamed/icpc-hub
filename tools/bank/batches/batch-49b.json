@@ -1,0 +1,69 @@
+[
+  {
+    "slug": "count-numbers-divisible-by-three",
+    "code": "A",
+    "title": "أعداد تقبل القسمة على 3 في نطاق",
+    "title_en": "Numbers Divisible by Three",
+    "topic": "Math",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك عددين l وr. المطلوب عدد الأعداد الصحيحة في النطاق من l لـ r (شامل الطرفين) اللي بتقبل القسمة على 3.\n\nمثال: l = 1 وr = 10 → الأعداد 3, 6, 9 → 3. وl = 3 وr = 3 → 1. وl = 4 وr = 5 → 0.\n\nالمرور على كل عدد ممكن يكون بطيء لو النطاق كبير جدًا، بس تقدر تحسب عدد المضاعفات لحد r وتطرح اللي قبل l.",
+    "input_format": "سطر واحد فيه l وr.",
+    "output_format": "اطبع عدد الأعداد.",
+    "constraints": [
+      "1 ≤ l ≤ r ≤ 10^18",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "1 10\n",
+        "output": "3\n"
+      },
+      {
+        "input": "4 5\n",
+        "output": "0\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "1 10\n",
+        "is_sample": true
+      },
+      {
+        "input": "4 5\n",
+        "is_sample": true
+      },
+      {
+        "input": "3 3\n"
+      },
+      {
+        "input": "1 3\n"
+      },
+      {
+        "input": "10 20\n"
+      },
+      {
+        "input": "1000000000000000 1000000000000000\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "عدد المضاعفات لحد x = x ÷ 3 (بقسمة صحيحة)."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "اطرح مضاعفات ما قبل l من مضاعفات لحد r."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "الجواب = r/3 - (l-1)/3 (بأرقام كبيرة BigInt)."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst [l,r]=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(BigInt);\nconsole.log(String(r/3n - (l-1n)/3n));",
+    "brute": "const fs=require('fs');\nconst [l,r]=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet c=0;\nfor(let x=l;x<=r;x++) if(x%3===0) c++;\nconsole.log(c);"
+  }
+]

@@ -8,6 +8,9 @@ RUN apt-get update \
 COPY runner.py /judge/runner.py
 RUN chmod 0555 /judge/runner.py
 
-# الـ runner بيشتغل root جوه الحاوية عشان ينزل بكود الطالب لـ nobody قبل exec.
+# الحاوية بتشتغل بمستخدم غير root: الأعلام في dockerArgs.mjs بتمرر
+# --user 65534:65534، والسطر اللي تحت بيضمن نفس الحاجة لو حد شغّل الصورة
+# بإيده. مفيش صلاحيات إضافية: كل الكتابة بتحصل في /tmp (tmpfs).
+USER 65534:65534
 
 ENTRYPOINT ["python3", "-I", "/judge/runner.py"]

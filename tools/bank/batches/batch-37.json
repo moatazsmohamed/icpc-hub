@@ -1,0 +1,413 @@
+[
+  {
+    "slug": "min-jumps-to-end",
+    "code": "A",
+    "title": "أقل عدد قفزات للنهاية",
+    "title_en": "Minimum Jumps",
+    "topic": "Greedy",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد غير سالب، كل قيمة بتقول أقصى عدد خطوات تقدر تقفزه من الموضع ده. بتبدأ من أول عنصر والمطلوب أقل عدد قفزات توصل بيه لآخر عنصر. المضمون إن الوصول ممكن.\n\nمثال: [2, 3, 1, 1, 4] أقل قفزات: من 0 لـ 1 (قفزة) وبعدها لـ 4 (قفزة تانية) → 2.\n\nالحل الجشع بيحسب أقصى موضع تقدر توصله بالقفزات اللي عدّيتها، ولما توصل لآخر موضع في المدى بتزوّد القفزة.",
+    "input_format": "السطر الأول فيه n. السطر التاني فيه n عدد غير سالب.",
+    "output_format": "اطبع أقل عدد قفزات.",
+    "constraints": [
+      "1 ≤ n ≤ 200000",
+      "0 ≤ القيم ≤ 10^5",
+      "الوصول للنهاية مضمون",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "5\n2 3 1 1 4\n",
+        "output": "2\n"
+      },
+      {
+        "input": "1\n0\n",
+        "output": "0\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "5\n2 3 1 1 4\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n0\n",
+        "is_sample": true
+      },
+      {
+        "input": "2\n1 0\n"
+      },
+      {
+        "input": "3\n1 1 1\n"
+      },
+      {
+        "input": "6\n2 1 1 1 1 1\n"
+      },
+      {
+        "input": "4\n3 0 1 0\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "مش محتاج تجرّب كل المسارات."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "خلي عندك نهاية المدى الحالي وأبعد موضع تقدر توصله."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "لكل موضع: حدّث أبعد موضع، ولما توصل لنهاية المدى زوّد القفزات وخلي نهاية المدى = أبعد موضع."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nif(n===1){ console.log(0); process.exit(0); }\nlet jumps=0, curEnd=0, farthest=0;\nfor(let i=0;i<n-1;i++){\n  farthest=Math.max(farthest, i+a[i]);\n  if(i===curEnd){ jumps++; curEnd=farthest; }\n}\nconsole.log(jumps);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nconst INF=1e9;\nconst dp=new Array(n).fill(INF);\ndp[0]=0;\nfor(let i=0;i<n;i++){\n  for(let j=1;j<=a[i]&&i+j<n;j++) dp[i+j]=Math.min(dp[i+j], dp[i]+1);\n}\nconsole.log(dp[n-1]);"
+  },
+  {
+    "slug": "count-triplets-sum-zero",
+    "code": "B",
+    "title": "ثلاثيات مجموعها صفر",
+    "title_en": "Triplets Summing to Zero",
+    "topic": "Data Structures",
+    "difficulty": "Hard",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح. المطلوب عدد الثلاثيات (i < j < k) اللي مجموع عناصرها بيساوي صفر.\n\nمثال: [-1, 0, 1, 2, -1] الثلاثيات: (-1, 0, 1) مرتين، و(-1, -1, 2) مرة، فالجواب 3. و[1, 2, 3] الجواب 0.\n\nتجريب كل الثلاثيات O(n³). رتّب المصفوفة وبعدها لكل عنصر دوّر على زوجين بمؤشرين من الطرفين، والوقت يبقى O(n²).",
+    "input_format": "السطر الأول فيه n. السطر التاني فيه n عدد صحيح.",
+    "output_format": "اطبع عدد الثلاثيات.",
+    "constraints": [
+      "1 ≤ n ≤ 2000",
+      "-10^9 ≤ القيم ≤ 10^9",
+      "الثلاثية بمواضعها، فالتكرار في القيم بيتحسب",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 400,
+    "samples": [
+      {
+        "input": "5\n-1 0 1 2 -1\n",
+        "output": "3\n"
+      },
+      {
+        "input": "3\n1 2 3\n",
+        "output": "0\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "5\n-1 0 1 2 -1\n",
+        "is_sample": true
+      },
+      {
+        "input": "3\n1 2 3\n",
+        "is_sample": true
+      },
+      {
+        "input": "3\n0 0 0\n"
+      },
+      {
+        "input": "4\n-2 -1 1 2\n"
+      },
+      {
+        "input": "2\n0 0\n"
+      },
+      {
+        "input": "6\n-1 -1 -1 2 2 0\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "الترتيب بيسهّل البحث عن الزوج المكمّل."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "لكل i، محتاج زوجين مجموعهما -a[i]."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "مؤشرين l وr بعد ترتيب المصفوفة، وحرّكهم حسب مجموع a[l]+a[r] مقارنة بـ -a[i]."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n).sort((x,y)=>x-y);\nlet count=0;\nfor(let i=0;i<n-2;i++){\n  let l=i+1, r=n-1;\n  while(l<r){\n    const s=a[i]+a[l]+a[r];\n    if(s===0){\n      if(a[l]===a[r]){\n        const m=r-l+1;\n        count+=m*(m-1)/2;\n        break;\n      }\n      let cl=1, cr=1;\n      while(l+cl<r&&a[l+cl]===a[l]) cl++;\n      while(r-cr>l&&a[r-cr]===a[r]) cr++;\n      count+=cl*cr;\n      l+=cl; r-=cr;\n    } else if(s<0) l++;\n    else r--;\n  }\n}\nconsole.log(count);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nlet c=0;\nfor(let i=0;i<n;i++) for(let j=i+1;j<n;j++) for(let k=j+1;k<n;k++) if(a[i]+a[j]+a[k]===0) c++;\nconsole.log(c);"
+  },
+  {
+    "slug": "merge-k-sorted-arrays",
+    "code": "C",
+    "title": "دمج k مصفوفات مرتبة",
+    "title_en": "Merge K Sorted Arrays",
+    "topic": "Data Structures",
+    "difficulty": "Hard",
+    "statement_ar": "## المسألة\n\nعندك k مصفوفة، كل واحدة منهم مرتبة تصاعديًا. المطلوب دمجهم كلهم في مصفوفة واحدة مرتبة.\n\nمثال: [1, 4, 7] و[2, 5] و[3, 6, 8] → [1, 2, 3, 4, 5, 6, 7, 8].\n\nتقدر تجمعهم كلهم وترتب من الأول، وده مقبول لكنه مش مستغل إن كل مصفوفة مرتبة أصلًا. الحل الأفضل بيستخدم طابور أولوية بياخد أصغر عنصر من بدايات المصفوفات.",
+    "input_format": "السطر الأول فيه k. بعدهم k سطر، كل سطر بيبدأ بعدد عناصر المصفوفة وبعدها عناصرها.",
+    "output_format": "اطبع المصفوفة المدموجة بينها مسافة.",
+    "constraints": [
+      "1 ≤ k ≤ 1000",
+      "مجموع العناصر ≤ 200000",
+      "-10^9 ≤ القيم ≤ 10^9",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 400,
+    "samples": [
+      {
+        "input": "3\n3 1 4 7\n2 2 5\n3 3 6 8\n",
+        "output": "1 2 3 4 5 6 7 8\n"
+      },
+      {
+        "input": "2\n1 5\n1 1\n",
+        "output": "1 5\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "3\n3 1 4 7\n2 2 5\n3 3 6 8\n",
+        "is_sample": true
+      },
+      {
+        "input": "2\n1 5\n1 1\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n3 1 2 3\n"
+      },
+      {
+        "input": "2\n2 1 2\n2 3 4\n"
+      },
+      {
+        "input": "3\n1 0\n1 0\n1 0\n"
+      },
+      {
+        "input": "2\n3 -5 0 5\n3 -3 0 3\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "الجمع والترتيب بسيط لكن بيكرر شغل."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "في كل خطوة عايز أصغر عنصر بين بدايات المصفوفات."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "طابور أولوية فيه (القيمة، رقم المصفوفة، الموضع)، اسحب الأصغر وضيف اللي بعده من نفس المصفوفة."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst k=d[p++];\nconst arrs=[];\nfor(let i=0;i<k;i++){ const len=d[p++]; arrs.push(d.slice(p,p+len)); p+=len; }\nconst heap=[];\nfunction push(x){ heap.push(x); let i=heap.length-1; while(i>0){ const par=(i-1)>>1; if(heap[par][0]<=heap[i][0]) break; [heap[par],heap[i]]=[heap[i],heap[par]]; i=par; } }\nfunction pop(){ const top=heap[0]; const last=heap.pop(); if(heap.length){ heap[0]=last; let i=0; for(;;){ const l=2*i+1, r=l+1; let m=i; if(l<heap.length&&heap[l][0]<heap[m][0]) m=l; if(r<heap.length&&heap[r][0]<heap[m][0]) m=r; if(m===i) break; [heap[m],heap[i]]=[heap[i],heap[m]]; i=m; } } return top; }\nfor(let i=0;i<k;i++) if(arrs[i].length) push([arrs[i][0], i, 0]);\nconst out=[];\nwhile(heap.length){\n  const [val, ai, idx]=pop();\n  out.push(val);\n  if(idx+1<arrs[ai].length) push([arrs[ai][idx+1], ai, idx+1]);\n}\nconsole.log(out.join(' '));",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst k=d[p++];\nconst all=[];\nfor(let i=0;i<k;i++){ const len=d[p++]; for(let j=0;j<len;j++) all.push(d[p++]); }\nall.sort((x,y)=>x-y);\nconsole.log(all.join(' '));"
+  },
+  {
+    "slug": "count-substrings-with-all-vowels",
+    "code": "D",
+    "title": "أجزاء فيها كل الحروف المتحركة",
+    "title_en": "Substrings With All Vowels",
+    "topic": "Strings",
+    "difficulty": "Hard",
+    "statement_ar": "## المسألة\n\nعندك نص مكوّن من حروف إنجليزية صغيرة. المطلوب عدد الأجزاء المتصلة اللي فيها الحروف المتحركة الخمسة كلهم (a, e, i, o, u) مرة واحدة على الأقل.\n\nمثال: \"aeiou\" فيه جزء واحد هو النص كله، فالجواب 1. و\"aaeeiioouu\" الجواب 1 برضه لأن كل الأجزاء الأصغر مش هتجمع الخمسة. و\"abc\" الجواب 0.\n\nعدّ الأجزاء واحد واحد بطيء. فكّر إنك تحسب عدد الأجزاء اللي فيها كل الحروف بطرح عدد الأجزاء اللي ناقصة حرف أو أكتر.",
+    "input_format": "سطر واحد فيه النص.",
+    "output_format": "اطبع عدد الأجزاء.",
+    "constraints": [
+      "1 ≤ طول النص ≤ 200000",
+      "حروف إنجليزية صغيرة",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 400,
+    "samples": [
+      {
+        "input": "aeiou\n",
+        "output": "1\n"
+      },
+      {
+        "input": "abc\n",
+        "output": "0\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "aeiou\n",
+        "is_sample": true
+      },
+      {
+        "input": "abc\n",
+        "is_sample": true
+      },
+      {
+        "input": "aaeeiioouu\n"
+      },
+      {
+        "input": "a\n"
+      },
+      {
+        "input": "aeiouxaeiou\n"
+      },
+      {
+        "input": "uioeaxyz\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "الأجزاء اللي فيها كل الحروف = الكل ناقص اللي ناقصها حرف."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "استخدم مبدأ التضمين والاستبعاد على الـ 5 حروف."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "لكل مجموعة جزئية من الحروف (32 حالة): عدّ الأجزاء اللي حروفها كلها من بره المجموعة = لكل سلسلة طول L فيها → L(L+1)/2، وبعدها اجمع بالإشارة."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconst vowels='aeiou';\nlet total=0;\nfor(let mask=0;mask<32;mask++){\n  let count=0;\n  for(let i=0;i<s.length;i++){\n    const ch=s[i];\n    const vi=vowels.indexOf(ch);\n    if(vi!==-1 && (mask>>vi)&1) continue;\n    let j=i;\n    while(j<s.length){\n      const vj=vowels.indexOf(s[j]);\n      if(vj!==-1 && (mask>>vj)&1) break;\n      j++;\n    }\n    const len=j-i;\n    count += len*(len+1)/2;\n    i=j;\n  }\n  let bits=0;\n  for(let b=0;b<5;b++) if((mask>>b)&1) bits++;\n  total += (bits%2===0?1:-1)*count;\n}\nconsole.log(total);",
+    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nlet c=0;\nfor(let i=0;i<s.length;i++){\n  const seen=new Set();\n  for(let j=i;j<s.length;j++){\n    if('aeiou'.includes(s[j])) seen.add(s[j]);\n    if(seen.size===5) c++;\n  }\n}\nconsole.log(c);"
+  },
+  {
+    "slug": "gas-station-circuit",
+    "code": "E",
+    "title": "محطة بداية الرحلة",
+    "title_en": "Gas Station Circuit",
+    "topic": "Greedy",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك n محطة في دايرة. كل محطة فيها كمية بنزين، والمسافة للمحطة اللي بعدها بتاكل كمية معروفة. بتبدأ بخزان فاضي من محطة واحدة، والمطلوب رقم المحطة اللي تقدر تلف بيها الدايرة كاملة. لو مستحيل اطبع -1. الحل مضمون إنه فريد لو موجود.\n\nمثال: بنزين [1, 2, 3, 4, 5] وتكلفة [3, 4, 5, 1, 2] → البداية من المحطة 4 (بالترقيم من 1) لأن مجموع البنزين أكبر من التكلفة.\n\nلو مجموع البنزين أقل من التكلفة، مفيش حل أصلًا. غير كده الحل بيبان في مرور واحد.",
+    "input_format": "السطر الأول فيه n. السطر التاني فيه n عدد (البنزين). السطر التالت فيه n عدد (التكلفة).",
+    "output_format": "اطبع رقم المحطة (بالترقيم من 1) أو -1.",
+    "constraints": [
+      "1 ≤ n ≤ 200000",
+      "0 ≤ القيم ≤ 10^9",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "5\n1 2 3 4 5\n3 4 5 1 2\n",
+        "output": "4\n"
+      },
+      {
+        "input": "3\n1 1 1\n2 2 2\n",
+        "output": "-1\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "5\n1 2 3 4 5\n3 4 5 1 2\n",
+        "is_sample": true
+      },
+      {
+        "input": "3\n1 1 1\n2 2 2\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n5\n5\n"
+      },
+      {
+        "input": "2\n1 2\n2 1\n"
+      },
+      {
+        "input": "3\n2 3 4\n3 4 3\n"
+      },
+      {
+        "input": "4\n0 0 0 10\n1 1 1 1\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "ابدأ بمجموع البنزين ومجموع التكلفة."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "لو الرصيد بقى سالب عند محطة، أي بداية قبلها مستحيلة."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "امشي مرة واحدة: زوّد الرصيد، ولما يبقى سالب ابدأ من المحطة اللي بعدها وصفّر الرصيد."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst n=d[p++];\nconst gas=d.slice(p,p+n); p+=n;\nconst cost=d.slice(p,p+n);\nlet totalGas=0, totalCost=0;\nfor(let i=0;i<n;i++){ totalGas+=gas[i]; totalCost+=cost[i]; }\nif(totalGas<totalCost){ console.log(-1); process.exit(0); }\nlet start=0, tank=0;\nfor(let i=0;i<n;i++){\n  tank += gas[i]-cost[i];\n  if(tank<0){ start=i+1; tank=0; }\n}\nconsole.log(start+1);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst n=d[p++];\nconst gas=d.slice(p,p+n); p+=n;\nconst cost=d.slice(p,p+n);\nlet answer=-1;\nfor(let s=0;s<n;s++){\n  let tank=0, ok=true;\n  for(let k=0;k<n;k++){\n    const i=(s+k)%n;\n    tank += gas[i]-cost[i];\n    if(tank<0){ ok=false; break; }\n  }\n  if(ok){ answer=s+1; break; }\n}\nconsole.log(answer);"
+  },
+  {
+    "slug": "count-occurrences-of-anagram",
+    "code": "F",
+    "title": "عدد مرات ظهور الجناس",
+    "title_en": "Count Anagram Occurrences",
+    "topic": "Strings",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك نص طويل ونص تاني قصير (النمط). المطلوب عدد المواضع في النص الطويل اللي فيها جزء بنفس طول النمط وبيستخدم نفس الحروف بنفس التكرار، بغض النظر عن الترتيب.\n\nمثال: النص \"abab\" والنمط \"ab\" → المواضع: \"ab\" عند 0 و\"ba\" عند 1 و\"ab\" عند 2، فالجواب 3. و\"abc\" و\"d\" → 0.\n\nترتيب الحروف جوه كل نافذة مش مهم، فالمقارنة الصح على عدّ الحروف. حرّك نافذة بطول النمط وقارن العدّادات.",
+    "input_format": "السطر الأول فيه النص الطويل. السطر التاني فيه النمط.",
+    "output_format": "اطبع عدد المواضع.",
+    "constraints": [
+      "1 ≤ طول النمط ≤ طول النص ≤ 200000",
+      "حروف إنجليزية صغيرة",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "abab\nab\n",
+        "output": "3\n"
+      },
+      {
+        "input": "abc\nd\n",
+        "output": "0\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "abab\nab\n",
+        "is_sample": true
+      },
+      {
+        "input": "abc\nd\n",
+        "is_sample": true
+      },
+      {
+        "input": "aaaa\naa\n"
+      },
+      {
+        "input": "abcba\nabc\n"
+      },
+      {
+        "input": "xyz\nxyz\n"
+      },
+      {
+        "input": "abba\nab\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "الترتيب مش مهم، التكرار هو المهم."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "عدّادات حروف للنمط، ونافذة بعدّادات بتتحرك."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "نافذة بطول النمط، زوّد حرف الداخل واشيل حرف الخارج، ولو العدّادات متطابقة زوّد الجواب."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst t=fs.readFileSync(0,'utf8').trim().split('\\n').map((x)=>x.trim());\nconst s=t[0], pat=t[1];\nconst m=pat.length, n=s.length;\nif(m>n){ console.log(0); process.exit(0); }\nconst need=new Array(26).fill(0), have=new Array(26).fill(0);\nfor(const ch of pat) need[ch.charCodeAt(0)-97]++;\nlet count=0, matches=0;\nfor(let i=0;i<26;i++) if(need[i]===have[i]) matches++;\nfor(let i=0;i<n;i++){\n  const inIdx=s.charCodeAt(i)-97;\n  if(have[inIdx]===need[inIdx]) matches--;\n  have[inIdx]++;\n  if(have[inIdx]===need[inIdx]) matches++;\n  if(i>=m){\n    const outIdx=s.charCodeAt(i-m)-97;\n    if(have[outIdx]===need[outIdx]) matches--;\n    have[outIdx]--;\n    if(have[outIdx]===need[outIdx]) matches++;\n  }\n  if(matches===26) count++;\n}\nconsole.log(count);",
+    "brute": "const fs=require('fs');\nconst t=fs.readFileSync(0,'utf8').trim().split('\\n').map((x)=>x.trim());\nconst s=t[0], pat=t[1];\nconst key=(x)=>x.split('').sort().join('');\nconst target=key(pat);\nlet c=0;\nfor(let i=0;i+pat.length<=s.length;i++) if(key(s.slice(i,i+pat.length))===target) c++;\nconsole.log(c);"
+  }
+]

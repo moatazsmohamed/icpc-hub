@@ -1,0 +1,74 @@
+[
+  {
+    "slug": "modular-inverse-mod-prime",
+    "code": "D",
+    "title": "المعكوس الضربي بمعامل أولي",
+    "title_en": "Modular Inverse Modulo a Prime",
+    "topic": "Number Theory",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك عددين a وp، بحيث p عدد أولي وa مش من مضاعفات p. المطلوب أصغر عدد صحيح x بين 1 وp-1 بحيث (a × x) mod p = 1. ولو a من مضاعفات p اطبع -1.\n\nمثال: a = 3 وp = 7 → x = 5 لأن 3 × 5 = 15 و15 mod 7 = 1. وa = 2 وp = 5 → x = 3. وa = 10 وp = 17 → x = 12 لأن 10 × 12 = 120 و120 mod 17 = 1.\n\nلأن p أولي، المعكوس دايمًا موجود لما a%p ≠ 0، وبيتحسب بـ a^(p-2) mod p. خلي بالك من الضرب الكبير، استخدم BigInt.",
+    "input_format": "سطر واحد فيه a وp.",
+    "output_format": "اطبع x أو -1.",
+    "constraints": [
+      "1 ≤ a ≤ 10^9",
+      "2 ≤ p ≤ 10^9 + 7",
+      "p عدد أولي",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "3 7\n",
+        "output": "5\n"
+      },
+      {
+        "input": "2 5\n",
+        "output": "3\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "3 7\n",
+        "is_sample": true
+      },
+      {
+        "input": "2 5\n",
+        "is_sample": true
+      },
+      {
+        "input": "10 17\n"
+      },
+      {
+        "input": "1 97\n"
+      },
+      {
+        "input": "5 5\n"
+      },
+      {
+        "input": "12 13\n"
+      },
+      {
+        "input": "1000 7\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "p أولي، ففيه نظرية بتديك المعكوس على طول."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "a^(p-2) mod p هو المعكوس لما p أولي."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "أُس سريع بـ BigInt، ولو a % p = 0 اطبع -1."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(BigInt);\nconst a=d[0], p=d[1];\nif(a % p === 0n){ console.log('-1'); process.exit(0); }\nlet e=p-2n, b=a%p, res=1n;\nwhile(e>0n){\n  if(e & 1n) res=res*b%p;\n  b=b*b%p;\n  e>>=1n;\n}\nconsole.log(res.toString());",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst a=d[0], p=d[1];\nif(a%p===0){ console.log('-1'); process.exit(0); }\nfor(let x=1;x<p;x++){ if((a*x)%p===1){ console.log(x); break; } }"
+  }
+]

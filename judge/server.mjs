@@ -13,12 +13,14 @@
  *   • حد لحجم الطلب (2MB) وعدد التستات (60) وحجم كل تست (256KB)
  *   • تزامن محدود (2) وطابور محدود (20) — أي زيادة بترجع 429
  *   • كل تنفيذ في container جديد بيتشال بعد ما يخلص (--rm)
- *   • إعدادات العزل نفسها اللي في دليل الأمان (شوف dockerArgs)
+ *   • الحاوية بتشتغل بمستخدم غير root (65534) بدون أي capability إضافية
+ *   • إعدادات العزل نفسها اللي في دليل الأمان (شوف dockerArgs.mjs)
  */
 import http from 'node:http';
 import { spawn } from 'node:child_process';
 import { timingSafeEqual, randomUUID, randomBytes } from 'node:crypto';
 import { verifyReply } from './verify.mjs';
+import { dockerArgs } from './dockerArgs.mjs';
 
 const PORT = Number(process.env.PORT || 2358);
 const HOST = process.env.HOST || '127.0.0.1';
@@ -90,42 +92,9 @@ function validateJob(job) {
 }
 
 /**
- * إعدادات الحاوية — دي اللي في دليل الأمان بند 1، سطر بسطر.
- * أي تغيير هنا لازم يتوثق في docs/security.md.
- *
- * ملاحظة على الـ uid: مفيش `--user` هنا عن قصد. الـ runner بيبدأ root جوه
- * الحاوية (اللي هي أصلًا cap-drop ALL و no-new-privileges و read-only) وده
- * عشان يقدر ينزل بكود الطالب لـ nobody قبل exec. لو شيلنا الفصل ده، الطفل
- * بيرجع نفس مستخدم الـ runner ويقدر يقتله ويكتب على /proc بتاعه.
+ * إعدادات الحاوية بقت في dockerArgs.mjs (دالة نقية، وعليها اختبار وحدة).
+ * أي تغيير في العزل لازم يتوثق في docs/security.md و judge/README.md.
  */
-function dockerArgs({ name, image, memMb }) {
-  const memory = `${memMb + 512}m`; // هامش للكومبايلر فوق حد المسألة
-  return [
-    'run',
-    '--rm',
-    '--interactive',
-    '--name', name,
-    '--network', 'none',                         // مفيش شبكة خالص
-    '--memory', memory,
-    '--memory-swap', memory,                     // مفيش swap
-    '--cpus', '0.5',                             // نص معالج
-    '--read-only',                               // نظام ملفات للقراءة فقط
-    '--tmpfs', '/tmp:rw,nosuid,nodev,size=128m', // المجلد المؤقت الوحيد
-    '--security-opt', 'no-new-privileges',
-    // كل الكابابيليتي مقفولة، وبعدين بنسمح بالسطرين اللي الـ runner محتاجهم
-    // بس عشان ينزل بالطفل لـ nobody قبل exec (setgid/setuid). من غيرهم
-    // الـ runner مش هيقدر يفصل مستخدم الطفل، وده الإصلاح الأساسي.
-    '--cap-drop', 'ALL',
-    '--cap-add', 'SETUID',
-    '--cap-add', 'SETGID',
-    '--pids-limit', '64',
-    '--ulimit', 'nofile=128:128',
-    '--ipc', 'none',
-    '--env', 'HOME=/tmp',
-    '--env', 'TMPDIR=/tmp',
-    image,
-  ];
-}
 
 function runDocker(job, { signal } = {}) {
   const name = `icpc-judge-${randomUUID().slice(0, 8)}`;
@@ -331,14 +300,19 @@ const server = http.createServer((req, res) => {
     return send(401, { error: 'unauthorized' });
   }
 
-  let body = '';
+  // بنجمّع الـ chunks كـ Buffers ونفك الترميز مرة واحدة في الآخر: فك الترميز
+  // لكل chunk لوحده بيبوّظ الحروف العربية لو اتقسمت على حدود الـ chunks.
+  const parts = [];
+  let received = 0;
   let tooLarge = false;
   req.on('data', (chunk) => {
-    body += chunk;
-    if (body.length > BODY_LIMIT) {
+    received += chunk.length;
+    if (received > BODY_LIMIT) {
       tooLarge = true;
       req.destroy();
+      return;
     }
+    parts.push(chunk);
   });
 
   req.on('end', async () => {
@@ -346,7 +320,7 @@ const server = http.createServer((req, res) => {
 
     let job;
     try {
-      job = JSON.parse(body);
+      job = JSON.parse(Buffer.concat(parts).toString('utf8'));
     } catch {
       return send(400, { error: 'JSON غير صالح' });
     }

@@ -94,7 +94,7 @@ button {
   flex-direction: column;
   gap: 6px;
   padding: 22px 16px 18px;
-  background: linear-gradient(180deg, rgba(20, 27, 34, 0.92), rgba(11, 15, 20, 0.92));
+  background: linear-gradient(180deg, rgba(var(--surface-rgb), 0.92), rgba(var(--bg-rgb), 0.92));
   border-inline-end: 1px solid var(--border);
   backdrop-filter: blur(6px);
 }
@@ -106,17 +106,57 @@ button {
   padding: 6px 8px 18px;
 }
 
-.sidebar__brand-name {
-  font-family: var(--font-display);
-  font-size: 19px;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  direction: ltr;
-  line-height: 1.1;
+/* اللوجو: صورتين — البيضا للوضع الداكن والكحلي للفاتح، والـ CSS بيختار */
+.brand {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+}
+
+/* اللوجو لينك للرئيسية: نفس الشكل، من غير تسطير، وحدود تركيز واضحة */
+.topbar__home,
+.sidebar__home {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
+  border-radius: 6px;
+}
+
+.topbar__home:focus-visible,
+.sidebar__home:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.brand__img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.brand__img--light {
+  display: none;
+}
+
+:root[data-theme='light'] .brand__img {
+  display: none;
+}
+
+:root[data-theme='light'] .brand__img--light {
+  display: block;
+}
+
+.sidebar__brand .brand__img {
+  height: 30px;
 }
 
 .sidebar__brand-sub {
   display: block;
+  margin-top: 6px;
   font-family: var(--font-ar);
   font-size: 10.5px;
   color: var(--muted-2);
@@ -146,7 +186,7 @@ button {
 }
 
 .nav-item:hover {
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(var(--tint), 0.04);
   color: var(--text-dim);
 }
 
@@ -173,7 +213,7 @@ button {
   margin-inline-start: auto;
   font-size: 10.5px;
   font-family: var(--font-display);
-  background: rgba(255, 255, 255, 0.06);
+  background: rgba(var(--tint), 0.06);
   border: 1px solid var(--border);
   color: var(--muted);
   border-radius: var(--radius-pill);
@@ -193,7 +233,7 @@ button {
   padding: 9px 10px;
   border-radius: var(--radius-md);
   border: 1px solid var(--border);
-  background: rgba(255, 255, 255, 0.02);
+  background: rgba(var(--tint), 0.02);
 }
 
 .user-chip__name {
@@ -212,8 +252,8 @@ button {
   display: grid;
   place-items: center;
   border-radius: 50%;
-  background: linear-gradient(140deg, rgba(34, 211, 174, 0.9), rgba(34, 211, 174, 0.35));
-  color: #06251f;
+  background: var(--avatar-bg);
+  color: var(--avatar-fg);
   font-weight: 700;
   font-size: 13px;
   flex: 0 0 auto;
@@ -249,7 +289,7 @@ button {
   gap: 16px;
   min-height: var(--topbar-h);
   padding: 12px 32px;
-  background: rgba(11, 15, 20, 0.82);
+  background: rgba(var(--bg-rgb), 0.82);
   border-bottom: 1px solid var(--border);
   backdrop-filter: blur(10px);
 }
@@ -262,6 +302,21 @@ button {
   gap: 6px;
 }
 
+.topbar .brand__img {
+  height: 18px;
+}
+
+.topbar__brand {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+}
+
+/* اللوجو على الموبايل: السايدبار مخفي، فالبراند بيظهر فوق كارت الدخول */
+.auth-mobile-brand {
+  display: none;
+}
+
 .topbar__title {
   font-size: 15px;
   font-weight: 700;
@@ -272,6 +327,17 @@ button {
   display: flex;
   align-items: center;
   gap: 10px;
+}
+
+/* زر قائمة الموبايل — مخفي على سطح المكتب (السايدبار ظاهر).
+   محدَّد بـ .topbar__actions عشان يغلب .btn اللي بيحدد display بعد كده. */
+.topbar__actions .topbar__menu {
+  display: none;
+}
+
+/* الشارة على الموبايل: نص قصير بدل العنوان الكامل عشان الشريط ما يفيضش */
+.topbar__source-short {
+  display: none;
 }
 
 .page {
@@ -350,7 +416,7 @@ button {
 .btn--secondary {
   background: var(--accent-2-soft);
   border-color: var(--accent-2-line);
-  color: #b9b1ff;
+  color: var(--accent-2-text);
 }
 
 .btn--secondary:hover {
@@ -364,7 +430,7 @@ button {
 }
 
 .btn--ghost:hover {
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(var(--tint), 0.04);
   border-color: var(--border-strong);
 }
 
@@ -393,7 +459,7 @@ button {
   padding: 0 13px;
   border-radius: var(--radius-pill);
   border: 1px solid var(--border);
-  background: rgba(255, 255, 255, 0.02);
+  background: rgba(var(--tint), 0.02);
   color: var(--muted);
   font-size: 12.5px;
   font-weight: 600;
@@ -425,7 +491,7 @@ button {
   border-radius: 7px;
   background: var(--accent-2-soft);
   border: 1px solid var(--accent-2-line);
-  color: #b9b1ff;
+  color: var(--accent-2-text);
   font-family: var(--font-en);
   font-size: 11px;
   font-weight: 500;
@@ -434,7 +500,7 @@ button {
 }
 
 .tag--plain {
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(var(--tint), 0.04);
   border-color: var(--border);
   color: var(--muted);
 }
@@ -446,7 +512,7 @@ button {
   padding: 0 13px;
   border-radius: var(--radius-md);
   border: 1px solid var(--border);
-  background: rgba(255, 255, 255, 0.03);
+  background: rgba(var(--tint), 0.03);
   color: var(--text);
   font-family: inherit;
   font-size: 14px;
@@ -517,7 +583,7 @@ button {
    4) كروت · إحصائيات · شارات
    ============================================================ */
 .card {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.022), rgba(255, 255, 255, 0));
+  background: linear-gradient(180deg, rgba(var(--tint), 0.022), rgba(var(--tint), 0));
   background-color: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
@@ -563,7 +629,7 @@ button {
   padding: 16px 18px;
   border-radius: var(--radius-lg);
   border: 1px solid var(--border);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.025), transparent);
+  background: linear-gradient(180deg, rgba(var(--tint), 0.025), transparent);
   background-color: var(--surface);
   display: flex;
   flex-direction: column;
@@ -631,7 +697,7 @@ button {
 
 .badge--muted {
   color: var(--muted);
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(var(--tint), 0.04);
   border-color: var(--border);
 }
 
@@ -688,7 +754,7 @@ button {
   border-radius: var(--radius-lg);
   border: 1px solid var(--border);
   background-color: var(--surface);
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent);
+  background-image: linear-gradient(180deg, rgba(var(--tint), 0.02), transparent);
 }
 
 .filters__row {
@@ -725,7 +791,7 @@ button {
   border-radius: var(--radius-lg);
   border: 1px solid var(--border);
   background-color: var(--surface);
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.022), transparent);
+  background-image: linear-gradient(180deg, rgba(var(--tint), 0.022), transparent);
   transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
 }
 
@@ -797,7 +863,7 @@ button {
 .bar {
   height: 5px;
   border-radius: var(--radius-pill);
-  background: rgba(255, 255, 255, 0.07);
+  background: rgba(var(--tint), 0.07);
   overflow: hidden;
 }
 
@@ -866,7 +932,7 @@ button {
   border-radius: var(--radius-lg);
   border: 1px solid var(--border);
   background-color: var(--surface);
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.022), transparent);
+  background-image: linear-gradient(180deg, rgba(var(--tint), 0.022), transparent);
   overflow: hidden;
 }
 
@@ -929,7 +995,7 @@ button {
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   padding: 10px 12px;
-  background: rgba(255, 255, 255, 0.02);
+  background: rgba(var(--tint), 0.02);
   font-size: 13px;
 }
 
@@ -952,11 +1018,11 @@ button {
   padding: 12px 14px;
   border-radius: var(--radius-md);
   border: 1px solid var(--border);
-  background: #0a0f14;
+  background: var(--code-bg);
   font-family: var(--font-mono);
   font-size: 12.5px;
   line-height: 1.75;
-  color: #cfe3dc;
+  color: var(--code-text);
   direction: ltr;
   text-align: left;
   overflow-x: auto;
@@ -987,10 +1053,13 @@ button {
 .editor-bar {
   display: flex;
   align-items: center;
+  /* يلتف بدل ما يتزح بره الكارت (اللي عليه overflow:hidden) على الموبايل */
+  flex-wrap: wrap;
   gap: 10px;
+  row-gap: 8px;
   padding: 10px 12px;
   border-bottom: 1px solid var(--border);
-  background: rgba(255, 255, 255, 0.02);
+  background: rgba(var(--tint), 0.02);
 }
 
 .editor-bar__lang {
@@ -1016,14 +1085,15 @@ button {
 }
 
 .editor-host .cm-editor {
-  background: transparent !important;
+  background: var(--editor-bg) !important;
   font-size: 13px;
+  border-radius: var(--radius-md);
 }
 
 .editor-host .cm-gutters {
-  background: rgba(255, 255, 255, 0.015) !important;
+  background: rgba(var(--tint), 0.015) !important;
   border-inline-end: 1px solid var(--border) !important;
-  color: #4a5b66 !important;
+  color: var(--editor-gutter) !important;
 }
 
 .editor-host .cm-content {
@@ -1124,7 +1194,7 @@ button {
 .hint {
   border-radius: var(--radius-md);
   border: 1px solid var(--border);
-  background: rgba(255, 255, 255, 0.02);
+  background: rgba(var(--tint), 0.02);
   padding: 12px 14px;
   display: flex;
   gap: 11px;
@@ -1151,7 +1221,7 @@ button {
   font-size: 11.5px;
   font-weight: 700;
   flex: 0 0 24px;
-  background: rgba(255, 255, 255, 0.06);
+  background: rgba(var(--tint), 0.06);
   color: var(--muted);
 }
 
@@ -1229,7 +1299,7 @@ button {
 
 .table td {
   padding: 11px 12px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid rgba(var(--tint), 0.05);
   color: var(--text-dim);
   vertical-align: middle;
 }
@@ -1239,7 +1309,7 @@ button {
 }
 
 .table tbody tr:hover {
-  background: rgba(255, 255, 255, 0.025);
+  background: rgba(var(--tint), 0.025);
 }
 
 .table .num {
@@ -1270,7 +1340,7 @@ button {
   place-items: center;
   font-family: var(--font-display);
   font-size: 11px;
-  color: #04231d;
+  color: var(--on-accent);
   font-weight: 700;
 }
 
@@ -1341,6 +1411,8 @@ button {
 
 .chart__col {
   flex: 1;
+  /* min-width:0 عشان عمود ما يفرضش عرض أكبر من المتاح (تسميات إنجليزي أطول) */
+  min-width: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1362,6 +1434,10 @@ button {
 }
 
 .chart__label {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   font-size: 10.5px;
   color: var(--muted-2);
   font-family: var(--font-en);
@@ -1378,7 +1454,7 @@ button {
   padding: 18px 20px;
   border-radius: var(--radius-lg);
   border: 1px solid var(--border);
-  background: linear-gradient(120deg, rgba(34, 211, 174, 0.08), rgba(20, 27, 34, 0.9) 55%);
+  background: linear-gradient(120deg, rgba(34, 211, 174, 0.08), rgba(var(--surface-rgb), 0.9) 55%);
 }
 
 .contest-head__meta {
@@ -1521,7 +1597,7 @@ button {
   align-items: center;
   gap: 9px;
   padding: 9px 4px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid rgba(var(--tint), 0.05);
   font-size: 12.5px;
 }
 
@@ -1554,7 +1630,7 @@ button {
   padding: 22px;
   border-radius: var(--radius-lg);
   border: 1px solid var(--border);
-  background: linear-gradient(120deg, rgba(108, 92, 231, 0.1), rgba(20, 27, 34, 0.92) 42%);
+  background: linear-gradient(120deg, rgba(108, 92, 231, 0.1), rgba(var(--surface-rgb), 0.92) 42%);
 }
 
 .profile-head__name {
@@ -1633,7 +1709,7 @@ button {
   width: 11px;
   height: 11px;
   border-radius: 3px;
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(var(--tint), 0.05);
 }
 
 .activity__legend {
@@ -1658,7 +1734,7 @@ button {
   padding: 10px 12px;
   border-radius: var(--radius-md);
   border: 1px solid var(--border);
-  background: rgba(255, 255, 255, 0.02);
+  background: rgba(var(--tint), 0.02);
   min-width: 168px;
 }
 
@@ -1678,7 +1754,7 @@ button {
 }
 
 .achievement--locked .achievement__icon {
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(var(--tint), 0.05);
   color: var(--muted-2);
 }
 
@@ -1699,7 +1775,7 @@ button {
   align-items: center;
   gap: 12px;
   padding: 11px 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid rgba(var(--tint), 0.05);
   font-size: 13px;
 }
 
@@ -1749,8 +1825,8 @@ button {
   content: '';
   position: absolute;
   inset: 0;
-  background-image: linear-gradient(rgba(255, 255, 255, 0.028) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+  background-image: linear-gradient(rgba(var(--tint), 0.028) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(var(--tint), 0.028) 1px, transparent 1px);
   background-size: 44px 44px;
   mask-image: radial-gradient(520px 380px at 30% 30%, #000, transparent 78%);
   pointer-events: none;
@@ -1758,19 +1834,16 @@ button {
 
 .auth__wordmark {
   display: flex;
-  align-items: center;
-  gap: 14px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
   position: relative;
   z-index: 1;
 }
 
-.auth__title {
-  font-family: var(--font-display);
-  font-size: 30px;
-  font-weight: 700;
-  direction: ltr;
-  letter-spacing: -0.02em;
-  line-height: 1.1;
+.auth__wordmark .brand__img {
+  width: 188px;
+  height: auto;
 }
 
 .auth__tagline {
@@ -1869,13 +1942,31 @@ button {
   margin-top: 2px;
 }
 
+.auth-role {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.auth-role__label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.auth-role__hint {
+  font-size: 11.5px;
+  color: var(--muted-2);
+  line-height: 1.4;
+}
+
 .auth-tabs {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 4px;
   padding: 4px;
   border-radius: var(--radius-md);
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(var(--tint), 0.04);
   border: 1px solid var(--border);
 }
 
@@ -1909,7 +2000,7 @@ button {
   padding: 11px 13px;
   border-radius: var(--radius-md);
   border: 1px solid var(--border);
-  background: rgba(255, 255, 255, 0.02);
+  background: rgba(var(--tint), 0.02);
   text-align: start;
   transition: all 0.15s ease;
 }
@@ -1956,7 +2047,7 @@ button {
   padding: 11px 13px;
   border-radius: var(--radius-md);
   border: 1px dashed var(--border-strong);
-  background: rgba(255, 255, 255, 0.02);
+  background: rgba(var(--tint), 0.02);
   font-size: 11.5px;
   color: var(--muted);
   line-height: 1.75;
@@ -2017,9 +2108,162 @@ button {
   padding: 1px 6px;
   border-radius: 6px;
   border: 1px solid var(--border-strong);
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(var(--tint), 0.04);
   color: var(--muted);
   direction: ltr;
+}
+
+/* ============================================================
+   11.5) قائمة التنقّل على الموبايل + حالة «مش موجودة»
+   ============================================================ */
+.mnav {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  justify-content: flex-start;
+  background: rgba(4, 8, 12, 0.62);
+  backdrop-filter: blur(2px);
+  animation: mnav-fade 0.16s ease-out;
+}
+
+.mnav__panel {
+  width: min(320px, 86vw);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 14px 20px;
+  background: var(--bg-soft);
+  border-inline-end: 1px solid var(--border-strong);
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.55);
+  overflow-y: auto;
+  animation: mnav-slide 0.2s ease-out;
+}
+
+.mnav__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 0 10px;
+}
+
+.mnav__title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.mnav__links {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* آخر الدرج: مفاتيح العرض (لو مش مسجّل) + حساب المستخدم أو رابط الدخول */
+.mnav__bottom {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.mnav__prefs {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mnav__prefs-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.mnav__foot {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/*
+ * عمود واحد: كل صف في آخر الدرج بنفس عرض صفوف التنقّل.
+ * الزرار مش بياخد العرض زي اللينك، فلازم width: 100% وخلفية شفافة،
+ * وإلا بيطلع Pill صغير بلون الزراير الافتراضي.
+ */
+.mnav__foot .nav-item,
+.mnav__foot button.nav-item {
+  width: 100%;
+  text-align: start;
+  background: transparent;
+}
+
+/* كارت البروفايل بنفس حشو واستدارة صفوف التنقّل عشان الحواف تتطابق */
+.mnav__foot .user-chip {
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+}
+
+@keyframes mnav-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes mnav-slide {
+  from {
+    transform: translateX(16px);
+    opacity: 0.6;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mnav,
+  .mnav__panel {
+    animation: none;
+  }
+}
+
+.notfound {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 26px;
+  max-width: 560px;
+}
+
+.notfound__code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  color: var(--muted-2);
+}
+
+.notfound__title {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.notfound__text {
+  font-size: 13.5px;
+  line-height: 1.75;
+  color: var(--muted);
+}
+
+/* رابط معطّل بوضوح بدل لينك ميت (استرجاع كلمة المرور) */
+.auth-row__link {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.auth-row__link:hover,
+.auth-row__link:focus-visible {
+  text-decoration: underline;
 }
 
 /* ============================================================
@@ -2051,6 +2295,13 @@ button {
   .sidebar {
     display: none;
   }
+  .topbar__actions .topbar__menu {
+    display: inline-flex;
+  }
+  /* الوضع واللغة بقوا جوه قائمة الموبايل — الشريط: لوجو + مسار + زر القائمة */
+  .topbar__switches {
+    display: none;
+  }
   .page,
   .topbar {
     padding-inline: 16px;
@@ -2060,6 +2311,17 @@ button {
   }
   .auth__brand {
     display: none;
+  }
+  .auth__panel {
+    flex-direction: column;
+  }
+  .auth-mobile-brand {
+    display: flex;
+    justify-content: center;
+    padding: 0 0 14px;
+  }
+  .auth-mobile-brand .brand__img {
+    height: 26px;
   }
   .problem-grid {
     grid-template-columns: minmax(0, 1fr);
@@ -2099,15 +2361,11 @@ button {
 .landing__brand {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
 }
 
-.landing__brand-name {
-  display: block;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 15.5px;
-  letter-spacing: 0.02em;
+.landing__brand .brand__img {
+  height: 32px;
 }
 
 .landing__brand-sub {
@@ -2284,6 +2542,16 @@ button {
   }
 }
 
+@media (max-width: 720px) {
+  /* على الموبايل اللوجو لوحده يكفي — النص العربي بيتكسر جنبه */
+  .landing__brand-sub {
+    display: none;
+  }
+  .landing__brand .brand__img {
+    height: 28px;
+  }
+}
+
 @media (max-width: 560px) {
   .landing__modules {
     grid-template-columns: minmax(0, 1fr);
@@ -2291,4 +2559,669 @@ button {
   .landing__main {
     padding-top: 36px;
   }
+}
+
+/* زرار تبديل اللغة (عربي / English) */
+/* الاسم العربي للزرار بيتعرض بخط عربي حتى وإحنا على الواجهة الإنجليزي */
+.lang-switch span[lang='ar'] {
+  font-family: var(--font-ar);
+}
+
+.lang-switch {
+  gap: 7px;
+  font-family: var(--font-display, inherit);
+  letter-spacing: 0.02em;
+}
+
+.lang-switch__code {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 5px;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--accent);
+  background: rgba(34, 211, 174, 0.12);
+  border: 1px solid rgba(34, 211, 174, 0.28);
+}
+
+.lang-switch:hover .lang-switch__code {
+  background: rgba(34, 211, 174, 0.2);
+}
+
+/* زرار اللغة في شاشة الدخول: فوق يمين الكارت (بيتقلب مع الاتجاه) */
+.auth__panel {
+  position: relative;
+}
+
+/* زرار الوضع (فاتح / داكن): نفس شكل زرار اللغة */
+.theme-switch {
+  gap: 7px;
+  font-family: inherit;
+}
+
+.theme-switch svg {
+  flex: none;
+  color: var(--accent);
+}
+
+.theme-switch--icon {
+  width: 34px;
+  padding-inline: 0;
+  justify-content: center;
+}
+
+.sidebar__theme {
+  margin-inline-start: auto;
+  align-self: flex-start;
+}
+
+/* زراير شاشة الدخول: جنب بعض */
+
+@media (max-width: 560px) {
+  /* الهيدر على الموبايل ضيّق: نشيل نص الزراير ونسيب الأيقونة وكود اللغة */
+  .landing__nav-actions {
+    gap: 6px;
+  }
+  .landing__nav-actions .theme-switch span {
+    display: none;
+  }
+  .landing__nav-actions .lang-switch > span[lang] {
+    display: none;
+  }
+  .landing__brand .brand__img {
+    height: 26px;
+  }
+  .topbar__brand {
+    margin-inline-end: 2px;
+  }
+  /* شريط المحرر على أضيق الشاشات: اللغة سطر لوحدها والأزرار بتتقسم الباقي
+     عشان «تسليم» يفضل ظاهر وكامل (كان بيتزح بره الشاشة على 390px) */
+  .editor-bar {
+    padding: 10px;
+  }
+  .editor-bar__lang {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+  .editor-bar__spacer {
+    display: none;
+  }
+  .editor-bar .btn {
+    flex: 1 1 0;
+    justify-content: center;
+  }
+  .topbar__source-full {
+    display: none;
+  }
+  .topbar__source-short {
+    display: inline;
+  }
+  /* زرار الوضع وزرار اللغة: أيقونات بس على الموبايل عشان الشريط ما يفيضش */
+  .topbar .theme-switch > span {
+    display: none;
+  }
+  .topbar .lang-switch > span:not(.lang-switch__code) {
+    display: none;
+  }
+  /* الشارة بتختفي على الموبايل: زر القائمة + الوضع + اللغة + التنبيهات بياخدوا العرض */
+  .topbar__source {
+    display: none;
+  }
+  /* بلوك العنوان بيلاقي مكانه وينقص بـ … بدل ما يفيض أفقيًا */
+  .topbar > div:first-child {
+    min-width: 0;
+  }
+  .topbar__crumbs {
+    overflow: hidden;
+  }
+  .topbar__crumbs span {
+    white-space: nowrap;
+  }
+  /* مسافة جانبية واحدة (16px) في كل الصفحات على الموبايل */
+  .page,
+  .topbar {
+    padding-inline: 16px;
+  }
+  .landing {
+    padding-inline: 16px;
+  }
+  .auth {
+    padding-inline: 16px;
+  }
+
+  /* الشريط على الموبايل: سطر واحد بس — اللوجو + مسار الصفحة.
+     سطر العنوان تحت بيعيد نفس الاسم، فبيتشال بدل ما يتصادم مع الـ crumbs. */
+  .topbar {
+    min-height: 52px;
+    padding-block: 8px;
+    gap: 10px;
+  }
+  .topbar__title {
+    display: none;
+  }
+  /* جرس التنبيهات لسه من غير وظيفة — مش واخد مكان على الموبايل */
+  .topbar__bell {
+    display: none;
+  }
+  .topbar__brand {
+    height: 18px;
+  }
+  .topbar__crumbs {
+    gap: 6px;
+    min-width: 0;
+  }
+  .topbar__crumb {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .topbar__title {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  /* نفس الحكاية في هيدر الصفحة الرئيسية */
+  .landing__nav-actions .theme-switch > span,
+  .landing__nav-actions .lang-switch > span:not(.lang-switch__code) {
+    display: none;
+  }
+  .landing__nav {
+    gap: 10px;
+  }
+  .landing__brand {
+    min-width: 0;
+  }
+  .landing__brand > span {
+    min-width: 0;
+    overflow: hidden;
+  }
+  .landing__brand-name,
+  .landing__brand-sub {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: block;
+  }
+}
+
+/* ============================================================
+   لوحة الإدارة (admin) + صفحة 403
+   ============================================================ */
+.alert--ok {
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-color: var(--accent-line);
+}
+
+.admin-alert {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 14px;
+  border: 1px solid;
+  border-radius: var(--radius-md);
+  font-size: 13px;
+}
+
+.admin-role-badge {
+  gap: 6px;
+  padding-inline: 11px;
+}
+
+.admin-tabs {
+  display: flex;
+  gap: 6px;
+  padding: 5px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: rgba(var(--tint), 0.02);
+  width: fit-content;
+}
+
+.admin-tab {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 7px 18px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.admin-tab:hover {
+  color: var(--text);
+}
+
+.admin-tab--active {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.admin-filters {
+  margin-inline-start: auto;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.admin-filters .input {
+  height: 34px;
+  width: 210px;
+  font-size: 12.5px;
+}
+
+.admin-filters .select {
+  height: 34px;
+  width: 130px;
+  font-size: 12.5px;
+}
+
+.admin-table td {
+  padding: 11px 12px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.admin-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.admin-problem-title {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.admin-slug {
+  font-size: 11.5px;
+  color: var(--muted-2);
+  direction: ltr;
+  text-align: start;
+  font-family: var(--font-mono, monospace);
+}
+
+.admin-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.admin-actions .btn {
+  padding-inline: 11px;
+}
+
+.admin-empty {
+  padding: 18px 16px;
+  color: var(--muted-2);
+  font-size: 13px;
+  text-align: center;
+}
+
+.admin-empty--warn {
+  color: var(--warn);
+  text-align: start;
+  padding: 10px 4px 0;
+}
+
+.admin-panel {
+  margin-top: 14px;
+}
+
+.admin-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 14px;
+  padding: 18px;
+}
+
+.admin-form__wide {
+  grid-column: 1 / -1;
+}
+
+.admin-textarea {
+  height: auto;
+  min-height: 150px;
+  padding: 11px 13px;
+  line-height: 1.65;
+  resize: vertical;
+  font-family: inherit;
+}
+
+.admin-check {
+  flex-direction: row;
+  align-items: center;
+  gap: 9px;
+  font-size: 13px;
+  color: var(--text-dim);
+}
+
+.admin-check input {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--accent);
+}
+
+.admin-panel__foot {
+  display: flex;
+  gap: 9px;
+  padding: 0 18px 18px;
+  flex-wrap: wrap;
+}
+
+.admin-inspect {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 22px;
+  padding: 18px;
+}
+
+.admin-subtitle {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 9px;
+}
+
+.admin-tests {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.admin-test {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: rgba(var(--tint), 0.02);
+  padding: 8px 12px;
+}
+
+.admin-test summary {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+  font-size: 12.5px;
+  color: var(--text-dim);
+  list-style: none;
+}
+
+.admin-test summary::-webkit-details-marker {
+  display: none;
+}
+
+.admin-test__body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding-top: 10px;
+}
+
+.admin-code {
+  margin: 0;
+  padding: 10px;
+  max-height: 190px;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm, 8px);
+  background: rgba(var(--tint), 0.04);
+  font-family: var(--font-mono, monospace);
+  font-size: 11.5px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: var(--text-dim);
+}
+
+.admin-hint {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 11px 13px;
+  margin-bottom: 9px;
+  background: rgba(var(--tint), 0.02);
+}
+
+.admin-hint__head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 6px;
+}
+
+.admin-hint__text {
+  font-size: 13px;
+  color: var(--text-dim);
+  line-height: 1.7;
+}
+
+.admin-contests {
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-contest {
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.admin-contest:last-child {
+  border-bottom: 0;
+}
+
+.admin-contest__head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.admin-contest__head > div {
+  min-width: 0;
+}
+
+.admin-contest__head .badge {
+  margin-inline-start: auto;
+}
+
+.admin-contest__meta {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--muted-2);
+}
+
+.admin-attach {
+  padding: 0 18px 6px;
+}
+
+.admin-selected {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.admin-pick-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 6px 14px;
+  max-height: 260px;
+  overflow: auto;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: rgba(var(--tint), 0.02);
+}
+
+.admin-pick {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--text-dim);
+  cursor: pointer;
+}
+
+.admin-pick input {
+  width: 15px;
+  height: 15px;
+  accent-color: var(--accent);
+}
+
+.forbidden {
+  max-width: 560px;
+  margin: 24px auto;
+  padding: 34px 28px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.forbidden__icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--warn);
+  background: rgba(232, 178, 74, 0.12);
+  border: 1px solid rgba(232, 178, 74, 0.28);
+}
+
+.forbidden__title {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.forbidden__text {
+  font-size: 13.5px;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.forbidden__actions {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 6px;
+}
+
+@media (max-width: 900px) {
+  .admin-inspect {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-col-hide {
+    display: none;
+  }
+
+  .admin-filters {
+    margin-inline-start: 0;
+    width: 100%;
+  }
+
+  .admin-filters .input {
+    width: 100%;
+    flex: 1 1 140px;
+  }
+
+  .admin-test__body {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-tabs {
+    width: 100%;
+  }
+
+  .admin-tab {
+    flex: 1;
+  }
+}
+
+/* على الموبايل الجدول بيتحوّل لكروت — الأزرار مايفضلوش برّه الشاشة */
+@media (max-width: 900px) {
+  .admin-table {
+    display: block;
+    font-size: 12.5px;
+  }
+
+  .admin-table thead {
+    display: none;
+  }
+
+  .admin-table tbody {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .admin-table tr {
+    display: block;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: rgba(var(--tint), 0.02);
+    padding: 11px 13px;
+  }
+
+  .admin-table td {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 4px 0;
+    border-bottom: 0;
+  }
+
+  .admin-table td::before {
+    content: attr(data-label);
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--muted-2);
+    flex: 0 0 auto;
+  }
+
+  .admin-table td:first-child {
+    display: block;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 6px;
+  }
+
+  .admin-table td:first-child::before {
+    display: none;
+  }
+
+  .admin-table td:last-child::before {
+    display: none;
+  }
+
+  .admin-table td:last-child .admin-actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}
+
+/* شاشة انتظار قصيرة لأول فتح لصفحة لسه بتتحمّل (تقسيم الحزمة) */
+.route-loading {
+  min-height: 60vh;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* السهم بيشاور على اتجاه القراءة: في RTL شمال، وفي LTR بيتقلب يمين */
+[dir='ltr'] .icon-arrow {
+  transform: scaleX(-1);
 }

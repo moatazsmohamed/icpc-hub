@@ -1,0 +1,428 @@
+[
+  {
+    "slug": "number-of-islands-count",
+    "code": "A",
+    "title": "عدد الجزر في شبكة",
+    "title_en": "Number of Islands",
+    "topic": "Graphs",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك شبكة فيها n صف وm عمود، كل خانة فيها 1 (أرض) أو 0 (مياه). الجزيرة هي مجموعة خانات أرض متصلة مع بعض أفقيًا أو رأسيًا (مش بالقطر).\n\nالمطلوب عدد الجزر في الشبكة.\n\nمثال:\n1 1 0 0\n1 0 0 1\n0 0 1 1\nفيه جزيرتين: واحدة فوق شمال، وواحدة تحت يمين.\n\nكل جزيرة بتتحسب مرة واحدة، فلما تلاقي خانة أرض مش متزارة، اعمل زيارة لكل اللي متصل بيها وسجّلها كجزيرة واحدة.",
+    "input_format": "السطر الأول فيه n و m. بعدهم n سطر، كل سطر فيه m عدد (0 أو 1) مفصولين بمسافات.",
+    "output_format": "اطبع عدد الجزر.",
+    "constraints": [
+      "1 ≤ n, m ≤ 500",
+      "الخانات 0 أو 1 بس",
+      "الاتصال أفقي ورأسي فقط",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "3 4\n1 1 0 0\n1 0 0 1\n0 0 1 1\n",
+        "output": "2\n"
+      },
+      {
+        "input": "2 2\n0 0\n0 0\n",
+        "output": "0\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "3 4\n1 1 0 0\n1 0 0 1\n0 0 1 1\n",
+        "is_sample": true
+      },
+      {
+        "input": "2 2\n0 0\n0 0\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 1\n1\n"
+      },
+      {
+        "input": "1 5\n1 0 1 0 1\n"
+      },
+      {
+        "input": "3 3\n1 1 1\n1 1 1\n1 1 1\n"
+      },
+      {
+        "input": "4 4\n1 0 0 1\n0 1 1 0\n0 1 1 0\n1 0 0 1\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "محتاج تزور كل خانة أرض مرة واحدة بالظبط."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "كل خانة أرض مش متزارة بتبدأ جزيرة جديدة، وكل اللي متصل بيها جزء منها."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "امشي على الشبكة، ولما تلاقي 1 مش متزار زوّد العدّاد واعمل DFS/BFS على كل الجيران اللي قيمتهم 1."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet k=0;\nconst n=d[k++], m=d[k++];\nconst g=[];\nfor(let i=0;i<n;i++){ g.push(d.slice(k,k+m)); k+=m; }\nconst seen=Array.from({length:n},()=>new Uint8Array(m));\nlet count=0;\nfor(let i=0;i<n;i++) for(let j=0;j<m;j++){\n  if(g[i][j]===1 && !seen[i][j]){\n    count++;\n    const st=[[i,j]]; seen[i][j]=1;\n    while(st.length){\n      const [x,y]=st.pop();\n      for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){\n        const nx=x+dx, ny=y+dy;\n        if(nx>=0 && nx<n && ny>=0 && ny<m && g[nx][ny]===1 && !seen[nx][ny]){ seen[nx][ny]=1; st.push([nx,ny]); }\n      }\n    }\n  }\n}\nconsole.log(count);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet k=0;\nconst n=d[k++], m=d[k++];\nconst g=[];\nfor(let i=0;i<n;i++){ g.push(d.slice(k,k+m)); k+=m; }\n// union-find على الخانات\nconst par=Array.from({length:n*m},(_,i)=>i);\nconst find=(x)=>{ while(par[x]!==x){ par[x]=par[par[x]]; x=par[x]; } return x; };\nconst union=(a,b)=>{ const ra=find(a), rb=find(b); if(ra!==rb) par[ra]=rb; };\nlet cells=0;\nfor(let i=0;i<n;i++) for(let j=0;j<m;j++) if(g[i][j]===1){\n  cells++;\n  if(i>0 && g[i-1][j]===1) union(i*m+j,(i-1)*m+j);\n  if(j>0 && g[i][j-1]===1) union(i*m+j,i*m+j-1);\n}\nconst roots=new Set();\nfor(let i=0;i<n;i++) for(let j=0;j<m;j++) if(g[i][j]===1) roots.add(find(i*m+j));\nconsole.log(roots.size);"
+  },
+  {
+    "slug": "longest-substring-without-repeat",
+    "code": "B",
+    "title": "أطول جزء بدون حرف مكرر",
+    "title_en": "Longest Substring Without Repeating Characters",
+    "topic": "Strings",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك نص من حروف إنجليزي صغيرة. المطلوب طول أطول جزء متصل منه مفيش فيه أي حرف متكرر.\n\nمثال: \"abcabcbb\" أطول جزء \"abc\" وطوله 3. و\"bbbbb\" أطول جزء \"b\" وطوله 1. و\"pwwkew\" أطول جزء \"wke\" وطوله 3.\n\nالحل الساذج بيجرب كل الأجزاء ويتأكد من التكرار، وده O(n²). فكّر في نافذة بتتحرك على النص وتكبر وتصغر حسب مكان آخر ظهور لكل حرف.",
+    "input_format": "سطر واحد فيه النص.",
+    "output_format": "اطبع طول أطول جزء متصل بدون حروف مكررة.",
+    "constraints": [
+      "1 ≤ طول النص ≤ 200000",
+      "الحروف: a-z بس",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "abcabcbb\n",
+        "output": "3\n"
+      },
+      {
+        "input": "bbbbb\n",
+        "output": "1\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "abcabcbb\n",
+        "is_sample": true
+      },
+      {
+        "input": "bbbbb\n",
+        "is_sample": true
+      },
+      {
+        "input": "pwwkew\n",
+        "is_sample": true
+      },
+      {
+        "input": "a\n"
+      },
+      {
+        "input": "abcdef\n"
+      },
+      {
+        "input": "abba\n"
+      },
+      {
+        "input": "dvdf\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "تجريب كل الأجزاء بطيء. محتاج نافذة بتتحرك."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "خزّن آخر موضع ظهر فيه كل حرف، وحرّك بداية النافذة لو الحرف اتكرر جوه النافذة."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "مؤشرين l وr: لو s[r] ظهر بعد l، خلي l = آخر موضع + 1، وحدّث أفضل طول بـ r-l+1."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').replace(/\\r/g,'').trim();\nconst last=new Map();\nlet l=0, best=0;\nfor(let r=0;r<s.length;r++){\n  const ch=s[r];\n  const p=last.get(ch);\n  if(p!==undefined && p>=l) l=p+1;\n  last.set(ch,r);\n  if(r-l+1>best) best=r-l+1;\n}\nconsole.log(best);",
+    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').replace(/\\r/g,'').trim();\nlet best=0;\nfor(let i=0;i<s.length;i++){\n  const seen=new Set();\n  for(let j=i;j<s.length;j++){\n    if(seen.has(s[j])) break;\n    seen.add(s[j]);\n    if(j-i+1>best) best=j-i+1;\n  }\n}\nconsole.log(best);"
+  },
+  {
+    "slug": "trapping-rain-water",
+    "code": "D",
+    "title": "مياه الأمطار المحتبسة",
+    "title_en": "Trapping Rain Water",
+    "topic": "DP",
+    "difficulty": "Hard",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح غير سالب، كل عدد بيمثّل ارتفاع عمود بعرض 1. لو نزل مطر، المطلوب كمية المياه اللي بتتحبس بين الأعمدة.\n\nمثال: [0,1,0,2,1,0,1,3,2,1,2,1] المياه المحتبسة 6 وحدات.\n\nالمياه فوق أي عمود بتساوي أصغر ارتفاعين: أعلى عمود على شماله، وأعلى عمود على يمينه، ناقص ارتفاع العمود نفسه (ولو الناتج سالب يبقى صفر).\n\nالحل الساذج بيحسب أعلى شمال وأعلى يمين لكل عمود من الأول، وده O(n²). فكّر إزاي تحسبهم مرة واحدة، أو تتحرك من الطرفين.",
+    "input_format": "السطر الأول فيه n. السطر التاني فيه n عدد صحيح.",
+    "output_format": "اطبع كمية المياه المحتبسة.",
+    "constraints": [
+      "1 ≤ n ≤ 200000",
+      "0 ≤ الارتفاع ≤ 10^9",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 300,
+    "samples": [
+      {
+        "input": "12\n0 1 0 2 1 0 1 3 2 1 2 1\n",
+        "output": "6\n"
+      },
+      {
+        "input": "3\n1 2 3\n",
+        "output": "0\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "12\n0 1 0 2 1 0 1 3 2 1 2 1\n",
+        "is_sample": true
+      },
+      {
+        "input": "3\n1 2 3\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n5\n"
+      },
+      {
+        "input": "5\n3 0 0 0 3\n"
+      },
+      {
+        "input": "6\n4 2 0 3 2 5\n"
+      },
+      {
+        "input": "4\n0 0 0 0\n"
+      },
+      {
+        "input": "7\n5 4 1 2 1 4 5\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "المياه فوق عمود = أصغر أعلى جدارين حواليه ناقص ارتفاعه."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "احسب أعلى شمال لكل عمود وأعلى يمين لكل عمود في مرورين."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "مصفوفتين maxL وmaxR، والجواب مجموع max(0, min(maxL[i], maxR[i]) - h[i])، أو نفس الحاجة بمؤشرين من الطرفين."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst h=d.slice(1,1+n);\nlet l=0, r=n-1, maxL=0, maxR=0, water=0;\nwhile(l<=r){\n  if(h[l]<=h[r]){\n    if(h[l]>=maxL) maxL=h[l]; else water+=maxL-h[l];\n    l++;\n  } else {\n    if(h[r]>=maxR) maxR=h[r]; else water+=maxR-h[r];\n    r--;\n  }\n}\nconsole.log(water);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst h=d.slice(1,1+n);\nlet water=0;\nfor(let i=0;i<n;i++){\n  let left=0, right=0;\n  for(let j=0;j<=i;j++) left=Math.max(left,h[j]);\n  for(let j=i;j<n;j++) right=Math.max(right,h[j]);\n  water += Math.max(0, Math.min(left,right)-h[i]);\n}\nconsole.log(water);"
+  },
+  {
+    "slug": "palindrome-partition-min-cuts",
+    "code": "C",
+    "title": "أقل عدد قطع لتقسيم نص متناظر",
+    "title_en": "Palindrome Partitioning Minimum Cuts",
+    "topic": "Strings",
+    "difficulty": "Hard",
+    "statement_ar": "## المسألة\n\nعندك نص من حروف إنجليزي صغيرة. المطلوب تقسيمه لأجزاء بحيث كل جزء يكون متناظر (بيتقرا زي ما هو من الاتجاهين)، وأقل عدد قطع ممكن.\n\nعدد القطع = عدد الأجزاء ناقص واحد. لو النص كله متناظر فعدد القطع 0.\n\nمثال: \"aab\" أقل قطع 1 (aa | b). و\"ab\" أقل قطع 1 (a | b). و\"a\" عدد القطع 0.\n\nالتجريب على كل التقسيمات بينفجر، ففكّر في أقل عدد قطع لحد كل موضع، مع معرفة الأجزاء المتناظرة بسرعة.",
+    "input_format": "سطر واحد فيه النص.",
+    "output_format": "اطبع أقل عدد قطع.",
+    "constraints": [
+      "1 ≤ طول النص ≤ 2000",
+      "الحروف: a-z بس",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 300,
+    "samples": [
+      {
+        "input": "aab\n",
+        "output": "1\n"
+      },
+      {
+        "input": "ab\n",
+        "output": "1\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "aab\n",
+        "is_sample": true
+      },
+      {
+        "input": "ab\n",
+        "is_sample": true
+      },
+      {
+        "input": "a\n"
+      },
+      {
+        "input": "aa\n"
+      },
+      {
+        "input": "abcba\n"
+      },
+      {
+        "input": "abcd\n"
+      },
+      {
+        "input": "aabb\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "تجريب كل التقسيمات مستحيل. محتاج أقل قطع لحد كل موضع."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "اعرف الأول أي جزء متناظر (جدول isPal)، وبعدها احسب dp[i] = أقل قطع لأول i حرف."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "dp[i] = min(dp[j] + 1) على كل j < i بحيث الجزء من j لـ i متناظر، والجواب dp[len] - 1."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').replace(/\\r/g,'').trim();\nconst n=s.length;\nconst isPal=Array.from({length:n},()=>new Uint8Array(n));\nfor(let i=0;i<n;i++) isPal[i][i]=1;\nfor(let len=2;len<=n;len++){\n  for(let i=0;i+len-1<n;i++){\n    const j=i+len-1;\n    if(s[i]===s[j] && (len===2 || isPal[i+1][j-1])) isPal[i][j]=1;\n  }\n}\nconst dp=new Array(n+1).fill(Infinity);\ndp[0]=0;\nfor(let i=1;i<=n;i++){\n  for(let j=0;j<i;j++){\n    if(isPal[j][i-1] && dp[j]+1<dp[i]) dp[i]=dp[j]+1;\n  }\n}\nconsole.log(dp[n]-1);",
+    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').replace(/\\r/g,'').trim();\nconst isPal=(a,b)=>{ while(a<b){ if(s[a]!==s[b]) return false; a++; b--; } return true; };\n// تجريب كل التقسيمات (الاختبارات صغيرة)\nlet best=Infinity;\nconst go=(pos, parts)=>{\n  if(pos===s.length){ if(parts-1<best) best=parts-1; return; }\n  for(let end=pos;end<s.length;end++) if(isPal(pos,end)) go(end+1, parts+1);\n};\ngo(0,0);\nconsole.log(best);\n"
+  },
+  {
+    "slug": "kth-largest-element-heap",
+    "code": "E",
+    "title": "العنصر رقم k الأكبر",
+    "title_en": "Kth Largest Element",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح، وعندك k. المطلوب العنصر رقم k لو رتبنا المصفوفة تنازليًا (الأكبر رقم 1)، مع تكرار القيم مسموح.\n\nمثال: [3, 2, 1, 5, 6, 4] وk = 2 → الجواب 5. و[3, 2, 3, 1, 2, 4, 5, 5, 6] وk = 4 → الجواب 4.\n\nالترتيب الكامل بيمشي بس بيكلّف O(n log n). فكّر إزاي تحتفظ بأكبر k عنصر بس وإنت بتمر على المصفوفة.",
+    "input_format": "السطر الأول فيه n و k. السطر التاني فيه n عدد صحيح.",
+    "output_format": "اطبع العنصر رقم k من الأكبر.",
+    "constraints": [
+      "1 ≤ k ≤ n ≤ 200000",
+      "-10^9 ≤ القيم ≤ 10^9",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "6 2\n3 2 1 5 6 4\n",
+        "output": "5\n"
+      },
+      {
+        "input": "9 4\n3 2 3 1 2 4 5 5 6\n",
+        "output": "4\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "6 2\n3 2 1 5 6 4\n",
+        "is_sample": true
+      },
+      {
+        "input": "9 4\n3 2 3 1 2 4 5 5 6\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 1\n7\n"
+      },
+      {
+        "input": "3 3\n1 2 3\n"
+      },
+      {
+        "input": "5 1\n5 5 5 5 5\n"
+      },
+      {
+        "input": "4 2\n-1 -5 -3 -2\n"
+      },
+      {
+        "input": "6 6\n9 8 7 6 5 4\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "الترتيب الكامل مش لازم؛ محتاج أكبر k عنصر بس."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "حافظ على كوْم صغير فيه k عنصر: أصغرهم هو الجواب في الآخر."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "min-heap بحجم k: لو العنصر أكبر من أصغر عنصر جواه، شيل الأصغر وحط الجديد، وفي الآخر الجذر هو الجواب."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1];\nconst a=d.slice(2,2+n);\nconst heap=[];\nconst push=(v)=>{\n  heap.push(v);\n  let i=heap.length-1;\n  while(i>0){ const p=(i-1)>>1; if(heap[p]<=heap[i]) break; [heap[p],heap[i]]=[heap[i],heap[p]]; i=p; }\n};\nconst pop=()=>{\n  const top=heap[0]; const last=heap.pop();\n  if(heap.length){ heap[0]=last; let i=0;\n    while(true){ const l=2*i+1, r=l+1; let s=i;\n      if(l<heap.length && heap[l]<heap[s]) s=l;\n      if(r<heap.length && heap[r]<heap[s]) s=r;\n      if(s===i) break; [heap[s],heap[i]]=[heap[i],heap[s]]; i=s; } }\n  return top;\n};\nfor(const x of a){\n  if(heap.length<k) push(x);\n  else if(x>heap[0]){ pop(); push(x); }\n}\nconsole.log(heap[0]);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1];\nconst a=d.slice(2,2+n).sort((x,y)=>y-x);\nconsole.log(a[k-1]);"
+  },
+  {
+    "slug": "house-robber-max-sum",
+    "code": "F",
+    "title": "أكبر مبلغ من بيوت متجاورة",
+    "title_en": "House Robber",
+    "topic": "DP",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك صف من البيوت، كل بيت فيه مبلغ. مسموح لك تسرق من بيوت بس ممنوع تسرق من بيتين متجاورين في نفس الليلة، وإلا الإنذار هيضرب.\n\nالمطلوب أكبر مبلغ ممكن تجمعه.\n\nمثال: المبالغ [2, 7, 9, 3, 1]: الأفضل 2 + 9 + 1 = 12. و[2, 1, 1, 2]: الأفضل 2 + 2 = 4.\n\nفكّر في قرار واحد لكل بيت: تسرق منه ولا لأ، وإيه أحسن مبلغ للبيوت لحد هنا.",
+    "input_format": "السطر الأول فيه n. السطر التاني فيه n عدد صحيح: مبلغ كل بيت.",
+    "output_format": "اطبع أكبر مبلغ ممكن.",
+    "constraints": [
+      "1 ≤ n ≤ 200000",
+      "0 ≤ المبلغ ≤ 10^4",
+      "ممنوع بيتين متجاورين",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "5\n2 7 9 3 1\n",
+        "output": "12\n"
+      },
+      {
+        "input": "4\n2 1 1 2\n",
+        "output": "4\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "5\n2 7 9 3 1\n",
+        "is_sample": true
+      },
+      {
+        "input": "4\n2 1 1 2\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n5\n"
+      },
+      {
+        "input": "2\n5 1\n"
+      },
+      {
+        "input": "3\n1 5 1\n"
+      },
+      {
+        "input": "5\n0 0 0 0 0\n"
+      },
+      {
+        "input": "6\n10 1 1 10 1 1\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "كل بيت في قرار: تاخده أو تسيبه، والقرار بيعتمد على اللي قبله."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "خلي dp[i] أكبر مبلغ لحد البيت i."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "dp[i] = max(dp[i-1], dp[i-2] + money[i])، واحتفظ بآخر قيمتين بس."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst m=d.slice(1,1+n);\nlet prev2=0, prev1=m[0];\nfor(let i=1;i<n;i++){ const cur=Math.max(prev1, prev2+m[i]); prev2=prev1; prev1=cur; }\nconsole.log(prev1);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst m=d.slice(1,1+n);\nconst go=(i)=>{ if(i>=n) return 0; return Math.max(go(i+1), m[i]+go(i+2)); };\nconsole.log(go(0));"
+  }
+]

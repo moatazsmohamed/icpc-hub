@@ -63,8 +63,8 @@ test('verdictKey بيحوّل أكواد الـ judge لشكل الصفحة', ()
   assert.equal(verdictKey('runtime_error'), 'Runtime Error');
   assert.equal(verdictKey('compilation_error'), 'Compilation Error');
   assert.equal(verdictKey('pending'), 'Pending');
-  assert.equal(verdictKey('internal_error'), 'Internal Error');
-  assert.equal(verdictKey('حاجة_غريبة'), 'Wrong Answer');
+  assert.equal(verdictKey('internal_error'), 'Judging unavailable');
+  assert.equal(verdictKey('حاجة_غريبة'), 'Unknown');
 });
 
 test('problemFromApiDetail بيفك بيان المسألة من الماركداون', () => {
@@ -98,7 +98,7 @@ test('problemFromApiDetail بيفك بيان المسألة من الماركد�
 });
 
 test('problemFromMockDetail بيرجّع نفس شكل الـ API (regression: intro كان نص)', () => {
-  const p = problemFromMockDetail('electricity-bill');
+  const p = problemFromMockDetail('p1');
   assert.ok(Array.isArray(p.statement.intro));
   assert.ok(p.statement.intro.every((x) => typeof x === 'string'));
   assert.ok(Array.isArray(p.statement.constraints));
@@ -129,6 +129,19 @@ test('problemListFromApi بيحسب المحلول من التسليمات ال�
   assert.equal(data.stats.rank, 12);
   assert.equal(data.stats.rankTotal, 500);
   assert.equal(data.items[0].slug, 'a');
+});
+
+test('problemFromMockDetail بيرجّع null لمسألة مش موجودة (مش أول مسألة في البنك)', () => {
+  // قبل كده أي slug غلط كان بيرجع mockProblems[0]، فـ /problem/does-not-exist
+  // كان بيفتح p1 كأنه هو المطلوب.
+  assert.equal(problemFromMockDetail('does-not-exist'), null);
+  assert.equal(problemFromMockDetail('p99'), null);
+  assert.equal(problemFromMockDetail(''), null);
+  assert.equal(problemFromMockDetail(undefined), null);
+
+  // والمفتاح الصح لسه بيلاقي المسألة
+  assert.equal(problemFromMockDetail('p1').id, 'p1');
+  assert.notEqual(problemFromMockDetail('p2'), null);
 });
 
 test('statsFrom على تسليمات فاضية ما بيخترعش أرقام', () => {
@@ -265,4 +278,29 @@ test('minutesToClock بيرجّع دقايق بصيغة ساعة:دقيقة', ()
   assert.equal(minutesToClock(0), '00:00');
   assert.equal(minutesToClock(18), '00:18');
   assert.equal(minutesToClock(125), '02:05');
+});
+
+test('teamFromApi بينقل الخط الزمني وإحصاء المواضيع', () => {
+  const data = teamFromApi({
+    team: { id: 't1', name: 'فريق', university: 'عين شمس', coach_name: 'مدرب' },
+    members: [
+      {
+        id: 'm1',
+        name: 'أحمد',
+        solved: 4,
+        acceptance: 50,
+        last_active_at: new Date().toISOString(),
+        timeline: [{ date: '2026-12-08', day: 'الثلاثاء', attempts: 2, accepted: 1 }],
+      },
+    ],
+    topics: ['DP'],
+    topic_stats: [
+      { topic: 'DP', attempts: 9, accepted: 3, mastery: 33, members_attempted: 2, members_under_60: 2 },
+    ],
+    weekly_activity: [{ day: 'السبت', solved: 1 }],
+    totals: {},
+  });
+  assert.equal(data.members[0].timeline[0].attempts, 2);
+  assert.equal(data.topicStats[0].mastery, 33);
+  assert.equal(data.topicStats[0].membersUnder60, 2);
 });

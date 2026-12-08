@@ -2,7 +2,6 @@
  * أخطاء الـ API. القاعدة: العميل يشوف رسالة قصيرة ومفيدة، والسيرفر يسجّل
  * التفاصيل. ممنوع أي stack أو رسالة من قاعدة البيانات تخرج للعميل.
  */
-import { isProd } from '../config.js';
 import { log } from './logger.js';
 
 export class ApiError extends Error {
@@ -20,6 +19,14 @@ export const forbidden = (msg = 'مش مسموح') => new ApiError(403, 'forbidd
 export const notFound = (msg = 'مش موجود') => new ApiError(404, 'not_found', msg);
 export const conflict = (msg) => new ApiError(409, 'conflict', msg);
 export const tooMany = (msg, details) => new ApiError(429, 'too_many_requests', msg, details);
+// 503: الخدمة شغالة بس ميزة معينة مش متظبطة على السيرفر ده (زي محرك تصحيح).
+// expose = الرسالة دي مكتوبة لينا وآمنة للعميل، فتخرج زي ما هي حتى مع 5xx
+// (الطالب لازم يقرا "التصحيح مش متفعل" مش "حصل خطأ في السيرفر").
+export const unavailable = (code, msg) => {
+  const err = new ApiError(503, code, msg);
+  err.expose = true;
+  return err;
+};
 
 export function notFoundHandler(req, res) {
   res.status(404).json({ error: { code: 'not_found', message: 'المسار ده مش موجود' } });
@@ -28,15 +35,18 @@ export function notFoundHandler(req, res) {
 export function errorHandler(err, req, res, _next) {
   const status = err instanceof ApiError ? err.status : 500;
   const code = err instanceof ApiError ? err.code : 'internal_error';
+  const serverError = status >= 500;
 
-  if (status >= 500) {
+  if (serverError) {
+    // التفاصيل (stack، أسماء هوستات، رسائل قاعدة البيانات) هنا في اللوج بس
     log.error('request.failed', {
       request_id: req.id,
       method: req.method,
       path: req.path,
       user_id: req.user?.id,
       message: err.message,
-      stack: isProd ? undefined : err.stack,
+      stack: err.stack,
+      ...(err.details ? { details: err.details } : {}),
     });
   } else {
     log.warn('request.rejected', {
@@ -49,12 +59,18 @@ export function errorHandler(err, req, res, _next) {
     });
   }
 
-  res.status(status).json({
+  const body = {
     error: {
       code,
-      message: status >= 500 && isProd ? 'حصل خطأ في السيرفر' : err.message,
-      ...(err.details ? { details: err.details } : {}),
+      // 5xx: رسالة عامة بس + request_id — العميل مش بيشوف stack ولا تفاصيل
+      // داخلية. الاستثناء الوحيد: رسالة كتبناها إحنا ومعلّمة expose.
+      message: serverError && err.expose !== true ? 'حصل خطأ في السيرفر' : err.message,
       request_id: req.id,
     },
-  });
+  };
+
+  // تفاصيل الأخطاء اللي إحنا عاملينها بنفسنا (4xx) مفيدة للعميل؛ تفاصيل 5xx لأ
+  if (!serverError && err.details) body.error.details = err.details;
+
+  res.status(status).json(body);
 }

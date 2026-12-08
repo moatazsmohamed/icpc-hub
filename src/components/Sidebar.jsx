@@ -1,38 +1,34 @@
-import { NavLink, useLocation, useNavigate } from 'react-router-dom';
-import Logo from './Logo';
-import {
-  IconGrid,
-  IconTrophy,
-  IconUsers,
-  IconUser,
-  IconLogout,
-  IconSpark,
-} from './Icons';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
+import Brand from './Brand';
+import {IconUser, IconLogout} from './Icons';
+import { isNavActive, navLinksFor } from '../lib/nav.js';
+import { NAV_ICONS } from './navIcons.js';
 import { currentUser as sessionUser, initialsOf, clearSession, setDemoMode } from '../lib/session.js';
+import { roleLabel } from '../lib/roles.js';
 import { logout } from '../lib/endpoints.js';
 import { currentUser as mockUser } from '../data/mock';
+import { useT } from '../i18n/index.js';
+import ThemeSwitch from './ThemeSwitch';
 
-const links = [
-  { to: '/problems', label: 'بنك المسائل', icon: IconGrid, badge: '20' },
-  { to: '/contest', label: 'المحاكاة الحية', icon: IconTrophy, live: true },
-  { to: '/coach', label: 'لوحة المدرب', icon: IconUsers },
-  { to: '/profile', label: 'ملفي الشخصي', icon: IconUser },
-];
 
 export default function Sidebar() {
   const { pathname } = useLocation();
   const navigate = useNavigate();
+  const t = useT();
 
   // الاسم من الجلسة الحقيقية؛ ولو مفيش جلسة (وضع ديمو) من البيانات التجريبية
   const session = sessionUser();
   const user = session
     ? {
-        name: session.name || session.handle || 'مستخدم',
+        name: session.name || session.handle || t('مستخدم'),
         initials: initialsOf(session.name || session.handle),
-        role: session.role === 'coach' ? 'مدرب' : 'طالب',
+        role: t(roleLabel(session.role)),
         team: '',
       }
-    : { name: mockUser.name, initials: mockUser.initials, role: 'طالب', team: mockUser.team };
+    : { name: mockUser.name, initials: mockUser.initials, role: t('طالب'), team: mockUser.team };
+
+  // نفس روابط قائمة الموبايل — مصدرها lib/nav.js، وروابط الأدمن بتزيد للأدمن بس
+  const links = navLinksFor(session?.role).map((link) => ({ ...link, icon: NAV_ICONS[link.icon] }));
 
   const signOut = async () => {
     await logout();
@@ -44,31 +40,27 @@ export default function Sidebar() {
   return (
     <aside className="sidebar">
       <div className="sidebar__brand">
-        <Logo size={34} />
         <div>
-          <div className="sidebar__brand-name">ICPC Hub</div>
-          <span className="sidebar__brand-sub">منصة تدريب ومسابقات</span>
+          <Link to="/" className="sidebar__home" aria-label={t('الصفحة الرئيسية')}>
+            <Brand variant="lockup" />
+          </Link>
+          <span className="sidebar__brand-sub">{t('منصة تدريب ومسابقات')}</span>
         </div>
+        <ThemeSwitch iconOnly className="sidebar__theme" />
       </div>
 
-      <div className="sidebar__section">المنصة</div>
+      <div className="sidebar__section">{t('المنصة')}</div>
 
       {links.map(({ to, label, icon: Icon, badge, live }) => (
         <NavLink
           key={to}
           to={to}
-          className={({ isActive }) =>
-            `nav-item ${
-              isActive || (to === '/problems' && pathname.startsWith('/problem/'))
-                ? 'nav-item--active'
-                : ''
-            }`
-          }
+          className={`nav-item ${isNavActive(to, pathname) ? 'nav-item--active' : ''}`}
         >
           <span className="nav-item__icon">
             <Icon />
           </span>
-          <span>{label}</span>
+          <span>{t(label)}</span>
           {badge && <span className="nav-item__badge num">{badge}</span>}
           {live && (
             <span className="nav-item__badge" style={{ color: 'var(--accent)' }}>
@@ -77,15 +69,6 @@ export default function Sidebar() {
           )}
         </NavLink>
       ))}
-
-      <div className="sidebar__section">قريبًا</div>
-      <div className="nav-item" style={{ opacity: 0.55, cursor: 'default' }}>
-        <span className="nav-item__icon">
-          <IconSpark />
-        </span>
-        <span>المجتمع والمراجعات</span>
-        <span className="nav-item__badge">roadmap</span>
-      </div>
 
       <div className="sidebar__foot">
         <div className="user-chip">
@@ -117,7 +100,7 @@ export default function Sidebar() {
             <span className="nav-item__icon">
               <IconLogout />
             </span>
-            <span>تسجيل الخروج</span>
+            <span>{t('تسجيل الخروج')}</span>
           </button>
         ) : (
           <NavLink
@@ -128,7 +111,7 @@ export default function Sidebar() {
             <span className="nav-item__icon">
               <IconUser />
             </span>
-            <span>تسجيل الدخول</span>
+            <span>{t('تسجيل الدخول')}</span>
           </NavLink>
         )}
       </div>

@@ -1,68 +1,95 @@
-import { useMemo, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useEffect, useMemo, useState } from 'react';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import AppShell from '../components/AppShell';
 import ProblemCard from '../components/ProblemCard';
 import Stat from '../components/Stat';
 import { difficultyAr } from '../data/mock';
-import { listProblems, mySubmissions, leaderboard } from '../lib/endpoints.js';
-import { problemListFromApi, problemListFromMock } from '../lib/adapters.js';
+import { listAllProblems, mySubmissions, publicLeaderboard } from '../lib/endpoints.js';
+import { ApiUnavailable } from '../lib/api.js';
+import { problemListFromApi } from '../lib/adapters.js';
 import { useResource } from '../lib/hooks.js';
-import { IconSearch, IconGrid, IconCheck, IconFlame, IconTrophy, IconBolt } from '../components/Icons';
+import {
+  activeFilterCount,
+  clearFilters,
+  countStatuses,
+  countsBy,
+  filterProblems,
+  readFilters,
+  writeFilters,
+} from '../lib/bankFilter.js';
+import { getSession } from '../lib/session.js';
+import { IconSearch, IconGrid, IconCheck, IconFlame, IconTrophy, IconBolt, IconClose } from '../components/Icons';
+import { useT } from '../i18n/index.js';
+
+/**
+ * نداء واحد، وبإعادة محاولة واحدة لو الـ API وقع أو الشبكة قطعت.
+ * من غير كده أول تحميل فاشل بيسيب الصفحة على أصفار وسبينر ما بيخلصش.
+ */
+async function fetchWithRetry(fn, delayMs = 700) {
+  try {
+    return await fn();
+  } catch (err) {
+    if (!(err instanceof ApiUnavailable)) throw err;
+    await new Promise((resolve) => setTimeout(resolve, delayMs));
+    return fn();
+  }
+}
 
 /** بنك المسائل: كل حاجة من /api/problems — ونسبة الحل محسوبة من التسليمات الفعلية. */
 async function loadBank() {
+  // الزائر مش مسجّل: مش بنبعت نداءات محتاجة توكن (401) من غير داعي.
+  const signedIn = Boolean(getSession()?.user);
   const [list, mine, board] = await Promise.all([
-    listProblems(),
-    mySubmissions(100).catch(() => ({ items: [] })),
-    leaderboard().catch(() => null),
+    fetchWithRetry(() => listAllProblems()),
+    signedIn ? mySubmissions(100).catch(() => ({ items: [] })) : Promise.resolve({ items: [] }),
+    publicLeaderboard().catch(() => null),
   ]);
   return problemListFromApi({ list, mine, board });
 }
 
 export default function ProblemBank() {
+  const t = useT();
   const navigate = useNavigate();
-  const { data, source, loading, error } = useResource(loadBank, { fallback: problemListFromMock });
+  // مفيش fallback لبيانات تجريبية هنا: بنك المسائل لازم يوري الحقيقة، ولو الـ API
+  // وقع بنطلع خطأ واضح بزر «حاول تاني» بدل ما نعرض مسائل ديمو كأنها حقيقية.
+  const { data, source, loading, error, reload } = useResource(loadBank);
 
-  const [topic, setTopic] = useState('الكل');
-  const [diff, setDiff] = useState('الكل');
-  const [query, setQuery] = useState('');
-  const [sort, setSort] = useState('default');
+  // الفلاتر بتتقرأ من الرابط الأول (?topic=&level=&status=&q=&sort=) عشان
+  // الطالب يبعت رابط الفلتر لزميله، وبعدها بتتزامن مع الرابط مع كل تغيير.
+  const [searchParams, setSearchParams] = useSearchParams();
+  const [filters, setFilters] = useState(() => readFilters(searchParams));
+  const { topic, difficulty: diff, status, query, sort } = filters;
+  const setTopic = (value) => setFilters((f) => ({ ...f, topic: value }));
+  const setDiff = (value) => setFilters((f) => ({ ...f, difficulty: value }));
+  const setStatus = (value) => setFilters((f) => ({ ...f, status: value }));
+  const setQuery = (value) => setFilters((f) => ({ ...f, query: value }));
+  const setSort = (value) => setFilters((f) => ({ ...f, sort: value }));
+
+  useEffect(() => {
+    setSearchParams(writeFilters(filters), { replace: true });
+  }, [filters, setSearchParams]);
 
   const items = data?.items ?? [];
   const topics = useMemo(() => [...new Set(items.map((p) => p.topic))], [items]);
   const difficulties = ['Easy', 'Medium', 'Hard'];
 
-  const filtered = useMemo(() => {
-    let list = items.filter((p) => {
-      const byTopic = topic === 'الكل' || p.topic === topic;
-      const byDiff = diff === 'الكل' || p.difficulty === diff;
-      const q = query.trim();
-      const byQuery =
-        !q ||
-        p.title.includes(q) ||
-        String(p.en).toLowerCase().includes(q.toLowerCase()) ||
-        p.tags.some((t) => String(t).toLowerCase().includes(q.toLowerCase()));
-      return byTopic && byDiff && byQuery;
-    });
-
-    if (sort === 'rate') list = [...list].sort((a, b) => b.solveRate - a.solveRate);
-    if (sort === 'rate-asc') list = [...list].sort((a, b) => a.solveRate - b.solveRate);
-    if (sort === 'hard') {
-      const order = { Easy: 0, Medium: 1, Hard: 2 };
-      list = [...list].sort((a, b) => order[b.difficulty] - order[a.difficulty]);
-    }
-    return list;
-  }, [items, topic, diff, query, sort]);
+  const filtered = useMemo(() => filterProblems(items, filters), [items, filters]);
+  const diffCounts = useMemo(() => countsBy(items, 'difficulty'), [items]);
+  const statusCounts = useMemo(() => countStatuses(items), [items]);
+  const activeCount = activeFilterCount(filters);
+  const canFilterStatus = Boolean(getSession()?.user) || items.some((p) => p.solved);
 
   const stats = data?.stats ?? { solved: 0, total: 0, acceptance: 0, attempts: 0, streak: 0, rank: null };
 
   return (
-    <AppShell title="بنك المسائل" crumb="بنك المسائل">
+    <AppShell title={t('بنك المسائل')} crumb="بنك المسائل">
       <div className="page-head">
         <div className="page-head__text">
-          <h1 className="page-title">بنك المسائل</h1>
+          <h1 className="page-title">{t('بنك المسائل')}</h1>
           <p className="page-sub">
-            {items.length} مسألة مصنّفة بالموضوع والمستوى — من ECPC و ICPC القاهرة وتدريبات داخلية.
+            {loading && !items.length
+              ? t('جاري تحميل المسائل من الـ API…')
+              : t('{n} مسألة مصنّفة بالموضوع والمستوى — من ECPC و ICPC القاهرة وتدريبات داخلية.', { n: items.length })}
           </p>
         </div>
         <div className="page-head__actions">
@@ -76,52 +103,52 @@ export default function ProblemBank() {
             }}
           >
             <IconBolt width={15} height={15} />
-            مسألة عشوائية
+            {t('مسألة عشوائية')}
           </button>
           <select
             className="select"
             style={{ width: 178, height: 33, fontSize: 12.5 }}
             value={sort}
             onChange={(e) => setSort(e.target.value)}
-            aria-label="ترتيب المسائل"
+            aria-label={t('ترتيب المسائل')}
           >
-            <option value="default">الترتيب الافتراضي</option>
-            <option value="rate">الأعلى نسبة حل</option>
-            <option value="rate-asc">الأقل نسبة حل</option>
-            <option value="hard">الأصعب أولًا</option>
+            <option value="default">{t('الترتيب الافتراضي')}</option>
+            <option value="rate">{t('الأعلى نسبة حل')}</option>
+            <option value="rate-asc">{t('الأقل نسبة حل')}</option>
+            <option value="hard">{t('الأصعب أولًا')}</option>
           </select>
         </div>
       </div>
 
       <div className="stat-row">
         <Stat
-          label="مسائل محلولة"
-          value={`${stats.solved} من ${stats.total}`}
-          hint={<span>{stats.attempts || 0} تسليم على حسابك</span>}
+          label={t('مسائل محلولة')}
+          value={t('{a} من {b}', { a: stats.solved, b: stats.total })}
+          hint={<span>{t('{n} تسليم على حسابك', { n: stats.attempts || 0 })}</span>}
           icon={<IconCheck width={14} height={14} />}
         />
         <Stat
-          label="نسبة القبول"
+          label={t('نسبة القبول')}
           value={`${stats.acceptance}%`}
-          hint={<span>محسوبة من تسليماتك الفعلية</span>}
+          hint={<span>{t('محسوبة من تسليماتك الفعلية')}</span>}
           icon={<IconGrid width={14} height={14} />}
         />
         <Stat
-          label="سلسلة التدريب"
-          value={`${stats.streak} يوم`}
-          hint={<span>أيام متتالية فيها حل مقبول</span>}
+          label={t('سلسلة التدريب')}
+          value={t('{n} يوم', { n: stats.streak })}
+          hint={<span>{t('أيام متتالية فيها حل مقبول')}</span>}
           icon={<IconFlame width={14} height={14} />}
         />
         <Stat
-          label="ترتيبك"
+          label={t('ترتيبك')}
           value={stats.rank ? `#${stats.rank}` : '—'}
           hint={
             stats.rankTotal ? (
               <span>
-                من <b>{stats.rankTotal}</b> طالب
+                {t('من')} <b>{stats.rankTotal}</b> {t('طالب')}
               </span>
             ) : (
-              <span>بيظهر بعد أول حل</span>
+              <span>{t('بيظهر بعد أول حل')}</span>
             )
           }
           icon={<IconTrophy width={14} height={14} />}
@@ -136,25 +163,35 @@ export default function ProblemBank() {
             </span>
             <input
               className="input"
-              placeholder="ابحث بعنوان المسألة أو التاج…"
+              placeholder={t('ابحث بعنوان المسألة أو التاج…')}
               value={query}
               onChange={(e) => setQuery(e.target.value)}
             />
           </div>
           <span className="filters__label" style={{ marginInlineStart: 'auto' }}>
-            {filtered.length} مسألة
+            {t('{n} مسألة', { n: filtered.length })}
           </span>
+          {activeCount > 0 && (
+            <button
+              type="button"
+              className="btn btn--secondary btn--sm"
+              onClick={() => setFilters(clearFilters())}
+            >
+              <IconClose width={14} height={14} />
+              {t('امسح الفلاتر ({n})', { n: activeCount })}
+            </button>
+          )}
         </div>
 
         <div className="filters__row">
-          <span className="filters__label">الموضوع</span>
+          <span className="filters__label">{t('الموضوع')}</span>
           <div className="chips">
             <button
               type="button"
               className={`chip ${topic === 'الكل' ? 'chip--active' : ''}`}
               onClick={() => setTopic('الكل')}
             >
-              الكل <span className="chip__count">{items.length}</span>
+              {t('الكل')} <span className="chip__count">{items.length}</span>
             </button>
             {topics.map((t) => (
               <button
@@ -171,14 +208,14 @@ export default function ProblemBank() {
         </div>
 
         <div className="filters__row">
-          <span className="filters__label">المستوى</span>
+          <span className="filters__label">{t('المستوى')}</span>
           <div className="chips">
             <button
               type="button"
               className={`chip ${diff === 'الكل' ? 'chip--active' : ''}`}
               onClick={() => setDiff('الكل')}
             >
-              الكل
+              {t('الكل')}
             </button>
             {difficulties.map((d) => (
               <button
@@ -187,25 +224,63 @@ export default function ProblemBank() {
                 className={`chip ${diff === d ? 'chip--active' : ''}`}
                 onClick={() => setDiff(d)}
               >
-                {difficultyAr[d]}
-                <span className="chip__count">{items.filter((p) => p.difficulty === d).length}</span>
+                {t(difficultyAr[d])}
+                <span className="chip__count">{diffCounts[d] ?? 0}</span>
               </button>
             ))}
           </div>
         </div>
+
+        {canFilterStatus && (
+          <div className="filters__row">
+            <span className="filters__label">{t('حالة الحل')}</span>
+            <div className="chips">
+              <button
+                type="button"
+                className={`chip ${status === 'all' ? 'chip--active' : ''}`}
+                onClick={() => setStatus('all')}
+              >
+                {t('الكل')} <span className="chip__count">{statusCounts.all}</span>
+              </button>
+              <button
+                type="button"
+                className={`chip ${status === 'solved' ? 'chip--active' : ''}`}
+                onClick={() => setStatus('solved')}
+              >
+                {t('محلولة')} <span className="chip__count">{statusCounts.solved}</span>
+              </button>
+              <button
+                type="button"
+                className={`chip ${status === 'unsolved' ? 'chip--active' : ''}`}
+                onClick={() => setStatus('unsolved')}
+              >
+                {t('مش محلولة')} <span className="chip__count">{statusCounts.unsolved}</span>
+              </button>
+            </div>
+          </div>
+        )}
       </div>
 
-      {loading && !items.length && <div className="card empty">جاري تحميل المسائل من الـ API…</div>}
+      {loading && !items.length && <div className="card empty">{t('جاري تحميل المسائل من الـ API…')}</div>}
 
-      {!loading && !items.length && (
+      {!loading && !items.length && error && (
         <div className="card empty">
-          مفيش مسائل في البنك لسه.
-          {error ? ' الـ API مش متاح والبيانات التجريبية فاضية.' : ' استورد بنك المسائل بالأمر: npm run import:problems'}
+          {t('معرفناش نحمّل المسائل من الـ API. اتأكد من الاتصال وجرّب تاني.')}{' '}
+          <button className="btn btn--secondary btn--sm" type="button" onClick={() => reload()}>
+            {t('حاول تاني')}
+          </button>
+        </div>
+      )}
+
+      {!loading && !items.length && !error && (
+        <div className="card empty">
+          {t('مفيش مسائل في البنك لسه.')}
+          {` ${t('استورد بنك المسائل بالأمر: npm run import:problems')}`}
         </div>
       )}
 
       {filtered.length === 0 && items.length > 0 ? (
-        <div className="card empty">مفيش مسائل مطابقة للفلتر ده. جرّب تشيل فلتر أو تغيّر كلمة البحث.</div>
+        <div className="card empty">{t('مفيش مسائل مطابقة للفلتر ده. جرّب تشيل فلتر أو تغيّر كلمة البحث.')}</div>
       ) : (
         <div className="problem-grid">
           {filtered.map((p) => (
@@ -216,12 +291,12 @@ export default function ProblemBank() {
 
       <div className="pager">
         <span>
-          بتشوف <b style={{ color: 'var(--text-dim)' }}>{filtered.length}</b> من {items.length} مسألة
+          {t('بتشوف')} <b style={{ color: 'var(--text-dim)' }}>{filtered.length}</b> {t('من {n} مسألة', { n: items.length })}
         </span>
         <span>
           {source === 'demo'
-            ? 'وضع الديمو: البيانات تجريبية لأن الـ API مش متاح'
-            : 'نسب الحل محسوبة من التسليمات الحقيقية على المنصة'}
+            ? t('وضع الديمو: البيانات تجريبية لأن الـ API مش متاح')
+            : t('نسب الحل محسوبة من التسليمات الحقيقية على المنصة')}
         </span>
       </div>
     </AppShell>

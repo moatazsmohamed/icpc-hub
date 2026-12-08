@@ -1,0 +1,413 @@
+[
+  {
+    "slug": "remove-element-in-place",
+    "code": "A",
+    "title": "حذف قيمة من المصفوفة",
+    "title_en": "Remove Element",
+    "topic": "Data Structures",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح، وقيمة val. المطلوب تشيل كل العناصر اللي بتساوي val، وتطبع عدد العناصر الباقية وبعدها العناصر الباقية بترتيبها الأصلي.\n\nمثال: [3, 2, 2, 3] وval = 3 → الباقي عنصرين وهم [2, 2]. و[1, 2, 3, 4] وval = 5 → الباقي 4 عناصر كلهم.\n\nالترتيب النسبي للعناصر الباقية لازم يتفضل زي ما هو.",
+    "input_format": "السطر الأول فيه n وval. السطر التاني فيه n عدد صحيح.",
+    "output_format": "اطبع عدد العناصر الباقية في سطر، وفي السطر التاني العناصر الباقية بينها مسافة (لو مفيش عناصر اطبع سطر فاضي).",
+    "constraints": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ القيم ≤ 10^9",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "4 3\n3 2 2 3\n",
+        "output": "2\n2 2\n"
+      },
+      {
+        "input": "4 5\n1 2 3 4\n",
+        "output": "4\n1 2 3 4\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "4 3\n3 2 2 3\n",
+        "is_sample": true
+      },
+      {
+        "input": "4 5\n1 2 3 4\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 1\n1\n"
+      },
+      {
+        "input": "3 2\n2 2 2\n"
+      },
+      {
+        "input": "5 0\n1 0 2 0 3\n"
+      },
+      {
+        "input": "2 9\n9 8\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "امشي على المصفوفة واحتفظ باللي مش val."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "مصفوفة نتيجة أو مؤشر كتابة على نفس المصفوفة."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "لكل عنصر مش val، حطه في موضع مؤشر الكتابة وزوّده، والعدد النهائي هو المؤشر."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst [n,val]=lines[0].trim().split(/\\s+/).map(Number);\nconst a=lines[1].trim().split(/\\s+/).map(Number);\nconst out=[];\nfor(const x of a) if(x!==val) out.push(x);\nconsole.log(out.length);\nconsole.log(out.join(' '));",
+    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst [n,val]=lines[0].trim().split(/\\s+/).map(Number);\nconst a=lines[1].trim().split(/\\s+/).map(Number);\nlet k=0;\nfor(let i=0;i<n;i++) if(a[i]!==val) a[k++]=a[i];\nconsole.log(k);\nconsole.log(a.slice(0,k).join(' '));"
+  },
+  {
+    "slug": "sort-by-parity",
+    "code": "B",
+    "title": "ترتيب الأزواج قبل الأفراد",
+    "title_en": "Sort by Parity",
+    "topic": "Data Structures",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح. المطلوب ترتّبها بحيث كل الأعداد الزوجية تيجي الأول وكل الأعداد الفردية بعدهم، مع الحفاظ على الترتيب الأصلي جوه كل مجموعة.\n\nمثال: [3, 1, 2, 4] → [2, 4, 3, 1]. و[1, 2, 3, 4, 5] → [2, 4, 1, 3, 5].\n\nخد بالك: الصفر عدد زوجي، والأعداد السالبة بتتحسب حسب قسمتها على 2.",
+    "input_format": "السطر الأول فيه n. السطر التاني فيه n عدد صحيح.",
+    "output_format": "اطبع المصفوفة بعد الترتيب بينها مسافة.",
+    "constraints": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ القيم ≤ 10^9",
+      "الترتيب النسبي محفوظ جوه كل مجموعة",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "4\n3 1 2 4\n",
+        "output": "2 4 3 1\n"
+      },
+      {
+        "input": "5\n1 2 3 4 5\n",
+        "output": "2 4 1 3 5\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "4\n3 1 2 4\n",
+        "is_sample": true
+      },
+      {
+        "input": "5\n1 2 3 4 5\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n7\n"
+      },
+      {
+        "input": "3\n0 -2 -3\n"
+      },
+      {
+        "input": "4\n2 4 6 8\n"
+      },
+      {
+        "input": "5\n-1 -2 -3 -4 -5\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "محتاج تحافظ على الترتيب الأصلي."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "مصفوفتين: واحدة للزوجي وواحدة للفردي."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "مر على المصفوفة وضيف كل عنصر للمجموعة الصح، وبعدها اطبع الزوجي ثم الفردي."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst even=[], odd=[];\nfor(let i=0;i<n;i++){ const x=d[1+i]; if(((x%2)+2)%2===0) even.push(x); else odd.push(x); }\nconsole.log(even.concat(odd).join(' '));",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nconst out=[];\nfor(const x of a) if(Math.abs(x)%2===0) out.push(x);\nfor(const x of a) if(Math.abs(x)%2===1) out.push(x);\nconsole.log(out.join(' '));"
+  },
+  {
+    "slug": "count-rotations-sorted",
+    "code": "C",
+    "title": "عدد لفّات المصفوفة المرتبة",
+    "title_en": "Count Rotations",
+    "topic": "Binary Search",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة مرتبة تصاعديًا واتلفّت عدد من المرات (يعني اتقطعت من موضع واتحط الجزء التاني في الأول). المطلوب عدد اللفّات، واللي بيساوي موضع أصغر عنصر.\n\nمثال: [4, 5, 6, 7, 0, 1, 2] اتلفّت 4 مرات (أصغر عنصر 0 في الموضع 4). و[1, 2, 3] مفيش لفّ (0). و[2, 3, 1] لفّة واحدة.\n\nالمرور الكامل O(n)، بس المصفوفة مرتبة جزئيًا فتقدر تلاقي نقطة الانقلاب بالبحث الثنائي.",
+    "input_format": "السطر الأول فيه n. السطر التاني فيه n عدد صحيح.",
+    "output_format": "اطبع عدد اللفّات.",
+    "constraints": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ القيم ≤ 10^9",
+      "القيم مختلفة",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "7\n4 5 6 7 0 1 2\n",
+        "output": "4\n"
+      },
+      {
+        "input": "3\n1 2 3\n",
+        "output": "0\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "7\n4 5 6 7 0 1 2\n",
+        "is_sample": true
+      },
+      {
+        "input": "3\n1 2 3\n",
+        "is_sample": true
+      },
+      {
+        "input": "3\n2 3 1\n"
+      },
+      {
+        "input": "1\n5\n"
+      },
+      {
+        "input": "5\n3 4 5 1 2\n"
+      },
+      {
+        "input": "2\n2 1\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "نقطة الانقلاب هي أصغر عنصر."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "قارن الوسط بآخر عنصر عشان تعرف أي ناحية فيها الأصغر."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "بحث ثنائي: لو a[mid] < a[hi] يبقى الأصغر في النص الشمال، وإلا في اليمين، والجواب الموضع اللي مؤشراته اتقابلت."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nlet lo=0, hi=n-1;\nwhile(lo<hi){\n  const mid=(lo+hi)>>1;\n  if(a[mid]<a[hi]) hi=mid; else lo=mid+1;\n}\nconsole.log(lo);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nlet idx=0;\nfor(let i=1;i<n;i++) if(a[i]<a[idx]) idx=i;\nconsole.log(idx);"
+  },
+  {
+    "slug": "sum-of-all-odd-length-subarrays",
+    "code": "D",
+    "title": "مجموع كل الأجزاء الفردية الطول",
+    "title_en": "Sum of Odd Length Subarrays",
+    "topic": "Math",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح موجب. المطلوب مجموع كل الأجزاء المتصلة اللي طولها عدد فردي، باقي القسمة على 1,000,000,007.\n\nمثال: [1, 4, 2]: الأجزاء الفردية [1]، [4]، [2]، [1,4,2] → مجموعها 1 + 4 + 2 + 7 = 14.\n\nتجريب كل الأجزاء O(n²). الأفضل: كل عنصر بيساهم في عدد معروف من الأجزاء الفردية الطول اللي فيها، وده بيتحسب من موضعه مباشرة.",
+    "input_format": "السطر الأول فيه n. السطر التاني فيه n عدد صحيح.",
+    "output_format": "اطبع المجموع باقي القسمة على 1,000,000,007.",
+    "constraints": [
+      "1 ≤ n ≤ 200000",
+      "1 ≤ القيم ≤ 10^9",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "3\n1 4 2\n",
+        "output": "14\n"
+      },
+      {
+        "input": "1\n5\n",
+        "output": "5\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "3\n1 4 2\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n5\n",
+        "is_sample": true
+      },
+      {
+        "input": "2\n1 2\n"
+      },
+      {
+        "input": "4\n1 1 1 1\n"
+      },
+      {
+        "input": "5\n2 3 1 4 5\n"
+      },
+      {
+        "input": "3\n1000000000 1000000000 1000000000\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "كل عنصر بيساهم بعدد معين من الأجزاء."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "عدد الأجزاء الفردية الطول اللي فيها الموضع i = ((i+1)×(n-i)+1)/2."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "اجمع a[i] × عدد الأجزاء لكل موضع، وخد الباقي على 1e9+7."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst MOD=1000000007n;\nlet total=0n;\nfor(let i=0;i<n;i++){\n  const cnt=Math.floor(((i+1)*(n-i)+1)/2);\n  total=(total+(BigInt(d[1+i])%MOD)*(BigInt(cnt)%MOD))%MOD;\n}\nconsole.log(String(total));",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nlet total=0n;\nfor(let i=0;i<n;i++){\n  let s=0n;\n  for(let j=i;j<n;j++){\n    s+=BigInt(a[j]);\n    if((j-i)%2===0) total+=s;\n  }\n}\nconsole.log(String(total%1000000007n));"
+  },
+  {
+    "slug": "valid-mountain-array",
+    "code": "E",
+    "title": "هل المصفوفة جبل؟",
+    "title_en": "Valid Mountain Array",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nالمصفوفة بتتسمى جبل لو طولها 3 على الأقل، وبتزيد بشكل صارم لحد قمة واحدة، وبعدين بتقل بشكل صارم. عندك مصفوفة والمطلوب تقول هل هي جبل ولا لأ.\n\nمثال: [1, 3, 5, 4, 2] → YES. و[1, 2, 3] → NO (مفيش هبوط). و[3, 2, 1] → NO (مفيش صعود). و[1, 2, 2, 1] → NO لأن الصعود والهبوط لازم صارمين.\n\nاطبع YES أو NO بحروف كبيرة.",
+    "input_format": "السطر الأول فيه n. السطر التاني فيه n عدد صحيح.",
+    "output_format": "اطبع YES أو NO.",
+    "constraints": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ القيم ≤ 10^9",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "5\n1 3 5 4 2\n",
+        "output": "YES\n"
+      },
+      {
+        "input": "3\n1 2 3\n",
+        "output": "NO\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "5\n1 3 5 4 2\n",
+        "is_sample": true
+      },
+      {
+        "input": "3\n1 2 3\n",
+        "is_sample": true
+      },
+      {
+        "input": "3\n3 2 1\n"
+      },
+      {
+        "input": "4\n1 2 2 1\n"
+      },
+      {
+        "input": "1\n7\n"
+      },
+      {
+        "input": "6\n0 2 4 3 1 0\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "لازم صعود صارم بعدين هبوط صارم."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "امشي طالع لحد ما تقف، وبعدها لازم تنزل لآخر المصفوفة."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "مؤشر يطلع لحد القمة (شرط a[i] < a[i+1])، ولو وقف في أول أو آخر عنصر يبقى NO، وبعدها ينزل لحد الآخر."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nif(n<3){ console.log('NO'); process.exit(0); }\nlet i=0;\nwhile(i+1<n&&a[i]<a[i+1]) i++;\nif(i===0||i===n-1){ console.log('NO'); process.exit(0); }\nwhile(i+1<n&&a[i]>a[i+1]) i++;\nconsole.log(i===n-1?'YES':'NO');",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nif(n<3){ console.log('NO'); process.exit(0); }\nlet peak=0;\nfor(let i=1;i<n;i++) if(a[i]>a[peak]) peak=i;\nlet ok=peak>0&&peak<n-1;\nfor(let i=0;i<peak;i++) if(!(a[i]<a[i+1])) ok=false;\nfor(let i=peak;i<n-1;i++) if(!(a[i]>a[i+1])) ok=false;\nconsole.log(ok?'YES':'NO');"
+  },
+  {
+    "slug": "longest-repeating-char-replacement",
+    "code": "F",
+    "title": "أطول جزء بعد تبديل حروف",
+    "title_en": "Longest Repeating Character Replacement",
+    "topic": "Strings",
+    "difficulty": "Hard",
+    "statement_ar": "## المسألة\n\nعندك نص مكوّن من حروف إنجليزية كبيرة، وعدد k. تقدر تبدّل لحد k حرف بأي حرف تاني، والمطلوب طول أطول جزء متصل تقدر تخليه كله نفس الحرف.\n\nمثال: \"ABAB\" وk = 2 → أطول جزء \"ABAB\" كله بعد تبديل الحرفين B بـ A (أو العكس)، فالجواب 4. و\"AABABBA\" وk = 1 → الجواب 4.\n\nالفكرة: في أي نافذة، عدد التبديلات المطلوبة = طول النافذة - تكرار الحرف الأكثر شيوعًا فيها. طالما ده أصغر من أو يساوي k، النافذة صالحة.",
+    "input_format": "السطر الأول فيه النص. السطر التاني فيه k.",
+    "output_format": "اطبع طول أطول جزء.",
+    "constraints": [
+      "1 ≤ طول النص ≤ 200000",
+      "حروف إنجليزية كبيرة",
+      "0 ≤ k ≤ طول النص",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 400,
+    "samples": [
+      {
+        "input": "ABAB\n2\n",
+        "output": "4\n"
+      },
+      {
+        "input": "AABABBA\n1\n",
+        "output": "4\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "ABAB\n2\n",
+        "is_sample": true
+      },
+      {
+        "input": "AABABBA\n1\n",
+        "is_sample": true
+      },
+      {
+        "input": "AAAA\n0\n"
+      },
+      {
+        "input": "A\n1\n"
+      },
+      {
+        "input": "ABCD\n0\n"
+      },
+      {
+        "input": "ABCDE\n2\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "في أي نافذة: كم حرف محتاج تبديل؟"
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "التبديلات = طول النافذة - تكرار الحرف الأكثر فيها."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "نافذة متحركة: وسّع، ولو التبديلات عدّت k قلّص من الشمال، وحدّث أطول طول."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst s=lines[0].trim();\nconst k=Number(lines[1].trim());\nconst cnt=new Array(26).fill(0);\nlet left=0, maxCount=0, best=0;\nfor(let right=0;right<s.length;right++){\n  const c=s.charCodeAt(right)-65;\n  cnt[c]++;\n  if(cnt[c]>maxCount) maxCount=cnt[c];\n  while(right-left+1-maxCount>k){\n    cnt[s.charCodeAt(left)-65]--;\n    left++;\n  }\n  if(right-left+1>best) best=right-left+1;\n}\nconsole.log(best);",
+    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst s=lines[0].trim();\nconst k=Number(lines[1].trim());\nlet best=0;\nfor(let i=0;i<s.length;i++){\n  const cnt=new Array(26).fill(0);\n  let mx=0;\n  for(let j=i;j<s.length;j++){\n    const c=s.charCodeAt(j)-65;\n    cnt[c]++;\n    if(cnt[c]>mx) mx=cnt[c];\n    const len=j-i+1;\n    if(len-mx<=k && len>best) best=len;\n  }\n}\nconsole.log(best);"
+  }
+]

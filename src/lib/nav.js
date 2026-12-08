@@ -7,6 +7,7 @@
 export const NAV_LINKS = [
   { to: '/problems', label: 'بنك المسائل', icon: 'grid' },
   { to: '/contest', label: 'المحاكاة الحية', icon: 'trophy', live: true },
+  { to: '/leaderboard', label: 'الترتيب العام', icon: 'trophy' },
   { to: '/coach', label: 'لوحة المدرب', icon: 'users' },
   { to: '/community', label: 'المجتمع', icon: 'send' },
   { to: '/submissions', label: 'سجل التسليمات', icon: 'clock' },

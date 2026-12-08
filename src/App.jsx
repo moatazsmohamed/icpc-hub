@@ -7,6 +7,8 @@ import ProblemSolve from './pages/ProblemSolve';
 import CoachDashboard from './pages/CoachDashboard';
 import LiveContest from './pages/LiveContest';
 import Profile from './pages/Profile';
+import Leaderboard from './pages/Leaderboard';
+import PublicProfile from './pages/PublicProfile';
 import Community from './pages/Community';
 import Submissions from './pages/Submissions';
 import AdminDashboard from './pages/AdminDashboard';
@@ -50,6 +52,8 @@ export default function App() {
       <Route path="/coach" element={<CoachDashboard />} />
       <Route path="/contest" element={<LiveContest />} />
       <Route path="/profile" element={<Profile />} />
+      <Route path="/leaderboard" element={<Leaderboard />} />
+      <Route path="/u/:handle" element={<PublicProfile />} />
       <Route path="/community" element={<Community />} />
       <Route path="/submissions" element={<Submissions />} />
       <Route

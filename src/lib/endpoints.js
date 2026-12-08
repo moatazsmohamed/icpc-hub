@@ -137,6 +137,12 @@ export const myTeam = () => api.get('/api/teams/mine');
 
 export const leaderboard = () => api.get('/api/leaderboard');
 
+/* الترتيب العام والبروفايل العام — من غير تسجيل دخول. */
+export const publicLeaderboard = ({ period = 'all', limit = 50 } = {}) =>
+  api.get(`/api/leaderboard/public?period=${encodeURIComponent(period)}&limit=${limit}`, { auth: false });
+
+export const publicUser = (handle) => api.get(`/api/users/${encodeURIComponent(handle)}`, { auth: false });
+
 /* ============ لوحة الإدارة (أدمن بس) ============ */
 
 export const adminListProblems = () => api.get('/api/admin/problems');

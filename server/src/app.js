@@ -21,6 +21,7 @@ import { communityRouter } from './routes/community.js';
 import { featuresRouter } from './routes/features.js';
 import { statsRouter } from './routes/stats.js';
 import { leaderboardRouter } from './routes/leaderboard.js';
+import { usersRouter } from './routes/users.js';
 import { healthRouter } from './routes/health.js';
 import { adminRouter } from './routes/admin.js';
 import { internalRouter } from './routes/internal.js';
@@ -151,6 +152,7 @@ export function createApp() {
   app.use('/api/reviews', reviewsRouter);
   app.use('/api/community', communityRouter);
   app.use('/api/leaderboard', leaderboardRouter);
+  app.use('/api/users', usersRouter);
   // لوحة الإدارة: كل مساراتها أدمن بس (الحماية جوه الراوتر نفسه).
   app.use('/api/admin', adminRouter);
   // مسارات داخلية (كنس التصحيح على serverless) — بتتحمي بتوكن، مش بجلسة.
@@ -170,6 +172,8 @@ export function createApp() {
         '/api/teams',
         '/api/reviews',
         '/api/leaderboard',
+        '/api/leaderboard/public',
+        '/api/users/:handle',
       ],
     });
   });

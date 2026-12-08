@@ -245,7 +245,7 @@ systemctl stop icpc-judge
 **إزاي تعيد التجربة:**
 
 ```bash
-cd server && npm test                      # 236 اختبار
+cd server && npm test                      # 238 اختبار
 cd supabase/tests && npm test              # 43 اختبار RLS
 cd supabase/tests && node poc-rls-escalation.mjs
 cd judge/poc && python3 poc-judge-forgery.py
@@ -324,6 +324,7 @@ curl -s -o - -w '\n%{http_code}\n' -X POST -H 'content-type: application/json' -
 | 1 | ردود المستخدمين المسجّلين (وفيها ردود `/api/auth/login` اللي فيها `access_token` و`refresh_token`) كانت بتطلع بـ `Cache-Control` الافتراضي من Vercel (`public, max-age=0, must-revalidate`) — يعني كاش وسيط مسموح له يخزّنها | `lib/cache.js`: `noStoreForUsers` بعد `optionalAuth`، و`markNoStore` على كل `/api/auth/*`، مع `Vary: Authorization, Origin` | `test/cache-headers.test.mjs` |
 | 2 | `POST /api/reviews` من غير أي حد استخدام — أي مستخدم يقدر يكتب مراجعات بلا سقف | `reviewLimiter`: 20 مراجعة/ساعة لكل مستخدم | نفس الملف (وبيتأكد إن الميدلوير مركّب على المسار) |
 | 3 | `POST /api/teams` و`/join` و`/leave` من غير حد — لفة على الفرق بتكتب في الداتابيز بلا سقف | `teamActionLimiter`: 15 عملية/ساعة لكل مستخدم | نفس الملف |
+| 4 | رد 429 كان بيقول مدة الانتظار في الجسم بس — مفيش `Retry-After` قياسي، فأي عميل أو وسيط بيعيد المحاولة فورًا | `errorHandler` بيحط `Retry-After` بالثواني (تقريب لأعلى) لأي 429 معاه `retry_after_ms` | `test/errors.test.mjs` |
 
 **إزاي تتأكد:**
 

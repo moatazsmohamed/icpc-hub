@@ -380,7 +380,9 @@ export default function ProblemSolve() {
                 {languages[language].label}
               </span>
             </div>
-            <div className="console__body">
+            {/* النتيجة بتوصل بعد التصحيح من غير أي تفاعل — aria-live بيخلي
+                قارئ الشاشة يعلنها بدل ما المستخدم يفضل مستني في السكات. */}
+            <div className="console__body" role="status" aria-live="polite">
               {judging && (
                 <div className="console__verdict" style={{ color: 'var(--muted)' }}>
                   <span className="spinner" />

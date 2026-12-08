@@ -17,7 +17,7 @@ import { supabaseAdmin } from '../lib/supabase.js';
 import { parse, paginationSchema, submissionSchema } from '../lib/validate.js';
 import { conflict, forbidden, notFound, tooMany, unavailable } from '../lib/errors.js';
 import { requireAuth, isAdmin } from '../lib/auth.js';
-import { submissionLimiter } from '../lib/rateLimit.js';
+import { submissionLimiter, recheckLimiter } from '../lib/rateLimit.js';
 import { clientIp } from '../lib/sanitize.js';
 import { log, securityEvent } from '../lib/logger.js';
 import { enqueueSubmission, judgeNow, queueHasRoom } from '../judge/worker.js';
@@ -27,6 +27,7 @@ import { config } from '../config.js';
 import { generateReview } from '../lib/codereview.js';
 import { canAccessContest } from '../lib/contestAccess.js';
 import { loadOpenedLevel } from '../lib/hintAccess.js';
+import { shouldRecheck, staleClaimIso } from '../lib/recheck.js';
 
 export const submissionsRouter = Router();
 
@@ -285,6 +286,78 @@ submissionsRouter.post('/:id/review', requireAuth, async (req, res, next) => {
     });
 
     res.json({ submission_id: submission.id, ...review });
+  } catch (err) {
+    next(err);
+  }
+});
+
+/**
+ * POST /api/submissions/:id/recheck
+ *
+ * التسليم اللي فضل pending (عدّى ميزانية وقت الطلب، أو العملية اتجمّدت) بيتاخد
+ * تاني لما صاحبه يطلب — من غير cron ومن غير ما نطلب من الطالب يعمل حاجة.
+ * الحجز على judged_at شرطي، فلو حد تاني بيصححه دلوقتي الطلب بيرجع زي ما هو.
+ */
+submissionsRouter.post('/:id/recheck', requireAuth, recheckLimiter, async (req, res, next) => {
+  try {
+    if (!judgingEnabled(config.JUDGE_BACKEND)) {
+      throw unavailable(
+        'judge_disabled',
+        'التصحيح مش متفعل على السيرفر ده لسه. التسليم هيتاح أول ما محرك التصحيح يتوصل، وباقي الموقع شغال عادي.',
+      );
+    }
+
+    const { data: row, error } = await supabaseAdmin
+      .from('submissions')
+      .select('id, user_id, verdict, judged_at, created_at')
+      .eq('id', req.params.id)
+      .maybeSingle();
+    if (error) throw error;
+    if (!row) throw notFound('التسليم مش موجود');
+    if (row.user_id !== req.user.id && !isAdmin(req.user)) throw notFound('التسليم مش موجود');
+
+    const readFresh = async () => {
+      const { data: fresh } = await supabaseAdmin
+        .from('submissions')
+        .select('id, verdict, judged_at')
+        .eq('id', row.id)
+        .maybeSingle();
+      return fresh ?? { id: row.id, verdict: row.verdict, judged_at: row.judged_at };
+    };
+
+    if (!shouldRecheck(row)) {
+      const fresh = await readFresh();
+      return res.json({ id: fresh.id, verdict: fresh.verdict, claimed: false });
+    }
+
+    const { data: claimed, error: claimError } = await supabaseAdmin
+      .from('submissions')
+      .update({ judged_at: new Date().toISOString() })
+      .eq('id', row.id)
+      .eq('verdict', 'pending')
+      .or(`judged_at.is.null,judged_at.lt.${staleClaimIso()}`)
+      .select('id');
+    if (claimError) throw claimError;
+
+    if (!Array.isArray(claimed) || claimed.length === 0) {
+      const fresh = await readFresh();
+      return res.json({ id: fresh.id, verdict: fresh.verdict, claimed: false });
+    }
+
+    const result = await judgeNow(row.id, { budgetMs: config.JUDGE_INLINE_BUDGET_MS });
+    const fresh = await readFresh();
+    log.info('submission.recheck', {
+      submission_id: row.id,
+      status: result.status,
+      elapsed_ms: result.elapsed_ms,
+      verdict: fresh.verdict,
+    });
+    res.json({
+      id: fresh.id,
+      verdict: fresh.verdict,
+      claimed: true,
+      judged_inline: result.status === 'done',
+    });
   } catch (err) {
     next(err);
   }

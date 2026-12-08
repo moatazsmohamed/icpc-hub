@@ -11,6 +11,7 @@ import {
   openHint,
   submitSolution,
   getSubmission,
+  recheckSubmission,
   requestCodeReview,
   features as featuresApi,
 } from '../lib/endpoints.js';
@@ -161,7 +162,20 @@ export default function ProblemSolve() {
         language,
         code,
       });
-      const result = await pollUntil(() => getSubmission(created.id), {
+      let ticks = 0;
+      const result = await pollUntil(async () => {
+        ticks += 1;
+        // التسليم اللي عدّى ميزانية وقت الطلب بيفضل pending من غير حد ياخده.
+        // بنطلب من السيرفر ياخده تاني بدل ما الطالب يقعد يستنى للأبد.
+        if (ticks === 5 || ticks === 20 || ticks === 50) {
+          try {
+            await recheckSubmission(created.id);
+          } catch {
+            /* البولينج هيكمّل، ومحاولة تانية بتيجي بعد شوية */
+          }
+        }
+        return getSubmission(created.id);
+      }, {
         intervalMs: 1200,
         timeoutMs: 120000,
         shouldStop: (row) => row && row.verdict && row.verdict !== 'pending',

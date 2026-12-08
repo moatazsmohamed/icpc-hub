@@ -17,6 +17,7 @@ import { aggregateVerdict, publicTestSummary } from './verdict.js';
 import { applyHintPenalty } from '../lib/scoring.js';
 import { config } from '../config.js';
 import { remainingBudget } from '../lib/runtime.js';
+import { staleClaimIso } from '../lib/recheck.js';
 
 const CONCURRENCY = 2;
 const MAX_QUEUE = 200;
@@ -196,7 +197,9 @@ export async function sweepPending({ budgetMs = 25000, limit = 5 } = {}) {
     .from('submissions')
     .select('id, created_at')
     .eq('verdict', 'pending')
-    .is('judged_at', null)
+    // اللي لسه ماتحجزش + اللي اتحجز ونسي (العملية ماتت وهي بتصحح) — من غير
+    // كده الصف يفضل pending للأبد.
+    .or(`judged_at.is.null,judged_at.lt.${staleClaimIso()}`)
     .order('created_at', { ascending: true })
     .limit(limit);
   if (error) throw error;

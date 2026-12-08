@@ -140,6 +140,8 @@ export const openHint = (slug) => api.post(`/api/problems/${encodeURIComponent(s
 export const submitSolution = (payload) => api.post('/api/submissions', payload);
 
 export const getSubmission = (id) => api.get(`/api/submissions/${encodeURIComponent(id)}`);
+// بتطلب من السيرفر ياخد التسليم المعلّق تاني (التصحيح اللي عدّى ميزانية وقته).
+export const recheckSubmission = (id) => api.post(`/api/submissions/${encodeURIComponent(id)}/recheck`, {});
 
 export const mySubmissions = (limit = 100) => api.get(`/api/submissions/mine?limit=${limit}`);
 

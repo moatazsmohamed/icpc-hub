@@ -83,6 +83,17 @@ export const submissionLimiter = rateLimit({
 });
 
 /** حد الدخول على مستوى الـ IP — طبقة أولى ضد التخمين الموزّع. */
+// إعادة تصحيح تسليم معلّق: حد أعلى من التسليم نفسه لأنها بتتكرر والطالب
+// مستني، وأقل من إنها تبقى وسيلة ضغط على الـ judge.
+export const recheckLimiter = rateLimit({
+  ...shared,
+  windowMs: 60000,
+  limit: 20,
+  store: storeFor('recheck'),
+  keyGenerator: (req) => (req.user ? `u:${req.user.id}` : `ip:${clientIp(req)}`),
+  handler: handlerFactory('recheck'),
+});
+
 export const loginIpLimiter = rateLimit({
   ...shared,
   windowMs: config.LOGIN_WINDOW_MS,

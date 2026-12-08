@@ -1,0 +1,410 @@
+[
+  {
+    "slug": "string-remove-vowels-length",
+    "code": "A",
+    "title": "طول النص بعد حذف الحروف المتحركة",
+    "title_en": "Length After Removing Vowels",
+    "topic": "Strings",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك نص مكوّن من حروف إنجليزية صغيرة. المطلوب تحذف كل الحروف المتحركة (a, e, i, o, u) وتطبع طول النص اللي بيفضل.\n\nمثال: \"hello\" → الحروف الباقية h, l, l → الطول 3. و\"aeiou\" → الطول 0. و\"xyz\" → 3.\n\nمر على الحروف وعدّ اللي مش متحرك.",
+    "input_format": "سطر واحد فيه النص.",
+    "output_format": "اطبع الطول.",
+    "constraints": [
+      "1 ≤ الطول ≤ 200000",
+      "حروف إنجليزية صغيرة",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "hello\n",
+        "output": "3\n"
+      },
+      {
+        "input": "aeiou\n",
+        "output": "0\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "hello\n",
+        "is_sample": true
+      },
+      {
+        "input": "aeiou\n",
+        "is_sample": true
+      },
+      {
+        "input": "xyz\n"
+      },
+      {
+        "input": "a\n"
+      },
+      {
+        "input": "bcdfg\n"
+      },
+      {
+        "input": "programming\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "عدّ الحروف اللي مش متحركة."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "الطول الأصلي ناقص عدد الحروف المتحركة."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "عدّ الحروف المتحركة واطرحها من الطول."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nlet v=0;\nfor(const ch of s) if('aeiou'.includes(ch)) v++;\nconsole.log(s.length-v);",
+    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nlet out='';\nfor(const ch of s) if('aeiou'.indexOf(ch)===-1) out+=ch;\nconsole.log(out.length);"
+  },
+  {
+    "slug": "hamming-distance",
+    "code": "B",
+    "title": "مسافة هامنغ بين عددين",
+    "title_en": "Hamming Distance",
+    "topic": "Bitmask",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك عددين صحيحين غير سالبين x وy. مسافة هامنغ بينهم هي عدد البتات اللي بتختلف في تمثيلهم الثنائي.\n\nمثال: 1 و4 → 1 = 001، و4 = 100، بيختلفوا في بتين → 2. و3 و1 → 3 = 11 و1 = 01، بيختلفوا في بت واحد → 1. و5 و5 → 0.\n\nاعمل XOR بين العددين، والبتات المساوية 1 في الناتج هي الاختلافات.",
+    "input_format": "سطر واحد فيه x وy.",
+    "output_format": "اطبع مسافة هامنغ.",
+    "constraints": [
+      "0 ≤ x, y ≤ 10^18",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "1 4\n",
+        "output": "2\n"
+      },
+      {
+        "input": "3 1\n",
+        "output": "1\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "1 4\n",
+        "is_sample": true
+      },
+      {
+        "input": "3 1\n",
+        "is_sample": true
+      },
+      {
+        "input": "5 5\n"
+      },
+      {
+        "input": "0 0\n"
+      },
+      {
+        "input": "0 7\n"
+      },
+      {
+        "input": "1000000000000000000 1\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "XOR بيوضّح الاختلافات."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "عدّ البتات المساوية 1 في x ^ y."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "استخدم n & (n-1) في حلقة لعدّ البتات، مع BigInt."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst [x,y]=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(BigInt);\nlet n=x^y, c=0;\nwhile(n>0n){ n&=n-1n; c++; }\nconsole.log(c);",
+    "brute": "const fs=require('fs');\nconst [x,y]=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(BigInt);\nconst a=x.toString(2).padStart(64,'0');\nconst b=y.toString(2).padStart(64,'0');\nlet c=0;\nfor(let i=0;i<64;i++) if(a[i]!==b[i]) c++;\nconsole.log(c);"
+  },
+  {
+    "slug": "reverse-bits",
+    "code": "C",
+    "title": "عكس بتات العدد",
+    "title_en": "Reverse Bits",
+    "topic": "Bitmask",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك عدد صحيح غير سالب n بيمثّل 32 بت. المطلوب تعكس ترتيب البتات (البت الأول يبقى الأخير والعكس) وتطبع العدد الناتج.\n\nمثال: n = 43261596 تمثيله الثنائي 00000010100101000001111010011100، وبعد العكس يبقى 964176192. وn = 1 → 2147483648 (لأن البت الأول بيروح لآخر 32 بت).\n\nاطبع الناتج كعدد صحيح غير سالب.",
+    "input_format": "سطر واحد فيه العدد n.",
+    "output_format": "اطبع العدد بعد عكس البتات.",
+    "constraints": [
+      "0 ≤ n ≤ 4294967295",
+      "العدد 32 بت",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "43261596\n",
+        "output": "964176192\n"
+      },
+      {
+        "input": "1\n",
+        "output": "2147483648\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "43261596\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n",
+        "is_sample": true
+      },
+      {
+        "input": "0\n"
+      },
+      {
+        "input": "2\n"
+      },
+      {
+        "input": "4294967295\n"
+      },
+      {
+        "input": "2147483648\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "الحل 32 بت بس، مش 64."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "مر على البتات من اليمين، وحط كل واحد في الموضع المعاكس."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "res = (res << 1) | (n & 1) مكررة 32 مرة، مع >>>= للأرقام غير السالبة."
+      }
+    ],
+    "solution": "const fs=require('fs');\nlet n=Number(fs.readFileSync(0,'utf8').trim())>>>0;\nlet res=0;\nfor(let i=0;i<32;i++){\n  res=((res<<1)|(n&1))>>>0;\n  n=n>>>1;\n}\nconsole.log(res>>>0);",
+    "brute": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nconst bits=n.toString(2).padStart(32,'0').split('').reverse().join('');\nconsole.log(parseInt(bits,2)>>>0);"
+  },
+  {
+    "slug": "sum-of-two-integers-without-plus",
+    "code": "D",
+    "title": "جمع عددين بدون علامة +",
+    "title_en": "Sum Without Plus",
+    "topic": "Bitmask",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك عددين صحيحين غير سالبين a وb. المطلوب مجموعهم، بس من غير ما تستخدم علامة الجمع في الكود.\n\nمثال: 3 و5 → 8. و0 و0 → 0. و1000000000 و1 → 1000000001.\n\nالفكرة: XOR بيجمع البتات بدون حمل، وAND مع الإزاحة لليسار بيطلع الحمل، وتكرر لحد ما الحمل يبقى صفر.",
+    "input_format": "سطر واحد فيه a وb.",
+    "output_format": "اطبع المجموع.",
+    "constraints": [
+      "0 ≤ a, b ≤ 10^9",
+      "ممنوع استخدام +",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "3 5\n",
+        "output": "8\n"
+      },
+      {
+        "input": "0 0\n",
+        "output": "0\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "3 5\n",
+        "is_sample": true
+      },
+      {
+        "input": "0 0\n",
+        "is_sample": true
+      },
+      {
+        "input": "1000000000 1\n"
+      },
+      {
+        "input": "7 9\n"
+      },
+      {
+        "input": "0 42\n"
+      },
+      {
+        "input": "123456 654321\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "فكّر في الجمع على مستوى البتات."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "XOR = مجموع بدون حمل، وAND<<1 = الحمل."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "while (b): carry = (a & b) << 1؛ a = a ^ b؛ b = carry. الناتج a."
+      }
+    ],
+    "solution": "const fs=require('fs');\nlet [a,b]=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nwhile(b!==0){\n  const carry=(a&b)<<1;\n  a=a^b;\n  b=carry;\n}\nconsole.log(a);",
+    "brute": "const fs=require('fs');\nconst [a,b]=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconsole.log(a+b);"
+  },
+  {
+    "slug": "longest-palindromic-prefix",
+    "code": "E",
+    "title": "أطول بادئة متناظرة",
+    "title_en": "Longest Palindromic Prefix",
+    "topic": "Strings",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك نص مكوّن من حروف إنجليزية صغيرة. المطلوب طول أطول بادئة منه (جزء بيبدأ من أول حرف) بتبقى متناظرة.\n\nمثال: \"abacaba\" كله متناظر → 7. و\"abcba\" كله متناظر → 5. و\"aab\" أطول بادئة متناظرة \"aa\" → 2. و\"abcd\" → 1.\n\nجرّب البادئات من الأطول للأقصر، أو افحص بمؤشرين من الطرفين.",
+    "input_format": "سطر واحد فيه النص.",
+    "output_format": "اطبع طول أطول بادئة متناظرة.",
+    "constraints": [
+      "1 ≤ الطول ≤ 200000",
+      "حروف إنجليزية صغيرة",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "aab\n",
+        "output": "2\n"
+      },
+      {
+        "input": "abcd\n",
+        "output": "1\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "aab\n",
+        "is_sample": true
+      },
+      {
+        "input": "abcd\n",
+        "is_sample": true
+      },
+      {
+        "input": "a\n"
+      },
+      {
+        "input": "aba\n"
+      },
+      {
+        "input": "abacaba\n"
+      },
+      {
+        "input": "abba\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "البادئة بتبدأ من أول حرف."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "جرّب كل طول من الطول الكلي لأصغر."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "لكل طول L: افحص أول L حرف بمؤشرين، وأول طول ينجح هو الجواب."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nlet best=1;\nfor(let len=s.length;len>=1;len--){\n  let ok=true;\n  for(let i=0,j=len-1;i<j;i++,j--) if(s[i]!==s[j]){ ok=false; break; }\n  if(ok){ best=len; break; }\n}\nconsole.log(best);",
+    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nlet best=0;\nfor(let len=1;len<=s.length;len++){\n  const sub=s.slice(0,len);\n  if(sub===sub.split('').reverse().join('')) best=len;\n}\nconsole.log(best);"
+  },
+  {
+    "slug": "max-xor-subarray",
+    "code": "F",
+    "title": "أكبر XOR لجزء متصل",
+    "title_en": "Maximum XOR Subarray",
+    "topic": "Bitmask",
+    "difficulty": "Hard",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح غير سالب. المطلوب أكبر قيمة XOR ممكنة لأي جزء متصل غير فاضي.\n\nمثال: [1, 2, 3] الأجزاء: [1]=1، [2]=2، [3]=3، [1,2]=3، [2,3]=1، [1,2,3]=0 → أكبر قيمة 3. و[8, 1, 2] → 11 (8 ^ 1 ^ 2).\n\nالفكرة: XOR أي جزء = XOR بادئتين، فالمسألة بتبقى أكبر XOR بين أي بادئتين، وده بيتحل بشجرة بتات (trie) على البادئات.",
+    "input_format": "السطر الأول فيه n. السطر التاني فيه n عدد صحيح غير سالب.",
+    "output_format": "اطبع أكبر قيمة XOR.",
+    "constraints": [
+      "1 ≤ n ≤ 200000",
+      "0 ≤ القيم ≤ 10^9",
+      "الجزء غير فاضي",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 400,
+    "samples": [
+      {
+        "input": "3\n1 2 3\n",
+        "output": "3\n"
+      },
+      {
+        "input": "3\n8 1 2\n",
+        "output": "11\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "3\n1 2 3\n",
+        "is_sample": true
+      },
+      {
+        "input": "3\n8 1 2\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n0\n"
+      },
+      {
+        "input": "1\n7\n"
+      },
+      {
+        "input": "4\n1 1 1 1\n"
+      },
+      {
+        "input": "5\n5 1 4 2 8\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "XOR جزء = بادئة[j] ^ بادئة[i-1]."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "خلي البادئات (ابدأ بـ0) ودوّر على أكبر XOR بينهم."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "trie على 31 بت، ولكل بادئة امشي عكس البت لو موجود، وسجّل أعلى ناتج."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nconst ch=[[-1,-1]];\nfunction insert(x){\n  let node=0;\n  for(let b=30;b>=0;b--){\n    const bit=(x>>b)&1;\n    if(ch[node][bit]===-1){ ch.push([-1,-1]); ch[node][bit]=ch.length-1; }\n    node=ch[node][bit];\n  }\n}\nfunction best(x){\n  let node=0, val=0;\n  for(let b=30;b>=0;b--){\n    const bit=(x>>b)&1;\n    const want=bit^1;\n    if(ch[node][want]!==-1){ val|=(1<<b); node=ch[node][want]; }\n    else node=ch[node][bit];\n  }\n  return val;\n}\nlet pre=0, res=0;\ninsert(0);\nfor(let i=0;i<n;i++){\n  pre^=a[i];\n  res=Math.max(res, best(pre));\n  insert(pre);\n}\nconsole.log(res);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nlet res=0;\nfor(let i=0;i<n;i++){\n  let x=0;\n  for(let j=i;j<n;j++){ x^=a[j]; if(x>res) res=x; }\n}\nconsole.log(res);"
+  }
+]

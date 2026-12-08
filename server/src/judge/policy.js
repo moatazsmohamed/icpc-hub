@@ -20,20 +20,24 @@
 /**
  * ترتيب المحركات اللي هنجربها بالترتيب.
  *
- *   backend = docker → الـ service، وبعده Piston (لو مسموح)
- *   backend = piston → Piston بس (اختيار أدمن صريح)
- *   backend = auto   → الـ service لو شغال، وإلا البديل المسموح
+ *   backend = docker → الـ service، وبعده أي محرك عام مسموح
+ *   backend = judge0 → Judge0 CE بس (اختيار أدمن صريح، الشكل اللي بيشتغل
+ *                      من غير أي سيرفر)
+ *   backend = piston → Piston بس (اختيار أدمن صريح — ملاحظة: Piston العام
+ *                      بقى whitelist-only من ٢/٢٠٢٦، فده مش خيار عملي جديد)
+ *   backend = auto   → الـ service لو شغال، وإلا البدائل المسموحة
  *
- * مفيش 'piston' في أي نتيجة طول ما fallbackEnabled = false.
+ * مفيش أي محرك عام في أي نتيجة طول ما مفاتيحه مقفولة.
  */
-export function planBackends({ backend, fallbackEnabled = false, dockerHealthy = false }) {
-  const piston = fallbackEnabled ? ['piston'] : [];
+export function planBackends({ backend, fallbackEnabled = false, judge0Fallback = false, dockerHealthy = false }) {
+  const publicFallbacks = [...(judge0Fallback ? ['judge0'] : []), ...(fallbackEnabled ? ['piston'] : [])];
   // none = التصحيح مش متفعل خالص على السيرفر ده (نشر من غير judge).
   // مش بنحاول أي محرك، والمسار بيرد رسالة واضحة بدل internal_error.
   if (backend === 'none') return [];
   if (backend === 'piston') return ['piston'];
-  if (backend === 'docker') return ['docker', ...piston];
-  return dockerHealthy ? ['docker', ...piston] : [...piston, 'docker'];
+  if (backend === 'judge0') return ['judge0'];
+  if (backend === 'docker') return ['docker', ...publicFallbacks];
+  return dockerHealthy ? ['docker', ...publicFallbacks] : [...publicFallbacks, 'docker'];
 }
 
 /** التصحيح متفعل على السيرفر ده؟ (none = لأ، ومفيش أي محرك) */
@@ -54,10 +58,22 @@ export function pistonAllowed({ enabled = false, hasHiddenTests = false, allowHi
 }
 
 /**
- * ميزانية نداءات Piston: عدّاد بسيط في الذاكرة على نافذة وقت متحركة.
+ * نفس القاعدة بالظبط لمحرك عام تاني (Judge0 CE): مش مسموح غير لما الأدمن
+ * يفعّله، والتستات المخفية محتاجة مفتاح صريح.
+ */
+export function publicJudgeAllowed({ enabled = false, hasHiddenTests = false, allowHiddenTests = false }) {
+  if (!enabled) return false;
+  if (hasHiddenTests && !allowHiddenTests) return false;
+  return true;
+}
+
+export const judge0Allowed = publicJudgeAllowed;
+
+/**
+ * ميزانية نداءات لأي محرك عام: عدّاد بسيط في الذاكرة على نافذة وقت متحركة.
  * tryConsume بترجّع false لو الميزانية خلصت — النداء مايتعملش خالص.
  */
-export function createPistonBudget({ maxCalls = 30, windowMs = 60 * 60 * 1000 } = {}) {
+export function createCallBudget({ maxCalls = 30, windowMs = 60 * 60 * 1000 } = {}) {
   const hits = [];
   const prune = (now) => {
     while (hits.length && now - hits[0] >= windowMs) hits.shift();
@@ -84,3 +100,6 @@ export function createPistonBudget({ maxCalls = 30, windowMs = 60 * 60 * 1000 } 
     },
   };
 }
+
+/** اسم قديم لنفس الدالة — أستخدم في اختبارات ومسار Piston. */
+export const createPistonBudget = createCallBudget;

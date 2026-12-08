@@ -1,0 +1,814 @@
+[
+  {
+    "slug": "count-zeros",
+    "code": "A",
+    "title": "عدد الأصفار",
+    "title_en": "Count Zeros",
+    "topic": "Data Structures",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة أعداد صحيحة. المطلوب عدد العناصر اللي قيمتها صفر بالظبط.\n\nالأعداد السالبة والموجبة مش بتتحسب، الصفر بس.\n\nمثال: [0, 1, 0, 0, 2] فيها تلات أصفار فالجواب 3، و [1, 2, 3] مفيش فيها أصفار فالجواب 0.",
+    "input_format": "السطر الأول فيه n، والسطر التاني فيه n عدد صحيح.",
+    "output_format": "اطبع عدد الأصفار.",
+    "constraints": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ ai ≤ 10^9",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "5\n0 1 0 0 2\n",
+        "output": "3\n"
+      },
+      {
+        "input": "3\n1 2 3\n",
+        "output": "0\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "5\n0 1 0 0 2\n",
+        "is_sample": true
+      },
+      {
+        "input": "3\n1 2 3\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n0\n"
+      },
+      {
+        "input": "4\n-1 0 1 0\n"
+      },
+      {
+        "input": "3\n0 0 0\n"
+      },
+      {
+        "input": "2\n-0 5\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "عدّاد بيزيد كل مرة العنصر يساوي صفر."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "مقارنة مباشرة مع الصفر كفاية."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "مرور واحد على المصفوفة."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nlet c=0;\nfor(const x of a) if(x===0) c++;\nconsole.log(c);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nconsole.log(a.filter(x=>x===0).length);"
+  },
+  {
+    "slug": "array-is-sorted",
+    "code": "B",
+    "title": "هل المصفوفة مرتبة",
+    "title_en": "Is Array Sorted",
+    "topic": "Data Structures",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة أعداد صحيحة. المطلوب تعرف لو مرتبة تصاعديًا، يعني كل عنصر أصغر من أو يساوي اللي بعده.\n\nالقيم المتساوية مسموحة لأن الترتيب مش لازم يكون صارم.\n\nمثال: [1, 2, 3, 4, 5] مرتبة فالجواب YES، لكن [1, 3, 2, 4] مش مرتبة فالجواب NO.",
+    "input_format": "السطر الأول فيه n، والسطر التاني فيه n عدد صحيح.",
+    "output_format": "اطبع YES لو مرتبة، وغير كده NO.",
+    "constraints": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ ai ≤ 10^9",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "5\n1 2 3 4 5\n",
+        "output": "YES\n"
+      },
+      {
+        "input": "4\n1 3 2 4\n",
+        "output": "NO\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "5\n1 2 3 4 5\n",
+        "is_sample": true
+      },
+      {
+        "input": "4\n1 3 2 4\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n7\n"
+      },
+      {
+        "input": "3\n2 2 2\n"
+      },
+      {
+        "input": "5\n5 4 3 2 1\n"
+      },
+      {
+        "input": "3\n-5 -1 0\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "قارن كل عنصر باللي بعده."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "أول مرة تلاقي عنصر أكبر من اللي بعده وقف واطبع NO."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "مرور واحد على المصفوفة بشرط a[i] > a[i+1]."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nlet ok=true;\nfor(let i=0;i+1<n;i++) if(a[i]>a[i+1]){ ok=false; break; }\nconsole.log(ok?'YES':'NO');",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nconst b=a.slice().sort((x,y)=>x-y);\nlet same=true;\nfor(let i=0;i<n;i++) if(a[i]!==b[i]){ same=false; break; }\nconsole.log(same?'YES':'NO');"
+  },
+  {
+    "slug": "replace-char",
+    "code": "C",
+    "title": "تبديل حرف بحرف",
+    "title_en": "Replace Character",
+    "topic": "Strings",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك نص وحرفين. المطلوب تبدل كل مرات ظهور الحرف الأول بالحرف التاني وتطبع النص الجديد.\n\nلو الحرف الأول مش موجود فالنص بيفضل زي ما هو.\n\nمثال: \"banana\" وتبديل a بـ o بيطلع \"bonono\"، ولو الحرف المطلوب مش موجود زي z فالنص ما بيتغيرش.",
+    "input_format": "السطر الأول فيه النص، والسطر التاني فيه الحرف القديم، والسطر التالت فيه الحرف الجديد.",
+    "output_format": "اطبع النص بعد التبديل.",
+    "constraints": [
+      "1 ≤ طول النص ≤ 100000",
+      "النص حروف إنجليزي صغيرة بس",
+      "كل حرف من الحرفين حرف واحد صغير"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "banana\na\no\n",
+        "output": "bonono\n"
+      },
+      {
+        "input": "abc\nz\ny\n",
+        "output": "abc\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "banana\na\no\n",
+        "is_sample": true
+      },
+      {
+        "input": "abc\nz\ny\n",
+        "is_sample": true
+      },
+      {
+        "input": "aaa\na\nb\n"
+      },
+      {
+        "input": "abc\nb\nb\n"
+      },
+      {
+        "input": "hello\nl\nx\n"
+      },
+      {
+        "input": "z\nz\na\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "امشي على النص حرف حرف وابني النص الجديد."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "الحرف اللي يساوي القديم بيتحول للجديد، وغيره بيفضل زي ما هو."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "حلقة واحدة كفاية."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').replace(/\\n$/,'').split('\\n');\nconst s=lines[0], from=lines[1].trim(), to=lines[2].trim();\nlet out='';\nfor(const ch of s) out += ch===from ? to : ch;\nconsole.log(out);",
+    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').replace(/\\n$/,'').split('\\n');\nconst s=lines[0], from=lines[1].trim(), to=lines[2].trim();\nconsole.log(s.split(from).join(to));"
+  },
+  {
+    "slug": "count-char",
+    "code": "D",
+    "title": "عدد مرات ظهور حرف",
+    "title_en": "Count a Character",
+    "topic": "Strings",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك نص وحرف واحد. المطلوب عدد مرات ظهور الحرف ده في النص.\n\nلو الحرف مش موجود فالجواب صفر، والمسافات مش بتتحسب لأنها مش الحرف المطلوب.\n\nمثال: \"banana\" والحرف a بيظهر 3 مرات، والحرف z مش موجود فجوابه 0.",
+    "input_format": "السطر الأول فيه النص، والسطر التاني فيه الحرف.",
+    "output_format": "اطبع عدد المرات.",
+    "constraints": [
+      "1 ≤ طول النص ≤ 100000",
+      "النص حروف إنجليزي صغيرة بس",
+      "الحرف حرف واحد صغير"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "banana\na\n",
+        "output": "3\n"
+      },
+      {
+        "input": "abc\nz\n",
+        "output": "0\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "banana\na\n",
+        "is_sample": true
+      },
+      {
+        "input": "abc\nz\n",
+        "is_sample": true
+      },
+      {
+        "input": "a\na\n"
+      },
+      {
+        "input": "aaaa\nb\n"
+      },
+      {
+        "input": "hello\nl\n"
+      },
+      {
+        "input": "xyz\nx\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "عدّاد بيزيد كل مرة الحرف يساوي المطلوب."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "مقارنة كل حرف بالحرف المطلوب كفاية."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "مرور واحد على النص."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').replace(/\\n$/,'').split('\\n');\nconst s=lines[0], ch=lines[1].trim();\nlet c=0;\nfor(const x of s) if(x===ch) c++;\nconsole.log(c);",
+    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').replace(/\\n$/,'').split('\\n');\nconst s=lines[0], ch=lines[1].trim();\nconsole.log(s.split(ch).length-1);"
+  },
+  {
+    "slug": "triangle-min-path",
+    "code": "E",
+    "title": "أقل مجموع مسار في مثلث",
+    "title_en": "Triangle Minimum Path",
+    "topic": "DP",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك مثلث من الأعداد، الصف الأول فيه عدد واحد والصف التاني فيه عددين وهكذا. بتبدأ من قمة المثلث.\n\nمن كل عدد تقدر تنزل للعدد اللي تحته على الشمال أو اللي تحته على اليمين بس. المطلوب أقل مجموع توصل بيه لقاع المثلث.\n\nمثال: مثلث 2 ثم 3 و 4 ثم 6 و 5 و 7 ثم 4 و 1 و 8 و 3، أقل مسار 2 + 3 + 5 + 1 = 11.",
+    "input_format": "السطر الأول فيه عدد الصفوف، وبعده سطور المثلث كل صف فيه أعداده بينهم مسافة.",
+    "output_format": "اطبع أقل مجموع.",
+    "constraints": [
+      "1 ≤ عدد الصفوف ≤ 1000",
+      "0 ≤ value ≤ 10^9",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "4\n2\n3 4\n6 5 7\n4 1 8 3\n",
+        "output": "11\n"
+      },
+      {
+        "input": "1\n5\n",
+        "output": "5\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "4\n2\n3 4\n6 5 7\n4 1 8 3\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n5\n",
+        "is_sample": true
+      },
+      {
+        "input": "2\n1\n2 3\n"
+      },
+      {
+        "input": "3\n0\n0 0\n0 0 0\n"
+      },
+      {
+        "input": "2\n5\n1 1\n"
+      },
+      {
+        "input": "3\n1\n1 1\n1 1 1\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "ابدأ من القاع واطلع لفوق، أو من فوق وانزل مع تحديث أقل مجموع لكل خلية."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "dp[i][j] = أقل مجموع للوصول للخلية i و j."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "dp[i][j] = value[i][j] + أقل قيمة بين dp[i−1][j−1] و dp[i−1][j]، والجواب أصغر قيمة في آخر صف."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst n=Number(lines[0].trim());\nconst tri=lines.slice(1,1+n).map(l=>l.trim().split(/\\s+/).map(Number));\nlet dp=tri[0].slice();\nfor(let i=1;i<n;i++){\n  const cur=[];\n  for(let j=0;j<=i;j++){\n    const left = j>0 ? dp[j-1] : Infinity;\n    const right = j<i ? dp[j] : Infinity;\n    cur.push(tri[i][j]+Math.min(left,right));\n  }\n  dp=cur;\n}\nconsole.log(Math.min(...dp));",
+    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst n=Number(lines[0].trim());\nconst tri=lines.slice(1,1+n).map(l=>l.trim().split(/\\s+/).map(Number));\nconst memo=new Map();\nfunction go(i,j){\n  if(i===n-1) return tri[i][j];\n  const key=i*n+j;\n  if(memo.has(key)) return memo.get(key);\n  const v=tri[i][j]+Math.min(go(i+1,j), go(i+1,j+1));\n  memo.set(key,v);\n  return v;\n}\nconsole.log(go(0,0));"
+  },
+  {
+    "slug": "longest-decreasing-subsequence",
+    "code": "F",
+    "title": "أطول تسلسل تنازلي",
+    "title_en": "Longest Decreasing Subsequence",
+    "topic": "DP",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nالتسلسل الفرعي هو مجموعة من العناصر بترتيبها الأصلي، ومش لازم تكون متجاورة.\n\nعندك مصفوفة، والمطلوب طول أطول تسلسل فرعي تنازلي بشكل صارم، يعني كل عنصر أصغر من اللي قبله.\n\nمثال: [5, 4, 3, 2, 1] أطول تسلسل تنازلي طوله 5، و [1, 2, 3, 4, 5] طوله 1.",
+    "input_format": "السطر الأول فيه n، والسطر التاني فيه n عدد صحيح.",
+    "output_format": "اطبع طول أطول تسلسل تنازلي.",
+    "constraints": [
+      "1 ≤ n ≤ 2000",
+      "-10^9 ≤ ai ≤ 10^9",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "5\n5 4 3 2 1\n",
+        "output": "5\n"
+      },
+      {
+        "input": "5\n1 2 3 4 5\n",
+        "output": "1\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "5\n5 4 3 2 1\n",
+        "is_sample": true
+      },
+      {
+        "input": "5\n1 2 3 4 5\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n7\n"
+      },
+      {
+        "input": "4\n3 3 3 3\n"
+      },
+      {
+        "input": "6\n9 5 7 3 1 8\n"
+      },
+      {
+        "input": "5\n2 2 1 1 0\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "لكل موضع، احسب أطول تسلسل تنازلي بيبدأ منه."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "dp[i] = أطول تسلسل تنازلي بيبدأ من الموضع i."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "dp[i] = 1 + أكبر dp[j] لأي j بعده قيمته أصغر، والجواب أكبر dp."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nconst dp=new Array(n).fill(1);\nlet best=1;\nfor(let i=n-1;i>=0;i--){\n  for(let j=i+1;j<n;j++) if(a[j]<a[i] && dp[j]+1>dp[i]) dp[i]=dp[j]+1;\n  if(dp[i]>best) best=dp[i];\n}\nconsole.log(best);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nlet best=0;\nfor(let mask=0; mask<(1<<n); mask++){\n  const seq=[];\n  for(let i=0;i<n;i++) if(mask&(1<<i)) seq.push(a[i]);\n  let ok=true;\n  for(let i=1;i<seq.length;i++) if(seq[i]>=seq[i-1]){ ok=false; break; }\n  if(ok && seq.length>best) best=seq.length;\n}\nconsole.log(best);"
+  },
+  {
+    "slug": "in-degree-graph",
+    "code": "G",
+    "title": "درجة الدخول لكل عقدة",
+    "title_en": "In-Degree of Each Node",
+    "topic": "Graphs",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك رسم موجه بعدد n عقدة و m ضلع، والعقد مرقمة من 1 لـ n.\n\nدرجة الدخول لعقدة هي عدد الأضلاع اللي بتدخل عليها. المطلوب تطبع درجة الدخول لكل عقدة بالترتيب من 1 لـ n بينهم مسافة.\n\nمثال: ضلع من 1 لـ 2 وضلع من 1 لـ 3، درجات الدخول هي 0 و 1 و 1.",
+    "input_format": "السطر الأول فيه n و m، وبعده m سطر كل واحد فيه u و v يعني ضلع من u لـ v.",
+    "output_format": "اطبع درجة الدخول لكل عقدة بينهم مسافة.",
+    "constraints": [
+      "1 ≤ n ≤ 200000",
+      "0 ≤ m ≤ 200000",
+      "1 ≤ u, v ≤ n",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "3 2\n1 2\n1 3\n",
+        "output": "0 1 1\n"
+      },
+      {
+        "input": "2 0\n",
+        "output": "0 0\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "3 2\n1 2\n1 3\n",
+        "is_sample": true
+      },
+      {
+        "input": "2 0\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 0\n"
+      },
+      {
+        "input": "3 3\n1 2\n2 3\n3 1\n"
+      },
+      {
+        "input": "4 2\n1 2\n1 2\n"
+      },
+      {
+        "input": "2 1\n2 1\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "كل ضلع بيزوّد درجة دخول العقدة اللي في آخره."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "مصفوفة عدادات بحجم n وزوّد العقدة v لكل ضلع."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "بعد المرور على الأضلاع اطبع المصفوفة."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], m=d[1];\nconst deg=new Array(n+1).fill(0);\nlet p=2;\nfor(let i=0;i<m;i++){ const u=d[p++], v=d[p++]; deg[v]++; }\nconst out=[];\nfor(let i=1;i<=n;i++) out.push(deg[i]);\nconsole.log(out.join(' '));",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], m=d[1];\nconst edges=[];\nlet p=2;\nfor(let i=0;i<m;i++) edges.push([d[p++],d[p++]]);\nconst out=[];\nfor(let i=1;i<=n;i++){\n  let c=0;\n  for(const [u,v] of edges) if(v===i) c++;\n  out.push(c);\n}\nconsole.log(out.join(' '));"
+  },
+  {
+    "slug": "parity-set-bits",
+    "code": "H",
+    "title": "تكافؤ عدد البتات",
+    "title_en": "Parity of Set Bits",
+    "topic": "Bitmask",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك عدد صحيح غير سالب n. عدّ البتات اللي قيمتها 1 في تمثيله الثنائي.\n\nلو العدد فردي اطبع ODD، ولو زوجي اطبع EVEN، والصفر عدد بتاته صفر فهو زوجي.\n\nمثال: 7 بالثنائي 111 وفيه 3 بتات فالجواب ODD، والعدد 4 بالثنائي 100 وفيه بت واحد بس فهو ODD كمان، والعدد 3 فيه بتين فالجواب EVEN.",
+    "input_format": "سطر واحد فيه n.",
+    "output_format": "اطبع ODD أو EVEN.",
+    "constraints": [
+      "0 ≤ n < 2^31",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "7\n",
+        "output": "ODD\n"
+      },
+      {
+        "input": "3\n",
+        "output": "EVEN\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "7\n",
+        "is_sample": true
+      },
+      {
+        "input": "3\n",
+        "is_sample": true
+      },
+      {
+        "input": "0\n"
+      },
+      {
+        "input": "1\n"
+      },
+      {
+        "input": "1023\n"
+      },
+      {
+        "input": "2147483647\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "عدّ البتات المضبوطة الأول."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "n & (n−1) بيشيل أقل بت مضبوط في كل خطوة."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "لو عدد الخطوات فردي اطبع ODD، وغير كده EVEN."
+      }
+    ],
+    "solution": "const fs=require('fs');\nlet x=Number(fs.readFileSync(0,'utf8').trim());\nlet c=0;\nwhile(x>0){ x&=x-1; c++; }\nconsole.log(c%2===1?'ODD':'EVEN');",
+    "brute": "const fs=require('fs');\nconst x=Number(fs.readFileSync(0,'utf8').trim());\nconst bits=x.toString(2).split('1').length-1;\nconsole.log(bits%2===1?'ODD':'EVEN');"
+  },
+  {
+    "slug": "sqrt-floor",
+    "code": "I",
+    "title": "الجذر التربيعي الصحيح",
+    "title_en": "Integer Square Root",
+    "topic": "Binary Search",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك عدد صحيح غير سالب n. المطلوب أكبر عدد صحيح r بحيث r × r أصغر من أو يساوي n.\n\nده الجذر التربيعي بعد التقريب لأسفل. لو n مربع كامل فالجواب جذره بالظبط.\n\nمثال: n = 10 الجواب 3 لأن 3×3 = 9 و 4×4 = 16 أكبر من 10. والعدد 16 جوابه 4.",
+    "input_format": "سطر واحد فيه n.",
+    "output_format": "اطبع الجذر التربيعي الصحيح.",
+    "constraints": [
+      "0 ≤ n ≤ 10^12",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "10\n",
+        "output": "3\n"
+      },
+      {
+        "input": "16\n",
+        "output": "4\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "10\n",
+        "is_sample": true
+      },
+      {
+        "input": "16\n",
+        "is_sample": true
+      },
+      {
+        "input": "0\n"
+      },
+      {
+        "input": "1\n"
+      },
+      {
+        "input": "1000000000000\n"
+      },
+      {
+        "input": "999999999999\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "ممكن تجرب الأعداد من 1 لفوق، بس ده بطيء مع الأعداد الكبيرة."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "الجواب بين 0 و n، فممكن تعمل بحث ثنائي على القيمة."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "قارن mid × mid بـ n، وحدّث الحدود لحد ما تلاقي أكبر r بيحقق الشرط."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nlet lo=0, hi=Math.floor(Math.sqrt(n))+2;\nwhile(lo<hi){\n  const mid=Math.floor((lo+hi+1)/2);\n  if(mid*mid<=n) lo=mid; else hi=mid-1;\n}\nconsole.log(lo);",
+    "brute": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nlet r=0;\nwhile((r+1)*(r+1)<=n) r++;\nconsole.log(r);"
+  },
+  {
+    "slug": "sign-of-number",
+    "code": "J",
+    "title": "إشارة العدد",
+    "title_en": "Sign of Number",
+    "topic": "Math",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك عدد صحيح، والمطلوب تطبع إشارته كرقم: 1 لو العدد موجب، و -1 لو العدد سالب، و 0 لو العدد نفسه صفر.\n\nالصفر مش موجب ولا سالب، فحالته لوحده ومش بيتحسب مع أي ناحية.\n\nمثال: العدد 5 إشارته 1، والعدد -3 إشارته -1، والعدد 0 إشارته 0، والعدد -1000000000 إشارته -1.",
+    "input_format": "سطر واحد فيه عدد صحيح.",
+    "output_format": "اطبع 1 أو -1 أو 0.",
+    "constraints": [
+      "-10^9 ≤ n ≤ 10^9",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "5\n",
+        "output": "1\n"
+      },
+      {
+        "input": "0\n",
+        "output": "0\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "5\n",
+        "is_sample": true
+      },
+      {
+        "input": "0\n",
+        "is_sample": true
+      },
+      {
+        "input": "-3\n"
+      },
+      {
+        "input": "-1000000000\n"
+      },
+      {
+        "input": "1000000000\n"
+      },
+      {
+        "input": "-1\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "تلات حالات بس: موجب وسالب وصفر."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "قارن العدد بالصفر."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "استخدم شروط متسلسلة أو دالة الإشارة."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nconsole.log(n>0?1:n<0?-1:0);",
+    "brute": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nif(n===0) console.log(0);\nelse if(n>0) console.log(1);\nelse console.log(-1);"
+  },
+  {
+    "slug": "is-power-of-three",
+    "code": "K",
+    "title": "هل العدد قوة للتلاتة",
+    "title_en": "Is Power of Three",
+    "topic": "Number Theory",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nالعدد قوة للتلاتة لو بيطلع من ضرب 3 في نفسها عدد من المرات: 1 و 3 و 9 و 27 وهكذا.\n\nعندك عدد صحيح موجب n، والمطلوب تعرف لو قوة للتلاتة. العدد 1 قوة للتلاتة لأن 3 أس صفر يساوي 1.\n\nمثال: 27 قوة للتلاتة فالجواب YES، والعدد 10 مش قوة للتلاتة فالجواب NO.",
+    "input_format": "سطر واحد فيه n.",
+    "output_format": "اطبع YES أو NO.",
+    "constraints": [
+      "1 ≤ n ≤ 10^9",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "27\n",
+        "output": "YES\n"
+      },
+      {
+        "input": "10\n",
+        "output": "NO\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "27\n",
+        "is_sample": true
+      },
+      {
+        "input": "10\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n"
+      },
+      {
+        "input": "3\n"
+      },
+      {
+        "input": "81\n"
+      },
+      {
+        "input": "1000000000\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "اقسم على 3 طول ما العدد يقبل القسمة."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "في الآخر لو الناتج 1 يبقى العدد قوة للتلاتة."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "حلقة while(n % 3 === 0) n /= 3، وبعدها قارن n بـ 1."
+      }
+    ],
+    "solution": "const fs=require('fs');\nlet n=Number(fs.readFileSync(0,'utf8').trim());\nwhile(n%3===0 && n>1) n/=3;\nconsole.log(n===1?'YES':'NO');",
+    "brute": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nlet p=1, ok=false;\nwhile(p<=n){ if(p===n){ ok=true; break; } p*=3; }\nconsole.log(ok?'YES':'NO');"
+  },
+  {
+    "slug": "alternate-case",
+    "code": "L",
+    "title": "تبديل حالة الحروف بالتبادل",
+    "title_en": "Alternate Case",
+    "topic": "Strings",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك نص حروفه إنجليزي صغيرة. المطلوب تحول الحروف بحيث الحرف الأول يفضل صغير، والتاني يبقى كبير، والتالت صغير، وهكذا بالتبادل.\n\nالعد بيبدأ من صفر، فالمواضع الزوجية بتفضل صغيرة والمواضع الفردية بتكبر، والمسافات مش بتتحسب حروف.\n\nمثال: \"abcdef\" بتصبح \"aBcDeF\".",
+    "input_format": "سطر واحد فيه النص.",
+    "output_format": "اطبع النص بعد التحويل.",
+    "constraints": [
+      "1 ≤ طول النص ≤ 100000",
+      "النص حروف إنجليزي صغيرة بس"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "abcdef\n",
+        "output": "aBcDeF\n"
+      },
+      {
+        "input": "a\n",
+        "output": "a\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "abcdef\n",
+        "is_sample": true
+      },
+      {
+        "input": "a\n",
+        "is_sample": true
+      },
+      {
+        "input": "ab\n"
+      },
+      {
+        "input": "hello\n"
+      },
+      {
+        "input": "x\n"
+      },
+      {
+        "input": "abcdefgh\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "امشي على النص بمؤشر وقرر حسب الموضع."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "المواضع الزوجية تفضل صغيرة والفردية بتكبر."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "استخدم دالة التحويل للحرف الكبير على المواضع الفردية بس."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nlet out='';\nfor(let i=0;i<s.length;i++) out += i%2===1 ? s[i].toUpperCase() : s[i];\nconsole.log(out);",
+    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nlet out='';\nfor(let i=0;i<s.length;i++){\n  if(i%2===1) out+=String.fromCharCode(s.charCodeAt(i)-32);\n  else out+=s[i];\n}\nconsole.log(out);"
+  }
+]

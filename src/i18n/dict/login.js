@@ -52,4 +52,10 @@ export default {
   'مسألة في البنك': 'problems in the bank',
   'فرق مسجّلة': 'registered teams',
   'جولات محاكاة': 'simulation rounds',
+  'الحساب مجاني بالكامل، ومحتاج بس بريدك الجامعي — وهيوصلك إيميل تأكيد قبل ما تقدر تدخل.':
+    'The account is completely free and only needs your university email — a confirmation email arrives before you can sign in.',
+  'تسجيل الدخول وإنشاء الحساب بيتبعتوا لسيرفر المنصة. مفيش أي مفتاح أو سر مخزّن في كود الواجهة، والتوكن بيتخزن في الجلسة بس.':
+    'Sign-in and registration go to the platform server. No key or secret is stored in the front-end code, and the token lives only in the session.',
+  'تسجيل الدخول وإنشاء الحساب بيتبعتوا للـ API الحقيقي على {host}. مفيش أي مفتاح أو سر مخزّن في كود الواجهة، والتوكن بيتخزن في الجلسة بس.':
+    'Sign-in and registration go to the real API at {host}. No key or secret is stored in the front-end code, and the token lives only in the session.',
 };

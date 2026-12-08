@@ -54,4 +54,12 @@ export default {
   'وضع الديمو: التلميحات من البيانات التجريبية.': 'Demo mode: hints come from sample data.',
   'التلميحات مؤلفة مع كل مسألة في جدول problem_hints — مفيش أي API مدفوع في المسار ده. الخصم بيتطبق على نقاط التسليم في السيرفر.':
     'Hints are written for each problem in the problem_hints table. No paid API is used on this path. The deduction is applied to submission points on the server.',
+  'بنحمّل المحرر…': 'Loading the editor…',
+  'بيفتح…': 'Opening…',
+  'مش قادر أفتح التلميح دلوقتي': "Can't open the hint right now",
+  'بيفتح من السيرفر ويتسجل عنده، والخصم بيتطبق على نقاط التسليم.':
+    'It opens from the server and is recorded there; the penalty applies to the submission points.',
+  'كل تلميح بيتفتح من السيرفر وبيتسجل هناك — الخصم بيتحسب على التسليم في السيرفر، مش من المتصفح.':
+    'Every hint opens from the server and is recorded there — the penalty is computed on the server at submission, not in the browser.',
+  'التصحيح لسه شغال. النتيجة هتظهر هنا وفي': 'Still judging. The result will appear here and in',
 };

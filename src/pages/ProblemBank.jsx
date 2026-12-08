@@ -6,7 +6,7 @@ import Stat from '../components/Stat';
 import { difficultyAr } from '../data/mock';
 import { listAllProblems, mySubmissions, publicLeaderboard } from '../lib/endpoints.js';
 import { ApiUnavailable } from '../lib/api.js';
-import { problemListFromApi, problemListFromMock } from '../lib/adapters.js';
+import { problemListFromApi } from '../lib/adapters.js';
 import { useResource } from '../lib/hooks.js';
 import {
   activeFilterCount,
@@ -50,7 +50,9 @@ async function loadBank() {
 export default function ProblemBank() {
   const t = useT();
   const navigate = useNavigate();
-  const { data, source, loading, error, reload } = useResource(loadBank, { fallback: problemListFromMock });
+  // مفيش fallback لبيانات تجريبية هنا: بنك المسائل لازم يوري الحقيقة، ولو الـ API
+  // وقع بنطلع خطأ واضح بزر «حاول تاني» بدل ما نعرض مسائل ديمو كأنها حقيقية.
+  const { data, source, loading, error, reload } = useResource(loadBank);
 
   // الفلاتر بتتقرأ من الرابط الأول (?topic=&level=&status=&q=&sort=) عشان
   // الطالب يبعت رابط الفلتر لزميله، وبعدها بتتزامن مع الرابط مع كل تغيير.
@@ -85,7 +87,9 @@ export default function ProblemBank() {
         <div className="page-head__text">
           <h1 className="page-title">{t('بنك المسائل')}</h1>
           <p className="page-sub">
-            {t('{n} مسألة مصنّفة بالموضوع والمستوى — من ECPC و ICPC القاهرة وتدريبات داخلية.', { n: items.length })}
+            {loading && !items.length
+              ? t('جاري تحميل المسائل من الـ API…')
+              : t('{n} مسألة مصنّفة بالموضوع والمستوى — من ECPC و ICPC القاهرة وتدريبات داخلية.', { n: items.length })}
           </p>
         </div>
         <div className="page-head__actions">
@@ -261,7 +265,7 @@ export default function ProblemBank() {
 
       {!loading && !items.length && error && (
         <div className="card empty">
-          {t('الـ API مش متاح والبيانات التجريبية فاضية.')}{' '}
+          {t('معرفناش نحمّل المسائل من الـ API. اتأكد من الاتصال وجرّب تاني.')}{' '}
           <button className="btn btn--secondary btn--sm" type="button" onClick={() => reload()}>
             {t('حاول تاني')}
           </button>

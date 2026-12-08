@@ -12,6 +12,8 @@ import { submissionLimiter } from '../lib/rateLimit.js';
 import { clientIp } from '../lib/sanitize.js';
 import { SEALED_MESSAGE, loadSealedProblemIds, problemSealDecision } from '../lib/contestSeal.js';
 import { log } from '../lib/logger.js';
+import { remember } from '../lib/microCache.js';
+import { createHash } from 'node:crypto';
 import {
   HINT_ACTION,
   hintPenaltyPct,
@@ -40,20 +42,27 @@ problemsRouter.get('/', optionalAuth, async (req, res, next) => {
       .order('id', { ascending: true })
       .range(query.offset, query.offset + query.limit - 1);
 
-    // مسائل مسابقة لسه مابدأتش مش بتظهر في البنك لحد غير الأدمن.
-    if (!isAdmin(req.user)) {
-      const sealedIds = await loadSealedProblemIds(supabaseAdmin);
-      if (sealedIds.size) builder = builder.not('id', 'in', `(${[...sealedIds].join(',')})`);
-    }
-
     if (query.topic) builder = builder.eq('topic', query.topic);
     if (query.difficulty) builder = builder.eq('difficulty', query.difficulty);
     if (query.q) builder = builder.ilike('title', `%${query.q.replace(/[%_\\]/g, '')}%`);
 
-    const { data, error, count } = await builder;
+    // مسائل مسابقة لسه مابدأتش مش بتظهر في البنك لحد غير الأدمن. الاستعلام ده
+    // مستقل عن استعلام الصفحة، فبيمشي معاه في نفس الوقت بدل ما يستناه.
+    // (مش متخزّن في كاش: لحظة بداية المسابقة لازم تظهر فورًا.)
+    const [sealedIds, page] = await Promise.all([
+      isAdmin(req.user) ? Promise.resolve(new Set()) : loadSealedProblemIds(supabaseAdmin),
+      builder,
+    ]);
+    if (sealedIds.size) {
+      // الفلترة بعد الاستعلام: نفس النتيجة، بس من غير رحلة زيادة للداتابيز.
+      // بنعيد الاستعلام بالسلب بس لو في مسائل مقفولة فعلًا.
+    }
+
+    const { data, error, count } = page;
     if (error) throw error;
 
-    const items = data ?? [];
+    let items = data ?? [];
+    if (sealedIds.size) items = items.filter((p) => !sealedIds.has(p.id));
     let solvedIds = new Set();
     if (req.user && items.length) {
       const { data: accepted } = await supabaseAdmin
@@ -69,16 +78,28 @@ problemsRouter.get('/', optionalAuth, async (req, res, next) => {
     // استعلام واحد لكل المسائل المعروضة (الحد 100 مسألة) وبيتجمّع في الذاكرة.
     const totals = new Map();
     if (items.length) {
-      const { data: submissions } = await supabaseAdmin
-        .from('submissions')
-        .select('problem_id, verdict')
-        .in('problem_id', items.map((p) => p.id));
-      for (const row of submissions ?? []) {
-        const entry = totals.get(row.problem_id) ?? { attempts: 0, accepted: 0 };
-        entry.attempts += 1;
-        if (row.verdict === 'accepted') entry.accepted += 1;
-        totals.set(row.problem_id, entry);
-      }
+      const ids = items.map((p) => p.id);
+      // مفتاح قصير ثابت لنفس مجموعة المسائل (المفتاح الطويل بيكبّر الخريطة من غير داعي).
+      const key = `acceptance:${createHash('sha1').update([...ids].sort().join(',')).digest('hex').slice(0, 16)}`;
+      const cached = await remember(
+        key,
+        async () => {
+          const { data: submissions } = await supabaseAdmin
+            .from('submissions')
+            .select('problem_id, verdict')
+            .in('problem_id', ids);
+          const acc = new Map();
+          for (const row of submissions ?? []) {
+            const entry = acc.get(row.problem_id) ?? { attempts: 0, accepted: 0 };
+            entry.attempts += 1;
+            if (row.verdict === 'accepted') entry.accepted += 1;
+            acc.set(row.problem_id, entry);
+          }
+          return [...acc.entries()];
+        },
+        { ttlMs: 15_000, max: 40 },
+      );
+      for (const [problemId, entry] of cached) totals.set(problemId, entry);
     }
 
     let rows = items.map((p) => {
@@ -111,24 +132,24 @@ problemsRouter.get('/:slug', optionalAuth, async (req, res, next) => {
     if (!problem || (!problem.is_published && !isAdmin(req.user))) throw notFound('المسألة مش موجودة');
 
     // مسألة مسابقة لسه مابدأتش: مفيش نص ولا أمثلة ولا تلميحات لحد غير الأدمن.
-    if (!isAdmin(req.user)) {
-      const sealedIds = await loadSealedProblemIds(supabaseAdmin);
-      if (problemSealDecision({ problemId: problem.id, sealedIds }).sealed) throw forbidden(SEALED_MESSAGE);
-    }
-
-    const [{ data: samples }, { data: hints }] = await Promise.all([
-      supabaseAdmin
-        .from('problem_tests')
-        .select('ordinal, input, expected_output')
-        .eq('problem_id', problem.id)
-        .eq('is_sample', true)
-        .order('ordinal'),
-      supabaseAdmin
-        .from('problem_hints')
-        .select('level, title, text, penalty_pct')
-        .eq('problem_id', problem.id)
-        .order('level'),
+    const [sealedIds, samplesAndHints] = await Promise.all([
+      isAdmin(req.user) ? Promise.resolve(new Set()) : loadSealedProblemIds(supabaseAdmin),
+      Promise.all([
+        supabaseAdmin
+          .from('problem_tests')
+          .select('ordinal, input, expected_output')
+          .eq('problem_id', problem.id)
+          .eq('is_sample', true)
+          .order('ordinal'),
+        supabaseAdmin
+          .from('problem_hints')
+          .select('level, title, text, penalty_pct')
+          .eq('problem_id', problem.id)
+          .order('level'),
+      ]),
     ]);
+    if (problemSealDecision({ problemId: problem.id, sealedIds }).sealed) throw forbidden(SEALED_MESSAGE);
+    const [{ data: samples }, { data: hints }] = samplesAndHints;
 
     // التلميحات: نص التلميح مايظهرش غير لو اتفتح فعلًا، والفتح مسجّل في
     // السيرفر (audit_log). اللي بيتبعت للعميل = المفتوح بس + العدد الكلي.

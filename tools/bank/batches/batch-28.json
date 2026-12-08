@@ -277,7 +277,7 @@
         "text": "لكل i: لو T - a[i] موجود في القاموس اطبع موضعه وi واقف، وإلا سجّل a[i] لو مش مسجّل."
       }
     ],
-    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\\\s+/).map(Number);\nconst n=d[0], T=d[1];\nconst pos=new Map();\nfor(let i=0;i<n;i++){\n  const x=d[2+i];\n  if(!pos.has(x)) pos.set(x,[]);\n  pos.get(x).push(i);\n}\nlet out='-1';\nfor(let i=0;i<n && out==='-1';i++){\n  const need=T-d[2+i];\n  const arr=pos.get(need);\n  if(!arr) continue;\n  // أصغر موضع أكبر من i\n  let lo=0, hi=arr.length;\n  while(lo<hi){ const mid=(lo+hi)>>1; if(arr[mid]<=i) lo=mid+1; else hi=mid; }\n  if(lo<arr.length) out=(i+1)+' '+(arr[lo]+1);\n}\nconsole.log(out);",
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], T=d[1];\nconst pos=new Map();\nfor(let i=0;i<n;i++){\n  const x=d[2+i];\n  if(!pos.has(x)) pos.set(x,[]);\n  pos.get(x).push(i);\n}\nlet out='-1';\nfor(let i=0;i<n && out==='-1';i++){\n  const need=T-d[2+i];\n  const arr=pos.get(need);\n  if(!arr) continue;\n  let lo=0, hi=arr.length;\n  while(lo<hi){ const mid=(lo+hi)>>1; if(arr[mid]<=i) lo=mid+1; else hi=mid; }\n  if(lo<arr.length) out=(i+1)+' '+(arr[lo]+1);\n}\nconsole.log(out);",
     "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], T=d[1];\nlet out='-1';\nfor(let i=0;i<n && out==='-1';i++) for(let j=i+1;j<n;j++) if(d[2+i]+d[2+j]===T){ out=(i+1)+' '+(j+1); break; }\nconsole.log(out);"
   },
   {

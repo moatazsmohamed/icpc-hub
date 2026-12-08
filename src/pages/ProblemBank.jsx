@@ -5,6 +5,7 @@ import ProblemCard from '../components/ProblemCard';
 import Stat from '../components/Stat';
 import { difficultyAr } from '../data/mock';
 import { listAllProblems, mySubmissions, publicLeaderboard } from '../lib/endpoints.js';
+import { ApiUnavailable } from '../lib/api.js';
 import { problemListFromApi, problemListFromMock } from '../lib/adapters.js';
 import { useResource } from '../lib/hooks.js';
 import {
@@ -20,12 +21,26 @@ import { getSession } from '../lib/session.js';
 import { IconSearch, IconGrid, IconCheck, IconFlame, IconTrophy, IconBolt, IconClose } from '../components/Icons';
 import { useT } from '../i18n/index.js';
 
+/**
+ * نداء واحد، وبإعادة محاولة واحدة لو الـ API وقع أو الشبكة قطعت.
+ * من غير كده أول تحميل فاشل بيسيب الصفحة على أصفار وسبينر ما بيخلصش.
+ */
+async function fetchWithRetry(fn, delayMs = 700) {
+  try {
+    return await fn();
+  } catch (err) {
+    if (!(err instanceof ApiUnavailable)) throw err;
+    await new Promise((resolve) => setTimeout(resolve, delayMs));
+    return fn();
+  }
+}
+
 /** بنك المسائل: كل حاجة من /api/problems — ونسبة الحل محسوبة من التسليمات الفعلية. */
 async function loadBank() {
   // الزائر مش مسجّل: مش بنبعت نداءات محتاجة توكن (401) من غير داعي.
   const signedIn = Boolean(getSession()?.user);
   const [list, mine, board] = await Promise.all([
-    listAllProblems(),
+    fetchWithRetry(() => listAllProblems()),
     signedIn ? mySubmissions(100).catch(() => ({ items: [] })) : Promise.resolve({ items: [] }),
     publicLeaderboard().catch(() => null),
   ]);
@@ -35,7 +50,7 @@ async function loadBank() {
 export default function ProblemBank() {
   const t = useT();
   const navigate = useNavigate();
-  const { data, source, loading, error } = useResource(loadBank, { fallback: problemListFromMock });
+  const { data, source, loading, error, reload } = useResource(loadBank, { fallback: problemListFromMock });
 
   // الفلاتر بتتقرأ من الرابط الأول (?topic=&level=&status=&q=&sort=) عشان
   // الطالب يبعت رابط الفلتر لزميله، وبعدها بتتزامن مع الرابط مع كل تغيير.
@@ -244,10 +259,19 @@ export default function ProblemBank() {
 
       {loading && !items.length && <div className="card empty">{t('جاري تحميل المسائل من الـ API…')}</div>}
 
-      {!loading && !items.length && (
+      {!loading && !items.length && error && (
+        <div className="card empty">
+          {t('الـ API مش متاح والبيانات التجريبية فاضية.')}{' '}
+          <button className="btn btn--secondary btn--sm" type="button" onClick={() => reload()}>
+            {t('حاول تاني')}
+          </button>
+        </div>
+      )}
+
+      {!loading && !items.length && !error && (
         <div className="card empty">
           {t('مفيش مسائل في البنك لسه.')}
-          {error ? ` ${t('الـ API مش متاح والبيانات التجريبية فاضية.')}` : ` ${t('استورد بنك المسائل بالأمر: npm run import:problems')}`}
+          {` ${t('استورد بنك المسائل بالأمر: npm run import:problems')}`}
         </div>
       )}
 

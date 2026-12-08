@@ -32,6 +32,7 @@ export default {
   'مفيش مسائل في البنك لسه.': 'No problems in the bank yet.',
   'الـ API مش متاح والبيانات التجريبية فاضية.': 'The API is unavailable and the sample data is empty.',
   'استورد بنك المسائل بالأمر: npm run import:problems': 'Import the problem bank with: npm run import:problems',
+  'حاول تاني': 'Try again',
   'مفيش مسائل مطابقة للفلتر ده. جرّب تشيل فلتر أو تغيّر كلمة البحث.':
     'No problems match this filter. Try removing a filter or changing the search.',
   'بتشوف': 'Showing',

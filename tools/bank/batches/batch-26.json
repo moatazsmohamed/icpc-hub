@@ -1,0 +1,428 @@
+[
+  {
+    "slug": "stock-buy-sell-max-profit",
+    "code": "A",
+    "title": "أكبر ربح من شراء وبيع سهم",
+    "title_en": "Best Time to Buy and Sell Stock",
+    "topic": "Greedy",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك أسعار سهم على أيام متتالية. مسموح لك تشتري في يوم وتبيع في يوم بعده (أو نفس اليوم، فمفيش ربح)، وعملية واحدة بس.\n\nالمطلوب أكبر ربح ممكن، ولو مفيش أي ربح اطبع 0.\n\nمثال: الأسعار [7, 1, 5, 3, 6, 4]: تشتري بـ 1 يوم 2 وتبيع بـ 6 يوم 5، فالربح 5. ولو الأسعار بتنزل دايمًا زي [7, 6, 4, 3, 1] مفيش ربح، فالجواب 0.\n\nفكّر في أقل سعر شفته لحد كل يوم، والفرق بينه وبين سعر اليوم.",
+    "input_format": "السطر الأول فيه n. السطر التاني فيه n عدد صحيح: أسعار الأيام.",
+    "output_format": "اطبع أكبر ربح ممكن (أو 0 لو مفيش).",
+    "constraints": [
+      "1 ≤ n ≤ 200000",
+      "0 ≤ السعر ≤ 10^9",
+      "الشراء قبل البيع",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "6\n7 1 5 3 6 4\n",
+        "output": "5\n"
+      },
+      {
+        "input": "5\n7 6 4 3 1\n",
+        "output": "0\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "6\n7 1 5 3 6 4\n",
+        "is_sample": true
+      },
+      {
+        "input": "5\n7 6 4 3 1\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n5\n"
+      },
+      {
+        "input": "2\n1 2\n"
+      },
+      {
+        "input": "2\n2 1\n"
+      },
+      {
+        "input": "5\n2 4 1 7 5\n"
+      },
+      {
+        "input": "4\n3 3 3 3\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "تجريب كل زوج (شراء، بيع) بطيء. محتاج تمرة واحدة على الأسعار."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "خلي minPrice أقل سعر شفته، وbest أكبر ربح."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "لكل سعر: best = max(best, price - minPrice) وبعدها minPrice = min(minPrice, price)."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nlet minP=Infinity, best=0;\nfor(let i=0;i<n;i++){ const p=d[1+i]; if(p-minP>best) best=p-minP; if(p<minP) minP=p; }\nconsole.log(best);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nlet best=0;\nfor(let i=0;i<n;i++) for(let j=i+1;j<n;j++){ const p=d[1+j]-d[1+i]; if(p>best) best=p; }\nconsole.log(best);"
+  },
+  {
+    "slug": "string-anagram-check",
+    "code": "B",
+    "title": "هل النصين أناجرام",
+    "title_en": "Are Two Strings Anagrams",
+    "topic": "Strings",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nنصين بيتسموا أناجرام لو واحد منهم ممكن يتحول للتاني بمجرد ترتيب الحروف من جديد، يعني كل حرف بيتكرر نفس عدد المرات في الاتنين.\n\nمثال: \"listen\" و\"silent\" أناجرام، و\"abc\" و\"abd\" مش أناجرام، و\"aab\" و\"abb\" مش أناجرام.\n\nالمطلوب تطبع YES لو النصين أناجرام، وNO لو مش كده.",
+    "input_format": "السطر الأول فيه النص الأول. السطر التاني فيه النص التاني.",
+    "output_format": "اطبع YES أو NO.",
+    "constraints": [
+      "1 ≤ طول أي نص ≤ 100000",
+      "الحروف: a-z بس",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "listen\nsilent\n",
+        "output": "YES\n"
+      },
+      {
+        "input": "abc\nabd\n",
+        "output": "NO\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "listen\nsilent\n",
+        "is_sample": true
+      },
+      {
+        "input": "abc\nabd\n",
+        "is_sample": true
+      },
+      {
+        "input": "a\na\n"
+      },
+      {
+        "input": "a\nb\n"
+      },
+      {
+        "input": "aab\nabb\n"
+      },
+      {
+        "input": "abc\nabcd\n"
+      },
+      {
+        "input": "zzzz\nzzzz\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "لو الطولين مختلفين خلاص الجواب NO."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "عدّ كل حرف في النص الأول، واطرح كل حرف في التاني."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "مصفوفة عدّ 26 حرف: زوّد في الأول وقلّل في التاني، ولو أي عدّاد مش صفر يبقى NO."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst raw=fs.readFileSync(0,'utf8').split('\\n');\nconst A=(raw[0]??'').replace(/\\r/g,'').trim();\nconst B=(raw[1]??'').replace(/\\r/g,'').trim();\nif(A.length!==B.length){ console.log('NO'); process.exit(0); }\nconst cnt=new Array(26).fill(0);\nfor(let i=0;i<A.length;i++){ cnt[A.charCodeAt(i)-97]++; cnt[B.charCodeAt(i)-97]--; }\nconsole.log(cnt.every((v)=>v===0) ? 'YES' : 'NO');",
+    "brute": "const fs=require('fs');\nconst raw=fs.readFileSync(0,'utf8').split('\\n');\nconst A=(raw[0]??'').replace(/\\r/g,'').trim();\nconst B=(raw[1]??'').replace(/\\r/g,'').trim();\nconsole.log(A.split('').sort().join('')===B.split('').sort().join('') ? 'YES' : 'NO');"
+  },
+  {
+    "slug": "graph-bipartite-check",
+    "code": "C",
+    "title": "هل الرسم البياني ثنائي التقسيم",
+    "title_en": "Is the Graph Bipartite",
+    "topic": "Graphs",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nالرسم البياني ثنائي التقسيم لو تقدر تقسّم رؤوسه لمجموعتين بحيث كل ضلع بيوصل رأس من مجموعة برأس من المجموعة التانية، ومفيش ضلع جوه نفس المجموعة.\n\nعندك رسم بياني غير موجّه فيه n رأس وm ضلع، والمطلوب تطبع YES لو ثنائي التقسيم أو NO لو مش كده.\n\nمثال: مسار 1-2-3 ثنائي التقسيم (المجموعة الأولى {1,3} والتانية {2}). ومثلث 1-2-3-1 مش ثنائي التقسيم لأن كل رأسين متصلين.\n\nفكّر في تلوين الرؤوس بلونين بحيث كل ضلع يوصل لونين مختلفين.",
+    "input_format": "السطر الأول فيه n و m. بعدهم m سطر، كل سطر فيه رأسين بينهم ضلع.",
+    "output_format": "اطبع YES أو NO.",
+    "constraints": [
+      "1 ≤ n ≤ 200000",
+      "0 ≤ m ≤ 200000",
+      "مفيش ضلع بيوصل رأس بنفسه",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "3 2\n1 2\n2 3\n",
+        "output": "YES\n"
+      },
+      {
+        "input": "3 3\n1 2\n2 3\n3 1\n",
+        "output": "NO\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "3 2\n1 2\n2 3\n",
+        "is_sample": true
+      },
+      {
+        "input": "3 3\n1 2\n2 3\n3 1\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 0\n"
+      },
+      {
+        "input": "4 4\n1 2\n2 3\n3 4\n4 1\n"
+      },
+      {
+        "input": "5 5\n1 2\n2 3\n3 4\n4 5\n5 1\n"
+      },
+      {
+        "input": "6 3\n1 2\n3 4\n5 6\n"
+      },
+      {
+        "input": "4 5\n1 2\n1 3\n2 3\n3 4\n2 4\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "محتاج تلوين بلونين، وأول تعارض في اللون يبقى الجواب NO."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "ابدأ من أي رأس، لونه 1، وكل جيرانه لون 2، وكل جيرانهم لون 1، وهكذا."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "BFS تلوين لكل مكوّن، ولو لقيت ضلع بين رأسين بنفس اللون اطبع NO."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], m=d[1];\nconst adj=Array.from({length:n+1},()=>[]);\nfor(let i=0;i<m;i++){ const a=d[2+2*i], b=d[3+2*i]; adj[a].push(b); adj[b].push(a); }\nconst color=new Int8Array(n+1);\nlet ok=true;\nfor(let s=1;s<=n && ok;s++){\n  if(color[s]) continue;\n  color[s]=1;\n  const q=[s];\n  for(let h=0;h<q.length && ok;h++){\n    const v=q[h];\n    for(const w of adj[v]){\n      if(!color[w]){ color[w] = color[v]===1?2:1; q.push(w); }\n      else if(color[w]===color[v]){ ok=false; break; }\n    }\n  }\n}\nconsole.log(ok?'YES':'NO');",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], m=d[1];\nconst edges=[];\nfor(let i=0;i<m;i++) edges.push([d[2+2*i], d[3+2*i]]);\nconst assign=new Int8Array(n+1);\nlet ok=false;\nconst go=(v)=>{\n  if(v>n){ ok=true; return; }\n  for(const c of [1,2]){\n    assign[v]=c;\n    let good=true;\n    for(const [a,b] of edges){\n      if((a===v && assign[b]===c) || (b===v && assign[a]===c)){ good=false; break; }\n    }\n    if(good){ go(v+1); if(ok) return; }\n    assign[v]=0;\n  }\n};\ngo(1);\nconsole.log(ok?'YES':'NO');"
+  },
+  {
+    "slug": "climbing-stairs-ways",
+    "code": "D",
+    "title": "عدد طرق صعود السلالم",
+    "title_en": "Climbing Stairs Ways",
+    "topic": "DP",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك سلم فيه n درجة، وكل خطوة ممكن تصعد درجة واحدة أو درجتين. المطلوب عدد الطرق المختلفة اللي توصل بيها من الأرض لأعلى درجة.\n\nمثال: n = 3 الطرق هي 1+1+1 و1+2 و2+1، فالجواب 3. وn = 1 الجواب 1، وn = 2 الجواب 2.\n\nمتحسبش الطرق بالتجريب، فكّر إن آخر خطوة قبل الدرجة n إما كانت من n-1 أو من n-2، فالعدد بيتبع نفس نمط فيبوناتشي.",
+    "input_format": "سطر واحد فيه n.",
+    "output_format": "اطبع عدد الطرق.",
+    "constraints": [
+      "1 ≤ n ≤ 90",
+      "الجواب ممكن يكون كبير، اطبعه كعدد صحيح عادي",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "3\n",
+        "output": "3\n"
+      },
+      {
+        "input": "1\n",
+        "output": "1\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "3\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n",
+        "is_sample": true
+      },
+      {
+        "input": "2\n"
+      },
+      {
+        "input": "5\n"
+      },
+      {
+        "input": "10\n"
+      },
+      {
+        "input": "20\n"
+      },
+      {
+        "input": "25\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "تجريب كل تسلسلات الخطوات بينفجر مع n كبيرة."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "خلي dp[i] عدد الطرق للدرجة i، وابدأ dp[1] = 1 وdp[2] = 2."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "dp[i] = dp[i-1] + dp[i-2]، واحسب بالترتيب لحد n (استخدم BigInt للأرقام الكبيرة)."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nlet a=1n, b=2n;\nif(n===1) console.log('1');\nelse {\n  for(let i=3;i<=n;i++){ const t=a+b; a=b; b=t; }\n  console.log(String(b));\n}",
+    "brute": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nconst go=(rest)=>{ if(rest===0) return 1; if(rest<0) return 0; return go(rest-1)+go(rest-2); };\nconsole.log(String(go(n)));"
+  },
+  {
+    "slug": "integer-sqrt-floor",
+    "code": "E",
+    "title": "الجذر التربيعي الصحيح",
+    "title_en": "Integer Square Root",
+    "topic": "Binary Search",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك عدد صحيح غير سالب n، والمطلوب أكبر عدد صحيح x بحيث x² ≤ n (الجذر التربيعي مقرّب لتحت).\n\nمثال: n = 10 الجواب 3 لأن 3² = 9 و4² = 16. وn = 16 الجواب 4. وn = 0 الجواب 0.\n\nمتحسبهوش بدالة الجذر العادية لأنها بتفقد الدقة مع الأعداد الكبيرة، والمرور من 1 لحد ما توصل بطيء. فكّر إن الشرط x² ≤ n شرط رتيب، وده مناسب للبحث الثنائي.",
+    "input_format": "سطر واحد فيه العدد n.",
+    "output_format": "اطبع أكبر x بحيث x² ≤ n.",
+    "constraints": [
+      "0 ≤ n ≤ 10^18",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "10\n",
+        "output": "3\n"
+      },
+      {
+        "input": "16\n",
+        "output": "4\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "10\n",
+        "is_sample": true
+      },
+      {
+        "input": "16\n",
+        "is_sample": true
+      },
+      {
+        "input": "0\n"
+      },
+      {
+        "input": "1\n"
+      },
+      {
+        "input": "2\n"
+      },
+      {
+        "input": "1000000\n"
+      },
+      {
+        "input": "10000000000\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "المرور من 1 بطيء جدًا، ودالة الجذر العادية مش دقيقة مع 10^18."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "ابحث عن x في المدى من 0 لحد n، والشرط x² ≤ n رتيب."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "binary search بـ BigInt على x، وحافظ على أفضل x بيحقق الشرط."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst n=BigInt(fs.readFileSync(0,'utf8').trim());\nlet lo=0n, hi=n, ans=0n;\nwhile(lo<=hi){\n  const mid=(lo+hi)/2n;\n  if(mid*mid<=n){ ans=mid; lo=mid+1n; } else hi=mid-1n;\n}\nconsole.log(String(ans));",
+    "brute": "const fs=require('fs');\nconst n=BigInt(fs.readFileSync(0,'utf8').trim());\nlet x=0n;\nwhile((x+1n)*(x+1n)<=n) x++;\nconsole.log(String(x));"
+  },
+  {
+    "slug": "count-perfect-squares-in-range",
+    "code": "F",
+    "title": "عدد المربعات الكاملة في مدى",
+    "title_en": "Count Perfect Squares in a Range",
+    "topic": "Math",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك مدى من l لـ r شامل الطرفين. المطلوب عدد الأعداد الصحيحة في المدى اللي مربعة كاملة، يعني ليها جذر تربيعي صحيح.\n\nمثال: المدى من 1 لـ 10 فيه 1 و4 و9، فالجواب 3. والمدى من 20 لـ 30 مفيش فيه أي مربع كامل، فالجواب 0.\n\nالمرور على كل عدد في المدى بيمشي مع المدى الصغير، بس هنا المدى ممكن يكون ضخم. فكّر إن عدد المربعات الكاملة لحد عدد x هو ببساطة جذر x مقرّب لتحت.",
+    "input_format": "سطر واحد فيه l و r.",
+    "output_format": "اطبع عدد المربعات الكاملة في المدى.",
+    "constraints": [
+      "0 ≤ l ≤ r ≤ 10^18",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "1 10\n",
+        "output": "3\n"
+      },
+      {
+        "input": "20 30\n",
+        "output": "1\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "1 10\n",
+        "is_sample": true
+      },
+      {
+        "input": "20 30\n",
+        "is_sample": true
+      },
+      {
+        "input": "0 0\n"
+      },
+      {
+        "input": "16 16\n"
+      },
+      {
+        "input": "1 1\n"
+      },
+      {
+        "input": "1 1000000\n"
+      },
+      {
+        "input": "1000000000000000000 1000000000000000000\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "المرور على المدى مستحيل مع 10^18."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "عدد المربعات الكاملة ≤ x هو floor(sqrt(x))، فالفرق بين اتنين كفاية."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "الجواب = isqrt(r) - isqrt(l - 1)، واحسب isqrt بالبحث الثنائي بـ BigInt."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(BigInt);\nconst l=d[0], r=d[1];\nconst isqrt=(n)=>{ if(n<0n) return -1n; let lo=0n, hi=n, ans=0n; while(lo<=hi){ const mid=(lo+hi)/2n; if(mid*mid<=n){ ans=mid; lo=mid+1n; } else hi=mid-1n; } return ans; };\nconsole.log(String(isqrt(r)-isqrt(l-1n)));",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst l=d[0], r=d[1];\nlet c=0;\nfor(let x=l;x<=r;x++){ const s=Math.round(Math.sqrt(x)); if(s*s===x) c++; }\nconsole.log(c);"
+  }
+]

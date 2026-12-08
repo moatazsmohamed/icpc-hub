@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import AppShell from '../components/AppShell';
-import { IconClock, IconCheck, IconCode } from '../components/Icons';
+import { IconClock, IconCheck } from '../components/Icons';
 import { mySubmissions, listProblems } from '../lib/endpoints.js';
 import { useResource } from '../lib/hooks.js';
 import { verdictKey, whenLabel } from '../lib/adapters.js';
@@ -18,10 +18,20 @@ import '../styles/submissions.css';
 
 const LANGUAGE_LABELS = { cpp: 'C++17', python: 'Python 3', java: 'Java 17' };
 const FILTERS = ['all', 'accepted', 'failed'];
+const VERDICT_AR = {
+  accepted: 'مقبول',
+  wrong_answer: 'جواب غلط',
+  time_limit: 'تجاوز الوقت',
+  memory_limit: 'تجاوز الذاكرة',
+  runtime_error: 'خطأ وقت التشغيل',
+  compilation_error: 'خطأ ترجمة',
+  pending: 'قيد التشغيل',
+  internal_error: 'خطأ داخلي',
+};
 
 async function loadHistory() {
   const [mine, list] = await Promise.all([
-    mySubmissions(200),
+    mySubmissions(100),
     listProblems().catch(() => ({ items: [] })),
   ]);
   return { mine: mine?.items ?? [], problems: list?.items ?? [] };
@@ -41,7 +51,7 @@ export default function Submissions() {
         return {
           id: s.id,
           accepted: s.verdict === 'accepted',
-          verdict: verdictKey(s.verdict),
+          verdict: VERDICT_AR[s.verdict] ?? verdictKey(s.verdict),
           title: problem?.title ?? t('مسألة'),
           slug: problem?.slug ?? null,
           difficulty: problem?.difficulty ?? null,
@@ -106,7 +116,7 @@ export default function Submissions() {
           {rows.map((r) => (
             <li className="sb-row" key={r.id}>
               <span className={`sb-verdict ${r.accepted ? 'sb-verdict--ok' : 'sb-verdict--bad'}`}>
-                {r.accepted ? <IconCheck width={13} height={13} /> : <IconCode width={13} height={13} />}
+                {r.accepted && <IconCheck width={13} height={13} />}
                 {t(r.verdict)}
               </span>
               <span className="sb-row__main">

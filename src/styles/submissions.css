@@ -24,4 +24,5 @@
 @media (max-width: 560px) {
   .sb-row { grid-template-columns: 1fr; gap: 6px; }
   .sb-row__when { justify-self: start; }
+  .sb-verdict { justify-self: start; }
 }

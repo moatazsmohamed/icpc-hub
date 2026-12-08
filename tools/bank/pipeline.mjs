@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { timeLimitMsFor } from './timelimit.mjs';
 /**
  * خط إنتاج بنك المسائل.
  *
@@ -162,7 +163,7 @@ const arr = (list) => `array[${list.map(q).join(',')}]::text[]`;
 const lines = ['begin;'];
 for (const p of accepted) {
   lines.push(`insert into problems (slug, code, title, title_en, topic, difficulty, statement_ar, input_format, output_format, constraints, points, source, tags, time_limit_ms, memory_limit_mb, is_published)
-values (${q(p.slug)}, ${q(p.code)}, ${q(p.title)}, ${q(p.title_en)}, ${q(p.topic)}, ${q(p.difficulty)}, ${q(p.statement_ar)}, ${q(p.input_format)}, ${q(p.output_format)}, ${arr(p.constraints)}, ${p.points ?? 100}, ${q(p.source ?? 'ICPC Hub — تأليف أصلي')}, ${arr(p.tags ?? [p.topic])}, ${p.time_limit_ms ?? 2000}, ${p.memory_limit_mb ?? 256}, true)
+values (${q(p.slug)}, ${q(p.code)}, ${q(p.title)}, ${q(p.title_en)}, ${q(p.topic)}, ${q(p.difficulty)}, ${q(p.statement_ar)}, ${q(p.input_format)}, ${q(p.output_format)}, ${arr(p.constraints)}, ${p.points ?? 100}, ${q(p.source ?? 'ICPC Hub — تأليف أصلي')}, ${arr(p.tags ?? [p.topic])}, ${timeLimitMsFor(p)}, ${p.memory_limit_mb ?? 256}, true)
 on conflict (slug) do nothing;`);
   for (const [i, t] of p.tests.entries()) {
     lines.push(`insert into problem_tests (problem_id, ordinal, input, expected_output, is_sample)

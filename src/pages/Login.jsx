@@ -181,7 +181,7 @@ export default function Login() {
             </span>
           </div>
 
-          <div className="auth-tabs" role="tablist">
+          <div className="auth-tabs" role="tablist" aria-label={t('الدخول أو إنشاء حساب')}>
             <button
               type="button"
               role="tab"

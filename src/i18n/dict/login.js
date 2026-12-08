@@ -1,5 +1,6 @@
 // تسجيل الدخول وإنشاء الحساب
 export default {
+  'الدخول أو إنشاء حساب': 'Sign in or create account',
   'نسيت كلمة المرور؟ (قريبًا)': 'Forgot your password? (soon)',
   'استرجاع كلمة المرور مش متاح لسه — بيتفعّل في تحديث جاي.':
     'Password recovery is not available yet — it is coming in a future update.',

@@ -1,0 +1,439 @@
+[
+  {
+    "slug": "coin-change-ways-count",
+    "code": "A",
+    "title": "عدد طرق تكوين المبلغ",
+    "title_en": "Number of Ways to Make an Amount",
+    "topic": "DP",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك أنواع عملات بقيم مختلفة، وكل نوع متاح بعدد غير محدود، وعندك مبلغ هدف T. المطلوب عدد الطرق المختلفة لتكوين المبلغ T بالظبط.\n\nالطرق اللي فيها نفس العملات بترتيب مختلف بتتحسب طريقة واحدة، يعني 1+2 و2+1 طريقة واحدة لو العملات 1 و2.\n\nمثال: العملات [1, 2, 5] والمبلغ 5: الطرق هي 5، 2+2+1، 2+1+1+1، 1+1+1+1+1، فالجواب 4. ولو المبلغ صفر ففيه طريقة واحدة (إنك متاخدش أي عملة).\n\nفكّر إزاي تبني الحل من العملات نفسها واحد ورا التاني بدل ما تجرب تركيبات.",
+    "input_format": "السطر الأول فيه n و T. السطر التاني فيه n عدد صحيح: قيم العملات.",
+    "output_format": "اطبع عدد الطرق (ممكن يكون صفر لو المبلغ مستحيل).",
+    "constraints": [
+      "1 ≤ n ≤ 100",
+      "0 ≤ T ≤ 5000",
+      "1 ≤ قيمة العملة ≤ 5000",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "3 5\n1 2 5\n",
+        "output": "4\n"
+      },
+      {
+        "input": "2 3\n2 4\n",
+        "output": "0\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "3 5\n1 2 5\n",
+        "is_sample": true
+      },
+      {
+        "input": "2 3\n2 4\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 0\n5\n"
+      },
+      {
+        "input": "1 10\n3\n"
+      },
+      {
+        "input": "4 7\n1 2 3 5\n"
+      },
+      {
+        "input": "3 4\n1 2 2\n"
+      },
+      {
+        "input": "2 100\n1 2\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "لو جربت كل التركيبات هتعدّ نفس الطريقة أكتر من مرة."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "خلي dp[x] عدد طرق تكوين x، وابدأ dp[0] = 1."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "امشي على العملات واحدة واحدة، ولكل عملة امشي على المبالغ من قيمتها لـ T وزوّد dp[x] += dp[x - coin]."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], T=d[1], coins=d.slice(2,2+n);\nconst dp=new Array(T+1).fill(0); dp[0]=1;\nfor(const c of coins) for(let x=c;x<=T;x++) dp[x]+=dp[x-c];\nconsole.log(dp[T]);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], T=d[1], coins=d.slice(2,2+n).sort((a,b)=>a-b);\n// تجريب كل التركيبات بترتيب غير تنازلي (عشان كل تركيبة تتعد مرة واحدة)\nconst go=(i, left)=>{\n  if(left===0) return 1;\n  if(i>=n) return 0;\n  let total=0;\n  for(let k=0;k*coins[i]<=left;k++) total += go(i+1, left-k*coins[i]);\n  return total;\n};\nconsole.log(go(0,T));"
+  },
+  {
+    "slug": "graph-has-cycle-undirected",
+    "code": "B",
+    "title": "هل الرسم البياني فيه دورة",
+    "title_en": "Does the Undirected Graph Contain a Cycle",
+    "topic": "Graphs",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك رسم بياني غير موجّه فيه n رأس مرقّمين من 1 لـ n، وm ضلع، ومفيش ضلع بيوصل رأس بنفسه. المطلوب تعرف إذا كان فيه دورة ولا لأ.\n\nالدورة معناها مسار مغلق بتبدأ من رأس وترجع له عن طريق ضلع واحد على الأقل، وكل ضلع فيه مستخدم مرة واحدة.\n\nمثال: 3 رؤوس وضلعين (1-2) و(2-3) مفيش دورة، فالجواب NO. ولو ضفت ضلع (3-1) بيبقى فيه دورة 1-2-3-1، فالجواب YES.\n\nالحل السريع بيبني مجموعات من الرؤوس الموصولة، وأول ما تحاول توصل رأسين في نفس المجموعة يبقى فيه دورة.",
+    "input_format": "السطر الأول فيه n و m. بعدهم m سطر، كل سطر فيه رأسين بينهم ضلع.",
+    "output_format": "اطبع YES لو فيه دورة، أو NO لو مفيش.",
+    "constraints": [
+      "1 ≤ n ≤ 200000",
+      "0 ≤ m ≤ 200000",
+      "مفيش ضلع بيوصل رأس بنفسه",
+      "مفيش ضلعين متكررين",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "3 2\n1 2\n2 3\n",
+        "output": "NO\n"
+      },
+      {
+        "input": "3 3\n1 2\n2 3\n3 1\n",
+        "output": "YES\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "3 2\n1 2\n2 3\n",
+        "is_sample": true
+      },
+      {
+        "input": "3 3\n1 2\n2 3\n3 1\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 0\n"
+      },
+      {
+        "input": "2 1\n1 2\n"
+      },
+      {
+        "input": "4 3\n1 2\n2 3\n3 4\n"
+      },
+      {
+        "input": "5 5\n1 2\n2 3\n3 4\n4 5\n5 2\n"
+      },
+      {
+        "input": "6 3\n1 2\n3 4\n5 6\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "الضلع اللي بيوصل رأسين موصولين بالفعل هو اللي بيكمّل دورة."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "محتاج تعرف لكل رأس مين مجموعته، وتوحّد المجموعات مع كل ضلع."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "DSU: لكل ضلع، لو الرأسين في نفس المجموعة اطبع YES واقف، غير كده اعمل union، ولو خلصت اطبع NO."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], m=d[1];\nconst par=new Int32Array(n+1);\nfor(let i=1;i<=n;i++) par[i]=i;\nconst find=(x)=>{ while(par[x]!==x){ par[x]=par[par[x]]; x=par[x]; } return x; };\nlet cycle=false;\nfor(let i=0;i<m;i++){\n  const a=find(d[2+2*i]), b=find(d[3+2*i]);\n  if(a===b){ cycle=true; break; }\n  par[a]=b;\n}\nconsole.log(cycle?'YES':'NO');",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], m=d[1];\nconst adj=Array.from({length:n+1},()=>[]);\nfor(let i=0;i<m;i++){ const a=d[2+2*i], b=d[3+2*i]; adj[a].push(b); adj[b].push(a); }\nconst seen=new Uint8Array(n+1);\nlet cycle=false;\nfor(let s=1;s<=n && !cycle;s++){\n  if(seen[s]) continue;\n  const stack=[[s,0]];\n  seen[s]=1;\n  while(stack.length && !cycle){\n    const [v,p]=stack.pop();\n    for(const w of adj[v]){\n      if(w===p) continue;\n      if(seen[w]){ cycle=true; break; }\n      seen[w]=1; stack.push([w,v]);\n    }\n  }\n}\nconsole.log(cycle?'YES':'NO');"
+  },
+  {
+    "slug": "reverse-words-in-sentence",
+    "code": "C",
+    "title": "عكس ترتيب الكلمات",
+    "title_en": "Reverse the Order of Words",
+    "topic": "Strings",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك جملة فيها كلمات إنجليزي صغيرة، بين كل كلمة والتانية مسافة واحدة بالظبط، ومفيش مسافات في الأول ولا في الآخر. المطلوب تطبع نفس الكلمات بترتيب معكوس، وبينهم مسافة واحدة برضه.\n\nمثال: \"the sky is blue\" بيبقى \"blue is sky the\". و\"hello\" بتفضل \"hello\" لأنها كلمة واحدة.\n\nخد بالك: الحروف جوه الكلمة نفسها مبتتقلبش، الترتيب بين الكلمات بس هو اللي بيتعكس.",
+    "input_format": "سطر واحد فيه الجملة، وطولها من 1 لـ 100000 حرف.",
+    "output_format": "اطبع الجملة بكلماتها بترتيب معكوس.",
+    "constraints": [
+      "1 ≤ طول الجملة ≤ 100000",
+      "الحروف: a-z ومسافات بس",
+      "مسافة واحدة بين كل كلمتين",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "the sky is blue\n",
+        "output": "blue is sky the\n"
+      },
+      {
+        "input": "hello\n",
+        "output": "hello\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "the sky is blue\n",
+        "is_sample": true
+      },
+      {
+        "input": "hello\n",
+        "is_sample": true
+      },
+      {
+        "input": "a b\n"
+      },
+      {
+        "input": "one two three four\n"
+      },
+      {
+        "input": "x x x\n"
+      },
+      {
+        "input": "alpha beta gamma delta epsilon\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "متقلبش حروف الكلمة نفسها، المطلوب ترتيب الكلمات."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "اقسم الجملة لكلمات، واطبعهم من الآخر للأول."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "split على المسافة، reverse، وبعدها join بمسافة واحدة."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst line=fs.readFileSync(0,'utf8').replace(/\\r/g,'').trim();\nconsole.log(line.split(' ').reverse().join(' '));",
+    "brute": "const fs=require('fs');\nconst line=fs.readFileSync(0,'utf8').replace(/\\r/g,'').trim();\nconst words=[];\nlet cur='';\nfor(const ch of line){\n  if(ch===' '){ if(cur){ words.push(cur); cur=''; } }\n  else cur+=ch;\n}\nif(cur) words.push(cur);\nconst out=[];\nfor(let i=words.length-1;i>=0;i--) out.push(words[i]);\nconsole.log(out.join(' '));"
+  },
+  {
+    "slug": "assign-cookies-count",
+    "code": "D",
+    "title": "أكبر عدد أطفال ترضيهم بالبسكويت",
+    "title_en": "Maximum Children Satisfied With Cookies",
+    "topic": "Greedy",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك n طفل، كل طفل عنده احتياج أدنى من حجم البسكويت عشان يبقى راضي. وعندك m بسكويتة، كل واحدة بحجم معين. كل طفل بياخد بسكويتة واحدة بس، والبسكويتة الواحدة مبتتقسمش.\n\nالمطلوب أكبر عدد أطفال ممكن ترضيهم.\n\nمثال: احتياجات الأطفال [1, 2, 3] وأحجام البسكويت [1, 1] → ترضي طفل واحد بس (اللي محتاج 1). ولو الأحجام [1, 2, 3] ترضي التلاتة.\n\nفكّر إيه أفضل ترتيب توزّع بيه عشان متضيّعش بسكويتة كبيرة على طفل مش محتاجها.",
+    "input_format": "السطر الأول فيه n و m. السطر التاني فيه n عدد صحيح: احتياجات الأطفال. السطر التالت فيه m عدد صحيح: أحجام البسكويت.",
+    "output_format": "اطبع أكبر عدد أطفال ممكن ترضيهم.",
+    "constraints": [
+      "1 ≤ n, m ≤ 200000",
+      "1 ≤ الاحتياج وحجم البسكويت ≤ 10^9",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "3 2\n1 2 3\n1 1\n",
+        "output": "1\n"
+      },
+      {
+        "input": "3 3\n1 2 3\n1 2 3\n",
+        "output": "3\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "3 2\n1 2 3\n1 1\n",
+        "is_sample": true
+      },
+      {
+        "input": "3 3\n1 2 3\n1 2 3\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 1\n5\n5\n"
+      },
+      {
+        "input": "1 1\n5\n4\n"
+      },
+      {
+        "input": "4 4\n2 2 2 2\n1 2 3 4\n"
+      },
+      {
+        "input": "5 3\n10 9 8 7 6\n6 7 8\n"
+      },
+      {
+        "input": "3 5\n1 1 1\n1 1 1 1 1\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "ترتيب الأطفال والبسكويت بيفرق جدًا في القرار."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "رتّب الاتنين تصاعديًا، وجرّب ترضي أصغر احتياج بالبسكويتة اللي تكفيه."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "مؤشرين: لو البسكويتة الحالية تكفي الطفل الحالي ارضيه وحرّك الاتنين، غير كده حرّك البسكويتة بس."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet k=0;\nconst n=d[k++], m=d[k++];\nconst kids=d.slice(k,k+n); k+=n;\nconst cookies=d.slice(k,k+m);\nkids.sort((a,b)=>a-b); cookies.sort((a,b)=>a-b);\nlet i=0, j=0;\nwhile(i<n && j<m){\n  if(cookies[j]>=kids[i]){ i++; j++; } else j++;\n}\nconsole.log(i);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet k=0;\nconst n=d[k++], m=d[k++];\nconst kids=d.slice(k,k+n); k+=n;\nconst cookies=d.slice(k,k+m);\n// تجريب كل التوزيعات الممكنة (الاختبارات صغيرة)\nlet best=0;\nconst used=new Array(m).fill(false);\nconst go=(child, count)=>{\n  if(child===n){ if(count>best) best=count; return; }\n  go(child+1, count); // الطفل ده مبياخدش حاجة\n  for(let j=0;j<m;j++){\n    if(used[j] || cookies[j]<kids[child]) continue;\n    used[j]=true;\n    go(child+1, count+1);\n    used[j]=false;\n  }\n};\ngo(0,0);\nconsole.log(best);"
+  },
+  {
+    "slug": "xor-from-one-to-n",
+    "code": "E",
+    "title": "XOR من 1 لـ n",
+    "title_en": "XOR From 1 to N",
+    "topic": "Bitmask",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك عدد صحيح موجب n، والمطلوب ناتج XOR لكل الأعداد من 1 لـ n.\n\nمثال: 1 XOR 2 XOR 3 = 0، لأن 1^2 = 3 و3^3 = 0. و1 XOR 2 XOR 3 XOR 4 = 4.\n\nممكن تعمل حلقة وتضرب XOR لكل الأعداد، وده بيمشي، بس فيه نمط بيتكرر كل 4 أعداد في ناتج XOR، فتقدر توصله في خطوة واحدة مهما كانت n كبيرة.",
+    "input_format": "سطر واحد فيه العدد n.",
+    "output_format": "اطبع ناتج XOR للأعداد من 1 لـ n.",
+    "constraints": [
+      "1 ≤ n ≤ 10^18",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "3\n",
+        "output": "0\n"
+      },
+      {
+        "input": "4\n",
+        "output": "4\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "3\n",
+        "is_sample": true
+      },
+      {
+        "input": "4\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n",
+        "is_sample": false
+      },
+      {
+        "input": "2\n",
+        "is_sample": false
+      },
+      {
+        "input": "5\n",
+        "is_sample": false
+      },
+      {
+        "input": "100\n",
+        "is_sample": false
+      },
+      {
+        "input": "1000000\n",
+        "is_sample": false
+      },
+      {
+        "input": "999999\n",
+        "is_sample": false
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "الحلقة بتمشي، بس n ممكن تكون كبيرة جدًا. شوف النمط."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "احسب الناتج لأول 8 قيم وشوف إزاي بيتكرر كل 4."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "لو n%4 = 0 الجواب n، =1 الجواب 1، =2 الجواب n+1، =3 الجواب 0."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst n=BigInt(fs.readFileSync(0,'utf8').trim());\nconst r=n%4n;\nlet ans;\nif(r===0n) ans=n;\nelse if(r===1n) ans=1n;\nelse if(r===2n) ans=n+1n;\nelse ans=0n;\nconsole.log(String(ans));",
+    "brute": "const fs=require('fs');\nconst n=BigInt(fs.readFileSync(0,'utf8').trim());\nlet x=0n;\nfor(let i=1n;i<=n;i++) x^=i;\nconsole.log(String(x));"
+  },
+  {
+    "slug": "is-power-of-two",
+    "code": "F",
+    "title": "هل العدد قوة للعدد 2",
+    "title_en": "Is It a Power of Two",
+    "topic": "Math",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك عدد صحيح غير سالب n، والمطلوب تعرف إذا كان قوة للعدد 2 ولا لأ. قوة العدد 2 هي 1 أو 2 أو 4 أو 8 أو 16 وهكذا، يعني 2^k لـ k ≥ 0.\n\nمثال: 16 قوة للعدد 2، فالجواب YES. و12 مش قوة للعدد 2، فالجواب NO. والصفر مش قوة للعدد 2.\n\nممكن تقسم على 2 بشكل متكرر وتشوف الناتج، بس فيه طريقة أسرع باستخدام البتّات: العدد اللي قوة للعدد 2 ليه بت واحد بس مضبوط.",
+    "input_format": "سطر واحد فيه العدد n.",
+    "output_format": "اطبع YES لو n قوة للعدد 2، أو NO لو مش كده.",
+    "constraints": [
+      "0 ≤ n ≤ 10^18",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "16\n",
+        "output": "YES\n"
+      },
+      {
+        "input": "12\n",
+        "output": "NO\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "16\n",
+        "is_sample": true
+      },
+      {
+        "input": "12\n",
+        "is_sample": true
+      },
+      {
+        "input": "0\n"
+      },
+      {
+        "input": "1\n"
+      },
+      {
+        "input": "2\n"
+      },
+      {
+        "input": "3\n"
+      },
+      {
+        "input": "1000000000000000000\n"
+      },
+      {
+        "input": "576460752303423488\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "القسمة المتكررة على 2 بتمشي، بس فيه اختبار أسرع بكتير."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "العدد اللي قوة للعدد 2 ليه بت واحد بس مضبوط في التمثيل الثنائي."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "الجواب YES لو n > 0 و(n & (n-1)) = 0."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst n=BigInt(fs.readFileSync(0,'utf8').trim());\nconsole.log(n>0n && (n & (n-1n))===0n ? 'YES' : 'NO');",
+    "brute": "const fs=require('fs');\nlet n=BigInt(fs.readFileSync(0,'utf8').trim());\nif(n===0n) console.log('NO');\nelse { while(n%2n===0n) n/=2n; console.log(n===1n ? 'YES' : 'NO'); }"
+  }
+]

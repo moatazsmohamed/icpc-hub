@@ -31,9 +31,10 @@
 | `SUPABASE_ANON_KEY` | المفتاح العام |
 | `SUPABASE_SERVICE_ROLE_KEY` | المفتاح السرّي (سيرفر بس) |
 | `ALLOWED_ORIGINS` | `https://icpc-hub.vercel.app` — من غير `localhost` وإلا الـ config بيرفض يقلع في الإنتاج |
-| `JUDGE_BACKEND` | `docker` (خدمة الـ judge على الـ VPS) |
-| `JUDGE_SERVICE_URL` | عنوان خدمة الـ judge اللي **Vercel** يقدر يوصله (مش `127.0.0.1`) |
-| `JUDGE_SERVICE_TOKEN` | نفس التوكن اللي في `/etc/icpc-hub/judge.env` على الـ VPS |
+| `JUDGE_BACKEND` | `judge0` (خدمة مستضافة، من غير سيرفر) أو `docker` (خدمة الـ judge على VPS) |
+| `JUDGE0_ALLOW_HIDDEN_TESTS` | `1` — إلزامي مع `JUDGE_BACKEND=judge0`، وإلا السيرفر يرفض يقلع (شوف تحت) |
+| `JUDGE_SERVICE_URL` | مع `docker` بس: عنوان خدمة الـ judge اللي **Vercel** يقدر يوصله (مش `127.0.0.1`) |
+| `JUDGE_SERVICE_TOKEN` | مع `docker` بس: نفس التوكن اللي في `/etc/icpc-hub/judge.env` على الـ VPS |
 | `JUDGE_TIMEOUT_MS` | `45000` — أقل من `maxDuration` بـ 15 ثانية هامش |
 | `JUDGE_FALLBACK_TO_PISTON` | `0` |
 | `PISTON_ALLOW_HIDDEN_TESTS` | `0` |
@@ -43,9 +44,27 @@
 
 | الاسم | الاستخدام |
 | --- | --- |
+| `JUDGE0_URL` | افتراضيًا `https://ce.judge0.com`. أي نسخة Judge0 بنفس الـ API تنفع |
+| `JUDGE0_TIMEOUT_MS` | افتراضيًا `45000` — سقف نداء واحد (الدفعة كلها جواه) |
+| `JUDGE0_MAX_CALLS` / `JUDGE0_WINDOW_MS` | ميزانية الدفعات (`600` في الساعة) — بعدها "التصحيح مش متاح" بدل ما نصحح على العمياني |
+| `JUDGE0_API_KEY` | بس لو النسخة المستضافة بتطلب `X-Auth-Token` (مش `ce.judge0.com`) |
+| `JUDGE_FALLBACK_TO_JUDGE0` | `0` افتراضيًا. `1` = docker الأول وJudge0 لو وقع |
+| --- | --- |
 | `JUDGE_SWEEP_TOKEN` | 32 حرف عشوائي على الأقل. من غيره مسار الكنس `/api/internal/judge/sweep` بيرجع 404 |
 | `JUDGE_STATUS_TOKEN` | لو حابب تقرأ حالة الـ judge من برّه |
 | `PORT` | مش مستخدم على Vercel — سيبها فاضية |
+
+### تغيير محرك التصحيح على نشر شغال
+
+الـ deployment بيفضل شايل نسخة الإعدادات اللي اتولد بيها. الترتيب الآمن:
+
+1. انشر الكود الجديد الأول وهو لسه على `JUDGE_BACKEND` القديم — السلوك ما
+   بيتغيرش خالص.
+2. بعدين غيّر `JUDGE_BACKEND=judge0` و`JUDGE0_ALLOW_HIDDEN_TESTS=1`.
+3. اعمل redeploy لنفس الـ commit، عشان النسخة الجديدة تاخد الإعدادات الجديدة.
+
+متعكسش الترتيب: كود قديم + `JUDGE_BACKEND=judge0` = الـ config بيرفض يقلع
+(الـ enum مش عارف القيمة) = الموقع كله واقع.
 
 ### الفرونت إند (مشروع Vercel التاني)
 

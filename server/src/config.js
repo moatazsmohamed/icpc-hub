@@ -49,7 +49,7 @@ const schema = z
     // لازم يطابق Site URL في إعدادات Supabase Auth.
     PUBLIC_SITE_URL: z.string().url().default('https://icpc-hub.vercel.app'),
 
-    JUDGE_BACKEND: z.enum(['auto', 'docker', 'piston', 'none']).default('auto'),
+    JUDGE_BACKEND: z.enum(['auto', 'docker', 'piston', 'judge0', 'none']).default('auto'),
     JUDGE_SERVICE_URL: z.string().url().default('http://127.0.0.1:2358'),
     JUDGE_SERVICE_TOKEN: z.string().min(16, 'توكن الـ judge service لازم 16 حرف على الأقل'),
     JUDGE_TIMEOUT_MS: z.coerce.number().int().min(1000).max(300000).default(60000),
@@ -67,6 +67,25 @@ const schema = z
     // يحوّلش كل التسليمات لخدمة عامة.
     PISTON_MAX_CALLS: z.coerce.number().int().min(1).max(10000).default(30),
     PISTON_WINDOW_MS: z.coerce.number().int().min(1000).max(24 * 60 * 60 * 1000).default(60 * 60 * 1000),
+
+    // ---- Judge0 CE (مستضاف مجاني، من غير سيرفر) --------------------------
+    // الأساسي لما مفيش VPS: ce.judge0.com بيرجّع verdict حقيقي ووقت وذاكرة.
+    // نفس قواعد Piston: مفيش استخدام إلا بتفعيل صريح، والتستات المخفية مقفولة
+    // إلا بمفتاح JUDGE0_ALLOW_HIDDEN_TESTS.
+    JUDGE_FALLBACK_TO_JUDGE0: bool(false),
+    JUDGE0_URL: z.string().url().default('https://ce.judge0.com'),
+    // مفتاح اختياري: نسخ Judge0 اللي بتطلب X-Auth-Token (RapidAPI أو نسخة
+    // مستضافة بنفسها). ce.judge0.com العام مش بيطلبه.
+    JUDGE0_API_KEY: z.string().optional().or(z.literal('')),
+    // سقف زمني لنداء واحد (الدفعة كلها بتستنى جوه النداء الواحد).
+    JUDGE0_TIMEOUT_MS: z.coerce.number().int().min(1000).max(120000).default(45000),
+    // مفتاح هروب صريح: يبعت التستات المخفية لخدمة عامة. معناه إن أسئلة
+    // المسابقة بتطلع لجهة مش تحت سيطرتنا — مش بيتفعّل إلا بقرار واعي.
+    JUDGE0_ALLOW_HIDDEN_TESTS: bool(false),
+    // ميزانية: أقصى عدد دفعات في النافذة. كل تسليم = دفعة واحدة مهما كان
+    // عدد تستاته (الدفعة الواحدة بتاخد 20 تست).
+    JUDGE0_MAX_CALLS: z.coerce.number().int().min(1).max(100000).default(600),
+    JUDGE0_WINDOW_MS: z.coerce.number().int().min(1000).max(24 * 60 * 60 * 1000).default(60 * 60 * 1000),
     // توكن قراءة تفاصيل /healthz (حالة الـ docker والطابور). الزائر بياخد {ok}.
     JUDGE_STATUS_TOKEN: z.string().min(16).optional().or(z.literal('')),
 
@@ -137,6 +156,22 @@ const schema = z
       ctx.addIssue({
         code: 'custom',
         message: 'JUDGE_FALLBACK_TO_PISTON في الإنتاج بلا فايدة: التستات المخفية مش بتعدي لـ Piston. سيبها 0.',
+      });
+    }
+    // Judge0 هو المحرك الأساسي لما مفيش VPS. من غير مفتاح التستات المخفية
+    // كل مسألة حقيقية (تستات مش عينة) هتترفض، يعني المنصة مش بتصحح حاجة.
+    // عشان كده النشر في الإنتاج لازم يقررها صريح، مش بالغلط.
+    if (cfg.NODE_ENV === 'production' && cfg.JUDGE_BACKEND === 'judge0' && !cfg.JUDGE0_ALLOW_HIDDEN_TESTS) {
+      ctx.addIssue({
+        code: 'custom',
+        message:
+          'JUDGE_BACKEND=judge0 في الإنتاج محتاج JUDGE0_ALLOW_HIDDEN_TESTS=1، وإلا كل مسألة بتستات مخفية هتترفض. القرار ده معناه إن تستات المسائل بتطلع لخدمة عامة.',
+      });
+    }
+    if (cfg.NODE_ENV === 'production' && cfg.JUDGE_FALLBACK_TO_JUDGE0 && !cfg.JUDGE0_ALLOW_HIDDEN_TESTS) {
+      ctx.addIssue({
+        code: 'custom',
+        message: 'JUDGE_FALLBACK_TO_JUDGE0 في الإنتاج بلا فايدة: التستات المخفية مش بتعدي لـ Judge0. سيبها 0.',
       });
     }
   });

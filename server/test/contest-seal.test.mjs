@@ -1,0 +1,61 @@
+/**
+ * اختبارات قفل مسائل المسابقة قبل البداية.
+ *
+ * المطلوب إثباته:
+ *   • مسابقة لسه مابدأتش = مسائلها مقفولة لأي حد غير الأدمن.
+ *   • بعد start_time بتفتح، وبعد end_time بتفضل مفتوحة.
+ *   • الأدمن بيشوف كل حاجة في أي وقت.
+ *   • المسألة اللي مش في مسابقة مقفولة بتفضل مفتوحة.
+ */
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {
+  SEALED_MESSAGE,
+  isContestSealed,
+  problemSealDecision,
+  sealedProblemIds,
+} from '../src/lib/contestSeal.js';
+
+const now = Date.parse('2026-12-10T12:00:00.000Z');
+const futureContest = { id: 'c-future', start_time: '2026-12-10T18:00:00.000Z' };
+const runningContest = { id: 'c-running', start_time: '2026-12-10T10:00:00.000Z' };
+const finishedContest = { id: 'c-done', start_time: '2026-12-09T10:00:00.000Z' };
+
+test('مسابقة في المستقبل = مقفولة', () => {
+  assert.equal(isContestSealed(futureContest, now), true);
+});
+
+test('مسابقة شغالة أو خلصت = مفتوحة', () => {
+  assert.equal(isContestSealed(runningContest, now), false);
+  assert.equal(isContestSealed(finishedContest, now), false);
+});
+
+test('مسابقة من غير start_time مش بتتقفل', () => {
+  assert.equal(isContestSealed({ id: 'x' }, now), false);
+  assert.equal(isContestSealed(null, now), false);
+});
+
+test('المسائل المربوطة بمسابقة لسه مابدأتش بس هي اللي بتتقفل', () => {
+  const ids = sealedProblemIds({
+    contests: [futureContest, runningContest],
+    contestProblems: [
+      { contest_id: 'c-future', problem_id: 'p-sealed' },
+      { contest_id: 'c-running', problem_id: 'p-open' },
+      { contest_id: 'c-future', problem_id: 'p-sealed-2' },
+    ],
+    now,
+  });
+  assert.deepEqual([...ids].sort(), ['p-sealed', 'p-sealed-2']);
+});
+
+test('الأدمن بيشوف المسألة المقفولة، الطالب لأ', () => {
+  const sealedIds = new Set(['p-sealed']);
+  assert.equal(problemSealDecision({ problemId: 'p-sealed', sealedIds, isAdminUser: true }).sealed, false);
+  assert.equal(problemSealDecision({ problemId: 'p-sealed', sealedIds }).sealed, true);
+  assert.equal(problemSealDecision({ problemId: 'p-open', sealedIds }).sealed, false);
+});
+
+test('رسالة الرفض عربية وواضحة ومش 404', () => {
+  assert.match(SEALED_MESSAGE, /مقفولة/);
+  assert.match(SEALED_MESSAGE, /المسابقة/);
+});

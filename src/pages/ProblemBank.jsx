@@ -4,7 +4,7 @@ import AppShell from '../components/AppShell';
 import ProblemCard from '../components/ProblemCard';
 import Stat from '../components/Stat';
 import { difficultyAr } from '../data/mock';
-import { listProblems, mySubmissions, leaderboard } from '../lib/endpoints.js';
+import { listProblems, mySubmissions, publicLeaderboard } from '../lib/endpoints.js';
 import { problemListFromApi, problemListFromMock } from '../lib/adapters.js';
 import { useResource } from '../lib/hooks.js';
 import {
@@ -37,10 +37,12 @@ async function listAllProblems() {
 
 /** بنك المسائل: كل حاجة من /api/problems — ونسبة الحل محسوبة من التسليمات الفعلية. */
 async function loadBank() {
+  // الزائر مش مسجّل: مش بنبعت نداءات محتاجة توكن (401) من غير داعي.
+  const signedIn = Boolean(getSession()?.user);
   const [list, mine, board] = await Promise.all([
     listAllProblems(),
-    mySubmissions(100).catch(() => ({ items: [] })),
-    leaderboard().catch(() => null),
+    signedIn ? mySubmissions(100).catch(() => ({ items: [] })) : Promise.resolve({ items: [] }),
+    publicLeaderboard().catch(() => null),
   ]);
   return problemListFromApi({ list, mine, board });
 }

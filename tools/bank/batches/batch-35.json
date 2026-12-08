@@ -1,0 +1,412 @@
+[
+  {
+    "slug": "rotate-array-right",
+    "code": "A",
+    "title": "تدوير المصفوفة لليمين",
+    "title_en": "Rotate Array Right",
+    "topic": "Data Structures",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح، وعدد k. المطلوب تدوير المصفوفة لليمين k خطوة: كل عنصر بيتحرك k مكان لليمين، واللي بيخرج من آخر المصفوفة بيرجع أولها.\n\nمثال: [1, 2, 3, 4, 5] وk = 2 → [4, 5, 1, 2, 3]. ولو k = 7 مع نفس المصفوفة النتيجة زي k = 2 لأن 7 % 5 = 2.\n\nخد بالك: k ممكن تكون أكبر من n، فخد باقي القسمة الأول.",
+    "input_format": "السطر الأول فيه n وk. السطر التاني فيه n عدد صحيح.",
+    "output_format": "اطبع المصفوفة بعد التدوير، بين الأرقام مسافة.",
+    "constraints": [
+      "1 ≤ n ≤ 200000",
+      "0 ≤ k ≤ 10^9",
+      "-10^9 ≤ القيم ≤ 10^9",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "5 2\n1 2 3 4 5\n",
+        "output": "4 5 1 2 3\n"
+      },
+      {
+        "input": "3 0\n7 8 9\n",
+        "output": "7 8 9\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "5 2\n1 2 3 4 5\n",
+        "is_sample": true
+      },
+      {
+        "input": "3 0\n7 8 9\n",
+        "is_sample": true
+      },
+      {
+        "input": "5 7\n1 2 3 4 5\n"
+      },
+      {
+        "input": "1 100\n-5\n"
+      },
+      {
+        "input": "4 4\n1 2 3 4\n"
+      },
+      {
+        "input": "2 1\n10 20\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "التدوير n خطوة بيرجّع المصفوفة زي ما هي."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "خد k % n الأول، بعدها آخر k عنصر بيبقوا أول المصفوفة."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "المصفوفة الجديدة = آخر k عنصر + أول n-k عنصر."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1]%n;\nconst a=d.slice(2,2+n);\nconst out=k===0?a.slice():a.slice(n-k).concat(a.slice(0,n-k));\nconsole.log(out.join(' '));",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nlet k=d[1];\nconst a=d.slice(2,2+n);\nfor(let t=0;t<k;t++){\n  const last=a[n-1];\n  for(let i=n-1;i>0;i--) a[i]=a[i-1];\n  a[0]=last;\n}\nconsole.log(a.join(' '));"
+  },
+  {
+    "slug": "is-armstrong-number",
+    "code": "B",
+    "title": "هل العدد أرمسترونج؟",
+    "title_en": "Armstrong Number",
+    "topic": "Math",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nالعدد أرمسترونج هو عدد بيساوي مجموع أرقامه، كل رقم مرفوع لأس عدد الأرقام. عندك عدد صحيح موجب n، والمطلوب تقول هل هو أرمسترونج ولا لأ.\n\nمثال: 153 فيه 3 أرقام، و1³ + 5³ + 3³ = 1 + 125 + 27 = 153، فالجواب YES. و9474 فيه 4 أرقام و9⁴ + 4⁴ + 7⁴ + 4⁴ = 9474، فالجواب YES. و100 مجموع أرقامه مكعبة = 1، فالجواب NO.\n\nاطبع YES أو NO بحروف كبيرة.",
+    "input_format": "سطر واحد فيه العدد n.",
+    "output_format": "اطبع YES لو العدد أرمسترونج، وNO لو مش كذلك.",
+    "constraints": [
+      "1 ≤ n ≤ 10^18",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "153\n",
+        "output": "YES\n"
+      },
+      {
+        "input": "100\n",
+        "output": "NO\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "153\n",
+        "is_sample": true
+      },
+      {
+        "input": "100\n",
+        "is_sample": true
+      },
+      {
+        "input": "9474\n"
+      },
+      {
+        "input": "9\n"
+      },
+      {
+        "input": "1634\n"
+      },
+      {
+        "input": "123\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "عدد الأرقام هو الأس اللي هترفعه."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "حوّل العدد لنص عشان تعرف عدد الأرقام وتاخد كل رقم."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "sum = مجموع (رقم ^ عدد الأرقام)، وبعدها قارن sum بالعدد الأصلي (استخدم BigInt)."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconst n=BigInt(s);\nconst len=BigInt(s.length);\nlet sum=0n;\nfor(const ch of s) sum += BigInt(ch)**len;\nconsole.log(sum===n?'YES':'NO');",
+    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconst n=Number(s);\nconst len=s.length;\nlet sum=0;\nfor(let i=0;i<len;i++) sum += Math.pow(Number(s[i]), len);\nconsole.log(sum===n?'YES':'NO');"
+  },
+  {
+    "slug": "subarray-product-less-than-k",
+    "code": "C",
+    "title": "أجزاء حاصل ضربها أقل من k",
+    "title_en": "Subarrays With Product Less Than K",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح موجب، وعدد k. المطلوب عدد الأجزاء المتصلة اللي حاصل ضرب عناصرها أقل من k.\n\nمثال: [10, 5, 2, 6] وk = 100: الأجزاء المناسبة [10] و[5] و[2] و[6] و[10,5] و[5,2] و[5,2,6] و[2,6] → 8. و[1, 2, 3] وk = 0 → 0 لأن كل حاصل ضرب موجب.\n\nكل القيم موجبة، فلو جزء صغير حاصل ضربه أقل من k، أي جزء جواه كمان أقل. استخدم نافذة متحركة.",
+    "input_format": "السطر الأول فيه n وk. السطر التاني فيه n عدد صحيح موجب.",
+    "output_format": "اطبع عدد الأجزاء اللي حاصل ضربها أقل من k.",
+    "constraints": [
+      "1 ≤ n ≤ 200000",
+      "0 ≤ k ≤ 10^18",
+      "1 ≤ القيم ≤ 10^9",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "4 100\n10 5 2 6\n",
+        "output": "8\n"
+      },
+      {
+        "input": "3 0\n1 2 3\n",
+        "output": "0\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "4 100\n10 5 2 6\n",
+        "is_sample": true
+      },
+      {
+        "input": "3 0\n1 2 3\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 5\n3\n"
+      },
+      {
+        "input": "3 7\n1 1 1\n"
+      },
+      {
+        "input": "2 10\n2 5\n"
+      },
+      {
+        "input": "5 30\n1 2 3 4 5\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "تجريب كل الأجزاء O(n²)."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "نافذة بحاصل ضربها، لما يوصل k قلّص من الشمال."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "لكل نهاية: اضرب، وقلّص البداية لحد ما الحاصل < k، وزوّد العدّاد بـ (النهاية - البداية + 1)."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst k=BigInt(d[1]);\nconst a=d.slice(2,2+n);\nlet left=0, count=0, prod=1n;\nfor(let right=0;right<n;right++){\n  prod*=BigInt(a[right]);\n  while(prod>=k && left<=right){ prod/=BigInt(a[left]); left++; }\n  if(prod<k) count += right-left+1;\n}\nconsole.log(count);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst k=d[1];\nconst a=d.slice(2,2+n);\nlet count=0;\nfor(let i=0;i<n;i++){ let p=1; for(let j=i;j<n;j++){ p*=a[j]; if(p<k) count++; else break; } }\nconsole.log(count);"
+  },
+  {
+    "slug": "max-sum-circular-subarray",
+    "code": "D",
+    "title": "أكبر مجموع جزء دائري",
+    "title_en": "Maximum Circular Subarray Sum",
+    "topic": "DP",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح. المطلوب أكبر مجموع لجزء متصل، مع السماح بالالتفاف: يعني تقدر تاخد عناصر من آخر المصفوفة وتكمل من أولها.\n\nمثال: [5, -3, 5] أكبر جزء هو 5 + (-3) + 5 = 7 (الكل). و[1, -2, 3, -2] أكبر جزء 3. و[-3, -3] أكبر جزء -3.\n\nفيه حالتين: الجزء مش بيلف (كادين عادي)، أو بيلف (يبقى المجموع الكلي ناقص أصغر جزء في النص). خد أكبر الحالتين.",
+    "input_format": "السطر الأول فيه n. السطر التاني فيه n عدد صحيح.",
+    "output_format": "اطبع أكبر مجموع جزء دائري غير فارغ.",
+    "constraints": [
+      "1 ≤ n ≤ 200000",
+      "-10^4 ≤ القيم ≤ 10^4",
+      "الجزء لازم يكون غير فارغ",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "3\n5 -3 5\n",
+        "output": "10\n"
+      },
+      {
+        "input": "2\n-3 -3\n",
+        "output": "-3\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "3\n5 -3 5\n",
+        "is_sample": true
+      },
+      {
+        "input": "2\n-3 -3\n",
+        "is_sample": true
+      },
+      {
+        "input": "4\n1 -2 3 -2\n"
+      },
+      {
+        "input": "1\n7\n"
+      },
+      {
+        "input": "5\n-1 4 -2 3 -1\n"
+      },
+      {
+        "input": "4\n2 -1 2 -1\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "الالتفاف معناه إنك بتاخد الطرفين وتسيب جزء في النص."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "احسب أكبر مجموع جزء عادي، وأصغر مجموع جزء عادي، والمجموع الكلي."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "الجواب = max(أكبر جزء عادي، المجموع الكلي - أصغر جزء)، بشرط لو كل القيم سالبة يبقى أكبر جزء عادي."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nlet total=0;\nfor(const x of a) total+=x;\nlet best=a[0], cur=a[0], worst=a[0], curMin=a[0];\nfor(let i=1;i<n;i++){\n  cur=Math.max(a[i],cur+a[i]);\n  if(cur>best) best=cur;\n  curMin=Math.min(a[i],curMin+a[i]);\n  if(curMin<worst) worst=curMin;\n}\nconst wrap=total-worst;\nconsole.log(best<0?best:Math.max(best, wrap));",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nlet best=-Infinity;\nfor(let i=0;i<n;i++){\n  let s=0;\n  for(let len=1;len<=n;len++){\n    s+=a[(i+len-1)%n];\n    if(s>best) best=s;\n  }\n}\nconsole.log(best);"
+  },
+  {
+    "slug": "rod-cutting-dp",
+    "code": "E",
+    "title": "أكبر ربح من تقطيع قضيب",
+    "title_en": "Rod Cutting",
+    "topic": "DP",
+    "difficulty": "Hard",
+    "statement_ar": "## المسألة\n\nعندك قضيب طوله n، وسعر كل طول من 1 لـ n. المطلوب أكبر ربح ممكن لو قطعت القضيب لأجزاء بأطوال صحيحة وبعت كل جزء بسعره.\n\nمثال: n = 4 والأسعار [1, 5, 8, 9]: أفضل تقسيم 2 + 2 بربح 5 + 5 = 10، وأحسن من 4 كقطعة واحدة بـ9.\n\nالاختيار الجشع مش دايمًا صح، فمحتاج تجرّب كل أول قطعة ممكنة وتاخد أفضل مجموع.",
+    "input_format": "السطر الأول فيه n. السطر التاني فيه n عدد صحيح (سعر الطول 1 ثم 2 وهكذا).",
+    "output_format": "اطبع أكبر ربح.",
+    "constraints": [
+      "1 ≤ n ≤ 2000",
+      "1 ≤ السعر ≤ 10^6",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 400,
+    "samples": [
+      {
+        "input": "4\n1 5 8 9\n",
+        "output": "10\n"
+      },
+      {
+        "input": "1\n3\n",
+        "output": "3\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "4\n1 5 8 9\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n3\n",
+        "is_sample": true
+      },
+      {
+        "input": "2\n2 3\n"
+      },
+      {
+        "input": "5\n2 5 7 8 10\n"
+      },
+      {
+        "input": "3\n1 1 1\n"
+      },
+      {
+        "input": "6\n1 5 8 9 10 17\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "أول قطعة ممكن تكون أي طول من 1 لـ n."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "dp[len] = أكبر ربح لقضيب طوله len."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "dp[len] = max(dp[len-i] + price[i-1]) لكل i من 1 لـ len، والأساس dp[0] = 0."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst price=d.slice(1,1+n);\nconst dp=new Array(n+1).fill(0);\nfor(let len=1;len<=n;len++){\n  let best=0;\n  for(let cut=1;cut<=len;cut++) best=Math.max(best, price[cut-1]+dp[len-cut]);\n  dp[len]=best;\n}\nconsole.log(dp[n]);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst price=d.slice(1,1+n);\nfunction go(len){\n  if(len===0) return 0;\n  let best=-Infinity;\n  for(let cut=1;cut<=len;cut++) best=Math.max(best, price[cut-1]+go(len-cut));\n  return best;\n}\nconsole.log(go(n));"
+  },
+  {
+    "slug": "count-palindromic-substrings",
+    "code": "F",
+    "title": "عدد الأجزاء المتناظرة",
+    "title_en": "Palindromic Substrings",
+    "topic": "Strings",
+    "difficulty": "Hard",
+    "statement_ar": "## المسألة\n\nعندك نص مكوّن من حروف إنجليزية صغيرة. المطلوب عدد الأجزاء المتصلة اللي بتتقرأ زي ما هي من الاتجاهين (متناظرة). الأجزاء بتتحسب بمواضعها، فلو نفس النص ظهر مرتين بيتحسب مرتين.\n\nمثال: \"aaa\" الأجزاء المتناظرة: a, a, a, aa, aa, aaa → 6. و\"abc\" → 3 (كل حرف لوحده).\n\nكل جزء متناظر ليه مركز: حرف واحد (طول فردي) أو بين حرفين (طول زوجي). فتقدر تجرّب كل مركز وتوسّع.",
+    "input_format": "سطر واحد فيه النص.",
+    "output_format": "اطبع عدد الأجزاء المتناظرة.",
+    "constraints": [
+      "1 ≤ طول النص ≤ 5000",
+      "حروف إنجليزية صغيرة",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 400,
+    "samples": [
+      {
+        "input": "aaa\n",
+        "output": "6\n"
+      },
+      {
+        "input": "abc\n",
+        "output": "3\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "aaa\n",
+        "is_sample": true
+      },
+      {
+        "input": "abc\n",
+        "is_sample": true
+      },
+      {
+        "input": "a\n"
+      },
+      {
+        "input": "abba\n"
+      },
+      {
+        "input": "racecar\n"
+      },
+      {
+        "input": "abacaba\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "كل حرف لوحده جزء متناظر."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "وسّع من كل مركز طالما الحرفين على الطرفين متساويين."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "لكل i جرّب مركز فردي (i, i) وزوجي (i, i+1)، ووسّع، وزوّد العدّاد بكل توسيعة ناجحة."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nlet count=0;\nfunction expand(l,r){\n  while(l>=0 && r<s.length && s[l]===s[r]){ count++; l--; r++; }\n}\nfor(let i=0;i<s.length;i++){ expand(i,i); expand(i,i+1); }\nconsole.log(count);",
+    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nlet count=0;\nfor(let i=0;i<s.length;i++){\n  for(let j=i;j<s.length;j++){\n    let ok=true;\n    for(let a=i,b=j;a<b;a++,b--) if(s[a]!==s[b]){ ok=false; break; }\n    if(ok) count++;\n  }\n}\nconsole.log(count);"
+  }
+]

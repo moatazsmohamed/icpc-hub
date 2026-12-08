@@ -72,6 +72,25 @@ export const reviewSchema = z.object({
   rating: z.coerce.number().int().min(1).max(5),
 });
 
+/** منشور في نقاش مسألة: سؤال (من غير parent_id) أو رد (بـ parent_id). */
+export const postSchema = z.strictObject({
+  problem_id: z.string().uuid(),
+  parent_id: z.string().uuid().optional(),
+  body: z.string().trim().min(2, 'النص قصير جدًا').max(4000, 'النص أطول من 4000 حرف'),
+});
+
+/** إعلان في لوحة المجتمع — للمدرب والأدمن بس. */
+export const announcementSchema = z.strictObject({
+  title: z.string().trim().min(3, 'العنوان قصير جدًا').max(140),
+  body: z.string().trim().min(2, 'النص قصير جدًا').max(4000, 'النص أطول من 4000 حرف'),
+});
+
+/** تعديل منشور: النص دايمًا، والعنوان للإعلانات بس. */
+export const postPatchSchema = z.strictObject({
+  body: z.string().trim().min(2, 'النص قصير جدًا').max(4000, 'النص أطول من 4000 حرف'),
+  title: z.string().trim().min(3, 'العنوان قصير جدًا').max(140).optional(),
+});
+
 export const joinTeamSchema = z.object({
   invite_code: z.string().trim().min(4).max(64),
 });

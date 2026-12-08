@@ -17,6 +17,7 @@ import { contestsRouter } from './routes/contests.js';
 import { contestFeedRouter } from './routes/contestFeed.js';
 import { teamsRouter } from './routes/teams.js';
 import { reviewsRouter } from './routes/reviews.js';
+import { communityRouter } from './routes/community.js';
 import { featuresRouter } from './routes/features.js';
 import { statsRouter } from './routes/stats.js';
 import { leaderboardRouter } from './routes/leaderboard.js';
@@ -148,6 +149,7 @@ export function createApp() {
   app.use('/api/contests', contestsRouter);
   app.use('/api/teams', teamsRouter);
   app.use('/api/reviews', reviewsRouter);
+  app.use('/api/community', communityRouter);
   app.use('/api/leaderboard', leaderboardRouter);
   // لوحة الإدارة: كل مساراتها أدمن بس (الحماية جوه الراوتر نفسه).
   app.use('/api/admin', adminRouter);

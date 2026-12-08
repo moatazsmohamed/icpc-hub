@@ -223,3 +223,12 @@ const sweepTimer = setInterval(() => {
   loginEmailThrottle.sweep();
 }, 10 * 60 * 1000);
 sweepTimer.unref?.();
+
+/** حد النقاش: 20 منشور في 10 دقايق لكل مستخدم — كفاية للأسئلة، ومانع للسبام. */
+export const postLimiter = rateLimit({
+  ...shared,
+  windowMs: 10 * 60 * 1000,
+  limit: 20,
+  keyGenerator: (req) => (req.user ? `post:${req.user.id}` : `post-ip:${clientIp(req)}`),
+  handler: handlerFactory('community-posts'),
+});

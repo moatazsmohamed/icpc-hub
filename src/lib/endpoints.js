@@ -159,3 +159,24 @@ export const adminSetContestProblems = (id, problemIds) =>
 /* ============ قدرات السيرفر ============ */
 
 export const features = () => api.get('/api/features', { auth: false });
+
+/* ============ المجتمع ============ */
+
+export const communityAnnouncements = ({ limit = 20, offset = 0 } = {}) =>
+  api.get(`/api/community/announcements?limit=${limit}&offset=${offset}`);
+
+export const postAnnouncement = ({ title, body }) =>
+  api.post('/api/community/announcements', { title, body });
+
+export const problemPosts = (problemId, { limit = 20, offset = 0 } = {}) =>
+  api.get(`/api/community/problems/${encodeURIComponent(problemId)}/posts?limit=${limit}&offset=${offset}`);
+
+export const createPost = ({ problemId, parentId, body }) => {
+  const payload = { problem_id: problemId, body };
+  if (parentId) payload.parent_id = parentId;
+  return api.post('/api/community/posts', payload);
+};
+
+export const updatePost = (id, patch) => api.patch(`/api/community/posts/${encodeURIComponent(id)}`, patch);
+
+export const deletePost = (id) => api.del(`/api/community/posts/${encodeURIComponent(id)}`);

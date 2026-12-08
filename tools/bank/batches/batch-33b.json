@@ -1,0 +1,139 @@
+[
+  {
+    "slug": "sum-of-squares-of-digits",
+    "code": "A",
+    "title": "مجموع مربعات الأرقام",
+    "title_en": "Sum of Squares of Digits",
+    "topic": "Math",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك عدد صحيح n. المطلوب مجموع مربعات أرقامه، يعني كل رقم في العدد بتربّعه وبعدين بتجمع المربعات.\n\nمثال: 123 → 1² + 2² + 3² = 1 + 4 + 9 = 14. و4 → 16. و1000 → 1 + 0 + 0 + 0 = 1. و0 → 0.\n\nالعدد ممكن يكون كبير جدًا (لحد 10^18)، فخد بالك إنه ممكن ميدخلش في الأرقام العادية بسهولة، وتعامله كنص أو رقم رقم.",
+    "input_format": "سطر واحد فيه العدد n.",
+    "output_format": "اطبع مجموع مربعات أرقام n.",
+    "constraints": [
+      "0 ≤ n ≤ 10^18",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "123\n",
+        "output": "14\n"
+      },
+      {
+        "input": "4\n",
+        "output": "16\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "123\n",
+        "is_sample": true
+      },
+      {
+        "input": "4\n",
+        "is_sample": true
+      },
+      {
+        "input": "0\n"
+      },
+      {
+        "input": "1000\n"
+      },
+      {
+        "input": "999999999999999999\n"
+      },
+      {
+        "input": "10\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "كل رقم لوحده، وربّع، واجمع."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "خد باقي القسمة على 10 يجيب آخر رقم، والقسمة على 10 تشيله."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "while n > 0: digit = n % 10، sum += digit*digit، n = n / 10 (بقسمة صحيحة)."
+      }
+    ],
+    "solution": "const s=require('fs').readFileSync(0,'utf8').trim();\nlet sum=0n;\nfor(const ch of s) sum += BigInt(ch)*BigInt(ch);\nconsole.log(String(sum));",
+    "brute": "const s=require('fs').readFileSync(0,'utf8').trim();\nlet sum=0;\nfor(const ch of s) sum += Number(ch)**2;\nconsole.log(sum);"
+  },
+  {
+    "slug": "dijkstra-shortest-path",
+    "code": "F",
+    "title": "أقصر مسافة من نقطة لكل النقط",
+    "title_en": "Shortest Paths From a Source",
+    "topic": "Graphs",
+    "difficulty": "Hard",
+    "statement_ar": "## المسألة\n\nعندك رسم بياني غير موجّه فيه n عقدة (مرقّمة من 1 لـ n) وm حرف، كل حرف ليه وزن موجب. وعندك عقدة بداية s. المطلوب أقصر مسافة من s لكل عقدة.\n\nمثال: 4 عقد، الحروف 1-2 بوزن 1 و2-3 بوزن 2 و1-3 بوزن 5 و3-4 بوزن 1، والبداية 1 → المسافات 0 و1 و3 و4. لاحظ إن 1→3 مش مباشرة بـ5، الأقصر 1→2→3 = 3.\n\nلو عقدة مش موصولة بـs اطبع -1 مكان مسافتها.",
+    "input_format": "السطر الأول فيه n وm وs. بعدهم m سطر، كل سطر فيه u وv وw (حرف بين u وv بوزن w).",
+    "output_format": "اطبع n عدد مفصولة بمسافة: مسافة العقدة 1 ثم 2 وهكذا، و-1 للعقدة اللي مش موصولة.",
+    "constraints": [
+      "1 ≤ n ≤ 2000",
+      "0 ≤ m ≤ 20000",
+      "1 ≤ w ≤ 10^9",
+      "الرسم غير موجّه وأوزانه موجبة",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 400,
+    "samples": [
+      {
+        "input": "4 4 1\n1 2 1\n2 3 2\n1 3 5\n3 4 1\n",
+        "output": "0 1 3 4\n"
+      },
+      {
+        "input": "2 0 1\n",
+        "output": "0 -1\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "4 4 1\n1 2 1\n2 3 2\n1 3 5\n3 4 1\n",
+        "is_sample": true
+      },
+      {
+        "input": "2 0 1\n",
+        "is_sample": true
+      },
+      {
+        "input": "3 2 1\n1 2 4\n2 3 6\n"
+      },
+      {
+        "input": "1 0 1\n"
+      },
+      {
+        "input": "5 4 1\n1 2 1\n2 3 1\n3 4 1\n4 5 1\n"
+      },
+      {
+        "input": "4 3 1\n1 2 10\n2 3 1\n1 3 5\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "خلي مسافة البداية 0 والباقي ما لا نهاية، وحدّث الأقصر تدريجيًا."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "اختار كل مرة العقدة غير المُنهية اللي مسافتها أصغر."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "خوارزمية ديكسترا: اختار الأصغر، علّمها خلصت، وحدّث جيرانها لو المسافة الجديدة أقصر."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet k=0;\nconst n=d[k++], m=d[k++], s=d[k++];\nconst adj=Array.from({length:n+1},()=>[]);\nfor(let i=0;i<m;i++){ const u=d[k++], v=d[k++], w=d[k++]; adj[u].push([v,w]); adj[v].push([u,w]); }\nconst INF=Infinity;\nconst dist=new Array(n+1).fill(INF);\nconst done=new Array(n+1).fill(false);\ndist[s]=0;\nfor(let it=0;it<n;it++){\n  let u=-1, best=INF;\n  for(let i=1;i<=n;i++) if(!done[i]&&dist[i]<best){ best=dist[i]; u=i; }\n  if(u===-1) break;\n  done[u]=true;\n  for(const [v,w] of adj[u]) if(dist[u]+w<dist[v]) dist[v]=dist[u]+w;\n}\nconst out=[];\nfor(let i=1;i<=n;i++) out.push(dist[i]===INF?-1:dist[i]);\nconsole.log(out.join(' '));",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet k=0;\nconst n=d[k++], m=d[k++], s=d[k++];\nconst edges=[];\nfor(let i=0;i<m;i++){ const u=d[k++], v=d[k++], w=d[k++]; edges.push([u,v,w]); }\nconst INF=Number.MAX_SAFE_INTEGER;\nconst dist=new Array(n+1).fill(INF);\ndist[s]=0;\nfor(let it=0;it<n-1;it++) for(const [u,v,w] of edges){ if(dist[u]<INF&&dist[u]+w<dist[v]) dist[v]=dist[u]+w; if(dist[v]<INF&&dist[v]+w<dist[u]) dist[u]=dist[v]+w; }\nconst out=[];\nfor(let i=1;i<=n;i++) out.push(dist[i]===INF?-1:dist[i]);\nconsole.log(out.join(' '));"
+  }
+]

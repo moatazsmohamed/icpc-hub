@@ -29,6 +29,8 @@ export default {
   'آخر نشاط': 'Last activity',
   'الحالة': 'Status',
   'آخر 7 أيام': 'Last 7 days',
+  'لوحة المدرب بتبان بعد تسجيل الدخول — سجّل دخول بحساب المدرب وهتشوف تقدم كل عضو على حدة.':
+    'The coach dashboard opens after you sign in — sign in with your coach account to see each member\'s progress.',
   'تنبيهات المدرب': 'Coach alerts',
   'مولّدة من بيانات التدريب نفسها': 'Generated from the training data itself',
   'مفيش تنبيهات دلوقتي — الفريق ماشي كويس.': 'No alerts right now — the team is doing well.',

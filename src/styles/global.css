@@ -3220,3 +3220,8 @@ button {
   color: var(--muted);
   font-size: 14px;
 }
+
+/* السهم بيشاور على اتجاه القراءة: في RTL شمال، وفي LTR بيتقلب يمين */
+[dir='ltr'] .icon-arrow {
+  transform: scaleX(-1);
+}

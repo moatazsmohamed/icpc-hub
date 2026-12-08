@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import AppShell from '../components/AppShell';
 import Stat from '../components/Stat';
 import Sparkline from '../components/Sparkline';
@@ -7,6 +8,7 @@ import { myTeam } from '../lib/endpoints.js';
 import { useResource } from '../lib/hooks.js';
 import { IconAlert, IconUsers, IconCheck, IconClock, IconTarget } from '../components/Icons';
 import { useT } from '../i18n/index.js';
+import { getSession } from '../lib/session.js';
 import '../styles/coach-analytics.css';
 
 const statusBadge = {
@@ -37,6 +39,24 @@ export default function CoachDashboard() {
   const t = useT();
   const { data, loading, error } = useResource(loadTeam);
   const [memberId, setMemberId] = useState(null);
+  const signedIn = Boolean(getSession()?.user);
+
+  // زائر مش مسجل: مفيش بيانات نجيبها، ورسالة الخطأ "محتاج تسجيل دخول" كانت
+  // بتتقري كعطل. بنقوله المطلوب منه بدل كده.
+  if (!signedIn) {
+    return (
+      <AppShell title={t('لوحة المدرب')} crumb="لوحة المدرب">
+        <div className="card empty">
+          <p style={{ margin: '0 0 12px', lineHeight: 1.8 }}>
+            {t('لوحة المدرب بتبان بعد تسجيل الدخول — سجّل دخول بحساب المدرب وهتشوف تقدم كل عضو على حدة.')}
+          </p>
+          <Link to="/login" className="btn btn--primary btn--sm">
+            {t('سجّل الدخول')}
+          </Link>
+        </div>
+      </AppShell>
+    );
+  }
 
   if (!data || data.empty) {
     return (

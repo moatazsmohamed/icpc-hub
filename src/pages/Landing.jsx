@@ -152,7 +152,7 @@ export default function Landing() {
               <div className="lp-cta" style={{ marginTop: 22 }}>
                 <Link to="/login?mode=register&role=student" className="btn btn--primary">
                   {t('سجل كطالب')}
-                  <IconArrow width={16} height={16} />
+                  <IconArrow width={16} height={16} className="icon-arrow" />
                 </Link>
                 <Link to="/login?mode=register&role=coach" className="btn btn--secondary">
                   {t('سجل كمدرب')}

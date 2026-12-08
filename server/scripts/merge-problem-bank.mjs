@@ -22,6 +22,7 @@
 
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import path from 'node:path';
+import { timeLimitMsFor } from '../../tools/bank/timelimit.mjs';
 import {
   problemBankFileSchema,
   HINT_TITLES,
@@ -115,7 +116,7 @@ const merged = problems.map((problem, index) => {
     points: problem.points ?? 100,
     source: problem.source,
     tags: problem.tags?.length ? problem.tags : [problem.topic],
-    time_limit_ms: problem.time_limit_ms ?? 2000,
+    time_limit_ms: timeLimitMsFor(problem),
     memory_limit_mb: problem.memory_limit_mb ?? 256,
     is_published: problem.is_published ?? true,
     tests: problemTests,

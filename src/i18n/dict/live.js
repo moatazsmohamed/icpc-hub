@@ -37,4 +37,9 @@ export default {
   'لسه مفيش': 'none yet',
   'الأرقام دي محسوبة في السيرفر من التسليمات الفعلية، والواجهة بتحدّث نفسها كل 10 ثواني.':
     'These numbers are calculated on the server from actual submissions, and the page refreshes every 10 seconds.',
+  'مش قادر أحمّل المسابقة دلوقتي. جرّب تاني بعد لحظة.': 'Could not load the contest right now. Try again in a moment.',
+  'جرّب تاني': 'Try again',
+  'الترتيب بيظهر أول ما المسابقة تبدأ.': 'The standings appear as soon as the contest starts.',
+  'مفيش محاكاة منشورة دلوقتي.': 'No contest is published right now.',
+  'المسابقة خلصت': 'Contest finished',
 };

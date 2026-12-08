@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import AppShell from '../components/AppShell';
 import { listContests, getContest, getScoreboard, getContestFeed, myTeam } from '../lib/endpoints.js';
-import { contestFromApi, contestFromMock, minutesToClock } from '../lib/adapters.js';
+import { contestFromApi, minutesToClock } from '../lib/adapters.js';
 import { useResource } from '../lib/hooks.js';
 import { IconClock, IconUsers, IconTrophy, IconBolt } from '../components/Icons';
 import { useT } from '../i18n/index.js';
@@ -24,20 +24,27 @@ async function loadContest() {
   );
   const chosen = active ?? items[0];
 
+  // المسابقة نفسها لازم تتحمّل، لكن اللوحة والـ feed مش لازم: مسابقة لسه
+  // مابدأتش بترجّع 403 عليهم، وكانت بتوقّع الصفحة كلها على بيانات تجريبية.
   const [detail, board, feed, team] = await Promise.all([
     getContest(chosen.slug),
-    getScoreboard(chosen.slug),
-    getContestFeed(chosen.slug),
+    getScoreboard(chosen.slug).catch(() => null),
+    getContestFeed(chosen.slug).catch(() => null),
     myTeam().catch(() => null),
   ]);
 
-  return contestFromApi({ detail, board, feed, myTeamId: team?.team?.id ?? null });
+  const meta = detail?.contest ?? chosen;
+  return contestFromApi({
+    detail: { ...(detail ?? {}), contest: meta, problems: detail?.problems ?? [] },
+    board,
+    feed,
+    myTeamId: team?.team?.id ?? null,
+  });
 }
 
 export default function LiveContest() {
   const t = useT();
-  const { data: contest, source, loading, error } = useResource(loadContest, {
-    fallback: contestFromMock,
+  const { data: contest, source, loading, error, reload } = useResource(loadContest, {
     pollMs: 10000,
   });
 
@@ -51,11 +58,20 @@ export default function LiveContest() {
     return (
       <AppShell title={t('المحاكاة الحية')} crumb="المحاكاة الحية">
         <div className="card empty">
-          {loading
-            ? t('جاري تحميل المحاكاة…')
-            : error
-              ? t('مفيش محاكاة متاحة: {msg}', { msg: t(error.message) })
-              : t('مفيش محاكاة منشورة دلوقتي. اعمل واحدة من لوحة المدرب أو شغّل seed المحاكاة.')}
+          {loading ? (
+            t('جاري تحميل المحاكاة…')
+          ) : error ? (
+            <>
+              <p style={{ margin: '0 0 12px', lineHeight: 1.8 }}>
+                {t('مش قادر أحمّل المسابقة دلوقتي. جرّب تاني بعد لحظة.')}
+              </p>
+              <button className="btn btn--primary btn--sm" type="button" onClick={() => reload()}>
+                {t('جرّب تاني')}
+              </button>
+            </>
+          ) : (
+            t('مفيش محاكاة منشورة دلوقتي.')
+          )}
         </div>
       </AppShell>
     );
@@ -87,7 +103,9 @@ export default function LiveContest() {
               {notStarted ? t('لسه مابدأتش') : finished ? t('خلصت') : t('جارية الآن')}
             </span>
             <span className="badge badge--muted">{t('{n} مسائل', { n: contest.problems.length })}</span>
-            <span className="badge badge--muted">{t('{n} فرق', { n: contest.teams })}</span>
+            {contest.teams > 0 && (
+              <span className="badge badge--muted">{t('{n} فرق', { n: contest.teams })}</span>
+            )}
           </div>
           <h1 className="page-title" style={{ marginTop: 10 }}>
             {t(contest.name)}
@@ -106,7 +124,9 @@ export default function LiveContest() {
         </div>
 
         <div className="timer">
-          <span className="timer__label">{notStarted ? t('البداية بعد') : t('الوقت المتبقي')}</span>
+          <span className="timer__label">
+            {notStarted ? t('البداية بعد') : finished ? t('المسابقة خلصت') : t('الوقت المتبقي')}
+          </span>
           <span className="timer__value">
             {pad(h)}:{pad(m)}:{pad(s)}
           </span>
@@ -145,7 +165,9 @@ export default function LiveContest() {
               {contest.rows.length === 0 && (
                 <tr>
                   <td colSpan={contest.problems.length + 4} style={{ color: 'var(--muted)', textAlign: 'center' }}>
-                    {t('مفيش فرق مسجّلة في المحاكاة دي لسه — أول تسليم هيظهر هنا.')}
+                    {notStarted
+                      ? t('الترتيب بيظهر أول ما المسابقة تبدأ.')
+                      : t('مفيش فرق مسجّلة في المحاكاة دي لسه — أول تسليم هيظهر هنا.')}
                   </td>
                 </tr>
               )}

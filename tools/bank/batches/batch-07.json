@@ -1,0 +1,822 @@
+[
+  {
+    "slug": "sum-even-odd",
+    "code": "A",
+    "title": "مجموع الزوجي والفردي",
+    "title_en": "Sum of Even and Odd",
+    "topic": "Math",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك عدد صحيح n. المطلوب مجموع كل الأعداد الزوجية من 1 لـ n، ومجموع كل الأعداد الفردية من 1 لـ n.\n\nلو مفيش أعداد زوجية في النطاق فمجموعها صفر.\n\nمثال: n = 5، الزوجي 2 و 4 مجموعهما 6، والفردي 1 و 3 و 5 مجموعهما 9.",
+    "input_format": "سطر واحد فيه n.",
+    "output_format": "اطبع مجموع الزوجي وبعده مجموع الفردي بينهم مسافة.",
+    "constraints": [
+      "1 ≤ n ≤ 10^6",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "5\n",
+        "output": "6 9\n"
+      },
+      {
+        "input": "1\n",
+        "output": "0 1\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "5\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n",
+        "is_sample": true
+      },
+      {
+        "input": "2\n"
+      },
+      {
+        "input": "10\n"
+      },
+      {
+        "input": "3\n"
+      },
+      {
+        "input": "100\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "ممكن تمشي على الأعداد من 1 لـ n وتجمع، بس فيه صيغة مباشرة."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "عدد الأعداد الزوجية لحد n هو n/2، وعدد الفردية هو (n+1)/2."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "مجموع الزوجي = k(k+1) بحيث k = n/2، ومجموع الفردي = m² بحيث m = (n+1)/2."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nconst k=Math.floor(n/2), m=Math.floor((n+1)/2);\nconsole.log((k*(k+1))+' '+(m*m));",
+    "brute": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nlet e=0, o=0;\nfor(let i=1;i<=n;i++){ if(i%2===0) e+=i; else o+=i; }\nconsole.log(e+' '+o);"
+  },
+  {
+    "slug": "count-vowels",
+    "code": "B",
+    "title": "عدد حروف العلة",
+    "title_en": "Count Vowels",
+    "topic": "Strings",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك نص مكون من حروف إنجليزي صغيرة ومسافات. حروف العلة هي a و e و i و o و u.\n\nالمطلوب عدد حروف العلة في النص، والمسافات والحروف التانية مش بتتحسب.\n\nمثال: \"hello world\" فيها e و o و o فالمجموع 3.",
+    "input_format": "سطر واحد فيه النص.",
+    "output_format": "اطبع عدد حروف العلة.",
+    "constraints": [
+      "1 ≤ طول النص ≤ 100000",
+      "النص حروف إنجليزي صغيرة ومسافات بس"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "hello world\n",
+        "output": "3\n"
+      },
+      {
+        "input": "xyz\n",
+        "output": "0\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "hello world\n",
+        "is_sample": true
+      },
+      {
+        "input": "xyz\n",
+        "is_sample": true
+      },
+      {
+        "input": "aeiou\n"
+      },
+      {
+        "input": "aaaa\n"
+      },
+      {
+        "input": "b\n"
+      },
+      {
+        "input": "programming\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "امشي على حروف النص حرف حرف وقارن بقائمة حروف العلة."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "مجموعة الحروف aeiou بتخليك تسأل بسرعة هل الحرف موجود ولا لأ."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "عدّاد يزيد كل مرة الحرف يكون واحد من الخمسة."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nlet c=0;\nfor(const ch of s) if('aeiou'.includes(ch)) c++;\nconsole.log(c);",
+    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconst set=new Set(['a','e','i','o','u']);\nlet c=0;\nfor(let i=0;i<s.length;i++) if(set.has(s[i])) c++;\nconsole.log(c);"
+  },
+  {
+    "slug": "reverse-array",
+    "code": "C",
+    "title": "عكس المصفوفة",
+    "title_en": "Reverse Array",
+    "topic": "Data Structures",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة أعداد صحيحة. المطلوب تطبعها بالترتيب المعكوس، يعني آخر عنصر يبقى الأول وأول عنصر يبقى الأخير.\n\nالترتيب بيتعكس كله، والقيم نفسها ما بتتغيرش.\n\nمثال: [1, 2, 3, 4, 5] بالعكس بتبقى [5, 4, 3, 2, 1].",
+    "input_format": "السطر الأول فيه n، والسطر التاني فيه n عدد صحيح.",
+    "output_format": "اطبع العناصر بالعكس بينهم مسافة.",
+    "constraints": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ ai ≤ 10^9",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "5\n1 2 3 4 5\n",
+        "output": "5 4 3 2 1\n"
+      },
+      {
+        "input": "1\n7\n",
+        "output": "7\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "5\n1 2 3 4 5\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n7\n",
+        "is_sample": true
+      },
+      {
+        "input": "3\n1 1 1\n"
+      },
+      {
+        "input": "4\n-1 0 1 2\n"
+      },
+      {
+        "input": "2\n9 8\n"
+      },
+      {
+        "input": "6\n1 2 3 4 5 6\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "ممكن تطبع من الآخر لورا مباشرة من غير ما تعمل مصفوفة جديدة."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "ابدأ من المؤشر n−1 وانقص لحد 0."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "اطبع a[n−1] ثم a[n−2] وهكذا."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nconst out=[];\nfor(let i=n-1;i>=0;i--) out.push(a[i]);\nconsole.log(out.join(' '));",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nlet i=0, j=n-1;\nwhile(i<j){ const t=a[i]; a[i]=a[j]; a[j]=t; i++; j--; }\nconsole.log(a.join(' '));"
+  },
+  {
+    "slug": "third-largest-distinct",
+    "code": "D",
+    "title": "ثالث أكبر قيمة مختلفة",
+    "title_en": "Third Largest Distinct",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة أعداد صحيحة. المطلوب ثالث أكبر قيمة مختلفة في المصفوفة، والقيم المكررة بتتحسب مرة واحدة بس.\n\nلو المصفوفة فيها أقل من تلات قيم مختلفة اطبع -1.\n\nمثال: [5, 1, 5, 3, 2, 4] القيم المختلفة هي 5 و 4 و 3 و 2 و 1، فثالث أكبر قيمة هي 3.",
+    "input_format": "السطر الأول فيه n، والسطر التاني فيه n عدد صحيح.",
+    "output_format": "اطبع ثالث أكبر قيمة مختلفة أو -1.",
+    "constraints": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ ai ≤ 10^9",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "6\n5 1 5 3 2 4\n",
+        "output": "3\n"
+      },
+      {
+        "input": "3\n1 1 1\n",
+        "output": "-1\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "6\n5 1 5 3 2 4\n",
+        "is_sample": true
+      },
+      {
+        "input": "3\n1 1 1\n",
+        "is_sample": true
+      },
+      {
+        "input": "3\n1 2 3\n"
+      },
+      {
+        "input": "4\n9 8 7 6\n"
+      },
+      {
+        "input": "5\n1 2 2 3 3\n"
+      },
+      {
+        "input": "2\n5 4\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "شيل التكرار الأول، وبعدها رتب أو استخدم مجموعة."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "ممكن تحافظ على أكبر تلات قيم مختلفة وأنت ماشي مرة واحدة."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "خد القيم المختلفة في مجموعة، ورتبهم تنازليًا، وخد التالت لو موجود."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nconst uniq=[...new Set(a)].sort((x,y)=>y-x);\nconsole.log(uniq.length>=3?uniq[2]:-1);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nlet first=-Infinity, second=-Infinity, third=-Infinity;\nfor(const x of a){\n  if(x===first||x===second||x===third) continue;\n  if(x>first){ third=second; second=first; first=x; }\n  else if(x>second){ third=second; second=x; }\n  else if(x>third){ third=x; }\n}\nconsole.log(third===-Infinity?-1:third);"
+  },
+  {
+    "slug": "max-prime-gap",
+    "code": "E",
+    "title": "أكبر فرق بين أعداد أولية متتالية",
+    "title_en": "Maximum Prime Gap",
+    "topic": "Number Theory",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك عدد n. اعتبر كل الأعداد الأولية من 2 لحد n، ورتبهم تصاعديًا. المطلوب أكبر فرق بين عددين أوليين متتاليين في الترتيب ده.\n\nلو فيه عدد أولي واحد بس أو مفيش، اطبع 0.\n\nمثال: n = 10 الأعداد الأولية 2 و 3 و 5 و 7، والفروق 1 و 2 و 2، فأكبر فرق 2.",
+    "input_format": "سطر واحد فيه n.",
+    "output_format": "اطبع أكبر فرق.",
+    "constraints": [
+      "1 ≤ n ≤ 10^6",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "10\n",
+        "output": "2\n"
+      },
+      {
+        "input": "3\n",
+        "output": "1\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "10\n",
+        "is_sample": true
+      },
+      {
+        "input": "3\n",
+        "is_sample": true
+      },
+      {
+        "input": "2\n"
+      },
+      {
+        "input": "20\n"
+      },
+      {
+        "input": "100\n"
+      },
+      {
+        "input": "5\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "محتاج تعرف الأعداد الأولية لحد n مرة واحدة."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "غربال إراتوستينس بيطلع كل الأعداد الأولية لحد n بسرعة."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "بعد الغربال، امشي على الأعداد بالترتيب واحسب الفرق بين كل أولي واللي قبله، وخد الأكبر."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nconst isP=new Uint8Array(n+1).fill(1);\nif(n>=0) isP[0]=0;\nif(n>=1) isP[1]=0;\nfor(let i=2;i*i<=n;i++) if(isP[i]) for(let j=i*i;j<=n;j+=i) isP[j]=0;\nlet prev=-1, best=0;\nfor(let i=2;i<=n;i++){\n  if(!isP[i]) continue;\n  if(prev!==-1 && i-prev>best) best=i-prev;\n  prev=i;\n}\nconsole.log(best);",
+    "brute": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nfunction isPrime(x){ if(x<2) return false; for(let d=2;d*d<=x;d++) if(x%d===0) return false; return true; }\nlet prev=-1, best=0;\nfor(let i=2;i<=n;i++){\n  if(!isPrime(i)) continue;\n  if(prev!==-1 && i-prev>best) best=i-prev;\n  prev=i;\n}\nconsole.log(best);"
+  },
+  {
+    "slug": "binary-string-to-decimal",
+    "code": "F",
+    "title": "من الثنائي للعشري",
+    "title_en": "Binary String to Decimal",
+    "topic": "Bitmask",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك نص ثنائي مكون من أصفار وواحدات. المطلوب قيمته بالنظام العشري.\n\nالنص ممكن يكون طويل، والقيمة ممكن تكون أكبر من اللي بيتخزن في المتغير العادي، فخد بالك من نوع البيانات اللي بتستخدمه.\n\nمثال: \"1011\" قيمته العشرية 11، لأن 8 + 0 + 2 + 1 = 11.",
+    "input_format": "سطر واحد فيه النص الثنائي.",
+    "output_format": "اطبع القيمة العشرية.",
+    "constraints": [
+      "1 ≤ طول النص ≤ 50",
+      "النص أصفار وواحدات بس",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "1011\n",
+        "output": "11\n"
+      },
+      {
+        "input": "0\n",
+        "output": "0\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "1011\n",
+        "is_sample": true
+      },
+      {
+        "input": "0\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n"
+      },
+      {
+        "input": "11111111\n"
+      },
+      {
+        "input": "10000000000000000000000000000000000000000000000000\n"
+      },
+      {
+        "input": "10000000000\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "كل بت قيمته 2 أس موضعه من الآخر، بداية من 0."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "امشي على النص من الشمال لليمين واضرب التراكم في 2 وزوّد البت الحالي."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "استخدم BigInt عشان الأرقام الكبيرة، والجواب = الجواب × 2 + البت."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nlet v=0n;\nfor(const ch of s) v=v*2n+BigInt(ch);\nconsole.log(v.toString());",
+    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nlet total=0n;\nfor(let i=0;i<s.length;i++){\n  if(s[i]==='1') total += 2n**BigInt(s.length-1-i);\n}\nconsole.log(total.toString());"
+  },
+  {
+    "slug": "longest-subarray-sum-at-most",
+    "code": "G",
+    "title": "أطول مقطع بمجموع محدود",
+    "title_en": "Longest Subarray With Sum At Most K",
+    "topic": "Greedy",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة أعداد صحيحة موجبة وحد أقصى k. المطلوب طول أطول مقطع متصل مجموع عناصره ما يزيدش عن k.\n\nكل العناصر موجبة، ولو مفيش أي عنصر لوحده أصغر من أو يساوي k فالجواب صفر.\n\nمثال: [1, 2, 3, 4, 5] و k = 7، أطول مقطع مجموعه ≤ 7 هو [1, 2, 3] مجموعه 6 وطوله 3.",
+    "input_format": "السطر الأول فيه n و k، والسطر التاني فيه n عدد صحيح موجب.",
+    "output_format": "اطبع طول أطول مقطع.",
+    "constraints": [
+      "1 ≤ n ≤ 200000",
+      "1 ≤ ai ≤ 10^9",
+      "0 ≤ k ≤ 10^18",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "5 7\n1 2 3 4 5\n",
+        "output": "3\n"
+      },
+      {
+        "input": "3 0\n1 2 3\n",
+        "output": "0\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "5 7\n1 2 3 4 5\n",
+        "is_sample": true
+      },
+      {
+        "input": "3 0\n1 2 3\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 5\n10\n"
+      },
+      {
+        "input": "1 5\n5\n"
+      },
+      {
+        "input": "4 10\n1 1 1 1\n"
+      },
+      {
+        "input": "5 6\n5 1 1 1 1\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "المصفوفة كلها موجبة، فلو المقطع مجموع كبر تقدر تصغر من الشمال."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "استخدم نافذة بمؤشرين: وسّع اليمين، ولما المجموع يعدي k ضيّق من الشمال."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "في كل خطوة بعد التصغير، طول النافذة مرشح للجواب، وخد الأكبر."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1], a=d.slice(2,2+n);\nlet left=0, sum=0, best=0;\nfor(let right=0;right<n;right++){\n  sum+=a[right];\n  while(sum>k && left<=right){ sum-=a[left]; left++; }\n  if(right-left+1>best) best=right-left+1;\n}\nconsole.log(best);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1], a=d.slice(2,2+n);\nlet best=0;\nfor(let i=0;i<n;i++){\n  let sum=0;\n  for(let j=i;j<n;j++){\n    sum+=a[j];\n    if(sum>k) break;\n    if(j-i+1>best) best=j-i+1;\n  }\n}\nconsole.log(best);"
+  },
+  {
+    "slug": "min-remove-balanced",
+    "code": "H",
+    "title": "أقل حذف لتوازن الأقواس",
+    "title_en": "Minimum Removals to Balance",
+    "topic": "Strings",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك نص مكون من أقواس فتح '(' وأقواس قفل ')' بس. المطلوب أقل عدد أقواس تشيلها عشان النص اللي فاضل يبقى متوازن.\n\nالنص المتوازن هو اللي كل قوس قفل فيه بيقابله قوس فتح قبله، ومفيش قوس قفل زيادة، ومفيش قوس فتح من غير قفل.\n\nمثال: \"(()\" محتاج تشيل قوس فتح واحد، و \"())(\" محتاج تشيل قوسين.",
+    "input_format": "سطر واحد فيه النص.",
+    "output_format": "اطبع أقل عدد أقواس تتشال.",
+    "constraints": [
+      "1 ≤ طول النص ≤ 200000",
+      "النص أقواس فتح وقفل بس",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "(()\n",
+        "output": "1\n"
+      },
+      {
+        "input": "())(\n",
+        "output": "2\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "(()\n",
+        "is_sample": true
+      },
+      {
+        "input": "())(\n",
+        "is_sample": true
+      },
+      {
+        "input": "()\n"
+      },
+      {
+        "input": "((((\n"
+      },
+      {
+        "input": "))))\n"
+      },
+      {
+        "input": "()()\n"
+      },
+      {
+        "input": "(()())\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "امشي على النص واحتفظ بعدد أقواس الفتح المفتوحة لحد دلوقتي."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "قوس قفل من غير فتح قبله لازم يتشال، وقوس فتح ما اتقفلش لازم يتشال."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "عدّاد فتح: قفل بيقلله لو أكبر من صفر، وغير كده زوّد عدّاد الحذف، والجواب = عدّاد الفتح المتبقي + عدّاد الحذف."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nlet open=0, bad=0;\nfor(const ch of s){\n  if(ch==='(') open++;\n  else { if(open>0) open--; else bad++; }\n}\nconsole.log(open+bad);",
+    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconst st=[];\nlet removed=0;\nfor(const ch of s){\n  if(ch==='(') st.push(ch);\n  else if(st.length) st.pop();\n  else removed++;\n}\nconsole.log(removed+st.length);"
+  },
+  {
+    "slug": "tree-diameter",
+    "code": "I",
+    "title": "قطر الشجرة",
+    "title_en": "Tree Diameter",
+    "topic": "Graphs",
+    "difficulty": "Hard",
+    "statement_ar": "## المسألة\n\nعندك شجرة بعدد n عقدة، والعقد مرقمة من 1 لـ n. قطر الشجرة هو أطول مسار بين أي عقدتين، وبيتحسب بعدد الأضلاع في المسار.\n\nالشجرة متصلة ومفيهاش دورات، وفيها n−1 ضلع بالظبط.\n\nمثال: شجرة على شكل سلسلة 1-2-3-4 قطرها 3 أضلاع.",
+    "input_format": "السطر الأول فيه n، وبعده n−1 سطر كل واحد فيه u و v بينهم ضلع.",
+    "output_format": "اطبع طول القطر بعدد الأضلاع.",
+    "constraints": [
+      "1 ≤ n ≤ 200000",
+      "1 ≤ u, v ≤ n",
+      "الرسم شجرة",
+      "الزمن المتاح: 2 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "4\n1 2\n2 3\n3 4\n",
+        "output": "3\n"
+      },
+      {
+        "input": "1\n",
+        "output": "0\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "4\n1 2\n2 3\n3 4\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n",
+        "is_sample": true
+      },
+      {
+        "input": "2\n1 2\n"
+      },
+      {
+        "input": "5\n1 2\n1 3\n1 4\n1 5\n"
+      },
+      {
+        "input": "6\n1 2\n2 3\n2 4\n4 5\n5 6\n"
+      },
+      {
+        "input": "3\n1 2\n2 3\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "أبعد عقدة عن أي عقدة بتبقى طرف في القطر."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "اعمل BFS من العقدة 1، وخد أبعد عقدة، وبعدها BFS تاني منها."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "أقصى مسافة من أبعد عقدة عن الأولى هي القطر."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst n=Number(lines[0].trim());\nconst adj=Array.from({length:n+1},()=>[]);\nfor(let i=1;i<n;i++){\n  const [u,v]=lines[i].trim().split(/\\s+/).map(Number);\n  adj[u].push(v); adj[v].push(u);\n}\nfunction bfs(s){\n  const dist=new Array(n+1).fill(-1);\n  dist[s]=0; const q=[s];\n  let far=s;\n  while(q.length){\n    const u=q.shift();\n    if(dist[u]>dist[far]) far=u;\n    for(const v of adj[u]) if(dist[v]===-1){ dist[v]=dist[u]+1; q.push(v); }\n  }\n  return [far, dist[far]];\n}\nif(n===1){ console.log(0); process.exit(0); }\nconst [a]=bfs(1);\nconst [,d]=bfs(a);\nconsole.log(d);",
+    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst n=Number(lines[0].trim());\nconst adj=Array.from({length:n+1},()=>[]);\nfor(let i=1;i<n;i++){\n  const [u,v]=lines[i].trim().split(/\\s+/).map(Number);\n  adj[u].push(v); adj[v].push(u);\n}\nlet best=0;\nfor(let s=1;s<=n;s++){\n  const dist=new Array(n+1).fill(-1);\n  dist[s]=0; const q=[s];\n  while(q.length){\n    const u=q.shift();\n    for(const v of adj[u]) if(dist[v]===-1){ dist[v]=dist[u]+1; q.push(v); }\n  }\n  for(let i=1;i<=n;i++) if(dist[i]>best) best=dist[i];\n}\nconsole.log(best);"
+  },
+  {
+    "slug": "minimum-platforms",
+    "code": "J",
+    "title": "أقل عدد أرصفة",
+    "title_en": "Minimum Platforms",
+    "topic": "Greedy",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك مجموعة قطارات، كل قطار له وقت وصول ووقت مغادرة. المطلوب أقل عدد أرصفة تخلي كل القطارات توقف من غير ما اتنين يتزاحموا على نفس الرصيف.\n\nلو قطار بيوصل في نفس لحظة مغادرة قطار تاني، القطار التاني بيسيب الرصيف فورًا فالرصيف متاح.\n\nمثال: قطارين، الأول من 100 لـ 200 والتاني من 150 لـ 250، محتاجين رصيفين لأن أوقاتهم متداخلة.",
+    "input_format": "السطر الأول فيه n، وبعده n سطر كل واحد فيه وقت الوصول ووقت المغادرة.",
+    "output_format": "اطبع أقل عدد أرصفة.",
+    "constraints": [
+      "1 ≤ n ≤ 200000",
+      "0 ≤ arrival < departure ≤ 10^9",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "3\n900 910\n940 1200\n950 1120\n",
+        "output": "2\n"
+      },
+      {
+        "input": "2\n100 200\n150 250\n",
+        "output": "2\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "3\n900 910\n940 1200\n950 1120\n",
+        "is_sample": true
+      },
+      {
+        "input": "2\n100 200\n150 250\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n10 20\n"
+      },
+      {
+        "input": "2\n10 20\n30 40\n"
+      },
+      {
+        "input": "3\n10 50\n20 60\n30 70\n"
+      },
+      {
+        "input": "3\n0 1\n1 2\n2 3\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "السؤال هو أقصى عدد قطارات موجودة في نفس اللحظة."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "رتب أوقات الوصول لوحدها وأوقات المغادرة لوحدها، وامشي بمؤشرين."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "لو الوصول الحالي أصغر من أو يساوي أقرب مغادرة، يبقى محتاج رصيف جديد وزوّد العدّاد، وغير كده القطار ساب رصيف فحركه."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst n=Number(lines[0].trim());\nconst arr=[], dep=[];\nfor(let i=1;i<=n;i++){\n  const [a,d]=lines[i].trim().split(/\\s+/).map(Number);\n  arr.push(a); dep.push(d);\n}\narr.sort((x,y)=>x-y); dep.sort((x,y)=>x-y);\nlet i=0, j=0, cur=0, best=0;\nwhile(i<n){\n  if(arr[i]<dep[j]){ cur++; if(cur>best) best=cur; i++; }\n  else { cur--; j++; }\n}\nconsole.log(best);",
+    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst n=Number(lines[0].trim());\nconst ev=[];\nfor(let i=1;i<=n;i++){\n  const [a,d]=lines[i].trim().split(/\\s+/).map(Number);\n  ev.push([a,1]); ev.push([d,-1]);\n}\nev.sort((x,y)=> x[0]!==y[0] ? x[0]-y[0] : x[1]-y[1]);\nlet cur=0, best=0;\nfor(const [t,delta] of ev){\n  cur+=delta;\n  if(cur>best) best=cur;\n}\nconsole.log(best);"
+  },
+  {
+    "slug": "string-rotation-check",
+    "code": "K",
+    "title": "هل النص دوران للتاني",
+    "title_en": "String Rotation Check",
+    "topic": "Strings",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nنص b بيعتبر دوران للنص a لو ممكن تطلع b بأنك تشيل جزء من أول a وتحطه في آخره، زي ما بتلف شريط.\n\nعندك نصين، والمطلوب تعرف لو واحد فيهم دوران للتاني.\n\nمثال: \"cdeab\" دوران لـ \"abcde\"، لكن \"acb\" مش دوران لـ \"abc\" لأن ترتيب الحروف مختلف.",
+    "input_format": "السطر الأول فيه النص الأول، والسطر التاني فيه النص التاني.",
+    "output_format": "اطبع YES لو واحد دوران للتاني، وغير كده NO.",
+    "constraints": [
+      "1 ≤ طول كل نص ≤ 100000",
+      "النصوص حروف إنجليزي صغيرة بس",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "abcde\ncdeab\n",
+        "output": "YES\n"
+      },
+      {
+        "input": "abc\nacb\n",
+        "output": "NO\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "abcde\ncdeab\n",
+        "is_sample": true
+      },
+      {
+        "input": "abc\nacb\n",
+        "is_sample": true
+      },
+      {
+        "input": "a\na\n"
+      },
+      {
+        "input": "ab\nba\n"
+      },
+      {
+        "input": "abc\nabc\n"
+      },
+      {
+        "input": "abcd\nbcda\n"
+      },
+      {
+        "input": "ab\nabb\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "لو الطولين مختلفين الجواب NO فورًا."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "الدوران بيظهر كجزء داخل النص مكرر مرتين مع نفسه."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "لو b موجودة داخل a+a والطولين متساويين يبقى YES."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst a=lines[0].trim(), b=lines[1].trim();\nif(a.length!==b.length) console.log('NO');\nelse console.log((a+a).includes(b)?'YES':'NO');",
+    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst a=lines[0].trim(), b=lines[1].trim();\nif(a.length!==b.length){ console.log('NO'); process.exit(0); }\nlet ok=false;\nfor(let k=0;k<a.length;k++){\n  let same=true;\n  for(let i=0;i<a.length;i++) if(a[(i+k)%a.length]!==b[i]){ same=false; break; }\n  if(same){ ok=true; break; }\n}\nconsole.log(ok?'YES':'NO');"
+  },
+  {
+    "slug": "count-bits-flipped",
+    "code": "L",
+    "title": "عدد البتات اللي تتبدل",
+    "title_en": "Count Bits to Flip",
+    "topic": "Bitmask",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك عددين صحيحين غير سالبين a و b. المطلوب عدد البتات اللي لازم تتبدل في التمثيل الثنائي عشان a يتحول لـ b.\n\nالبت اللي قيمته مختلفة بين العددين لازم يتبدل، والبت اللي نفس القيمة ما بيتغيرش.\n\nمثال: a = 10 (1010) و b = 7 (0111)، البتات المختلفة 3 فالجواب 3.",
+    "input_format": "سطر واحد فيه a و b.",
+    "output_format": "اطبع عدد البتات المختلفة.",
+    "constraints": [
+      "0 ≤ a, b < 2^31",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "10 7\n",
+        "output": "3\n"
+      },
+      {
+        "input": "5 5\n",
+        "output": "0\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "10 7\n",
+        "is_sample": true
+      },
+      {
+        "input": "5 5\n",
+        "is_sample": true
+      },
+      {
+        "input": "0 1\n"
+      },
+      {
+        "input": "15 0\n"
+      },
+      {
+        "input": "1073741823 0\n"
+      },
+      {
+        "input": "123456 654321\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "البتات اللي بتختلف هي اللي الـ XOR بينهم بيسيبها مضبوطة."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "a XOR b بيجمع كل الاختلافات في عدد واحد."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "عدّ البتات المضبوطة في a XOR b."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet x=d[0]^d[1];\nlet c=0;\nwhile(x>0){ x&=x-1; c++; }\nconsole.log(c);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst a=d[0], b=d[1];\nlet c=0;\nfor(let bit=0; bit<31; bit++){\n  const x=Math.floor(a/Math.pow(2,bit))%2;\n  const y=Math.floor(b/Math.pow(2,bit))%2;\n  if(x!==y) c++;\n}\nconsole.log(c);"
+  }
+]

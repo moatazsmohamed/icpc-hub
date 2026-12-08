@@ -5,6 +5,7 @@
  * الملف ده من غير JSX عن قصد: الاختبارات بتستورد منه مباشرة.
  */
 export const NAV_LINKS = [
+  { to: '/start', label: 'ابدأ من هنا', icon: 'bolt' },
   { to: '/problems', label: 'بنك المسائل', icon: 'grid' },
   { to: '/contest', label: 'المحاكاة الحية', icon: 'trophy', live: true },
   { to: '/leaderboard', label: 'الترتيب العام', icon: 'trophy' },

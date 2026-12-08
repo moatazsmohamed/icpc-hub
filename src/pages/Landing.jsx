@@ -157,6 +157,9 @@ export default function Landing() {
                 <Link to="/login?mode=register&role=coach" className="btn btn--secondary">
                   {t('سجل كمدرب')}
                 </Link>
+                <Link to="/start" className="btn btn--secondary btn--sm">
+                  {t('أول مرة هنا؟ ابدأ في 3 خطوات')}
+                </Link>
               </div>
 
               <ul className="lp-facts" style={{ marginTop: 24 }}>

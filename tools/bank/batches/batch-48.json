@@ -1,0 +1,411 @@
+[
+  {
+    "slug": "matrix-diagonal-sum",
+    "code": "A",
+    "title": "مجموع أقطار المصفوفة",
+    "title_en": "Matrix Diagonal Sum",
+    "topic": "Data Structures",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة مربعة بحجم n×n. المطلوب مجموع عناصر القطر الرئيسي (من أعلى الشمال لأسفل اليمين) والقطر التاني (من أعلى اليمين لأسفل الشمال). لو n فردي، العنصر اللي في النص بيتحسب مرة واحدة بس.\n\nمثال: [[1,2,3],[4,5,6],[7,8,9]] → القطر الرئيسي 1+5+9 = 15، والتاني 3+5+7 = 15، والنص 5 اتكرر فبيتحسب مرة → 25.\n\nاطبع المجموع.",
+    "input_format": "السطر الأول فيه n. بعدهم n سطر، كل سطر فيه n عدد صحيح.",
+    "output_format": "اطبع مجموع القطرين.",
+    "constraints": [
+      "1 ≤ n ≤ 500",
+      "-10^4 ≤ القيم ≤ 10^4",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "3\n1 2 3\n4 5 6\n7 8 9\n",
+        "output": "25\n"
+      },
+      {
+        "input": "1\n5\n",
+        "output": "5\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "3\n1 2 3\n4 5 6\n7 8 9\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n5\n",
+        "is_sample": true
+      },
+      {
+        "input": "2\n1 2\n3 4\n"
+      },
+      {
+        "input": "4\n1 1 1 1\n1 1 1 1\n1 1 1 1\n1 1 1 1\n"
+      },
+      {
+        "input": "2\n-1 -2\n-3 -4\n"
+      },
+      {
+        "input": "5\n1 0 0 0 2\n0 1 0 2 0\n0 0 1 0 0\n0 2 0 1 0\n2 0 0 0 1\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "القطر الرئيسي i==j، والتاني i+j==n-1."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "مر على المصفوفة واجمع الخانتين."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "اجمع g[i][i] وg[i][n-1-i] لكل i، ولو n فردي اطرح g[mid][mid] مرة عشان متتحسبش مرتين."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst n=d[p++];\nconst g=[];\nfor(let i=0;i<n;i++){ const row=[]; for(let j=0;j<n;j++) row.push(d[p++]); g.push(row); }\nlet sum=0;\nfor(let i=0;i<n;i++){ sum+=g[i][i]; sum+=g[i][n-1-i]; }\nif(n%2===1){ const mid=Math.floor(n/2); sum-=g[mid][mid]; }\nconsole.log(sum);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst n=d[p++];\nconst g=[];\nfor(let i=0;i<n;i++){ const row=[]; for(let j=0;j<n;j++) row.push(d[p++]); g.push(row); }\nconst used=new Set();\nlet sum=0;\nfor(let i=0;i<n;i++) for(let j=0;j<n;j++){\n  if(i===j||i+j===n-1){\n    const key=i+','+j;\n    if(!used.has(key)){ used.add(key); sum+=g[i][j]; }\n  }\n}\nconsole.log(sum);"
+  },
+  {
+    "slug": "min-operations-to-make-array-increasing",
+    "code": "B",
+    "title": "أقل عمليات لجعل المصفوفة متزايدة",
+    "title_en": "Min Operations to Make Array Increasing",
+    "topic": "Greedy",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح. في كل عملية تقدر تزوّد أي عنصر بمقدار 1. المطلوب أقل عدد عمليات تخلي بيه المصفوفة متزايدة بشكل صارم (كل عنصر أكبر من اللي قبله).\n\nمثال: [1, 1, 1] → لازم يبقوا [1, 2, 3]، فالعمليات 0 + 1 + 2 = 3. و[1, 5, 2, 4] → العنصر التالت لازم يبقى 6 (4 عمليات) والرابع 7 (3 عمليات) → 7.\n\nالحل الجشع: امشي من الشمال للـيمين، ولو العنصر مش أكبر من اللي قبله ارفعه لحد ما يبقى أكبر بواحد.",
+    "input_format": "السطر الأول فيه n. السطر التاني فيه n عدد صحيح.",
+    "output_format": "اطبع أقل عدد عمليات.",
+    "constraints": [
+      "1 ≤ n ≤ 200000",
+      "1 ≤ القيم ≤ 10^9",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "3\n1 1 1\n",
+        "output": "3\n"
+      },
+      {
+        "input": "4\n1 5 2 4\n",
+        "output": "7\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "3\n1 1 1\n",
+        "is_sample": true
+      },
+      {
+        "input": "4\n1 5 2 4\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n7\n"
+      },
+      {
+        "input": "3\n1 2 3\n"
+      },
+      {
+        "input": "2\n5 1\n"
+      },
+      {
+        "input": "4\n9 9 9 9\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "كل عنصر بيتأثر باللي قبله بس."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "امشي من الشمال للـيمين وقارن بآخر قيمة عدّلتها."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "لو a[i] <= prev: ops += prev+1-a[i]، وa[i] = prev+1، وبعدها prev = a[i]."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nlet prev=d[1], ops=0;\nfor(let i=1;i<n;i++){\n  const x=d[1+i];\n  if(x<=prev){ ops+=prev+1-x; prev=prev+1; }\n  else prev=x;\n}\nconsole.log(ops);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nlet ops=0;\nfor(let i=1;i<n;i++){\n  while(a[i]<=a[i-1]){ a[i]++; ops++; }\n}\nconsole.log(ops);"
+  },
+  {
+    "slug": "check-straight-line",
+    "code": "C",
+    "title": "هل النقط على خط واحد؟",
+    "title_en": "Check Straight Line",
+    "topic": "Math",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك n نقطة على المستوى، كل نقطة ليها إحداثيين x وy. المطلوب تعرف هل كل النقط على خط مستقيم واحد.\n\nمثال: (1,2) و(2,3) و(3,4) → YES. و(1,1) و(2,2) و(3,4) → NO. ونقطتين بس دايمًا YES.\n\nاستخدم ميل الخط بين أول نقطتين (أو الضرب التقاطعي لتجنّب القسمة على صفر) وقارنه بباقي النقط.",
+    "input_format": "السطر الأول فيه n. بعدهم n سطر، كل سطر فيه x وy.",
+    "output_format": "اطبع YES أو NO.",
+    "constraints": [
+      "1 ≤ n ≤ 100000",
+      "-10^9 ≤ الإحداثيات ≤ 10^9",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "3\n1 2\n2 3\n3 4\n",
+        "output": "YES\n"
+      },
+      {
+        "input": "3\n1 1\n2 2\n3 4\n",
+        "output": "NO\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "3\n1 2\n2 3\n3 4\n",
+        "is_sample": true
+      },
+      {
+        "input": "3\n1 1\n2 2\n3 4\n",
+        "is_sample": true
+      },
+      {
+        "input": "2\n0 0\n5 5\n"
+      },
+      {
+        "input": "1\n7 7\n"
+      },
+      {
+        "input": "4\n0 0\n1 1\n2 2\n3 3\n"
+      },
+      {
+        "input": "3\n0 0\n0 5\n0 9\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "الميل بين أي نقطتين لازم يكون ثابت."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "استخدم الضرب التقاطعي بدل القسمة عشان تتجنب القسمة على صفر."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "لكل نقطة: (x - x0)*(y1 - y0) == (y - y0)*(x1 - x0)؛ لو أي نقطة فشلت يبقى NO."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nif(n<=2){ console.log('YES'); process.exit(0); }\nconst x0=d[1], y0=d[2], x1=d[3], y1=d[4];\nconst dx=x1-x0, dy=y1-y0;\nlet ok=true;\nfor(let i=2;i<n;i++){\n  const x=d[1+2*i], y=d[2+2*i];\n  if(BigInt(x-x0)*BigInt(dy) !== BigInt(y-y0)*BigInt(dx)) ok=false;\n}\nconsole.log(ok?'YES':'NO');",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nif(n<=2){ console.log('YES'); process.exit(0); }\nconst pts=[];\nfor(let i=0;i<n;i++) pts.push([d[1+2*i], d[2+2*i]]);\nconst [x0,y0]=pts[0], [x1,y1]=pts[1];\nlet ok=true;\nfor(let i=2;i<n;i++){\n  const [x,y]=pts[i];\n  const lhs=(x-x0)*(y1-y0), rhs=(y-y0)*(x1-x0);\n  if(lhs!==rhs) ok=false;\n}\nconsole.log(ok?'YES':'NO');"
+  },
+  {
+    "slug": "count-pairs-abs-diff-k",
+    "code": "D",
+    "title": "أزواج فرقها k",
+    "title_en": "Pairs With Absolute Difference K",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح، وعدد k غير سالب. المطلوب عدد الأزواج (i < j) اللي |a[i] - a[j]| = k.\n\nمثال: [1, 2, 2, 1] وk = 1: الأزواج (1,2) مرتين و(2,1) مرتين → 4. و[1, 3, 5] وk = 2 → 2. و[5, 5, 5] وk = 0 → 3.\n\nلو k = 0، الزوج معناه قيمتين متساويتين، وعددهم C(التكرار, 2). ولو k > 0، كل قيمة x بتزاوج مع x+k وx-k (مرة واحدة لكل اتجاه عشان متعدش الزوج مرتين).",
+    "input_format": "السطر الأول فيه n وk. السطر التاني فيه n عدد صحيح.",
+    "output_format": "اطبع عدد الأزواج.",
+    "constraints": [
+      "1 ≤ n ≤ 200000",
+      "0 ≤ k ≤ 10^9",
+      "-10^9 ≤ القيم ≤ 10^9",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "4 1\n1 2 2 1\n",
+        "output": "4\n"
+      },
+      {
+        "input": "3 0\n5 5 5\n",
+        "output": "3\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "4 1\n1 2 2 1\n",
+        "is_sample": true
+      },
+      {
+        "input": "3 0\n5 5 5\n",
+        "is_sample": true
+      },
+      {
+        "input": "3 2\n1 3 5\n"
+      },
+      {
+        "input": "1 5\n7\n"
+      },
+      {
+        "input": "4 3\n1 4 1 4\n"
+      },
+      {
+        "input": "5 0\n1 2 2 3 3\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "لو عرفت تكرار كل قيمة، الأزواج بتبقى ضرب تكرارين."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "لكل قيمة x شوف x+k."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "لو k>0: الجواب = مجموع cnt[x]×cnt[x+k] لكل x. ولو k=0: مجموع C(cnt[x],2)."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1];\nconst cnt=new Map();\nfor(let i=0;i<n;i++){ const x=d[2+i]; cnt.set(x,(cnt.get(x)??0)+1); }\nlet res=0;\nif(k===0){ for(const c of cnt.values()) res+=c*(c-1)/2; }\nelse { for(const [x,c] of cnt) res+=c*(cnt.get(x+k)??0); }\nconsole.log(res);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1];\nconst a=d.slice(2,2+n);\nlet c=0;\nfor(let i=0;i<n;i++) for(let j=i+1;j<n;j++) if(Math.abs(a[i]-a[j])===k) c++;\nconsole.log(c);"
+  },
+  {
+    "slug": "count-substrings-without-repeating",
+    "code": "E",
+    "title": "أجزاء بحروف غير متكررة",
+    "title_en": "Substrings Without Repeating Characters",
+    "topic": "Strings",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك نص مكوّن من حروف إنجليزية صغيرة. المطلوب عدد الأجزاء المتصلة اللي كل حروفها مختلفة (مفيش حرف متكرر جواها).\n\nمثال: \"abc\" كل الأجزاء فيها حروف مختلفة → 6. و\"aba\" الأجزاء: a, b, a, ab, ba, aba → aba مرفوض، فالجواب 5. و\"aa\" → 3 (a, a, aa مرفوض) → 2؟ لأ: a, a, aa → aa مرفوض → 2.\n\nنافذة متحركة: في كل خطوة، عدد الأجزاء اللي بتنتهي عند الموضع الحالي = طول النافذة الصالحة.",
+    "input_format": "سطر واحد فيه النص.",
+    "output_format": "اطبع عدد الأجزاء.",
+    "constraints": [
+      "1 ≤ طول النص ≤ 200000",
+      "حروف إنجليزية صغيرة",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "abc\n",
+        "output": "6\n"
+      },
+      {
+        "input": "aa\n",
+        "output": "2\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "abc\n",
+        "is_sample": true
+      },
+      {
+        "input": "aa\n",
+        "is_sample": true
+      },
+      {
+        "input": "aba\n"
+      },
+      {
+        "input": "a\n"
+      },
+      {
+        "input": "abba\n"
+      },
+      {
+        "input": "abcabc\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "لكل موضع نهاية، كام بداية صالحة؟"
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "نافذة بدون تكرار: خلي آخر موضع ظهر فيه كل حرف."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "left = أقصى(left، آخر موضع للحرف + 1)، والجواب += right-left+1."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconst last=new Map();\nlet left=0, total=0;\nfor(let right=0;right<s.length;right++){\n  const ch=s[right];\n  if(last.has(ch) && last.get(ch)>=left) left=last.get(ch)+1;\n  last.set(ch,right);\n  total+=right-left+1;\n}\nconsole.log(total);",
+    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nlet c=0;\nfor(let i=0;i<s.length;i++){\n  const seen=new Set();\n  for(let j=i;j<s.length;j++){\n    if(seen.has(s[j])) break;\n    seen.add(s[j]);\n    c++;\n  }\n}\nconsole.log(c);"
+  },
+  {
+    "slug": "count-distinct-palindromic-substrings",
+    "code": "F",
+    "title": "الأجزاء المتناظرة المختلفة",
+    "title_en": "Distinct Palindromic Substrings",
+    "topic": "Strings",
+    "difficulty": "Hard",
+    "statement_ar": "## المسألة\n\nعندك نص مكوّن من حروف إنجليزية صغيرة. المطلوب عدد الأجزاء المتناظرة المختلفة (يعني لو نفس النص ظهر في أكتر من مكان بيتحسب مرة واحدة).\n\nمثال: \"aaa\" الأجزاء المتناظرة: a, a, a, aa, aa, aaa، والمختلف منها a, aa, aaa → 3. و\"abba\" → a, b, b, bb, abba → a, b, bb, abba → 4.\n\nجرّب كل مركز (فردي وزوجي) ووسّع، وسجّل كل نص متناظر في مجموعة، والجواب حجم المجموعة.",
+    "input_format": "سطر واحد فيه النص.",
+    "output_format": "اطبع عدد الأجزاء المتناظرة المختلفة.",
+    "constraints": [
+      "1 ≤ طول النص ≤ 5000",
+      "حروف إنجليزية صغيرة",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 400,
+    "samples": [
+      {
+        "input": "aaa\n",
+        "output": "3\n"
+      },
+      {
+        "input": "abba\n",
+        "output": "4\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "aaa\n",
+        "is_sample": true
+      },
+      {
+        "input": "abba\n",
+        "is_sample": true
+      },
+      {
+        "input": "a\n"
+      },
+      {
+        "input": "abc\n"
+      },
+      {
+        "input": "racecar\n"
+      },
+      {
+        "input": "abacaba\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "كل جزء متناظر ليه مركز."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "مجموعة نصوص لتخزين المتناظرات المختلفة."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "لكل مركز وسّع، وأضف النص للـset كل مرة، والجواب حجم الـset."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconst set=new Set();\nfor(let i=0;i<s.length;i++){\n  for(const [l0,r0] of [[i,i],[i,i+1]]){\n    let l=l0, r=r0;\n    while(l>=0&&r<s.length&&s[l]===s[r]){ set.add(s.slice(l,r+1)); l--; r++; }\n  }\n}\nconsole.log(set.size);",
+    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconst set=new Set();\nfor(let i=0;i<s.length;i++) for(let j=i;j<s.length;j++){\n  const sub=s.slice(i,j+1);\n  if(sub===sub.split('').reverse().join('')) set.add(sub);\n}\nconsole.log(set.size);"
+  }
+]

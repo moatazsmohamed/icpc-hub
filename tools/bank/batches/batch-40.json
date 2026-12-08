@@ -1,0 +1,410 @@
+[
+  {
+    "slug": "first-repeating-element",
+    "code": "A",
+    "title": "أول قيمة متكررة",
+    "title_en": "First Repeating Element",
+    "topic": "Data Structures",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح. المطلوب أول قيمة بيظهر تكرارها الأول، يعني القيمة اللي أول ظهور ليها بيجي قبل أول ظهور لأي قيمة تانية بتتكرر. لو مفيش قيمة متكررة اطبع -1.\n\nمثال: [2, 1, 3, 1, 2] القيمة 1 أول ظهور ليها في الموضع 2 وتاني ظهور في 3، والقيمة 2 أول ظهور 0 وتاني ظهور 4، فالأقرب في التكرار هي 1 فالجواب 1. و[1, 2, 3] الجواب -1.\n\nمش المطلوب أول قيمة تظهر مرتين في المرور، المطلوب اللي تكرارها بيحصل أبدر.",
+    "input_format": "السطر الأول فيه n. السطر التاني فيه n عدد صحيح.",
+    "output_format": "اطبع أول قيمة متكررة، أو -1.",
+    "constraints": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ القيم ≤ 10^9",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "5\n2 1 3 1 2\n",
+        "output": "1\n"
+      },
+      {
+        "input": "3\n1 2 3\n",
+        "output": "-1\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "5\n2 1 3 1 2\n",
+        "is_sample": true
+      },
+      {
+        "input": "3\n1 2 3\n",
+        "is_sample": true
+      },
+      {
+        "input": "2\n4 4\n"
+      },
+      {
+        "input": "4\n5 6 5 6\n"
+      },
+      {
+        "input": "1\n7\n"
+      },
+      {
+        "input": "6\n1 2 3 2 1 3\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "محتاج تعرف أول ظهور وتاني ظهور لكل قيمة."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "قاموس فيه موضع أول ظهور لكل قيمة."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "مر على المصفوفة: لو القيمة موجودة في القاموس احسب المسافة بين الموضعين وخد الأصغر، وإلا سجّل موضعها."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nconst first=new Map();\nlet best=Infinity, val=-1;\nfor(let i=0;i<n;i++){\n  const x=a[i];\n  if(first.has(x)){\n    const dist=i-first.get(x);\n    if(dist<best || (dist===best && first.get(x)<first.get(val))){ best=dist; val=x; }\n  } else first.set(x,i);\n}\nconsole.log(val);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nlet best=Infinity, val=-1;\nfor(let i=0;i<n;i++){\n  for(let j=i+1;j<n;j++){\n    if(a[i]===a[j]){\n      if(j-i<best || (j-i===best && i<firstIdx(a,a[i]))){ best=j-i; val=a[i]; }\n      break;\n    }\n  }\n}\nfunction firstIdx(arr,x){ for(let k=0;k<arr.length;k++) if(arr[k]===x) return k; return -1; }\nconsole.log(val);"
+  },
+  {
+    "slug": "reverse-vowels-only",
+    "code": "B",
+    "title": "عكس الحروف المتحركة فقط",
+    "title_en": "Reverse Vowels Only",
+    "topic": "Strings",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك نص مكوّن من حروف إنجليزية صغيرة. المطلوب تعكس ترتيب الحروف المتحركة (a, e, i, o, u) بس، وتسيب باقي الحروف في أماكنها.\n\nمثال: \"hello\" الحروف المتحركة e وo، بعد العكس يبقوا o وe → \"holle\". و\"leetcode\" → \"leotcede\". و\"xyz\" مفيش حروف متحركة فتفضل زي ما هي.\n\nتقدر تجمع الحروف المتحركة وتعيد توزيعها بالعكس، أو تستخدم مؤشرين من الطرفين وتبدّل كل ما تلاقي حرفين متحركين.",
+    "input_format": "سطر واحد فيه النص.",
+    "output_format": "اطبع النص بعد عكس الحروف المتحركة.",
+    "constraints": [
+      "1 ≤ طول النص ≤ 200000",
+      "حروف إنجليزية صغيرة",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "hello\n",
+        "output": "holle\n"
+      },
+      {
+        "input": "xyz\n",
+        "output": "xyz\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "hello\n",
+        "is_sample": true
+      },
+      {
+        "input": "xyz\n",
+        "is_sample": true
+      },
+      {
+        "input": "leetcode\n"
+      },
+      {
+        "input": "a\n"
+      },
+      {
+        "input": "aeiou\n"
+      },
+      {
+        "input": "bca\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "الحروف اللي مش متحركة مش بتتحرك من مكانها."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "مؤشرين من الطرفين، كل واحد يدوّر على حرف متحرك."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "لما تلاقي حرف متحرك من الشمال ومن اليمين بدّلهم وكمّل."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim().split('');\nconst isV=(c)=>'aeiou'.includes(c);\nlet i=0, j=s.length-1;\nwhile(i<j){\n  while(i<j&&!isV(s[i])) i++;\n  while(i<j&&!isV(s[j])) j--;\n  if(i<j){ const t=s[i]; s[i]=s[j]; s[j]=t; i++; j--; }\n}\nconsole.log(s.join(''));",
+    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconst vowels=[];\nfor(const c of s) if('aeiou'.includes(c)) vowels.push(c);\nvowels.reverse();\nlet out='', k=0;\nfor(const c of s){ if('aeiou'.includes(c)) out+=vowels[k++]; else out+=c; }\nconsole.log(out);"
+  },
+  {
+    "slug": "count-pairs-divisible-by-k",
+    "code": "C",
+    "title": "أزواج مجموعها يقبل القسمة على k",
+    "title_en": "Pairs Divisible by K",
+    "topic": "Math",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح، وعدد k. المطلوب عدد الأزواج (i < j) اللي مجموعها بيقبل القسمة على k.\n\nمثال: [1, 2, 3, 4, 5] وk = 5: الأزواج (1,4) و(2,3) بس، فالجواب 2.\n\nتجريب كل الأزواج O(n²). بس مجموع أي عددين بيقبل القسمة على k لو باقي القسمة بتاعهم بيجمع لـ k، فتقدر تعد باقي كل قيمة وتجمع.",
+    "input_format": "السطر الأول فيه n وk. السطر التاني فيه n عدد صحيح.",
+    "output_format": "اطبع عدد الأزواج.",
+    "constraints": [
+      "1 ≤ n ≤ 200000",
+      "1 ≤ k ≤ 10^9",
+      "-10^9 ≤ القيم ≤ 10^9",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "5 5\n1 2 3 4 5\n",
+        "output": "2\n"
+      },
+      {
+        "input": "3 2\n1 2 3\n",
+        "output": "1\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "5 5\n1 2 3 4 5\n",
+        "is_sample": true
+      },
+      {
+        "input": "3 2\n1 2 3\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 3\n7\n"
+      },
+      {
+        "input": "4 4\n2 2 6 6\n"
+      },
+      {
+        "input": "3 1\n5 6 7\n"
+      },
+      {
+        "input": "5 3\n3 6 9 1 2\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "شوف باقي القسمة لكل قيمة."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "عدّ كل باقي، وبعدها باقي r بيتزاوج مع k-r."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "لكل باقي r: أضف cnt[r]×cnt[k-r]، وباقي 0 بيتزاوج مع نفسه بـ cnt×(cnt-1)/2."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1];\nconst cnt=new Map();\nfor(let i=0;i<n;i++){\n  let r=((d[2+i]%k)+k)%k;\n  cnt.set(r,(cnt.get(r)??0)+1);\n}\nlet res=0;\nfor(const [r,c] of cnt){\n  if(r===0) res += c*(c-1)/2;\n  else {\n    const o=k-r;\n    if(o>r) res += c*(cnt.get(o)??0);\n    else if(o===r) res += c*(c-1)/2;\n  }\n}\nconsole.log(res);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1];\nconst a=d.slice(2,2+n);\nlet c=0;\nfor(let i=0;i<n;i++) for(let j=i+1;j<n;j++) if((a[i]+a[j])%k===0) c++;\nconsole.log(c);"
+  },
+  {
+    "slug": "bitwise-and-range",
+    "code": "D",
+    "title": "AND لكل الأعداد في نطاق",
+    "title_en": "Bitwise AND of a Range",
+    "topic": "Bitmask",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك عددين l وr. المطلوب نتيجة عملية AND على كل الأعداد الصحيحة من l لـ r.\n\nمثال: l = 5 وr = 7 → 5 AND 6 AND 7 = 101 AND 110 AND 111 = 100 = 4. وl = 0 وr = 0 → 0. وl = 1 وr = 4 → 0.\n\nالمرور على كل الأعداد ممكن يكون بطيء جدًا لو النطاق كبير. فكّر إن الـ AND بيصفّر البتات اللي بتختلف بين l وr، فتقدر تقصّر النطاق بالتحويل لليمين.",
+    "input_format": "سطر واحد فيه l وr.",
+    "output_format": "اطبع نتيجة الـ AND.",
+    "constraints": [
+      "0 ≤ l ≤ r ≤ 10^18",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "5 7\n",
+        "output": "4\n"
+      },
+      {
+        "input": "0 0\n",
+        "output": "0\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "5 7\n",
+        "is_sample": true
+      },
+      {
+        "input": "0 0\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 4\n"
+      },
+      {
+        "input": "7 7\n"
+      },
+      {
+        "input": "10 12\n"
+      },
+      {
+        "input": "1000000000000000000 1000000000000000000\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "البتات المشتركة بس هي اللي بتفضل 1."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "طالما l وr مختلفين، شيل آخر بت منهم واتحرك لليمين."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "عدّ مرات الإزاحة لحد ما l == r، وبعدها رجّع l مزاح لليسار بنفس العدد."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(BigInt);\nlet l=d[0], r=d[1];\nlet shift=0n;\nwhile(l<r){ l>>=1n; r>>=1n; shift++; }\nconsole.log(String(l<<shift));",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(BigInt);\nlet l=d[0], r=d[1];\nlet res=l;\nfor(let x=l;x<=r;x++) res&=x;\nconsole.log(String(res));"
+  },
+  {
+    "slug": "count-pairs-with-sum-less-than-k",
+    "code": "E",
+    "title": "أزواج مجموعها أقل من k",
+    "title_en": "Pairs With Sum Less Than K",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح، وعدد k. المطلوب عدد الأزواج (i < j) اللي مجموعها أقل من k.\n\nمثال: [1, 2, 3, 4, 5] وk = 7: الأزواج (1,2) و(1,3) و(1,4) و(1,5) و(2,3) و(2,4) → 6.\n\nتجريب كل الأزواج O(n²). لو رتّبت المصفوفة، تقدر بمؤشرين من الطرفين تعدّ كل الأزواج المناسبة مع كل خطوة بدل ما تجرّبها واحدة واحدة.",
+    "input_format": "السطر الأول فيه n وk. السطر التاني فيه n عدد صحيح.",
+    "output_format": "اطبع عدد الأزواج.",
+    "constraints": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ القيم و k ≤ 10^9",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "5 7\n1 2 3 4 5\n",
+        "output": "6\n"
+      },
+      {
+        "input": "3 0\n1 2 3\n",
+        "output": "0\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "5 7\n1 2 3 4 5\n",
+        "is_sample": true
+      },
+      {
+        "input": "3 0\n1 2 3\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 10\n5\n"
+      },
+      {
+        "input": "4 100\n1 2 3 4\n"
+      },
+      {
+        "input": "4 5\n-1 0 1 2\n"
+      },
+      {
+        "input": "5 10\n5 5 5 5 5\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "الترتيب بيسهّل العدّ."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "مؤشرين: أصغر عنصر وأكبر عنصر."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "لو a[l]+a[r] < k يبقى كل الأزواج من l مع أي r ينفعوا → أضف (r-l) وحرّك l، وإلا حرّك r."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1];\nconst a=d.slice(2,2+n).sort((x,y)=>x-y);\nlet l=0, r=n-1, res=0;\nwhile(l<r){\n  if(a[l]+a[r]<k){ res+=r-l; l++; }\n  else r--;\n}\nconsole.log(res);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1];\nconst a=d.slice(2,2+n);\nlet c=0;\nfor(let i=0;i<n;i++) for(let j=i+1;j<n;j++) if(a[i]+a[j]<k) c++;\nconsole.log(c);"
+  },
+  {
+    "slug": "longest-arithmetic-subarray",
+    "code": "F",
+    "title": "أطول جزء بفرق ثابت",
+    "title_en": "Longest Arithmetic Subarray",
+    "topic": "DP",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح. المطلوب طول أطول جزء متصل الفرق بين كل عنصرين متجاورين فيه ثابت.\n\nمثال: [3, 6, 9, 12] الفرق دايمًا 3، فالجواب 4. و[9, 4, 7, 2, 10] أطول جزء [4, 7, 10] بفرق 3، فالجواب 3. و[1, 2, 4] أطول جزء طوله 2.\n\nأي جزئين متجاورين بيعملوا جزء بفرق ثابت، فابدأ من طول 2 وكمّل ما دام الفرق ثابت.",
+    "input_format": "السطر الأول فيه n. السطر التاني فيه n عدد صحيح.",
+    "output_format": "اطبع طول أطول جزء بفرق ثابت.",
+    "constraints": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ القيم ≤ 10^9",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "4\n3 6 9 12\n",
+        "output": "4\n"
+      },
+      {
+        "input": "3\n1 2 4\n",
+        "output": "2\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "4\n3 6 9 12\n",
+        "is_sample": true
+      },
+      {
+        "input": "3\n1 2 4\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n5\n"
+      },
+      {
+        "input": "5\n9 4 7 2 10\n"
+      },
+      {
+        "input": "2\n1 3\n"
+      },
+      {
+        "input": "5\n5 5 5 5 5\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "قارن الفرق بين كل عنصرين متجاورين."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "خلي عدّاد للطول الحالي، وصفّره لو الفرق اتغير."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "مرور واحد: لو الفرق الحالي زي اللي قبله زوّد الطول، وإلا ابدأ من 2، وحدّث أفضل طول."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nif(n<2){ console.log(n); process.exit(0); }\nlet best=2, cur=2;\nfor(let i=2;i<n;i++){\n  if(a[i]-a[i-1]===a[i-1]-a[i-2]) cur++;\n  else cur=2;\n  if(cur>best) best=cur;\n}\nconsole.log(best);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nlet best=Math.min(n,2);\nfor(let i=0;i<n;i++){\n  for(let j=i+1;j<n;j++){\n    const diff=a[j]-a[j-1];\n    let k=j+1;\n    while(k<n && a[k]-a[k-1]===diff) k++;\n    best=Math.max(best, k-i);\n    break;\n  }\n}\nconsole.log(best);"
+  }
+]

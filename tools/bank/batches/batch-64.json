@@ -1,0 +1,652 @@
+[
+ {
+  "slug": "topological-order-lexicographic",
+  "code": "A",
+  "title": "ترتيب المهام الأصغر معجميًا",
+  "title_en": "Lexicographically Smallest Topological Order",
+  "topic": "Graphs",
+  "difficulty": "Medium",
+  "statement_ar": "## المسألة\n\nعندك n مهمة مرقمة من 1 لـ n، و m شرط ترتيب: الشرط u v معناه إن المهمة u لازم تتعمل قبل المهمة v.\n\nالمطلوب ترتيب فيه كل المهام بحيث كل الشروط تتحقق، ولو فيه أكتر من ترتيب صحيح اختار الترتيب الأصغر معجميًا، يعني اللي بيبدأ بأصغر رقم ممكن وبعدها اللي بعده وهكذا.\n\nلو الشروط فيها دور مغلق ومفيش أي ترتيب ممكن، اطبع -1.\n\nمثال: مهمتين وشرط 2 1 → الترتيب 2 1 هو الوحيد. ولو مفيش شروط خالص فالأصغر معجميًا هو 1 2 3.",
+  "input_format": "السطر الأول فيه n و m. بعدهم m سطر، كل سطر فيه u و v بمعنى u قبل v.",
+  "output_format": "اطبع الترتيب مفصول بمسافات، أو -1 لو مستحيل.",
+  "constraints": [
+   "1 ≤ n ≤ 200000",
+   "0 ≤ m ≤ 200000",
+   "مفيش شرط مكرر",
+   "الزمن المتاح: 2 ثانية",
+   "الذاكرة المتاحة: 256 ميجابايت"
+  ],
+  "points": 100,
+  "samples": [
+   {
+    "input": "2 1\n2 1\n",
+    "output": "2 1\n"
+   },
+   {
+    "input": "4 2\n1 3\n2 3\n",
+    "output": "1 2 3 4\n"
+   }
+  ],
+  "tests": [
+   {
+    "input": "2 1\n2 1\n",
+    "is_sample": true
+   },
+   {
+    "input": "4 2\n1 3\n2 3\n",
+    "is_sample": true
+   },
+   {
+    "input": "1 0\n"
+   },
+   {
+    "input": "3 3\n1 2\n2 3\n3 1\n"
+   },
+   {
+    "input": "5 4\n5 1\n5 2\n1 3\n2 3\n"
+   },
+   {
+    "input": "6 6\n3 1\n3 2\n1 4\n2 4\n4 5\n4 6\n"
+   },
+   {
+    "input": "7 6\n7 6\n6 5\n5 4\n4 3\n3 2\n2 1\n"
+   }
+  ],
+  "hints": [
+   {
+    "level": 1,
+    "title": "توجيه عام",
+    "text": "المهمة اللي مفيش أي مهمة قبلها جاهزة تتعمل في أي وقت."
+   },
+   {
+    "level": 2,
+    "title": "أقرب للحل",
+    "text": "احسب لكل مهمة عدد الشروط اللي عليها، وابدأ بالمهام اللي عددها صفر."
+   },
+   {
+    "level": 3,
+    "title": "شبه الحل",
+    "text": "حط المهام الجاهزة في طابور أولوية صغير، كل مرة خد الأصغر، اطبعه، ونقّص شرط من المهام اللي بعده، ولو خلصت المهام كلها يبقى تمام وإلا -1."
+   }
+  ],
+  "solution": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0], m = src[1];\nconst adj = Array.from({ length: n + 1 }, () => []);\nconst indeg = new Array(n + 1).fill(0);\nlet p = 2;\nfor (let i = 0; i < m; i += 1) {\n  const u = src[p++], v = src[p++];\n  adj[u].push(v); indeg[v] += 1;\n}\nconst heap = [];\nconst push = (x) => { heap.push(x); let i = heap.length - 1; while (i > 0) { const par = (i - 1) >> 1; if (heap[par] <= heap[i]) break; [heap[par], heap[i]] = [heap[i], heap[par]]; i = par; } };\nconst pop = () => { const top = heap[0]; const last = heap.pop(); if (heap.length) { heap[0] = last; let i = 0; for (;;) { const l = 2 * i + 1, r = l + 1; let small = i; if (l < heap.length && heap[l] < heap[small]) small = l; if (r < heap.length && heap[r] < heap[small]) small = r; if (small === i) break; [heap[small], heap[i]] = [heap[i], heap[small]]; i = small; } } return top; };\nfor (let i = 1; i <= n; i += 1) if (indeg[i] === 0) push(i);\nconst order = [];\nwhile (heap.length) {\n  const u = pop();\n  order.push(u);\n  for (const v of adj[u]) { indeg[v] -= 1; if (indeg[v] === 0) push(v); }\n}\nif (order.length !== n) console.log(-1);\nelse console.log(order.join(' '));",
+  "brute": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0], m = src[1];\nconst edges = [];\nlet p = 2;\nfor (let i = 0; i < m; i += 1) { edges.push([src[p], src[p + 1]]); p += 2; }\nconst done = new Array(n + 1).fill(false);\nconst order = [];\nfor (let step = 0; step < n; step += 1) {\n  let pick = -1;\n  for (let v = 1; v <= n; v += 1) {\n    if (done[v]) continue;\n    let ready = true;\n    for (const [a, b] of edges) if (b === v && !done[a]) { ready = false; break; }\n    if (ready) { pick = v; break; }\n  }\n  if (pick === -1) { console.log(-1); process.exit(0); }\n  done[pick] = true;\n  order.push(pick);\n}\nconsole.log(order.join(' '));"
+ },
+ {
+  "slug": "max-flow-value",
+  "code": "B",
+  "title": "أقصى تدفق في شبكة",
+  "title_en": "Maximum Flow Value",
+  "topic": "Graphs",
+  "difficulty": "Hard",
+  "statement_ar": "## المسألة\n\nعندك شبكة فيها n عقدة مرقمة من 1 لـ n و m أنبوب، كل أنبوب من u لـ v وليه سعة قصوى c (كمية ممكن تعدي فيه).\n\nالمصدر هو العقدة 1، والمصب هو العقدة n. المطلوب أقصى كمية تقدر توصل من المصدر للمصب في نفس الوقت، مع مراعاة إن أي أنبوب ميقدرش يعدي فيه أكتر من سعته.\n\nمثال: 3 عقد وأنبوبين من 1 لـ 2 سعة 5 ومن 2 لـ 3 سعة 3 → أقصى تدفق 3، لأن الأنبوب التاني بيحدد الكمية.",
+  "input_format": "السطر الأول فيه n و m. بعدهم m سطر، كل سطر فيه u و v و c.",
+  "output_format": "اطبع عدد صحيح واحد: قيمة أقصى تدفق.",
+  "constraints": [
+   "2 ≤ n ≤ 60",
+   "0 ≤ m ≤ 500",
+   "1 ≤ c ≤ 10^6",
+   "مفيش أنبوب من عقدة لنفسها",
+   "الزمن المتاح: 2 ثانية",
+   "الذاكرة المتاحة: 256 ميجابايت"
+  ],
+  "points": 100,
+  "samples": [
+   {
+    "input": "3 2\n1 2 5\n2 3 3\n",
+    "output": "3\n"
+   },
+   {
+    "input": "4 4\n1 2 4\n1 3 2\n2 4 3\n3 4 5\n",
+    "output": "5\n"
+   }
+  ],
+  "tests": [
+   {
+    "input": "3 2\n1 2 5\n2 3 3\n",
+    "is_sample": true
+   },
+   {
+    "input": "4 4\n1 2 4\n1 3 2\n2 4 3\n3 4 5\n",
+    "is_sample": true
+   },
+   {
+    "input": "2 1\n1 2 7\n"
+   },
+   {
+    "input": "2 0\n"
+   },
+   {
+    "input": "5 6\n1 2 10\n1 3 10\n2 4 4\n3 4 9\n4 5 100\n2 3 1\n"
+   },
+   {
+    "input": "6 7\n1 2 3\n1 3 3\n2 4 2\n3 4 2\n4 5 3\n2 5 1\n5 6 4\n"
+   },
+   {
+    "input": "4 5\n1 2 1000000\n2 4 1000000\n1 3 1\n3 2 1\n3 4 1000000\n"
+   }
+  ],
+  "hints": [
+   {
+    "level": 1,
+    "title": "توجيه عام",
+    "text": "ابدأ بتدفق صفر، ودوّر على أي مسار من المصدر للمصب فيه سعة متبقية، وزوّد التدفق بأقل سعة على المسار."
+   },
+   {
+    "level": 2,
+    "title": "أقرب للحل",
+    "text": "محتاج تقدر ترجع جزء من التدفق لو المسار اللي اخترته كان وحش، فخلي لكل أنبوب أنبوب عكسي بسعة متبقية."
+   },
+   {
+    "level": 3,
+    "title": "شبه الحل",
+    "text": "استخدم BFS كل مرة تلاقي أقصر مسار في شبكة السعات المتبقية (Edmonds-Karp)، وكرر لحد ما مفيش مسار، واجمع الكميات."
+   }
+  ],
+  "solution": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0], m = src[1];\nconst cap = Array.from({ length: n + 1 }, () => new Array(n + 1).fill(0));\nlet p = 2;\nfor (let i = 0; i < m; i += 1) {\n  const u = src[p++], v = src[p++], c = src[p++];\n  cap[u][v] += c;\n}\nconst s = 1, t = n;\nlet flow = 0;\nfor (;;) {\n  const parent = new Array(n + 1).fill(0);\n  parent[s] = -1;\n  const queue = [s];\n  for (let qi = 0; qi < queue.length && !parent[t]; qi += 1) {\n    const u = queue[qi];\n    for (let v = 1; v <= n; v += 1) {\n      if (!parent[v] && v !== s && cap[u][v] > 0) { parent[v] = u; queue.push(v); }\n    }\n  }\n  if (!parent[t]) break;\n  let add = Infinity;\n  for (let v = t; v !== s; v = parent[v]) add = Math.min(add, cap[parent[v]][v]);\n  for (let v = t; v !== s; v = parent[v]) {\n    cap[parent[v]][v] -= add;\n    cap[v][parent[v]] += add;\n  }\n  flow += add;\n}\nconsole.log(flow);",
+  "brute": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0], m = src[1];\nconst cap = Array.from({ length: n + 1 }, () => new Array(n + 1).fill(0));\nlet p = 2;\nfor (let i = 0; i < m; i += 1) {\n  const u = src[p++], v = src[p++], c = src[p++];\n  cap[u][v] += c;\n}\nconst s = 1, t = n;\nconst seen = new Array(n + 1).fill(false);\nconst dfs = (u, pushed) => {\n  if (u === t) return pushed;\n  seen[u] = true;\n  for (let v = 1; v <= n; v += 1) {\n    if (!seen[v] && cap[u][v] > 0) {\n      const got = dfs(v, Math.min(pushed, cap[u][v]));\n      if (got > 0) {\n        cap[u][v] -= got;\n        cap[v][u] += got;\n        return got;\n      }\n    }\n  }\n  return 0;\n};\nlet flow = 0;\nfor (;;) {\n  seen.fill(false);\n  const got = dfs(s, Infinity);\n  if (got === 0) break;\n  flow += got;\n}\nconsole.log(flow);"
+ },
+ {
+  "slug": "largest-number-concatenation",
+  "code": "C",
+  "title": "أكبر عدد من دمج الأعداد",
+  "title_en": "Largest Number by Concatenation",
+  "topic": "Greedy",
+  "difficulty": "Medium",
+  "statement_ar": "## المسألة\n\nعندك n عدد صحيح غير سالب. المطلوب ترتبهم وتمدهم ورا بعض في نص واحد بحيث الرقم الناتج يبقى أكبر عدد ممكن.\n\nكل الأعداد لازم تتدخل مرة واحدة بالظبط، والناتج بيطلع كنص لأن ممكن يكون أطول من أي عدد صحيح عادي.\n\nمثال: الأعداد 3 و 30 و 34 → الترتيب 34 3 30 بيدي 34330، وده أكبر من 33034 أو 30334. ومثال تاني: 9 و 8 → 98.",
+  "input_format": "السطر الأول فيه n. السطر التاني فيه n عدد صحيح.",
+  "output_format": "اطبع نص واحد: أكبر عدد ممكن.",
+  "constraints": [
+   "1 ≤ n ≤ 7",
+   "0 ≤ a[i] ≤ 10^4",
+   "الزمن المتاح: 1 ثانية",
+   "الذاكرة المتاحة: 256 ميجابايت"
+  ],
+  "points": 100,
+  "samples": [
+   {
+    "input": "3\n3 30 34\n",
+    "output": "34330\n"
+   },
+   {
+    "input": "2\n9 8\n",
+    "output": "98\n"
+   }
+  ],
+  "tests": [
+   {
+    "input": "3\n3 30 34\n",
+    "is_sample": true
+   },
+   {
+    "input": "2\n9 8\n",
+    "is_sample": true
+   },
+   {
+    "input": "1\n0\n"
+   },
+   {
+    "input": "3\n0 0 0\n"
+   },
+   {
+    "input": "4\n1 2 3 4\n"
+   },
+   {
+    "input": "5\n121 12 1 100 0\n"
+   },
+   {
+    "input": "7\n999 99 9 90 909 900 9\n"
+   }
+  ],
+  "hints": [
+   {
+    "level": 1,
+    "title": "توجيه عام",
+    "text": "المقارنة بين عددين مش بأيهم أكبر، لكن بأنهي ترتيب ليهم الاتنين بيدي نص أكبر."
+   },
+   {
+    "level": 2,
+    "title": "أقرب للحل",
+    "text": "قارن a و b بإنك تبص على a+b مقابل b+a كنصوص، واللي أكبر يبقى يتقدم."
+   },
+   {
+    "level": 3,
+    "title": "شبه الحل",
+    "text": "حوّل كل الأعداد لنصوص، رتبهم بمقارنة (x + y) مقابل (y + x) تنازليًا، وبعدها ادمجهم."
+   }
+  ],
+  "solution": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/);\nconst n = Number(src[0]);\nconst parts = src.slice(1, 1 + n);\nparts.sort((a, b) => (b + a).localeCompare(a + b));\nconsole.log(parts.join(''));",
+  "brute": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/);\nconst n = Number(src[0]);\nconst parts = src.slice(1, 1 + n);\nconst used = new Array(n).fill(false);\nlet best = '';\nconst walk = (acc, left) => {\n  if (left === 0) { if (acc.length > best.length || (acc.length === best.length && acc > best)) best = acc; return; }\n  for (let i = 0; i < n; i += 1) {\n    if (used[i]) continue;\n    used[i] = true;\n    walk(acc + parts[i], left - 1);\n    used[i] = false;\n  }\n};\nwalk('', n);\nconsole.log(best);"
+ },
+ {
+  "slug": "count-derangements",
+  "code": "D",
+  "title": "عدد التباديل بدون عنصر في مكانه",
+  "title_en": "Count Derangements",
+  "topic": "DP",
+  "difficulty": "Medium",
+  "statement_ar": "## المسألة\n\nعندك n عنصر مرقمين من 1 لـ n، وعايز تعيد ترتيبهم بحيث مفيش أي عنصر يفضل في مكانه الأصلي.\n\nالمطلوب عدد التباديل اللي فيها الشرط ده، والباقي على 1,000,000,007.\n\nمثال: n = 3 التباديل اللي مفيش عنصر في مكانه هما (2,3,1) و (3,1,2)، فالجواب 2. ولما n = 1 مستحيل فالجواب 0، ولما n = 2 الجواب 1.",
+  "input_format": "سطر واحد فيه العدد n.",
+  "output_format": "اطبع عدد صحيح واحد: عدد التباديل modulo 1,000,000,007.",
+  "constraints": [
+   "1 ≤ n ≤ 10^5",
+   "الزمن المتاح: 1 ثانية",
+   "الذاكرة المتاحة: 256 ميجابايت"
+  ],
+  "points": 100,
+  "samples": [
+   {
+    "input": "3\n",
+    "output": "2\n"
+   },
+   {
+    "input": "2\n",
+    "output": "1\n"
+   }
+  ],
+  "tests": [
+   {
+    "input": "3\n",
+    "is_sample": true
+   },
+   {
+    "input": "2\n",
+    "is_sample": true
+   },
+   {
+    "input": "1\n"
+   },
+   {
+    "input": "4\n"
+   },
+   {
+    "input": "10\n"
+   },
+   {
+    "input": "100000\n"
+   }
+  ],
+  "hints": [
+   {
+    "level": 1,
+    "title": "توجيه عام",
+    "text": "فكر في العنصر الأول: هو مش هيقعد في مكانه، فهيروح لمكان واحد من n−1 مكان."
+   },
+   {
+    "level": 2,
+    "title": "أقرب للحل",
+    "text": "بعد ما تحط العنصر الأول في مكان t، العنصر اللي مكانه t إما يروح مكان الأول أو يروح مكان تاني، وكل حالة بتتحول لمسألة أصغر."
+   },
+   {
+    "level": 3,
+    "title": "شبه الحل",
+    "text": "D(n) = (n−1) × (D(n−1) + D(n−2)) مع D(0) = 1 و D(1) = 0، واحسب من تحت لفوق بالباقي."
+   }
+  ],
+  "solution": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nconst MOD = 1000000007n;\nlet a = 1n, b = 0n;\nif (n === 0) console.log(0);\nelse if (n === 1) console.log(0);\nelse {\n  for (let i = 2; i <= n; i += 1) {\n    const cur = (BigInt(i - 1) * ((b + a) % MOD)) % MOD;\n    a = b;\n    b = cur;\n  }\n  console.log(b.toString());\n}",
+  "brute": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nconst MOD = 1000000007n;\nconst mod = (x) => ((x % MOD) + MOD) % MOD;\nconst power = (b, e) => { let r = 1n; b %= MOD; while (e > 0n) { if (e & 1n) r = r * b % MOD; b = b * b % MOD; e >>= 1n; } return r; };\nconst fact = new Array(n + 1); const inv = new Array(n + 1);\nfact[0] = 1n;\nfor (let i = 1; i <= n; i += 1) fact[i] = fact[i - 1] * BigInt(i) % MOD;\ninv[n] = power(fact[n], MOD - 2n);\nfor (let i = n; i >= 1; i -= 1) inv[i - 1] = inv[i] * BigInt(i) % MOD;\nlet total = 0n;\nfor (let k = 0; k <= n; k += 1) {\n  const c = fact[n] * inv[k] % MOD * inv[n - k] % MOD;\n  const term = c * fact[n - k] % MOD;\n  total = k % 2 === 0 ? mod(total + term) : mod(total - term);\n}\nconsole.log(total.toString());"
+ },
+ {
+  "slug": "smallest-divisor-threshold",
+  "code": "E",
+  "title": "أصغر قاسم تحت حد معين",
+  "title_en": "Smallest Divisor Given a Threshold",
+  "topic": "Binary Search",
+  "difficulty": "Medium",
+  "statement_ar": "## المسألة\n\nعندك مصفوفة أعداد صحيحة موجبة، وعندك حد threshold.\n\nلأي قاسم d موجب، احسب مجموع ceil(a[i] / d) لكل عنصر. المطلوب أصغر d بحيث المجموع ده يبقى أصغر من أو يساوي threshold.\n\nمثال: المصفوفة [1, 2, 5, 9] والحد 6 → لو d = 5 المجموع 1 + 1 + 1 + 2 = 5، ولو d = 4 المجموع 1 + 1 + 2 + 3 = 7 أكبر من 6، فالجواب 5.",
+  "input_format": "السطر الأول فيه n و threshold. السطر التاني فيه n عدد صحيح.",
+  "output_format": "اطبع عدد صحيح واحد: أصغر قاسم.",
+  "constraints": [
+   "1 ≤ n ≤ 50000",
+   "1 ≤ threshold ≤ 10^6",
+   "1 ≤ a[i] ≤ 10^6",
+   "الزمن المتاح: 2 ثانية",
+   "الذاكرة المتاحة: 256 ميجابايت"
+  ],
+  "points": 100,
+  "samples": [
+   {
+    "input": "4 6\n1 2 5 9\n",
+    "output": "5\n"
+   },
+   {
+    "input": "1 1\n7\n",
+    "output": "7\n"
+   }
+  ],
+  "tests": [
+   {
+    "input": "4 6\n1 2 5 9\n",
+    "is_sample": true
+   },
+   {
+    "input": "1 1\n7\n",
+    "is_sample": true
+   },
+   {
+    "input": "1 2\n1\n"
+   },
+   {
+    "input": "3 3\n1 1 1\n"
+   },
+   {
+    "input": "5 5\n10 20 30 40 50\n"
+   },
+   {
+    "input": "6 12\n2 3 5 7 11 13\n"
+   },
+   {
+    "input": "8 20\n100 200 300 400 500 600 700 800\n"
+   }
+  ],
+  "hints": [
+   {
+    "level": 1,
+    "title": "توجيه عام",
+    "text": "كل ما القاسم يكبر، المجموع بيقل أو يفضل زي ما هو. الخاصية دي مهمة."
+   },
+   {
+    "level": 2,
+    "title": "أقرب للحل",
+    "text": "لو عرفت تحسب المجموع بسرعة لقاسم معين، تقدر تجرب القواسم بترتيب."
+   },
+   {
+    "level": 3,
+    "title": "شبه الحل",
+    "text": "اعمل بحث ثنائي على d بين 1 وأكبر عنصر، وكل مرة احسب المجموع؛ لو ≤ threshold يبقى ده مرشح وروح للنص الأصغر، وإلا روح للأكبر."
+   }
+  ],
+  "solution": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0], threshold = src[1];\nconst a = src.slice(2, 2 + n);\nlet max = 0;\nfor (const x of a) if (x > max) max = x;\nlet lo = 1, hi = max;\nwhile (lo < hi) {\n  const mid = Math.floor((lo + hi) / 2);\n  let sum = 0;\n  for (const x of a) { sum += Math.ceil(x / mid); if (sum > threshold) break; }\n  if (sum <= threshold) hi = mid;\n  else lo = mid + 1;\n}\nconsole.log(lo);",
+  "brute": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0], threshold = src[1];\nconst a = src.slice(2, 2 + n);\nlet max = 0;\nfor (const x of a) if (x > max) max = x;\nfor (let d = 1; d <= max; d += 1) {\n  let sum = 0;\n  for (const x of a) sum += Math.ceil(x / d);\n  if (sum <= threshold) { console.log(d); process.exit(0); }\n}\nconsole.log(max);"
+ },
+ {
+  "slug": "matrix-median-sorted-rows",
+  "code": "F",
+  "title": "وسيط مصفوفة صفوفها مرتبة",
+  "title_en": "Median of a Row-Sorted Matrix",
+  "topic": "Binary Search",
+  "difficulty": "Hard",
+  "statement_ar": "## المسألة\n\nعندك شبكة فيها n صف و m عمود، كل صف فيها مرتب تصاعديًا، وعدد العناصر الكلي فردي.\n\nالمطلوب الوسيط، يعني العنصر اللي ترتيبه (n × m + 1) / 2 في الترتيب التصاعدي لكل عناصر الشبكة.\n\nمثال: الشبكة [1 3 5] و[2 6 9] و[3 6 9] فيها 9 عناصر، مرتبة: 1 2 3 3 5 6 6 9 9، والوسيط (الخامس) هو 5.",
+  "input_format": "السطر الأول فيه n و m. بعدهم n سطر، كل سطر فيه m عدد صحيح مرتب تصاعديًا.",
+  "output_format": "اطبع عدد صحيح واحد: الوسيط.",
+  "constraints": [
+   "1 ≤ n, m ≤ 100",
+   "n × m فردي",
+   "0 ≤ a[i][j] ≤ 10^9",
+   "كل صف مرتب تصاعديًا",
+   "الزمن المتاح: 2 ثانية",
+   "الذاكرة المتاحة: 256 ميجابايت"
+  ],
+  "points": 100,
+  "samples": [
+   {
+    "input": "3 3\n1 3 5\n2 6 9\n3 6 9\n",
+    "output": "5\n"
+   },
+   {
+    "input": "1 1\n42\n",
+    "output": "42\n"
+   }
+  ],
+  "tests": [
+   {
+    "input": "3 3\n1 3 5\n2 6 9\n3 6 9\n",
+    "is_sample": true
+   },
+   {
+    "input": "1 1\n42\n",
+    "is_sample": true
+   },
+   {
+    "input": "1 3\n5 10 15\n"
+   },
+   {
+    "input": "3 1\n1\n7\n9\n"
+   },
+   {
+    "input": "3 3\n1 2 3\n4 5 6\n7 8 9\n"
+   },
+   {
+    "input": "5 3\n1 1 1\n2 2 2\n3 3 3\n4 4 4\n5 5 5\n"
+   },
+   {
+    "input": "3 5\n0 1 2 3 4\n5 6 7 8 9\n10 11 12 13 14\n"
+   }
+  ],
+  "hints": [
+   {
+    "level": 1,
+    "title": "توجيه عام",
+    "text": "جمع كل العناصر وترتيبها بيشتغل لو العدد صغير، بس مش هتستفيد من إن الصفوف مرتبة."
+   },
+   {
+    "level": 2,
+    "title": "أقرب للحل",
+    "text": "في أي قيمة x، تقدر تعد كام عنصر في الشبكة أصغر من أو يساوي x بسرعة، لأن كل صف مرتب."
+   },
+   {
+    "level": 3,
+    "title": "شبه الحل",
+    "text": "اعمل بحث ثنائي على القيمة بين أصغر وأكبر عنصر، وفي كل خطوة عدّ العناصر ≤ mid في كل صف، واختار أصغر قيمة عددها ≥ الترتيب المطلوب."
+   }
+  ],
+  "solution": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0], m = src[1];\nconst rows = [];\nlet p = 2;\nfor (let i = 0; i < n; i += 1) { rows.push(src.slice(p, p + m)); p += m; }\nconst target = Math.floor((n * m + 1) / 2);\nlet lo = Infinity, hi = -Infinity;\nfor (const r of rows) { if (r[0] < lo) lo = r[0]; if (r[m - 1] > hi) hi = r[m - 1]; }\nconst countAtMost = (x) => {\n  let total = 0;\n  for (const r of rows) {\n    let a = 0, b = m;\n    while (a < b) { const mid = (a + b) >> 1; if (r[mid] <= x) a = mid + 1; else b = mid; }\n    total += a;\n  }\n  return total;\n};\nwhile (lo < hi) {\n  const mid = Math.floor((lo + hi) / 2);\n  if (countAtMost(mid) >= target) hi = mid;\n  else lo = mid + 1;\n}\nconsole.log(lo);",
+  "brute": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0], m = src[1];\nconst all = src.slice(2, 2 + n * m);\nall.sort((x, y) => x - y);\nconsole.log(all[Math.floor((all.length + 1) / 2) - 1]);"
+ },
+ {
+  "slug": "queue-using-two-stacks",
+  "code": "G",
+  "title": "طابور بمكدسين",
+  "title_en": "Queue Using Two Stacks",
+  "topic": "Data Structures",
+  "difficulty": "Easy",
+  "statement_ar": "## المسألة\n\nعايز تنفذ طابور (FIFO) بس عندك مكدسين بس، وبتوصلك q عملية:\n\n- push x: ضيف x في آخر الطابور.\n- pop: شيل العنصر اللي في أول الطابور واطبعه.\n\nمضمون إن كل pop بيجي والطابور فيه عنصر واحد على الأقل. المطلوب تطبع قيم العناصر اللي بتتشال بالترتيب.\n\nمثال: push 1 و push 2 و pop و push 3 و pop → الطباعة 1 وبعدها 2.",
+  "input_format": "السطر الأول فيه q. بعدهم q سطر، كل سطر فيه push وبعده العدد، أو pop لوحده.",
+  "output_format": "اطبع سطر لكل pop، فيه قيمة العنصر اللي خرج.",
+  "constraints": [
+   "1 ≤ q ≤ 200000",
+   "0 ≤ x ≤ 10^9",
+   "الزمن المتاح: 1 ثانية",
+   "الذاكرة المتاحة: 256 ميجابايت"
+  ],
+  "points": 100,
+  "samples": [
+   {
+    "input": "5\npush 1\npush 2\npop\npush 3\npop\n",
+    "output": "1\n2\n"
+   },
+   {
+    "input": "4\npush 7\npop\npush 8\npop\n",
+    "output": "7\n8\n"
+   }
+  ],
+  "tests": [
+   {
+    "input": "5\npush 1\npush 2\npop\npush 3\npop\n",
+    "is_sample": true
+   },
+   {
+    "input": "4\npush 7\npop\npush 8\npop\n",
+    "is_sample": true
+   },
+   {
+    "input": "1\npush 5\n"
+   },
+   {
+    "input": "2\npush 0\npop\n"
+   },
+   {
+    "input": "6\npush 1\npush 2\npush 3\npop\npop\npop\n"
+   },
+   {
+    "input": "8\npush 4\npush 5\npop\npush 6\npush 7\npop\npop\npop\n"
+   },
+   {
+    "input": "10\npush 9\npush 8\npush 7\npop\npush 6\npop\npush 5\npop\npop\npop\n"
+   }
+  ],
+  "hints": [
+   {
+    "level": 1,
+    "title": "توجيه عام",
+    "text": "المكدس بيطلع آخر حاجة دخلت، والطابور بيطلع أول حاجة دخلت، فمحتاج تعكس الترتيب."
+   },
+   {
+    "level": 2,
+    "title": "أقرب للحل",
+    "text": "خلي مكدسين: واحد للدخول وواحد للخروج، ولو الخروج فضي انقل كل عناصر الدخول ليه."
+   },
+   {
+    "level": 3,
+    "title": "شبه الحل",
+    "text": "في pop: لو مكدس الخروج فاضي، انقل كل عناصر مكدس الدخول إليه بالترتيب، وبعدها اعمل pop من مكدس الخروج."
+   }
+  ],
+  "solution": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst q = Number(lines[0]);\nconst inStack = [], outStack = [];\nconst result = [];\nfor (let i = 1; i <= q; i += 1) {\n  const parts = lines[i].trim().split(/\\s+/);\n  if (parts[0] === 'push') inStack.push(Number(parts[1]));\n  else {\n    if (outStack.length === 0) while (inStack.length) outStack.push(inStack.pop());\n    result.push(outStack.pop());\n  }\n}\nconsole.log(result.join('\\n'));",
+  "brute": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst q = Number(lines[0]);\nconst queue = [];\nconst result = [];\nfor (let i = 1; i <= q; i += 1) {\n  const parts = lines[i].trim().split(/\\s+/);\n  if (parts[0] === 'push') queue.push(Number(parts[1]));\n  else result.push(queue.shift());\n}\nconsole.log(result.join('\\n'));"
+ },
+ {
+  "slug": "next-smaller-element",
+  "code": "H",
+  "title": "أصغر عنصر على اليمين",
+  "title_en": "Next Smaller Element",
+  "topic": "Data Structures",
+  "difficulty": "Medium",
+  "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح. لكل عنصر عايز أول عنصر على يمينه أصغر منه بصراحة (مش أصغر أو يساوي).\n\nلو مفيش عنصر كده، اطبع -1 مكانه. والقيم المتساوية مش بتتحسب، يعني لازم اللي على اليمين يبقى أصغر فعلًا.\n\nمثال: [4, 5, 2, 10, 8] → للعنصر 4 أول أصغر على يمينه هو 2، و5 كمان 2، و2 مفيش فـ -1، و10 هو 8، و8 مفيش فـ -1، فالناتج 2 2 -1 8 -1.",
+  "input_format": "السطر الأول فيه n. السطر التاني فيه n عدد صحيح.",
+  "output_format": "اطبع n عدد صحيح مفصولين بمسافات.",
+  "constraints": [
+   "1 ≤ n ≤ 200000",
+   "−10^9 ≤ a[i] ≤ 10^9",
+   "الزمن المتاح: 1 ثانية",
+   "الذاكرة المتاحة: 256 ميجابايت"
+  ],
+  "points": 100,
+  "samples": [
+   {
+    "input": "5\n4 5 2 10 8\n",
+    "output": "2 2 -1 8 -1\n"
+   },
+   {
+    "input": "3\n1 2 3\n",
+    "output": "-1 -1 -1\n"
+   }
+  ],
+  "tests": [
+   {
+    "input": "5\n4 5 2 10 8\n",
+    "is_sample": true
+   },
+   {
+    "input": "3\n1 2 3\n",
+    "is_sample": true
+   },
+   {
+    "input": "1\n5\n"
+   },
+   {
+    "input": "4\n3 3 3 3\n"
+   },
+   {
+    "input": "5\n5 4 3 2 1\n"
+   },
+   {
+    "input": "6\n2 1 2 1 2 1\n"
+   },
+   {
+    "input": "7\n-1 0 -2 5 4 3 6\n"
+   }
+  ],
+  "hints": [
+   {
+    "level": 1,
+    "title": "توجيه عام",
+    "text": "لو بصيت على كل عنصر ولفيت على يمينه، الحل صح بس بطيء لما n تكبر."
+   },
+   {
+    "level": 2,
+    "title": "أقرب للحل",
+    "text": "العناصر اللي لسه مستنية إجابة بتفضل مرتبة، وكل عنصر جديد بيقفل مجموعة منهم مرة واحدة."
+   },
+   {
+    "level": 3,
+    "title": "شبه الحل",
+    "text": "امشي من اليمين للشمال بمكدس فيه العناصر اللي لسه ملقيتش أصغر منها، وشيل من المكدس كل عنصر أكبر من الحالي لأنه بقى له إجابة."
+   }
+  ],
+  "solution": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0];\nconst a = src.slice(1, 1 + n);\nconst res = new Array(n).fill(-1);\nconst stack = [];\nfor (let i = n - 1; i >= 0; i -= 1) {\n  while (stack.length && a[stack[stack.length - 1]] >= a[i]) stack.pop();\n  res[i] = stack.length ? a[stack[stack.length - 1]] : -1;\n  stack.push(i);\n}\nconsole.log(res.join(' '));",
+  "brute": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0];\nconst a = src.slice(1, 1 + n);\nconst res = [];\nfor (let i = 0; i < n; i += 1) {\n  let found = -1;\n  for (let j = i + 1; j < n; j += 1) if (a[j] < a[i]) { found = a[j]; break; }\n  res.push(found);\n}\nconsole.log(res.join(' '));"
+ },
+ {
+  "slug": "count-valid-ip-addresses",
+  "code": "I",
+  "title": "عدد عناوين IP الصحيحة",
+  "title_en": "Count Valid IP Addresses",
+  "topic": "Strings",
+  "difficulty": "Medium",
+  "statement_ar": "## المسألة\n\nعندك نص فيه أرقام بس. المطلوب عدد الطرق اللي تقدر تحط فيها 3 نقط وتقسم النص لأربع أجزاء، بحيث كل جزء يبقى عنوان IP صحيح.\n\nالجزء الصحيح شرطين: قيمته من 0 لـ 255، ومفيهوش صفر في الأول إلا لو الجزء نفسه صفر (يعني 01 مش صحيح، لكن 0 صحيح).\n\nمثال: 25525511135 فيه طريقتين: 255.255.11.135 و 255.255.111.35. والنص 0000 فيه طريقة واحدة: 0.0.0.0.",
+  "input_format": "سطر واحد فيه نص من الأرقام.",
+  "output_format": "اطبع عدد صحيح واحد: عدد الطرق الصحيحة.",
+  "constraints": [
+   "1 ≤ طول النص ≤ 12",
+   "النص أرقام من 0 لـ 9 بس",
+   "الزمن المتاح: 1 ثانية",
+   "الذاكرة المتاحة: 256 ميجابايت"
+  ],
+  "points": 100,
+  "samples": [
+   {
+    "input": "25525511135\n",
+    "output": "2\n"
+   },
+   {
+    "input": "0000\n",
+    "output": "1\n"
+   }
+  ],
+  "tests": [
+   {
+    "input": "25525511135\n",
+    "is_sample": true
+   },
+   {
+    "input": "0000\n",
+    "is_sample": true
+   },
+   {
+    "input": "1111\n"
+   },
+   {
+    "input": "101023\n"
+   },
+   {
+    "input": "123\n"
+   },
+   {
+    "input": "999999999999\n"
+   },
+   {
+    "input": "010010\n"
+   }
+  ],
+  "hints": [
+   {
+    "level": 1,
+    "title": "توجيه عام",
+    "text": "كل جزء طوله من 1 لـ 3 أرقام، وأربع أجزاء معناها إن مجموع الأطوال لازم يساوي طول النص."
+   },
+   {
+    "level": 2,
+    "title": "أقرب للحل",
+    "text": "جرب كل تقسيمة ممكنة للأطوال، وارفض أي جزء فيه صفر في الأول أو قيمته أكبر من 255."
+   },
+   {
+    "level": 3,
+    "title": "شبه الحل",
+    "text": "دالة ترجعي فيها بالجزء اللي بتوصلي له والموضع في النص، وكل مرة جربي أطوال 1 و2 و3، ولما تخلصي أربع أجزاء والنص خلص زوّدي العداد."
+   }
+  ],
+  "solution": "const s = require('fs').readFileSync(0, 'utf8').trim();\nconst valid = (part) => part.length >= 1 && part.length <= 3 && (part.length === 1 || part[0] !== '0') && Number(part) <= 255;\nlet count = 0;\nconst n = s.length;\nfor (let a = 1; a <= 3; a += 1) {\n  for (let b = 1; b <= 3; b += 1) {\n    for (let c = 1; c <= 3; c += 1) {\n      const d = n - a - b - c;\n      if (d < 1 || d > 3) continue;\n      const p1 = s.slice(0, a), p2 = s.slice(a, a + b), p3 = s.slice(a + b, a + b + c), p4 = s.slice(a + b + c);\n      if (valid(p1) && valid(p2) && valid(p3) && valid(p4)) count += 1;\n    }\n  }\n}\nconsole.log(count);",
+  "brute": "const s = require('fs').readFileSync(0, 'utf8').trim();\nconst valid = (part) => {\n  if (part.length < 1 || part.length > 3) return false;\n  if (part.length > 1 && part[0] === '0') return false;\n  return Number(part) <= 255;\n};\nlet count = 0;\nconst walk = (index, parts) => {\n  if (parts.length === 4) { if (index === s.length) count += 1; return; }\n  for (let len = 1; len <= 3; len += 1) {\n    if (index + len > s.length) return;\n    const part = s.slice(index, index + len);\n    if (!valid(part)) continue;\n    parts.push(part);\n    walk(index + len, parts);\n    parts.pop();\n  }\n};\nwalk(0, []);\nconsole.log(count);"
+ }
+]

@@ -145,6 +145,7 @@ icpc-hub/
 | [`docs/security.md`](docs/security.md) | كل بند في دليل الأمان ومكانه في الكود |
 | [`supabase/README.md`](supabase/README.md) | الجداول، سياسات RLS، وطريقة التشغيل |
 | [`judge/README.md`](judge/README.md) | تنصيب خدمة التصحيح على VPS خطوة بخطوة |
+| [`docs/judge-choice.md`](docs/judge-choice.md) | قرار محرك التصحيح: VPS ولا Judge0 ولا من غير تصحيح على اللايف — بتكلفة ومخاطر كل خيار |
 
 ## حالة المشروع بصراحة
 

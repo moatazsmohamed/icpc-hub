@@ -31,6 +31,7 @@
   ليه: من غيرها مفيش تصحيح — التسليم بيرجع `internal_error` واضح. النشرة العامة شغالة بـ `JUDGE_BACKEND=none`، وPiston مقفول افتراضيًا (`JUDGE_FALLBACK_TO_PISTON=0`) ومش بديل.
   الخطوات: مستخدم خدمة مش root، Docker، بناء الصور الثلاثة، `/etc/icpc-hub/judge.env` بتوكن مطابق لـ `JUDGE_SERVICE_TOKEN`، systemd، وبعدها `./smoke-test.sh`. البورت 2358 على `127.0.0.1` بس، والوصول من الـ API بممر آمن.
   تفاصيل: [`../judge/README.md`](../judge/README.md).
+  **القرار مكتوب بالتكلفة والمخاطر:** [`judge-choice.md`](judge-choice.md) — أربع خيارات (VPS ≈5.5€/شهر · `ce.judge0.com` مجاني بس التستات المخفية تطلع لخدمة عامة · Judge0 مستضاف من 45$/شهر · من غير تصحيح على اللايف) وتوصية لكل حالة.
 - [x] **التحقق من الدومين والـ CORS بعد النشر**
   ليه: السيرفر بيرفض يبدأ بـ `ALLOWED_ORIGINS=*`، وبيرفض `localhost` لما `NODE_ENV=production`.
   اتعمل (9 ديسمبر 2026): الواجهة المنشورة `icpc-hub.vercel.app` بتقرا من `icpc-hub-api.vercel.app` والشريط العلوي بيقول «بيانات حقيقية · API». CORS: طلب بـ `Origin: https://icpc-hub.vercel.app` بيرجع `access-control-allow-origin` صح، وأي أصل تاني مابيرجعش الهيدر خالص.

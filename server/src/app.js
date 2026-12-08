@@ -18,6 +18,7 @@ import { contestFeedRouter } from './routes/contestFeed.js';
 import { teamsRouter } from './routes/teams.js';
 import { reviewsRouter } from './routes/reviews.js';
 import { featuresRouter } from './routes/features.js';
+import { statsRouter } from './routes/stats.js';
 import { leaderboardRouter } from './routes/leaderboard.js';
 import { healthRouter } from './routes/health.js';
 import { adminRouter } from './routes/admin.js';
@@ -139,6 +140,7 @@ export function createApp() {
   // ---------------------------------------------------------------------------
   app.use('/healthz', healthRouter);
   app.use('/api/features', featuresRouter);
+  app.use('/api/stats', statsRouter);
   app.use('/api/auth', authRouter);
   app.use('/api/problems', problemsRouter);
   app.use('/api/submissions', submissionsRouter);

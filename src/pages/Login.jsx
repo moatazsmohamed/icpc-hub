@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import Brand from '../components/Brand';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { IconCheck, IconBolt, IconTarget, IconUsers } from '../components/Icons';
 import { login, register } from '../lib/endpoints.js';
 import { setDemoMode } from '../lib/session.js';
@@ -27,9 +27,12 @@ const points = [
 export default function Login() {
   const navigate = useNavigate();
   const t = useT();
-  const [mode, setMode] = useState('login');
+  // الصفحة الرئيسية بتبعت `?mode=register&role=coach` على زرار "سجل كمدرب"،
+  // فالفورم بيفتح على التسجيل والدور الصح من أول لحظة.
+  const [searchParams] = useSearchParams();
+  const [mode, setMode] = useState(() => (searchParams.get('mode') === 'register' ? 'register' : 'login'));
   // الدور بيتختار قبل التسجيل، وبيظهر على وضع الدخول ووضع إنشاء الحساب.
-  const [role, setRole] = useState('student');
+  const [role, setRole] = useState(() => (searchParams.get('role') === 'coach' ? 'coach' : 'student'));
   // مفيش أي بيانات دخول مكتوبة في الكود: كل اللي بيوصل للمتصفح بيتشاف.
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');

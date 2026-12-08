@@ -1,0 +1,408 @@
+[
+  {
+    "slug": "next-greater-element",
+    "code": "A",
+    "title": "العنصر الأكبر اللي بعده",
+    "title_en": "Next Greater Element",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح. لكل عنصر، المطلوب أول عنصر على يمينه أكبر منه. لو مفيش، اطبع -1.\n\nمثال: [2, 1, 3] → للعنصر 2 أول أكبر على اليمين 3، وللعنصر 1 أول أكبر 3، وللعنصر 3 مفيش فـ -1. الناتج: 3 3 -1.\n\nالبحث لكل عنصر لوحده O(n²). المكدّس بيخلّيك تمر مرة واحدة: كل عنصر جديد بيقفل كل العناصر الأصغر اللي مستنية.",
+    "input_format": "السطر الأول فيه n. السطر التاني فيه n عدد صحيح.",
+    "output_format": "اطبع n عدد: لكل عنصر أول أكبر منه على اليمين أو -1، بينهم مسافة.",
+    "constraints": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ القيم ≤ 10^9",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "3\n2 1 3\n",
+        "output": "3 3 -1\n"
+      },
+      {
+        "input": "2\n5 4\n",
+        "output": "-1 -1\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "3\n2 1 3\n",
+        "is_sample": true
+      },
+      {
+        "input": "2\n5 4\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n7\n"
+      },
+      {
+        "input": "4\n1 2 3 4\n"
+      },
+      {
+        "input": "5\n5 1 4 2 3\n"
+      },
+      {
+        "input": "3\n3 3 3\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "العناصر الصغيرة بتستنى عنصر أكبر منها يقفلها."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "خلي مكدّس فيه مواضع العناصر اللي لسه ملاقتش أكبر منها."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "لكل عنصر: طالما المكدّس مش فاضي والعنصر الحالي أكبر من قمته، سجّل الجواب للقمة واشيلها، وبعدها ادفع الموضع الحالي."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nconst res=new Array(n).fill(-1);\nconst st=[];\nfor(let i=0;i<n;i++){\n  while(st.length && a[st[st.length-1]]<a[i]) res[st.pop()]=a[i];\n  st.push(i);\n}\nconsole.log(res.join(' '));",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nconst res=[];\nfor(let i=0;i<n;i++){\n  let val=-1;\n  for(let j=i+1;j<n;j++) if(a[j]>a[i]){ val=a[j]; break; }\n  res.push(val);\n}\nconsole.log(res.join(' '));"
+  },
+  {
+    "slug": "kth-smallest-quickselect",
+    "code": "B",
+    "title": "تاني أصغر عنصر بترتيب سريع",
+    "title_en": "Kth Smallest Element",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح، وعدد k. المطلوب قيمة العنصر رقم k بعد ترتيب المصفوفة تصاعديًا (الترتيب من 1، فk = 1 معناها أصغر عنصر).\n\nمثال: [7, 10, 4, 3, 20, 15] وk = 3 → الترتيب [3, 4, 7, 10, 15, 20] والعنصر الثالث 7. وk = 1 → 3.\n\nالترتيب الكامل O(n log n) وبيشتغل، بس مش محتاج ترتيب كل حاجة: اختيار سريع بيقسّم حوالين عنصر محوري ويستبعد نص المصفوفة في كل خطوة.",
+    "input_format": "السطر الأول فيه n وk. السطر التاني فيه n عدد صحيح.",
+    "output_format": "اطبع العنصر رقم k.",
+    "constraints": [
+      "1 ≤ k ≤ n ≤ 200000",
+      "-10^9 ≤ القيم ≤ 10^9",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "6 3\n7 10 4 3 20 15\n",
+        "output": "7\n"
+      },
+      {
+        "input": "6 1\n7 10 4 3 20 15\n",
+        "output": "3\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "6 3\n7 10 4 3 20 15\n",
+        "is_sample": true
+      },
+      {
+        "input": "6 1\n7 10 4 3 20 15\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 1\n5\n"
+      },
+      {
+        "input": "4 4\n1 2 3 4\n"
+      },
+      {
+        "input": "5 2\n-1 -2 -3 -4 -5\n"
+      },
+      {
+        "input": "3 2\n2 2 2\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "الترتيب بيحل المسألة، بس فيه أسرع."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "اختار عنصر محوري وقسّم: أصغر منه على الشمال وأكبر على اليمين."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "لو موضع المحور = k-1 يبقى هو الجواب، لو أصغر كمّل على اليمين، ولو أكبر كمّل على الشمال."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1];\nconst a=d.slice(2,2+n);\nlet lo=0, hi=n-1, target=k-1;\nwhile(lo<=hi){\n  const pivot=a[hi];\n  let i=lo;\n  for(let j=lo;j<hi;j++){ if(a[j]<pivot){ const t=a[i]; a[i]=a[j]; a[j]=t; i++; } }\n  const t=a[i]; a[i]=a[hi]; a[hi]=t;\n  if(i===target) break;\n  if(i<target) lo=i+1; else hi=i-1;\n}\nconsole.log(a[target]);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1];\nconst a=d.slice(2,2+n).sort((x,y)=>x-y);\nconsole.log(a[k-1]);"
+  },
+  {
+    "slug": "count-bst-shapes",
+    "code": "C",
+    "title": "عدد أشكال شجرة البحث",
+    "title_en": "Count BST Shapes",
+    "topic": "DP",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك n عقدة مرقّمة من 1 لـ n. المطلوب عدد أشكال شجرات البحث الثنائية المختلفة اللي تقدر تبنيها بالعقد دي، مع الحفاظ على ترتيب شجرة البحث.\n\nمثال: n = 1 → شكل واحد. n = 2 → شكلين. n = 3 → 5. n = 4 → 14. الأرقام دي هي أرقام كاتالان.\n\nالعدد بيكبر بسرعة رهيبة، فاستخدم أرقام كبيرة (BigInt) في الحساب.",
+    "input_format": "سطر واحد فيه العدد n.",
+    "output_format": "اطبع عدد أشكال شجرة البحث.",
+    "constraints": [
+      "1 ≤ n ≤ 500",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "3\n",
+        "output": "5\n"
+      },
+      {
+        "input": "1\n",
+        "output": "1\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "3\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n",
+        "is_sample": true
+      },
+      {
+        "input": "2\n"
+      },
+      {
+        "input": "4\n"
+      },
+      {
+        "input": "5\n"
+      },
+      {
+        "input": "10\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "اختار الجذر، والباقي بيتقسّم شمال ويمين."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "dp[n] = مجموع dp[i] × dp[n-1-i] لكل i."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "املا dp من 0 لـ n: dp[0] = dp[1] = 1، وكل قيمة مجموع حاصل ضرب الجزئين، باستخدام BigInt."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nconst dp=new Array(n+1).fill(0n);\ndp[0]=1n;\nfor(let i=1;i<=n;i++) for(let j=0;j<i;j++) dp[i]+=dp[j]*dp[i-1-j];\nconsole.log(String(dp[n]));",
+    "brute": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nfunction cat(k){\n  if(k<=1) return 1n;\n  let s=0n;\n  for(let i=0;i<k;i++) s+=cat(i)*cat(k-1-i);\n  return s;\n}\nconsole.log(String(cat(n)));"
+  },
+  {
+    "slug": "n-queens-count",
+    "code": "D",
+    "title": "عدد حلول الوزيرات",
+    "title_en": "N-Queens Count",
+    "topic": "Bitmask",
+    "difficulty": "Hard",
+    "statement_ar": "## المسألة\n\nعندك رقعة شطرنج بحجم n×n. المطلوب عدد الطرق اللي تحط بيها n وزيرة بحيث مفيش وزيرتين في نفس الصف ولا نفس العمود ولا نفس القطر.\n\nمثال: n = 4 → حلين. n = 1 → حل واحد. n = 2 وn = 3 → صفر.\n\nتقدر تجرّب صف صف وتشوف الأعمدة والأقطار المسموحة، وممكن تخزّن الأعمدة والأقطار في بتات (bitmask) عشان الفحص يبقى سريع.",
+    "input_format": "سطر واحد فيه n.",
+    "output_format": "اطبع عدد الحلول.",
+    "constraints": [
+      "1 ≤ n ≤ 12",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 400,
+    "samples": [
+      {
+        "input": "4\n",
+        "output": "2\n"
+      },
+      {
+        "input": "1\n",
+        "output": "1\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "4\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n",
+        "is_sample": true
+      },
+      {
+        "input": "2\n"
+      },
+      {
+        "input": "3\n"
+      },
+      {
+        "input": "6\n"
+      },
+      {
+        "input": "8\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "صف واحد كل مرة، ومنع التعارض في الأعمدة والأقطار."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "القطر الشمال-يمين بيتحرك بت واحد مع كل صف، والقطر العكس بيتحرك في الاتجاه التاني."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "backtracking بـ bitmask: cols وd1 وd2، والمتاح = ~(cols|d1|d2) & mask، وجرّب كل بت متاح."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nconst full=(1<<n)-1;\nlet count=0;\nfunction solve(cols, d1, d2){\n  if(cols===full){ count++; return; }\n  let avail=~(cols|d1|d2)&full;\n  while(avail){\n    const bit=avail&-avail;\n    avail-=bit;\n    solve(cols|bit, ((d1|bit)<<1)&full, (d2|bit)>>1);\n  }\n}\nsolve(0,0,0);\nconsole.log(count);",
+    "brute": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nconst cols=[], d1=[], d2=[];\nlet count=0;\nfunction go(row){\n  if(row===n){ count++; return; }\n  for(let c=0;c<n;c++){\n    if(cols[c]||d1[row+c]||d2[row-c+n]) continue;\n    cols[c]=d1[row+c]=d2[row-c+n]=true;\n    go(row+1);\n    cols[c]=d1[row+c]=d2[row-c+n]=false;\n  }\n}\ngo(0);\nconsole.log(count);"
+  },
+  {
+    "slug": "sum-of-all-subarray-mins",
+    "code": "E",
+    "title": "مجموع أصغر عنصر في كل جزء",
+    "title_en": "Sum of Subarray Minimums",
+    "topic": "Data Structures",
+    "difficulty": "Hard",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح موجب. المطلوب مجموع أصغر عنصر في كل جزء متصل من المصفوفة، باقي القسمة على 1,000,000,007.\n\nمثال: [3, 1, 2]: الأجزاء وأصغر عنصر فيها: [3]→3، [1]→1، [2]→2، [3,1]→1، [1,2]→1، [3,1,2]→1. المجموع 9.\n\nكل عنصر بيساهم في كل جزء هو أصغر عنصر فيه، وعدد الأجزاء دي بيتحسب من حدود الامتداد يمين وشمال بمكدّس رتيب.",
+    "input_format": "السطر الأول فيه n. السطر التاني فيه n عدد صحيح موجب.",
+    "output_format": "اطبع المجموع باقي القسمة على 1,000,000,007.",
+    "constraints": [
+      "1 ≤ n ≤ 200000",
+      "1 ≤ القيم ≤ 10^9",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 400,
+    "samples": [
+      {
+        "input": "3\n3 1 2\n",
+        "output": "9\n"
+      },
+      {
+        "input": "1\n5\n",
+        "output": "5\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "3\n3 1 2\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n5\n",
+        "is_sample": true
+      },
+      {
+        "input": "3\n1 1 1\n"
+      },
+      {
+        "input": "4\n4 3 2 1\n"
+      },
+      {
+        "input": "2\n2 3\n"
+      },
+      {
+        "input": "5\n3 2 1 2 3\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "لكل عنصر: كام جزء هو فيه أصغر عنصر؟"
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "محتاج أقرب عنصر أصغر منه على الشمال وعلى اليمين."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "مكدّس رتيب يحسب حدود الامتداد (مع كسر التعادل من ناحية واحدة)، والمساهمة = القيمة × (i - left) × (right - i)."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nconst MOD=1000000007n;\nconst left=new Array(n), right=new Array(n);\nconst st=[];\nfor(let i=0;i<n;i++){\n  while(st.length && a[st[st.length-1]]>=a[i]) st.pop();\n  left[i]=st.length?st[st.length-1]:-1;\n  st.push(i);\n}\nst.length=0;\nfor(let i=n-1;i>=0;i--){\n  while(st.length && a[st[st.length-1]]>a[i]) st.pop();\n  right[i]=st.length?st[st.length-1]:n;\n  st.push(i);\n}\nlet total=0n;\nfor(let i=0;i<n;i++){\n  const cnt=BigInt(i-left[i])*BigInt(right[i]-i);\n  total=(total+(BigInt(a[i])%MOD)*(cnt%MOD))%MOD;\n}\nconsole.log(String(total));",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nlet total=0n;\nfor(let i=0;i<n;i++){ let mn=Infinity; for(let j=i;j<n;j++){ mn=Math.min(mn,a[j]); total+=BigInt(mn); } }\nconsole.log(String(total%1000000007n));"
+  },
+  {
+    "slug": "count-distinct-subsequences",
+    "code": "F",
+    "title": "عدد التتابعات المختلفة",
+    "title_en": "Distinct Subsequences",
+    "topic": "DP",
+    "difficulty": "Hard",
+    "statement_ar": "## المسألة\n\nعندك نص مكوّن من حروف إنجليزية صغيرة. المطلوب عدد التتابعات المختلفة غير الفاضية اللي تقدر تكوّنها منه بحذف حروف من غير تغيير ترتيب الباقي، باقي القسمة على 1,000,000,007.\n\nمثال: \"aaa\" التتابعات المختلفة: a, aa, aaa → 3. و\"ab\" → a, b, ab → 3. و\"aba\" → a, b, aa, ab, ba, aba → 6.\n\nلو الحرف متكرر، التتابعات اللي بتنتهي بيه بتتكرر، فمحتاج تشيل التكرار ده في الحساب.",
+    "input_format": "سطر واحد فيه النص.",
+    "output_format": "اطبع عدد التتابعات المختلفة باقي القسمة على 1,000,000,007.",
+    "constraints": [
+      "1 ≤ طول النص ≤ 100000",
+      "حروف إنجليزية صغيرة",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 400,
+    "samples": [
+      {
+        "input": "aaa\n",
+        "output": "3\n"
+      },
+      {
+        "input": "ab\n",
+        "output": "3\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "aaa\n",
+        "is_sample": true
+      },
+      {
+        "input": "ab\n",
+        "is_sample": true
+      },
+      {
+        "input": "aba\n"
+      },
+      {
+        "input": "a\n"
+      },
+      {
+        "input": "abc\n"
+      },
+      {
+        "input": "abab\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "كل حرف جديد بيضاعف التتابعات، بس مع خصم التكرار."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "خلي dp[i] = عدد التتابعات المختلفة غير الفاضية لأول i حرف."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "dp[i] = 2×dp[i-1] + 1، ولو الحرف ظهر قبل كده اطرح (dp[last-1] + 1) — كل ده باقي MOD."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconst MOD=1000000007n;\nconst last=new Array(26).fill(-1);\nconst dp=new Array(s.length+1).fill(0n);\ndp[0]=0n;\nfor(let i=1;i<=s.length;i++){\n  const c=s.charCodeAt(i-1)-97;\n  let val=(2n*dp[i-1]+1n)%MOD;\n  if(last[c]!==-1) val=((val-dp[last[c]-1]-1n)%MOD+MOD)%MOD;\n  dp[i]=val;\n  last[c]=i;\n}\nconsole.log(String(dp[s.length]));",
+    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconst set=new Set();\nconst n=s.length;\nfor(let mask=1;mask<(1<<n);mask++){\n  let cur='';\n  for(let i=0;i<n;i++) if((mask>>i)&1) cur+=s[i];\n  set.add(cur);\n}\nconsole.log(set.size%1000000007);"
+  }
+]

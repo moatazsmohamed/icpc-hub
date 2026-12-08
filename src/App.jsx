@@ -1,23 +1,27 @@
-import { useEffect } from 'react';
+import { Suspense, lazy, useEffect } from 'react';
 import { Routes, Route, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import Landing from './pages/Landing';
 import Login from './pages/Login';
-import ProblemBank from './pages/ProblemBank';
-import ProblemSolve from './pages/ProblemSolve';
-import CoachDashboard from './pages/CoachDashboard';
-import LiveContest from './pages/LiveContest';
-import Profile from './pages/Profile';
-import Leaderboard from './pages/Leaderboard';
-import Start from './pages/Start';
-import PublicProfile from './pages/PublicProfile';
-import Community from './pages/Community';
-import Submissions from './pages/Submissions';
-import AdminDashboard from './pages/AdminDashboard';
 import AdminRoute from './components/AdminRoute';
-import ForgotPassword from './pages/ForgotPassword';
-import ResetPassword from './pages/ResetPassword';
-import Terms from './pages/Terms';
-import Privacy from './pages/Privacy';
+import { useT } from './i18n/index.js';
+
+// الصفحة الرئيسية وتسجيل الدخول بيتحمّلوا مع أول تحميل، والباقي عند فتح صفحته
+// بس، عشان الحزمة الأولى تفضل صغيرة على الموبايل.
+const ProblemBank = lazy(() => import('./pages/ProblemBank'));
+const ProblemSolve = lazy(() => import('./pages/ProblemSolve'));
+const CoachDashboard = lazy(() => import('./pages/CoachDashboard'));
+const LiveContest = lazy(() => import('./pages/LiveContest'));
+const Profile = lazy(() => import('./pages/Profile'));
+const Leaderboard = lazy(() => import('./pages/Leaderboard'));
+const Start = lazy(() => import('./pages/Start'));
+const PublicProfile = lazy(() => import('./pages/PublicProfile'));
+const Community = lazy(() => import('./pages/Community'));
+const Submissions = lazy(() => import('./pages/Submissions'));
+const AdminDashboard = lazy(() => import('./pages/AdminDashboard'));
+const ForgotPassword = lazy(() => import('./pages/ForgotPassword'));
+const ResetPassword = lazy(() => import('./pages/ResetPassword'));
+const Terms = lazy(() => import('./pages/Terms'));
+const Privacy = lazy(() => import('./pages/Privacy'));
 
 /**
  * رابط الاستعادة ممكن يرجع على أي مسار حسب Site URL في Supabase، والتوكنات
@@ -42,9 +46,27 @@ function RecoveryRedirect() {
  * لو الـ API متاح، وبوضع الديمو لو مش متاح.
  */
 export default function App() {
+  const t = useT();
+
+  // على الرئيسية بس: بنجهّز حزمة بنك المسائل في وقت الفراغ لأنها أكتر صفحة
+  // بيتحوّل لها الزائر من هنا، فأول ضغطة تفتح من غير انتظار.
+  useEffect(() => {
+    if (window.location.pathname !== '/') return undefined;
+    const warm = () => {
+      import('./pages/ProblemBank').catch(() => {});
+    };
+    const canIdle = typeof window.requestIdleCallback === 'function';
+    const id = canIdle ? window.requestIdleCallback(warm, { timeout: 4000 }) : setTimeout(warm, 2500);
+    return () => {
+      if (canIdle && typeof window.cancelIdleCallback === 'function') window.cancelIdleCallback(id);
+      else clearTimeout(id);
+    };
+  }, []);
+
   return (
     <>
       <RecoveryRedirect />
+      <Suspense fallback={<div className="route-loading" role="status">{t('جاري التحميل…')}</div>}>
       <Routes>
       <Route path="/" element={<Landing />} />
       <Route path="/login" element={<Login />} />
@@ -72,6 +94,7 @@ export default function App() {
       />
       <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
+      </Suspense>
     </>
   );
 }

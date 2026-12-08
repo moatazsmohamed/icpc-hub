@@ -3211,3 +3211,12 @@ button {
     justify-content: flex-start;
   }
 }
+
+/* شاشة انتظار قصيرة لأول فتح لصفحة لسه بتتحمّل (تقسيم الحزمة) */
+.route-loading {
+  min-height: 60vh;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  font-size: 14px;
+}

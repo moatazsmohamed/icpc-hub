@@ -9,7 +9,9 @@
 --   cd server && npm run import:problems -- --file ../content/problems.json
 --   psql "$DATABASE_URL" -f supabase/seed/0002_demo_contest.sql
 --
--- الـ slug ثابت، فلو شغّلته تاني مش هيعمل نسخة جديدة.
+-- الـ slug ثابت: إعادة تنفيذ الملف بتحدّث نافذة الوقت (start/end) على المسابقة
+-- الموجودة بدل ما تعمل نسخة جديدة — ده اللي بيخلي المحاكاة ترجع «جارية الآن»
+-- قبل أي ديمو من غير ما تمسح أي تسليمات.
 -- =============================================================================
 
 insert into public.contests (slug, name, start_time, end_time, freeze_minutes, is_public)
@@ -21,7 +23,12 @@ values (
   60,
   true
 )
-on conflict (slug) do nothing;
+on conflict (slug) do update set
+  start_time = excluded.start_time,
+  end_time = excluded.end_time,
+  freeze_minutes = excluded.freeze_minutes,
+  name = excluded.name,
+  is_public = excluded.is_public;
 
 with c as (
   select id from public.contests where slug = 'demo-round-3'

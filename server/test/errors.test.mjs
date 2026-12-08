@@ -159,3 +159,44 @@ test('خطأ قبل ميدلوير الـ request-id برضه بيرجع request
   assert.equal(res.statusCode, 400);
   assert.match(String(res.body.error.request_id), /^[0-9a-f-]{36}$/, 'request_id مولّد في الرد');
 });
+
+test('429 بيحط هيدر Retry-After بالثواني', () => {
+  const headers = {};
+  const res = {
+    statusCode: null,
+    body: null,
+    setHeader(k, v) {
+      headers[k] = v;
+    },
+    status(code) {
+      this.statusCode = code;
+      return this;
+    },
+    json(payload) {
+      this.body = payload;
+      return this;
+    },
+  };
+  withQuietLog(() =>
+    errorHandler(tooMany('استنى شوية', { retry_after_ms: 65_000 }), { id: 'r-429', method: 'POST', path: '/api/x' }, res, () => {}),
+  );
+  assert.equal(res.statusCode, 429);
+  assert.equal(headers['Retry-After'], '65', 'بنقرّب لأعلى ثانية عشان العميل ما يعيدش المحاولة بدري');
+});
+
+test('أي رد مش 429 مابيحطش Retry-After', () => {
+  const headers = {};
+  const res = {
+    status() {
+      return this;
+    },
+    setHeader(k, v) {
+      headers[k] = v;
+    },
+    json() {
+      return this;
+    },
+  };
+  withQuietLog(() => errorHandler(badRequest('ناقص'), { id: 'r-400', method: 'POST', path: '/api/x' }, res, () => {}));
+  assert.equal(headers['Retry-After'], undefined);
+});

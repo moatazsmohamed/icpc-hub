@@ -121,5 +121,14 @@ export function errorHandler(err, req, res, _next) {
   // تفاصيل الأخطاء اللي إحنا عاملينها بنفسنا (4xx) مفيدة للعميل؛ تفاصيل 5xx لأ
   if (!serverError && details) body.error.details = details;
 
+  // 429: هيدر Retry-After قياسي — العميل (ووسيط زي CDN) بيقراه من غير ما
+  // يفك جسم الرد، وده اللي بيخلي إعادة المحاولة محترمة بدل ما تتكرر فورًا.
+  if (status === 429) {
+    const retryMs = Number(details?.retry_after_ms);
+    if (Number.isFinite(retryMs) && retryMs > 0) {
+      res.setHeader('Retry-After', String(Math.ceil(retryMs / 1000)));
+    }
+  }
+
   res.status(status).json(body);
 }

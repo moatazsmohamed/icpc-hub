@@ -1,0 +1,817 @@
+[
+  {
+    "slug": "count-above-average",
+    "code": "A",
+    "title": "عدد العناصر فوق المتوسط",
+    "title_en": "Count Above Average",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة أعداد صحيحة. المطلوب عدد العناصر اللي قيمتها أكبر من متوسط المصفوفة بشكل صارم.\n\nالمتوسط هو مجموع العناصر مقسوم على عددها، وخد بالك إنه ممكن يكون كسر عشري.\n\nمثال: [1, 2, 3, 4] المتوسط 2.5، والعناصر الأكبر منه 3 و 4 فالجواب 2.",
+    "input_format": "السطر الأول فيه n، والسطر التاني فيه n عدد صحيح.",
+    "output_format": "اطبع عدد العناصر الأكبر من المتوسط.",
+    "constraints": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ ai ≤ 10^9",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "4\n1 2 3 4\n",
+        "output": "2\n"
+      },
+      {
+        "input": "3\n2 2 2\n",
+        "output": "0\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "4\n1 2 3 4\n",
+        "is_sample": true
+      },
+      {
+        "input": "3\n2 2 2\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n5\n"
+      },
+      {
+        "input": "4\n-1 0 1 2\n"
+      },
+      {
+        "input": "3\n10 20 30\n"
+      },
+      {
+        "input": "2\n1 2\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "احسب المجموع الأول، وبعدها المتوسط، وبعدها عدّ."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "مقارنة العنصر بالمتوسط ممكن تتعمل بضرب الطرفين في n لتجنب الكسور."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "عدّ العناصر اللي a[i] × n > المجموع."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nlet sum=0;\nfor(const x of a) sum+=x;\nlet c=0;\nfor(const x of a) if(x*n>sum) c++;\nconsole.log(c);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nconst avg=a.reduce((x,y)=>x+y,0)/n;\nlet c=0;\nfor(const x of a) if(x>avg) c++;\nconsole.log(c);"
+  },
+  {
+    "slug": "adjacent-difference-sum",
+    "code": "B",
+    "title": "مجموع فروق العناصر المتجاورة",
+    "title_en": "Sum of Adjacent Differences",
+    "topic": "Data Structures",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة أعداد صحيحة. المطلوب مجموع الفروق المطلقة بين كل عنصر واللي بعده.\n\nلو المصفوفة فيها عنصر واحد فمفيش فروق فالجواب صفر.\n\nمثال: [1, 3, 6, 10] الفروق |3−1| = 2 و |6−3| = 3 و |10−6| = 4 فالمجموع 9.",
+    "input_format": "السطر الأول فيه n، والسطر التاني فيه n عدد صحيح.",
+    "output_format": "اطبع مجموع الفروق.",
+    "constraints": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ ai ≤ 10^9",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "4\n1 3 6 10\n",
+        "output": "9\n"
+      },
+      {
+        "input": "1\n5\n",
+        "output": "0\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "4\n1 3 6 10\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n5\n",
+        "is_sample": true
+      },
+      {
+        "input": "3\n5 5 5\n"
+      },
+      {
+        "input": "2\n-3 4\n"
+      },
+      {
+        "input": "4\n10 7 3 0\n"
+      },
+      {
+        "input": "3\n1 2 3\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "امشي على المصفوفة واجمع الفرق المطلق بين كل عنصر واللي بعده."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "القيمة المطلقة بتمنع الفروق السالبة."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "حلقة من 0 لـ n−2 بجمع |a[i+1] − a[i]|."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nlet s=0;\nfor(let i=0;i+1<n;i++) s+=Math.abs(a[i+1]-a[i]);\nconsole.log(s);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nlet s=0;\nfor(let i=1;i<n;i++){ const df=a[i]-a[i-1]; s+=df<0?-df:df; }\nconsole.log(s);"
+  },
+  {
+    "slug": "swap-first-last",
+    "code": "C",
+    "title": "تبديل أول وآخر حرف",
+    "title_en": "Swap First and Last Character",
+    "topic": "Strings",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك نص. المطلوب تبدل أول حرف بآخر حرف وتطبع النص الجديد، وباقي الحروف تفضل في مكانها.\n\nلو النص حرف واحد فمفيش تبديل والنتيجة هي نفس الحرف.\n\nمثال: \"hello\" بتصبح \"oellh\"، و \"ab\" بتصبح \"ba\".",
+    "input_format": "سطر واحد فيه النص.",
+    "output_format": "اطبع النص بعد التبديل.",
+    "constraints": [
+      "1 ≤ طول النص ≤ 100000",
+      "النص حروف إنجليزي صغيرة بس"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "hello\n",
+        "output": "oellh\n"
+      },
+      {
+        "input": "ab\n",
+        "output": "ba\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "hello\n",
+        "is_sample": true
+      },
+      {
+        "input": "ab\n",
+        "is_sample": true
+      },
+      {
+        "input": "a\n"
+      },
+      {
+        "input": "abc\n"
+      },
+      {
+        "input": "abcd\n"
+      },
+      {
+        "input": "z\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "خد أول حرف وآخر حرف وبدلهم."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "النص اللي في النص بينهم بيفضل زي ما هو."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "الناتج = آخر حرف + الوسط + أول حرف، مع مراعاة حالة الحرف الواحد."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nif(s.length<2){ console.log(s); process.exit(0); }\nconsole.log(s[s.length-1]+s.slice(1,-1)+s[0]);",
+    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconst arr=s.split('');\nconst t=arr[0]; arr[0]=arr[arr.length-1]; arr[arr.length-1]=t;\nconsole.log(arr.join(''));"
+  },
+  {
+    "slug": "is-all-digits",
+    "code": "D",
+    "title": "هل النص كله أرقام",
+    "title_en": "Is All Digits",
+    "topic": "Strings",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك نص. المطلوب تعرف لو كل حروفه أرقام من 0 لـ 9، ومفيش فيه أي حرف أو مسافة.\n\nاطبع YES لو كله أرقام و NO لو فيه أي حاجة تانية، والنص الفاضي مش بيدخل في الاختبار.\n\nمثال: \"12345\" كله أرقام فالجواب YES، و \"12a45\" فيه حرف فالجواب NO.",
+    "input_format": "سطر واحد فيه النص.",
+    "output_format": "اطبع YES أو NO.",
+    "constraints": [
+      "1 ≤ طول النص ≤ 100000",
+      "النص ممكن يحتوي أرقام وحروف ومسافات"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "12345\n",
+        "output": "YES\n"
+      },
+      {
+        "input": "12a45\n",
+        "output": "NO\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "12345\n",
+        "is_sample": true
+      },
+      {
+        "input": "12a45\n",
+        "is_sample": true
+      },
+      {
+        "input": "0\n"
+      },
+      {
+        "input": "12 45\n"
+      },
+      {
+        "input": "abc\n"
+      },
+      {
+        "input": "999\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "افحص كل حرف: لازم يكون بين '0' و '9'."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "أول حرف مش رقم يخلي الجواب NO ووقف."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "مرور واحد على النص بمقارنة كود الحرف."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nlet ok=s.length>0;\nfor(const ch of s) if(ch<'0'||ch>'9'){ ok=false; break; }\nconsole.log(ok?'YES':'NO');",
+    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nlet ok=true;\nfor(const ch of s) if(!/[0-9]/.test(ch)){ ok=false; break; }\nconsole.log(ok?'YES':'NO');"
+  },
+  {
+    "slug": "knapsack-01",
+    "code": "E",
+    "title": "حقيبة بلا تكرار",
+    "title_en": "0/1 Knapsack",
+    "topic": "DP",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك حقيبة بتشيل وزن أقصى W، وعندك مجموعة أشياء كل واحد ليه وزن وقيمة. كل شيء تاخده مرة واحدة بس.\n\nالمطلوب أكبر قيمة ممكنة تجمعها من غير ما تعدي وزن الحقيبة.\n\nمثال: شيء وزنه 2 وقيمته 3، وشيء وزنه 3 وقيمته 4، وشيء وزنه 4 وقيمته 5، و W = 5، أفضل اختيار أول شيئين فالقيمة 7.",
+    "input_format": "السطر الأول فيه n و W، وبعده n سطر كل واحد فيه الوزن والقيمة.",
+    "output_format": "اطبع أكبر قيمة.",
+    "constraints": [
+      "1 ≤ n ≤ 200",
+      "1 ≤ W ≤ 10000",
+      "1 ≤ weight ≤ W",
+      "1 ≤ value ≤ 10^9",
+      "الزمن المتاح: 2 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "3 5\n2 3\n3 4\n4 5\n",
+        "output": "7\n"
+      },
+      {
+        "input": "1 3\n5 10\n",
+        "output": "0\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "3 5\n2 3\n3 4\n4 5\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 3\n5 10\n",
+        "is_sample": true
+      },
+      {
+        "input": "2 10\n5 100\n5 200\n"
+      },
+      {
+        "input": "3 6\n1 1\n2 2\n3 3\n"
+      },
+      {
+        "input": "1 5\n5 7\n"
+      },
+      {
+        "input": "2 4\n2 5\n3 6\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "لكل شيء قرارين: تاخده أو تسيبه، والقرار بيأثر على باقي الأشياء."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "dp[w] = أكبر قيمة ممكنة بوزن لحد w باستخدام الأشياء اللي عدت عليك."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "لكل شيء امشي على الأوزان من W لتحت وحدّث dp[w] = max(dp[w], dp[w−weight] + value)."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], W=d[1];\nconst dp=new Array(W+1).fill(0);\nlet p=2;\nfor(let i=0;i<n;i++){\n  const w=d[p++], v=d[p++];\n  for(let x=W;x>=w;x--) if(dp[x-w]+v>dp[x]) dp[x]=dp[x-w]+v;\n}\nconsole.log(dp[W]);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], W=d[1];\nconst items=[];\nlet p=2;\nfor(let i=0;i<n;i++) items.push([d[p++],d[p++]]);\nlet best=0;\nfor(let mask=0; mask<(1<<n); mask++){\n  let wsum=0, vsum=0;\n  for(let i=0;i<n;i++) if(mask&(1<<i)){ wsum+=items[i][0]; vsum+=items[i][1]; }\n  if(wsum<=W && vsum>best) best=vsum;\n}\nconsole.log(best);"
+  },
+  {
+    "slug": "max-sum-increasing-subsequence",
+    "code": "F",
+    "title": "أكبر مجموع تسلسل متزايد",
+    "title_en": "Maximum Sum Increasing Subsequence",
+    "topic": "DP",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nالتسلسل الفرعي هو مجموعة عناصر بترتيبها الأصلي، ومش لازم تكون متجاورة.\n\nعندك مصفوفة أعداد صحيحة موجبة، والمطلوب أكبر مجموع ممكن لتسلسل فرعي متزايد بشكل صارم.\n\nمثال: [1, 101, 2, 3, 100] أفضل تسلسل هو 1 ثم 2 ثم 3 ثم 100 ومجموعه 106، وده أكبر من 101 لوحده.",
+    "input_format": "السطر الأول فيه n، والسطر التاني فيه n عدد صحيح.",
+    "output_format": "اطبع أكبر مجموع.",
+    "constraints": [
+      "1 ≤ n ≤ 2000",
+      "1 ≤ ai ≤ 10^9",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "5\n1 101 2 3 100\n",
+        "output": "106\n"
+      },
+      {
+        "input": "3\n5 4 3\n",
+        "output": "5\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "5\n1 101 2 3 100\n",
+        "is_sample": true
+      },
+      {
+        "input": "3\n5 4 3\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n7\n"
+      },
+      {
+        "input": "4\n1 2 3 4\n"
+      },
+      {
+        "input": "3\n3 3 3\n"
+      },
+      {
+        "input": "5\n10 1 2 3 4\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "لكل موضع، احسب أكبر مجموع تسلسل متزايد بينتهي عنده."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "dp[i] = a[i] + أكبر dp[j] لأي j قبله وقيمته أصغر."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "الجواب أكبر قيمة في dp بعد ما تخلص المصفوفة."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nconst dp=a.slice();\nlet best=0;\nfor(let i=0;i<n;i++){\n  for(let j=0;j<i;j++) if(a[j]<a[i] && dp[j]+a[i]>dp[i]) dp[i]=dp[j]+a[i];\n  if(dp[i]>best) best=dp[i];\n}\nconsole.log(best);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nlet best=0;\nfor(let mask=0; mask<(1<<n); mask++){\n  const seq=[];\n  for(let i=0;i<n;i++) if(mask&(1<<i)) seq.push(a[i]);\n  let ok=true;\n  for(let i=1;i<seq.length;i++) if(seq[i]<=seq[i-1]){ ok=false; break; }\n  if(ok){ const s=seq.reduce((x,y)=>x+y,0); if(s>best) best=s; }\n}\nconsole.log(best);"
+  },
+  {
+    "slug": "highest-degree-node",
+    "code": "G",
+    "title": "العقدة الأعلى درجة",
+    "title_en": "Highest Degree Node",
+    "topic": "Graphs",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك رسم غير موجه بعدد n عقدة و m ضلع. درجة العقدة هي عدد الأضلاع المتصلة بيها.\n\nالمطلوب رقم العقدة اللي درجتها أكبر. لو فيه أكتر من عقدة بنفس الدرجة اطبع الأصغر في الرقم.\n\nمثال: رسم فيه 1-2 و 2-3 و 2-4، العقدة 2 درجتها 3 وده الأكبر فالجواب 2.",
+    "input_format": "السطر الأول فيه n و m، وبعده m سطر كل واحد فيه u و v.",
+    "output_format": "اطبع رقم العقدة الأعلى درجة.",
+    "constraints": [
+      "1 ≤ n ≤ 200000",
+      "0 ≤ m ≤ 200000",
+      "1 ≤ u, v ≤ n",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "4 3\n1 2\n2 3\n2 4\n",
+        "output": "2\n"
+      },
+      {
+        "input": "3 3\n1 2\n2 3\n3 1\n",
+        "output": "1\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "4 3\n1 2\n2 3\n2 4\n",
+        "is_sample": true
+      },
+      {
+        "input": "3 3\n1 2\n2 3\n3 1\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 0\n"
+      },
+      {
+        "input": "5 4\n1 2\n2 3\n3 4\n4 5\n"
+      },
+      {
+        "input": "2 1\n1 2\n"
+      },
+      {
+        "input": "6 2\n5 6\n5 4\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "عدّ درجات كل العقد الأول."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "بعد العد، امشي من 1 لـ n وخد الأعلى، والشرط الصارم بيحل التعادل."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "ابدأ بأول عقدة كأفضل، وحدّث بس لو الدرجة أكبر بشكل صارم."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], m=d[1];\nconst deg=new Array(n+1).fill(0);\nlet p=2;\nfor(let i=0;i<m;i++){ const u=d[p++], v=d[p++]; deg[u]++; deg[v]++; }\nlet best=1;\nfor(let i=2;i<=n;i++) if(deg[i]>deg[best]) best=i;\nconsole.log(best);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], m=d[1];\nconst edges=[];\nlet p=2;\nfor(let i=0;i<m;i++) edges.push([d[p++],d[p++]]);\nlet bestNode=1, bestDeg=-1;\nfor(let u=1;u<=n;u++){\n  let c=0;\n  for(const [a,b] of edges) if(a===u||b===u) c++;\n  if(c>bestDeg){ bestDeg=c; bestNode=u; }\n}\nconsole.log(bestNode);"
+  },
+  {
+    "slug": "sum-popcounts",
+    "code": "H",
+    "title": "مجموع البتات المضبوطة",
+    "title_en": "Sum of Set Bits",
+    "topic": "Bitmask",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة أعداد صحيحة غير سالبة. المطلوب مجموع عدد البتات المضبوطة في كل عدد.\n\nكل عدد بيتحول لثنائي وبيتحسب عدد الواحدات فيه، وبعدها بتجمع على كل المصفوفة.\n\nمثال: [1, 2, 3] البتات هي 1 و 1 و 2 فالمجموع 4، و [0, 0] مجموعهما صفر.",
+    "input_format": "السطر الأول فيه n، والسطر التاني فيه n عدد صحيح.",
+    "output_format": "اطبع مجموع البتات المضبوطة.",
+    "constraints": [
+      "1 ≤ n ≤ 200000",
+      "0 ≤ ai < 2^30",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "3\n1 2 3\n",
+        "output": "4\n"
+      },
+      {
+        "input": "2\n0 0\n",
+        "output": "0\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "3\n1 2 3\n",
+        "is_sample": true
+      },
+      {
+        "input": "2\n0 0\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n7\n"
+      },
+      {
+        "input": "2\n1023 1024\n"
+      },
+      {
+        "input": "3\n5 6 7\n"
+      },
+      {
+        "input": "1\n1073741823\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "لكل عدد، عدّ بتاته المضبوطة وزوّدها على المجموع."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "n & (n−1) بيشيل أقل بت مضبوط كل خطوة."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "عدّاد لكل عدد زائد عدّاد كلي."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nlet total=0;\nfor(const x of a){ let v=x; while(v>0){ v&=v-1; total++; } }\nconsole.log(total);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nlet total=0;\nfor(const x of a) total+=x.toString(2).split('1').length-1;\nconsole.log(total);"
+  },
+  {
+    "slug": "count-greater-than",
+    "code": "I",
+    "title": "عدد العناصر الأكبر من قيمة",
+    "title_en": "Count Greater Than",
+    "topic": "Binary Search",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة أعداد مرتبة تصاعديًا وقيمة x. المطلوب عدد العناصر اللي قيمتها أكبر من x بشكل صارم.\n\nالعناصر اللي بتساوي x بالظبط مش بتتحسب، ولا العناصر الأصغر منها.\n\nمثال: المصفوفة [1, 2, 3, 4, 5] والقيمة 3، العناصر الأكبر هي 4 و 5 فالجواب 2، ولو القيمة 9 فالجواب 0.",
+    "input_format": "السطر الأول فيه n و x، والسطر التاني فيه n عدد صحيح مرتب تصاعديًا.",
+    "output_format": "اطبع عدد العناصر الأكبر من x.",
+    "constraints": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ ai, x ≤ 10^9",
+      "المصفوفة مرتبة تصاعديًا",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "5 3\n1 2 3 4 5\n",
+        "output": "2\n"
+      },
+      {
+        "input": "3 9\n1 2 3\n",
+        "output": "0\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "5 3\n1 2 3 4 5\n",
+        "is_sample": true
+      },
+      {
+        "input": "3 9\n1 2 3\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 5\n5\n"
+      },
+      {
+        "input": "5 1\n1 1 1 1 1\n"
+      },
+      {
+        "input": "4 0\n-1 0 1 2\n"
+      },
+      {
+        "input": "2 7\n7 8\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "محتاج أول موضع قيمته أكبر من x."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "عدد العناصر الأكبر = n ناقص أول موضع أكبر من x."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "بحث ثنائي على الشرط a[mid] > x، والجواب n − الموضع."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], x=d[1], a=d.slice(2,2+n);\nlet lo=0, hi=n;\nwhile(lo<hi){ const mid=(lo+hi)>>1; if(a[mid]>x) hi=mid; else lo=mid+1; }\nconsole.log(n-lo);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], x=d[1], a=d.slice(2,2+n);\nlet c=0;\nfor(const v of a) if(v>x) c++;\nconsole.log(c);"
+  },
+  {
+    "slug": "max-of-two",
+    "code": "J",
+    "title": "أكبر عددين",
+    "title_en": "Maximum of Two",
+    "topic": "Math",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك عددين صحيحين. المطلوب أكبر واحد فيهم.\n\nلو الاتنين متساويين فالجواب هو نفس القيمة، والأعداد ممكن تكون سالبة.\n\nمثال: العددين 3 و 7 أكبرهم 7، والعددين 5 و 5 الجواب 5، والعددين -2 و -9 الجواب -2.",
+    "input_format": "سطر واحد فيه عددين بينهم مسافة.",
+    "output_format": "اطبع أكبر عدد.",
+    "constraints": [
+      "-10^9 ≤ a, b ≤ 10^9",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "3 7\n",
+        "output": "7\n"
+      },
+      {
+        "input": "5 5\n",
+        "output": "5\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "3 7\n",
+        "is_sample": true
+      },
+      {
+        "input": "5 5\n",
+        "is_sample": true
+      },
+      {
+        "input": "-2 -9\n"
+      },
+      {
+        "input": "0 -1\n"
+      },
+      {
+        "input": "1000000000 -1000000000\n"
+      },
+      {
+        "input": "7 3\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "قارن العددين وخد الأكبر."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "دالة max بتعمل الشغل."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "الجواب = max(a, b)."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconsole.log(Math.max(d[0],d[1]));",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst a=d[0], b=d[1];\nconsole.log(a>b?a:b);"
+  },
+  {
+    "slug": "count-squares-in-range",
+    "code": "K",
+    "title": "عدد المربعات الكاملة في نطاق",
+    "title_en": "Count Squares in Range",
+    "topic": "Number Theory",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك عددين a و b بيمثلوا نطاق شامل الطرفين. المطلوب عدد المربعات الكاملة في النطاق.\n\nالمربع الكامل هو عدد صحيح بيطلع من ضرب عدد صحيح في نفسه، زي 1 و 4 و 9 و 16.\n\nمثال: النطاق من 1 لـ 10 فيه 1 و 4 و 9 فالجواب 3، والنطاق من 10 لـ 10 مفيش فيه مربع كامل فالجواب 0.",
+    "input_format": "سطر واحد فيه a و b.",
+    "output_format": "اطبع عدد المربعات الكاملة.",
+    "constraints": [
+      "0 ≤ a ≤ b ≤ 10^12",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "1 10\n",
+        "output": "3\n"
+      },
+      {
+        "input": "10 10\n",
+        "output": "0\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "1 10\n",
+        "is_sample": true
+      },
+      {
+        "input": "10 10\n",
+        "is_sample": true
+      },
+      {
+        "input": "0 0\n"
+      },
+      {
+        "input": "1 1\n"
+      },
+      {
+        "input": "4 9\n"
+      },
+      {
+        "input": "1000000000000 1000000000000\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "مش محتاج تفحص كل عدد في النطاق، محتاج عدد المربعات اللي جواه."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "عدد المربعات لحد x هو floor(sqrt(x)) + 1 لو بدأت من صفر."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "الجواب = عدد المربعات لحد b ناقص عدد المربعات لحد a−1."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst a=d[0], b=d[1];\nfunction cnt(x){ if(x<0) return 0; return Math.floor(Math.sqrt(x))+1; }\nconsole.log(cnt(b)-cnt(a-1));",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst a=d[0], b=d[1];\nlet c=0;\nfor(let r=0;r*r<=b;r++) if(r*r>=a) c++;\nconsole.log(c);"
+  },
+  {
+    "slug": "reverse-string",
+    "code": "L",
+    "title": "عكس النص",
+    "title_en": "Reverse String",
+    "topic": "Strings",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك نص. المطلوب تطبعه بالترتيب المعكوس، يعني آخر حرف يبقى الأول وأول حرف يبقى الأخير.\n\nالحروف نفسها ما بتتغيرش، الترتيب بس هو اللي بيتعكس.\n\nمثال: \"abc\" بالعكس بتبقى \"cba\"، و \"a\" بتفضل \"a\".",
+    "input_format": "سطر واحد فيه النص.",
+    "output_format": "اطبع النص معكوس.",
+    "constraints": [
+      "1 ≤ طول النص ≤ 100000",
+      "النص حروف إنجليزي صغيرة بس"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "abc\n",
+        "output": "cba\n"
+      },
+      {
+        "input": "a\n",
+        "output": "a\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "abc\n",
+        "is_sample": true
+      },
+      {
+        "input": "a\n",
+        "is_sample": true
+      },
+      {
+        "input": "ab\n"
+      },
+      {
+        "input": "hello\n"
+      },
+      {
+        "input": "aaaa\n"
+      },
+      {
+        "input": "xyz\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "امشي على النص من الآخر للأول."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "ابني نص جديد وضيف فيه الحروف من الآخر."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "حلقة من آخر مؤشر لصفر."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nlet out='';\nfor(let i=s.length-1;i>=0;i--) out+=s[i];\nconsole.log(out);",
+    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconsole.log(s.split('').reverse().join(''));"
+  }
+]

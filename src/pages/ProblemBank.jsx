@@ -4,7 +4,7 @@ import AppShell from '../components/AppShell';
 import ProblemCard from '../components/ProblemCard';
 import Stat from '../components/Stat';
 import { difficultyAr } from '../data/mock';
-import { listProblems, mySubmissions, publicLeaderboard } from '../lib/endpoints.js';
+import { listAllProblems, mySubmissions, publicLeaderboard } from '../lib/endpoints.js';
 import { problemListFromApi, problemListFromMock } from '../lib/adapters.js';
 import { useResource } from '../lib/hooks.js';
 import {
@@ -19,21 +19,6 @@ import {
 import { getSession } from '../lib/session.js';
 import { IconSearch, IconGrid, IconCheck, IconFlame, IconTrophy, IconBolt, IconClose } from '../components/Icons';
 import { useT } from '../i18n/index.js';
-
-/**
- * البنك فيه 500 مسألة والـ API بيرجع 100 في الصفحة، فبنقرأ كل الصفحات
- * عشان البحث والفلترة يشتغلوا على البنك كله مش على أول صفحة بس.
- */
-async function listAllProblems() {
-  const first = await listProblems({ limit: 100, offset: 0 });
-  const items = [...(first.items ?? [])];
-  const total = Number(first.total ?? items.length);
-  const offsets = [];
-  for (let offset = 100; offset < total; offset += 100) offsets.push(offset);
-  const rest = await Promise.all(offsets.map((offset) => listProblems({ limit: 100, offset })));
-  for (const page of rest) items.push(...(page.items ?? []));
-  return { items, total };
-}
 
 /** بنك المسائل: كل حاجة من /api/problems — ونسبة الحل محسوبة من التسليمات الفعلية. */
 async function loadBank() {

@@ -63,8 +63,8 @@ test('verdictKey بيحوّل أكواد الـ judge لشكل الصفحة', ()
   assert.equal(verdictKey('runtime_error'), 'Runtime Error');
   assert.equal(verdictKey('compilation_error'), 'Compilation Error');
   assert.equal(verdictKey('pending'), 'Pending');
-  assert.equal(verdictKey('internal_error'), 'Internal Error');
-  assert.equal(verdictKey('حاجة_غريبة'), 'Wrong Answer');
+  assert.equal(verdictKey('internal_error'), 'Judging unavailable');
+  assert.equal(verdictKey('حاجة_غريبة'), 'Unknown');
 });
 
 test('problemFromApiDetail بيفك بيان المسألة من الماركداون', () => {

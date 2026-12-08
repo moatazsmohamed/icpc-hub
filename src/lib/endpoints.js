@@ -112,6 +112,21 @@ export async function deleteAccount({ password, confirm }) {
   return data;
 }
 
+/**
+ * كل مسائل البنك (500) — الـ API بيرجّع 100 في الصفحة، فبنقرأ الباقي عشان
+ * أي صفحة محتاجة أسماء المسائل تلاقيها كلها مش أول 100 بس.
+ */
+export async function listAllProblems(params = {}) {
+  const first = await listProblems({ limit: 100, offset: 0, ...params });
+  const items = [...(first.items ?? [])];
+  const total = Number(first.total ?? items.length);
+  const offsets = [];
+  for (let offset = 100; offset < total; offset += 100) offsets.push(offset);
+  const rest = await Promise.all(offsets.map((offset) => listProblems({ limit: 100, offset, ...params })));
+  for (const page of rest) items.push(...(page.items ?? []));
+  return { items, total };
+}
+
 export const getProblem = (slug) => api.get(`/api/problems/${encodeURIComponent(slug)}`);
 
 /**

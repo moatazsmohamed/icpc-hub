@@ -40,7 +40,8 @@ const VERDICT_TONE = {
   'Memory Limit': { color: 'var(--hard)' },
   'Runtime Error': { color: 'var(--hard)' },
   'Compilation Error': { color: 'var(--muted)' },
-  'Internal Error': { color: 'var(--hard)' },
+  'Judging unavailable': { color: 'var(--warn, #e8b24a)' },
+  Unknown: { color: 'var(--muted)' },
 };
 
 export default function ProblemSolve() {
@@ -404,6 +405,11 @@ export default function ProblemSolve() {
                     {t(verdict.label)}
                     {verdict.total ? ` ${t('— {p} / {n} تست', { p: verdict.passed ?? 0, n: verdict.total })}` : ''}
                   </div>
+                  {verdict.status === 'internal_error' && (
+                    <p role="status" style={{ margin: '8px 0 0', fontSize: 13, lineHeight: 1.7, color: 'var(--warn, #e8b24a)' }}>
+                      {t('التصحيح مش متاح دلوقتي، والمشكلة مش في حلك. التسليم محفوظ في سجلك، وابعت تاني بعد شوية.')}
+                    </p>
+                  )}
                   <div className="console__row">
                     <span>{t('زمن التنفيذ')}</span>
                     <span className="num" style={{ color: 'var(--text-dim)' }}>

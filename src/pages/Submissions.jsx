@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import AppShell from '../components/AppShell';
 import { IconClock, IconCheck } from '../components/Icons';
-import { mySubmissions, listProblems } from '../lib/endpoints.js';
+import { mySubmissions, listAllProblems } from '../lib/endpoints.js';
 import { useResource } from '../lib/hooks.js';
 import { verdictKey, whenLabel } from '../lib/adapters.js';
 import { getSession } from '../lib/session.js';
@@ -26,13 +26,13 @@ const VERDICT_AR = {
   runtime_error: 'خطأ وقت التشغيل',
   compilation_error: 'خطأ ترجمة',
   pending: 'قيد التشغيل',
-  internal_error: 'خطأ داخلي',
+  internal_error: 'التصحيح مش متاح',
 };
 
 async function loadHistory() {
   const [mine, list] = await Promise.all([
     mySubmissions(100),
-    listProblems().catch(() => ({ items: [] })),
+    listAllProblems().catch(() => ({ items: [] })),
   ]);
   return { mine: mine?.items ?? [], problems: list?.items ?? [] };
 }

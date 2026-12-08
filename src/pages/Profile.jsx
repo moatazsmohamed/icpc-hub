@@ -5,7 +5,7 @@ import DifficultyBadge from '../components/DifficultyBadge';
 import DeleteAccount from '../components/DeleteAccount';
 import { verdictStyle } from '../data/mock';
 import { profileFromApi, profileFromMock } from '../lib/adapters.js';
-import { me, mySubmissions, listProblems, leaderboard, myTeam } from '../lib/endpoints.js';
+import { me, mySubmissions, listAllProblems, leaderboard, myTeam } from '../lib/endpoints.js';
 import { useResource } from '../lib/hooks.js';
 import {
   IconStar,
@@ -38,7 +38,7 @@ async function loadProfile() {
   const [profile, mine, list, board, team] = await Promise.all([
     me(),
     mySubmissions(100),
-    listProblems(),
+    listAllProblems(),
     leaderboard().catch(() => null),
     myTeam().catch(() => null),
   ]);

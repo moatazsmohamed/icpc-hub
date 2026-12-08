@@ -128,10 +128,13 @@ const VERDICT_KEYS = {
   runtime_error: 'Runtime Error',
   compilation_error: 'Compilation Error',
   pending: 'Pending',
-  internal_error: 'Internal Error',
+  internal_error: 'Judging unavailable',
 };
 
-export const verdictKey = (verdict) => VERDICT_KEYS[verdict] ?? 'Wrong Answer';
+export const UNKNOWN_VERDICT = 'Unknown';
+
+/** أي verdict مش معروف مايتقالش عليه "جواب غلط" — الطالب مش غلطان. */
+export const verdictKey = (verdict) => VERDICT_KEYS[verdict] ?? UNKNOWN_VERDICT;
 
 const LANGUAGE_LABELS = { cpp: 'C++17', python: 'Python 3', java: 'Java 17' };
 

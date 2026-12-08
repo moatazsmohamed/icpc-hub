@@ -9,6 +9,7 @@ export const NAV_LINKS = [
   { to: '/contest', label: 'المحاكاة الحية', icon: 'trophy', live: true },
   { to: '/coach', label: 'لوحة المدرب', icon: 'users' },
   { to: '/community', label: 'المجتمع', icon: 'send' },
+  { to: '/submissions', label: 'سجل التسليمات', icon: 'clock' },
   { to: '/profile', label: 'ملفي الشخصي', icon: 'user' },
 ];
 

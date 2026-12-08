@@ -8,6 +8,7 @@ import CoachDashboard from './pages/CoachDashboard';
 import LiveContest from './pages/LiveContest';
 import Profile from './pages/Profile';
 import Community from './pages/Community';
+import Submissions from './pages/Submissions';
 import AdminDashboard from './pages/AdminDashboard';
 import AdminRoute from './components/AdminRoute';
 import ForgotPassword from './pages/ForgotPassword';
@@ -50,6 +51,7 @@ export default function App() {
       <Route path="/contest" element={<LiveContest />} />
       <Route path="/profile" element={<Profile />} />
       <Route path="/community" element={<Community />} />
+      <Route path="/submissions" element={<Submissions />} />
       <Route
         path="/admin"
         element={

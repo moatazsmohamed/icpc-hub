@@ -10,6 +10,7 @@ import data from './data.js';
 import admin from './admin.js';
 import reset from './reset.js';
 import community from './community.js';
+import submissions from './submissions.js';
 
 // كل القاموس: المفتاح هو النص العربي الأصلي كما هو في الكود، والقيمة الإنجليزي.
-export const EN_DICT = Object.assign({}, shell, landing, login, reset, problembank, coach, profile, live, solve, data, admin, community);
+export const EN_DICT = Object.assign({}, shell, landing, login, reset, problembank, coach, profile, live, solve, data, admin, community, submissions);

@@ -37,6 +37,16 @@ export function createApp() {
   if (config.TRUST_PROXY !== false) app.set('trust proxy', config.TRUST_PROXY);
 
   // ---------------------------------------------------------------------------
+  // 0) request id من أول لحظة: أخطاء جسم الطلب (JSON مكسور، طلب كبير) بتحصل
+  //    قبل أي route، ولازم الرد بتاعها يبقى فيه request_id زي أي رد تاني.
+  // ---------------------------------------------------------------------------
+  app.use((req, res, next) => {
+    req.id = newRequestId();
+    res.setHeader('x-request-id', req.id);
+    next();
+  });
+
+  // ---------------------------------------------------------------------------
   // 1) رؤوس الحماية. الـ API بيرجّع JSON بس، فـ CSP بيقفل كل حاجة:
   //    لو حصل XSS في أي مكان، مفيش سكربت هيتنفذ ولا iframe هيفتح.
   // ---------------------------------------------------------------------------
@@ -107,11 +117,9 @@ export function createApp() {
   app.use(express.json({ limit: '96kb', strict: true }));
 
   // ---------------------------------------------------------------------------
-  // 5) request id + access log (من غير أي كود أو توكن)
+  // 5) access log (من غير أي كود أو توكن) — الـ request id اتحدد في 0)
   // ---------------------------------------------------------------------------
   app.use((req, res, next) => {
-    req.id = newRequestId();
-    res.setHeader('x-request-id', req.id);
     const started = Date.now();
     res.on('finish', () => {
       log.info('http.request', {

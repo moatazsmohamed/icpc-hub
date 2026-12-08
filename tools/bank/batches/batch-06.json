@@ -1,0 +1,823 @@
+[
+  {
+    "slug": "digital-root",
+    "code": "A",
+    "title": "الجذر الرقمي",
+    "title_en": "Digital Root",
+    "topic": "Math",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nالجذر الرقمي لعدد هو اللي بيطلع لما تجمع أرقامه، ولو الناتج لسه أكتر من رقم تجمع أرقامه تاني، وتفضل تكرر لحد ما يفضل رقم واحد بس.\n\nالمطلوب الجذر الرقمي للعدد n. الصفر جذره صفر.\n\nمثال: 38 مجموع أرقامه 11، ومجموع أرقام 11 هو 2، فالجذر الرقمي 2.",
+    "input_format": "سطر واحد فيه n.",
+    "output_format": "اطبع الجذر الرقمي.",
+    "constraints": [
+      "0 ≤ n ≤ 10^12",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "38\n",
+        "output": "2\n"
+      },
+      {
+        "input": "0\n",
+        "output": "0\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "38\n",
+        "is_sample": true
+      },
+      {
+        "input": "0\n",
+        "is_sample": true
+      },
+      {
+        "input": "9\n"
+      },
+      {
+        "input": "10\n"
+      },
+      {
+        "input": "123456789\n"
+      },
+      {
+        "input": "999999999999\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "جمع الأرقام مرة ورا مرة بيشتغل، بس فيه علاقة مباشرة بالباقي على 9."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "أي عدد باقيه على 9 هو نفسه باقي مجموع أرقامه على 9."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "لو n = 0 الجواب 0، وغير كده الجواب 1 + (n − 1) mod 9."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nconsole.log(n===0?0:1+(n-1)%9);",
+    "brute": "const fs=require('fs');\nlet n=Number(fs.readFileSync(0,'utf8').trim());\nwhile(n>=10){\n  let s=0; let x=n;\n  while(x>0){ s+=x%10; x=Math.floor(x/10); }\n  n=s;\n}\nconsole.log(n);"
+  },
+  {
+    "slug": "perfect-square-check",
+    "code": "B",
+    "title": "هل العدد مربع كامل",
+    "title_en": "Perfect Square Check",
+    "topic": "Math",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nالمربع الكامل هو عدد صحيح بيطلع من ضرب عدد صحيح في نفسه، زي 1 و 4 و 9 و 16.\n\nعندك عدد n، والمطلوب تعرف لو مربع كامل ولا لأ. الصفر مربع كامل لأن 0 × 0 = 0.\n\nمثال: 16 = 4 × 4 فالجواب YES، لكن 14 مفيش عدد صحيح مربعه 14 فالجواب NO.",
+    "input_format": "سطر واحد فيه n.",
+    "output_format": "اطبع YES لو مربع كامل، وغير كده NO.",
+    "constraints": [
+      "0 ≤ n ≤ 10^12",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "16\n",
+        "output": "YES\n"
+      },
+      {
+        "input": "14\n",
+        "output": "NO\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "16\n",
+        "is_sample": true
+      },
+      {
+        "input": "14\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n"
+      },
+      {
+        "input": "0\n"
+      },
+      {
+        "input": "1000000000000\n"
+      },
+      {
+        "input": "999999999999\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "محتاج تعرف لو فيه عدد صحيح مربعه n، مش محتاج تجرب كل الأعداد."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "الجذر التربيعي الحقيقي قريب من الجواب، فقربه لأقرب عدد صحيح وجرب تربعه."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "r = floor(sqrt(n))، وبعدها اتأكد لو r×r = n أو (r+1)×(r+1) = n بسبب أخطاء التقريب."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nlet r=Math.floor(Math.sqrt(n));\nwhile((r+1)*(r+1)<=n) r++;\nwhile(r*r>n) r--;\nconsole.log(r*r===n?'YES':'NO');",
+    "brute": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nlet lo=0, hi=10000000, ans=-1;\nwhile(lo<=hi){\n  const mid=Math.floor((lo+hi)/2);\n  const sq=mid*mid;\n  if(sq===n){ ans=mid; break; }\n  if(sq<n) lo=mid+1; else hi=mid-1;\n}\nconsole.log(ans>=0?'YES':'NO');"
+  },
+  {
+    "slug": "first-last-occurrence",
+    "code": "C",
+    "title": "أول وآخر ظهور",
+    "title_en": "First and Last Occurrence",
+    "topic": "Binary Search",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة مرتبة تصاعديًا وقيمة x. المطلوب أول موضع فيه x وآخر موضع فيه x، والمواضع بالعد من صفر.\n\nلو القيمة مش موجودة خالص اطبع -1 -1.\n\nمثال: المصفوفة [1, 2, 2, 2, 3, 4] و x = 2، أول ظهور في الموضع 1 وآخر ظهور في الموضع 3.",
+    "input_format": "السطر الأول فيه n و x، والسطر التاني فيه n عدد صحيح مرتب تصاعديًا.",
+    "output_format": "اطبع أول موضع وآخر موضع بينهم مسافة، أو -1 -1.",
+    "constraints": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ ai, x ≤ 10^9",
+      "المصفوفة مرتبة تصاعديًا",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "6 2\n1 2 2 2 3 4\n",
+        "output": "1 3\n"
+      },
+      {
+        "input": "4 5\n1 2 3 4\n",
+        "output": "-1 -1\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "6 2\n1 2 2 2 3 4\n",
+        "is_sample": true
+      },
+      {
+        "input": "4 5\n1 2 3 4\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 1\n1\n"
+      },
+      {
+        "input": "5 9\n1 2 3 4 5\n"
+      },
+      {
+        "input": "7 4\n4 4 4 4 4 4 4\n"
+      },
+      {
+        "input": "5 3\n1 2 3 4 5\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "المصفوفة مرتبة، فممكن تلاقي الطرفين في زمن لوغاريتمي بدل ما تمشي عليها."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "دور على أول موضع قيمته ≥ x، وشوف هل القيمة فيه فعلاً x."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "اعمل بحثين ثنائيين: واحد على أول موضع ≥ x وواحد على أول موضع > x، والآخر هو اللي قبله."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], x=d[1], a=d.slice(2,2+n);\nfunction lb(t){\n  let lo=0, hi=n;\n  while(lo<hi){ const mid=(lo+hi)>>1; if(a[mid]<t) lo=mid+1; else hi=mid; }\n  return lo;\n}\nconst first=lb(x), last=lb(x+1)-1;\nif(first>=n || a[first]!==x) console.log('-1 -1');\nelse console.log(first+' '+last);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], x=d[1], a=d.slice(2,2+n);\nlet first=-1, last=-1;\nfor(let i=0;i<n;i++){\n  if(a[i]===x){ if(first===-1) first=i; last=i; }\n}\nconsole.log(first===-1?'-1 -1':first+' '+last);"
+  },
+  {
+    "slug": "max-difference-later",
+    "code": "D",
+    "title": "أكبر ربح بشراء وبيع",
+    "title_en": "Best Time to Buy and Sell",
+    "topic": "Greedy",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك أسعار سهم على أيام متتالية. مسموح تشتري وحدة واحدة في يوم وتبيعها في يوم بعده، ومش مسموح تبيع قبل ما تشتري.\n\nالمطلوب أكبر ربح ممكن، ولو مفيش ربح موجب اطبع 0.\n\nمثال: الأسعار [7, 1, 5, 3, 6, 4] أفضل شراء في اليوم الثاني بسعر 1 وبيع في اليوم الخامس بسعر 6 فالفايدة 5.",
+    "input_format": "السطر الأول فيه n، والسطر التاني فيه n سعر.",
+    "output_format": "اطبع أكبر ربح.",
+    "constraints": [
+      "1 ≤ n ≤ 200000",
+      "0 ≤ price ≤ 10^9",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "6\n7 1 5 3 6 4\n",
+        "output": "5\n"
+      },
+      {
+        "input": "5\n7 6 4 3 1\n",
+        "output": "0\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "6\n7 1 5 3 6 4\n",
+        "is_sample": true
+      },
+      {
+        "input": "5\n7 6 4 3 1\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n5\n"
+      },
+      {
+        "input": "2\n1 2\n"
+      },
+      {
+        "input": "5\n3 3 3 3 3\n"
+      },
+      {
+        "input": "4\n2 10 1 9\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "لازم تعرف أرخص سعر شفته قبل كل يوم."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "امشي على الأسعار مرة واحدة، وحافظ على أقل سعر لحد دلوقتي."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "في كل يوم احسب السعر الحالي ناقص أقل سعر سابق، وخد أكبر فرق، وحدّث أقل سعر."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], p=d.slice(1,1+n);\nlet best=0, low=p[0];\nfor(let i=1;i<n;i++){\n  if(p[i]-low>best) best=p[i]-low;\n  if(p[i]<low) low=p[i];\n}\nconsole.log(best);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], p=d.slice(1,1+n);\nlet best=0;\nfor(let i=0;i<n;i++) for(let j=i+1;j<n;j++) if(p[j]-p[i]>best) best=p[j]-p[i];\nconsole.log(best);"
+  },
+  {
+    "slug": "longest-increasing-contiguous",
+    "code": "E",
+    "title": "أطول مقطع متزايد",
+    "title_en": "Longest Increasing Contiguous Run",
+    "topic": "Data Structures",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة أعداد صحيحة. المطلوب طول أطول مقطع متصل كل عنصر فيه أكبر من اللي قبله.\n\nأي عنصر لوحده مقطع طوله 1، فالجواب مش هيقل عن 1 طول ما المصفوفة فيها عنصر واحد على الأقل.\n\nمثال: [1, 2, 3, 2, 3, 4] أطول مقطع متزايد متصل هو [1, 2, 3] طوله 3، والمقطع [2, 3, 4] طوله 3 كمان.",
+    "input_format": "السطر الأول فيه n، والسطر التاني فيه n عدد صحيح.",
+    "output_format": "اطبع طول أطول مقطع متزايد.",
+    "constraints": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ ai ≤ 10^9",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "6\n1 2 3 2 3 4\n",
+        "output": "3\n"
+      },
+      {
+        "input": "3\n5 4 3\n",
+        "output": "1\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "6\n1 2 3 2 3 4\n",
+        "is_sample": true
+      },
+      {
+        "input": "3\n5 4 3\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n7\n"
+      },
+      {
+        "input": "5\n1 2 3 4 5\n"
+      },
+      {
+        "input": "4\n2 2 2 2\n"
+      },
+      {
+        "input": "6\n1 3 2 4 5 6\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "امشي على المصفوفة وحافظ على طول المقطع الحالي."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "لو العنصر أكبر من اللي قبله زوّد العدّاد، وغير كده ابدأ من 1."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "الجواب أقصى قيمة للعدّاد في أي لحظة."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nlet cur=1, best=1;\nfor(let i=1;i<n;i++){\n  if(a[i]>a[i-1]) cur++; else cur=1;\n  if(cur>best) best=cur;\n}\nconsole.log(best);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nlet best=0;\nfor(let i=0;i<n;i++){\n  let len=1;\n  for(let j=i+1;j<n;j++){\n    if(a[j]>a[j-1]) len++; else break;\n  }\n  if(len>best) best=len;\n}\nconsole.log(best);"
+  },
+  {
+    "slug": "two-sum-count-pairs",
+    "code": "F",
+    "title": "عدد الأزواج بمجموع معين",
+    "title_en": "Count Pairs With Sum",
+    "topic": "Binary Search",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة مرتبة تصاعديًا وقيمة target. المطلوب عدد الأزواج (i, j) بحيث i < j و a[i] + a[j] = target بالظبط.\n\nكل زوج بيتحسب مرة واحدة، والأزواج اللي فيها نفس القيم في مواضع مختلفة بتتحسب كل واحدة لوحدها.\n\nمثال: [1, 2, 3, 4, 5, 6] و target = 5، الأزواج هي (1,4) و (2,3) فالجواب 2.",
+    "input_format": "السطر الأول فيه n و target، والسطر التاني فيه n عدد صحيح مرتب تصاعديًا.",
+    "output_format": "اطبع عدد الأزواج.",
+    "constraints": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ ai, target ≤ 10^9",
+      "المصفوفة مرتبة تصاعديًا",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "6 5\n1 2 3 4 5 6\n",
+        "output": "2\n"
+      },
+      {
+        "input": "4 10\n5 5 5 5\n",
+        "output": "6\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "6 5\n1 2 3 4 5 6\n",
+        "is_sample": true
+      },
+      {
+        "input": "4 10\n5 5 5 5\n",
+        "is_sample": true
+      },
+      {
+        "input": "2 3\n1 2\n"
+      },
+      {
+        "input": "3 6\n2 2 2\n"
+      },
+      {
+        "input": "1 5\n5\n"
+      },
+      {
+        "input": "5 0\n-2 -1 0 1 2\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "المصفوفة مرتبة، فلو كبرت المؤشر اليسار المجموع هيزيد."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "مؤشرين من الطرفين: لو المجموع كبير صغّر اليمين، ولو صغير كبّر اليسار."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "لو المؤشرين متساويين في القيمة عند نقطة اللقاء، عدد الأزواج بينهم هو k(k−1)/2."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], target=d[1], a=d.slice(2,2+n);\nconst cnt=new Map();\nlet pairs=0;\nfor(const x of a){\n  const need=target-x;\n  pairs+=cnt.get(need)||0;\n  cnt.set(x,(cnt.get(x)||0)+1);\n}\nconsole.log(pairs);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], target=d[1], a=d.slice(2,2+n);\nlet pairs=0;\nfor(let i=0;i<n;i++) for(let j=i+1;j<n;j++) if(a[i]+a[j]===target) pairs++;\nconsole.log(pairs);"
+  },
+  {
+    "slug": "stack-min-operations",
+    "code": "G",
+    "title": "المكدس مع أصغر عنصر",
+    "title_en": "Stack With Minimum",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك مكدس فاضي وعليك تنفيذ أوامر. الأمر push x بيحط العدد x فوق المكدس، والأمر pop بيشيل العنصر اللي فوق، والأمر min بيسأل عن أصغر عنصر موجود في المكدس دلوقتي.\n\nالمضمون إن pop مش هيتنادى على مكدس فاضي، وإن min مش هيتنادى على مكدس فاضي.\n\nمثال: push 5 ثم push 3 ثم min بيرجع 3، وبعد pop يرجع min 5.",
+    "input_format": "السطر الأول فيه q عدد الأوامر، وبعده q سطر كل واحد فيه أمر واحد.",
+    "output_format": "لكل أمر min اطبع أصغر عنصر في سطر.",
+    "constraints": [
+      "1 ≤ q ≤ 200000",
+      "-10^9 ≤ x ≤ 10^9",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "5\npush 5\npush 3\nmin\npop\nmin\n",
+        "output": "3\n5\n"
+      },
+      {
+        "input": "3\npush 1\nmin\nmin\n",
+        "output": "1\n1\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "5\npush 5\npush 3\nmin\npop\nmin\n",
+        "is_sample": true
+      },
+      {
+        "input": "3\npush 1\nmin\nmin\n",
+        "is_sample": true
+      },
+      {
+        "input": "2\npush 2\nmin\n"
+      },
+      {
+        "input": "4\npush 4\npush 1\npop\nmin\n"
+      },
+      {
+        "input": "5\npush 9\npush 2\npush 2\npop\nmin\n"
+      },
+      {
+        "input": "3\npush 7\npush 7\nmin\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "لو دورت على الأصغر في كل مرة، الزمن هيبقى كبير مع أوامر كتيرة."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "خزن مع كل عنصر أصغر قيمة في المكدس لحد ما وصل هو."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "مكدس تاني موازي فيه أصغر قيمة عند كل مستوى، وأصغر المكدس كله هو قمته."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst q=Number(lines[0].trim());\nconst st=[], mn=[];\nconst out=[];\nfor(let i=1;i<=q;i++){\n  const parts=lines[i].trim().split(/\\s+/);\n  if(parts[0]==='push'){\n    const x=Number(parts[1]);\n    st.push(x);\n    mn.push(mn.length?Math.min(mn[mn.length-1],x):x);\n  } else if(parts[0]==='pop'){\n    st.pop(); mn.pop();\n  } else {\n    out.push(mn[mn.length-1]);\n  }\n}\nconsole.log(out.join('\\n'));",
+    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst q=Number(lines[0].trim());\nconst st=[];\nconst out=[];\nfor(let i=1;i<=q;i++){\n  const parts=lines[i].trim().split(/\\s+/);\n  if(parts[0]==='push') st.push(Number(parts[1]));\n  else if(parts[0]==='pop') st.pop();\n  else {\n    let m=st[0];\n    for(const v of st) if(v<m) m=v;\n    out.push(m);\n  }\n}\nconsole.log(out.join('\\n'));"
+  },
+  {
+    "slug": "swap-adjacent-bits",
+    "code": "H",
+    "title": "تبديل البتات المتجاورة",
+    "title_en": "Swap Adjacent Bits",
+    "topic": "Bitmask",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك عدد صحيح غير سالب n. المطلوب تبدل كل بتين متجاورين في التمثيل الثنائي: البت 0 مع البت 1، والبت 2 مع البت 3، وهكذا لحد آخر بت.\n\nلو عدد البتات فردي، آخر بت بتتجوز مع صفر على شماله، يعني بتطلع خطوة لليسار.\n\nمثال: 23 بالثنائي 10111، البتات بتتبدل كده: الزوج (1,1) بيفضل زي ما هو، والزوج (1,0) بيبقى (0,1)، وآخر بت واحد بياخد صفر على شماله فيبقى 10، فالناتج 101011 اللي هو 43.",
+    "input_format": "سطر واحد فيه n.",
+    "output_format": "اطبع العدد بعد التبديل.",
+    "constraints": [
+      "0 ≤ n < 2^30",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "23\n",
+        "output": "43\n"
+      },
+      {
+        "input": "0\n",
+        "output": "0\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "23\n",
+        "is_sample": true
+      },
+      {
+        "input": "0\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n"
+      },
+      {
+        "input": "2\n"
+      },
+      {
+        "input": "3\n"
+      },
+      {
+        "input": "536870911\n"
+      },
+      {
+        "input": "1024\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "محتاج تفصل البتات في المواضع الزوجية عن المواضع الفردية."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "استخدم قناع 0x55555555 للمواضع الزوجية وقناع 0xAAAAAAAA للمواضع الفردية."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "((n & 0xAAAAAAAA) >> 1) | ((n & 0x55555555) << 1)."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nconst even=n & 0x55555555, odd=n & 0xAAAAAAAA;\nconsole.log(((even<<1) | (odd>>>1))>>>0);",
+    "brute": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nlet s=n.toString(2);\nif(s.length%2===1) s='0'+s;\nlet out='';\nfor(let i=0;i<s.length;i+=2) out+=s[i+1]+s[i];\nconsole.log(parseInt(out,2));"
+  },
+  {
+    "slug": "word-break-possible",
+    "code": "I",
+    "title": "تقطيع النص لكلمات",
+    "title_en": "Word Break",
+    "topic": "DP",
+    "difficulty": "Hard",
+    "statement_ar": "## المسألة\n\nعندك نص s وقائمة كلمات. المطلوب تعرف لو ممكن تقطع النص كله لقطع، كل قطعة فيهم لازم تكون موجودة في القائمة، والقطع بتحافظ على ترتيب الحروف ومفيش حرف بيتشال أو بيتكرر.\n\nالكلمة ممكن تتستخدم أكتر من مرة، ومفيش كلمة فاضية في القائمة.\n\nمثال: \"leetcode\" والقائمة [leet, code] الجواب YES، لكن \"catsandog\" والقائمة [cats, dog, sand] الجواب NO.",
+    "input_format": "السطر الأول فيه النص، والسطر التاني فيه عدد الكلمات n، وبعده n سطر كل واحد فيه كلمة.",
+    "output_format": "اطبع YES لو ممكن، وغير كده NO.",
+    "constraints": [
+      "1 ≤ طول النص ≤ 1000",
+      "1 ≤ n ≤ 500",
+      "طول كل كلمة ≤ 100",
+      "حروف إنجليزي صغيرة بس",
+      "الزمن المتاح: 2 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "leetcode\n2\nleet\ncode\n",
+        "output": "YES\n"
+      },
+      {
+        "input": "catsandog\n3\ncats\ndog\nsand\n",
+        "output": "NO\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "leetcode\n2\nleet\ncode\n",
+        "is_sample": true
+      },
+      {
+        "input": "catsandog\n3\ncats\ndog\nsand\n",
+        "is_sample": true
+      },
+      {
+        "input": "a\n1\na\n"
+      },
+      {
+        "input": "ab\n1\na\n"
+      },
+      {
+        "input": "aaaa\n2\na\naa\n"
+      },
+      {
+        "input": "cars\n2\ncar\nca\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "فكر في البادئات: هل أول i حرف ممكن يتقطعوا لكلمات من القائمة؟"
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "dp[i] = صح لو أول i حرف ممكن يتقطعوا كاملين."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "dp[0] = صح، ولكل i لو dp[i] صح جرّب كل كلمة ولو النص بيكملها من الموضع i علّم dp[i + len]."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst s=lines[0].trim();\nconst n=Number(lines[1].trim());\nconst words=lines.slice(2,2+n).map(w=>w.trim());\nconst dp=new Array(s.length+1).fill(false);\ndp[0]=true;\nfor(let i=0;i<=s.length;i++){\n  if(!dp[i]) continue;\n  for(const w of words){\n    if(s.startsWith(w, i)) dp[i+w.length]=true;\n  }\n}\nconsole.log(dp[s.length]?'YES':'NO');",
+    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst s=lines[0].trim();\nconst n=Number(lines[1].trim());\nconst words=lines.slice(2,2+n).map(w=>w.trim());\nconst memo=new Map();\nfunction go(pos){\n  if(pos===s.length) return true;\n  if(memo.has(pos)) return memo.get(pos);\n  let ok=false;\n  for(const w of words){\n    if(s.startsWith(w,pos) && go(pos+w.length)){ ok=true; break; }\n  }\n  memo.set(pos,ok);\n  return ok;\n}\nconsole.log(go(0)?'YES':'NO');"
+  },
+  {
+    "slug": "matrix-spiral-order",
+    "code": "J",
+    "title": "ترتيب المصفوفة الحلزوني",
+    "title_en": "Spiral Matrix Order",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة بعدد صفوف r وأعمدة c. المطلوب تطبع كل عناصرها بترتيب حلزوني: تبدأ من أول صف وتتحرك لليمين لآخر عمود، بعدها لتحت، بعدها لليسار، بعدها لفوق، وتفضل تلف للداخل لحد ما تخلص كل العناصر.\n\nمثال: مصفوفة 2×3 قيمها 1 2 3 في الصف الأول و 4 5 6 في التاني، الترتيب الحلزوني هو 1 2 3 6 5 4.",
+    "input_format": "السطر الأول فيه r و c، وبعده r سطر كل واحد فيه c عدد صحيح.",
+    "output_format": "اطبع العناصر بالترتيب الحلزوني بينهم مسافة.",
+    "constraints": [
+      "1 ≤ r, c ≤ 1000",
+      "r × c ≤ 10^6",
+      "-10^9 ≤ value ≤ 10^9",
+      "الزمن المتاح: 2 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "2 3\n1 2 3\n4 5 6\n",
+        "output": "1 2 3 6 5 4\n"
+      },
+      {
+        "input": "3 1\n1\n2\n3\n",
+        "output": "1 2 3\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "2 3\n1 2 3\n4 5 6\n",
+        "is_sample": true
+      },
+      {
+        "input": "3 1\n1\n2\n3\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 1\n7\n"
+      },
+      {
+        "input": "3 3\n1 2 3\n4 5 6\n7 8 9\n"
+      },
+      {
+        "input": "2 2\n1 2\n3 4\n"
+      },
+      {
+        "input": "1 4\n1 2 3 4\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "حافظ على أربع حدود: فوق وتحت وشمال ويمين، وقلّصهم بعد كل لفة."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "بعد ما تخلص صف كامل، انزل عمود، وبعدها لف لليسار، وبعدها لف لفوق."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "كرر الأربع خطوات طول ما الحدود لسه ما تقاطعتش، وخد بالك من الصف الأخير والعمود الأخير."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst rc=lines[0].trim().split(/\\s+/).map(Number);\nconst r=rc[0], c=rc[1];\nconst g=lines.slice(1,1+r).map(l=>l.trim().split(/\\s+/).map(Number));\nlet top=0, bottom=r-1, left=0, right=c-1;\nconst out=[];\nwhile(top<=bottom && left<=right){\n  for(let j=left;j<=right;j++) out.push(g[top][j]);\n  top++;\n  for(let i=top;i<=bottom;i++) out.push(g[i][right]);\n  right--;\n  if(top<=bottom){\n    for(let j=right;j>=left;j--) out.push(g[bottom][j]);\n    bottom--;\n  }\n  if(left<=right){\n    for(let i=bottom;i>=top;i--) out.push(g[i][left]);\n    left++;\n  }\n}\nconsole.log(out.join(' '));",
+    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst rc=lines[0].trim().split(/\\s+/).map(Number);\nconst r=rc[0], c=rc[1];\nlet g=lines.slice(1,1+r).map(l=>l.trim().split(/\\s+/).map(Number));\nconst out=[];\nwhile(g.length && g[0].length){\n  out.push(...g[0]);\n  g=g.slice(1);\n  g=g[0]?g[0].map((_,j)=>g.map(row=>row[j])).reverse():[];\n}\nconsole.log(out.join(' '));"
+  },
+  {
+    "slug": "word-frequency-top",
+    "code": "K",
+    "title": "أكثر كلمة متكررة",
+    "title_en": "Most Frequent Word",
+    "topic": "Strings",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك قائمة كلمات. المطلوب الكلمة اللي بتتكرر أكتر من غيرها، ولو فيه أكتر من كلمة بنفس عدد التكرار اختار اللي بتيجي الأول في الترتيب الأبجدي.\n\nالكلمات كلها حروف إنجليزي صغيرة، والكلمة بتتحسب بنفس الشكل اللي كتبت بيه.\n\nمثال: \"the cat the dog the\" أكثر كلمة \"the\" بتكرار 3.",
+    "input_format": "السطر الأول فيه n، والسطر التاني فيه n كلمة بينهم مسافة.",
+    "output_format": "اطبع الكلمة الأكثر تكرارًا.",
+    "constraints": [
+      "1 ≤ n ≤ 200000",
+      "الكلمات حروف إنجليزي صغيرة",
+      "طول كل كلمة ≤ 100",
+      "الزمن المتاح: 2 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "5\nthe cat the dog the\n",
+        "output": "the\n"
+      },
+      {
+        "input": "3\nb a b\n",
+        "output": "b\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "5\nthe cat the dog the\n",
+        "is_sample": true
+      },
+      {
+        "input": "3\nb a b\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\nz\n"
+      },
+      {
+        "input": "4\na b c d\n"
+      },
+      {
+        "input": "3\nx y x\n"
+      },
+      {
+        "input": "5\naa bb aa bb cc\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "عد تكرار كل كلمة في خريطة، وبعدها قارن."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "لما تلاقي كلمة بعدد أكبر خدها، ولو العدد متساوي قارن أبجديًا."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "امشي على الخريطة وقارن: العدد الأكبر الأول، ولو متساوي الكلمة الأصغر أبجديًا."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/);\nconst n=Number(d[0]);\nconst words=d.slice(1,1+n);\nconst cnt=new Map();\nfor(const w of words) cnt.set(w,(cnt.get(w)||0)+1);\nlet best=null, bestC=-1;\nfor(const [w,c] of cnt){\n  if(c>bestC || (c===bestC && w<best)){ best=w; bestC=c; }\n}\nconsole.log(best);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/);\nconst n=Number(d[0]);\nconst words=d.slice(1,1+n);\nconst uniq=[...new Set(words)];\nuniq.sort((a,b)=>{\n  const ca=words.filter(w=>w===a).length;\n  const cb=words.filter(w=>w===b).length;\n  if(ca!==cb) return cb-ca;\n  return a<b?-1:1;\n});\nconsole.log(uniq[0]);"
+  },
+  {
+    "slug": "count-ways-stairs",
+    "code": "L",
+    "title": "طرق طلوع السلم",
+    "title_en": "Climbing Stairs",
+    "topic": "DP",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك سلم فيه n درجة، وواقف تحت الدرجة الأولى. في كل حركة تقدر تطلع درجة واحدة أو درجتين بس.\n\nالمطلوب عدد الطرق المختلفة اللي توصلك لأعلى السلم بالظبط، والطرق بتختلف لو ترتيب الحركات مختلف.\n\nمثال: سلم 3 درجات فيه 3 طرق: 1+1+1 و 1+2 و 2+1.",
+    "input_format": "سطر واحد فيه n.",
+    "output_format": "اطبع عدد الطرق.",
+    "constraints": [
+      "1 ≤ n ≤ 90",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "3\n",
+        "output": "3\n"
+      },
+      {
+        "input": "1\n",
+        "output": "1\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "3\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n",
+        "is_sample": true
+      },
+      {
+        "input": "2\n"
+      },
+      {
+        "input": "4\n"
+      },
+      {
+        "input": "5\n"
+      },
+      {
+        "input": "10\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "آخر حركة إما درجة واحدة أو درجتين، فجواب n مبني على اللي قبله."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "dp[i] = عدد طرق الوصول للدرجة i."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "dp[1] = 1 و dp[2] = 2، و dp[i] = dp[i−1] + dp[i−2]."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nlet a=1, b=2;\nif(n===1){ console.log(1); process.exit(0); }\nfor(let i=3;i<=n;i++){ const c=a+b; a=b; b=c; }\nconsole.log(b);",
+    "brute": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nconst memo=new Map();\nfunction go(rem){\n  if(rem===0) return 1;\n  if(rem<0) return 0;\n  if(memo.has(rem)) return memo.get(rem);\n  const v=go(rem-1)+go(rem-2);\n  memo.set(rem,v);\n  return v;\n}\nconsole.log(go(n));"
+  }
+]

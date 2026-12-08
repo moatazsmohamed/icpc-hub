@@ -565,3 +565,24 @@ html[lang='en'] .lp {
     animation: none !important;
   }
 }
+
+/* ---------- اللوجو في الصفحة: مقاس محدد بدل المقاس الافتراضي الكبير ---------- */
+.lp-nav__brand .brand__img {
+  height: 32px;
+  width: auto;
+}
+
+.lp-footer__brand .brand__img {
+  height: 24px;
+  width: auto;
+}
+
+.lp-nav__brand-sub {
+  white-space: nowrap;
+}
+
+@media (max-width: 899px) {
+  .lp-nav__brand-sub {
+    display: none;
+  }
+}

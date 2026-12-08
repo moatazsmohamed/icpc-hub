@@ -4,6 +4,7 @@ import AppShell from '../components/AppShell';
 import NotFound from '../components/NotFound';
 import CodeEditor, { languages } from '../components/CodeEditor';
 import DifficultyBadge from '../components/DifficultyBadge';
+import ProblemDiscussion from '../components/ProblemDiscussion';
 import { starterCode } from '../data/mock';
 import {
   getProblem,
@@ -568,6 +569,8 @@ export default function ProblemSolve() {
             </div>
           </div>
         </div>
+
+        {problem?.id && <ProblemDiscussion problemId={problem.id} />}
       </div>
     </AppShell>
   );

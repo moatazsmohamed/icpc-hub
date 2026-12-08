@@ -1,0 +1,428 @@
+[
+  {
+    "slug": "reverse-integer-digits",
+    "code": "A",
+    "title": "عكس أرقام عدد صحيح",
+    "title_en": "Reverse Integer Digits",
+    "topic": "Math",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك عدد صحيح n، ممكن يكون سالب. عايز تعكس ترتيب أرقامه، والأصفار اللي بتطلع في الأول بعد العكس تتشال.\n\nمثال: 123 → 321. و-450 → -54 (الأرقام 054 وبعد شيل الصفر تبقى 54، والإشارة السالبة تفضل). و100 → 1. و0 → 0.\n\nخلي بالك: الإشارة تفضل زي ما هي، والصفر نفسه يفضل صفر.",
+    "input_format": "سطر واحد فيه العدد n.",
+    "output_format": "اطبع العدد بعد عكس أرقامه.",
+    "constraints": [
+      "-10^9 ≤ n ≤ 10^9",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "123\n",
+        "output": "321\n"
+      },
+      {
+        "input": "-450\n",
+        "output": "-54\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "123\n",
+        "is_sample": true
+      },
+      {
+        "input": "-450\n",
+        "is_sample": true
+      },
+      {
+        "input": "0\n"
+      },
+      {
+        "input": "100\n"
+      },
+      {
+        "input": "-7\n"
+      },
+      {
+        "input": "1200\n"
+      },
+      {
+        "input": "2147483647\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "خد بالك من الإشارة ومن الأصفار اللي في الآخر."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "اقرأ الرقم كأرقام من الآخر، وابني الرقم الجديد بالضرب في 10 والجمع."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "خد القيمة المطلقة، اعكس أرقامها بحلقة mod 10، ورجع الإشارة."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nconst neg=n<0;\nlet x=Math.abs(n);\nlet r=0;\nwhile(x>0){ r=r*10+(x%10); x=Math.floor(x/10); }\nconsole.log(neg?-r:r);",
+    "brute": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nconst neg=n<0;\nconst digits=String(Math.abs(n)).split('').reverse().join('');\nconst v=Number(digits);\nconsole.log(neg?-v:v);"
+  },
+  {
+    "slug": "flood-fill-region",
+    "code": "B",
+    "title": "تلوين منطقة متصلة",
+    "title_en": "Flood Fill Region",
+    "topic": "Graphs",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك صورة على شكل شبكة r صف وc عمود، كل خلية فيها رقم لون. وعندك خلية بداية (sr, sc) ولون جديد newColor. المطلوب تغيّر لون خلية البداية وكل خلية متصلة بيها (فوق أو تحت أو يمين أو شمال) وبنفس لون البداية الأصلي، للون الجديد.\n\nمثال: الشبكة [[1,1,1],[1,1,0],[1,0,1]] والبداية (1,1) واللون الجديد 2 → النتيجة [[2,2,2],[2,2,0],[2,0,1]]، لأن الخلية (2,1) اللي فيها 0 مش من نفس اللون، والخلية (1,2) برضه.\n\nلو لون البداية هو نفسه اللون الجديد، الشبكة تفضل زي ما هي.",
+    "input_format": "السطر الأول فيه r وc. بعدها r سطر كل سطر فيه c أرقام. بعدهم سطر فيه sr وsc وnewColor.",
+    "output_format": "اطبع r سطر، كل سطر فيه c أرقام مفصولة بمسافة.",
+    "constraints": [
+      "1 ≤ r, c ≤ 200",
+      "0 ≤ الألوان ≤ 1000",
+      "0 ≤ sr < r و0 ≤ sc < c",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "3 3\n1 1 1\n1 1 0\n1 0 1\n1 1 2\n",
+        "output": "2 2 2\n2 2 0\n2 0 1\n"
+      },
+      {
+        "input": "2 2\n0 0\n0 0\n0 0 5\n",
+        "output": "5 5\n5 5\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "3 3\n1 1 1\n1 1 0\n1 0 1\n1 1 2\n",
+        "is_sample": true
+      },
+      {
+        "input": "2 2\n0 0\n0 0\n0 0 5\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 1\n7\n0 0 3\n"
+      },
+      {
+        "input": "2 2\n1 2\n3 4\n0 0 9\n"
+      },
+      {
+        "input": "3 3\n1 1 1\n1 1 0\n1 0 1\n0 0 2\n"
+      },
+      {
+        "input": "1 3\n5 5 5\n0 0 5\n"
+      },
+      {
+        "input": "3 2\n1 1\n1 1\n0 1\n1 1 4\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "دي منطقة متصلة، فالمشي على الجيران هو الحل."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "سجّل لون البداية الأصلي قبل أي تغيير، وغيّر بس الخلايا اللي بنفس اللون."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "BFS أو DFS من البداية، ولو لون البداية = اللون الجديد اطبع الشبكة زي ما هي."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst r=d[p++], c=d[p++];\nconst g=[];\nfor(let i=0;i<r;i++){ g.push(d.slice(p,p+c)); p+=c; }\nconst sr=d[p++], sc=d[p++], nc=d[p++];\nconst old=g[sr][sc];\nif(old!==nc){\n  const st=[[sr,sc]];\n  g[sr][sc]=nc;\n  const dirs=[[1,0],[-1,0],[0,1],[0,-1]];\n  while(st.length){\n    const [i,j]=st.pop();\n    for(const [di,dj] of dirs){\n      const ni=i+di, nj=j+dj;\n      if(ni>=0&&ni<r&&nj>=0&&nj<c&&g[ni][nj]===old){ g[ni][nj]=nc; st.push([ni,nj]); }\n    }\n  }\n}\nconsole.log(g.map(row=>row.join(' ')).join('\\n'));",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst r=d[p++], c=d[p++];\nconst g=[];\nfor(let i=0;i<r;i++){ g.push(d.slice(p,p+c)); p+=c; }\nconst sr=d[p++], sc=d[p++], nc=d[p++];\nconst old=g[sr][sc];\nif(old!==nc){\n  const mark=Array.from({length:r},()=>new Array(c).fill(false));\n  mark[sr][sc]=true;\n  let changed=true;\n  while(changed){\n    changed=false;\n    for(let i=0;i<r;i++) for(let j=0;j<c;j++){\n      if(mark[i][j]) continue;\n      if(g[i][j]!==old) continue;\n      const nb=[[1,0],[-1,0],[0,1],[0,-1]];\n      for(const [di,dj] of nb){\n        const ni=i+di, nj=j+dj;\n        if(ni>=0&&ni<r&&nj>=0&&nj<c&&mark[ni][nj]){ mark[i][j]=true; changed=true; break; }\n      }\n    }\n  }\n  for(let i=0;i<r;i++) for(let j=0;j<c;j++) if(mark[i][j]) g[i][j]=nc;\n}\nconsole.log(g.map(row=>row.join(' ')).join('\\n'));"
+  },
+  {
+    "slug": "next-permutation",
+    "code": "C",
+    "title": "التبديل التالي",
+    "title_en": "Next Permutation",
+    "topic": "Greedy",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة أعداد صحيحة. المطلوب التبديل (permutation) اللي بعدها مباشرة في الترتيب المعجمي. لو التبديل الحالي هو الأكبر (يعني المصفوفة مرتبة تنازليًا)، اطبع أصغر تبديل (مرتب تصاعديًا).\n\nمثال: [1, 2, 3] → [1, 3, 2]. و[3, 2, 1] → [1, 2, 3]. و[1, 1, 5] → [1, 5, 1]. و[2, 3, 1] → [3, 1, 2].\n\nالفكرة: دوّر من الآخر على أول عنصر أصغر من اللي بعده، بدّله بأصغر عنصر أكبر منه على اليمين، وبعدين اعكس الجزء الأخير.",
+    "input_format": "السطر الأول فيه n. السطر التاني فيه n عدد.",
+    "output_format": "اطبع المصفوفة الجديدة أرقامها مفصولة بمسافة.",
+    "constraints": [
+      "1 ≤ n ≤ 8",
+      "-10^9 ≤ القيم ≤ 10^9",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "3\n1 2 3\n",
+        "output": "1 3 2\n"
+      },
+      {
+        "input": "3\n3 2 1\n",
+        "output": "1 2 3\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "3\n1 2 3\n",
+        "is_sample": true
+      },
+      {
+        "input": "3\n3 2 1\n",
+        "is_sample": true
+      },
+      {
+        "input": "3\n1 1 5\n"
+      },
+      {
+        "input": "3\n2 3 1\n"
+      },
+      {
+        "input": "1\n5\n"
+      },
+      {
+        "input": "2\n1 2\n"
+      },
+      {
+        "input": "4\n1 3 4 2\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "التغيير لازم يكون في أقصى اليمين قدر الإمكان."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "دوّر على أول عنصر من الآخر أصغر من اللي بعده."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "بدّل مع أصغر عنصر أكبر منه على اليمين، ثم اعكس الجزء من بعده لآخر المصفوفة."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nlet i=n-2;\nwhile(i>=0 && a[i]>=a[i+1]) i--;\nif(i>=0){\n  let j=n-1;\n  while(a[j]<=a[i]) j--;\n  const t=a[i]; a[i]=a[j]; a[j]=t;\n}\nlet l=i+1, r=n-1;\nwhile(l<r){ const t=a[l]; a[l]=a[r]; a[r]=t; l++; r--; }\nconsole.log(a.join(' '));",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nconst seen=new Set();\nconst used=new Array(n).fill(false);\nconst cur=[];\nconst gen=()=>{\n  if(cur.length===n){ seen.add(cur.join(' ')); return; }\n  for(let i=0;i<n;i++){\n    if(used[i]) continue;\n    used[i]=true; cur.push(a[i]); gen(); cur.pop(); used[i]=false;\n  }\n};\ngen();\nconst all=[...seen].map(s=>s.split(' ').map(Number));\nall.sort((x,y)=>{\n  for(let i=0;i<n;i++){ if(x[i]!==y[i]) return x[i]-y[i]; }\n  return 0;\n});\nconst key=a.join(' ');\nlet idx=-1;\nfor(let i=0;i<all.length;i++) if(all[i].join(' ')===key){ idx=i; break; }\nconst nxt = idx+1<all.length ? all[idx+1] : all[0];\nconsole.log(nxt.join(' '));"
+  },
+  {
+    "slug": "trie-prefix-count",
+    "code": "D",
+    "title": "عدّ الكلمات ببادئة معينة",
+    "title_en": "Count Words With Prefix",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك قائمة كلمات من حروف إنجليزية صغيرة، وبعدها مجموعة استعلامات، كل استعلام بادئة. لكل بادئة اطبع عدد الكلمات اللي بتبدأ بيها.\n\nمثال: الكلمات apple وapp وape وbat، والاستعلامات: ap → 3 (apple وapp وape)، وapp → 2 (apple وapp)، وb → 1، وzz → 0، وa → 3.\n\nالحل السريع إنك تخزّن كل بادئة وعدد الكلمات اللي بتبدأ بيها في خريطة، أو تعمل trie وتخزّن العدّاد في كل عقدة.",
+    "input_format": "السطر الأول فيه n. بعدها n سطر كلمة. بعدهم سطر فيه q. بعدها q سطر بادئة.",
+    "output_format": "اطبع q سطر، كل سطر فيه عدد الكلمات اللي بتبدأ بالبادئة.",
+    "constraints": [
+      "1 ≤ n ≤ 20000",
+      "1 ≤ q ≤ 20000",
+      "طول كل كلمة أو بادئة ≤ 30",
+      "حروف إنجليزية صغيرة",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "4\napple\napp\nape\nbat\n5\nap\napp\nb\nzz\na\n",
+        "output": "3\n2\n1\n0\n3\n"
+      },
+      {
+        "input": "2\nab\nab\n1\na\n",
+        "output": "2\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "4\napple\napp\nape\nbat\n5\nap\napp\nb\nzz\na\n",
+        "is_sample": true
+      },
+      {
+        "input": "2\nab\nab\n1\na\n",
+        "is_sample": true
+      },
+      {
+        "input": "3\nxyz\nxy\nx\n3\nx\nxy\nxyz\n"
+      },
+      {
+        "input": "1\nhello\n2\nhello\nhelloo\n"
+      },
+      {
+        "input": "3\naa\nab\nba\n3\na\nb\nc\n"
+      },
+      {
+        "input": "2\nabc\nabd\n1\nab\n"
+      },
+      {
+        "input": "4\ntest\ntent\nten\nte\n4\nte\nten\ntent\nt\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "كل بادئة من كل كلمة بتتكرر، فعدّها مرة واحدة وخلاص."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "خريطة من البادئة لعدد الكلمات، واملاها لكل كلمة."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "لكل كلمة خد كل بادئاتها وزوّد العدّاد، وبعدين جاوب كل استعلام من الخريطة."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n').map(s=>s.trim());\nlet p=0;\nconst n=Number(lines[p++]);\nconst cnt=new Map();\nfor(let i=0;i<n;i++){\n  const w=lines[p++];\n  let pre='';\n  for(const ch of w){ pre+=ch; cnt.set(pre,(cnt.get(pre)||0)+1); }\n}\nconst q=Number(lines[p++]);\nconst out=[];\nfor(let i=0;i<q;i++){\n  const pre=lines[p++];\n  out.push(cnt.get(pre)||0);\n}\nconsole.log(out.join('\\n'));",
+    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n').map(s=>s.trim());\nlet p=0;\nconst n=Number(lines[p++]);\nconst words=[];\nfor(let i=0;i<n;i++) words.push(lines[p++]);\nconst q=Number(lines[p++]);\nconst out=[];\nfor(let i=0;i<q;i++){\n  const pre=lines[p++];\n  let c=0;\n  for(const w of words) if(w.startsWith(pre)) c++;\n  out.push(c);\n}\nconsole.log(out.join('\\n'));"
+  },
+  {
+    "slug": "matrix-chain-multiplication-cost",
+    "code": "E",
+    "title": "أقل تكلفة لضرب سلسلة مصفوفات",
+    "title_en": "Matrix Chain Multiplication Cost",
+    "topic": "DP",
+    "difficulty": "Hard",
+    "statement_ar": "## المسألة\n\nعندك سلسلة من n مصفوفة، المصفوفة i أبعادها d[i] × d[i+1]. عايز تضربهم كلهم بأقل عدد من عمليات الضرب. الضرب ممكن بترتيب الأقواس اللي انت تختاره، والترتيب بيأثر على التكلفة.\n\nضرب مصفوفة a×b في مصفوفة b×c بيكلف a×b×c عملية.\n\nمثال: d = [10, 30, 5, 60] يعني ثلاث مصفوفات: 10×30 و30×5 و5×60. لو ضربنا الأولى والتانية الأول: 10×30×5 = 1500، وبعدين الناتج 10×5 في 5×60 = 3000 → الإجمالي 4500. ولو ضربنا التانية والتالتة الأول: 30×5×60 = 9000، وبعدين 10×30×60 = 18000 → الإجمالي 27000. الأقل 4500.\n\nالفكرة: dp[i][j] أقل تكلفة لضرب المصفوفات من i لـ j، وبتختار مكان القسمة k.",
+    "input_format": "السطر الأول فيه n. السطر التاني فيه n+1 عدد (أبعاد المصفوفات).",
+    "output_format": "اطبع أقل تكلفة.",
+    "constraints": [
+      "1 ≤ n ≤ 6",
+      "1 ≤ d[i] ≤ 100",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 400,
+    "samples": [
+      {
+        "input": "3\n10 30 5 60\n",
+        "output": "4500\n"
+      },
+      {
+        "input": "2\n1 2 3\n",
+        "output": "6\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "3\n10 30 5 60\n",
+        "is_sample": true
+      },
+      {
+        "input": "2\n1 2 3\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n5 7\n"
+      },
+      {
+        "input": "3\n1 2 3 4\n"
+      },
+      {
+        "input": "4\n5 10 3 12 5\n"
+      },
+      {
+        "input": "4\n1 1 1 1 1\n"
+      },
+      {
+        "input": "5\n2 3 4 5 6 7\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "التكلفة بتتحدد بمكان آخر ضرب، يعني بمكان القوس الأخير."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "dp[i][j] لأقل تكلفة من i لـ j، والانتقال باختيار k بينهم."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "dp[i][j] = min(dp[i][k] + dp[k+1][j] + d[i]*d[k+1]*d[j+1])."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst dim=d.slice(1,1+n+1);\nconst dp=Array.from({length:n},()=>new Array(n).fill(0));\nfor(let len=2;len<=n;len++){\n  for(let i=0;i+len-1<n;i++){\n    const j=i+len-1;\n    let best=Infinity;\n    for(let k=i;k<j;k++){\n      const v=dp[i][k]+dp[k+1][j]+dim[i]*dim[k+1]*dim[j+1];\n      if(v<best) best=v;\n    }\n    dp[i][j]=best;\n  }\n}\nconsole.log(dp[0][n-1]);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst dim=d.slice(1,1+n+1);\nfunction go(i,j){\n  if(i===j) return 0;\n  let best=Infinity;\n  for(let k=i;k<j;k++){\n    const v=go(i,k)+go(k+1,j)+dim[i]*dim[k+1]*dim[j+1];\n    if(v<best) best=v;\n  }\n  return best;\n}\nconsole.log(go(0,n-1));"
+  },
+  {
+    "slug": "tsp-tour-min-cost",
+    "code": "F",
+    "title": "أرخص جولة على كل المدن",
+    "title_en": "Cheapest Tour Visiting All Cities",
+    "topic": "Bitmask",
+    "difficulty": "Hard",
+    "statement_ar": "## المسألة\n\nعندك n مدينة، والمسافة بين أي مدينتين معروفة في مصفوفة n×n (المسافة من مدينة لنفسها 0). عايز أرخص جولة تبدأ من المدينة 0، تعدّي على كل مدينة مرة واحدة، وترجع تاني للمدينة 0. اطبع أقل تكلفة كلية.\n\nمثال: مصفوفة 3 مدن [[0,2,5],[2,0,3],[5,3,0]] → الجولتين الممكنين تكلفتهم 10، فالجواب 10. ومثال 4 مدن [[0,1,9,1],[1,0,9,9],[9,9,0,1],[1,9,1,0]] → أرخص جولة 0 → 3 → 2 → 1 → 0 بتكلفة 1 + 1 + 9 + 1 = 12.\n\nالفكرة: bitmask DP، حيث dp[mask][i] أقل تكلفة للوصول للمدينة i بعد زيارة المدن اللي في mask.",
+    "input_format": "السطر الأول فيه n. بعدها n سطر، كل سطر فيه n عدد.",
+    "output_format": "اطبع أقل تكلفة جولة.",
+    "constraints": [
+      "2 ≤ n ≤ 8",
+      "0 ≤ المسافة ≤ 1000",
+      "المسافة من مدينة لنفسها 0",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 400,
+    "samples": [
+      {
+        "input": "3\n0 2 5\n2 0 3\n5 3 0\n",
+        "output": "10\n"
+      },
+      {
+        "input": "4\n0 1 9 1\n1 0 9 9\n9 9 0 1\n1 9 1 0\n",
+        "output": "12\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "3\n0 2 5\n2 0 3\n5 3 0\n",
+        "is_sample": true
+      },
+      {
+        "input": "4\n0 1 9 1\n1 0 9 9\n9 9 0 1\n1 9 1 0\n",
+        "is_sample": true
+      },
+      {
+        "input": "2\n0 4\n4 0\n"
+      },
+      {
+        "input": "3\n0 1 1\n1 0 1\n1 1 0\n"
+      },
+      {
+        "input": "4\n0 2 9 10\n1 0 6 4\n15 7 0 8\n6 3 12 0\n"
+      },
+      {
+        "input": "5\n0 3 1 5 6\n3 0 5 4 4\n1 5 0 2 3\n5 4 2 0 1\n6 4 3 1 0\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "n صغيرة، فتقدر تخزّن مجموعة المدن اللي زرتها كبتات."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "dp[mask][i] أقل تكلفة للوصول لـ i بعد زيارة mask من المدن."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "املا الجدول لكل mask، وفي الآخر زوّد مسافة الرجوع من i لـ 0 وخد الأقل."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst n=d[p++];\nconst w=[];\nfor(let i=0;i<n;i++){ w.push(d.slice(p,p+n)); p+=n; }\nconst INF=Infinity;\nconst full=1<<n;\nconst dp=Array.from({length:full},()=>new Array(n).fill(INF));\ndp[1][0]=0;\nfor(let mask=1;mask<full;mask++){\n  for(let i=0;i<n;i++){\n    if(dp[mask][i]===INF) continue;\n    for(let j=0;j<n;j++){\n      if(mask&(1<<j)) continue;\n      const nm=mask|(1<<j);\n      const v=dp[mask][i]+w[i][j];\n      if(v<dp[nm][j]) dp[nm][j]=v;\n    }\n  }\n}\nlet best=INF;\nfor(let i=1;i<n;i++) if(dp[full-1][i]!==INF) best=Math.min(best, dp[full-1][i]+w[i][0]);\nconsole.log(best);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst n=d[p++];\nconst w=[];\nfor(let i=0;i<n;i++){ w.push(d.slice(p,p+n)); p+=n; }\nconst used=new Array(n).fill(false);\nused[0]=true;\nlet best=Infinity;\nconst go=(i,count,cost)=>{\n  if(count===n){ best=Math.min(best, cost+w[i][0]); return; }\n  for(let j=0;j<n;j++){\n    if(used[j]) continue;\n    used[j]=true;\n    go(j,count+1,cost+w[i][j]);\n    used[j]=false;\n  }\n};\ngo(0,1,0);\nconsole.log(best);"
+  }
+]

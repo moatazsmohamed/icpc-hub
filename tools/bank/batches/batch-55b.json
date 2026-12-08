@@ -1,0 +1,73 @@
+[
+  {
+    "slug": "next-permutation",
+    "code": "C",
+    "title": "التبديل التالي",
+    "title_en": "Next Permutation",
+    "topic": "Greedy",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة أعداد صحيحة. المطلوب التبديل (permutation) اللي بعدها مباشرة في الترتيب المعجمي. لو التبديل الحالي هو الأكبر (يعني المصفوفة مرتبة تنازليًا)، اطبع أصغر تبديل (مرتب تصاعديًا).\n\nمثال: [1, 2, 3] → [1, 3, 2]. و[3, 2, 1] → [1, 2, 3]. و[1, 1, 5] → [1, 5, 1]. و[2, 3, 1] → [3, 1, 2].\n\nالفكرة: دوّر من الآخر على أول عنصر أصغر من اللي بعده، بدّله بأصغر عنصر أكبر منه على اليمين، وبعدين اعكس الجزء الأخير.",
+    "input_format": "السطر الأول فيه n. السطر التاني فيه n عدد.",
+    "output_format": "اطبع المصفوفة الجديدة أرقامها مفصولة بمسافة.",
+    "constraints": [
+      "1 ≤ n ≤ 8",
+      "-10^9 ≤ القيم ≤ 10^9",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "3\n1 2 3\n",
+        "output": "1 3 2\n"
+      },
+      {
+        "input": "3\n3 2 1\n",
+        "output": "1 2 3\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "3\n1 2 3\n",
+        "is_sample": true
+      },
+      {
+        "input": "3\n3 2 1\n",
+        "is_sample": true
+      },
+      {
+        "input": "3\n1 1 5\n"
+      },
+      {
+        "input": "3\n2 3 1\n"
+      },
+      {
+        "input": "1\n5\n"
+      },
+      {
+        "input": "2\n1 2\n"
+      },
+      {
+        "input": "4\n1 3 4 2\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "التغيير لازم يكون في أقصى اليمين قدر الإمكان."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "دوّر على أول عنصر من الآخر أصغر من اللي بعده."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "بدّل مع أصغر عنصر أكبر منه على اليمين، ثم اعكس الجزء من بعده لآخر المصفوفة."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nlet i=n-2;\nwhile(i>=0 && a[i]>=a[i+1]) i--;\nif(i>=0){\n  let j=n-1;\n  while(a[j]<=a[i]) j--;\n  const t=a[i]; a[i]=a[j]; a[j]=t;\n}\nlet l=i+1, r=n-1;\nwhile(l<r){ const t=a[l]; a[l]=a[r]; a[r]=t; l++; r--; }\nconsole.log(a.join(' '));",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nconst seen=new Set();\nconst used=new Array(n).fill(false);\nconst cur=[];\nconst gen=()=>{\n  if(cur.length===n){ seen.add(cur.join(' ')); return; }\n  for(let i=0;i<n;i++){\n    if(used[i]) continue;\n    used[i]=true; cur.push(a[i]); gen(); cur.pop(); used[i]=false;\n  }\n};\ngen();\nconst all=[...seen].map(s=>s.split(' ').map(Number));\nall.sort((x,y)=>{\n  for(let i=0;i<n;i++){ if(x[i]!==y[i]) return x[i]-y[i]; }\n  return 0;\n});\nconst key=a.join(' ');\nlet idx=-1;\nfor(let i=0;i<all.length;i++) if(all[i].join(' ')===key){ idx=i; break; }\nconst nxt = idx+1<all.length ? all[idx+1] : all[0];\nconsole.log(nxt.join(' '));"
+  }
+]

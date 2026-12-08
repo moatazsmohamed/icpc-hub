@@ -41,8 +41,8 @@ export default {
     'A full contest with a timer and a scoreboard that updates with every submission, with a freeze rule near the end.',
   'مراجعات بين الزملاء على الحلول ونقاشات على المسائل. الجزء ده لسه مش متفتوح في الواجهة.':
     'Peer reviews of solutions and problem discussions. This part is not open in the interface yet.',
-  'مراجعات بين الزملاء على الحلول ونقاشات على المسائل. الجزء ده لسه مش مفتوح في الواجهة.':
-    'Peer reviews of solutions and problem discussions. This part is not open in the interface yet.',
+  'نقاش على كل مسألة، ولوحة إعلانات للمدرب والأدمن، وتعديل وحذف لصاحب المنشور.':
+    'A discussion on every problem, an announcement board for coaches and admins, and edit or delete for the author.',
   'شغال': 'Live',
   'خطة': 'Planned',
   'كيف بيشتغل — للطالب وللمدرب': 'How it works — for a student and for a coach',

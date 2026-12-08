@@ -1,6 +1,6 @@
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import Brand from './Brand';
-import { IconUser, IconLogout, IconSpark } from './Icons';
+import {IconUser, IconLogout} from './Icons';
 import { isNavActive, navLinksFor } from '../lib/nav.js';
 import { NAV_ICONS } from './navIcons.js';
 import { currentUser as sessionUser, initialsOf, clearSession, setDemoMode } from '../lib/session.js';
@@ -69,15 +69,6 @@ export default function Sidebar() {
           )}
         </NavLink>
       ))}
-
-      <div className="sidebar__section">{t('قريبًا')}</div>
-      <div className="nav-item" style={{ opacity: 0.55, cursor: 'default' }}>
-        <span className="nav-item__icon">
-          <IconSpark />
-        </span>
-        <span>{t('المجتمع والمراجعات')}</span>
-        <span className="nav-item__badge">{t('roadmap')}</span>
-      </div>
 
       <div className="sidebar__foot">
         <div className="user-chip">

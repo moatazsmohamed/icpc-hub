@@ -167,9 +167,11 @@ export default function LiveContest() {
               {contest.rows.length === 0 && (
                 <tr>
                   <td colSpan={contest.problems.length + 4} style={{ color: 'var(--muted)', textAlign: 'center' }}>
-                    {notStarted
-                      ? t('الترتيب بيظهر أول ما المسابقة تبدأ.')
-                      : t('مفيش فرق مسجّلة في المحاكاة دي لسه — أول تسليم هيظهر هنا.')}
+                    {!contest.boardAvailable
+                      ? t('سجّل الدخول عشان تشوف لوحة النتائج والترتيب.')
+                      : notStarted
+                        ? t('الترتيب بيظهر أول ما المسابقة تبدأ.')
+                        : t('مفيش فرق مسجّلة في المحاكاة دي لسه — أول تسليم هيظهر هنا.')}
                   </td>
                 </tr>
               )}
@@ -235,7 +237,11 @@ export default function LiveContest() {
             <div className="feed">
               {contest.feed.length === 0 && (
                 <div className="feed__row">
-                  <span className="feed__text">{t('لسه مفيش تسليمات في المحاكاة دي.')}</span>
+                  <span className="feed__text">
+                    {!contest.feedAvailable
+                      ? t('سجّل الدخول عشان تشوف التسليمات اللحظية.')
+                      : t('لسه مفيش تسليمات في المحاكاة دي.')}
+                  </span>
                 </div>
               )}
               {contest.feed.map((f, index) => (

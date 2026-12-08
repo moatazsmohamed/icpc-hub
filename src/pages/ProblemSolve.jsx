@@ -515,12 +515,12 @@ export default function ProblemSolve() {
                 <div className="card__hint">{t('كل تلميح بيفتح خطوة تفكير، ومش بيوريك الحل')}</div>
               </div>
               <span className="badge badge--muted" style={{ marginInlineStart: 'auto' }}>
-                {t('{a} من {b}', { a: usedHints, b: hintsTotal })}
+                {t('{a} من {b}', { a: usedHints, b: hintTotal })}
               </span>
             </div>
             <div className="card__body">
               <div className="hints">
-                {hintsTotal === 0 && <div className="hint__text">{t('المسألة دي مالهاش تلميحات مكتوبة.')}</div>}
+                {hintTotal === 0 && <div className="hint__text">{t('المسألة دي مالهاش تلميحات مكتوبة.')}</div>}
                 {hints.slice(0, usedHints).map((h) => (
                   <div key={`${h.level}-${h.title}`} className="hint hint--open">
                     <span className="hint__num">
@@ -532,7 +532,7 @@ export default function ProblemSolve() {
                     </div>
                   </div>
                 ))}
-                {usedHints < hintsTotal && (
+                {usedHints < hintTotal && (
                   <div className="hint hint--locked">
                     <span className="hint__num">{usedHints + 1}</span>
                     <div style={{ minWidth: 0 }}>

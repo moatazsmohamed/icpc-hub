@@ -29,18 +29,29 @@ const VERDICT_AR = {
   internal_error: 'التصحيح مش متاح',
 };
 
-async function loadHistory() {
-  const [mine, list] = await Promise.all([
-    mySubmissions(100),
-    listAllProblems().catch(() => ({ items: [] })),
-  ]);
-  return { mine: mine?.items ?? [], problems: list?.items ?? [] };
+/**
+ * السجل محتاج جلسة: من غير تسجيل دخول مفيش داعي نبعت طلب أصلاً، و401 معناها
+ * "مش مسجّل" مش "السيرفر واقع" — فبنرجّع قايمة فاضية بدل شاشة خطأ.
+ */
+async function loadHistory({ signedIn }) {
+  if (!signedIn) return { mine: [], problems: [] };
+  try {
+    const [mine, list] = await Promise.all([
+      mySubmissions(100),
+      listAllProblems().catch(() => ({ items: [] })),
+    ]);
+    return { mine: mine?.items ?? [], problems: list?.items ?? [] };
+  } catch (err) {
+    if (err?.status === 401) return { mine: [], problems: [] };
+    throw err;
+  }
 }
 
 export default function Submissions() {
   const t = useT();
   const user = getSession()?.user ?? null;
-  const { data, loading, error } = useResource(loadHistory, { fallback: () => ({ mine: [], problems: [] }) });
+  const signedIn = Boolean(user);
+  const { data, loading, error } = useResource(() => loadHistory({ signedIn }), { deps: [signedIn] });
   const [filter, setFilter] = useState('all');
 
   const rows = useMemo(() => {
@@ -106,9 +117,9 @@ export default function Submissions() {
           ))}
         </div>
 
-        {loading && <p className="sb-empty">{t('بيحمّل…')}</p>}
-        {error && <p className="sb-empty sb-empty--error">{t('مش قادر أجيب سجل التسليمات دلوقتي.')}</p>}
-        {!loading && !error && rows.length === 0 && (
+        {signedIn && loading && <p className="sb-empty">{t('بيحمّل…')}</p>}
+        {signedIn && error && <p className="sb-empty sb-empty--error">{t('مش قادر أجيب سجل التسليمات دلوقتي.')}</p>}
+        {signedIn && !loading && !error && rows.length === 0 && (
           <p className="sb-empty">{t('مفيش تسليمات في القسم ده لسه.')}</p>
         )}
 

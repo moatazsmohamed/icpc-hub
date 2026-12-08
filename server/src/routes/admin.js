@@ -8,7 +8,7 @@
  * PostgREST مباشرة، فالـ RLS مش خط الدفاع الوحيد هنا.
  */
 import { Router } from 'express';
-import { supabaseAdmin } from '../lib/supabase.js';
+import { selectAllRows, supabaseAdmin } from '../lib/supabase.js';
 import { requireAuth, requireRole } from '../lib/auth.js';
 import { badRequest, notFound } from '../lib/errors.js';
 import {
@@ -60,19 +60,27 @@ async function audit(req, action, target) {
 
 adminRouter.get('/problems', async (_req, res, next) => {
   try {
-    const [{ data: problems, error }, { data: tests }, { data: hints }] = await Promise.all([
-      supabaseAdmin
-        .from('problems')
-        .select('id, slug, title, topic, difficulty, points, is_published, created_at, updated_at')
-        .order('created_at', { ascending: true }),
-      supabaseAdmin.from('problem_tests').select('problem_id'),
-      supabaseAdmin.from('problem_hints').select('problem_id'),
+    // العدّادات بتتحسب من كل الصفوف: problem_tests عدّى 1000 صف، والرد الواحد
+    // من PostgREST بيقصّ عند 1000 — من غير الصفحات دي مسائل كتير بتطلع 0.
+    const [problems, tests, hints] = await Promise.all([
+      selectAllRows(() =>
+        supabaseAdmin
+          .from('problems')
+          .select('id, slug, title, topic, difficulty, points, is_published, created_at, updated_at')
+          .order('created_at', { ascending: true })
+          .order('id', { ascending: true }),
+      ),
+      selectAllRows(() =>
+        supabaseAdmin.from('problem_tests').select('id, problem_id').order('id', { ascending: true }),
+      ),
+      selectAllRows(() =>
+        supabaseAdmin.from('problem_hints').select('id, problem_id').order('id', { ascending: true }),
+      ),
     ]);
-    if (error) throw error;
 
     const testCounts = countByProblem(tests);
     const hintCounts = countByProblem(hints);
-    const items = (problems ?? []).map((p) =>
+    const items = problems.map((p) =>
       problemListRow(p, { tests: testCounts.get(p.id) ?? 0, hints: hintCounts.get(p.id) ?? 0 }),
     );
 

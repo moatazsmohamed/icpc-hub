@@ -279,3 +279,28 @@ test('minutesToClock بيرجّع دقايق بصيغة ساعة:دقيقة', ()
   assert.equal(minutesToClock(18), '00:18');
   assert.equal(minutesToClock(125), '02:05');
 });
+
+test('teamFromApi بينقل الخط الزمني وإحصاء المواضيع', () => {
+  const data = teamFromApi({
+    team: { id: 't1', name: 'فريق', university: 'عين شمس', coach_name: 'مدرب' },
+    members: [
+      {
+        id: 'm1',
+        name: 'أحمد',
+        solved: 4,
+        acceptance: 50,
+        last_active_at: new Date().toISOString(),
+        timeline: [{ date: '2026-12-08', day: 'الثلاثاء', attempts: 2, accepted: 1 }],
+      },
+    ],
+    topics: ['DP'],
+    topic_stats: [
+      { topic: 'DP', attempts: 9, accepted: 3, mastery: 33, members_attempted: 2, members_under_60: 2 },
+    ],
+    weekly_activity: [{ day: 'السبت', solved: 1 }],
+    totals: {},
+  });
+  assert.equal(data.members[0].timeline[0].attempts, 2);
+  assert.equal(data.topicStats[0].mastery, 33);
+  assert.equal(data.topicStats[0].membersUnder60, 2);
+});

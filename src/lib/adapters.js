@@ -465,6 +465,7 @@ export function teamFromApi(data) {
       idleDays: idleDays ?? 0,
       status: m.status ?? 'active',
       trend: (m.daily ?? []).slice(-7),
+      timeline: m.timeline ?? [],
       mastery: m.mastery ?? {},
     };
   });
@@ -484,6 +485,14 @@ export function teamFromApi(data) {
     },
     members,
     topics,
+    topicStats: (data.topic_stats ?? []).map((tp) => ({
+      topic: tp.topic,
+      attempts: tp.attempts ?? 0,
+      accepted: tp.accepted ?? 0,
+      mastery: tp.mastery ?? 0,
+      membersAttempted: tp.members_attempted ?? 0,
+      membersUnder60: tp.members_under_60 ?? 0,
+    })),
     mastery: Object.fromEntries(members.map((m) => [m.id, topics.map((t) => m.mastery[t] ?? 0)])),
     alerts: alertsFrom(members, topics),
     weeklyActivity: data.weekly_activity?.length ? data.weekly_activity : mockWeekly,

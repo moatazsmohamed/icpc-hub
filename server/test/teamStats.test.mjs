@@ -89,3 +89,28 @@ test('تسليمات عضو مش في الفريق بتتجاهل', () => {
   const dashboard = buildTeamDashboard({ members, submissions, problems, now });
   assert.equal(dashboard.totals.solved, 0);
 });
+
+test('teamStats: خط زمني 14 يوم لكل عضو وإحصاء كل موضوع مرتب من الأضعف', () => {
+  const at = new Date('2026-12-08T12:00:00+02:00');
+  const subs = [
+    { user_id: 'u1', problem_id: 'p1', verdict: 'accepted', created_at: '2026-12-08T09:00:00+02:00' },
+    { user_id: 'u1', problem_id: 'p1', verdict: 'wrong_answer', created_at: '2026-12-08T08:00:00+02:00' },
+    { user_id: 'u2', problem_id: 'p2', verdict: 'wrong_answer', created_at: '2026-12-01T08:00:00+02:00' },
+  ];
+  const dashboard = buildTeamDashboard({ members, submissions: subs, problems, now: at });
+  const first = dashboard.members.find((m) => m.id === 'u1');
+  assert.equal(first.timeline.length, 14);
+  assert.equal(first.timeline[13].attempts, 2);
+  assert.equal(first.timeline[13].accepted, 1);
+  assert.equal(first.timeline[6].attempts, 0);
+  const second = dashboard.members.find((m) => m.id === 'u2');
+  assert.equal(second.timeline[6].attempts, 1); // 2026-12-01 = قبل 7 أيام
+  assert.equal(second.timeline[6].accepted, 0);
+
+  const dp = dashboard.topic_stats.find((tp) => tp.topic === 'DP');
+  assert.equal(dp.mastery, 50);
+  assert.equal(dp.attempts, 2);
+  assert.equal(dp.members_attempted, 1);
+  assert.equal(dp.members_under_60, 1);
+  assert.equal(dashboard.topic_stats[0].topic, 'Graphs'); // 0% = الأضعف
+});

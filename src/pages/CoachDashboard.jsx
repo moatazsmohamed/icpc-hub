@@ -1,11 +1,13 @@
+import { useState } from 'react';
 import AppShell from '../components/AppShell';
 import Stat from '../components/Stat';
 import Sparkline from '../components/Sparkline';
-import { teamFromApi, teamFromMock } from '../lib/adapters.js';
+import { teamFromApi } from '../lib/adapters.js';
 import { myTeam } from '../lib/endpoints.js';
 import { useResource } from '../lib/hooks.js';
 import { IconAlert, IconUsers, IconCheck, IconClock, IconTarget } from '../components/Icons';
 import { useT } from '../i18n/index.js';
+import '../styles/coach-analytics.css';
 
 const statusBadge = {
   active: { cls: 'badge--live', label: 'نشط' },
@@ -33,7 +35,8 @@ async function loadTeam() {
 
 export default function CoachDashboard() {
   const t = useT();
-  const { data, source, loading, error } = useResource(loadTeam, { fallback: teamFromMock });
+  const { data, loading, error } = useResource(loadTeam);
+  const [memberId, setMemberId] = useState(null);
 
   if (!data || data.empty) {
     return (
@@ -49,7 +52,15 @@ export default function CoachDashboard() {
     );
   }
 
-  const { team, members, topics, mastery, alerts, weeklyActivity, stats } = data;
+  const { team, members, topics, mastery, alerts, weeklyActivity, stats, topicStats = [] } = data;
+  const activeMember = members.find((m) => m.id === memberId) ?? members[0] ?? null;
+  const activeTimeline = activeMember?.timeline ?? [];
+  const maxAttempts = Math.max(1, ...activeTimeline.map((d) => d.attempts));
+  const timelineTotals = activeTimeline.reduce(
+    (acc, d) => ({ attempts: acc.attempts + d.attempts, accepted: acc.accepted + d.accepted }),
+    { attempts: 0, accepted: 0 },
+  );
+  const weakTopics = topicStats.slice(0, 5);
   const maxDay = Math.max(1, ...weeklyActivity.map((d) => d.solved));
   const weakestTopic = topics
     .map((topic) => ({
@@ -220,6 +231,7 @@ export default function CoachDashboard() {
             {weakestTopic && <span className="card__link">{t('{topic} أضعف موضوع', { topic: t(weakestTopic.topic) })}</span>}
           </div>
           <div className="card__body">
+            <div className="heat-scroll">
             <div className="heat" style={{ gridTemplateColumns: `132px repeat(${topics.length}, minmax(0, 1fr))` }}>
               <div className="heat__row-label" />
               {topics.map((topic) => (
@@ -238,6 +250,7 @@ export default function CoachDashboard() {
                   ))}
                 </div>
               ))}
+            </div>
             </div>
             <div className="activity__legend" style={{ gap: 10 }}>
               <span>{t('ضعيف')}</span>
@@ -278,13 +291,113 @@ export default function CoachDashboard() {
             </div>
             <div className="hints__foot" style={{ paddingTop: 12 }}>
               <IconClock width={13} height={13} />
-              {source === 'demo'
-                ? t('وضع الديمو: بيانات تجريبية لأن الـ API مش متاح.')
-                : t('محسوب من تسليمات أعضاء الفريق في آخر 7 أيام.')}
+              {t('محسوب من تسليمات أعضاء الفريق في آخر 7 أيام.')}
             </div>
           </div>
         </div>
       </div>
+      <div className="two-col">
+        <div className="card">
+          <div className="card__head">
+            <div>
+              <div className="card__title">{t('خط زمني للتسليمات')}</div>
+              <div className="card__hint">{t('محاولات ومقبول لكل عضو في آخر 14 يوم')}</div>
+            </div>
+          </div>
+          <div className="card__body">
+            <div className="ct-picker" role="tablist" aria-label={t('اختر عضو')}>
+              {members.map((m) => (
+                <button
+                  key={m.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={activeMember?.id === m.id}
+                  className={`ct-pick ${activeMember?.id === m.id ? 'ct-pick--on' : ''}`}
+                  onClick={() => setMemberId(m.id)}
+                >
+                  {t(m.name)}
+                </button>
+              ))}
+            </div>
+
+            {activeMember && (
+              <>
+                <div className="ct-strip">
+                  {activeTimeline.map((d) => {
+                    const h = Math.round((d.attempts / maxAttempts) * 100);
+                    const ok = d.attempts ? Math.round((d.accepted / d.attempts) * 100) : 0;
+                    return (
+                      <div className="ct-col" key={d.date} title={`${d.date} · ${d.attempts}`}>
+                        <div className="ct-bar" style={{ height: `${d.attempts ? Math.max(h, 8) : 3}%` }}>
+                          <div className="ct-bar__ok" style={{ height: `${ok}%` }} />
+                        </div>
+                        <span className="ct-col__num num">{d.attempts || ''}</span>
+                        <span className="ct-col__label">{t(d.day)}</span>
+                      </div>
+                    );
+                  })}
+                </div>
+                <div className="ct-legend">
+                  <span className="ct-legend__dot ct-legend__dot--ok" />
+                  {t('مقبول')}
+                  <span className="ct-legend__dot ct-legend__dot--try" />
+                  {t('محاولات')}
+                  <span className="ct-total">
+                    {t('محاولات: {n} · مقبول: {a}', { n: timelineTotals.attempts, a: timelineTotals.accepted })}
+                  </span>
+                </div>
+                {timelineTotals.attempts === 0 && (
+                  <p className="ct-empty">{t('مفيش تسليمات من العضو ده في آخر 14 يوم.')}</p>
+                )}
+              </>
+            )}
+          </div>
+        </div>
+
+        <div className="card">
+          <div className="card__head">
+            <div>
+              <div className="card__title">{t('أضعف المواضيع')}</div>
+              <div className="card__hint">{t('مواضيع الفريق مرتبة من الأضعف إتقانًا')}</div>
+            </div>
+          </div>
+          <div className="card__body">
+            {weakTopics.length === 0 && (
+              <p className="ct-empty">{t('مفيش مواضيع عليها محاولات لسه.')}</p>
+            )}
+            <div className="wt-list">
+              {weakTopics.map((tp) => (
+                <div className="wt-row" key={tp.topic}>
+                  <div className="wt-row__top">
+                    <span className="wt-row__name">{t(tp.topic)}</span>
+                    <span className="num wt-row__pct">{tp.mastery}%</span>
+                  </div>
+                  <div className="bar">
+                    <div
+                      className="bar__fill"
+                      style={{
+                        width: `${tp.mastery}%`,
+                        background:
+                          tp.mastery < 45
+                            ? 'var(--danger)'
+                            : tp.mastery < 60
+                              ? 'rgba(232,178,74,0.9)'
+                              : 'var(--accent)',
+                      }}
+                    />
+                  </div>
+                  <div className="wt-row__meta">
+                    {t('{n} من {m} أعضاء تحت 60%', { n: tp.membersUnder60, m: tp.membersAttempted })}
+                    {' · '}
+                    {t('محاولات: {n}', { n: tp.attempts })}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+
     </AppShell>
   );
 }

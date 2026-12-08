@@ -1,0 +1,829 @@
+[
+  {
+    "slug": "count-smaller-than",
+    "code": "A",
+    "title": "عدد العناصر الأصغر من قيمة",
+    "title_en": "Count Elements Smaller Than",
+    "topic": "Binary Search",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة أعداد صحيحة وعدد من الاستعلامات. كل استعلام بيسأل: كام عنصر في المصفوفة أصغر من القيمة x بالظبط؟\n\nالعناصر اللي بتساوي x مش بتتحسب، المطلوب الأصغر منها بشكل صارم.\n\nمثال: المصفوفة [1, 3, 5, 7, 9] والاستعلام x = 5، العناصر الأصغر منه هي 1 و 3 فالجواب 2.",
+    "input_format": "السطر الأول فيه n و q، والسطر التاني فيه n عدد صحيح، وبعده q سطر كل واحد فيه قيمة x.",
+    "output_format": "لكل استعلام اطبع العدد في سطر.",
+    "constraints": [
+      "1 ≤ n, q ≤ 200000",
+      "-10^9 ≤ ai, x ≤ 10^9",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "5 3\n1 3 5 7 9\n5\n1\n10\n",
+        "output": "2\n0\n5\n"
+      },
+      {
+        "input": "3 1\n2 2 2\n2\n",
+        "output": "0\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "5 3\n1 3 5 7 9\n5\n1\n10\n",
+        "is_sample": true
+      },
+      {
+        "input": "3 1\n2 2 2\n2\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 1\n5\n6\n"
+      },
+      {
+        "input": "4 2\n4 3 2 1\n3\n2\n"
+      },
+      {
+        "input": "5 1\n1 1 1 1 1\n1\n"
+      },
+      {
+        "input": "2 2\n-5 10\n0\n-100\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "لو عددت من الأول في كل استعلام، الزمن هيبقى n × q وده كبير."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "رتب المصفوفة مرة واحدة، وبعد كده كل استعلام بقى بحث عن أول موضع قيمته ≥ x."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "استخدم lower_bound على المصفوفة المرتبة، وعدد العناصر الأصغر هو الموضع اللي وقفت عنده."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], q=d[1], a=d.slice(2,2+n).sort((x,y)=>x-y);\nlet idx=2+n; const out=[];\nfor(let k=0;k<q;k++){\n  const x=d[idx++];\n  let lo=0, hi=n;\n  while(lo<hi){ const mid=(lo+hi)>>1; if(a[mid]<x) lo=mid+1; else hi=mid; }\n  out.push(lo);\n}\nconsole.log(out.join('\\n'));",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], q=d[1], a=d.slice(2,2+n);\nlet idx=2+n; const out=[];\nfor(let k=0;k<q;k++){\n  const x=d[idx++];\n  let c=0; for(const v of a) if(v<x) c++;\n  out.push(c);\n}\nconsole.log(out.join('\\n'));"
+  },
+  {
+    "slug": "max-consecutive-ones",
+    "code": "B",
+    "title": "أطول سلسلة متتالية من الواحدات",
+    "title_en": "Max Consecutive Ones",
+    "topic": "Greedy",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة مكونة من أصفار وواحدات بس. المطلوب أطول سلسلة متتالية من الواحدات، يعني أطول نطاق متصل كل عناصره 1.\n\nلو المصفوفة كلها أصفار فالجواب صفر.\n\nمثال: [1, 1, 0, 1, 1, 1] أطول سلسلة فيها طولها 3 في آخر المصفوفة.",
+    "input_format": "السطر الأول فيه n، والسطر التاني فيه n قيمة كل واحدة 0 أو 1.",
+    "output_format": "اطبع طول أطول سلسلة.",
+    "constraints": [
+      "1 ≤ n ≤ 200000",
+      "كل عنصر 0 أو 1",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "6\n1 1 0 1 1 1\n",
+        "output": "3\n"
+      },
+      {
+        "input": "3\n0 0 0\n",
+        "output": "0\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "6\n1 1 0 1 1 1\n",
+        "is_sample": true
+      },
+      {
+        "input": "3\n0 0 0\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n1\n"
+      },
+      {
+        "input": "5\n1 0 1 0 1\n"
+      },
+      {
+        "input": "4\n1 1 1 1\n"
+      },
+      {
+        "input": "7\n0 1 1 0 1 1 1\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "امشي على المصفوفة مرة واحدة وحافظ على عدّاد للسلسلة الحالية."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "لما تلاقي صفر صفّر العدّاد، ولما تلاقي واحد زوّده وقارن بالأقصى."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "الجواب هو أقصى قيمة وصل لها العدّاد في أي لحظة."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nlet cur=0, best=0;\nfor(const x of a){ if(x===1){ cur++; if(cur>best) best=cur; } else cur=0; }\nconsole.log(best);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nlet best=0;\nfor(let i=0;i<n;i++){\n  for(let j=i;j<n;j++){\n    if(a[j]!==1) break;\n    if(j-i+1>best) best=j-i+1;\n  }\n}\nconsole.log(best);"
+  },
+  {
+    "slug": "rotate-array-left",
+    "code": "C",
+    "title": "تدوير المصفوفة لليسار",
+    "title_en": "Rotate Array Left",
+    "topic": "Data Structures",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة أعداد صحيحة وعدد k. المطلوب تدوير المصفوفة لليسار k خطوة، يعني كل عنصر بيتحرك k مواضع لليسار والعناصر اللي بتخرج من الأول بترجع تدخل من الآخر.\n\nلو k أكبر من طول المصفوفة خد باقي القسمة على الطول الأول، لأن اللفة الكاملة بترجع المصفوفة زي ما هي.\n\nمثال: [1, 2, 3, 4, 5] و k = 2 بتصبح [3, 4, 5, 1, 2].",
+    "input_format": "السطر الأول فيه n و k، والسطر التاني فيه n عدد صحيح.",
+    "output_format": "اطبع عناصر المصفوفة بعد التدوير بينهم مسافة.",
+    "constraints": [
+      "1 ≤ n ≤ 200000",
+      "0 ≤ k ≤ 10^9",
+      "-10^9 ≤ ai ≤ 10^9",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "5 2\n1 2 3 4 5\n",
+        "output": "3 4 5 1 2\n"
+      },
+      {
+        "input": "3 4\n7 8 9\n",
+        "output": "8 9 7\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "5 2\n1 2 3 4 5\n",
+        "is_sample": true
+      },
+      {
+        "input": "3 4\n7 8 9\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 0\n5\n"
+      },
+      {
+        "input": "4 0\n1 2 3 4\n"
+      },
+      {
+        "input": "4 4\n1 2 3 4\n"
+      },
+      {
+        "input": "2 1\n9 8\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "لو عملت k لفة عنصر واحد، الوقت هيضيع لما k تبقى كبيرة."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "خد k mod n، وبعدها العنصر اللي في الموضع i بييجي من الموضع (i + k) mod n."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "اطبع المصفوفة بداية من الموضع k mod n ولف على الآخر."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1], a=d.slice(2,2+n);\nconst s=k%n, out=[];\nfor(let i=0;i<n;i++) out.push(a[(i+s)%n]);\nconsole.log(out.join(' '));",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1];\nlet a=d.slice(2,2+n);\nfor(let step=0; step<k%n; step++){\n  const first=a.shift();\n  a.push(first);\n}\nconsole.log(a.join(' '));"
+  },
+  {
+    "slug": "distinct-prime-factors",
+    "code": "D",
+    "title": "عدد العوامل الأولية المختلفة",
+    "title_en": "Distinct Prime Factors",
+    "topic": "Number Theory",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك عدد صحيح n. المطلوب عدد العوامل الأولية المختلفة اللي بتقسم n، يعني الأعداد الأولية اللي n بيقبل القسمة عليها.\n\nكل عامل بيتحسب مرة واحدة بس مهما كان أسه ظهر في التحليل، فمثلًا 12 = 2 × 2 × 3 عوامله المختلفة 2 و 3 فالعدد 2.\n\nالعدد 1 مالوش أي عوامل أولية فجوابه صفر.",
+    "input_format": "سطر واحد فيه n.",
+    "output_format": "اطبع عدد العوامل الأولية المختلفة.",
+    "constraints": [
+      "1 ≤ n ≤ 10^6",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "12\n",
+        "output": "2\n"
+      },
+      {
+        "input": "1\n",
+        "output": "0\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "12\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n",
+        "is_sample": true
+      },
+      {
+        "input": "2\n"
+      },
+      {
+        "input": "97\n"
+      },
+      {
+        "input": "720720\n"
+      },
+      {
+        "input": "30\n"
+      },
+      {
+        "input": "1024\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "جرّب تقسم على كل عدد من 2 لحد جذر n."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "كل مرة تلاقي عامل بيقسم n، اشيل كل تكراراته وعدّه مرة واحدة."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "امشي على d من 2 لحد d×d ≤ n، ولو n % d == 0 زوّد العدّاد واقسم n على d لحد ما يتغير، وفي الآخر لو n أكبر من 1 يبقى فيه عامل أولي زيادة."
+      }
+    ],
+    "solution": "const fs=require('fs');\nlet n=Number(fs.readFileSync(0,'utf8').trim());\nlet c=0;\nfor(let d=2; d*d<=n; d++){\n  if(n%d===0){ c++; while(n%d===0) n/=d; }\n}\nif(n>1) c++;\nconsole.log(c);",
+    "brute": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nconst spf=new Array(n+1).fill(0);\nfor(let i=2;i<=n;i++) if(spf[i]===0) for(let j=i;j<=n;j+=i) if(spf[j]===0) spf[j]=i;\nconst seen=new Set();\nlet x=n;\nwhile(x>1){ seen.add(spf[x]); x/=spf[x]; }\nconsole.log(seen.size);"
+  },
+  {
+    "slug": "lcm-of-array",
+    "code": "E",
+    "title": "المضاعف المشترك الأصغر للمصفوفة",
+    "title_en": "LCM of Array",
+    "topic": "Number Theory",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة أعداد صحيحة موجبة. المطلوب المضاعف المشترك الأصغر لكل عناصرها، يعني أصغر عدد موجب يقبل القسمة على كل عناصر المصفوفة من غير باقي.\n\nالضمان في المسألة إن الجواب مش هيزيد عن 10^15.\n\nمثال: [2, 3, 4] المضاعف المشترك الأصغر ليهم 12، لأن 12 أصغر عدد يقبل القسمة على 2 و 3 و 4.",
+    "input_format": "السطر الأول فيه n، والسطر التاني فيه n عدد صحيح موجب.",
+    "output_format": "اطبع المضاعف المشترك الأصغر.",
+    "constraints": [
+      "1 ≤ n ≤ 20",
+      "1 ≤ ai ≤ 1000",
+      "الجواب ≤ 10^15",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "3\n2 3 4\n",
+        "output": "12\n"
+      },
+      {
+        "input": "2\n5 7\n",
+        "output": "35\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "3\n2 3 4\n",
+        "is_sample": true
+      },
+      {
+        "input": "2\n5 7\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n6\n"
+      },
+      {
+        "input": "3\n10 15 20\n"
+      },
+      {
+        "input": "4\n2 4 8 16\n"
+      },
+      {
+        "input": "3\n3 5 7\n"
+      },
+      {
+        "input": "2\n1 1\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "المضاعف المشترك الأصغر بين عددين مرتبط بالقاسم المشترك الأكبر بينهم."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "lcm(a, b) = a / gcd(a, b) × b، والقسمة الأول بتمنع الطفح."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "ابدأ بـ 1 واضرب على طول المصفوفة بخطوة lcm، وكل مرة اقسم على القاسم المشترك الأكبر."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nfunction gcd(x,y){ while(y){ const t=x%y; x=y; y=t; } return x; }\nlet l=1;\nfor(const x of a) l = l/gcd(l,x)*x;\nconsole.log(l);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nfunction factor(x){ const f=new Map(); let p=2; while(p*p<=x){ while(x%p===0){ f.set(p,(f.get(p)||0)+1); x/=p; } p++; } if(x>1) f.set(x,(f.get(x)||0)+1); return f; }\nconst best=new Map();\nfor(const x of a){\n  for(const [p,e] of factor(x)) best.set(p, Math.max(best.get(p)||0, e));\n}\nlet res=1;\nfor(const [p,e] of best) res*=Math.pow(p,e);\nconsole.log(res);"
+  },
+  {
+    "slug": "lcs-length",
+    "code": "F",
+    "title": "طول أطول تسلسل مشترك",
+    "title_en": "Longest Common Subsequence",
+    "topic": "DP",
+    "difficulty": "Hard",
+    "statement_ar": "## المسألة\n\nالتسلسل الفرعي هو أي مجموعة من الحروف بتظهر بنفس ترتيبها في النص بس مش لازم تكون متجاورة. المطلوب أطول تسلسل فرعي مشترك بين نصين، يعني أطول سلسلة حروف تطلع من الاتنين بنفس الترتيب.\n\nالمطلوب طول التسلسل بس، مش التسلسل نفسه.\n\nمثال: \"abcde\" و \"ace\" أطول تسلسل مشترك بينهم \"ace\" وطوله 3.",
+    "input_format": "السطر الأول فيه النص الأول، والسطر التاني فيه النص التاني.",
+    "output_format": "اطبع طول أطول تسلسل مشترك.",
+    "constraints": [
+      "1 ≤ طول كل نص ≤ 1000",
+      "النصوص حروف إنجليزي صغيرة بس",
+      "الزمن المتاح: 2 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "abcde\nace\n",
+        "output": "3\n"
+      },
+      {
+        "input": "abc\nabc\n",
+        "output": "3\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "abcde\nace\n",
+        "is_sample": true
+      },
+      {
+        "input": "abc\nabc\n",
+        "is_sample": true
+      },
+      {
+        "input": "abc\ndef\n"
+      },
+      {
+        "input": "a\na\n"
+      },
+      {
+        "input": "aggtab\ngxtxayb\n"
+      },
+      {
+        "input": "aaaa\naa\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "قارن بادئات النصين حرف بحرف من الآخر."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "dp[i][j] = طول أطول تسلسل مشترك بين أول i حرف من الأول وأول j حرف من التاني."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "لو الحرفين متساويين dp[i][j] = dp[i−1][j−1] + 1، وغير كده أكبر قيمة من dp[i−1][j] و dp[i][j−1]."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').replace(/\\n$/,'').split('\\n');\nconst s=lines[0], t=lines[1];\nconst n=s.length, m=t.length;\nlet prev=new Array(m+1).fill(0);\nfor(let i=1;i<=n;i++){\n  const cur=new Array(m+1).fill(0);\n  for(let j=1;j<=m;j++){\n    if(s[i-1]===t[j-1]) cur[j]=prev[j-1]+1;\n    else cur[j]=Math.max(prev[j], cur[j-1]);\n  }\n  prev=cur;\n}\nconsole.log(prev[m]);",
+    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').replace(/\\n$/,'').split('\\n');\nconst s=lines[0], t=lines[1];\nfunction go(i,j){\n  if(i===0||j===0) return 0;\n  if(s[i-1]===t[j-1]) return 1+go(i-1,j-1);\n  return Math.max(go(i-1,j), go(i,j-1));\n}\nconsole.log(go(s.length,t.length));"
+  },
+  {
+    "slug": "coin-change-ways",
+    "code": "G",
+    "title": "عدد طرق تكوين المبلغ",
+    "title_en": "Coin Change Ways",
+    "topic": "DP",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك مجموعة من فئات العملات ومبلغ مطلوب. المطلوب عدد الطرق المختلفة لتكوين المبلغ بالظبط باستخدام أي عدد من العملات، والترتيب مش مهم يعني (1 ثم 2) زي (2 ثم 1).\n\nلو المبلغ صفر ففيه طريقة واحدة بس: إنك تاخد مفيش عملات.\n\nمثال: الفئات [1, 2, 5] والمبلغ 5، الطرق هي 5، و 2+2+1، و 2+1+1+1، و 1+1+1+1+1 فالمجموع 4 طرق.",
+    "input_format": "السطر الأول فيه n و amount، والسطر التاني فيه n فئة.",
+    "output_format": "اطبع عدد الطرق.",
+    "constraints": [
+      "1 ≤ n ≤ 50",
+      "0 ≤ amount ≤ 5000",
+      "1 ≤ coin ≤ 10000",
+      "الجواب أصغر من 10^15",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "3 5\n1 2 5\n",
+        "output": "4\n"
+      },
+      {
+        "input": "1 3\n2\n",
+        "output": "0\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "3 5\n1 2 5\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 3\n2\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 0\n5\n"
+      },
+      {
+        "input": "2 3\n1 2\n"
+      },
+      {
+        "input": "3 4\n1 2 3\n"
+      },
+      {
+        "input": "2 7\n2 4\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "لو عددت كل الترتيبات هتعد نفس التركيبة أكتر من مرة."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "خد العملات واحدة واحدة، وبعد كل عملة حدّث عدد الطرق لكل مبلغ."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "dp[0] = 1، ولكل عملة امشي على المبالغ من قيمتها لحد amount و dp[x] += dp[x − coin]."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], amount=d[1], coins=d.slice(2,2+n);\nconst dp=new Array(amount+1).fill(0);\ndp[0]=1;\nfor(const c of coins){\n  for(let x=c;x<=amount;x++) dp[x]+=dp[x-c];\n}\nconsole.log(dp[amount]);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], amount=d[1], coins=d.slice(2,2+n);\nfunction go(i, rem){\n  if(rem===0) return 1;\n  if(i===n) return 0;\n  let total=0;\n  for(let k=0; k*coins[i]<=rem; k++) total+=go(i+1, rem-k*coins[i]);\n  return total;\n}\nconsole.log(go(0, amount));"
+  },
+  {
+    "slug": "largest-region-size",
+    "code": "H",
+    "title": "أكبر منطقة متصلة",
+    "title_en": "Largest Region Size",
+    "topic": "Graphs",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك شبكة من الأصفار والواحدات. الخلية اللي قيمتها 1 بتعتبر متصلة بأي خلية 1 تانية جنبها فوق أو تحت أو يمين أو شمال (مش بالقطر).\n\nالمطلوب حجم أكبر منطقة متصلة من الواحدات، ولو الشبكة كلها أصفار اطبع 0.\n\nمثال: شبكة 3×4 فيها مربع 2×2 من الواحدات في الشمال وخليةين في اليمين، فالجواب 4.",
+    "input_format": "السطر الأول فيه عدد الصفوف r وعدد الأعمدة c، وبعده r سطر كل واحد فيه c حرف من 0 أو 1 من غير مسافات.",
+    "output_format": "اطبع حجم أكبر منطقة.",
+    "constraints": [
+      "1 ≤ r, c ≤ 1000",
+      "r × c ≤ 10^6",
+      "الخلايا 0 أو 1 بس",
+      "الزمن المتاح: 2 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "3 4\n1100\n1100\n0011\n",
+        "output": "4\n"
+      },
+      {
+        "input": "2 2\n00\n00\n",
+        "output": "0\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "3 4\n1100\n1100\n0011\n",
+        "is_sample": true
+      },
+      {
+        "input": "2 2\n00\n00\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 1\n1\n"
+      },
+      {
+        "input": "3 3\n101\n010\n101\n"
+      },
+      {
+        "input": "2 3\n111\n111\n"
+      },
+      {
+        "input": "1 5\n10101\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "كل خلية 1 بتنتمي لمنطقة واحدة بس، فعدّ حجم كل منطقة مرة واحدة."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "استخدم BFS أو DFS من كل خلية 1 لسه ما اتزارتش."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "علّم الخلايا المزارة، واحسب حجم كل منطقة، وخد الأكبر."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst rc=lines[0].trim().split(/\\s+/).map(Number);\nconst r=rc[0], c=rc[1];\nconst g=lines.slice(1,1+r).map(s=>s.trim());\nconst seen=Array.from({length:r},()=>new Array(c).fill(false));\nlet best=0;\nfor(let i=0;i<r;i++) for(let j=0;j<c;j++){\n  if(g[i][j]!=='1'||seen[i][j]) continue;\n  let size=0; const st=[[i,j]]; seen[i][j]=true;\n  while(st.length){\n    const [x,y]=st.pop(); size++;\n    for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){\n      const nx=x+dx, ny=y+dy;\n      if(nx>=0&&nx<r&&ny>=0&&ny<c&&!seen[nx][ny]&&g[nx][ny]==='1'){ seen[nx][ny]=true; st.push([nx,ny]); }\n    }\n  }\n  if(size>best) best=size;\n}\nconsole.log(best);",
+    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst rc=lines[0].trim().split(/\\s+/).map(Number);\nconst r=rc[0], c=rc[1];\nconst g=lines.slice(1,1+r).map(s=>s.trim());\nconst parent=[];\nfor(let i=0;i<r*c;i++) parent.push(i);\nfunction find(x){ while(parent[x]!==x){ parent[x]=parent[parent[x]]; x=parent[x]; } return x; }\nfunction uni(a,b){ const ra=find(a), rb=find(b); if(ra!==rb) parent[ra]=rb; }\nfor(let i=0;i<r;i++) for(let j=0;j<c;j++){\n  if(g[i][j]!=='1') continue;\n  if(i+1<r && g[i+1][j]==='1') uni(i*c+j, (i+1)*c+j);\n  if(j+1<c && g[i][j+1]==='1') uni(i*c+j, i*c+j+1);\n}\nconst cnt=new Map();\nfor(let i=0;i<r;i++) for(let j=0;j<c;j++){\n  if(g[i][j]!=='1') continue;\n  const root=find(i*c+j);\n  cnt.set(root,(cnt.get(root)||0)+1);\n}\nlet best=0;\nfor(const v of cnt.values()) if(v>best) best=v;\nconsole.log(best);"
+  },
+  {
+    "slug": "anagram-groups-count",
+    "code": "I",
+    "title": "عدد مجموعات الجناس",
+    "title_en": "Count Anagram Groups",
+    "topic": "Strings",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nكلمتين بيبقوا جناس لو كل واحدة فيهم فيها نفس الحروف بنفس التكرار بس بترتيب مختلف، زي \"eat\" و \"tea\".\n\nعندك قائمة كلمات، والمطلوب عدد المجموعات المختلفة بحيث كل مجموعة فيها كلمات جناس لبعضها. الكلمة بتنتمي لمجموعة واحدة بس.\n\nمثال: \"eat tea tan ate nat\" بتدي مجموعتين: {eat, tea, ate} و {tan, nat}.",
+    "input_format": "السطر الأول فيه n، والسطر التاني فيه n كلمة بينهم مسافة.",
+    "output_format": "اطبع عدد المجموعات.",
+    "constraints": [
+      "1 ≤ n ≤ 200000",
+      "كل كلمة حروف إنجليزي صغيرة بس",
+      "طول كل كلمة ≤ 100",
+      "الزمن المتاح: 2 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "5\neat tea tan ate nat\n",
+        "output": "2\n"
+      },
+      {
+        "input": "3\nabc abc abc\n",
+        "output": "1\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "5\neat tea tan ate nat\n",
+        "is_sample": true
+      },
+      {
+        "input": "3\nabc abc abc\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\na\n"
+      },
+      {
+        "input": "2\nab ba\n"
+      },
+      {
+        "input": "3\nabc abd abe\n"
+      },
+      {
+        "input": "4\nlisten silent enlist tinsel\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "محتاج مفتاح موحد لكل كلمة، بحيث كلمات الجناس كلها تطلع نفس المفتاح."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "رتب حروف كل كلمة تصاعدي، والكلمات اللي ليها نفس الترتيب بتبقى في نفس المجموعة."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "حط المفاتيح في مجموعة (Set) واحسب حجمها."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/);\nconst n=Number(d[0]);\nconst words=d.slice(1,1+n);\nconst keys=new Set();\nfor(const w of words) keys.add(w.split('').sort().join(''));\nconsole.log(keys.size);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/);\nconst n=Number(d[0]);\nconst words=d.slice(1,1+n);\nfunction sig(w){ const c=new Array(26).fill(0); for(const ch of w) c[ch.charCodeAt(0)-97]++; return c.join(','); }\nconst groups=[];\nfor(const w of words){\n  const s=sig(w);\n  if(!groups.some(g=>g===s)) groups.push(s);\n}\nconsole.log(groups.length);"
+  },
+  {
+    "slug": "caesar-cipher",
+    "code": "J",
+    "title": "شيفرة قيصر",
+    "title_en": "Caesar Cipher",
+    "topic": "Strings",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك نص مكون من حروف إنجليزي صغيرة ومسافات، وعدد إزاحة k. المطلوب تشفير النص بأنك تحرك كل حرف لقدام k حرف في الأبجدية، ولو الحرف عدى z بيرجع يبدأ من a تاني.\n\nالمسافات بتفضل زي ما هي من غير تغيير، والإزاحة بتلف على 26 حرف.\n\nمثال: \"abc\" بإزاحة 2 بتصبح \"cde\"، و \"xyz\" بإزاحة 3 بترجع \"abc\".",
+    "input_format": "السطر الأول فيه النص، والسطر التاني فيه k.",
+    "output_format": "اطبع النص المشفر.",
+    "constraints": [
+      "1 ≤ طول النص ≤ 100000",
+      "0 ≤ k ≤ 10^9",
+      "النص حروف إنجليزي صغيرة ومسافات بس"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "abc\n2\n",
+        "output": "cde\n"
+      },
+      {
+        "input": "xyz\n3\n",
+        "output": "abc\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "abc\n2\n",
+        "is_sample": true
+      },
+      {
+        "input": "xyz\n3\n",
+        "is_sample": true
+      },
+      {
+        "input": "a\n0\n"
+      },
+      {
+        "input": "hello world\n1\n"
+      },
+      {
+        "input": "zzz\n25\n"
+      },
+      {
+        "input": "abc\n26\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "خد باقي k على 26 الأول، وبعدها حرك كل حرف."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "حوّل الحرف لرقم من 0 لـ 25، اجمع الإزاحة، وخد باقي القسمة على 26."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "(c − 'a' + k) % 26 + 'a' لكل حرف، وسيب المسافات زي ما هي."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').replace(/\\n$/,'').split('\\n');\nconst s=lines[0];\nconst k=Number(lines[1].trim())%26;\nlet out='';\nfor(const ch of s){\n  if(ch===' '){ out+=' '; continue; }\n  const c=ch.charCodeAt(0)-97;\n  out+=String.fromCharCode(97+(c+k)%26);\n}\nconsole.log(out);",
+    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').replace(/\\n$/,'').split('\\n');\nconst s=lines[0];\nconst alpha='abcdefghijklmnopqrstuvwxyz';\nconst k=Number(lines[1].trim())%26;\nlet out='';\nfor(const ch of s){\n  const i=alpha.indexOf(ch);\n  out += (i===-1) ? ch : alpha[(i+k)%26];\n}\nconsole.log(out);"
+  },
+  {
+    "slug": "subset-xor-sum",
+    "code": "K",
+    "title": "مجموع XOR لكل المجموعات الجزئية",
+    "title_en": "Sum of Subset XORs",
+    "topic": "Bitmask",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة أعداد صحيحة غير سالبة. اعتبر كل المجموعات الجزئية الممكنة، بما فيها المجموعة الفاضية، واحسب لكل مجموعة الـ XOR بتاع عناصرها، وبعدها اجمع كل النواتج دي.\n\nالمجموعة الفاضية الـ XOR بتاعها صفر فمش بتأثر في المجموع.\n\nمثال: [1, 2] المجموعات هي {} و {1} و {2} و {1,2} والـ XOR بتاعهم 0 و 1 و 2 و 3 فالمجموع 6.",
+    "input_format": "السطر الأول فيه n، والسطر التاني فيه n عدد صحيح.",
+    "output_format": "اطبع مجموع كل قيم XOR.",
+    "constraints": [
+      "1 ≤ n ≤ 20",
+      "0 ≤ ai ≤ 10^6",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "2\n1 2\n",
+        "output": "6\n"
+      },
+      {
+        "input": "1\n5\n",
+        "output": "5\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "2\n1 2\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n5\n",
+        "is_sample": true
+      },
+      {
+        "input": "3\n1 2 3\n"
+      },
+      {
+        "input": "3\n0 0 0\n"
+      },
+      {
+        "input": "4\n1 1 1 1\n"
+      },
+      {
+        "input": "3\n7 7 7\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "تعداد 2^n مجموعة صغير لحد n = 20، بس فيه طريقة أسرع."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "فكر في كل بت لوحده: كام مجموعة الـ XOR بتاعها فيه البت ده مضبوط؟"
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "أي بت موجود في واحد على الأقل من العناصر بيظهر في نص المجموعات بالظبط، فالمجموع = 2^(n−1) × OR كل العناصر."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nlet orAll=0;\nfor(const x of a) orAll|=x;\nconsole.log(Math.pow(2,n-1)*orAll);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nlet sum=0;\nfor(let mask=0; mask<(1<<n); mask++){\n  let x=0;\n  for(let i=0;i<n;i++) if(mask&(1<<i)) x^=a[i];\n  sum+=x;\n}\nconsole.log(sum);"
+  },
+  {
+    "slug": "boats-to-save-people",
+    "code": "L",
+    "title": "أقل عدد قوارب",
+    "title_en": "Boats to Save People",
+    "topic": "Greedy",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك مجموعة أشخاص لكل واحد وزن، وقارب كل قارب بيشيل شخصين على الأكثر بشرط إن مجموع وزنهم ما يزيدش عن الحد الأقصى للقارب.\n\nالمطلوب أقل عدد قوارب تنقل كل الناس، وكل شخص لازم يركب قارب.\n\nمثال: الأوزان [1, 2, 3, 4] والحد 5، نقدر نحط (1, 4) و (2, 3) فمحتاجين قاربين بس.",
+    "input_format": "السطر الأول فيه n والحد الأقصى للقارب، والسطر التاني فيه n وزن.",
+    "output_format": "اطبع أقل عدد قوارب.",
+    "constraints": [
+      "1 ≤ n ≤ 200000",
+      "1 ≤ weight ≤ limit ≤ 10^9",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "4 5\n1 2 3 4\n",
+        "output": "2\n"
+      },
+      {
+        "input": "3 3\n1 2 3\n",
+        "output": "2\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "4 5\n1 2 3 4\n",
+        "is_sample": true
+      },
+      {
+        "input": "3 3\n1 2 3\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 5\n3\n"
+      },
+      {
+        "input": "2 3\n4 4\n"
+      },
+      {
+        "input": "5 6\n1 1 1 1 1\n"
+      },
+      {
+        "input": "4 10\n5 5 5 5\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "الأثقل لازم ياخد قارب، والسؤال هو مين يقدر يركب معاه."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "رتب الأوزان، وجرب تحط الأخف مع الأثقل لو المجموع مسموح."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "مؤشرين من الطرفين: لو مجموعهم ≤ الحد زوّد اليسار، ونقص اليمين دائمًا، وكل خطوة قارب."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], limit=d[1], w=d.slice(2,2+n).sort((a,b)=>a-b);\nlet i=0, j=n-1, boats=0;\nwhile(i<=j){\n  if(w[i]+w[j]<=limit) i++;\n  j--; boats++;\n}\nconsole.log(boats);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], limit=d[1], w=d.slice(2,2+n);\nconst memo=new Map();\nfunction go(mask){\n  if(mask===0) return 0;\n  if(memo.has(mask)) return memo.get(mask);\n  let low=0; while(!(mask&(1<<low))) low++;\n  let best=Infinity;\n  best=Math.min(best, 1+go(mask&~(1<<low)));\n  for(let k=low+1;k<n;k++){\n    if((mask&(1<<k)) && w[low]+w[k]<=limit){\n      best=Math.min(best, 1+go(mask&~(1<<low)&~(1<<k)));\n    }\n  }\n  memo.set(mask,best);\n  return best;\n}\nconsole.log(go((1<<n)-1));"
+  }
+]

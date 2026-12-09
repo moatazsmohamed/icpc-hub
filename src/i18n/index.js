@@ -4,6 +4,11 @@ import PATTERNS from './dict/patterns.js';
 
 // Arabic is the source language; English is looked up by the Arabic text.
 // If a string has no English entry, the Arabic text is shown as-is.
+//
+// The chosen language lives in sessionStorage, not localStorage: Arabic is the
+// default on every fresh visit (and on every new tab), and a manual switch only
+// lasts for that tab's visit. A stored `en` can no longer make the whole
+// platform open in English for whoever uses that browser next.
 export const LANG_KEY = 'icpc.lang';
 export const LANGS = ['ar', 'en'];
 
@@ -14,7 +19,7 @@ const TITLES = {
 
 function readStored() {
   try {
-    const v = globalThis.localStorage?.getItem(LANG_KEY);
+    const v = globalThis.sessionStorage?.getItem(LANG_KEY);
     return v === 'en' ? 'en' : 'ar';
   } catch {
     return 'ar';
@@ -43,7 +48,7 @@ export function setLanguage(next) {
   if (lang === current) return;
   current = lang;
   try {
-    globalThis.localStorage?.setItem(LANG_KEY, lang);
+    globalThis.sessionStorage?.setItem(LANG_KEY, lang);
   } catch {
     /* storage may be blocked; the switch still works for this visit */
   }

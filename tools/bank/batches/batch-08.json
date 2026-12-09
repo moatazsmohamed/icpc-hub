@@ -17,11 +17,15 @@
     "samples": [
       {
         "input": "3\n",
-        "output": "14\n"
+        "output": "14\n",
+        "explanation_ar": "1 + 4 + 9 = 14.",
+        "explanation_en": "1 + 4 + 9 = 14."
       },
       {
         "input": "1\n",
-        "output": "1\n"
+        "output": "1\n",
+        "explanation_ar": "مربع 1 لوحده هو 1.",
+        "explanation_en": "The square of 1 alone is 1."
       }
     ],
     "tests": [
@@ -64,13 +68,20 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nconsole.log(n*(n+1)*(2*n+1)/6);",
-    "brute": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nlet s=0;\nfor(let i=1;i<=n;i++) s+=i*i;\nconsole.log(s);"
+    "brute": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nlet s=0;\nfor(let i=1;i<=n;i++) s+=i*i;\nconsole.log(s);",
+    "statement_en": "## Problem\n\nYou are given an integer n. Find the sum of the squares of every number from 1 to n, that is 1² + 2² + 3² + ... + n².\n\nWalking over the numbers and adding works, but a closed formula gives the answer directly.\n\nFor example, for n = 3 the sum is 1 + 4 + 9 = 14.",
+    "input_format_en": "One line with the integer n.",
+    "output_format_en": "Print the sum of squares.",
+    "constraints_en": [
+      "1 ≤ n ≤ 10^5",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "is-anagram-two-strings",
     "code": "B",
     "title": "هل النصين جناس",
-    "title_en": "Two Strings Are Anagrams",
+    "title_en": "Are the Two Strings Anagrams",
     "topic": "Strings",
     "difficulty": "Easy",
     "statement_ar": "## المسألة\n\nنصين بيعتبروا جناس لو كل واحد فيهم فيه نفس الحروف بنفس عدد المرات بس بترتيب مختلف.\n\nعندك نصين، والمطلوب تعرف لو هما جناس لبعضهم ولا لأ. الترتيب مش مهم، وعدد المرات هو اللي مهم.\n\nمثال: \"listen\" و \"silent\" جناس لأن كل واحد فيهم فيه نفس الحروف، لكن \"abc\" و \"abd\" مش جناس.",
@@ -85,11 +96,15 @@
     "samples": [
       {
         "input": "listen\nsilent\n",
-        "output": "YES\n"
+        "output": "YES\n",
+        "explanation_ar": "listen و silent فيهم نفس الحروف بنفس التكرار.",
+        "explanation_en": "listen and silent hold the same letters with the same counts."
       },
       {
         "input": "abc\nabd\n",
-        "output": "NO\n"
+        "output": "NO\n",
+        "explanation_ar": "d في التاني مش موجود في الأول، فمش جناس.",
+        "explanation_en": "The d in the second string is not in the first, so they are not anagrams."
       }
     ],
     "tests": [
@@ -132,13 +147,21 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst a=lines[0].trim(), b=lines[1].trim();\nif(a.length!==b.length){ console.log('NO'); process.exit(0); }\nconst c=new Array(26).fill(0);\nfor(let i=0;i<a.length;i++){ c[a.charCodeAt(i)-97]++; c[b.charCodeAt(i)-97]--; }\nconsole.log(c.every(x=>x===0)?'YES':'NO');",
-    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst a=lines[0].trim(), b=lines[1].trim();\nconsole.log(a.split('').sort().join('')===b.split('').sort().join('')?'YES':'NO');"
+    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst a=lines[0].trim(), b=lines[1].trim();\nconsole.log(a.split('').sort().join('')===b.split('').sort().join('')?'YES':'NO');",
+    "statement_en": "## Problem\n\nTwo strings are anagrams when each one holds the same letters with the same counts, possibly in a different order.\n\nYou are given two strings. Decide whether they are anagrams of each other. The order does not matter; the counts do.\n\nFor example, \"listen\" and \"silent\" are anagrams because they hold the same letters, while \"abc\" and \"abd\" are not.",
+    "input_format_en": "The first line contains the first string, and the second line contains the second string.",
+    "output_format_en": "Print YES if they are anagrams, otherwise NO.",
+    "constraints_en": [
+      "1 ≤ length of each string ≤ 100000",
+      "The strings contain lowercase English letters only",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "count-words-in-sentence",
     "code": "C",
     "title": "عدد كلمات الجملة",
-    "title_en": "Count Words",
+    "title_en": "Count the Words in a Sentence",
     "topic": "Strings",
     "difficulty": "Easy",
     "statement_ar": "## المسألة\n\nعندك جملة فيها كلمات بينهم مسافات، وممكن يكون فيه أكتر من مسافة بين كلمتين، أو مسافات زيادة في أول الجملة أو آخرها.\n\nالمطلوب عدد الكلمات في الجملة، والمسافات الزيادة مش بتتحسب كلمات.\n\nمثال: \"hello world\" فيها كلمتين، و \"  a   b  c \" فيها تلات كلمات.",
@@ -153,11 +176,15 @@
     "samples": [
       {
         "input": "hello world\n",
-        "output": "2\n"
+        "output": "2\n",
+        "explanation_ar": "كلمتين بينهم مسافة واحدة.",
+        "explanation_en": "Two words separated by a single space."
       },
       {
         "input": "  a   b  c \n",
-        "output": "3\n"
+        "output": "3\n",
+        "explanation_ar": "المسافات الزيادة في الأول وبين الكلمات مش بتتحسب، فالكلمات a و b و c.",
+        "explanation_en": "The extra spaces at the front and between the words do not count, so the words are a, b and c."
       }
     ],
     "tests": [
@@ -200,13 +227,21 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconsole.log(s.split(/\\s+/).filter(Boolean).length);",
-    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nlet c=0, inWord=false;\nfor(const ch of s){\n  if(ch===' '){ if(inWord) c++; inWord=false; }\n  else inWord=true;\n}\nif(inWord) c++;\nconsole.log(c);"
+    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nlet c=0, inWord=false;\nfor(const ch of s){\n  if(ch===' '){ if(inWord) c++; inWord=false; }\n  else inWord=true;\n}\nif(inWord) c++;\nconsole.log(c);",
+    "statement_en": "## Problem\n\nYou are given a sentence of words separated by spaces, where there may be more than one space between two words, and extra spaces at the start or the end of the sentence.\n\nCount the words in the sentence. Extra spaces do not count as words.\n\nFor example, \"hello world\" has two words, and \"  a   b  c \" has three.",
+    "input_format_en": "One line with the sentence.",
+    "output_format_en": "Print the number of words.",
+    "constraints_en": [
+      "1 ≤ length of the sentence ≤ 100000",
+      "The sentence holds letters and spaces only",
+      "The sentence holds at least one word"
+    ]
   },
   {
     "slug": "missing-number",
     "code": "D",
     "title": "العدد الناقص",
-    "title_en": "Missing Number",
+    "title_en": "The Missing Number",
     "topic": "Data Structures",
     "difficulty": "Easy",
     "statement_ar": "## المسألة\n\nعندك الأعداد من 1 لـ n، وواحد منهم ناقص. المطلوب تعرف العدد الناقص من الأعداد اللي عندك.\n\nالأعداد بتديك كلها من غير ترتيب، ومفيش تكرار.\n\nمثال: n = 5 والأعداد 1 و 2 و 4 و 5، فالعدد الناقص 3.",
@@ -221,11 +256,15 @@
     "samples": [
       {
         "input": "5\n1 2 4 5\n",
-        "output": "3\n"
+        "output": "3\n",
+        "explanation_ar": "الأعداد من 1 لـ 5 مجموعها 15، والمُعطى مجموعها 12، فالفرق 3.",
+        "explanation_en": "The numbers 1 to 5 add up to 15 and the given ones add up to 12, so the difference is 3."
       },
       {
         "input": "2\n2\n",
-        "output": "1\n"
+        "output": "1\n",
+        "explanation_ar": "n = 2 والعدد اللي عندنا 2، فالناقص 1.",
+        "explanation_en": "n = 2 and the only number given is 2, so the missing one is 1."
       }
     ],
     "tests": [
@@ -268,13 +307,21 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nlet sum=0;\nfor(let i=1;i<d.length;i++) sum+=d[i];\nconsole.log(n*(n+1)/2-sum);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst seen=new Array(n+1).fill(false);\nfor(let i=1;i<d.length;i++) seen[d[i]]=true;\nfor(let i=1;i<=n;i++) if(!seen[i]){ console.log(i); break; }"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst seen=new Array(n+1).fill(false);\nfor(let i=1;i<d.length;i++) seen[d[i]]=true;\nfor(let i=1;i<=n;i++) if(!seen[i]){ console.log(i); break; }",
+    "statement_en": "## Problem\n\nYou are given the numbers from 1 to n with one of them missing. Find the missing number from the numbers you have.\n\nThe numbers arrive in no particular order, with no repeats.\n\nFor example, for n = 5 with the numbers 1, 2, 4 and 5, the missing number is 3.",
+    "input_format_en": "The first line contains n, and the second line contains n−1 integers.",
+    "output_format_en": "Print the missing number.",
+    "constraints_en": [
+      "2 ≤ n ≤ 200000",
+      "1 ≤ ai ≤ n",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "min-coins-greedy",
     "code": "E",
     "title": "أقل عدد عملات",
-    "title_en": "Minimum Coins",
+    "title_en": "Fewest Coins",
     "topic": "Greedy",
     "difficulty": "Easy",
     "statement_ar": "## المسألة\n\nعندك فئات عملات ثابتة هي 25 و 10 و 5 و 1، وعندك مبلغ. المطلوب أقل عدد عملات يجمع المبلغ بالظبط، وعندك عدد غير محدود من كل فئة.\n\nلازم مجموع العملات يساوي المبلغ بالظبط من غير زيادة أو نقصان.\n\nمثال: مبلغ 30 بيتجمع من 25 و 5، يعني عملتين بس، ومبلغ 3 محتاج 3 عملات فئة 1.",
@@ -288,11 +335,15 @@
     "samples": [
       {
         "input": "30\n",
-        "output": "2\n"
+        "output": "2\n",
+        "explanation_ar": "25 + 5 = 30، فمحتاجين عملتين بس.",
+        "explanation_en": "25 + 5 = 30, so only two coins are needed."
       },
       {
         "input": "3\n",
-        "output": "3\n"
+        "output": "3\n",
+        "explanation_ar": "3 مش بيتجمع غير من تلات عملات فئة 1.",
+        "explanation_en": "3 can only be made from three coins of 1."
       }
     ],
     "tests": [
@@ -335,13 +386,20 @@
       }
     ],
     "solution": "const fs=require('fs');\nlet amount=Number(fs.readFileSync(0,'utf8').trim());\nlet coins=0;\nfor(const c of [25,10,5,1]){ coins+=Math.floor(amount/c); amount%=c; }\nconsole.log(coins);",
-    "brute": "const fs=require('fs');\nconst amount=Number(fs.readFileSync(0,'utf8').trim());\nconst dp=new Array(amount+1).fill(Infinity);\ndp[0]=0;\nfor(let x=1;x<=amount;x++){\n  for(const c of [25,10,5,1]) if(c<=x && dp[x-c]+1<dp[x]) dp[x]=dp[x-c]+1;\n}\nconsole.log(dp[amount]);"
+    "brute": "const fs=require('fs');\nconst amount=Number(fs.readFileSync(0,'utf8').trim());\nconst dp=new Array(amount+1).fill(Infinity);\ndp[0]=0;\nfor(let x=1;x<=amount;x++){\n  for(const c of [25,10,5,1]) if(c<=x && dp[x-c]+1<dp[x]) dp[x]=dp[x-c]+1;\n}\nconsole.log(dp[amount]);",
+    "statement_en": "## Problem\n\nYou have a fixed set of coin denominations, 25, 10, 5 and 1, and a target amount. Find the fewest coins that add up to the amount exactly, with an unlimited supply of each denomination.\n\nThe coins must add up to the amount exactly, no more and no less.\n\nFor example, the amount 30 is made from 25 and 5, so two coins, while the amount 3 needs three coins of 1.",
+    "input_format_en": "One line with the amount.",
+    "output_format_en": "Print the fewest number of coins.",
+    "constraints_en": [
+      "0 ≤ amount ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "house-robber-max",
     "code": "F",
     "title": "أكبر مبلغ من بيوت متجاورة",
-    "title_en": "House Robber",
+    "title_en": "Largest Haul From Neighbouring Houses",
     "topic": "DP",
     "difficulty": "Medium",
     "statement_ar": "## المسألة\n\nعندك صف من البيوت، وكل بيت فيه مبلغ. الحرامي عايز ياخد أكبر مبلغ ممكن، بس مش مسموح يدخل بيتين متجاورين في نفس الليلة لأن الإنذار هيضرب.\n\nالمطلوب أكبر مبلغ يقدر ياخده، والمبالغ كلها موجبة.\n\nمثال: [2, 7, 9, 3] أفضل اختيار 2 + 9 = 11، لأن 7 و 9 متجاورين فمينفعش الاتنين.",
@@ -356,11 +414,15 @@
     "samples": [
       {
         "input": "4\n2 7 9 3\n",
-        "output": "11\n"
+        "output": "11\n",
+        "explanation_ar": "2 و 9 مش متجاورين فممكن ناخدهم مع بعض، ومجموعهم 11 أكبر من 7 لوحده.",
+        "explanation_en": "2 and 9 are not neighbours so both can be taken, and their sum of 11 beats 7 on its own."
       },
       {
         "input": "1\n5\n",
-        "output": "5\n"
+        "output": "5\n",
+        "explanation_ar": "بيت واحد بس، فالمبلغ كله بياخده.",
+        "explanation_en": "Only one house, so the whole amount is taken."
       }
     ],
     "tests": [
@@ -403,7 +465,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], m=d.slice(1,1+n);\nlet prev2=0, prev1=0;\nfor(let i=0;i<n;i++){\n  const cur=Math.max(prev1, prev2+m[i]);\n  prev2=prev1; prev1=cur;\n}\nconsole.log(prev1);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], m=d.slice(1,1+n);\nconst memo=new Map();\nfunction go(i){\n  if(i>=n) return 0;\n  if(memo.has(i)) return memo.get(i);\n  const v=Math.max(go(i+1), m[i]+go(i+2));\n  memo.set(i,v);\n  return v;\n}\nconsole.log(go(0));"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], m=d.slice(1,1+n);\nconst memo=new Map();\nfunction go(i){\n  if(i>=n) return 0;\n  if(memo.has(i)) return memo.get(i);\n  const v=Math.max(go(i+1), m[i]+go(i+2));\n  memo.set(i,v);\n  return v;\n}\nconsole.log(go(0));",
+    "statement_en": "## Problem\n\nYou are given a row of houses, each holding an amount of money. You want to take as much as possible, but you may not enter two neighbouring houses on the same night because the alarm would go off.\n\nFind the largest amount you can take. Every amount is positive.\n\nFor example, for [2, 7, 9, 3] the best choice is 2 + 9 = 11, because 7 and 9 are neighbours and cannot both be taken.",
+    "input_format_en": "The first line contains n, and the second line contains n amounts.",
+    "output_format_en": "Print the largest amount.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "1 ≤ money ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "count-islands",
@@ -425,11 +495,15 @@
     "samples": [
       {
         "input": "3 4\n1100\n1100\n0011\n",
-        "output": "2\n"
+        "output": "2\n",
+        "explanation_ar": "المربع على الشمال جزيرة، والخليةين المتجاورين على اليمين جزيرة تانية.",
+        "explanation_en": "The square on the left is one island, and the two neighbouring cells on the right are another."
       },
       {
         "input": "2 2\n00\n00\n",
-        "output": "0\n"
+        "output": "0\n",
+        "explanation_ar": "مفيش ولا خلية 1، فمفيش جزر.",
+        "explanation_en": "There is no 1 anywhere, so there are no islands."
       }
     ],
     "tests": [
@@ -472,13 +546,22 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst rc=lines[0].trim().split(/\\s+/).map(Number);\nconst r=rc[0], c=rc[1];\nconst g=lines.slice(1,1+r).map(s=>s.trim());\nconst seen=Array.from({length:r},()=>new Array(c).fill(false));\nlet count=0;\nfor(let i=0;i<r;i++) for(let j=0;j<c;j++){\n  if(g[i][j]!=='1'||seen[i][j]) continue;\n  count++;\n  const st=[[i,j]]; seen[i][j]=true;\n  while(st.length){\n    const [x,y]=st.pop();\n    for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){\n      const nx=x+dx, ny=y+dy;\n      if(nx>=0&&nx<r&&ny>=0&&ny<c&&!seen[nx][ny]&&g[nx][ny]==='1'){ seen[nx][ny]=true; st.push([nx,ny]); }\n    }\n  }\n}\nconsole.log(count);",
-    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst rc=lines[0].trim().split(/\\s+/).map(Number);\nconst r=rc[0], c=rc[1];\nconst g=lines.slice(1,1+r).map(s=>s.trim());\nconst parent=[];\nfor(let i=0;i<r*c;i++) parent.push(i);\nfunction find(x){ while(parent[x]!==x){ parent[x]=parent[parent[x]]; x=parent[x]; } return x; }\nfunction uni(a,b){ const ra=find(a), rb=find(b); if(ra!==rb) parent[ra]=rb; }\nlet total=0;\nfor(let i=0;i<r;i++) for(let j=0;j<c;j++){\n  if(g[i][j]!=='1') continue;\n  total++;\n  if(i+1<r && g[i+1][j]==='1') uni(i*c+j,(i+1)*c+j);\n  if(j+1<c && g[i][j+1]==='1') uni(i*c+j,i*c+j+1);\n}\nconst roots=new Set();\nfor(let i=0;i<r;i++) for(let j=0;j<c;j++) if(g[i][j]==='1') roots.add(find(i*c+j));\nconsole.log(roots.size);"
+    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst rc=lines[0].trim().split(/\\s+/).map(Number);\nconst r=rc[0], c=rc[1];\nconst g=lines.slice(1,1+r).map(s=>s.trim());\nconst parent=[];\nfor(let i=0;i<r*c;i++) parent.push(i);\nfunction find(x){ while(parent[x]!==x){ parent[x]=parent[parent[x]]; x=parent[x]; } return x; }\nfunction uni(a,b){ const ra=find(a), rb=find(b); if(ra!==rb) parent[ra]=rb; }\nlet total=0;\nfor(let i=0;i<r;i++) for(let j=0;j<c;j++){\n  if(g[i][j]!=='1') continue;\n  total++;\n  if(i+1<r && g[i+1][j]==='1') uni(i*c+j,(i+1)*c+j);\n  if(j+1<c && g[i][j+1]==='1') uni(i*c+j,i*c+j+1);\n}\nconst roots=new Set();\nfor(let i=0;i<r;i++) for(let j=0;j<c;j++) if(g[i][j]==='1') roots.add(find(i*c+j));\nconsole.log(roots.size);",
+    "statement_en": "## Problem\n\nYou are given a grid of zeros and ones. An island is a group of cells holding 1 connected above, below, left or right of each other, but not diagonally.\n\nCount the islands in the grid. If there is no 1 at all, the answer is 0.\n\nFor example, a grid with a 2×2 square of ones on the left and two neighbouring ones on the right has two islands.",
+    "input_format_en": "The first line contains the number of rows r and columns c, followed by r lines each with c characters, 0 or 1, with no spaces.",
+    "output_format_en": "Print the number of islands.",
+    "constraints_en": [
+      "1 ≤ r, c ≤ 1000",
+      "r × c ≤ 10^6",
+      "Cells are 0 or 1 only",
+      "Time limit: 2 seconds"
+    ]
   },
   {
     "slug": "kth-largest-element",
     "code": "H",
     "title": "العنصر رقم k في الترتيب التنازلي",
-    "title_en": "Kth Largest Element",
+    "title_en": "k-th Largest Element",
     "topic": "Data Structures",
     "difficulty": "Medium",
     "statement_ar": "## المسألة\n\nعندك مصفوفة أعداد صحيحة وعدد k. المطلوب العنصر رقم k لما ترتب المصفوفة تنازليًا، والعد من 1.\n\nالتكرار بيتحسب، يعني لو فيه قيم متكررة كل واحدة ليها موضع لوحدها.\n\nمثال: [3, 1, 4, 1, 5] مرتبة تنازليًا بتبقى 5 و 4 و 3 و 1 و 1، فالعنصر رقم 2 هو 4.",
@@ -493,11 +576,15 @@
     "samples": [
       {
         "input": "5 2\n3 1 4 1 5\n",
-        "output": "4\n"
+        "output": "4\n",
+        "explanation_ar": "الترتيب التنازلي 5 و 4 و 3 و 1 و 1، فالعنصر رقم 2 هو 4.",
+        "explanation_en": "The descending order is 5, 4, 3, 1, 1, so the 2nd element is 4."
       },
       {
         "input": "3 1\n7 7 7\n",
-        "output": "7\n"
+        "output": "7\n",
+        "explanation_ar": "كله 7، فأول عنصر في الترتيب التنازلي 7.",
+        "explanation_en": "Every value is 7, so the first element in descending order is 7."
       }
     ],
     "tests": [
@@ -540,13 +627,21 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1], a=d.slice(2,2+n);\na.sort((x,y)=>y-x);\nconsole.log(a[k-1]);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1], a=d.slice(2,2+n);\nlet best=-Infinity, res=null;\nfor(let step=0; step<k; step++){\n  let idx=-1;\n  for(let i=0;i<n;i++) if(a[i]!==null && (idx===-1 || a[i]>a[idx])) idx=i;\n  res=a[idx]; a[idx]=null;\n}\nconsole.log(res);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1], a=d.slice(2,2+n);\nlet best=-Infinity, res=null;\nfor(let step=0; step<k; step++){\n  let idx=-1;\n  for(let i=0;i<n;i++) if(a[i]!==null && (idx===-1 || a[i]>a[idx])) idx=i;\n  res=a[idx]; a[idx]=null;\n}\nconsole.log(res);",
+    "statement_en": "## Problem\n\nYou are given an array of integers and a number k. Find the element in position k when the array is sorted in descending order, counting from 1.\n\nRepeats count, so repeated values each take their own position.\n\nFor example, [3, 1, 4, 1, 5] sorted descending is 5, 4, 3, 1, 1, so the 2nd element is 4.",
+    "input_format_en": "The first line contains n and k, and the second line contains n integers.",
+    "output_format_en": "Print the k-th element.",
+    "constraints_en": [
+      "1 ≤ k ≤ n ≤ 200000",
+      "-10^9 ≤ ai ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "euler-totient",
     "code": "I",
     "title": "دالة أويلر فاي",
-    "title_en": "Euler Totient",
+    "title_en": "Euler's Totient Function",
     "topic": "Number Theory",
     "difficulty": "Medium",
     "statement_ar": "## المسألة\n\nعندك عدد صحيح n. المطلوب عدد الأعداد الصحيحة من 1 لـ n اللي القاسم المشترك الأكبر بينها وبين n يساوي 1، يعني الأعداد اللي متشاركة مع n في أي عامل غير الواحد.\n\nالعدد 1 بيتحسب دايمًا لأنه متشارك مع أي عدد.\n\nمثال: n = 9 الأعداد المتشاركة معاه هي 1 و 2 و 4 و 5 و 7 و 8 فالجواب 6.",
@@ -560,11 +655,15 @@
     "samples": [
       {
         "input": "9\n",
-        "output": "6\n"
+        "output": "6\n",
+        "explanation_ar": "الأعداد اللي مالهاش عامل مشترك مع 9 غير 1 هي 1 و 2 و 4 و 5 و 7 و 8.",
+        "explanation_en": "The numbers with no common factor with 9 other than 1 are 1, 2, 4, 5, 7 and 8."
       },
       {
         "input": "1\n",
-        "output": "1\n"
+        "output": "1\n",
+        "explanation_ar": "العدد 1 بيتحسب دايمًا، فالجواب 1.",
+        "explanation_en": "The number 1 always counts, so the answer is 1."
       }
     ],
     "tests": [
@@ -607,13 +706,20 @@
       }
     ],
     "solution": "const fs=require('fs');\nlet n=Number(fs.readFileSync(0,'utf8').trim());\nlet phi=n, x=n;\nfor(let p=2;p*p<=x;p++){\n  if(x%p===0){ while(x%p===0) x/=p; phi=phi/p*(p-1); }\n}\nif(x>1) phi=phi/x*(x-1);\nconsole.log(phi);",
-    "brute": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nfunction gcd(a,b){ while(b){ const t=a%b; a=b; b=t; } return a; }\nlet c=0;\nfor(let i=1;i<=n;i++) if(gcd(i,n)===1) c++;\nconsole.log(c);"
+    "brute": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nfunction gcd(a,b){ while(b){ const t=a%b; a=b; b=t; } return a; }\nlet c=0;\nfor(let i=1;i<=n;i++) if(gcd(i,n)===1) c++;\nconsole.log(c);",
+    "statement_en": "## Problem\n\nYou are given an integer n. Count the integers from 1 to n whose greatest common divisor with n is 1, that is the numbers that share no factor with n other than one.\n\nThe number 1 always counts, because it shares nothing with any number.\n\nFor example, for n = 9 the numbers that share nothing with it are 1, 2, 4, 5, 7 and 8, so the answer is 6.",
+    "input_format_en": "One line with the integer n.",
+    "output_format_en": "Print the count of numbers that share nothing with n.",
+    "constraints_en": [
+      "1 ≤ n ≤ 10^12",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "subarray-sum-equals-k",
     "code": "J",
     "title": "عدد المقاطع بمجموع معين",
-    "title_en": "Subarray Sum Equals K",
+    "title_en": "Number of Subarrays With Sum k",
     "topic": "Data Structures",
     "difficulty": "Medium",
     "statement_ar": "## المسألة\n\nعندك مصفوفة أعداد صحيحة وعدد k. المطلوب عدد المقاطع المتصلة اللي مجموع عناصرها يساوي k بالظبط.\n\nالأعداد ممكن تكون سالبة أو صفر، فمش مسموح تفترض إن المجاميع بتزيد لما تمشي.\n\nمثال: [1, 2, 3, 2, 1] و k = 3، المقاطع هي [1,2] و [3] و [2,1] فالجواب 3.",
@@ -628,11 +734,15 @@
     "samples": [
       {
         "input": "5 3\n1 2 3 2 1\n",
-        "output": "3\n"
+        "output": "3\n",
+        "explanation_ar": "المقاطع التلاتة هي [1,2] و [3] و [2,1].",
+        "explanation_en": "The three subarrays are [1,2], [3] and [2,1]."
       },
       {
         "input": "3 0\n0 0 0\n",
-        "output": "6\n"
+        "output": "6\n",
+        "explanation_ar": "كل المقاطع بمجموع 0: التلاتة اللي طولها 1، والاتنين اللي طولهم 2، والمقطع كله، فالمجموع 6.",
+        "explanation_en": "Every subarray has sum 0: the three of length 1, the two of length 2, and the whole array, so six in total."
       }
     ],
     "tests": [
@@ -675,7 +785,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1], a=d.slice(2,2+n);\nconst seen=new Map();\nseen.set(0,1);\nlet sum=0, count=0;\nfor(const x of a){\n  sum+=x;\n  count+=seen.get(sum-k)||0;\n  seen.set(sum,(seen.get(sum)||0)+1);\n}\nconsole.log(count);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1], a=d.slice(2,2+n);\nlet count=0;\nfor(let i=0;i<n;i++){\n  let s=0;\n  for(let j=i;j<n;j++){ s+=a[j]; if(s===k) count++; }\n}\nconsole.log(count);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1], a=d.slice(2,2+n);\nlet count=0;\nfor(let i=0;i<n;i++){\n  let s=0;\n  for(let j=i;j<n;j++){ s+=a[j]; if(s===k) count++; }\n}\nconsole.log(count);",
+    "statement_en": "## Problem\n\nYou are given an array of integers and a number k. Count the contiguous subarrays whose elements add up to exactly k.\n\nThe numbers can be negative or zero, so you may not assume the sums only grow as you move right.\n\nFor example, for [1, 2, 3, 2, 1] and k = 3 the subarrays are [1,2], [3] and [2,1], so the answer is 3.",
+    "input_format_en": "The first line contains n and k, and the second line contains n integers.",
+    "output_format_en": "Print the number of subarrays.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ ai, k ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "xor-range-query",
@@ -697,11 +815,15 @@
     "samples": [
       {
         "input": "5 2\n1 2 3 4 5\n1 5\n2 4\n",
-        "output": "1\n5\n"
+        "output": "1\n5\n",
+        "explanation_ar": "النطاق كله XOR بيطلع 1، والنطاق من 2 لـ 4 بيطلع 5.",
+        "explanation_en": "The whole range XORs to 1, and the range from 2 to 4 XORs to 5."
       },
       {
         "input": "3 1\n7 7 7\n1 3\n",
-        "output": "7\n"
+        "output": "7\n",
+        "explanation_ar": "7 XOR 7 = 0، و 0 XOR 7 = 7، فالناتج 7.",
+        "explanation_en": "7 XOR 7 = 0 and 0 XOR 7 = 7, so the result is 7."
       }
     ],
     "tests": [
@@ -744,13 +866,22 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], q=d[1], a=d.slice(2,2+n);\nlet idx=2+n;\nconst pre=[0];\nfor(let i=0;i<n;i++) pre.push(pre[i]^a[i]);\nconst out=[];\nfor(let t=0;t<q;t++){ const l=d[idx++], r=d[idx++]; out.push(pre[r]^pre[l-1]); }\nconsole.log(out.join('\\n'));",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], q=d[1], a=d.slice(2,2+n);\nlet idx=2+n; const out=[];\nfor(let t=0;t<q;t++){\n  const l=d[idx++], r=d[idx++];\n  let x=0; for(let i=l-1;i<r;i++) x^=a[i];\n  out.push(x);\n}\nconsole.log(out.join('\\n'));"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], q=d[1], a=d.slice(2,2+n);\nlet idx=2+n; const out=[];\nfor(let t=0;t<q;t++){\n  const l=d[idx++], r=d[idx++];\n  let x=0; for(let i=l-1;i<r;i++) x^=a[i];\n  out.push(x);\n}\nconsole.log(out.join('\\n'));",
+    "statement_en": "## Problem\n\nYou are given an array of non-negative integers and a number of queries. Each query gives a range [l, r], with positions counted from 1.\n\nFor each query, find the XOR of every element in the range from l to r, both ends included.\n\nFor example, for the array [1, 2, 3, 4, 5] the query (2, 4) gives 2 XOR 3 XOR 4 = 5.",
+    "input_format_en": "The first line contains n and q, the second line contains n integers, followed by q lines each with l and r.",
+    "output_format_en": "Print the result of each query on its own line.",
+    "constraints_en": [
+      "1 ≤ n, q ≤ 200000",
+      "1 ≤ l ≤ r ≤ n",
+      "0 ≤ ai < 2^31",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "nth-fibonacci-mod",
     "code": "L",
     "title": "عدد فيبوناتشي رقم n",
-    "title_en": "Nth Fibonacci Mod",
+    "title_en": "The n-th Fibonacci Number",
     "topic": "Math",
     "difficulty": "Hard",
     "statement_ar": "## المسألة\n\nمتسلسلة فيبوناتشي بتبدأ بـ F(0) = 0 و F(1) = 1، وكل حد بعدهم مجموع الحدين اللي قبله.\n\nالمطلوب F(n) بعد أخذ الباقي على 1,000,000,007، والعدد n ممكن يكون ضخم جدًا فالحل بالتكرار العادي مش هينفع.\n\nمثال: F(10) = 55، و F(0) = 0.",
@@ -764,11 +895,15 @@
     "samples": [
       {
         "input": "10\n",
-        "output": "55\n"
+        "output": "55\n",
+        "explanation_ar": "الحد العاشر من فيبوناتشي 55، وهو أصغر من المودولاس فمفيش تغيير.",
+        "explanation_en": "The tenth Fibonacci number is 55, which is below the modulus so nothing changes."
       },
       {
         "input": "0\n",
-        "output": "0\n"
+        "output": "0\n",
+        "explanation_ar": "F(0) = 0 بالتعريف.",
+        "explanation_en": "F(0) = 0 by definition."
       }
     ],
     "tests": [
@@ -811,6 +946,13 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst MOD=1000000007n;\nlet n=BigInt(fs.readFileSync(0,'utf8').trim());\nfunction fib(k){\n  if(k===0n) return [0n,1n];\n  const [a,b]=fib(k/2n);\n  const c=(a*((2n*b-a+MOD*2n)%MOD))%MOD;\n  const d=(a*a+b*b)%MOD;\n  if(k%2n===0n) return [c,d];\n  return [d,(c+d)%MOD];\n}\nconsole.log(fib(n)[0].toString());",
-    "brute": "const fs=require('fs');\nconst MOD=1000000007n;\nconst n=BigInt(fs.readFileSync(0,'utf8').trim());\nfunction mul(A,B){\n  return [\n    (A[0]*B[0]+A[1]*B[2])%MOD,\n    (A[0]*B[1]+A[1]*B[3])%MOD,\n    (A[2]*B[0]+A[3]*B[2])%MOD,\n    (A[2]*B[1]+A[3]*B[3])%MOD\n  ];\n}\nlet result=[1n,0n,0n,1n];\nlet base=[1n,1n,1n,0n];\nlet e=n;\nwhile(e>0n){\n  if(e%2n===1n) result=mul(result,base);\n  base=mul(base,base);\n  e/=2n;\n}\nconsole.log((result[1]%MOD).toString());"
+    "brute": "const fs=require('fs');\nconst MOD=1000000007n;\nconst n=BigInt(fs.readFileSync(0,'utf8').trim());\nfunction mul(A,B){\n  return [\n    (A[0]*B[0]+A[1]*B[2])%MOD,\n    (A[0]*B[1]+A[1]*B[3])%MOD,\n    (A[2]*B[0]+A[3]*B[2])%MOD,\n    (A[2]*B[1]+A[3]*B[3])%MOD\n  ];\n}\nlet result=[1n,0n,0n,1n];\nlet base=[1n,1n,1n,0n];\nlet e=n;\nwhile(e>0n){\n  if(e%2n===1n) result=mul(result,base);\n  base=mul(base,base);\n  e/=2n;\n}\nconsole.log((result[1]%MOD).toString());",
+    "statement_en": "## Problem\n\nThe Fibonacci sequence starts with F(0) = 0 and F(1) = 1, and every term after them is the sum of the two before it.\n\nFind F(n) modulo 1,000,000,007. The number n can be enormous, so plain iteration will not do.\n\nFor example, F(10) = 55, and F(0) = 0.",
+    "input_format_en": "One line with the integer n.",
+    "output_format_en": "Print F(n) modulo 1,000,000,007.",
+    "constraints_en": [
+      "0 ≤ n ≤ 10^18",
+      "Time limit: 1 second"
+    ]
   }
 ]

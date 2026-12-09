@@ -16,7 +16,7 @@ import { badRequest, tooMany, unauthorized } from '../lib/errors.js';
 import { clientIp } from '../lib/sanitize.js';
 import { log, securityEvent } from '../lib/logger.js';
 import { loginEmailThrottle, loginIpLimiter, loginThrottle, refreshLimiter, registerLimiter } from '../lib/rateLimit.js';
-import { buildCreateUserPayload, registerResponseBody } from '../lib/registration.js';
+import { buildCreateUserPayload, buildSignupConfirmRequest, registerResponseBody } from '../lib/registration.js';
 import { validateDeleteRequest, teamBlockMessage } from '../lib/accountDeletion.js';
 import { requireAuth } from '../lib/auth.js';
 import { config } from '../config.js';
@@ -63,6 +63,18 @@ authRouter.post('/register', registerLimiter, async (req, res, next) => {
 
     await audit('auth.registered', { userId: data.user.id, ip, meta: { role: 'student' } });
     log.info('auth.registered', { user_id: data.user.id });
+    // الحساب اتعمل من الـ admin API، والـ API ده مش بيبعت رسالة تأكيد لوحده —
+    // فبنطلبها هنا صريح، وإلا الحساب بيفضل مقفول ومفيش حاجة بتوصل للطالب.
+    const { error: confirmError } = await supabaseAuth.auth.resend(
+      buildSignupConfirmRequest(body.email, config.PUBLIC_SITE_URL),
+    );
+    if (confirmError) {
+      // السبب في اللوج بس؛ الرد للعميل واحد في كل الحالات.
+      log.warn('auth.confirm_email_failed', {
+        email_domain: emailDomain,
+        reason: String(confirmError.message ?? confirmError),
+      });
+    }
     // مفيش session هنا: الحساب مقفول لحد ما الإيميل يتأكد.
     return res.status(202).json(registerResponseBody());
   } catch (err) {

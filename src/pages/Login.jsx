@@ -60,7 +60,10 @@ export default function Login() {
   const [university, setUniversity] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(null);
-  const [notice, setNotice] = useState(null);
+  // لينك التأكيد في الإيميل بيرجع هنا بـ `?confirmed=1`، فنقول للطالب إن حسابه اتفتح.
+  const [notice, setNotice] = useState(() =>
+    searchParams.get('confirmed') === '1' ? 'الإيميل اتأكد. تقدر تدخل دلوقتي.' : null,
+  );
 
   const goToApp = (user) => {
     navigate(landingPathFor(user?.role));

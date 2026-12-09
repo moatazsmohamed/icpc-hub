@@ -36,3 +36,24 @@ export function buildCreateUserPayload(body) {
 export function registerResponseBody() {
   return { message: REGISTER_ACCEPTED_MESSAGE };
 }
+
+/**
+ * طلب رسالة تأكيد الإيميل بعد التسجيل.
+ *
+ * Supabase مش بيبعت رسالة تأكيد لوحده لما الحساب بيتعمل من الـ admin API،
+ * فلازم نطلبها صريح بعد كده. الوجهة بعد التأكيد هي صفحة الدخول مع علامة
+ * `confirmed=1` اللي بتطلع للطالب رسالة إن حسابه اتفتح.
+ */
+export const SIGNUP_CONFIRMED_PATH = '/login?confirmed=1';
+
+/**
+ * @param {string} email
+ * @param {string} siteUrl — أصل الموقع بدون سلاش في الآخر
+ */
+export function buildSignupConfirmRequest(email, siteUrl) {
+  return {
+    type: 'signup',
+    email,
+    options: { emailRedirectTo: `${siteUrl}${SIGNUP_CONFIRMED_PATH}` },
+  };
+}

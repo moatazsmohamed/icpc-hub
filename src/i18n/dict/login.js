@@ -19,6 +19,7 @@ export default {
   'الحساب مجاني بالكامل، ومحتاج بس بريدك الجامعي.': 'The account is completely free and only needs your university email.',
   'لحظة…': 'One moment…',
   'تسجيل الدخول': 'Sign in',
+  'الإيميل اتأكد. تقدر تدخل دلوقتي.': 'Your email is confirmed. You can sign in now.',
   'إنشاء الحساب': 'Create account',
   'إنشاء حساب': 'Create account',
   'تسجيل الدخول وإنشاء الحساب بيتبعتوا للـ API الحقيقي على {host}. مفيش أي مفتاح أو سر مخزّن في كود الواجهة، والتوكن بيتخزن في الجلسة بس. وضع الديمو بيشغّل نفس الصفحات ببيانات تجريبية لما الـ API مش متاح.':

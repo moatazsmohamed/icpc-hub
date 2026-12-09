@@ -11,6 +11,7 @@ import {
   contestRowsFromApi,
   contestSelectionPreview,
   fromDateTimeLocal,
+  linkedProblemIds,
   problemPatchBody,
   problemRowsFromApi,
   sortProblemsForAdmin,
@@ -173,4 +174,21 @@ test('صفوف المسابقات: المسائل مرتبة بالـ ordinal', 
   assert.deepEqual(contest.problems.map((p) => p.code), ['A', 'B']);
   assert.equal(contest.isPublic, false);
   assert.equal(contestRowsFromApi({}).length, 0);
+});
+
+test('linkedProblemIds بتحمع ids المسائل المربوطة بأي مسابقة', () => {
+  const contests = [
+    { id: 'c1', problems: [{ problem_id: 'p1' }, { problem_id: 'p2' }] },
+    { id: 'c2', problems: [{ problem_id: 'p2' }, { problem_id: 'p3' }] },
+  ];
+  const ids = linkedProblemIds(contests);
+  assert.equal(ids.size, 3);
+  assert.ok(ids.has('p1') && ids.has('p2') && ids.has('p3'));
+  assert.equal(ids.has('p4'), false);
+});
+
+test('linkedProblemIds بتتعامل مع قايمة فاضية أو مسابقة من غير مسائل', () => {
+  assert.equal(linkedProblemIds([]).size, 0);
+  assert.equal(linkedProblemIds(null).size, 0);
+  assert.equal(linkedProblemIds([{ id: 'c1' }, { id: 'c2', problems: [{}] }]).size, 0);
 });

@@ -129,3 +129,19 @@ export function contestFormError(form) {
   if (Date.parse(end) <= Date.parse(start)) return 'وقت النهاية لازم يكون بعد البداية';
   return null;
 }
+
+/**
+ * ids المسائل المربوطة بأي مسابقة.
+ *
+ * القفل قبل بداية المسابقة بيشتغل من لحظة الربط، مش من لحظة النشر، فلوحة
+ * الأدمن بتحذّر الأدمن لو بينشر مسألة مش مربوطة بأي مسابقة.
+ */
+export function linkedProblemIds(contests) {
+  const ids = new Set();
+  for (const contest of contests ?? []) {
+    for (const link of contest?.problems ?? []) {
+      if (link?.problem_id) ids.add(link.problem_id);
+    }
+  }
+  return ids;
+}

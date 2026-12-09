@@ -17,6 +17,7 @@ import {
   contestFormError,
   contestRowsFromApi,
   contestSelectionPreview,
+  linkedProblemIds,
   problemPatchBody,
   problemRowsFromApi,
   sortProblemsForAdmin,
@@ -104,6 +105,9 @@ export default function AdminDashboard() {
   }, [problems.items, query, status]);
 
   const totals = problems.totals ?? {};
+  // المسائل اللي مربوطة بمسابقة. القفل بيبدأ من لحظة الربط، فلازم نحذّر لو
+  // الأدمن بينشر مسألة لسه مش مربوطة بأي مسابقة.
+  const linkedIds = useMemo(() => linkedProblemIds(contests), [contests]);
 
   const startEdit = async (row) => {
     setInspect(null);
@@ -150,7 +154,11 @@ export default function AdminDashboard() {
   const togglePublish = (row) =>
     run(
       () => adminUpdateProblem(row.id, { is_published: !row.published }),
-      row.published ? t('المسألة بقت مسودة') : t('المسألة اتنشرت'),
+      row.published
+        ? t('المسألة بقت مسودة')
+        : linkedIds.has(row.id)
+          ? t('المسألة اتنشرت')
+          : t('المسألة اتنشرت — بس لو هتحطها في مسابقة لسه مابدأتش، اربطها بالمسابقة الأول.'),
     );
 
   const openContestCreate = () =>
@@ -426,6 +434,13 @@ export default function AdminDashboard() {
                   />
                   <span>{t('منشورة (ظاهرة للطلاب)')}</span>
                 </label>
+                {editing.form.is_published && !linkedIds.has(editing.id) && (
+                  <p className="cm-note admin-form__wide" role="status">
+                    {t(
+                      'المسألة دي مش مربوطة بأي مسابقة. لو هتستخدمها في مسابقة لسه مابدأتش، اربطها بالمسابقة الأول — القفل بيبدأ من لحظة الربط.',
+                    )}
+                  </p>
+                )}
               </div>
               <div className="admin-panel__foot">
                 <button type="button" className="btn btn--primary" onClick={saveEdit} disabled={busy}>

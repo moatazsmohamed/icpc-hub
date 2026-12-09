@@ -17,6 +17,7 @@ const Start = lazy(() => import('./pages/Start'));
 const PublicProfile = lazy(() => import('./pages/PublicProfile'));
 const Community = lazy(() => import('./pages/Community'));
 const Submissions = lazy(() => import('./pages/Submissions'));
+const SubmissionReview = lazy(() => import('./pages/SubmissionReview'));
 const AdminDashboard = lazy(() => import('./pages/AdminDashboard'));
 const ForgotPassword = lazy(() => import('./pages/ForgotPassword'));
 const ResetPassword = lazy(() => import('./pages/ResetPassword'));
@@ -84,6 +85,7 @@ export default function App() {
       <Route path="/privacy" element={<Privacy />} />
       <Route path="/community" element={<Community />} />
       <Route path="/submissions" element={<Submissions />} />
+      <Route path="/submissions/:id" element={<SubmissionReview />} />
       <Route
         path="/admin"
         element={

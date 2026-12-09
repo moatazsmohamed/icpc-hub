@@ -6,7 +6,7 @@
     "title_en": "Pairs With Given Difference",
     "topic": "Binary Search",
     "difficulty": "Medium",
-    "statement_ar": "## المسألة\n\nعندك مصفوفة أعداد صحيحة وعدد d غير سالب. عايز عدد الأزواج (i, j) بحيث i < j و |a[i] − a[j]| = d بالظبط.\n\nالفرق المطلق معناه الفرق من غير إشارة، فزوج (3, 1) فرقه 2 زي (1, 3).\n\nمثال: المصفوفة [1, 5, 3, 4, 2] و d = 2 → الأزواج هي (1,3) و (3,5) و (2,4) فالعدد 3.",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة أعداد صحيحة وعدد d غير سالب. عايز عدد الأزواج (i, j) بحيث i < j و |a[i] − a[j]| = d بالظبط.\n\nالفرق المطلق معناه الفرق من غير إشارة، فالقيمتين 3 و 1 فرقهم 2 زي 1 و 3.\n\nمثال: المصفوفة [1, 5, 3, 4, 2] و d = 2 → الأزواج هنا مواضع العناصر (مش قيمها) وعددها 3: (1,3) و (2,3) و (4,5).",
     "input_format": "السطر الأول فيه n و d، والسطر التاني فيه n عدد صحيح.",
     "output_format": "اطبع عدد الأزواج.",
     "constraints": [
@@ -74,7 +74,7 @@
     ],
     "solution": "const d0=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number); const n=d0[0], diff=d0[1]; const a=d0.slice(2,2+n).sort((x,y)=>x-y); const freq=new Map(); for(const v of a) freq.set(v,(freq.get(v)??0)+1); let total=0; if(diff===0){ for(const c of freq.values()) total += c*(c-1)/2; } else { for(const v of a){ const c=freq.get(v+diff); if(c) total += c; } } console.log(total);",
     "brute": "const d0=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number); const n=d0[0], diff=d0[1]; const a=d0.slice(2,2+n); let total=0; for(let i=0;i<n;i++) for(let j=i+1;j<n;j++) if(Math.abs(a[i]-a[j])===diff) total++; console.log(total);",
-    "statement_en": "## Problem\n\nYou are given an array of integers and a non-negative number d. Count the pairs (i, j) with i < j and |a[i] − a[j]| = d exactly.\n\nThe absolute difference ignores the sign, so the pair (3, 1) has difference 2 just like (1, 3).\n\nFor example, for [1, 5, 3, 4, 2] and d = 2 the pairs are (1,3), (3,5) and (2,4), so the answer is 3.",
+    "statement_en": "## Problem\n\nYou are given an array of integers and a non-negative number d. Count the pairs (i, j) with i < j and |a[i] − a[j]| = d exactly.\n\nThe absolute difference ignores the sign, so the values 3 and 1 differ by 2 just like 1 and 3.\n\nFor example, for [1, 5, 3, 4, 2] and d = 2 the pairs of positions (1-based indices, not values) are (1,3), (2,3) and (4,5), so the answer is 3.",
     "input_format_en": "The first line contains n and d. The second line contains n integers.",
     "output_format_en": "Print the number of pairs.",
     "constraints_en": [
@@ -91,7 +91,7 @@
     "title_en": "Activity Selection",
     "topic": "Greedy",
     "difficulty": "Easy",
-    "statement_ar": "## المسألة\n\nعندك قايمة تدريبات، كل تدريب ليه وقت بداية ووقت نهاية. عايز تحضر أكبر عدد تدريبات ممكن من غير تعارض: التدريبين بيتعارضوا لو واحد بيبدأ قبل ما التاني يخلص.\n\nالتدريب اللي بيخلص في نفس اللحظة اللي التاني بيبدأ فيها مش تعارض.\n\nاطبع أكبر عدد تدريبات تقدر تحضرها.\n\nمثال: (1,2) و (2,3) و (3,4) كلهم ممكن تحضرهم، فالعدد 3.",
+    "statement_ar": "## المسألة\n\nعندك قايمة تدريبات، كل تدريب ليه وقت بداية ووقت نهاية. عايز تحضر أكبر عدد تدريبات ممكن من غير تعارض: التدريبين بيتعارضوا لو الفترتين بيتقاطعوا، يعني بداية المتأخر فيهم بتيجي قبل نهاية الأول.\n\nالتدريب اللي بيخلص في نفس اللحظة اللي التاني بيبدأ فيها مش تعارض.\n\nاطبع أكبر عدد تدريبات تقدر تحضرها.\n\nمثال: (1,2) و (2,3) و (3,4) كلهم ممكن تحضرهم، فالعدد 3.",
     "input_format": "السطر الأول فيه n، وبعده n سطر كل واحد فيه وقت البداية ووقت النهاية.",
     "output_format": "اطبع أكبر عدد تدريبات.",
     "constraints": [
@@ -158,7 +158,7 @@
     ],
     "solution": "const d=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number); const n=d[0]; const iv=[]; for(let i=0;i<n;i++) iv.push([d[1+2*i], d[2+2*i]]); iv.sort((x,y)=>x[1]-y[1]||x[0]-y[0]); let count=0, lastEnd=-Infinity; for(const [s,e] of iv){ if(s>=lastEnd){ count++; lastEnd=e; } } console.log(count);",
     "brute": "const d=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number); const n=d[0]; const iv=[];\nfor(let i=0;i<n;i++) iv.push([d[1+2*i], d[2+2*i]]);\niv.sort((x,y)=>x[1]-y[1]||x[0]-y[0]);\n// DP مستقل عن الجشع: dp[i] = أفضل عدد باستخدام أول i تدريب\nconst dp=new Array(n+1).fill(0);\nfor(let i=1;i<=n;i++){\n  let best=dp[i-1];\n  for(let j=0;j<=n;j++){\n    if(j===0 || iv[j-1][1]<=iv[i-1][0]){ if(dp[j]+1>best) best=dp[j]+1; }\n  }\n  dp[i]=best;\n}\nconsole.log(dp[n]);",
-    "statement_en": "## Problem\n\nYou are given a list of sessions, each with a start time and an end time. Attend as many sessions as possible without a conflict: two sessions conflict when one starts before the other ends.\n\nA session that ends at the exact moment another starts is not a conflict.\n\nPrint the largest number of sessions you can attend.\n\nFor example, (1,2), (2,3) and (3,4) can all be attended, so the answer is 3.",
+    "statement_en": "## Problem\n\nYou are given a list of sessions, each with a start time and an end time. Attend as many sessions as possible without a conflict: two sessions conflict when their intervals overlap, that is when the later start comes before the earlier end.\n\nA session that ends at the exact moment another starts is not a conflict.\n\nPrint the largest number of sessions you can attend.\n\nFor example, (1,2), (2,3) and (3,4) can all be attended, so the answer is 3.",
     "input_format_en": "The first line contains n, followed by n lines each with the start and the end of one session.",
     "output_format_en": "Print the largest number of sessions.",
     "constraints_en": [

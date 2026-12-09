@@ -1,0 +1,136 @@
+/**
+ * بنك المسائل بلغتين — حراسة الترجمة.
+ *
+ * الترجمة بتتحرك دفعة ورا دفعة، فالحاجتين اللي لازم يفضلوا صح:
+ *   1) مفيش مسألة مترجمة *نص-نص*: يا كل حقول الإنجليزي موجودة يا مفيش ولا واحد.
+ *   2) التغطية مابتقلّش: الرقم المسجّل في bilingual-coverage.json سلّم بيطلع
+ *      بس، وأي دفعة جديدة لازم تحدّثه — فالترجمة ماترجعش لورا بالسهو.
+ *
+ * مصدر الحقيقة هو ملفات الدفعات (tools/bank/batches/*.json) اللي خط الإنتاج
+ * بيقرا منها، مش الداتابيز — عشان الاختبار يشتغل من غير اتصال بأي مشروع.
+ */
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+
+import {
+  bilingualCoverage,
+  bilingualIssues,
+  hasAnyEnglish,
+  isBilingual,
+} from '../../tools/bank/bilingual.mjs';
+
+const HERE = path.dirname(new URL(import.meta.url).pathname);
+const ROOT = path.resolve(HERE, '../..');
+const BATCH_DIR = path.join(ROOT, 'tools/bank/batches');
+const FLOOR_FILE = path.join(ROOT, 'tools/bank/bilingual-coverage.json');
+const ARABIC = /[\u0600-\u06FF]/;
+
+function loadBatches() {
+  return fs
+    .readdirSync(BATCH_DIR)
+    .filter((name) => name.endsWith('.json'))
+    .sort()
+    .map((name) => ({
+      file: name,
+      problems: JSON.parse(fs.readFileSync(path.join(BATCH_DIR, name), 'utf8')),
+    }));
+}
+
+const batches = loadBatches();
+
+/**
+ * مسألة واحدة لكل slug. فيه ملفات دفعات بصيغة `batch-Nb.json` بتعيد مسائل
+ * ظهرت قبل كده، وخط الإنتاج بيدخل بـ `on conflict (slug) do nothing` —
+ * يعني اللي بيفوز هو أول ظهور، وده اللي بنحسب عليه التغطية.
+ */
+function uniqueProblems() {
+  const bySlug = new Map();
+  for (const { file, problems } of batches) {
+    for (const problem of problems) {
+      if (!bySlug.has(problem.slug)) bySlug.set(problem.slug, { file, problem });
+    }
+  }
+  return [...bySlug.values()];
+}
+
+const everyProblem = uniqueProblems();
+
+test('البنك فيه مسائل، ومفيش slug متكرر جوه الدفعة الواحدة', () => {
+  assert.ok(everyProblem.length > 0, 'مفيش دفعات في tools/bank/batches');
+  for (const { file, problems } of batches) {
+    const slugs = problems.map((p) => p.slug);
+    assert.equal(new Set(slugs).size, slugs.length, `slug متكرر جوه ${file}`);
+  }
+});
+
+test('كل مسألة إما بلغتين كاملة أو عربي بس — مفيش نص-نص', () => {
+  const broken = everyProblem
+    .filter(({ problem }) => hasAnyEnglish(problem))
+    .map(({ file, problem }) => ({ file, slug: problem.slug, issues: bilingualIssues(problem) }))
+    .filter((row) => row.issues.length);
+
+  assert.deepEqual(
+    broken.map((row) => `${row.file}:${row.slug} → ${row.issues.join('، ')}`),
+    [],
+    'مسائل ترجمتها ناقصة',
+  );
+});
+
+test('الحقول الإنجليزية مفيهاش نص عربي متنسخ', () => {
+  const leaked = everyProblem
+    .filter(({ problem }) => hasAnyEnglish(problem))
+    .flatMap(({ file, problem }) => {
+      const rows = [];
+      for (const field of ['statement_en', 'input_format_en', 'output_format_en']) {
+        if (ARABIC.test(String(problem[field] ?? ''))) rows.push(`${file}:${problem.slug}.${field}`);
+      }
+      for (const [i, line] of (problem.constraints_en ?? []).entries()) {
+        if (ARABIC.test(String(line))) rows.push(`${file}:${problem.slug}.constraints_en[${i}]`);
+      }
+      return rows;
+    });
+
+  assert.deepEqual(leaked, []);
+});
+
+test('شرح المثال: العربي والإنجليزي مع بعض أو مفيش خالص', () => {
+  const half = everyProblem.flatMap(({ file, problem }) =>
+    (problem.samples ?? [])
+      .map((sample, index) => ({ sample, index }))
+      .filter(({ sample }) => Boolean(sample.explanation_ar) !== Boolean(sample.explanation_en))
+      .map(({ index }) => `${file}:${problem.slug} شرح المثال ${index + 1}`),
+  );
+
+  assert.deepEqual(half, []);
+});
+
+test('كل مسألة عندها عنوان إنجليزي', () => {
+  const missing = everyProblem
+    .filter(({ problem }) => !String(problem.title_en ?? '').trim())
+    .map(({ file, problem }) => `${file}:${problem.slug}`);
+
+  assert.deepEqual(missing, []);
+});
+
+test('تغطية الترجمة مابتقلّش — الرقم المسجّل لازم يساوي الحقيقي', () => {
+  const floor = JSON.parse(fs.readFileSync(FLOOR_FILE, 'utf8'));
+  const coverage = bilingualCoverage(everyProblem.map(({ problem }) => problem));
+
+  assert.equal(coverage.partial, 0, 'فيه مسائل مترجمة نص-نص');
+  assert.equal(coverage.total, floor.total, 'عدد مسائل البنك اتغير — حدّث tools/bank/bilingual-coverage.json');
+  assert.ok(
+    coverage.translated >= floor.translated,
+    `التغطية نزلت: ${coverage.translated} < ${floor.translated}`,
+  );
+  assert.equal(
+    coverage.translated,
+    floor.translated,
+    'فيه ترجمة جديدة — ارفع الرقم في tools/bank/bilingual-coverage.json (سلّم بيطلع بس)',
+  );
+  assert.equal(
+    everyProblem.filter(({ problem }) => isBilingual(problem)).length,
+    coverage.translated,
+  );
+});

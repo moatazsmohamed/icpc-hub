@@ -80,9 +80,9 @@ function paragraphsOf(text) {
     .filter(Boolean);
 }
 
-function sectionsOf(markdown) {
+function sectionsOf(markdown, defaultSection = 'المسألة') {
   const sections = {};
-  let current = 'المسألة';
+  let current = defaultSection;
   sections[current] = '';
   for (const line of String(markdown ?? '').split('\n')) {
     const heading = /^#{2,3}\s+(.+?)\s*$/.exec(line);
@@ -96,9 +96,9 @@ function sectionsOf(markdown) {
   return sections;
 }
 
-function sampleNotes(markdown) {
+function sampleNotes(markdown, marker = 'شرح') {
   const notes = [];
-  const re = /\*\*شرح:\*\*\s*(.+)/g;
+  const re = new RegExp(`\\*\\*${marker}:\\*\\*\\s*(.+)`, 'g');
   let match;
   while ((match = re.exec(String(markdown ?? '')))) notes.push(match[1].trim());
   return notes;
@@ -185,21 +185,35 @@ export function streakFrom(subs) {
 
 /* ============ صفحة حل المسألة ============ */
 
-export function problemFromApiDetail(p) {
-  const sections = sectionsOf(p.statement_ar);
-  const intro = paragraphsOf(sections['المسألة'] ?? p.statement_ar);
-  const notes = sampleNotes(sections['أمثلة'] ?? '');
+/**
+ * بيان المسألة بلغة الواجهة.
+ *
+ * الترجمة الإنجليزية بتيجي من نفس صف المسألة (statement_en…). لو المستخدم
+ * على الإنجليزي والترجمة لسه ماجتش، بنعرض العربي مع `bilingual.en = false`
+ * عشان الصفحة تقول له إن النسخة الإنجليزية جاية، بدل بيان فاضي.
+ */
+export function problemFromApiDetail(p, lang = 'ar') {
+  const hasEn = Boolean(String(p.statement_en ?? '').trim());
+  const en = lang === 'en' && hasEn;
+  const markdown = en ? p.statement_en : p.statement_ar;
+  const heading = (ar, english) => (en ? english : ar);
+  const sections = sectionsOf(markdown, heading('المسألة', 'Problem'));
+  const intro = paragraphsOf(sections[heading('المسألة', 'Problem')] ?? markdown);
+  const notes = sampleNotes(sections[heading('أمثلة', 'Examples')] ?? '', heading('شرح', 'Explanation'));
   const samples = (p.samples ?? []).map((s, i) => ({
     input: s.input,
     output: s.output,
-    note: notes[i] ?? '',
+    note: (en ? s.explanation_en : s.explanation_ar) || notes[i] || '',
   }));
+  const constraints = en ? p.constraints_en : p.constraints;
 
   return {
     id: p.id,
     slug: p.slug,
     code: p.code || '•',
-    title: p.title,
+    title: en && p.title_en ? p.title_en : p.title,
+    lang: en ? 'en' : 'ar',
+    bilingual: { ar: true, en: hasEn },
     source: p.source || 'تدريب داخلي',
     points: p.points,
     difficulty: p.difficulty,
@@ -211,9 +225,14 @@ export function problemFromApiDetail(p) {
     statement: {
       intro,
       ask: null,
-      input: p.input_format || plain(sections['المدخلات'] ?? ''),
-      output: p.output_format || plain(sections['المخرجات'] ?? ''),
-      constraints: p.constraints?.length ? p.constraints : paragraphsOf(sections['القيود'] ?? ''),
+      input:
+        (en ? p.input_format_en : p.input_format) || plain(sections[heading('المدخلات', 'Input')] ?? ''),
+      output:
+        (en ? p.output_format_en : p.output_format) ||
+        plain(sections[heading('المخرجات', 'Output')] ?? ''),
+      constraints: constraints?.length
+        ? constraints
+        : paragraphsOf(sections[heading('القيود', 'Constraints')] ?? ''),
       samples,
     },
     // الـ API بيرجّع التلميحات المفتوحة بس (نصها)، مع العدد الكلي والخصم الحالي.

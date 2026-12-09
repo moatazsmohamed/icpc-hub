@@ -18,11 +18,15 @@
     "samples": [
       {
         "input": "5079\n",
-        "output": "21\n"
+        "output": "21\n",
+        "explanation_ar": "كل رقم بيتجمع مرة واحدة: 5 + 0 + 7 + 9 = 21.",
+        "explanation_en": "Each digit is added once: 5 + 0 + 7 + 9 = 21."
       },
       {
         "input": "0\n",
-        "output": "0\n"
+        "output": "0\n",
+        "explanation_ar": "الصفر رقمه الوحيد 0، فالمجموع 0.",
+        "explanation_en": "Zero has a single digit, 0, so the sum is 0."
       }
     ],
     "tests": [
@@ -71,7 +75,15 @@
       }
     ],
     "solution": "let s = require('fs').readFileSync(0,'utf8').trim(); let n = Number(s); let sum = 0; while (n > 0) { sum += n % 10; n = Math.floor(n / 10); } console.log(sum);",
-    "brute": "let n = Number(require('fs').readFileSync(0,'utf8').trim()); const d = String(n).split(''); let sum = 0; for (const c of d) sum += Number(c); console.log(sum);"
+    "brute": "let n = Number(require('fs').readFileSync(0,'utf8').trim()); const d = String(n).split(''); let sum = 0; for (const c of d) sum += Number(c); console.log(sum);",
+    "statement_en": "## Problem\n\nMoataz adds up the digits of numbers before going to sleep, and he wants a quick way to stop counting by hand.\n\nYou are given a non-negative integer n. Find the sum of its digits in base 10. For n = 0 the sum is 0.\n\nFor example, for n = 5079 the digit sum is 5 + 0 + 7 + 9 = 21.",
+    "input_format_en": "A single line with one integer n.",
+    "output_format_en": "Print a single integer: the sum of the digits of n.",
+    "constraints_en": [
+      "0 ≤ n ≤ 1,000,000,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ]
   },
   {
     "slug": "reverse-word-order",
@@ -93,11 +105,15 @@
     "samples": [
       {
         "input": "icpc hub training\n",
-        "output": "training hub icpc\n"
+        "output": "training hub icpc\n",
+        "explanation_ar": "الكلمات التلاتة بتتطبع من الآخر للأول: training ثم hub ثم icpc.",
+        "explanation_en": "The three words are printed from last to first: training, then hub, then icpc."
       },
       {
         "input": "one\n",
-        "output": "one\n"
+        "output": "one\n",
+        "explanation_ar": "كلمة واحدة ترتيبها المعكوس هو نفسها، فالجملة ماتتغيرش.",
+        "explanation_en": "A single word is its own reverse order, so the sentence stays the same."
       }
     ],
     "tests": [
@@ -143,7 +159,16 @@
       }
     ],
     "solution": "const s = require('fs').readFileSync(0,'utf8').trim(); console.log(s.split(' ').reverse().join(' '));",
-    "brute": "const s = require('fs').readFileSync(0,'utf8').trim(); const w = s.split(' '); let out = ''; for (let i = w.length - 1; i >= 0; i--) { out += w[i]; if (i > 0) out += ' '; } console.log(out);"
+    "brute": "const s = require('fs').readFileSync(0,'utf8').trim(); const w = s.split(' '); let out = ''; for (let i = w.length - 1; i >= 0; i--) { out += w[i]; if (i > 0) out += ' '; } console.log(out);",
+    "statement_en": "## Problem\n\nIn a language class the professor asked the students to reverse the order of the words in a sentence without reversing the letters inside each word.\n\nYou are given a sentence whose words are separated by a single space. Print the same words in reverse order: the first word becomes the last and the last becomes the first, while the letters of each word stay where they are.\n\nFor example, \"icpc hub training\" becomes \"training hub icpc\".",
+    "input_format_en": "A single line with a sentence of lowercase Latin words separated by single spaces.",
+    "output_format_en": "Print the sentence with its words in reverse order.",
+    "constraints_en": [
+      "1 ≤ number of words ≤ 1000",
+      "1 ≤ length of each word ≤ 20",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ]
   },
   {
     "slug": "max-subarray-sum",
@@ -165,11 +190,15 @@
     "samples": [
       {
         "input": "9\n-2 1 -3 4 -1 2 1 -5 4\n",
-        "output": "6\n"
+        "output": "6\n",
+        "explanation_ar": "المقطع 4 + (−1) + 2 + 1 = 6 هو أكبر مجموع، والوقوف قبل −5 بيمنع النزول.",
+        "explanation_en": "The segment 4 + (-1) + 2 + 1 = 6 has the largest sum; stopping before -5 keeps it from dropping."
       },
       {
         "input": "3\n-5 -2 -9\n",
-        "output": "-2\n"
+        "output": "-2\n",
+        "explanation_ar": "كل العناصر سالبة، فأحسن مقطع هو أكبر عنصر لوحده، وهو −2.",
+        "explanation_en": "Every element is negative, so the best segment is the single largest element, -2."
       }
     ],
     "tests": [
@@ -218,7 +247,16 @@
       }
     ],
     "solution": "const d = require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number); const n = d[0]; const a = d.slice(1, 1 + n); let cur = a[0], best = a[0]; for (let i = 1; i < n; i++) { cur = Math.max(a[i], cur + a[i]); if (cur > best) best = cur; } console.log(best);",
-    "brute": "const d = require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number); const n = d[0]; const a = d.slice(1, 1 + n); let best = -Infinity; for (let i = 0; i < n; i++) { let s = 0; for (let j = i; j < n; j++) { s += a[j]; if (s > best) best = s; } } console.log(best);"
+    "brute": "const d = require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number); const n = d[0]; const a = d.slice(1, 1 + n); let best = -Infinity; for (let i = 0; i < n; i++) { let s = 0; for (let j = i; j < n; j++) { s += a[j]; if (s > best) best = s; } } console.log(best);",
+    "statement_en": "## Problem\n\nYou are given an array of integers. Pick a non-empty contiguous segment of it whose elements have the largest possible sum.\n\nA contiguous segment means consecutive elements with nothing skipped in between. Print the largest sum you can get.\n\nFor example, for the array [-2, 1, -3, 4, -1, 2, 1, -5, 4] the best segment is [4, -1, 2, 1], with sum 6.",
+    "input_format_en": "The first line contains the number of elements n. The second line contains n integers separated by spaces.",
+    "output_format_en": "Print a single integer: the largest sum of a non-empty contiguous segment.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ ai ≤ 10^9",
+      "Time limit: 2 seconds",
+      "Memory limit: 256 MB"
+    ]
   },
   {
     "slug": "coin-change-min",
@@ -241,11 +279,15 @@
     "samples": [
       {
         "input": "11 3\n1 5 6\n",
-        "output": "2\n"
+        "output": "2\n",
+        "explanation_ar": "عملتين كفاية: 5 + 6 = 11، ومفيش عملة واحدة قيمتها 11.",
+        "explanation_en": "Two coins are enough: 5 + 6 = 11, and no single coin is worth 11."
       },
       {
         "input": "3 1\n2\n",
-        "output": "-1\n"
+        "output": "-1\n",
+        "explanation_ar": "كل العملات قيمتها 2، فالأعداد الزوجية بس اللي بتتجمع، و3 عدد فردي.",
+        "explanation_en": "Every coin is worth 2, so only even amounts can be formed, and 3 is odd."
       }
     ],
     "tests": [
@@ -294,7 +336,17 @@
       }
     ],
     "solution": "const d=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number); const m=d[0],k=d[1]; const coins=d.slice(2,2+k); const INF=1e9; const dp=new Array(m+1).fill(INF); dp[0]=0; for(let x=1;x<=m;x++){ for(const c of coins){ if(c<=x && dp[x-c]+1<dp[x]) dp[x]=dp[x-c]+1; } } console.log(dp[m]>=INF?-1:dp[m]);",
-    "brute": "const d=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number); const m=d[0],k=d[1]; const coins=d.slice(2,2+k);\nconst dist=new Array(m+1).fill(-1); dist[0]=0; const q=[0];\nfor(let h=0;h<q.length;h++){ const x=q[h]; for(const c of coins){ const y=x+c; if(y<=m && dist[y]===-1){ dist[y]=dist[x]+1; q.push(y); } } }\nconsole.log(dist[m]);"
+    "brute": "const d=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number); const m=d[0],k=d[1]; const coins=d.slice(2,2+k);\nconst dist=new Array(m+1).fill(-1); dist[0]=0; const q=[0];\nfor(let h=0;h<q.length;h++){ const x=q[h]; for(const c of coins){ const y=x+c; if(y<=m && dist[y]===-1){ dist[y]=dist[x]+1; q.push(y); } } }\nconsole.log(dist[m]);",
+    "statement_en": "## Problem\n\nAt the university kiosk the seller has coins in several denominations, with an unlimited supply of each. He wants to hand back an exact amount using as few coins as possible.\n\nYou are given the amount m, the number of denominations k, and the denominations themselves. Print the smallest number of coins whose values add up to exactly m, or -1 if the amount cannot be formed.\n\nFor example, for m = 11 and the denominations [1, 5, 6] the answer is 2 (5 + 6).",
+    "input_format_en": "The first line contains m and k. The second line contains k integers: the coin denominations.",
+    "output_format_en": "Print the smallest number of coins, or -1 if the amount is impossible.",
+    "constraints_en": [
+      "0 ≤ m ≤ 100000",
+      "1 ≤ k ≤ 100",
+      "1 ≤ coin denomination ≤ 100000",
+      "Time limit: 2 seconds",
+      "Memory limit: 256 MB"
+    ]
   },
   {
     "slug": "smallest-square-root-ceil",
@@ -315,11 +367,15 @@
     "samples": [
       {
         "input": "10\n",
-        "output": "4\n"
+        "output": "4\n",
+        "explanation_ar": "3×3 = 9 أصغر من 10 يعني 3 صغيرة، و4×4 = 16 ≥ 10 فـ4 أول قيمة صح.",
+        "explanation_en": "3×3 = 9 is smaller than 10, so 3 is too small; 4×4 = 16 ≥ 10, so 4 is the first valid value."
       },
       {
         "input": "9\n",
-        "output": "3\n"
+        "output": "3\n",
+        "explanation_ar": "9 مربع كامل، فجذرها 3 بيحقق 3×3 ≥ 9 من غير زيادة.",
+        "explanation_en": "9 is a perfect square, so its own root 3 already satisfies 3×3 ≥ 9."
       }
     ],
     "tests": [
@@ -368,7 +424,15 @@
       }
     ],
     "solution": "const s=require('fs').readFileSync(0,'utf8').trim(); const n=BigInt(s); let lo=0n, hi=n+1n; while(lo<hi){ const mid=(lo+hi)/2n; if(mid*mid>=n) hi=mid; else lo=mid+1n; } console.log(lo.toString());",
-    "brute": "const n=BigInt(require('fs').readFileSync(0,'utf8').trim()); let x=0n; while(x*x<n) x++; console.log(x.toString());"
+    "brute": "const n=BigInt(require('fs').readFileSync(0,'utf8').trim()); let x=0n; while(x*x<n) x++; console.log(x.toString());",
+    "statement_en": "## Problem\n\nYou are given an integer n. Find the smallest integer x such that x × x ≥ n. This is the ceiling of the square root of n.\n\nA one-line solution exists, but the point of this problem is to think about binary search on the answer: the range is 0 to n + 1, and the condition x*x ≥ n is monotone, so once it holds it holds for every larger x.\n\nFor example, for n = 10 the answer is 4, because 3×3 = 9 is smaller than 10 and 4×4 = 16.",
+    "input_format_en": "A single line with one integer n.",
+    "output_format_en": "Print the smallest x such that x*x ≥ n.",
+    "constraints_en": [
+      "0 ≤ n ≤ 10^12",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ]
   },
   {
     "slug": "gcd-and-lcm",
@@ -389,11 +453,15 @@
     "samples": [
       {
         "input": "12 18\n",
-        "output": "6 36\n"
+        "output": "6 36\n",
+        "explanation_ar": "أكبر عدد بيقسم 12 و18 هو 6، و12 / 6 × 18 = 36.",
+        "explanation_en": "The largest number dividing both 12 and 18 is 6, and 12 / 6 × 18 = 36."
       },
       {
         "input": "7 13\n",
-        "output": "1 91\n"
+        "output": "1 91\n",
+        "explanation_ar": "7 و13 مفيش بينهم قاسم غير 1، فالمضاعف المشترك هو حاصل ضربهم 91.",
+        "explanation_en": "7 and 13 share no divisor other than 1, so the LCM is their product, 91."
       }
     ],
     "tests": [
@@ -442,7 +510,15 @@
       }
     ],
     "solution": "const [a,b]=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number); const g=(x,y)=>y===0?x:g(y,x%y); const d=g(a,b); console.log(d, (a/d)*b);",
-    "brute": "const [a,b]=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nfunction factor(n){ const f=new Map(); let x=n; for(let d=2; d*d<=x; d++){ while(x%d===0){ f.set(d,(f.get(d)??0)+1); x/=d; } } if(x>1) f.set(x,(f.get(x)??0)+1); return f; }\nconst fa=factor(a), fb=factor(b);\nlet g=1, l=1;\nconst keys=new Set([...fa.keys(), ...fb.keys()]);\nfor(const k of keys){ const ea=fa.get(k)??0, eb=fb.get(k)??0; g *= Math.pow(k, Math.min(ea,eb)); l *= Math.pow(k, Math.max(ea,eb)); }\nconsole.log(g, l);"
+    "brute": "const [a,b]=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nfunction factor(n){ const f=new Map(); let x=n; for(let d=2; d*d<=x; d++){ while(x%d===0){ f.set(d,(f.get(d)??0)+1); x/=d; } } if(x>1) f.set(x,(f.get(x)??0)+1); return f; }\nconst fa=factor(a), fb=factor(b);\nlet g=1, l=1;\nconst keys=new Set([...fa.keys(), ...fb.keys()]);\nfor(const k of keys){ const ea=fa.get(k)??0, eb=fb.get(k)??0; g *= Math.pow(k, Math.min(ea,eb)); l *= Math.pow(k, Math.max(ea,eb)); }\nconsole.log(g, l);",
+    "statement_en": "## Problem\n\nYou are given two positive integers a and b. Print their greatest common divisor (GCD) and their least common multiple (LCM) on one line, separated by a space.\n\nUse Euclid's algorithm: gcd(a, b) = gcd(b, a mod b), and gcd(a, 0) = a. Then LCM = a / gcd × b, so the multiplication does not overflow.\n\nFor example, for a = 12 and b = 18, GCD = 6 and LCM = 36.",
+    "input_format_en": "A single line with two integers a and b.",
+    "output_format_en": "Print the GCD then the LCM, separated by a space.",
+    "constraints_en": [
+      "1 ≤ a, b ≤ 10^9",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ]
   },
   {
     "slug": "count-primes-sieve",
@@ -463,11 +539,15 @@
     "samples": [
       {
         "input": "10\n",
-        "output": "4\n"
+        "output": "4\n",
+        "explanation_ar": "2 و3 و5 و7 هم الأعداد الوحيدة لحد 10 اللي ملهاش قاسم غير 1 ونفسها.",
+        "explanation_en": "2, 3, 5 and 7 are the only numbers up to 10 with no divisor other than 1 and themselves."
       },
       {
         "input": "1\n",
-        "output": "0\n"
+        "output": "0\n",
+        "explanation_ar": "مفيش أعداد أولية أقل من 2، فالعدد 0.",
+        "explanation_en": "There is no prime below 2, so the count is 0."
       }
     ],
     "tests": [
@@ -516,7 +596,15 @@
       }
     ],
     "solution": "const n=Number(require('fs').readFileSync(0,'utf8').trim()); if(n<2){ console.log(0); } else { const comp=new Uint8Array(n+1); let c=0; for(let i=2;i<=n;i++){ if(!comp[i]){ c++; for(let j=i*i;j<=n;j+=i) comp[j]=1; } } console.log(c); }",
-    "brute": "const n=Number(require('fs').readFileSync(0,'utf8').trim()); function isP(x){ if(x<2) return false; for(let d=2;d*d<=x;d++) if(x%d===0) return false; return true; } let c=0; for(let i=2;i<=n;i++) if(isP(i)) c++; console.log(c);"
+    "brute": "const n=Number(require('fs').readFileSync(0,'utf8').trim()); function isP(x){ if(x<2) return false; for(let d=2;d*d<=x;d++) if(x%d===0) return false; return true; } let c=0; for(let i=2;i<=n;i++) if(isP(i)) c++; console.log(c);",
+    "statement_en": "## Problem\n\nYou want to know how many primes there are between 2 and n. A prime is a number divisible only by 1 and by itself.\n\nn can be as large as one million, so testing every number on its own is too slow. Use the sieve of Eratosthenes: mark the multiples of every prime as composite, then count what is left unmarked.\n\nFor example, for n = 10 the primes are 2, 3, 5 and 7, so the answer is 4.",
+    "input_format_en": "A single line with one integer n.",
+    "output_format_en": "Print the number of primes between 2 and n.",
+    "constraints_en": [
+      "0 ≤ n ≤ 1,000,000",
+      "Time limit: 2 seconds",
+      "Memory limit: 256 MB"
+    ]
   },
   {
     "slug": "merge-intervals-count",
@@ -538,11 +626,15 @@
     "samples": [
       {
         "input": "4\n1 3\n2 6\n8 10\n9 12\n",
-        "output": "2\n"
+        "output": "2\n",
+        "explanation_ar": "‏[1,3] و[2,6] بيتقاطعوا، و[8,10] و[9,12] بيتقاطعوا، ومفيش حاجة بتوصل المجموعتين.",
+        "explanation_en": "[1,3] and [2,6] overlap, and [8,10] and [9,12] overlap, while nothing joins the two groups."
       },
       {
         "input": "1\n5 5\n",
-        "output": "1\n"
+        "output": "1\n",
+        "explanation_ar": "فترة واحدة مفيش حاجة تتدمج معاها، فبتفضل زي ما هي.",
+        "explanation_en": "One interval has nothing to merge with, so it stays as it is."
       }
     ],
     "tests": [
@@ -588,7 +680,16 @@
       }
     ],
     "solution": "const t=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number); const n=t[0]; const iv=[]; for(let i=0;i<n;i++) iv.push([t[1+2*i], t[2+2*i]]); iv.sort((a,b)=>a[0]-b[0]||a[1]-b[1]); let count=0, end=-1; for(const [s,e] of iv){ if(s>end){ count++; end=e; } else if(e>end) end=e; } console.log(count);",
-    "brute": "const t=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number); const n=t[0]; let iv=[]; for(let i=0;i<n;i++) iv.push([t[1+2*i], t[2+2*i]]); let changed=true; while(changed){ changed=false; outer: for(let i=0;i<iv.length;i++){ for(let j=i+1;j<iv.length;j++){ const a=iv[i], b=iv[j]; if(a[0]<=b[1]&&b[0]<=a[1]){ iv[i]=[Math.min(a[0],b[0]), Math.max(a[1],b[1])]; iv.splice(j,1); changed=true; break outer; } } } } console.log(iv.length);"
+    "brute": "const t=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number); const n=t[0]; let iv=[]; for(let i=0;i<n;i++) iv.push([t[1+2*i], t[2+2*i]]); let changed=true; while(changed){ changed=false; outer: for(let i=0;i<iv.length;i++){ for(let j=i+1;j<iv.length;j++){ const a=iv[i], b=iv[j]; if(a[0]<=b[1]&&b[0]<=a[1]){ iv[i]=[Math.min(a[0],b[0]), Math.max(a[1],b[1])]; iv.splice(j,1); changed=true; break outer; } } } } console.log(iv.length);",
+    "statement_en": "## Problem\n\nIn the team's training schedule every session has a start time and an end time, and sessions that overlap in time can be merged into one interval.\n\nYou are given n intervals. Print the number of intervals left after merging. Two intervals overlap when the start of one is less than or equal to the end of the other, so intervals that only touch are merged as well.\n\nFor example, the intervals [1,3], [2,6], [8,10] and [9,12] merge into [1,6] and [8,12], so the answer is 2.",
+    "input_format_en": "The first line contains n, followed by n lines, each with the start and the end of one interval.",
+    "output_format_en": "Print the number of intervals after merging.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "0 ≤ start ≤ end ≤ 10^9",
+      "Time limit: 2 seconds",
+      "Memory limit: 256 MB"
+    ]
   },
   {
     "slug": "balanced-brackets",
@@ -610,11 +711,15 @@
     "samples": [
       {
         "input": "([]{})\n",
-        "output": "YES\n"
+        "output": "YES\n",
+        "explanation_ar": "كل قوس قافل بيقفل آخر قوس فاتح: {} جوه [] والاتنين جوه ().",
+        "explanation_en": "Every closing bracket matches the most recent opening one: {} closes inside [], and both close inside ()."
       },
       {
         "input": "([)]\n",
-        "output": "NO\n"
+        "output": "NO\n",
+        "explanation_ar": "القوس المدوّر لسه مفتوح لما جه ]، فالترتيب غلط.",
+        "explanation_en": "The round bracket is still open when ] arrives, so the order is wrong."
       }
     ],
     "tests": [
@@ -663,7 +768,16 @@
       }
     ],
     "solution": "const s=require('fs').readFileSync(0,'utf8').replace(/\\n/g,''); const pairs={')':'(',']':'[','}':'{'}; const st=[]; let ok=true; for(const ch of s){ if(ch==='('||ch==='['||ch==='{') st.push(ch); else { if(st.length===0||st[st.length-1]!==pairs[ch]){ ok=false; break; } st.pop(); } } if(st.length) ok=false; console.log(ok?'YES':'NO');",
-    "brute": "let s=require('fs').readFileSync(0,'utf8').replace(/\\n/g,''); let prev=null; while(prev!==s){ prev=s; s=s.replace('()','').replace('[]','').replace('{}',''); } console.log(s.length===0?'YES':'NO');"
+    "brute": "let s=require('fs').readFileSync(0,'utf8').replace(/\\n/g,''); let prev=null; while(prev!==s){ prev=s; s=s.replace('()','').replace('[]','').replace('{}',''); } console.log(s.length===0?'YES':'NO');",
+    "statement_en": "## Problem\n\nIn a code editor one unclosed bracket ruins the whole file. You are given a string made of brackets of three kinds: (), [] and {}. Decide whether every bracket is closed with the right kind and in the right order.\n\nPrint YES if the string is balanced and NO otherwise. The string may be empty, and an empty string is balanced.\n\nFor example, \"([]{})\" is balanced, while \"([)]\" is not, because the order is wrong.",
+    "input_format_en": "A single line with a string of brackets only.",
+    "output_format_en": "Print YES or NO.",
+    "constraints_en": [
+      "0 ≤ length of the string ≤ 200000",
+      "The string contains only the six bracket characters",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ]
   },
   {
     "slug": "sum-popcount-range",
@@ -684,11 +798,15 @@
     "samples": [
       {
         "input": "5\n",
-        "output": "7\n"
+        "output": "7\n",
+        "explanation_ar": "1 و10 و11 و100 و101 فيهم 1 + 1 + 2 + 1 + 2 = 7 بت مضبوطة.",
+        "explanation_en": "1, 10, 11, 100 and 101 hold 1 + 1 + 2 + 1 + 2 = 7 set bits."
       },
       {
         "input": "0\n",
-        "output": "0\n"
+        "output": "0\n",
+        "explanation_ar": "مفيش أعداد من 1 لـ0، فالمجموع 0.",
+        "explanation_en": "There are no numbers from 1 to 0, so the total is 0."
       }
     ],
     "tests": [
@@ -737,7 +855,15 @@
       }
     ],
     "solution": "const n=Number(require('fs').readFileSync(0,'utf8').trim()); let total=0; for(let x=1;x<=n;x++){ let y=x; while(y){ y&=y-1; total++; } } console.log(total);",
-    "brute": "const n=Number(require('fs').readFileSync(0,'utf8').trim()); let total=0; for(let x=1;x<=n;x++){ total += x.toString(2).split('').filter(c=>c==='1').length; } console.log(total);"
+    "brute": "const n=Number(require('fs').readFileSync(0,'utf8').trim()); let total=0; for(let x=1;x<=n;x++){ total += x.toString(2).split('').filter(c=>c==='1').length; } console.log(total);",
+    "statement_en": "## Problem\n\nYou are given an integer n. Find the total number of set bits (bits equal to 1) in the binary representation of every number from 1 to n.\n\nFor example, for n = 5 the numbers 1, 2, 3, 4 and 5 have 1, 1, 2, 1 and 2 set bits, so the total is 7.\n\nThe direct approach walks over every number and looks at its bits, which is fast enough up to 10^7. If you want it faster, a pattern repeats with every power of two.",
+    "input_format_en": "A single line with one integer n.",
+    "output_format_en": "Print the total number of set bits from 1 to n.",
+    "constraints_en": [
+      "0 ≤ n ≤ 10,000,000",
+      "Time limit: 2 seconds",
+      "Memory limit: 256 MB"
+    ]
   },
   {
     "slug": "grid-shortest-path",
@@ -759,11 +885,15 @@
     "samples": [
       {
         "input": "3 3\n0 0 2 2\n...\n.#.\n...\n",
-        "output": "4\n"
+        "output": "4\n",
+        "explanation_ar": "الطريق (0,0) → (1,0) → (2,0) → (2,1) → (2,2) أربع خطوات ومن غير ما يدخل الخلية المسدودة في النص.",
+        "explanation_en": "The path (0,0) → (1,0) → (2,0) → (2,1) → (2,2) takes four steps and never enters the blocked centre cell."
       },
       {
         "input": "1 2\n0 0 0 1\n..\n",
-        "output": "1\n"
+        "output": "1\n",
+        "explanation_ar": "الخليتين جنب بعض، فخطوة واحدة كفاية.",
+        "explanation_en": "The two cells are neighbours, so one step is enough."
       }
     ],
     "tests": [
@@ -810,7 +940,16 @@
       }
     ],
     "solution": "const d=require('fs').readFileSync(0,'utf8').trim().split('\\n'); const [r,c]=d[0].trim().split(/\\s+/).map(Number); const [sr,sc,tr,tc]=d[1].trim().split(/\\s+/).map(Number); const g=d.slice(2,2+r).map(l=>l.trim()); const dist=Array.from({length:r},()=>new Array(c).fill(-1)); const q=[[sr,sc]]; dist[sr][sc]=0; const dr=[1,-1,0,0], dc=[0,0,1,-1]; for(let h=0;h<q.length;h++){ const [x,y]=q[h]; for(let k=0;k<4;k++){ const nx=x+dr[k], ny=y+dc[k]; if(nx<0||ny<0||nx>=r||ny>=c) continue; if(g[nx][ny]==='#') continue; if(dist[nx][ny]!==-1) continue; dist[nx][ny]=dist[x][y]+1; q.push([nx,ny]); } } console.log(dist[tr][tc]);",
-    "brute": "const d=require('fs').readFileSync(0,'utf8').trim().split('\\n'); const [r,c]=d[0].trim().split(/\\s+/).map(Number); const [sr,sc,tr,tc]=d[1].trim().split(/\\s+/).map(Number); const g=d.slice(2,2+r).map(l=>l.trim()); let best=-1; function go(x,y,seen,steps){ if(x===tr&&y===tc){ if(best===-1||steps<best) best=steps; return; } if(best!==-1&&steps>=best) return; const dr=[1,-1,0,0], dc=[0,0,1,-1]; for(let k=0;k<4;k++){ const nx=x+dr[k], ny=y+dc[k]; if(nx<0||ny<0||nx>=r||ny>=c) continue; if(g[nx][ny]==='#') continue; const key=nx*c+ny; if(seen.has(key)) continue; seen.add(key); go(nx,ny,seen,steps+1); seen.delete(key); } } go(sr,sc,new Set([sr*c+sc]),0); console.log(best);"
+    "brute": "const d=require('fs').readFileSync(0,'utf8').trim().split('\\n'); const [r,c]=d[0].trim().split(/\\s+/).map(Number); const [sr,sc,tr,tc]=d[1].trim().split(/\\s+/).map(Number); const g=d.slice(2,2+r).map(l=>l.trim()); let best=-1; function go(x,y,seen,steps){ if(x===tr&&y===tc){ if(best===-1||steps<best) best=steps; return; } if(best!==-1&&steps>=best) return; const dr=[1,-1,0,0], dc=[0,0,1,-1]; for(let k=0;k<4;k++){ const nx=x+dr[k], ny=y+dc[k]; if(nx<0||ny<0||nx>=r||ny>=c) continue; if(g[nx][ny]==='#') continue; const key=nx*c+ny; if(seen.has(key)) continue; seen.add(key); go(nx,ny,seen,steps+1); seen.delete(key); } } go(sr,sc,new Set([sr*c+sc]),0); console.log(best);",
+    "statement_en": "## Problem\n\nYou are given a grid of empty cells ('.') and blocked cells ('#'). You start at cell (sr, sc) and want to reach (tr, tc). A move goes to one of the four neighbours (up, down, right, left) and costs one step per cell.\n\nPrint the smallest number of steps needed, or -1 if no path exists. The start and the target are guaranteed to be empty.\n\nFor example, in a 3×3 grid with a wall in the middle the path goes around the wall and the distance is 4.",
+    "input_format_en": "The first line contains the number of rows r and the number of columns c. The second line contains sr sc tr tc. The next r lines each contain c characters.",
+    "output_format_en": "Print the smallest number of steps, or -1.",
+    "constraints_en": [
+      "1 ≤ r, c ≤ 1000",
+      "Every cell is either '.' or '#'",
+      "Time limit: 2 seconds",
+      "Memory limit: 256 MB"
+    ]
   },
   {
     "slug": "two-sum-exists",
@@ -833,11 +972,15 @@
     "samples": [
       {
         "input": "4 9\n2 7 11 15\n",
-        "output": "YES\n"
+        "output": "YES\n",
+        "explanation_ar": "2 في الموضع الأول و7 في الموضع التاني مجموعهما 9.",
+        "explanation_en": "2 at the first index and 7 at the second index add up to 9."
       },
       {
         "input": "3 10\n1 2 3\n",
-        "output": "NO\n"
+        "output": "NO\n",
+        "explanation_ar": "المجاميع الممكنة 3 و4 و5، ومفيش ولا واحد منهم 10.",
+        "explanation_en": "The possible sums are 3, 4 and 5, and none of them is 10."
       }
     ],
     "tests": [
@@ -883,6 +1026,16 @@
       }
     ],
     "solution": "const d=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number); const n=d[0], t=d[1]; const a=d.slice(2,2+n); const seen=new Set(); let ok=false; for(const x of a){ if(seen.has(t-x)){ ok=true; break; } seen.add(x); } console.log(ok?'YES':'NO');",
-    "brute": "const d=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number); const n=d[0], t=d[1]; const a=d.slice(2,2+n); let ok=false; for(let i=0;i<n;i++) for(let j=i+1;j<n;j++) if(a[i]+a[j]===t) ok=true; console.log(ok?'YES':'NO');"
+    "brute": "const d=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number); const n=d[0], t=d[1]; const a=d.slice(2,2+n); let ok=false; for(let i=0;i<n;i++) for(let j=i+1;j<n;j++) if(a[i]+a[j]===t) ok=true; console.log(ok?'YES':'NO');",
+    "statement_en": "## Problem\n\nYou are given an array of integers and a target value t. Decide whether two elements at different indices add up to exactly t.\n\nPrint YES if such a pair exists and NO otherwise. One element cannot be used twice, even when its value is half of the target.\n\nFor example, for the array [2, 7, 11, 15] and the target 9 the answer is YES, because 2 + 7 = 9.",
+    "input_format_en": "The first line contains n and t. The second line contains n integers.",
+    "output_format_en": "Print YES or NO.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ ai ≤ 10^9",
+      "-10^9 ≤ t ≤ 10^9",
+      "Time limit: 2 seconds",
+      "Memory limit: 256 MB"
+    ]
   }
 ]

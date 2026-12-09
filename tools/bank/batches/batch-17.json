@@ -765,7 +765,14 @@
       }
     ],
     "solution": "const fs=require('fs');\nlet n=Number(fs.readFileSync(0,'utf8').trim());\nwhile(n%3===0 && n>1) n/=3;\nconsole.log(n===1?'YES':'NO');",
-    "brute": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nlet p=1, ok=false;\nwhile(p<=n){ if(p===n){ ok=true; break; } p*=3; }\nconsole.log(ok?'YES':'NO');"
+    "brute": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nlet p=1, ok=false;\nwhile(p<=n){ if(p===n){ ok=true; break; } p*=3; }\nconsole.log(ok?'YES':'NO');",
+    "statement_en": "## Problem\n\nA number is a power of three when it comes from multiplying 3 by itself some number of times: 1, 3, 9, 27, and so on.\n\nYou are given a positive integer n. Decide whether it is a power of three. The number 1 counts, because 3 to the power 0 is 1.\n\nFor example, 27 is a power of three, so YES, while 10 is not, so NO.",
+    "input_format_en": "A single line with n.",
+    "output_format_en": "Print YES or NO.",
+    "constraints_en": [
+      "1 ≤ n ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "alternate-case",
@@ -832,6 +839,13 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nlet out='';\nfor(let i=0;i<s.length;i++) out += i%2===1 ? s[i].toUpperCase() : s[i];\nconsole.log(out);",
-    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nlet out='';\nfor(let i=0;i<s.length;i++){\n  if(i%2===1) out+=String.fromCharCode(s.charCodeAt(i)-32);\n  else out+=s[i];\n}\nconsole.log(out);"
+    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nlet out='';\nfor(let i=0;i<s.length;i++){\n  if(i%2===1) out+=String.fromCharCode(s.charCodeAt(i)-32);\n  else out+=s[i];\n}\nconsole.log(out);",
+    "statement_en": "## Problem\n\nYou are given a string of lowercase English letters. Change the letters so that the first character stays lowercase, the second becomes uppercase, the third lowercase, and so on, alternating.\n\nCounting starts at zero, so the even positions stay lowercase and the odd positions become uppercase. Spaces do not count as characters.\n\nFor example, \"abcdef\" becomes \"aBcDeF\".",
+    "input_format_en": "A single line with the string.",
+    "output_format_en": "Print the converted string.",
+    "constraints_en": [
+      "1 ≤ length of the string ≤ 100000",
+      "The string holds only lowercase English letters"
+    ]
   }
 ]

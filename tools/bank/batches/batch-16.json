@@ -345,7 +345,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst s=lines[0].trim(), t=lines[1].trim();\nconst n=s.length, m=t.length;\nlet prev=new Array(m+1).fill(0);\nlet best=0;\nfor(let i=1;i<=n;i++){\n  const cur=new Array(m+1).fill(0);\n  for(let j=1;j<=m;j++){\n    if(s[i-1]===t[j-1]){ cur[j]=prev[j-1]+1; if(cur[j]>best) best=cur[j]; }\n  }\n  prev=cur;\n}\nconsole.log(best);",
-    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst s=lines[0].trim(), t=lines[1].trim();\nlet best=0;\nfor(let i=0;i<s.length;i++){\n  for(let j=0;j<t.length;j++){\n    let len=0;\n    while(i+len<s.length && j+len<t.length && s[i+len]===t[j+len]) len++;\n    if(len>best) best=len;\n  }\n}\nconsole.log(best);"
+    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst s=lines[0].trim(), t=lines[1].trim();\nlet best=0;\nfor(let i=0;i<s.length;i++){\n  for(let j=0;j<t.length;j++){\n    let len=0;\n    while(i+len<s.length && j+len<t.length && s[i+len]===t[j+len]) len++;\n    if(len>best) best=len;\n  }\n}\nconsole.log(best);",
+    "statement_en": "## Problem\n\nYou are given two strings. Find the length of the longest common substring, which must be contiguous in both of them.\n\nThis differs from the common subsequence, because the characters have to sit next to each other with no gaps.\n\nFor example, \"abcdxyz\" and \"xyzabcd\" share the substring \"abcd\", so the answer is 4.",
+    "input_format_en": "The first line has the first string. The second line has the second string.",
+    "output_format_en": "Print the length of the longest common substring.",
+    "constraints_en": [
+      "1 ≤ length of either string ≤ 1000",
+      "Both strings hold only lowercase English letters",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "count-paths-grid",

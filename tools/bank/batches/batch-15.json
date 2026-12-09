@@ -200,7 +200,14 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').replace(/\\n$/,'');\nlet c=0;\nfor(const ch of s) if(ch>='0'&&ch<='9') c++;\nconsole.log(c);",
-    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').replace(/\\n$/,'');\nlet c=0;\nfor(const ch of s) if(!isNaN(Number(ch))&&ch!==' ') c++;\nconsole.log(c);"
+    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').replace(/\\n$/,'');\nlet c=0;\nfor(const ch of s) if(!isNaN(Number(ch))&&ch!==' ') c++;\nconsole.log(c);",
+    "statement_en": "## Problem\n\nYou are given a string holding letters, digits and spaces. Count the digits in the string.\n\nLetters and spaces are not counted, and digits standing next to each other each count separately.\n\nFor example, \"abc123def45\" holds 5 digits, while \"hello\" holds none, so the answer is 0.",
+    "input_format_en": "A single line with the string.",
+    "output_format_en": "Print the number of digits.",
+    "constraints_en": [
+      "1 ≤ length of the string ≤ 100000",
+      "The string holds only English letters, digits and spaces"
+    ]
   },
   {
     "slug": "remove-duplicates-keep-order",
@@ -773,7 +780,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst a=lines[0].trim(), b=lines[1].trim();\nlet i=a.length-1, j=b.length-1, len=0;\nwhile(i>=0 && j>=0 && a[i]===b[j]){ i--; j--; len++; }\nconsole.log(len?a.slice(a.length-len):'-');",
-    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst a=lines[0].trim(), b=lines[1].trim();\nlet best='';\nfor(let k=1;k<=Math.min(a.length,b.length);k++){\n  const sa=a.slice(a.length-k), sb=b.slice(b.length-k);\n  if(sa===sb) best=sa; else break;\n}\nconsole.log(best===''?'-':best);"
+    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst a=lines[0].trim(), b=lines[1].trim();\nlet best='';\nfor(let k=1;k<=Math.min(a.length,b.length);k++){\n  const sa=a.slice(a.length-k), sb=b.slice(b.length-k);\n  if(sa===sb) best=sa; else break;\n}\nconsole.log(best===''?'-':best);",
+    "statement_en": "## Problem\n\nYou are given two strings. Find the longest common suffix, the longest part at the end that both strings share.\n\nIf they share no suffix at all, print a single dash, -.\n\nFor example, \"flower\" and \"power\" share the suffix \"ower\", because from the end they agree on r, e, w and o and then differ.",
+    "input_format_en": "The first line has the first string. The second line has the second string.",
+    "output_format_en": "Print the longest common suffix, or -.",
+    "constraints_en": [
+      "1 ≤ length of either string ≤ 100000",
+      "Both strings hold only lowercase English letters",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "house-robber-circular",

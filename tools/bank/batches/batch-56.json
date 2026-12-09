@@ -435,6 +435,14 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nconst arr=[];\nconst out=[];\nfor(const x of a){\n  let lo=0, hi=arr.length;\n  while(lo<hi){ const mid=Math.floor((lo+hi)/2); if(arr[mid]<x) lo=mid+1; else hi=mid; }\n  arr.splice(lo,0,x);\n  const m=arr.length;\n  const med = m%2===1 ? arr[(m-1)/2] : (arr[m/2-1]+arr[m/2])/2;\n  out.push(String(med));\n}\nconsole.log(out.join('\\n'));",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nconst seen=[];\nconst out=[];\nfor(const x of a){\n  seen.push(x);\n  const s=seen.slice().sort((p,q)=>p-q);\n  const m=s.length;\n  const med = m%2===1 ? s[(m-1)/2] : (s[m/2-1]+s[m/2])/2;\n  out.push(String(med));\n}\nconsole.log(out.join('\\n'));"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nconst seen=[];\nconst out=[];\nfor(const x of a){\n  seen.push(x);\n  const s=seen.slice().sort((p,q)=>p-q);\n  const m=s.length;\n  const med = m%2===1 ? s[(m-1)/2] : (s[m/2-1]+s[m/2])/2;\n  out.push(String(med));\n}\nconsole.log(out.join('\\n'));",
+    "statement_en": "## Problem\n\nYou are given a sequence of numbers that arrive one at a time. After every insertion, print the median of all the numbers inserted so far.\n\nThe median is the middle number of the sorted values when the count is odd, and the average of the two middle values when it is even.\n\nPrint an integer median as an integer, such as 2, and a median with a half as one decimal place, such as 1.5.\n\nFor example, for the numbers 2, 1, 5 and 3 the medians are 2, then 1.5, then 2, then 2.5. For 1 and 2 they are 1 and then 1.5.",
+    "input_format_en": "The first line has n. The second line has n numbers.",
+    "output_format_en": "Print n lines, each with the median after that insertion.",
+    "constraints_en": [
+      "1 ≤ n ≤ 2000",
+      "-10^9 ≤ values ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   }
 ]

@@ -72,7 +72,16 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst s=d[0].trim(), t=d[1].trim();\nif(s.length!==t.length){ console.log('NO'); process.exit(0); }\nconst m1=new Map(), m2=new Map();\nfor(let i=0;i<s.length;i++){\n  const a=s[i], b=t[i];\n  if(m1.has(a)){ if(m1.get(a)!==b){ console.log('NO'); process.exit(0); } } else m1.set(a,b);\n  if(m2.has(b)){ if(m2.get(b)!==a){ console.log('NO'); process.exit(0); } } else m2.set(b,a);\n}\nconsole.log('YES');",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst s=d[0].trim(), t=d[1].trim();\nif(s.length!==t.length){ console.log('NO'); process.exit(0); }\nlet ok=true;\nfor(let i=0;i<s.length&&ok;i++) for(let j=i+1;j<s.length;j++){\n  if((s[i]===s[j])!==(t[i]===t[j])){ ok=false; break; }\n}\nconsole.log(ok?'YES':'NO');"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst s=d[0].trim(), t=d[1].trim();\nif(s.length!==t.length){ console.log('NO'); process.exit(0); }\nlet ok=true;\nfor(let i=0;i<s.length&&ok;i++) for(let j=i+1;j<s.length;j++){\n  if((s[i]===s[j])!==(t[i]===t[j])){ ok=false; break; }\n}\nconsole.log(ok?'YES':'NO');",
+    "statement_en": "## Problem\n\nYou are given two strings s and t of lowercase English letters and the same length. They are isomorphic when you can map each character of s to one character of t consistently: the same character in s must map to the same character in t, and two different characters of s may not map to the same character of t.\n\nFor example, \"egg\" and \"add\" are isomorphic through e→a and g→d, while \"foo\" and \"bar\" are not, since f→b and o→a but then o would have to map to r as well. \"paper\" and \"title\" are isomorphic.\n\nPrint YES if they are isomorphic and NO if they are not.",
+    "input_format_en": "The first line has s. The second line has t.",
+    "output_format_en": "Print YES or NO.",
+    "constraints_en": [
+      "1 ≤ length of the strings ≤ 200000",
+      "Both strings have the same length",
+      "Lowercase English letters",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "aggressive-cows-spacing",
@@ -367,7 +376,16 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1];\nconst a=d.slice(2,2+n);\nif((n-1)%(k-1)!==0){ console.log('-1'); process.exit(0); }\nconst pre=[0];\nfor(let i=0;i<n;i++) pre.push(pre[i]+a[i]);\nconst sum=(l,r)=>pre[r+1]-pre[l];\nconst INF=Infinity;\nconst dp=Array.from({length:n},()=>new Array(n).fill(INF));\nfor(let i=0;i<n;i++) dp[i][i]=0;\nfor(let len=2;len<=n;len++){\n  for(let l=0;l+len-1<n;l++){\n    const r=l+len-1;\n    let best=INF;\n    for(let m=l;m<r;m+=(k-1)){\n      const v=dp[l][m]+dp[m+1][r];\n      if(v<best) best=v;\n    }\n    if(best!==INF && (r-l)%(k-1)===0) best+=sum(l,r);\n    dp[l][r]=best;\n  }\n}\nconst ans=dp[0][n-1];\nconsole.log(ans===INF?-1:ans);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1];\nconst a=d.slice(2,2+n);\nconst pre=[0];\nfor(let i=0;i<n;i++) pre.push(pre[i]+a[i]);\nconst sum=(l,r)=>pre[r+1]-pre[l];\nconst memo=new Map();\nfunction go(l,r,parts){\n  const key=l+','+r+','+parts;\n  if(memo.has(key)) return memo.get(key);\n  let res;\n  if(l===r){\n    res = parts===1?0:Infinity;\n  } else if(parts===1){\n    if((r-l)%(k-1)!==0) res=Infinity;\n    else {\n      const inner=go(l,r,k);\n      res=inner===Infinity?Infinity:inner+sum(l,r);\n    }\n  } else {\n    let best=Infinity;\n    for(let m=l;m<r;m++){\n      const v=go(l,m,1)+go(m+1,r,parts-1);\n      if(v<best) best=v;\n    }\n    res=best;\n  }\n  memo.set(key,res);\n  return res;\n}\nconst ans=go(0,n-1,1);\nconsole.log(ans===Infinity?-1:ans);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1];\nconst a=d.slice(2,2+n);\nconst pre=[0];\nfor(let i=0;i<n;i++) pre.push(pre[i]+a[i]);\nconst sum=(l,r)=>pre[r+1]-pre[l];\nconst memo=new Map();\nfunction go(l,r,parts){\n  const key=l+','+r+','+parts;\n  if(memo.has(key)) return memo.get(key);\n  let res;\n  if(l===r){\n    res = parts===1?0:Infinity;\n  } else if(parts===1){\n    if((r-l)%(k-1)!==0) res=Infinity;\n    else {\n      const inner=go(l,r,k);\n      res=inner===Infinity?Infinity:inner+sum(l,r);\n    }\n  } else {\n    let best=Infinity;\n    for(let m=l;m<r;m++){\n      const v=go(l,m,1)+go(m+1,r,parts-1);\n      if(v<best) best=v;\n    }\n    res=best;\n  }\n  memo.set(key,res);\n  return res;\n}\nconst ans=go(0,n-1,1);\nconsole.log(ans===Infinity?-1:ans);",
+    "statement_en": "## Problem\n\nYou have n piles of stones in a row, pile i holding a[i] stones. In one move you pick k consecutive piles and merge them into one pile, and the move costs the total number of stones in those piles. Find the smallest total cost of merging all the stones into a single pile, or print -1 if that is impossible.\n\nIt is impossible when (n - 1) is not a multiple of (k - 1), because every move reduces the number of piles by k-1.\n\nFor example, [3, 2, 4, 1] with k = 2 merges 3 and 2 for 5, then 4 and 1 for 5, then 5 and 5 for 10, for a total of 20. [3, 5, 1, 2, 6] with k = 3 merges 5, 1 and 2 for 8 and then 3, 8 and 6 for 17, for a total of 25.",
+    "input_format_en": "The first line has n and k. The second line has n numbers.",
+    "output_format_en": "Print the smallest total cost, or -1.",
+    "constraints_en": [
+      "1 ≤ n ≤ 100",
+      "2 ≤ k ≤ n",
+      "1 ≤ a[i] ≤ 1000",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "negative-cycle-detect",

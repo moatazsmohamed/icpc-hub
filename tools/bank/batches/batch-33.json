@@ -64,7 +64,14 @@
       }
     ],
     "solution": "const s=require('fs').readFileSync(0,'utf8').trim();\nlet sum=0n;\nfor(const ch of s) sum += BigInt(ch)*BigInt(ch);\nconsole.log(String(sum));",
-    "brute": "const s=require('fs').readFileSync(0,'utf8').trim();\nlet sum=0;\nfor(const ch of s) sum += Number(ch)**2;\nconsole.log(sum);"
+    "brute": "const s=require('fs').readFileSync(0,'utf8').trim();\nlet sum=0;\nfor(const ch of s) sum += Number(ch)**2;\nconsole.log(sum);",
+    "statement_en": "## Problem\n\nYou are given an integer n. Find the sum of the squares of its digits: square every digit and add the squares together.\n\nFor example, 123 gives 1² + 2² + 3² = 1 + 4 + 9 = 14, 4 gives 16, 1000 gives 1 + 0 + 0 + 0 = 1, and 0 gives 0.\n\nThe number can be very large, up to 10^18, so it does not fit comfortably in ordinary arithmetic: treat it as text or digit by digit.",
+    "input_format_en": "A single line with the number n.",
+    "output_format_en": "Print the sum of the squares of the digits of n.",
+    "constraints_en": [
+      "0 ≤ n ≤ 10^18",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "count-vowels-in-string",

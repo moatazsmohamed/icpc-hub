@@ -215,7 +215,17 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst r=d[p++], c=d[p++];\nconst pre=Array.from({length:r+1},()=>new Array(c+1).fill(0));\nfor(let i=1;i<=r;i++) for(let j=1;j<=c;j++){\n  const v=d[p++];\n  pre[i][j]=v+pre[i-1][j]+pre[i][j-1]-pre[i-1][j-1];\n}\nconst q=d[p++];\nconst out=[];\nfor(let t=0;t<q;t++){\n  const x1=d[p++], y1=d[p++], x2=d[p++], y2=d[p++];\n  const s=pre[x2+1][y2+1]-pre[x1][y2+1]-pre[x2+1][y1]+pre[x1][y1];\n  out.push(s);\n}\nconsole.log(out.join('\\n'));",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst r=d[p++], c=d[p++];\nconst g=[];\nfor(let i=0;i<r;i++){ g.push(d.slice(p,p+c)); p+=c; }\nconst q=d[p++];\nconst out=[];\nfor(let t=0;t<q;t++){\n  const x1=d[p++], y1=d[p++], x2=d[p++], y2=d[p++];\n  let s=0;\n  for(let i=x1;i<=x2;i++) for(let j=y1;j<=y2;j++) s+=g[i][j];\n  out.push(s);\n}\nconsole.log(out.join('\\n'));"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst r=d[p++], c=d[p++];\nconst g=[];\nfor(let i=0;i<r;i++){ g.push(d.slice(p,p+c)); p+=c; }\nconst q=d[p++];\nconst out=[];\nfor(let t=0;t<q;t++){\n  const x1=d[p++], y1=d[p++], x2=d[p++], y2=d[p++];\n  let s=0;\n  for(let i=x1;i<=x2;i++) for(let j=y1;j<=y2;j++) s+=g[i][j];\n  out.push(s);\n}\nconsole.log(out.join('\\n'));",
+    "statement_en": "## Problem\n\nYou are given a grid with r rows and c columns and q queries. Each query gives a rectangle by its top-left corner (x1, y1) and its bottom-right corner (x2, y2), and you must report the sum of every number inside it, borders included.\n\nFor example, for [[1,2,3],[4,5,6],[7,8,9]] the query (0,0)-(1,1) gives 1+2+4+5 = 12, the query (1,1)-(2,2) gives 5+6+8+9 = 28, and the query (0,2)-(2,2) gives 3+6+9 = 18.\n\nWith many queries, a two-dimensional prefix sum answers each one in constant time.",
+    "input_format_en": "The first line has r and c. Each of the next r lines has c numbers. The next line has q. Each of the next q lines has x1 y1 x2 y2.",
+    "output_format_en": "Print q lines, one per query, each with the sum of that rectangle.",
+    "constraints_en": [
+      "1 ≤ r, c ≤ 200",
+      "1 ≤ q ≤ 1000",
+      "0 ≤ values ≤ 1000",
+      "Query coordinates lie inside the grid",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "floyd-warshall-all-pairs",

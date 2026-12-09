@@ -65,7 +65,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst n=d[p++], m=d[p++];\nconst set=new Set();\nfor(let i=0;i<n;i++) set.add(d[p++]);\nlet best=Infinity;\nfor(let i=0;i<m;i++){ const x=d[p++]; if(set.has(x)&&x<best) best=x; }\nconsole.log(best===Infinity?-1:best);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst n=d[p++], m=d[p++];\nconst A=d.slice(p,p+n); p+=n;\nconst B=d.slice(p,p+m);\nlet best=Infinity;\nfor(const x of A) for(const y of B) if(x===y&&x<best) best=x;\nconsole.log(best===Infinity?-1:best);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst n=d[p++], m=d[p++];\nconst A=d.slice(p,p+n); p+=n;\nconst B=d.slice(p,p+m);\nlet best=Infinity;\nfor(const x of A) for(const y of B) if(x===y&&x<best) best=x;\nconsole.log(best===Infinity?-1:best);",
+    "statement_en": "## Problem\n\nYou are given two arrays. Find the smallest value that appears in both of them, or -1 if they share no value.\n\nFor example, [1, 5, 3] and [4, 3, 2] give 3, [7, 9] and [9, 7] give 7, and [1, 2] with [3, 4] give -1.\n\nPut the values of one array in a set, walk the other and take the smallest value found in the set.",
+    "input_format_en": "The first line has n and m. The second line has n numbers. The third line has m numbers.",
+    "output_format_en": "Print the smallest shared value, or -1.",
+    "constraints_en": [
+      "1 ≤ n, m ≤ 200000",
+      "-10^9 ≤ values ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "sum-of-unique-elements",

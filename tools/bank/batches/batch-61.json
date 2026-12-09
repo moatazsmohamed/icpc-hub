@@ -133,7 +133,16 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], h=d[1];\nconst piles=d.slice(2,2+n);\nlet lo=1, hi=Math.max(...piles), ans=hi;\nconst can=(k)=>{\n  let hours=0;\n  for(const p of piles){ hours+=Math.ceil(p/k); if(hours>h) return false; }\n  return hours<=h;\n};\nwhile(lo<=hi){\n  const mid=Math.floor((lo+hi)/2);\n  if(can(mid)){ ans=mid; hi=mid-1; } else lo=mid+1;\n}\nconsole.log(ans);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], h=d[1];\nconst piles=d.slice(2,2+n);\nconst mx=Math.max(...piles);\nlet ans=mx;\nfor(let k=1;k<=mx;k++){\n  let hours=0;\n  for(const p of piles) hours+=Math.ceil(p/k);\n  if(hours<=h){ ans=k; break; }\n}\nconsole.log(ans);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], h=d[1];\nconst piles=d.slice(2,2+n);\nconst mx=Math.max(...piles);\nlet ans=mx;\nfor(let k=1;k<=mx;k++){\n  let hours=0;\n  for(const p of piles) hours+=Math.ceil(p/k);\n  if(hours<=h){ ans=k; break; }\n}\nconsole.log(ans);",
+    "statement_en": "## Problem\n\nYou have n piles of bananas, pile i holding piles[i] bananas, and h hours to finish them. Every hour you choose one pile and eat k bananas from it at a constant speed; if the pile holds fewer than k, you finish it and wait out the rest of the hour. Find the smallest speed k that clears every pile within h hours.\n\nFor example, [3, 6, 7, 11] with h = 8 works at speed 4, taking 1+2+2+3 = 8 hours. For [30, 11, 23, 4, 20] with h = 5 the answer is 30, and with h = 6 it is 23.",
+    "input_format_en": "The first line has n and h. The second line has n numbers.",
+    "output_format_en": "Print the smallest speed.",
+    "constraints_en": [
+      "1 ≤ n ≤ 10000",
+      "n ≤ h ≤ 10^9",
+      "1 ≤ piles[i] ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "number-of-provinces",

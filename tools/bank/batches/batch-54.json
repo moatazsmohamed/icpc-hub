@@ -231,7 +231,16 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nconst dp=Array.from({length:n},()=>new Array(n).fill(0));\nfor(let i=0;i<n;i++) dp[i][i]=a[i];\nfor(let len=2;len<=n;len++){\n  for(let l=0;l+len-1<n;l++){\n    const r=l+len-1;\n    dp[l][r]=Math.max(a[l]-dp[l+1][r], a[r]-dp[l][r-1]);\n  }\n}\nconsole.log(dp[0][n-1]>0?'YES':'NO');",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nconst memo=new Map();\nfunction best(l,r){\n  if(l>r) return 0;\n  const key=l+','+r;\n  if(memo.has(key)) return memo.get(key);\n  const v=Math.max(a[l]-best(l+1,r), a[r]-best(l,r-1));\n  memo.set(key,v);\n  return v;\n}\nconsole.log(best(0,n-1)>0?'YES':'NO');"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nconst memo=new Map();\nfunction best(l,r){\n  if(l>r) return 0;\n  const key=l+','+r;\n  if(memo.has(key)) return memo.get(key);\n  const v=Math.max(a[l]-best(l+1,r), a[r]-best(l,r-1));\n  memo.set(key,v);\n  return v;\n}\nconsole.log(best(0,n-1)>0?'YES':'NO');",
+    "statement_en": "## Problem\n\nYou have a row of stone piles, each holding some stones. Two players take turns: on a turn a player takes the pile at the front or the pile at the back of the row and adds it to their total. The game ends when no piles are left, and the first player starts.\n\nBoth players play as well as possible. Decide whether the first player wins, meaning their total is larger than the second player's.\n\nFor example, [1, 5, 233, 7] is a win for the first player, [1, 1] is a draw so the first player does not win, and [1, 2] is a win because the first player takes 2 and the second takes 1.",
+    "input_format_en": "The first line has n. The second line has n numbers.",
+    "output_format_en": "Print YES if the first player wins and NO otherwise.",
+    "constraints_en": [
+      "2 ≤ n ≤ 100",
+      "1 ≤ every pile ≤ 1000",
+      "The first player starts",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "min-arrows-burst-balloons",

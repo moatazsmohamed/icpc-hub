@@ -443,6 +443,13 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst n=BigInt(fs.readFileSync(0,'utf8').trim());\nconsole.log(n>0n && (n & (n-1n))===0n ? 'YES' : 'NO');",
-    "brute": "const fs=require('fs');\nlet n=BigInt(fs.readFileSync(0,'utf8').trim());\nif(n===0n) console.log('NO');\nelse { while(n%2n===0n) n/=2n; console.log(n===1n ? 'YES' : 'NO'); }"
+    "brute": "const fs=require('fs');\nlet n=BigInt(fs.readFileSync(0,'utf8').trim());\nif(n===0n) console.log('NO');\nelse { while(n%2n===0n) n/=2n; console.log(n===1n ? 'YES' : 'NO'); }",
+    "statement_en": "## Problem\n\nYou are given a non-negative integer n. Decide whether it is a power of two. The powers of two are 1, 2, 4, 8, 16 and so on, that is, 2^k for k ≥ 0.\n\nFor example, 16 is a power of two, so YES, while 12 is not, so NO. Zero is not a power of two.",
+    "input_format_en": "A single line with the number n.",
+    "output_format_en": "Print YES if n is a power of two and NO otherwise.",
+    "constraints_en": [
+      "0 ≤ n ≤ 10^18",
+      "Time limit: 1 second"
+    ]
   }
 ]

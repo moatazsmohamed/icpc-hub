@@ -363,7 +363,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst dim=d.slice(1,1+n+1);\nconst dp=Array.from({length:n},()=>new Array(n).fill(0));\nfor(let len=2;len<=n;len++){\n  for(let i=0;i+len-1<n;i++){\n    const j=i+len-1;\n    let best=Infinity;\n    for(let k=i;k<j;k++){\n      const v=dp[i][k]+dp[k+1][j]+dim[i]*dim[k+1]*dim[j+1];\n      if(v<best) best=v;\n    }\n    dp[i][j]=best;\n  }\n}\nconsole.log(dp[0][n-1]);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst dim=d.slice(1,1+n+1);\nfunction go(i,j){\n  if(i===j) return 0;\n  let best=Infinity;\n  for(let k=i;k<j;k++){\n    const v=go(i,k)+go(k+1,j)+dim[i]*dim[k+1]*dim[j+1];\n    if(v<best) best=v;\n  }\n  return best;\n}\nconsole.log(go(0,n-1));"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst dim=d.slice(1,1+n+1);\nfunction go(i,j){\n  if(i===j) return 0;\n  let best=Infinity;\n  for(let k=i;k<j;k++){\n    const v=go(i,k)+go(k+1,j)+dim[i]*dim[k+1]*dim[j+1];\n    if(v<best) best=v;\n  }\n  return best;\n}\nconsole.log(go(0,n-1));",
+    "statement_en": "## Problem\n\nYou are given a chain of n matrices, where matrix i has dimensions d[i] × d[i+1]. You want to multiply them all using as few scalar multiplications as possible. The parentheses may be placed in any order and the order changes the cost.\n\nMultiplying an a×b matrix by a b×c matrix costs a×b×c multiplications.\n\nFor example, d = [10, 30, 5, 60] means three matrices: 10×30, 30×5 and 5×60. Multiplying the first two first costs 10×30×5 = 1500 and then the 10×5 result by 5×60 costs 3000, for 4500 in total. Multiplying the last two first costs 30×5×60 = 9000 and then 10×30×60 = 18000, for 27000. The smaller total is 4500.",
+    "input_format_en": "The first line has n. The second line has n+1 numbers, the dimensions of the matrices.",
+    "output_format_en": "Print the smallest cost.",
+    "constraints_en": [
+      "1 ≤ n ≤ 6",
+      "1 ≤ d[i] ≤ 100",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "tsp-tour-min-cost",

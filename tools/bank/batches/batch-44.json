@@ -217,7 +217,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst [n,k]=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst small=[], big=[];\nfor(let d=1;d*d<=n;d++){\n  if(n%d===0){ small.push(d); if(d!==n/d) big.push(n/d); }\n}\nbig.reverse();\nconst all=small.concat(big);\nconsole.log(k<=all.length?all[k-1]:-1);",
-    "brute": "const fs=require('fs');\nconst [n,k]=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst all=[];\nfor(let d=1;d<=n;d++) if(n%d===0) all.push(d);\nconsole.log(k<=all.length?all[k-1]:-1);"
+    "brute": "const fs=require('fs');\nconst [n,k]=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst all=[];\nfor(let d=1;d<=n;d++) if(n%d===0) all.push(d);\nconsole.log(k<=all.length?all[k-1]:-1);",
+    "statement_en": "## Problem\n\nYou are given two numbers n and k. Find the k-th factor of n in increasing order, counting from 1, or -1 if n has fewer than k factors.\n\nFor example, the factors of 12 are 1, 2, 3, 4, 6 and 12, so for n = 12 and k = 3 the answer is 3, while k = 7 gives -1.\n\nWalking all the way to n is too slow for large numbers. Factors come in pairs, so it is enough to walk up to the square root of n and collect them.",
+    "input_format_en": "A single line with n and k.",
+    "output_format_en": "Print the k-th factor, or -1.",
+    "constraints_en": [
+      "1 ≤ n ≤ 10^12",
+      "1 ≤ k ≤ 10^6",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "count-subsets-with-even-sum",
@@ -355,7 +363,16 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst s=lines[0].trim();\nconst k=Number(lines[1].trim());\nconst cnt=new Map();\nlet left=0, best=0;\nfor(let right=0;right<s.length;right++){\n  cnt.set(s[right],(cnt.get(s[right])??0)+1);\n  while(cnt.size>k){\n    const c=s[left];\n    const v=cnt.get(c)-1;\n    if(v===0) cnt.delete(c); else cnt.set(c,v);\n    left++;\n  }\n  if(right-left+1>best) best=right-left+1;\n}\nconsole.log(best);",
-    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst s=lines[0].trim();\nconst k=Number(lines[1].trim());\nlet best=0;\nfor(let i=0;i<s.length;i++){\n  const set=new Set();\n  for(let j=i;j<s.length;j++){\n    set.add(s[j]);\n    if(set.size>k) break;\n    if(j-i+1>best) best=j-i+1;\n  }\n}\nconsole.log(best);"
+    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst s=lines[0].trim();\nconst k=Number(lines[1].trim());\nlet best=0;\nfor(let i=0;i<s.length;i++){\n  const set=new Set();\n  for(let j=i;j<s.length;j++){\n    set.add(s[j]);\n    if(set.size>k) break;\n    if(j-i+1>best) best=j-i+1;\n  }\n}\nconsole.log(best);",
+    "statement_en": "## Problem\n\nYou are given a string of lowercase English letters and a number k. Find the length of the longest contiguous substring holding at most k distinct characters.\n\nFor example, \"eceba\" with k = 2 has \"ece\", so the answer is 3; \"aa\" with k = 1 gives 2; and \"abc\" with k = 1 gives 1.\n\nIf the whole string holds at most k distinct characters, the answer is its full length.",
+    "input_format_en": "The first line has the string. The second line has k.",
+    "output_format_en": "Print the longest length.",
+    "constraints_en": [
+      "1 ≤ length of the string ≤ 200000",
+      "1 ≤ k ≤ 26",
+      "Lowercase English letters",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "max-sum-rectangle",

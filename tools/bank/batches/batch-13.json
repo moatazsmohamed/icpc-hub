@@ -133,7 +133,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nlet s=0;\nfor(const x of a) if(x>0) s+=x;\nconsole.log(s);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nconsole.log(a.filter(x=>x>0).reduce((x,y)=>x+y,0));"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nconsole.log(a.filter(x=>x>0).reduce((x,y)=>x+y,0));",
+    "statement_en": "## Problem\n\nYou are given an array of integers. Find the sum of its positive elements only; negative numbers and zeros are ignored.\n\nIf every element is negative or zero the sum is zero.\n\nFor example, [-1, 2, -3, 4, 5] sums its positives to 2 + 4 + 5 = 11.",
+    "input_format_en": "The first line has n. The second line has n integers.",
+    "output_format_en": "Print the sum of the positive numbers.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ ai ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "capitalize-words",
@@ -344,7 +352,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nlet mx=a[0], mn=a[0], best=a[0];\nfor(let i=1;i<n;i++){\n  const cand=[a[i], mx*a[i], mn*a[i]];\n  mx=Math.max(...cand); mn=Math.min(...cand);\n  if(mx>best) best=mx;\n}\nconsole.log(best===0?0:best);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nlet best=-Infinity;\nfor(let i=0;i<n;i++){\n  let p=1;\n  for(let j=i;j<n;j++){ p*=a[j]; if(p>best) best=p; }\n}\nconsole.log(best===0?0:best);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nlet best=-Infinity;\nfor(let i=0;i<n;i++){\n  let p=1;\n  for(let j=i;j<n;j++){ p*=a[j]; if(p>best) best=p; }\n}\nconsole.log(best===0?0:best);",
+    "statement_en": "## Problem\n\nYou are given an array of integers. Find the largest product of any non-empty contiguous subarray.\n\nThe values may be negative, and two negatives multiply to a positive, so tracking only the largest product so far is not enough.\n\nFor example, for [2, 3, -2, 4] the largest product is 2 × 3 = 6, while the single element 4 gives only 4.",
+    "input_format_en": "The first line has n. The second line has n integers.",
+    "output_format_en": "Print the largest product.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "-10 ≤ ai ≤ 10",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "longest-alternating",
@@ -848,6 +864,14 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst q=Number(lines[0].trim());\nconst buf=[];\nlet head=0;\nconst out=[];\nfor(let i=1;i<=q;i++){\n  const parts=lines[i].trim().split(/\\s+/);\n  if(parts[0]==='push') buf.push(Number(parts[1]));\n  else if(parts[0]==='pop') head++;\n  else out.push(buf[head]);\n}\nconsole.log(out.join('\\n'));",
-    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst q=Number(lines[0].trim());\nconst arr=[];\nconst out=[];\nfor(let i=1;i<=q;i++){\n  const parts=lines[i].trim().split(/\\s+/);\n  if(parts[0]==='push') arr.push(Number(parts[1]));\n  else if(parts[0]==='pop') arr.shift();\n  else out.push(arr[0]);\n}\nconsole.log(out.join('\\n'));"
+    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst q=Number(lines[0].trim());\nconst arr=[];\nconst out=[];\nfor(let i=1;i<=q;i++){\n  const parts=lines[i].trim().split(/\\s+/);\n  if(parts[0]==='push') arr.push(Number(parts[1]));\n  else if(parts[0]==='pop') arr.shift();\n  else out.push(arr[0]);\n}\nconsole.log(out.join('\\n'));",
+    "statement_en": "## Problem\n\nYou start with an empty queue and a list of commands. The command push x puts the number at the back of the queue, pop removes the element at the front, and front asks for the front element.\n\nIt is guaranteed that pop and front are never called on an empty queue.\n\nFor example, push 1, push 2 and front gives 1, and after a pop the front is 2.",
+    "input_format_en": "The first line has q, followed by q lines each holding one command.",
+    "output_format_en": "For every front command print the front element on its own line.",
+    "constraints_en": [
+      "1 ≤ q ≤ 200000",
+      "-10^9 ≤ x ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   }
 ]

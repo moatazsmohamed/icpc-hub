@@ -425,7 +425,14 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nconst dp=new Array(n+1).fill(0);\ndp[0]=1;\nfor(let i=1;i<=n;i++){\n  dp[i]=(i>=1?dp[i-1]:0)+(i>=2?dp[i-2]:0)+(i>=3?dp[i-3]:0);\n}\nconsole.log(dp[n]);",
-    "brute": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nconst memo=new Map();\nfunction go(rem){\n  if(rem===0) return 1;\n  if(rem<0) return 0;\n  if(memo.has(rem)) return memo.get(rem);\n  const v=go(rem-1)+go(rem-2)+go(rem-3);\n  memo.set(rem,v);\n  return v;\n}\nconsole.log(go(n));"
+    "brute": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nconst memo=new Map();\nfunction go(rem){\n  if(rem===0) return 1;\n  if(rem<0) return 0;\n  if(memo.has(rem)) return memo.get(rem);\n  const v=go(rem-1)+go(rem-2)+go(rem-3);\n  memo.set(rem,v);\n  return v;\n}\nconsole.log(go(n));",
+    "statement_en": "## Problem\n\nYou are given a staircase with n steps and you stand below the first one. Every move climbs one, two or three steps.\n\nCount the different ways to reach the top of the staircase exactly, where two ways differ when the order of their moves differs.\n\nFor example, a staircase of 3 steps has 4 ways: 1+1+1, 1+2, 2+1 and 3.",
+    "input_format_en": "A single line with n.",
+    "output_format_en": "Print the number of ways.",
+    "constraints_en": [
+      "1 ≤ n ≤ 60",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "max-degree-graph",

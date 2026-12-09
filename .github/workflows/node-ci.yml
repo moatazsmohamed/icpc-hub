@@ -19,6 +19,18 @@ on:
         description: npm, pnpm, yarn, or auto (auto uses pnpm/yarn when their lockfile is committed)
         type: string
         default: auto
+      pre-scripts:
+        description: Space-separated package.json scripts to run after install and before tests (for example "typecheck lint"). Each one must exist and must pass.
+        type: string
+        default: ""
+      soft-scripts:
+        description: Space-separated package.json scripts to run report-only after pre-scripts. A failure is shown as a warning and does not fail the run.
+        type: string
+        default: ""
+      test-env:
+        description: Extra KEY=VALUE lines (one per line) exported for the test and build steps. Non-secret values only.
+        type: string
+        default: ""
       run-test:
         description: Run the "test" script when package.json has one
         type: boolean
@@ -79,6 +91,36 @@ jobs:
                 npm install --no-audit --no-fund
               fi ;;
           esac
+
+      - name: Pre-checks (inputs.pre-scripts)
+        if: ${{ inputs.pre-scripts != '' }}
+        env:
+          PM: ${{ steps.pm.outputs.pm }}
+          SCRIPTS: ${{ inputs.pre-scripts }}
+        run: |
+          for s in $SCRIPTS; do
+            echo "::group::$s"
+            "$PM" run "$s"
+            echo "::endgroup::"
+          done
+
+      - name: Report-only checks (inputs.soft-scripts)
+        if: ${{ inputs.soft-scripts != '' }}
+        env:
+          PM: ${{ steps.pm.outputs.pm }}
+          SCRIPTS: ${{ inputs.soft-scripts }}
+        run: |
+          for s in $SCRIPTS; do
+            echo "::group::$s (report only)"
+            "$PM" run "$s" || echo "::warning::$s failed (report only, not blocking)"
+            echo "::endgroup::"
+          done
+
+      - name: Test environment
+        if: ${{ inputs.test-env != '' }}
+        env:
+          TEST_ENV: ${{ inputs.test-env }}
+        run: printf '%s\n' "$TEST_ENV" >> "$GITHUB_ENV"
 
       - name: Tests
         if: ${{ inputs.run-test }}

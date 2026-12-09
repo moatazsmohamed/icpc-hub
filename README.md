@@ -42,7 +42,7 @@ ICPC Hub منصة واحدة، عربي RTL، فيها الرحلة كاملة �
 
 | الوحدة | إيه اللي فيها | المكان في الكود |
 | --- | --- | --- |
-| **تدريب** | بنك 500 مسألة على 9 مواضيع (سهل 192 · متوسط 234 · صعب 74) بفلترة بالموضوع والمستوى وبحث ونسبة حل، وصفحة حل فيها البيان والعينات والقيود، محرر كود، وتلميحات 3 مستويات بخصم 0/10/20%، وتصحيح على 3,625 تست كيس | `src/pages/ProblemBank.jsx` · `src/pages/ProblemSolve.jsx` · `server/src/routes/problems.js` · `server/src/routes/submissions.js` |
+| **تدريب** | بنك 545 مسألة على 9 مواضيع (سهل 216 · متوسط 252 · صعب 77) بفلترة بالموضوع والمستوى وبحث ونسبة حل، وصفحة حل فيها البيان والعينات والقيود، محرر كود، وتلميحات 3 مستويات بخصم 0/10/20%، وتصحيح على 3,625 تست كيس. وبنك المسائل بقى ثنائي اللغة: 48 مسألة ليها بيان إنجليزي كامل (بيان ومدخلات ومخرجات وقيود وشرح لكل مثال) مع زرار تبديل عربي/إنجليزي في صفحة الحل، والباقي بيترجم دفعة ورا دفعة | `src/pages/ProblemBank.jsx` · `src/pages/ProblemSolve.jsx` · `server/src/routes/problems.js` · `server/src/routes/submissions.js` |
 | **تحليل (فرق)** | لوحة المدرب: أعضاء نشطين، متوسط نسبة القبول، خريطة إتقان المواضيع لكل عضو، تنبيهات مولّدة من بيانات التدريب، نشاط الأسبوع، وترتيب الفريق | `src/pages/CoachDashboard.jsx` · `server/src/routes/teams.js` · `server/src/lib/` |
 | **محاكاة** | مسابقة بتايمر من وقت البداية والنهاية الحقيقيين، لوحة نتائج ICPC (+20 دقيقة لكل محاولة غلط، وتجميد آخر `freeze_minutes`)، تغذية آخر التسليمات كل 10 ثواني، وحالة كل مسألة | `src/pages/LiveContest.jsx` · `server/src/routes/contests.js` · `contestFeed.js` · `leaderboard.js` |
 | **مجتمع** | مراجعات بين الزملاء على الحلول. الـ API موجود، والشاشة لسه معلّمة «قريبًا» على اللاندنج | `server/src/routes/reviews.js` |
@@ -127,7 +127,7 @@ icpc-hub/
 │   ├── migrations/          # 0001_schema · 0002_rls · 0003_submission_hints
 │   ├── seed/                # 0001_dev_seed · 0002_demo_contest
 │   └── tests/               # اختبارات RLS على Postgres مؤقت
-├── data/problems/           # بنك ديمو محلي: 20 مسألة · 256 تست · 60 تلميح · 20 حل C++17 + verify.py (بنك الإنتاج 500 مسألة في Supabase)
+├── data/problems/           # بنك ديمو محلي: 20 مسألة · 256 تست · 60 تلميح · 20 حل C++17 + verify.py (بنك الإنتاج 545 مسألة في Supabase)
 ├── docs/                    # architecture · demo-script · submission-checklist · backend · frontend · security
 ├── scripts/shoot.mjs        # صور لكل الصفحات (puppeteer-core)
 └── vercel.json              # rewrites + security headers
@@ -149,7 +149,7 @@ icpc-hub/
 
 ## حالة المشروع بصراحة
 
-- **جاهز ومنشور:** الواجهة (7 صفحات عربي RTL) والـ API على Vercel، ومشروع Supabase متصل فيه **500 مسألة منشورة** (3,625 تست · 1,500 تلميح) على 9 مواضيع، مع الـ RLS وكشف التشابه والمحاكاة الحية.
+- **جاهز ومنشور:** الواجهة (7 صفحات عربي RTL) والـ API على Vercel، ومشروع Supabase متصل فيه **545 مسألة منشورة** (3,625 تست · 1,634 تلميح)، منهم 48 مسألة ثنائية اللغة على 9 مواضيع، مع الـ RLS وكشف التشابه والمحاكاة الحية.
 - **مش جاهز:** التصحيح التلقائي مقفول على النشرة العامة (`JUDGE_BACKEND=none`) لحد ما خدمة judge تتوصل، مفيش فيديو ديمو، وشاشة المجتمع لسه «قريبًا». القائمة الكاملة في [`docs/submission-checklist.md`](docs/submission-checklist.md).
 - **حدود معروفة:** طابور التصحيح وقفل الدخول في الذاكرة (مناسب لنسخة واحدة)، الـ scoreboard بيتحسب من التسليمات في كل طلب، ومراجعة الكود تحليل ساكن مش موديل لغوي.
 
@@ -213,4 +213,4 @@ cd judge && ./build-images.sh
 
 ### Status
 
-The front end and API are deployed on Vercel against a connected Supabase project holding 500 published problems (3,625 tests, 1,500 hints). Grading is disabled on the public deployment (`JUDGE_BACKEND=none`) until the judge service is wired, the demo video is not recorded yet, and the community screen is still a placeholder. See `docs/submission-checklist.md` for the full list.
+The front end and API are deployed on Vercel against a connected Supabase project holding 545 published problems (3,625 tests, 1,634 hints), 48 of them with a full English statement, input/output format, constraints and per-sample explanations that the solve page switches to with an ar/en toggle. Grading is disabled on the public deployment (`JUDGE_BACKEND=none`) until the judge service is wired, the demo video is not recorded yet, and the community screen is still a placeholder. See `docs/submission-checklist.md` for the full list.

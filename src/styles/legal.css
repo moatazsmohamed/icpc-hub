@@ -7,7 +7,7 @@
 
 .legal__section {
   padding: 18px 0;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--border);
 }
 
 .legal__section:first-child {
@@ -31,7 +31,7 @@
 .legal__foot {
   margin: 18px 0 0;
   padding-top: 16px;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--border);
   font-size: 13px;
   color: var(--muted);
 }
@@ -40,50 +40,5 @@
   color: var(--accent);
 }
 
-.delete-account {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  max-width: 420px;
-}
-
-.delete-account__warn {
-  display: flex;
-  gap: 8px;
-  align-items: flex-start;
-  padding: 12px 14px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  font-size: 13px;
-  line-height: 1.7;
-  color: var(--muted);
-}
-
-.delete-account__field {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  font-size: 13px;
-  color: var(--muted);
-}
-
-.delete-account__error {
-  margin: 0;
-  font-size: 13px;
-  color: #e2564a;
-}
-
-.btn--danger {
-  background: #c8443a;
-  border: 1px solid #c8443a;
-  color: #fff;
-}
-
-.btn--danger:hover:not(:disabled) {
-  background: #b23a31;
-}
-
-.btn--danger:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
+/* تنسيق حذف الحساب و.btn--danger اتنقلوا لـ global.css (بيتستعملوا في
+   الملف الشخصي مش هنا) — شوف قسم .delete-account هناك. */

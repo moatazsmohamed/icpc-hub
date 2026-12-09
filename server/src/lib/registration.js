@@ -2,10 +2,11 @@
  * بناء طلب إنشاء الحساب — في ملف لوحده عشان يتختبر من غير سيرفر ولا شبكة.
  *
  * القواعد اللي هنا:
- *   1) الدور: student أو coach، وبييجي من اختيار المستخدم في التسجيل. القايمة
- *      في السكيما (registerSchema) بترفض أي حاجة تانية، و'admin' مش منها:
- *      الترقية لـ admin من قاعدة البيانات بس. القيمة الافتراضية student.
- *      وTrigger handle_new_user بيعيد نفس الفحص (خط دفاع تاني).
+ *   1) الدور: student دايمًا عند التسجيل. العميل مايبعتش دور أصلًا
+ *      (registerSchema مفيهوش حقل role، وأي role جاي بيتشال)، والترقية
+ *      لـ coach/admin بأدمن بس ومسجلة في audit_log. Trigger
+ *      handle_new_user بيفرض نفس القاعدة (خط دفاع تاني ضد أي تسجيل
+ *      مباشر على GoTrue من غير ما يعدي على الـ API).
  *   2) email_confirm: false — الحساب مابيفتحش غير بعد تأكيد الإيميل. قبل كده
  *      كان true، يعني أي حد بيسجل بإيميل مش بتاعه بيدخل على طول.
  */
@@ -25,8 +26,8 @@ export function buildCreateUserPayload(body) {
     user_metadata: {
       name: cleanText(body.name, { max: 80, multiline: false }),
       handle: body.handle ?? null,
-      // الدور من اختيار التسجيل، والقيمة الافتراضية student
-      role: body.role === 'coach' ? 'coach' : 'student',
+      // student دايمًا: أي دور جاي من العميل بيتجاهل (شوف الترويسة)
+      role: 'student',
       university: body.university ? cleanText(body.university, { max: 120, multiline: false }) : null,
     },
   };

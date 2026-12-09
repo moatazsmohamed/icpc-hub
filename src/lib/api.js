@@ -36,6 +36,14 @@ const API_TARGET = apiTarget();
 
 export const API_BASE = API_TARGET.base;
 export const API_CONFIGURED = API_TARGET.configured;
+
+// في نشر الإنتاج من غير VITE_API_URL كل النداءات هتروح لـ localhost وتفشل
+// بصمت من منظور الزائر — بنحذّر في الكونسول بدل ما نسكت.
+if (import.meta.env?.PROD && !API_TARGET.configured) {
+  console.warn(
+    '[icpc-hub] VITE_API_URL is not set for this build — API calls fall back to http://localhost:8787. Set VITE_API_URL in the deployment environment.',
+  );
+}
 export const API_HOST = API_TARGET.host;
 
 const DEFAULT_TIMEOUT_MS = 15000;
@@ -145,6 +153,17 @@ async function refreshSession() {
  * request: الطبقة اللي كل النداءات بتستعملها.
  * لو رجع 401 بنجدد الجلسة مرة واحدة ونعيد الطلب.
  */
+// انتهاء الجلسة النهائي (التجديد فشل): بنبلّغ التطبيق مرة واحدة عشان
+// يحوّل لصفحة الدخول برسالة واضحة بدل ما الصفحات تعرض أخطاء توكن مبهمة.
+function notifySessionExpired(hadSession) {
+  if (!hadSession) return;
+  try {
+    window.dispatchEvent(new CustomEvent('icpc:session-expired'));
+  } catch {
+    /* ignore */
+  }
+}
+
 export async function request(path, options = {}) {
   try {
     return await once(path, options);
@@ -154,11 +173,17 @@ export async function request(path, options = {}) {
         await refreshSession();
         return await once(path, options);
       } catch {
+        const hadSession = Boolean(getRefreshToken());
         clearSession();
+        notifySessionExpired(hadSession);
         throw err;
       }
     }
-    if (err instanceof ApiError && err.status === 401) clearSession();
+    if (err instanceof ApiError && err.status === 401 && options.auth !== false) {
+      const hadSession = Boolean(getRefreshToken() || getAccessToken());
+      clearSession();
+      notifySessionExpired(hadSession);
+    }
     throw err;
   }
 }

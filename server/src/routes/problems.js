@@ -241,6 +241,15 @@ problemsRouter.post('/:slug/hints', requireAuth, submissionLimiter, async (req, 
     if (error) throw error;
     if (!problem || (!problem.is_published && !isAdmin(req.user))) throw notFound('المسألة مش موجودة');
 
+    // مسألة مسابقة لسه مابدأتش: التلميحات زي النص بالظبط — مقفولة لحد
+    // البداية (كان أي مسجّل يقدر يفتح تلميحاتها من هنا من غير القفل ده).
+    if (!isAdmin(req.user)) {
+      const sealedIds = await loadSealedProblemIds(supabaseAdmin);
+      if (problemSealDecision({ problemId: problem.id, sealedIds }).sealed) {
+        throw forbidden(SEALED_MESSAGE);
+      }
+    }
+
     const { data: hints, error: hintsError } = await supabaseAdmin
       .from('problem_hints')
       .select('level, title, text, penalty_pct')
@@ -284,10 +293,18 @@ problemsRouter.get('/:slug/solution', requireAuth, async (req, res, next) => {
   try {
     const { data: problem } = await supabaseAdmin
       .from('problems')
-      .select('id')
+      .select('id, is_published')
       .eq('slug', req.params.slug)
       .maybeSingle();
-    if (!problem) throw notFound('المسألة مش موجودة');
+    if (!problem || (!problem.is_published && !isAdmin(req.user))) throw notFound('المسألة مش موجودة');
+
+    // نفس قفل المسابقة: حل مسألة لسه مابدأتش مايظهرش حتى للي حلّها في البنك
+    if (!isAdmin(req.user)) {
+      const sealedIds = await loadSealedProblemIds(supabaseAdmin);
+      if (problemSealDecision({ problemId: problem.id, sealedIds }).sealed) {
+        throw forbidden(SEALED_MESSAGE);
+      }
+    }
 
     if (!isAdmin(req.user)) {
       const { count } = await supabaseAdmin

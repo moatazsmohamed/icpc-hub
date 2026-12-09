@@ -71,10 +71,21 @@ export function getSession() {
   return memory;
 }
 
-export function saveSession(session) {
+export function saveSession(session, { remember = true } = {}) {
   memory = session ?? null;
   const serialized = JSON.stringify(session);
-  for (const store of availableStores()) {
+  let stores = availableStores();
+  if (!remember) {
+    // "افتكرني" متشال: الجلسة لتاب المتصفح الحالي بس (sessionStorage + الذاكرة)،
+    // وأي نسخة دائمة أقدم بتتشال عشان ما تفضلش عايشة بعد قفل المتصفح.
+    try {
+      window.localStorage?.removeItem(SESSION_KEY);
+    } catch {
+      /* ignore */
+    }
+    stores = stores.filter((s) => s === window.sessionStorage);
+  }
+  for (const store of stores) {
     try {
       store.setItem(SESSION_KEY, serialized);
     } catch {

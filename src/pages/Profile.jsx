@@ -1,11 +1,22 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import AppShell from '../components/AppShell';
 import Stat from '../components/Stat';
 import DifficultyBadge from '../components/DifficultyBadge';
 import DeleteAccount from '../components/DeleteAccount';
 import { verdictStyle } from '../lib/uiMaps.js';
-import { profileFromApi } from '../lib/adapters.js';
-import { me, mySubmissions, listAllProblems, leaderboard, myTeam } from '../lib/endpoints.js';
+import { profileFromApi, whenLabel } from '../lib/adapters.js';
+import {
+  me,
+  mySubmissions,
+  listAllProblems,
+  leaderboard,
+  myTeam,
+  communityAnnouncements,
+  listContests,
+  requestCoachRole,
+} from '../lib/endpoints.js';
+import { currentUser } from '../lib/session.js';
 
 import { useResource } from '../lib/hooks.js';
 import {
@@ -36,19 +47,54 @@ const dayColor = (v) => {
 
 /** الملف الشخصي: بروفايل المستخدم + تسليماته + ترتيبه، كله من الـ API. */
 async function loadProfile() {
-  const [profile, mine, list, board, team] = await Promise.all([
+  // زائر: مفيش طلبات أصلًا — البوابة بتترسم فورًا من غير 401 في الكونسول
+  if (!currentUser()) return null;
+  const [profile, mine, list, board, team, announcements, contests] = await Promise.all([
     me(),
     mySubmissions(100),
     listAllProblems(),
     leaderboard().catch(() => null),
     myTeam().catch(() => null),
+    communityAnnouncements({ limit: 3 }).catch(() => ({ items: [] })),
+    listContests().catch(() => ({ items: [] })),
   ]);
-  return profileFromApi({ profile: profile.user, mine, list, board, team });
+  return {
+    ...profileFromApi({ profile: profile.user, mine, list, board, team }),
+    announcements: announcements?.items ?? [],
+    contests: (contests?.items ?? []).slice(0, 3),
+  };
 }
 
 export default function Profile() {
   const t = useT();
   const { data, loading, error } = useResource(loadProfile);
+  const [coachReq, setCoachReq] = useState({ busy: false, done: false, error: null });
+  const sessionUser = currentUser();
+
+  // زائر: رسالة دخول واضحة بدل خطأ توكن خام
+  if (!sessionUser) {
+    return (
+      <AppShell title={t('ملفي الشخصي')} crumb="ملفي الشخصي">
+        <div className="card empty">
+          <p style={{ margin: '0 0 12px', lineHeight: 1.8 }}>{t('ملفك الشخصي وتقدمك بيظهر بعد تسجيل الدخول.')}</p>
+          <Link to="/login" className="btn btn--primary btn--sm">
+            {t('تسجيل الدخول')}
+          </Link>
+        </div>
+      </AppShell>
+    );
+  }
+
+  const submitCoachRequest = async () => {
+    if (coachReq.busy || coachReq.done) return;
+    setCoachReq({ busy: true, done: false, error: null });
+    try {
+      await requestCoachRole();
+      setCoachReq({ busy: false, done: true, error: null });
+    } catch (err) {
+      setCoachReq({ busy: false, done: false, error: err?.message || t('مش قادر أبعت الطلب دلوقتي') });
+    }
+  };
 
   if (!data) {
     return (
@@ -60,8 +106,18 @@ export default function Profile() {
     );
   }
 
-  const { user, stats, topicProgress, activityGrid, achievements, weeklyPlan, recentSubmissions, solvedProblems } =
-    data;
+  const {
+    user,
+    stats,
+    topicProgress,
+    activityGrid,
+    achievements,
+    weeklyPlan,
+    recentSubmissions,
+    solvedProblems,
+    announcements = [],
+    contests = [],
+  } = data;
   const totalActive = activityGrid.flat().filter((v) => v > 0).length;
   const doneGoals = weeklyPlan.filter((w) => w.value >= 100).length;
 
@@ -138,6 +194,82 @@ export default function Profile() {
           icon={<IconClock width={14} height={14} />}
         />
       </div>
+
+      <div className="two-col">
+        <div className="card">
+          <div className="card__head">
+            <div>
+              <div className="card__title">{t('آخر الإعلانات')}</div>
+              <div className="card__hint">{t('من مدربين المنصة والأدمن')}</div>
+            </div>
+            <Link to="/community" className="card__link" style={{ marginInlineStart: 'auto' }}>
+              {t('المجتمع')}
+            </Link>
+          </div>
+          <div className="card__body">
+            {announcements.length === 0 && <div className="hint__text">{t('لسه مفيش إعلانات.')}</div>}
+            {announcements.map((a) => (
+              <div key={a.id} style={{ paddingBlock: 8, borderBottom: '1px solid rgba(var(--tint),0.05)' }}>
+                {a.title && <div style={{ fontWeight: 700, fontSize: 13.5 }}>{a.title}</div>}
+                <div className="hint__text" dir="auto">{a.body}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="card">
+          <div className="card__head">
+            <div>
+              <div className="card__title">{t('مسابقات منشورة')}</div>
+              <div className="card__hint">{t('الأقرب في الوقت')}</div>
+            </div>
+            <Link to="/contest" className="card__link" style={{ marginInlineStart: 'auto' }}>
+              {t('المحاكاة الحية')}
+            </Link>
+          </div>
+          <div className="card__body">
+            {contests.length === 0 && <div className="hint__text">{t('لسه مفيش مسابقات منشورة.')}</div>}
+            {contests.map((c) => (
+              <div key={c.id} style={{ paddingBlock: 8, borderBottom: '1px solid rgba(var(--tint),0.05)' }}>
+                <div style={{ fontWeight: 700, fontSize: 13.5 }}>{t(c.name)}</div>
+                <div className="hint__text">
+                  {t('تبدأ')} {t(whenLabel(c.start_time))} · {t('تنتهي')} {t(whenLabel(c.end_time))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {sessionUser?.role === 'student' && (
+        <div className="card">
+          <div className="card__head">
+            <div>
+              <div className="card__title">{t('دور المدرب')}</div>
+              <div className="card__hint">{t('لو بتدرب فريق، اطلب تفعيل دور المدرب والأدمن هيوافق عليه من لوحة الإدارة.')}</div>
+            </div>
+          </div>
+          <div className="card__body">
+            {coachReq.done ? (
+              <p role="status" style={{ margin: 0, color: 'var(--accent)', fontWeight: 600 }}>
+                {t('الطلب اتبعت. أول ما الأدمن يفعّل دور المدرب هتلاقي لوحة المدرب ظاهرة في التنقّل.')}
+              </p>
+            ) : (
+              <>
+                <button type="button" className="btn btn--secondary btn--sm" onClick={submitCoachRequest} disabled={coachReq.busy}>
+                  <IconUsers width={14} height={14} />
+                  {coachReq.busy ? t('بيتبعت…') : t('اطلب دور مدرب')}
+                </button>
+                {coachReq.error && (
+                  <p role="alert" style={{ margin: '10px 0 0', color: 'var(--hard)', fontSize: 13 }}>
+                    {t(coachReq.error)}
+                  </p>
+                )}
+              </>
+            )}
+          </div>
+        </div>
+      )}
 
       <div className="two-col">
         <div className="stack">

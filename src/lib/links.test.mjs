@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 /**
  * مفيش لينك ميت: كل `to="/..."` ثابت في الصفحات والمكوّنات لازم يطابق مسار
@@ -32,7 +33,8 @@ function sourceFiles(dir) {
   return out;
 }
 
-const files = [...sourceFiles(new URL('../pages', import.meta.url).pathname), ...sourceFiles(new URL('../components', import.meta.url).pathname)];
+// fileURLToPath مش pathname — pathname متشفّر وبيبدأ بـ / على ويندوز.
+const files = [...sourceFiles(fileURLToPath(new URL('../pages', import.meta.url))), ...sourceFiles(fileURLToPath(new URL('../components', import.meta.url)))];
 
 function staticLinks(source) {
   const links = [];

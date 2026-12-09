@@ -60,4 +60,27 @@ export default {
     'Sign-in and registration go to the platform server. No key or secret is stored in the front-end code, and the token lives only in the session.',
   'تسجيل الدخول وإنشاء الحساب بيتبعتوا للـ API الحقيقي على {host}. مفيش أي مفتاح أو سر مخزّن في كود الواجهة، والتوكن بيتخزن في الجلسة بس.':
     'Sign-in and registration go to the real API at {host}. No key or secret is stored in the front-end code, and the token lives only in the session.',
+
+  // دورة حياة الدور + انتهاء الجلسة + رسايل السيرفر (بتتعرّض عبر t(error))
+  'جلستك انتهت. سجّل دخول تاني عشان تكمل.': 'Your session has expired. Sign in again to continue.',
+  'حساب المدرب بيحتاج موافقة أدمن: اعمل حسابك عادي، وبعد تأكيد الإيميل اطلب دور المدرب من ملفك الشخصي والأدمن هيفعّله.':
+    'A coach account needs admin approval: create your account normally, then request the coach role from your profile after confirming your email — an admin activates it.',
+  'لو ناوي تدرب فريق: بعد ما تأكد إيميلك وتدخل، اطلب دور المدرب من ملفك الشخصي والأدمن هيفعّله.':
+    'If you plan to coach a team: after confirming your email and signing in, request the coach role from your profile and an admin will activate it.',
+  'إخفاء كلمة المرور': 'Hide password',
+  'إظهار كلمة المرور': 'Show password',
+  'مش قادر أعمل الحساب دلوقتي': "I can't create the account right now",
+  'الإيميل أو الباسورد غلط': 'Wrong email or password',
+  'الحساب مقفول مؤقتًا بعد محاولات فاشلة كتير': 'This account is temporarily locked after too many failed attempts',
+  'الجلسة انتهت، سجل دخول تاني': 'Your session has expired — sign in again',
+  'التوكن غلط أو انتهت صلاحيته': 'Invalid or expired token',
+  'البروفايل مش جاهز، جرّب تاني': 'Profile is not ready yet — try again',
+  'البيانات المرسلة فيها مشكلة': 'The submitted data has a problem',
+  'الباسورد 10 حروف على الأقل': 'Password must be at least 10 characters',
+  'الباسورد مينفعش فيه مسافات': 'Password cannot contain spaces',
+  'الـ API مش متاح دلوقتي': 'The API is not available right now',
+  'مش قادر أوصل للـ API': "Can't reach the API",
+  'الـ API اتأخر في الرد': 'The API took too long to respond',
+  'السيرفر مش متاح دلوقتي': 'The server is not available right now',
+  'الدور لازم يكون student أو coach أو admin': 'Role must be student, coach, or admin',
 };

@@ -39,8 +39,15 @@ async function canViewTeam(user, teamId) {
   return Boolean(member);
 }
 
+/** دور المشاهد للفريق: مدرب الفريق وأدمن يشوفوا الكل، العضو العادي (طالب) يشوف نفسه بس. */
+function viewerRoleFor(team, user) {
+  if (isAdmin(user)) return 'admin';
+  return team.coach_id === user.id ? 'coach' : 'member';
+}
+
 /** كل الأرقام اللي لوحة المدرب محتاجاها لفريق واحد. */
-async function loadDashboard(team) {
+async function loadDashboard(team, viewer) {
+  const viewerRole = viewerRoleFor(team, viewer);
   const [{ data: memberRows }, { data: coach }, { data: problems }] = await Promise.all([
     supabaseAdmin
       .from('team_members')
@@ -50,13 +57,16 @@ async function loadDashboard(team) {
     supabaseAdmin.from('problems').select('id, topic'),
   ]);
 
-  const members = (memberRows ?? []).map((row) => ({
+  const mappedMembers = (memberRows ?? []).map((row) => ({
     user_id: row.user_id,
     name: row.user?.name ?? 'عضو',
     handle: row.user?.handle ?? null,
     role: row.role,
     joined_at: row.joined_at,
   }));
+  // الطالب العضو بياخد صفه هو بس: تسليمات وأداء زمايله بياناتهم الخاصة،
+  // والمدرب/الأدمن بس اللي بيشوف الفريق كله. الفلترة هنا في السيرفر.
+  const members = viewerRole === 'member' ? mappedMembers.filter((m) => m.user_id === viewer.id) : mappedMembers;
   const memberIds = members.map((m) => m.user_id);
 
   const { data: submissions } = memberIds.length
@@ -86,6 +96,7 @@ async function loadDashboard(team) {
   });
 
   return {
+    viewer_role: viewerRole,
     team: {
       id: team.id,
       name: team.name,
@@ -101,34 +112,37 @@ async function loadDashboard(team) {
 /** الفريق بتاعي — لازم يتسجل قبل /:id عشان مايتفسّرش كـ id. */
 teamsRouter.get('/mine', requireAuth, async (req, res, next) => {
   try {
-    const { data: membership } = await supabaseAdmin
-      .from('team_members')
-      .select('team_id')
-      .eq('user_id', req.user.id)
+    // فريق بيدرّبه هو الأول (لو مدرب وعضو في فريق تاني، لوحته هي فريقه هو)،
+    // وبعدها الفريق اللي هو عضو فيه كطالب.
+    let team = null;
+    const { data: owned } = await supabaseAdmin
+      .from('teams')
+      .select('id, name, university, coach_id, created_at')
+      .eq('coach_id', req.user.id)
       .limit(1)
       .maybeSingle();
+    team = owned ?? null;
 
-    let team = null;
-    if (membership?.team_id) {
-      const { data } = await supabaseAdmin
-        .from('teams')
-        .select('id, name, university, coach_id, created_at')
-        .eq('id', membership.team_id)
-        .maybeSingle();
-      team = data;
-    } else {
-      const { data } = await supabaseAdmin
-        .from('teams')
-        .select('id, name, university, coach_id, created_at')
-        .eq('coach_id', req.user.id)
+    if (!team) {
+      const { data: membership } = await supabaseAdmin
+        .from('team_members')
+        .select('team_id')
+        .eq('user_id', req.user.id)
         .limit(1)
         .maybeSingle();
-      team = data;
+      if (membership?.team_id) {
+        const { data } = await supabaseAdmin
+          .from('teams')
+          .select('id, name, university, coach_id, created_at')
+          .eq('id', membership.team_id)
+          .maybeSingle();
+        team = data;
+      }
     }
 
     if (!team) throw notFound('إنت مش عضو في فريق');
 
-    res.json(await loadDashboard(team));
+    res.json(await loadDashboard(team, req.user));
   } catch (err) {
     next(err);
   }
@@ -146,7 +160,7 @@ teamsRouter.get('/:id', requireAuth, async (req, res, next) => {
     if (error) throw error;
     if (!team) throw notFound('الفريق مش موجود');
 
-    res.json(await loadDashboard(team));
+    res.json(await loadDashboard(team, req.user));
   } catch (err) {
     next(err);
   }
@@ -224,10 +238,13 @@ teamsRouter.post('/join', requireAuth, teamActionLimiter, async (req, res, next)
 
     const { data: team } = await supabaseAdmin
       .from('teams')
-      .select('id, name')
+      .select('id, name, coach_id')
       .eq('invite_code', invite_code)
       .maybeSingle();
     if (!team) throw notFound('كود الدعوة غلط');
+
+    // مدرب الفريق مش بينضم له كعضو (هو مديره من teams.coach_id)
+    if (team.coach_id === req.user.id) throw conflict('إنت مدرب الفريق ده بالفعل');
 
     const { data: existing } = await supabaseAdmin
       .from('team_members')
@@ -236,6 +253,18 @@ teamsRouter.post('/join', requireAuth, teamActionLimiter, async (req, res, next)
       .eq('user_id', req.user.id)
       .maybeSingle();
     if (existing) throw conflict('إنت عضو في الفريق ده بالفعل');
+
+    // عضوية واحدة بس: /mine بيرجّع فريق واحد، فالانضمام التاني بيبقى غامض.
+    // الطالب يسيب فريقه الحالي الأول (POST /leave) وبعدها ينضم.
+    const { data: otherMembership } = await supabaseAdmin
+      .from('team_members')
+      .select('team_id')
+      .eq('user_id', req.user.id)
+      .limit(1)
+      .maybeSingle();
+    if (otherMembership) {
+      throw conflict('إنت عضو في فريق بالفعل — سيب فريقك الحالي الأول وبعدها انضم');
+    }
 
     const { error } = await supabaseAdmin
       .from('team_members')

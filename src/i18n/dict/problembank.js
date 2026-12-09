@@ -41,4 +41,7 @@ export default {
   'من {n} مسألة': 'of {n} problems',
   'وضع الديمو: البيانات تجريبية لأن الـ API مش متاح': 'Demo mode: data is sample data because the API is unavailable',
   'نسب الحل محسوبة من التسليمات الحقيقية على المنصة': 'Solve rates are calculated from real submissions on the platform',
+  'السابق': 'Previous',
+  'التالي': 'Next',
+  'صفحات المسائل': 'Problem pages',
 };

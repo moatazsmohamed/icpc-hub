@@ -84,7 +84,9 @@ contestsRouter.get('/:slug', optionalAuth, async (req, res, next) => {
   }
 });
 
-contestsRouter.get('/:slug/scoreboard', requireAuth, async (req, res, next) => {
+// الترتيب لمسابقة عامة متاح للزوار كمان (بيانات مجمّعة بس، زي الترتيب العام)،
+// والمسابقة الخاصة بتفضل مقفولة: canAccessContest بيرفض الزائر عليها بـ 404.
+contestsRouter.get('/:slug/scoreboard', optionalAuth, async (req, res, next) => {
   try {
     const contest = await loadContest(req.params.slug);
     if (!(await canAccessContest(supabaseAdmin, req.user, contest))) throw notFound('المسابقة مش موجودة');
@@ -93,7 +95,10 @@ contestsRouter.get('/:slug/scoreboard', requireAuth, async (req, res, next) => {
     const live = Date.now() < new Date(contest.end_time).getTime();
     // كاش قصير + dedupe: كل الطلبات المتزامنة لنفس المسابقة ونفس نوع المشاهد
     // بتتحسب مرة واحدة بدل ٤٠ مرة. الصلاحية بتتفحص فوق قبل الكاش كل مرة.
-    const payload = await remember(`scoreboard:${contest.id}:${viewerIsAdmin ? 'admin' : 'team'}:${live ? 'live' : 'ended'}`, async () => {
+    // نوع المشاهد في مفتاح الكاش: الزائر بياخد نسخة من غير team_id، فلازم
+    // تبقى منفصلة عن نسخة المسجّل — وإلا الكاش يسرّب له المعرّفات.
+    const viewerKind = viewerIsAdmin ? 'admin' : req.user ? 'team' : 'guest';
+    const payload = await remember(`scoreboard:${contest.id}:${viewerKind}:${live ? 'live' : 'ended'}`, async () => {
       const [{ data: links }, { data: teams }, { data: members }, { data: submissions }] = await Promise.all([
         supabaseAdmin
           .from('contest_problems')
@@ -127,15 +132,19 @@ contestsRouter.get('/:slug/scoreboard', requireAuth, async (req, res, next) => {
       return {
         contest: { id: contest.id, name: contest.name, start_time: contest.start_time, end_time: contest.end_time },
         columns: (links ?? []).map((l) => l.code),
-        rows: rows.map((row) => ({
-          ...row,
-          cells: Object.fromEntries(
-            Object.entries(row.cells).map(([code, cell]) => [
-              code,
-              { ...cell, display: cell.status === 'solved' ? formatMinutes(cell.time) : cell.attempts || '' },
-            ]),
-          ),
-        })),
+        rows: rows.map((row) => {
+          // الزائر ماياخدش team_id (معرّفات داخلية) — البيانات العامة للترتيب بس
+          const { team_id, ...base } = row;
+          return {
+            ...(req.user ? row : base),
+            cells: Object.fromEntries(
+              Object.entries(row.cells).map(([code, cell]) => [
+                code,
+                { ...cell, display: cell.status === 'solved' ? formatMinutes(cell.time) : cell.attempts || '' },
+              ]),
+            ),
+          };
+        }),
         frozen: !viewerIsAdmin && live,
       };
     });

@@ -23,6 +23,7 @@ import {
 import { problemFromApiDetail, verdictKey } from '../lib/adapters.js';
 import { pollUntil, useResource } from '../lib/hooks.js';
 import { IconArrow, IconCheck, IconLock, IconPlay, IconSend, IconSpark } from '../components/Icons';
+import { currentUser } from '../lib/session.js';
 import { useT, useLanguage, setLanguage as setUiLanguage } from '../i18n/index.js';
 
 /** علامة داخلية: الـ slug مش موجود في وضع الديمو. */
@@ -105,6 +106,10 @@ export default function ProblemSolve() {
   const openNextHint = async () => {
     if (!problem) return;
     if (openingHint) return;
+    if (!currentUser()) {
+      setHintError(t('سجّل دخولك الأول عشان تفتح التلميحات'));
+      return;
+    }
     setOpeningHint(true);
     setHintError(null);
     try {
@@ -127,6 +132,10 @@ export default function ProblemSolve() {
 
   const submit = async () => {
     if (!problem || judging) return;
+    if (!currentUser()) {
+      setSubmitError(t('سجّل دخولك الأول عشان تسلّم'));
+      return;
+    }
     setJudging(true);
     setVerdict(null);
     setSubmitError(null);
@@ -241,6 +250,17 @@ export default function ProblemSolve() {
           ))}
         </div>
       </div>
+
+      {!currentUser() && (
+        <div className="card" style={{ padding: '14px 18px', display: 'flex', flexWrap: 'wrap', gap: 12, alignItems: 'center' }} role="status">
+          <span style={{ flex: '1 1 280px', lineHeight: 1.8 }}>
+            {t('تقدر تقرا البيان وتتصفح المسائل من غير حساب — الحل والتسليم والتلميحات محتاجين تسجيل دخول.')}
+          </span>
+          <Link to="/login" className="btn btn--primary btn--sm">
+            {t('تسجيل الدخول')}
+          </Link>
+        </div>
+      )}
 
       <div className="solve">
         {/* بيان المسألة */}
@@ -387,14 +407,29 @@ export default function ProblemSolve() {
                 {t('حفظ تلقائي')}
               </span>
               <span className="editor-bar__spacer" />
-              <button className="btn btn--ghost btn--sm" type="button" onClick={submit} disabled={judging}>
-                <IconPlay width={14} height={14} />
-                {t('تشغيل')}
-              </button>
-              <button className="btn btn--primary btn--sm" type="button" onClick={submit} disabled={judging}>
-                <IconSend width={14} height={14} />
-                {t('تسليم')}
-              </button>
+              {currentUser() ? (
+                <>
+                  <button className="btn btn--ghost btn--sm" type="button" onClick={submit} disabled={judging}>
+                    <IconPlay width={14} height={14} />
+                    {t('تشغيل')}
+                  </button>
+                  <button className="btn btn--primary btn--sm" type="button" onClick={submit} disabled={judging}>
+                    <IconSend width={14} height={14} />
+                    {t('تسليم')}
+                  </button>
+                </>
+              ) : (
+                <>
+                  <Link className="btn btn--ghost btn--sm" to="/login">
+                    <IconPlay width={14} height={14} />
+                    {t('تشغيل')}
+                  </Link>
+                  <Link className="btn btn--primary btn--sm" to="/login">
+                    <IconSend width={14} height={14} />
+                    {t('تسليم')}
+                  </Link>
+                </>
+              )}
             </div>
             <Suspense
               fallback={

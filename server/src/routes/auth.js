@@ -12,10 +12,10 @@
 import { Router } from 'express';
 import { supabaseAdmin, supabaseAuth } from '../lib/supabase.js';
 import { forgotPasswordSchema, loginSchema, parse, refreshSchema, registerSchema, resetPasswordSchema } from '../lib/validate.js';
-import { badRequest, tooMany, unauthorized } from '../lib/errors.js';
+import { badRequest, conflict, tooMany, unauthorized } from '../lib/errors.js';
 import { clientIp } from '../lib/sanitize.js';
 import { log, securityEvent } from '../lib/logger.js';
-import { loginEmailThrottle, loginIpLimiter, loginThrottle, refreshLimiter, registerLimiter } from '../lib/rateLimit.js';
+import { loginEmailThrottle, loginIpLimiter, loginThrottle, refreshLimiter, registerLimiter, teamActionLimiter } from '../lib/rateLimit.js';
 import { buildCreateUserPayload, buildSignupConfirmRequest, registerResponseBody } from '../lib/registration.js';
 import { validateDeleteRequest, teamBlockMessage } from '../lib/accountDeletion.js';
 import { requireAuth } from '../lib/auth.js';
@@ -217,6 +217,39 @@ authRouter.post('/logout', requireAuth, async (req, res, next) => {
     await supabaseAdmin.auth.admin.signOut(req.user.token).catch(() => {});
     await audit('auth.logout', { userId: req.user.id, ip: clientIp(req) });
     res.status(204).end();
+  } catch (err) {
+    next(err);
+  }
+});
+
+/**
+ * طلب تفعيل دور مدرب — الطالب بيطلبه من ملفه الشخصي، والأدمن هو اللي
+ * يوافق من لوحة الإدارة (PATCH /api/admin/users/:id/role). الطلب بيتسجل
+ * في audit_log بس ومابيغيّرش الدور: محدش يرقّي نفسه.
+ */
+authRouter.post('/coach-request', requireAuth, teamActionLimiter, async (req, res, next) => {
+  try {
+    if (req.user.role !== 'student') {
+      throw conflict('حسابك دوره مش طالب — دور المدرب مفعّل عندك بالفعل أو أعلى');
+    }
+
+    const { data: existing, error } = await supabaseAdmin
+      .from('audit_log')
+      .select('id')
+      .eq('user_id', req.user.id)
+      .eq('action', 'coach.requested')
+      .limit(1);
+    if (error) throw error;
+    if (existing?.length) {
+      throw conflict('طلب دور المدرب اتبعت قبل كده — الأدمن بيراجعه من لوحة الإدارة');
+    }
+
+    await audit('coach.requested', {
+      userId: req.user.id,
+      ip: clientIp(req),
+      meta: { current_role: req.user.role },
+    });
+    res.status(201).json({ requested: true });
   } catch (err) {
     next(err);
   }

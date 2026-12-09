@@ -10,14 +10,16 @@
 import { Router } from 'express';
 import { selectAllRows, supabaseAdmin } from '../lib/supabase.js';
 import { requireAuth, requireRole } from '../lib/auth.js';
-import { badRequest, notFound } from '../lib/errors.js';
+import { badRequest, conflict, notFound } from '../lib/errors.js';
 import {
   adminContestPatchSchema,
   adminContestProblemsSchema,
   adminContestSchema,
   adminProblemPatchSchema,
+  adminUserRoleSchema,
   parse,
 } from '../lib/validate.js';
+import { roleChangeDecision } from '../lib/roleChange.js';
 import {
   contestListRow,
   contestProblemRows,
@@ -43,18 +45,108 @@ function checkId(id, label = 'المعرّف') {
 }
 
 /** سطر في audit_log لكل تعديل إداري. الفشل هنا مايوقفش العملية. */
-async function audit(req, action, target) {
+async function audit(req, action, target, meta) {
   try {
     await supabaseAdmin.from('audit_log').insert({
       user_id: req.user.id,
       action,
       target: target ? String(target).slice(0, 200) : null,
       client_ip: clientIp(req) ?? null,
+      ...(meta ? { meta } : {}),
     });
   } catch (err) {
     log.warn('admin.audit_failed', { action, error: String(err?.message ?? err) });
   }
 }
+
+/* ============================ المستخدمون والأدوار ============================ */
+
+/**
+ * قائمة المستخدمين لإدارة الأدوار. الإيميلات مش بترجع هنا (الجدول العام
+ * مفيهوش إيميل أصلًا — الإيميل في auth.users): name/handle/role/university
+ * ولو الحساب طلب دور مدرب قبل كده (coach_requested من audit_log).
+ */
+adminRouter.get('/users', async (_req, res, next) => {
+  try {
+    const [{ data: users, error }, { data: requests, error: reqError }] = await Promise.all([
+      supabaseAdmin
+        .from('users')
+        .select('id, handle, name, role, university, faculty, created_at')
+        .order('created_at', { ascending: false })
+        .limit(200),
+      supabaseAdmin
+        .from('audit_log')
+        .select('user_id')
+        .eq('action', 'coach.requested')
+        .order('created_at', { ascending: false })
+        .limit(1000),
+    ]);
+    if (error) throw error;
+    if (reqError) throw reqError;
+
+    const requested = new Set((requests ?? []).map((r) => r.user_id));
+    const items = (users ?? []).map((u) => ({ ...u, coach_requested: requested.has(u.id) }));
+    res.json({
+      items,
+      pending_coach_requests: items.filter((u) => u.coach_requested && u.role === 'student').length,
+    });
+  } catch (err) {
+    next(err);
+  }
+});
+
+/**
+ * تغيير دور مستخدم — أدمن بس (حماية الراوتر)، وممنوع تغيير دور النفس
+ * أو تنزيل آخر أدمن (roleChangeDecision). كل تغيير بيتسجل في audit_log
+ * بالدورين القديم والجديد.
+ */
+adminRouter.patch('/users/:id/role', async (req, res, next) => {
+  try {
+    const id = checkId(req.params.id, 'معرّف المستخدم');
+    const { role: nextRole } = parse(adminUserRoleSchema, req.body);
+
+    const { data: target, error } = await supabaseAdmin
+      .from('users')
+      .select('id, handle, name, role')
+      .eq('id', id)
+      .maybeSingle();
+    if (error) throw error;
+    if (!target) throw notFound('المستخدم مش موجود');
+
+    const { count: adminCount } = await supabaseAdmin
+      .from('users')
+      .select('id', { count: 'exact', head: true })
+      .eq('role', 'admin');
+
+    const decision = roleChangeDecision({
+      actorId: req.user.id,
+      targetId: id,
+      targetRole: target.role,
+      nextRole,
+      adminCount: adminCount ?? 0,
+    });
+    if (!decision.ok) {
+      if (decision.status === 409) throw conflict(decision.message);
+      throw badRequest(decision.message);
+    }
+    if (!decision.changed) {
+      return res.json({ user: target, changed: false });
+    }
+
+    const { data, error: updateError } = await supabaseAdmin
+      .from('users')
+      .update({ role: nextRole })
+      .eq('id', id)
+      .select('id, handle, name, role')
+      .maybeSingle();
+    if (updateError) throw updateError;
+
+    await audit(req, 'admin.role_changed', id, { from_role: target.role, to_role: nextRole });
+    res.json({ user: data, changed: true });
+  } catch (err) {
+    next(err);
+  }
+});
 
 /* ============================ المسائل ============================ */
 

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import AppShell from '../components/AppShell';
 import { listContests, getContest, getScoreboard, getContestFeed, myTeam } from '../lib/endpoints.js';
+import { getSession } from '../lib/session.js';
 import { contestFromApi, minutesToClock } from '../lib/adapters.js';
 import { useResource } from '../lib/hooks.js';
 import { IconClock, IconUsers, IconTrophy, IconBolt } from '../components/Icons';
@@ -13,7 +14,7 @@ const pad = (n) => String(n).padStart(2, '0');
  * /scoreboard (بيتحسب في السيرفر من التسليمات الفعلية)، والتغذية من /feed.
  * التحديث كل 10 ثواني — مفيش refresh من المستخدم.
  */
-async function loadContest() {
+async function loadContest(slugOverride) {
   const list = await listContests();
   const items = list.items ?? [];
   if (!items.length) return null;
@@ -22,15 +23,18 @@ async function loadContest() {
   const active = items.find(
     (c) => new Date(c.start_time).getTime() <= now && now <= new Date(c.end_time).getTime(),
   );
-  const chosen = active ?? items[0];
+  const chosen =
+    (slugOverride && items.find((c) => c.slug === slugOverride)) || active || items[0];
 
-  // المسابقة نفسها لازم تتحمّل، لكن اللوحة والـ feed مش لازم: مسابقة لسه
-  // مابدأتش بترجّع 403 عليهم، وكانت بتوقّع الصفحة كلها على بيانات تجريبية.
+  // تفاصيل المسابقة (قايمة المسائل) أساسية، لكن فشلها لوحده مايوقعش الصفحة:
+  // بنرجع لبيانات القايمة (الاسم والوقت) وأعمدة اللوحة من الـ scoreboard.
+  // القايمة نفسها لو فشلت دي الحالة اللي بتظهر كخطأ — من غير تخمين.
   const [detail, board, feed, team] = await Promise.all([
-    getContest(chosen.slug),
+    getContest(chosen.slug).catch(() => null),
     getScoreboard(chosen.slug).catch(() => null),
     getContestFeed(chosen.slug).catch(() => null),
-    myTeam().catch(() => null),
+    // فريق المستخدم للتمييز في اللوحة — للزائر مفيش نداء أصلًا (404 متوقع)
+    (getSession()?.user ? myTeam() : Promise.resolve(null)).catch(() => null),
   ]);
 
   const meta = detail?.contest ?? chosen;
@@ -44,9 +48,13 @@ async function loadContest() {
 
 export default function LiveContest() {
   const t = useT();
+  const [chosenSlug, setChosenSlug] = useState(null);
+  const { data: contestList } = useResource(() => listContests().catch(() => ({ items: [] })), {
+    pollMs: 60000,
+  });
 
-  const { data: contest, source, loading, error, reload } = useResource(loadContest, {
-
+  const { data: contest, source, loading, error, reload } = useResource(() => loadContest(chosenSlug), {
+    deps: [chosenSlug],
     pollMs: 10000,
   });
 
@@ -89,14 +97,39 @@ export default function LiveContest() {
   const m = Math.floor((left % 3600) / 60);
   const s = left % 60;
 
+  const freezeMinutes = Math.max(0, Math.round(contest.durationMinutes - contest.freezeAfterMinutes));
   const startLabel = `${pad(new Date(contest.startAt).getHours())}:${pad(new Date(contest.startAt).getMinutes())}`;
   const myRow = contest.rows.find((r) => r.me);
   const first = Object.fromEntries(
     contest.problemList.filter((p) => p.first).map((p) => [p.code, p.first]),
   );
 
+  const contestItems = contestList?.items ?? [];
+  const activeSlug = chosenSlug ?? contest?.slug;
+
   return (
     <AppShell title={t('المحاكاة الحية')} crumb="المحاكاة الحية">
+      {contestItems.length > 1 && (
+        <div className="chips" role="tablist" aria-label={t('المسابقات')} style={{ marginBottom: 14 }}>
+          {contestItems.map((c) => {
+            const cStart = new Date(c.start_time).getTime();
+            const cEnd = new Date(c.end_time).getTime();
+            const label = now < cStart ? t('لسه مابدأتش') : now > cEnd ? t('خلصت') : t('جارية الآن');
+            return (
+              <button
+                key={c.slug}
+                type="button"
+                role="tab"
+                aria-selected={c.slug === activeSlug}
+                className={`chip${c.slug === activeSlug ? ' chip--active' : ''}`}
+                onClick={() => setChosenSlug(c.slug)}
+              >
+                {t(c.name)} <span className="chip__count">{label}</span>
+              </button>
+            );
+          })}
+        </div>
+      )}
       <div className="contest-head">
         <div>
           <div className="row" style={{ gap: 8 }}>
@@ -141,11 +174,17 @@ export default function LiveContest() {
           <div>
             <div className="card__title">{t('لوحة النتائج')}</div>
             <div className="card__hint">
-              {t('الترتيب بعدد المسائل المحلولة ثم مجموع الجزاء · الـ scoreboard بيتجمّد في آخر {n} دقيقة', { n: Math.round((contest.durationMinutes - contest.freezeAfterMinutes) / 1) })}
+              {freezeMinutes > 0
+                ? t('الترتيب بعدد المسائل المحلولة ثم مجموع الجزاء · الـ scoreboard بيتجمّد في آخر {n} دقيقة', { n: freezeMinutes })
+                : t('الترتيب بعدد المسائل المحلولة ثم مجموع الجزاء · مفيش تجميد في المسابقة دي')}
             </div>
           </div>
           <span className={`badge ${contest.frozen ? 'badge--warn' : 'badge--muted'}`} style={{ marginInlineStart: 'auto' }}>
-            {contest.frozen ? t('مجمّد') : t('يتجمّد عند {time}', { time: minutesToClock(contest.freezeAfterMinutes) })}
+            {contest.frozen
+              ? t('مجمّد')
+              : freezeMinutes > 0
+                ? t('يتجمّد عند {time}', { time: minutesToClock(contest.freezeAfterMinutes) })
+                : t('من غير تجميد')}
           </span>
         </div>
         <div className="table-wrap">

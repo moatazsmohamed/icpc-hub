@@ -14,13 +14,15 @@
 import { Router } from 'express';
 import { supabaseAdmin } from '../lib/supabase.js';
 import { notFound } from '../lib/errors.js';
-import { requireAuth, isAdmin } from '../lib/auth.js';
+import { optionalAuth, isAdmin } from '../lib/auth.js';
 import { canAccessContest } from '../lib/contestAccess.js';
 import { buildFeedItems, feedCutoffIso } from '../lib/contestFeed.js';
 
 export const contestFeedRouter = Router();
 
-contestFeedRouter.get('/:slug/feed', requireAuth, async (req, res, next) => {
+// الـ feed لمسابقة عامة متاح للزوار (أحداث مجمّعة، والـ freeze محترم)،
+// والخاصة مقفولة بـ canAccessContest تحت.
+contestFeedRouter.get('/:slug/feed', optionalAuth, async (req, res, next) => {
   try {
     const { data: contest, error } = await supabaseAdmin
       .from('contests')

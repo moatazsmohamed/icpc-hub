@@ -8,11 +8,11 @@ import { saveSession, clearSession, getSession } from './session.js';
 
 /* ============ المصادقة ============ */
 
-export async function login({ email, password }) {
+export async function login({ email, password, remember = true }) {
   const data = await api.post('/api/auth/login', { email, password }, { auth: false });
   const profile = await withToken(data.session.access_token, () => api.get('/api/auth/me'));
   const session = { ...data.session, user: profile.user };
-  saveSession(session);
+  saveSession(session, { remember });
   return session;
 }
 
@@ -24,31 +24,16 @@ export async function login({ email, password }) {
  * بدل جلسة، والواجهة بتوري الرسالة وتحوّل لوضع الدخول.
  * لو البيئة رجعت جلسة مع الرد، بترجع `{ needsEmailConfirmation: false, session, user }`.
  *
- * مفيش `role` في الـ body عن قصد: السيرفر بيجبر student، والترقية لـ coach
- * بتحصل من الأدمن.
+ * مفيش `role` في الـ body: الحساب بيبدأ student دايمًا، والترقية لـ coach
+ * أو admin بأدمن بس من لوحة الإدارة (طلب المدرب بيتم من الملف الشخصي
+ * بعد التأكيد — شوف requestCoachRole تحت).
  */
-export async function register({ email, password, name, handle, university, role }) {
+export async function register({ email, password, name, handle, university, remember = true }) {
   const body = { email, password, name };
   if (handle) body.handle = handle;
   if (university) body.university = university;
-  // الدور المختار (student / coach) بيتبعت مع التسجيل. السيرفر اللي لسه مش
-  // بيعرف الحقل بيرفضه بخطأ تحقق، وساعتها بنعيد الطلب من غير الدور بدل ما
-  // التسجيل كله يفشل.
-  if (role) body.role = role;
 
-  let data;
-  try {
-    data = await api.post('/api/auth/register', body, { auth: false });
-  } catch (err) {
-    const rejectedRole =
-      Boolean(body.role) &&
-      err?.status >= 400 &&
-      err.status < 500 &&
-      /role|دور/i.test(String(err?.message || ''));
-    if (!rejectedRole) throw err;
-    delete body.role;
-    data = await api.post('/api/auth/register', body, { auth: false });
-  }
+  const data = await api.post('/api/auth/register', body, { auth: false });
 
   if (!data?.session?.access_token) {
     return {
@@ -61,9 +46,12 @@ export async function register({ email, password, name, handle, university, role
 
   const profile = await withToken(data.session.access_token, () => api.get('/api/auth/me'));
   const session = { ...data.session, user: profile.user };
-  saveSession(session);
+  saveSession(session, { remember });
   return { needsEmailConfirmation: false, session, user: session.user };
 }
+
+/** طلب تفعيل دور مدرب: بيتسجل طلب عند السيرفر، والأدمن هو اللي يوافق. */
+export const requestCoachRole = () => api.post('/api/auth/coach-request', {});
 
 /** نداء بتوكن لسه مش متسجل في التخزين (بعد التسجيل/الدخول مباشرة). */
 async function withToken(token, fn) {
@@ -207,6 +195,10 @@ export const adminUpdateContest = (id, patch) =>
 
 export const adminSetContestProblems = (id, problemIds) =>
   api.put(`/api/admin/contests/${encodeURIComponent(id)}/problems`, { problem_ids: problemIds });
+
+export const adminListUsers = () => api.get('/api/admin/users');
+export const adminSetUserRole = (id, role) =>
+  api.patch(`/api/admin/users/${encodeURIComponent(id)}/role`, { role });
 
 /* ============ قدرات السيرفر ============ */
 

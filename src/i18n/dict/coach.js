@@ -18,7 +18,7 @@ export default {
   '{n} أعضاء محتاجين متابعة': '{n} members need follow-up',
   'مسائل الفريق': 'Team problems',
   'هذا الأسبوع': 'this week',
-  'متوسط نسبة القبول': 'Average acceptance rate',
+  'متوسط نسبة القبول': 'Avg. acceptance rate',
   'محسوب من تسليمات الأعضاء': 'Calculated from members\' submissions',
   'ترتيب الفريق': 'Team rank',
   'من {n} فريق في الدوري': 'of {n} teams in the league',
@@ -54,4 +54,9 @@ export default {
   'مفيش مواضيع عليها محاولات لسه.': 'No topic has attempts yet.',
   '{n} من {m} أعضاء تحت 60%': '{n} of {m} members under 60%',
   'محاولات: {n}': 'Attempts: {n}',
+
+  // نطاق العضو العادي في لوحة الفريق (السيرفر بيحدّد: بياناته هو بس)
+  'إنت عضو في الفريق': 'You are a team member',
+  'الأرقام المعروضة هنا تسليماتك وإتقانك إنت بس — لوحة الفريق الكاملة بتظهر للمدرب.':
+    'The numbers shown here are only your submissions and mastery — the full team dashboard is visible to the coach.',
 };

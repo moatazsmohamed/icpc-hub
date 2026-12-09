@@ -102,6 +102,7 @@ export default function Submissions() {
           </div>
         )}
 
+        {signedIn && (
         <div className="sb-filters" role="tablist" aria-label={t('تصفية التسليمات')}>
           {FILTERS.map((key) => (
             <button
@@ -116,6 +117,7 @@ export default function Submissions() {
             </button>
           ))}
         </div>
+        )}
 
         {signedIn && loading && <p className="sb-empty">{t('بيحمّل…')}</p>}
         {signedIn && error && <p className="sb-empty sb-empty--error">{t('مش قادر أجيب سجل التسليمات دلوقتي.')}</p>}

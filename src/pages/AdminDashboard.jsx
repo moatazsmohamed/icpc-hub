@@ -8,10 +8,13 @@ import {
   adminGetProblem,
   adminListContests,
   adminListProblems,
+  adminListUsers,
   adminSetContestProblems,
+  adminSetUserRole,
   adminUpdateContest,
   adminUpdateProblem,
 } from '../lib/endpoints.js';
+import { currentUser } from '../lib/session.js';
 import {
   contestFormBody,
   contestFormError,
@@ -52,6 +55,9 @@ export default function AdminDashboard() {
   const [busy, setBusy] = useState(false);
   const [problems, setProblems] = useState({ items: [], totals: {} });
   const [contests, setContests] = useState([]);
+  const [users, setUsers] = useState({ items: [], pending: 0 });
+  const [usersQuery, setUsersQuery] = useState('');
+  const meId = currentUser()?.id;
   const [query, setQuery] = useState('');
   const [status, setStatus] = useState('all');
   const [editing, setEditing] = useState(null);
@@ -65,6 +71,9 @@ export default function AdminDashboard() {
       const [problemPayload, contestPayload] = await Promise.all([adminListProblems(), adminListContests()]);
       setProblems(problemRowsFromApi(problemPayload));
       setContests(contestRowsFromApi(contestPayload));
+      // المستخدمون لوحدهم: فشلهم مايوقعش باقي اللوحة
+      const userPayload = await adminListUsers().catch(() => ({ items: [], pending_coach_requests: 0 }));
+      setUsers({ items: userPayload?.items ?? [], pending: userPayload?.pending_coach_requests ?? 0 });
     } catch (err) {
       setError(err);
     } finally {
@@ -206,7 +215,7 @@ export default function AdminDashboard() {
         <div className="page-head__text">
           <h1 className="page-title">{t('لوحة الإدارة')}</h1>
           <p className="page-sub">
-            {t('إدارة كاملة للمسائل والمسابقات: نشر وإلغاء نشر، تعديل، تستات وتلميحات مخفية.')}
+            {t('إدارة كاملة للمسائل والمسابقات والأدوار: نشر وإلغاء نشر، تعديل، وترقية مدربين.')}
           </p>
         </div>
         <div className="page-head__actions">
@@ -258,6 +267,16 @@ export default function AdminDashboard() {
           onClick={() => setTab('contests')}
         >
           {t('المسابقات')}
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={tab === 'users'}
+          className={`admin-tab ${tab === 'users' ? 'admin-tab--active' : ''}`}
+          onClick={() => setTab('users')}
+        >
+          {t('المستخدمون')}
+          {users.pending > 0 && <span className="chip__count">({users.pending})</span>}
         </button>
       </div>
 
@@ -673,6 +692,85 @@ export default function AdminDashboard() {
             </div>
           )}
         </>
+      )}
+
+      {tab === 'users' && (
+        <div className="card">
+          <div className="card__head">
+            <h2 className="card__title">{t('المستخدمون والأدوار')}</h2>
+            <input
+              className="input"
+              type="search"
+              value={usersQuery}
+              onChange={(e) => setUsersQuery(e.target.value)}
+              placeholder={t('دوّر بالاسم أو الـ handle')}
+              aria-label={t('بحث في المستخدمين')}
+              style={{ maxWidth: 260 }}
+            />
+          </div>
+          <div className="table-wrap">
+            <table className="table admin-table">
+              <thead>
+                <tr>
+                  <th>{t('المستخدم')}</th>
+                  <th>{t('الجامعة')}</th>
+                  <th>{t('الدور')}</th>
+                  <th>{t('طلب مدرب')}</th>
+                  <th>{t('انضم')}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {users.items
+                  .filter((u) => {
+                    const q = usersQuery.trim().toLowerCase();
+                    return !q || u.name?.toLowerCase().includes(q) || u.handle?.toLowerCase().includes(q);
+                  })
+                  .map((u) => (
+                    <tr key={u.id}>
+                      <td>
+                        <div className="admin-problem-title">{u.name}</div>
+                        <div className="admin-slug" dir="ltr">@{u.handle}</div>
+                      </td>
+                      <td>{u.university || '—'}</td>
+                      <td>
+                        <select
+                          className="select"
+                          value={u.role}
+                          disabled={busy || u.id === meId}
+                          aria-label={t('دور المستخدم')}
+                          style={{ width: 150, height: 33, fontSize: 12.5 }}
+                          onChange={(e) =>
+                            run(() => adminSetUserRole(u.id, e.target.value), t('الدور اتغيّر'))
+                          }
+                        >
+                          <option value="student">{t('طالب')}</option>
+                          <option value="coach">{t('مدرب')}</option>
+                          <option value="admin">{t('أدمن')}</option>
+                        </select>
+                        {u.id === meId && <div className="admin-slug">{t('ده حسابك — الدور بيتغيّر لحساب تاني بس')}</div>}
+                      </td>
+                      <td>
+                        {u.coach_requested && u.role === 'student' ? (
+                          <span className="badge badge--warn">{t('طلب مدرب معلّق')}</span>
+                        ) : (
+                          <span style={{ color: 'var(--muted-2)' }}>—</span>
+                        )}
+                      </td>
+                      <td className="num">{u.created_at ? String(u.created_at).slice(0, 10) : '—'}</td>
+                    </tr>
+                  ))}
+                {!users.items.length && !loading && (
+                  <tr>
+                    <td colSpan={5} className="admin-empty">
+                      {t('مفيش مستخدمين')}
+                    </td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
+          </div>
+          {loading && <div className="admin-empty">{t('جاري التحميل…')}</div>}
+        </div>
       )}
     </AppShell>
   );

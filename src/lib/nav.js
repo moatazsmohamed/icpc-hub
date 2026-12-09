@@ -25,9 +25,22 @@ export const NAV_LINKS = [
  */
 export const ADMIN_NAV_LINKS = [{ to: '/admin', label: 'لوحة الإدارة', icon: 'shield' }];
 
-/** روابط التنقّل للدور الحالي: الأدمن بيشوف روابطه مع الباقي. */
+/** صفحات محتاجة تسجيل دخول — مش بتظهر للزائر أصلًا في التنقّل. */
+const AUTH_ONLY_PATHS = ['/coach', '/community', '/submissions', '/profile'];
+
+/**
+ * روابط التنقّل للدور الحالي (التنقّل بيتكيّف مع الصلاحية، مش بس بيخفي):
+ *   • زائر: الصفحات العامة بس.
+ *   • طالب: من غير لوحة المدرب (بيوصل لبيانات فريقه الشخصية من ملفه).
+ *   • مدرب: كل روابط الطالب + لوحة المدرب.
+ *   • أدمن: الكل + لوحة الإدارة.
+ * الحماية الحقيقية في السيرفر والـ RLS — دي بس بتخفي وجهات مش متاحة.
+ */
 export function navLinksFor(role) {
-  return role === 'admin' ? [...NAV_LINKS, ...ADMIN_NAV_LINKS] : NAV_LINKS;
+  let links = NAV_LINKS;
+  if (!role) links = links.filter((l) => !AUTH_ONLY_PATHS.includes(l.to));
+  else if (role === 'student') links = links.filter((l) => l.to !== '/coach');
+  return role === 'admin' ? [...links, ...ADMIN_NAV_LINKS] : links;
 }
 
 export function isNavActive(to, pathname) {

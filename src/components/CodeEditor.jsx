@@ -18,7 +18,7 @@ const languages = {
  * محرر الكود: CodeMirror 6 (خفيف على الحزمة وبيدعم تلوين الصيغة).
  * الكود دايمًا LTR حتى لو الصفحة RTL.
  */
-export default function CodeEditor({ value, onChange, language = 'cpp', height = '330px' }) {
+export default function CodeEditor({ value, onChange, language = 'cpp', height = '440px' }) {
   const theme = EditorView.theme({
     '&': { backgroundColor: 'transparent', fontSize: '13px' },
     '.cm-content': { caretColor: '#22D3AE' },

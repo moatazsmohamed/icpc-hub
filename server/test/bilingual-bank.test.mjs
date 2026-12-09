@@ -15,6 +15,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 
 import {
   bilingualCoverage,
@@ -23,7 +24,8 @@ import {
   isBilingual,
 } from '../../tools/bank/bilingual.mjs';
 
-const HERE = path.dirname(new URL(import.meta.url).pathname);
+// fileURLToPath مش pathname: pathname متشفّر على ويندوز وبيبوّظ المسار.
+const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '../..');
 const BATCH_DIR = path.join(ROOT, 'tools/bank/batches');
 const FLOOR_FILE = path.join(ROOT, 'tools/bank/bilingual-coverage.json');

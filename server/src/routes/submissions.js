@@ -14,7 +14,7 @@
  */
 import { Router } from 'express';
 import { supabaseAdmin } from '../lib/supabase.js';
-import { parse, paginationSchema, submissionSchema } from '../lib/validate.js';
+import { parse, paginationSchema, sharingSchema, submissionSchema } from '../lib/validate.js';
 import { conflict, forbidden, notFound, tooMany, unavailable } from '../lib/errors.js';
 import { requireAuth, isAdmin } from '../lib/auth.js';
 import { submissionLimiter, recheckLimiter } from '../lib/rateLimit.js';
@@ -28,21 +28,9 @@ import { generateReview } from '../lib/codereview.js';
 import { canAccessContest } from '../lib/contestAccess.js';
 import { loadOpenedLevel } from '../lib/hintAccess.js';
 import { shouldRecheck, staleClaimIso } from '../lib/recheck.js';
+import { resolveSubmissionAccess } from '../lib/submissionAccess.js';
 
 export const submissionsRouter = Router();
-
-async function canViewSubmission(user, submission) {
-  if (submission.user_id === user.id) return true;
-  if (isAdmin(user)) return true;
-  // مدرب؟ نتأكد إن صاحب التسليم عضو في فريق بيدرّبه
-  const { data } = await supabaseAdmin
-    .from('teams')
-    .select('id, team_members!inner(user_id)')
-    .eq('coach_id', user.id)
-    .eq('team_members.user_id', submission.user_id)
-    .limit(1);
-  return Array.isArray(data) && data.length > 0;
-}
 
 submissionsRouter.post('/', requireAuth, submissionLimiter, async (req, res, next) => {
   try {
@@ -228,22 +216,73 @@ submissionsRouter.get('/:id', requireAuth, async (req, res, next) => {
     const { data: submission, error } = await supabaseAdmin
       .from('submissions')
       .select(
-        'id, user_id, problem_id, contest_id, language, code, verdict, points, runtime_ms, memory_kb, tests_passed, tests_total, compile_output, test_summary, judged_at, created_at',
+        'id, user_id, problem_id, contest_id, language, code, verdict, points, runtime_ms, memory_kb, tests_passed, tests_total, compile_output, test_summary, judged_at, created_at, shared_with_team, shared_at',
       )
       .eq('id', req.params.id)
       .maybeSingle();
     if (error) throw error;
     if (!submission) throw notFound('التسليم مش موجود');
 
-    if (!(await canViewSubmission(req.user, submission))) {
+    const access = await resolveSubmissionAccess(supabaseAdmin, req.user, submission);
+    if (!access.canView) {
       await securityEvent('submission.idor_attempt', {
         user_id: req.user.id,
         submission_id: req.params.id,
       });
-      throw notFound('التسليم مش موجود'); // 404 مش 403: مانعرفش حد بوجود الـ id
+      // زميل في نفس الفريق بس صاحب التسليم ماسمحش: رسالة واضحة بدل 404
+      // (هو أصلاً عارف إن التسليم موجود، فالـ 404 هنا بيضيّع عليه السبب).
+      // أي حد تاني: 404، مانعرفش حد بوجود الـ id.
+      if (access.teammateOfOwner) {
+        throw forbidden('صاحب التسليم لسه ماسمحش لزمايله في الفريق يشوفوا التسليم ده');
+      }
+      throw notFound('التسليم مش موجود');
     }
 
     res.json(submission);
+  } catch (err) {
+    next(err);
+  }
+});
+
+/**
+ * PATCH /api/submissions/:id/sharing — صاحب التسليم يسمح لزمايله أو يقفل.
+ *
+ * ده الإذن الوحيد اللي بيفتح الكود لغير صاحبه (غير المدرب والأدمن).
+ * صاحب التسليم بس هو اللي يغيّره — الأدمن مش محتاج، هو شايف كل حاجة أصلاً،
+ * وسماح من حد تاني كان هيبقى قرار على كود مش بتاعه.
+ */
+submissionsRouter.patch('/:id/sharing', requireAuth, async (req, res, next) => {
+  try {
+    const body = parse(sharingSchema, req.body);
+
+    const { data: submission, error } = await supabaseAdmin
+      .from('submissions')
+      .select('id, user_id, shared_with_team')
+      .eq('id', req.params.id)
+      .maybeSingle();
+    if (error) throw error;
+    // 404 مش 403: نفس قاعدة باقي المسارات، مانأكدش وجود تسليم لحد.
+    if (!submission || submission.user_id !== req.user.id) throw notFound('التسليم مش موجود');
+
+    const { data, error: updateError } = await supabaseAdmin
+      .from('submissions')
+      .update({
+        shared_with_team: body.shared,
+        shared_at: body.shared ? new Date().toISOString() : null,
+      })
+      .eq('id', submission.id)
+      .select('id, shared_with_team, shared_at')
+      .single();
+    if (updateError) throw updateError;
+
+    await supabaseAdmin.from('audit_log').insert({
+      user_id: req.user.id,
+      action: body.shared ? 'submission.sharing_on' : 'submission.sharing_off',
+      target: submission.id,
+      meta: {},
+    });
+
+    res.json(data);
   } catch (err) {
     next(err);
   }

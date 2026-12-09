@@ -5,8 +5,10 @@ import {
   RATING_VALUES,
   averageRating,
   canReviewSubmission,
+  canViewSubmissionCode,
   findMyReview,
   isSubmissionOwner,
+  isTeammateOfSubmission,
   memberIdsFromTeam,
   shownRating,
 } from './reviews.js';
@@ -32,29 +34,62 @@ test('isSubmissionOwner بتقارن بالـ user_id من السيرفر', () =
   assert.equal(isSubmissionOwner({ user_id: ME }, null), false);
 });
 
-test('canReviewSubmission: الزميل في نفس الفريق يراجع', () => {
-  const sub = { user_id: MATE };
+test('isTeammateOfSubmission: زميل في نفس الفريق بس', () => {
+  assert.equal(isTeammateOfSubmission({ sub: { user_id: MATE }, userId: ME, memberIds: [ME, MATE] }), true);
+  assert.equal(isTeammateOfSubmission({ sub: { user_id: MATE }, userId: ME, memberIds: [ME] }), false);
+  assert.equal(isTeammateOfSubmission({ sub: { user_id: OUTSIDER }, userId: ME, memberIds: [ME, MATE] }), false);
+  // صاحب التسليم مش "زميل نفسه"
+  assert.equal(isTeammateOfSubmission({ sub: { user_id: ME }, userId: ME, memberIds: [ME, MATE] }), false);
+});
+
+test('canViewSubmissionCode: صاحب التسليم بيشوف كوده مهما كان الإعداد', () => {
+  assert.equal(canViewSubmissionCode({ sub: { user_id: ME }, userId: ME, memberIds: [ME] }), true);
+  assert.equal(
+    canViewSubmissionCode({ sub: { user_id: ME, shared_with_team: false }, userId: ME, memberIds: [ME] }),
+    true,
+  );
+});
+
+test('canViewSubmissionCode: الزميل بيشوف بس لو صاحب التسليم سمح', () => {
+  const allowed = { user_id: MATE, shared_with_team: true };
+  const sealed = { user_id: MATE, shared_with_team: false };
+  assert.equal(canViewSubmissionCode({ sub: allowed, userId: ME, memberIds: [ME, MATE] }), true);
+  assert.equal(canViewSubmissionCode({ sub: sealed, userId: ME, memberIds: [ME, MATE] }), false);
+  // مفتوح لغير الزمايل؟ لأ
+  assert.equal(canViewSubmissionCode({ sub: allowed, userId: OUTSIDER, memberIds: [ME, MATE] }), false);
+});
+
+test('canReviewSubmission: الزميل في نفس الفريق يراجع لما المشاركة مفتوحة', () => {
+  const sub = { user_id: MATE, shared_with_team: true };
   assert.equal(canReviewSubmission({ sub, userId: ME, memberIds: [ME, MATE] }), true);
 });
 
+test('canReviewSubmission: زميل من غير سماح مايراجعش', () => {
+  const sub = { user_id: MATE, shared_with_team: false };
+  assert.equal(canReviewSubmission({ sub, userId: ME, memberIds: [ME, MATE] }), false);
+  // ولو الحقل مش موجود خالص (رد قديم) بنعتبره مقفول
+  assert.equal(canReviewSubmission({ sub: { user_id: MATE }, userId: ME, memberIds: [ME, MATE] }), false);
+});
+
 test('canReviewSubmission: مراجعة حل نفسك مرفوضة', () => {
-  const sub = { user_id: ME };
+  const sub = { user_id: ME, shared_with_team: true };
   assert.equal(canReviewSubmission({ sub, userId: ME, memberIds: [ME, MATE] }), false);
 });
 
-test('canReviewSubmission: اللي برّه الفريق مرفوض', () => {
-  const sub = { user_id: OUTSIDER };
+test('canReviewSubmission: اللي برّه الفريق مرفوض حتى لو المشاركة مفتوحة', () => {
+  const sub = { user_id: OUTSIDER, shared_with_team: true };
   assert.equal(canReviewSubmission({ sub, userId: ME, memberIds: [ME, MATE] }), false);
 });
 
 test('canReviewSubmission: المدرب مش عضو في team_members فمش بيراجع', () => {
   // المدرب بيشوف التسليم، بس الـ memberIds مفيهاش id بتاعه
-  const sub = { user_id: MATE };
+  const sub = { user_id: MATE, shared_with_team: true };
   assert.equal(canReviewSubmission({ sub, userId: ME, memberIds: [MATE] }), false);
 });
 
 test('canReviewSubmission: من غير جلسة أو من غير تسليم = false', () => {
-  assert.equal(canReviewSubmission({ sub: { user_id: MATE }, userId: null, memberIds: [ME, MATE] }), false);
+  const sub = { user_id: MATE, shared_with_team: true };
+  assert.equal(canReviewSubmission({ sub, userId: null, memberIds: [ME, MATE] }), false);
   assert.equal(canReviewSubmission({ sub: null, userId: ME, memberIds: [ME] }), false);
 });
 

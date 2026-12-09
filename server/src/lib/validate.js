@@ -66,6 +66,11 @@ export const submissionSchema = z.object({
     .refine((v) => !v.includes('\u0000'), 'الكود فيه بايت صفري'),
 });
 
+/** السماح للزمايل: boolean صريح، من غير أي حقول تانية. */
+export const sharingSchema = z.strictObject({
+  shared: z.boolean({ message: 'shared لازم يكون true أو false' }),
+});
+
 export const reviewSchema = z.object({
   submission_id: z.string().uuid(),
   comment: z.string().trim().min(1).max(2000),

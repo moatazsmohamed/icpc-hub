@@ -1,9 +1,10 @@
 /**
  * منطق صفحة مراجعات التسليم — نقي عشان يتختبر من غير React ولا شبكة.
  *
- * القواعد دي بتطابق السيرفر (server/src/routes/reviews.js) بالحرف:
+ * القواعد دي بتطابق السيرفر (server/src/lib/submissionAccess.js) بالحرف:
  *   • ممنوع تراجع حل نفسك.
- *   • تراجع حل زميل في فريقك بس (عضو في team_members، مش المدرب).
+ *   • تراجع حل زميل في فريقك، وبشرط إنه سامح زمايله يشوفوا التسليم
+ *     (`shared_with_team`). من غير السماح مفيش كود ومفيش مراجعة.
  *   • تقدر تشوف مراجعات حلك أو مراجعاتك إنت.
  * والواجهة بتستخدمها عشان تخفي الفورم قبل ما المستخدم يحاول ويرجع له 403.
  */
@@ -23,15 +24,33 @@ export function isSubmissionOwner(sub, userId) {
   return Boolean(sub && userId && sub.user_id === userId);
 }
 
-/**
- * يقدر يراجع؟ لازم: مسجل دخول + التسليم مش بتاعه + الاتنين أعضاء في نفس الفريق.
- * المدرب مش عضو في team_members، فمش بيقدر يراجع (زي السيرفر بالظبط).
- */
-export function canReviewSubmission({ sub, userId, memberIds }) {
+/** الزميل في نفس الفريق؟ (عضو في team_members — المدرب مش عضو). */
+export function isTeammateOfSubmission({ sub, userId, memberIds }) {
   if (!sub || !userId) return false;
   if (sub.user_id === userId) return false;
   const ids = new Set(memberIds ?? []);
   return ids.has(userId) && ids.has(sub.user_id);
+}
+
+/**
+ * يشوف الكود؟ صاحبه دايماً، والزميل بس لو صاحب التسليم سمح.
+ * (المدرب والأدمن السيرفر بيرجّعلهم الكود من غير الشرط ده.)
+ */
+export function canViewSubmissionCode({ sub, userId, memberIds }) {
+  if (!sub || !userId) return false;
+  if (sub.user_id === userId) return true;
+  return Boolean(sub.shared_with_team) && isTeammateOfSubmission({ sub, userId, memberIds });
+}
+
+/**
+ * يقدر يراجع؟ لازم: مسجل دخول + التسليم مش بتاعه + زميل في نفس الفريق
+ * + صاحب التسليم سامح. المدرب مش عضو في team_members، فمش بيقدر يراجع.
+ */
+export function canReviewSubmission({ sub, userId, memberIds }) {
+  if (!sub || !userId) return false;
+  if (sub.user_id === userId) return false;
+  if (!sub.shared_with_team) return false;
+  return isTeammateOfSubmission({ sub, userId, memberIds });
 }
 
 /** مراجعة المستخدم الحالي من القايمة المحمّلة (أو null). */

@@ -3,7 +3,8 @@ export default {
   // أخطاء التحميل
   'السيرفر مش متاح دلوقتي. جرّب تاني بعد شوية.': 'The server is not available right now. Try again in a moment.',
   'محتاج تسجيل دخول عشان تشوف التسليم ده.': 'You need to sign in to see this submission.',
-  'مش مسموحلك تشوف مراجعات التسليم ده.': 'You are not allowed to see the reviews of this submission.',
+  'صاحب التسليم لسه ماسمحش لزمايله في الفريق يشوفوا التسليم ده.':
+    'The owner has not shared this submission with their team yet.',
   'التسليم ده مش موجود.': 'This submission does not exist.',
   'عدد المحاولات كتير، استنى شوية وجرّب تاني.': 'Too many attempts. Wait a bit and try again.',
   'مش قادر أجيب المراجعات دلوقتي. جرّب تاني.': 'Could not load the reviews right now. Try again.',
@@ -41,8 +42,18 @@ export default {
   'جرّب تاني': 'Try again',
   مسألة: 'Problem',
   'حالة المراجعة': 'Review status',
-  'ده تسليمك. زمايلك في الفريق بيراجعوه، والمراجعات بتظهر تحت.':
-    'This is your submission. Your teammates review it, and their reviews show below.',
+  'ده تسليمك. أي مراجعة من زمايلك بتظهر تحت.': 'This is your submission. Any review from your teammates shows below.',
+
+  // المشاركة مع الزمايل (اختيار صاحب التسليم)
+  'اسمح لزمايلي في الفريق يشوفوا التسليم ده ويراجعوه': 'Let my teammates see this submission and review it',
+  'من غير ما تسمح، مفيش زميل يقدر يفتح الكود أو يبعت مراجعة. تقدر تقفلها في أي وقت.':
+    'Until you allow it, no teammate can open the code or post a review. You can turn it off any time.',
+  'بيتحدّث…': 'Updating…',
+  'مفتوح لزمايلك في الفريق': 'Shared with your team',
+  'مقفول على نفسك': 'Only you',
+  'مش قادر أغيّر الإعداد دلوقتي. جرّب تاني.': 'Could not change this setting right now. Try again.',
+  'صاحب التسليم لسه ماسمحش لزمايله في الفريق يراجعوا التسليم ده.':
+    'The owner has not allowed teammates to review this submission yet.',
   'راجعت التسليم ده. شكرًا لمساهمتك.': 'You reviewed this submission. Thanks for helping.',
   'تقييمك {n} من 5': 'Your rating: {n} out of 5',
   'لسه ماراجعتش التسليم ده. اختار تقييم واكتب ملاحظتك عشان تفيد زميلك.':

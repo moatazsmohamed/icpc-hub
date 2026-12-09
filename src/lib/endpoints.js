@@ -140,6 +140,9 @@ export const openHint = (slug) => api.post(`/api/problems/${encodeURIComponent(s
 export const submitSolution = (payload) => api.post('/api/submissions', payload);
 
 export const getSubmission = (id) => api.get(`/api/submissions/${encodeURIComponent(id)}`);
+// صاحب التسليم بس: يسمح لزمايله في الفريق يشوفوا الكود ويراجعوه، أو يقفلها تاني.
+export const setSubmissionSharing = (id, shared) =>
+  api.patch(`/api/submissions/${encodeURIComponent(id)}/sharing`, { shared });
 // بتطلب من السيرفر ياخد التسليم المعلّق تاني (التصحيح اللي عدّى ميزانية وقته).
 export const recheckSubmission = (id) => api.post(`/api/submissions/${encodeURIComponent(id)}/recheck`, {});
 

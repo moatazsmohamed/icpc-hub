@@ -97,6 +97,11 @@ insert into public.reviews (id, submission_id, reviewer_id, comment, rating) val
   ('f0000000-0000-4000-8000-000000000001', 'e0000000-0000-4000-8000-000000000001',
    'a0000000-0000-4000-8000-000000000012', 'حل نظيف، بس ممكن تستخدم dist أقل.', 4);
 
+-- المشاركة مع الزمايل: تسليم أحمد (e…001) مفتوح — عشان كده مريم قدرت تراجعه فوق.
+-- تسليم مريم (e…002) مقفول (الافتراضي) — الاختبارات بتستخدمه لحالة "زميل بس مفيش سماح".
+update public.submissions set shared_with_team = true, shared_at = now()
+  where id = 'e0000000-0000-4000-8000-000000000001';
+
 insert into public.submission_similarity
   (id, problem_id, contest_id, submission_a, submission_b, text_score, structure_score, combined_score)
 values

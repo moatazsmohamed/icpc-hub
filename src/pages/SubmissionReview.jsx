@@ -3,7 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import AppShell from '../components/AppShell';
 import { IconStar, IconCheck, IconCode, IconSend, IconUsers } from '../components/Icons';
 import { ApiUnavailable } from '../lib/api.js';
-import { createReview, getSubmission, listAllProblems, listReviews, myTeam } from '../lib/endpoints.js';
+import { createReview, getSubmission, listAllProblems, listReviews, myTeam, setSubmissionSharing } from '../lib/endpoints.js';
 import { timeAgo } from '../lib/community.js';
 import { whenLabel } from '../lib/adapters.js';
 import { getSession } from '../lib/session.js';
@@ -12,6 +12,7 @@ import {
   canReviewSubmission,
   findMyReview,
   isSubmissionOwner,
+  isTeammateOfSubmission,
   memberIdsFromTeam,
   shownRating,
 } from '../lib/reviews.js';
@@ -52,7 +53,7 @@ const LANGUAGE_LABELS = { cpp: 'C++17', python: 'Python 3', java: 'Java 17' };
 function loadErrorText(err, what, t) {
   if (err instanceof ApiUnavailable) return t('السيرفر مش متاح دلوقتي. جرّب تاني بعد شوية.');
   if (err?.status === 401) return t('محتاج تسجيل دخول عشان تشوف التسليم ده.');
-  if (err?.status === 403) return t('مش مسموحلك تشوف مراجعات التسليم ده.');
+  if (err?.status === 403) return t('صاحب التسليم لسه ماسمحش لزمايله في الفريق يشوفوا التسليم ده.');
   if (err?.status === 404) return t('التسليم ده مش موجود.');
   if (err?.status === 429) return t('عدد المحاولات كتير، استنى شوية وجرّب تاني.');
   return what === 'reviews'
@@ -112,11 +113,18 @@ export default function SubmissionReview() {
   // بعد ما تراجع من الصفحة دي: { rating } ، أو { rating: null } لو السيرفر قال إنك راجعت قبل كده.
   const [submitted, setSubmitted] = useState(null);
 
+  // السماح للزمايل: بيتقرأ من التسليم نفسه، وصاحبه بس هو اللي يغيّره.
+  const [shared, setShared] = useState(false);
+  const [shareBusy, setShareBusy] = useState(false);
+  const [shareError, setShareError] = useState(false);
+
   const loadSubmission = useCallback(async () => {
     setSubLoading(true);
     setSubError(null);
     try {
-      setSub(await getSubmission(id));
+      const data = await getSubmission(id);
+      setSub(data);
+      setShared(Boolean(data?.shared_with_team));
     } catch (err) {
       setSub(null);
       setSubError(err);
@@ -153,6 +161,8 @@ export default function SubmissionReview() {
     setComment('');
     setSubmitted(null);
     setSubmitError(null);
+    setShared(false);
+    setShareError(false);
     if (!userId) return;
     loadSubmission();
   }, [id, userId, loadSubmission]);
@@ -198,6 +208,7 @@ export default function SubmissionReview() {
   }, [sub, loadReviews]);
 
   const isOwner = isSubmissionOwner(sub, userId);
+  const isTeammate = isTeammateOfSubmission({ sub, userId, memberIds });
   const myReview = findMyReview(reviews, userId);
   const reviewed = Boolean(myReview) || submitted !== null;
   const shown = shownRating(myReview, submitted);
@@ -227,6 +238,21 @@ export default function SubmissionReview() {
       }
     } finally {
       setBusy(false);
+    }
+  };
+
+  const toggleShare = async (e) => {
+    const next = e.target.checked;
+    if (shareBusy) return;
+    setShareBusy(true);
+    setShareError(false);
+    try {
+      const data = await setSubmissionSharing(id, next);
+      setShared(Boolean(data?.shared_with_team));
+    } catch {
+      setShareError(true);
+    } finally {
+      setShareBusy(false);
     }
   };
 
@@ -288,8 +314,42 @@ export default function SubmissionReview() {
               </h2>
 
               {isOwner && (
+                <div className="sr-share">
+                  <label className="sr-share__row">
+                    <input
+                      type="checkbox"
+                      className="sr-share__box"
+                      checked={shared}
+                      onChange={toggleShare}
+                      disabled={shareBusy}
+                    />
+                    <span className="sr-share__text">
+                      <span className="sr-share__title">
+                        {t('اسمح لزمايلي في الفريق يشوفوا التسليم ده ويراجعوه')}
+                      </span>
+                      <span className="sr-share__hint">
+                        {t('من غير ما تسمح، مفيش زميل يقدر يفتح الكود أو يبعت مراجعة. تقدر تقفلها في أي وقت.')}
+                      </span>
+                    </span>
+                  </label>
+                  <span className={`sr-share__state ${shared ? 'sr-share__state--on' : ''}`}>
+                    {shareBusy
+                      ? t('بيتحدّث…')
+                      : shared
+                        ? t('مفتوح لزمايلك في الفريق')
+                        : t('مقفول على نفسك')}
+                  </span>
+                  {shareError && (
+                    <div className="cm-note cm-note--error" role="alert">
+                      {t('مش قادر أغيّر الإعداد دلوقتي. جرّب تاني.')}
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {isOwner && (
                 <p className="sr-status">
-                  {t('ده تسليمك. زمايلك في الفريق بيراجعوه، والمراجعات بتظهر تحت.')}
+                  {t('ده تسليمك. أي مراجعة من زمايلك بتظهر تحت.')}
                 </p>
               )}
 
@@ -315,7 +375,11 @@ export default function SubmissionReview() {
               )}
 
               {!isOwner && !reviewed && teamLoaded && !mayReview && (
-                <p className="sr-status">{t('مش من زمايلك في الفريق، فمش تقدر تراجعه.')}</p>
+                <p className="sr-status">
+                  {isTeammate && !sub.shared_with_team
+                    ? t('صاحب التسليم لسه ماسمحش لزمايله في الفريق يراجعوا التسليم ده.')
+                    : t('مش من زمايلك في الفريق، فمش تقدر تراجعه.')}
+                </p>
               )}
 
               {!revLoading && !revError && (

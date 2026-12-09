@@ -819,7 +819,14 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst a=d[0], b=d[1];\nfunction cnt(x){ if(x<0) return 0; return Math.floor(Math.sqrt(x))+1; }\nconsole.log(cnt(b)-cnt(a-1));",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst a=d[0], b=d[1];\nlet c=0;\nfor(let r=0;r*r<=b;r++) if(r*r>=a) c++;\nconsole.log(c);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst a=d[0], b=d[1];\nlet c=0;\nfor(let r=0;r*r<=b;r++) if(r*r>=a) c++;\nconsole.log(c);",
+    "statement_en": "## Problem\n\nYou are given two numbers a and b forming a range with both endpoints included. Count the perfect squares in the range.\n\nA perfect square is an integer produced by multiplying an integer by itself, such as 1, 4, 9 and 16.\n\nFor example, the range from 1 to 10 holds 1, 4 and 9, so 3, while the range from 10 to 10 holds no perfect square, so 0.",
+    "input_format_en": "A single line with a and b.",
+    "output_format_en": "Print the number of perfect squares.",
+    "constraints_en": [
+      "0 ≤ a ≤ b ≤ 10^12",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "reverse-string",

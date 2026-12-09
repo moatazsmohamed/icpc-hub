@@ -229,7 +229,16 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], m=d[1];\nconst adj=Array.from({length:n+1},()=>[]);\nfor(let i=0;i<m;i++){ const a=d[2+2*i], b=d[3+2*i]; adj[a].push(b); adj[b].push(a); }\nconst color=new Int8Array(n+1);\nlet ok=true;\nfor(let s=1;s<=n && ok;s++){\n  if(color[s]) continue;\n  color[s]=1;\n  const q=[s];\n  for(let h=0;h<q.length && ok;h++){\n    const v=q[h];\n    for(const w of adj[v]){\n      if(!color[w]){ color[w] = color[v]===1?2:1; q.push(w); }\n      else if(color[w]===color[v]){ ok=false; break; }\n    }\n  }\n}\nconsole.log(ok?'YES':'NO');",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], m=d[1];\nconst edges=[];\nfor(let i=0;i<m;i++) edges.push([d[2+2*i], d[3+2*i]]);\nconst assign=new Int8Array(n+1);\nlet ok=false;\nconst go=(v)=>{\n  if(v>n){ ok=true; return; }\n  for(const c of [1,2]){\n    assign[v]=c;\n    let good=true;\n    for(const [a,b] of edges){\n      if((a===v && assign[b]===c) || (b===v && assign[a]===c)){ good=false; break; }\n    }\n    if(good){ go(v+1); if(ok) return; }\n    assign[v]=0;\n  }\n};\ngo(1);\nconsole.log(ok?'YES':'NO');"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], m=d[1];\nconst edges=[];\nfor(let i=0;i<m;i++) edges.push([d[2+2*i], d[3+2*i]]);\nconst assign=new Int8Array(n+1);\nlet ok=false;\nconst go=(v)=>{\n  if(v>n){ ok=true; return; }\n  for(const c of [1,2]){\n    assign[v]=c;\n    let good=true;\n    for(const [a,b] of edges){\n      if((a===v && assign[b]===c) || (b===v && assign[a]===c)){ good=false; break; }\n    }\n    if(good){ go(v+1); if(ok) return; }\n    assign[v]=0;\n  }\n};\ngo(1);\nconsole.log(ok?'YES':'NO');",
+    "statement_en": "## Problem\n\nA graph is bipartite when its vertices can be split into two sets such that every edge joins a vertex of one set to a vertex of the other, with no edge inside a set.\n\nYou are given an undirected graph with n vertices and m edges. Print YES when it is bipartite and NO otherwise.\n\nFor example, the path 1-2-3 is bipartite, with {1,3} in one set and {2} in the other, while the triangle 1-2-3-1 is not, because every two of its vertices are joined.\n\nThink of colouring the vertices with two colours so that every edge joins different colours.",
+    "input_format_en": "The first line has n and m. Each of the next m lines has two vertices joined by an edge.",
+    "output_format_en": "Print YES or NO.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "0 ≤ m ≤ 200000",
+      "No edge joins a vertex to itself",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "climbing-stairs-ways",
@@ -458,6 +467,13 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(BigInt);\nconst l=d[0], r=d[1];\nconst isqrt=(n)=>{ if(n<0n) return -1n; let lo=0n, hi=n, ans=0n; while(lo<=hi){ const mid=(lo+hi)/2n; if(mid*mid<=n){ ans=mid; lo=mid+1n; } else hi=mid-1n; } return ans; };\nconsole.log(String(isqrt(r)-isqrt(l-1n)));",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(BigInt);\nconst l=d[0], r=d[1];\nlet c=0n;\nfor(let x=l;x<=r;x++){ const s=BigInt(Math.round(Math.sqrt(Number(x)))); if(s*s===x) c++; }\nconsole.log(String(c));"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(BigInt);\nconst l=d[0], r=d[1];\nlet c=0n;\nfor(let x=l;x<=r;x++){ const s=BigInt(Math.round(Math.sqrt(Number(x)))); if(s*s===x) c++; }\nconsole.log(String(c));",
+    "statement_en": "## Problem\n\nYou are given a range from l to r, endpoints included. Count the integers in the range that are perfect squares, meaning they have an integer square root.\n\nFor example, the range from 1 to 10 holds 1, 4 and 9, so 3, and the range from 20 to 30 holds only 25, so 1.\n\nWalking over every number in the range works for small ranges, but here the range can be enormous. Note that the number of perfect squares up to x is simply the square root of x rounded down.",
+    "input_format_en": "A single line with l and r.",
+    "output_format_en": "Print the number of perfect squares in the range.",
+    "constraints_en": [
+      "0 ≤ l ≤ r ≤ 10^18",
+      "Time limit: 1 second"
+    ]
   }
 ]

@@ -292,7 +292,16 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], T=d[1];\nconst seen=new Map();\nlet pairs=0;\nfor(let i=0;i<n;i++){\n  const x=d[2+i];\n  pairs += seen.get(T-x) ?? 0;\n  seen.set(x,(seen.get(x)??0)+1);\n}\nconsole.log(pairs);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], T=d[1];\nlet pairs=0;\nfor(let i=0;i<n;i++) for(let j=i+1;j<n;j++) if(d[2+i]+d[2+j]===T) pairs++;\nconsole.log(pairs);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], T=d[1];\nlet pairs=0;\nfor(let i=0;i<n;i++) for(let j=i+1;j<n;j++) if(d[2+i]+d[2+j]===T) pairs++;\nconsole.log(pairs);",
+    "statement_en": "## Problem\n\nYou are given an array of n integers, which may hold negatives, zeros and repeats, and a target T. Count the pairs (i, j) with i < j and a[i] + a[j] = T.\n\nFor example, in [1, 5, 3, 3, 3] with T = 6 the pair (1,5) sums to 6 once and the pairs (3,3) sum to 6 three times, so the answer is 4.",
+    "input_format_en": "The first line has n and T. The second line has n integers.",
+    "output_format_en": "Print a single integer: the number of pairs summing to T.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ values and T ≤ 10^9",
+      "The answer can reach n×(n-1)/2",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "median-of-two-sorted-arrays",

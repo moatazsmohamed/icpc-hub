@@ -65,7 +65,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nlet first=Infinity, second=Infinity;\nfor(const x of a){\n  if(x<first){ second=first; first=x; }\n  else if(x>first && x<second) second=x;\n}\nconsole.log(second===Infinity?-1:second);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nconst uniq=[...new Set(a)].sort((x,y)=>x-y);\nconsole.log(uniq.length>=2?uniq[1]:-1);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nconst uniq=[...new Set(a)].sort((x,y)=>x-y);\nconsole.log(uniq.length>=2?uniq[1]:-1);",
+    "statement_en": "## Problem\n\nYou are given an array of integers. Find the second smallest distinct value in it.\n\nIf every value is equal, or the array holds only one value, print -1, since no second smallest exists.\n\nFor example, [3, 1, 2, 1, 4] has the distinct values 1, 2, 3 and 4, so the second smallest is 2.",
+    "input_format_en": "The first line has n. The second line has n integers.",
+    "output_format_en": "Print the second smallest distinct value, or -1.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ ai ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "sum-positive-only",

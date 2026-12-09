@@ -350,7 +350,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst raw=fs.readFileSync(0,'utf8').trim().split(/\\s+/);\nconst n=Number(raw[0]);\nconst a=raw.slice(1,1+n).map(BigInt);\nconst MOD=1000000007n;\nconst left=new Array(n), right=new Array(n);\nconst st=[];\nfor(let i=0;i<n;i++){\n  while(st.length && a[st[st.length-1]]>=a[i]) st.pop();\n  left[i]=st.length?st[st.length-1]:-1;\n  st.push(i);\n}\nst.length=0;\nfor(let i=n-1;i>=0;i--){\n  while(st.length && a[st[st.length-1]]>a[i]) st.pop();\n  right[i]=st.length?st[st.length-1]:n;\n  st.push(i);\n}\nlet total=0n;\nfor(let i=0;i<n;i++){\n  const cnt=BigInt(i-left[i])*BigInt(right[i]-i);\n  total=(total+((a[i]%MOD)*(cnt%MOD)))%MOD;\n}\nconsole.log(String(total));",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nlet total=0n;\nfor(let i=0;i<n;i++){ let mn=Infinity; for(let j=i;j<n;j++){ mn=Math.min(mn,a[j]); total+=BigInt(mn); } }\nconsole.log(String(total%1000000007n));"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nlet total=0n;\nfor(let i=0;i<n;i++){ let mn=Infinity; for(let j=i;j<n;j++){ mn=Math.min(mn,a[j]); total+=BigInt(mn); } }\nconsole.log(String(total%1000000007n));",
+    "statement_en": "## Problem\n\nYou are given an array of n positive integers. Add up the smallest element of every contiguous subarray, modulo 1,000,000,007.\n\nFor example, for [3, 1, 2] the subarrays and their smallest elements are [3]→3, [1]→1, [2]→2, [3,1]→1, [1,2]→1 and [3,1,2]→1, so the total is 9.\n\nEvery element contributes to the subarrays in which it is the smallest, and the number of those follows from how far it extends to the right and to the left, found with a monotonic stack.",
+    "input_format_en": "The first line has n. The second line has n positive integers.",
+    "output_format_en": "Print the total modulo 1,000,000,007.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "1 ≤ values ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "count-distinct-subsequences",

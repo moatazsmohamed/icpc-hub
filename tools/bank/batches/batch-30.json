@@ -379,7 +379,16 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1];\nconst cnt=new Map([[0,1]]);\nlet sum=0, res=0;\nfor(let i=0;i<n;i++){\n  sum += d[2+i];\n  let r = sum % k;\n  if(r<0) r+=k;\n  res += cnt.get(r) ?? 0;\n  cnt.set(r,(cnt.get(r)??0)+1);\n}\nconsole.log(res);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1];\nlet res=0;\nfor(let i=0;i<n;i++){ let s=0; for(let j=i;j<n;j++){ s+=d[2+j]; if(s%k===0) res++; } }\nconsole.log(res);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1];\nlet res=0;\nfor(let i=0;i<n;i++){ let s=0; for(let j=i;j<n;j++){ s+=d[2+j]; if(s%k===0) res++; } }\nconsole.log(res);",
+    "statement_en": "## Problem\n\nYou are given an array of n integers and a positive integer k. Count the contiguous subarrays whose sum is divisible by k.\n\nFor example, [4, 5, 0, -2, -3, 1] with k = 5 has the qualifying subarrays [5], [5,0], [5,0,-2,-3], [0], [0,-2,-3], [-2,-3] and the whole array, so 7.\n\nThe sum of the subarray from l to r is pref[r] - pref[l-1], and that difference is divisible by k exactly when the two prefix sums leave the same remainder. Think about how to count the prefixes that share a remainder.",
+    "input_format_en": "The first line has n and k. The second line has n integers.",
+    "output_format_en": "Print the number of subarrays.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "1 ≤ k ≤ 10^9",
+      "-10^9 ≤ values ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "merge-two-sorted-arrays",

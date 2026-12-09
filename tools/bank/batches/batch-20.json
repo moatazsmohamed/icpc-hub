@@ -70,7 +70,14 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nlet c=0;\nfor(let p=5;p<=n;p*=5) c+=Math.floor(n/p);\nconsole.log(c);",
-    "brute": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nlet f=1n;\nfor(let i=2n;i<=BigInt(n);i++) f*=i;\nconst s=f.toString();\nlet c=0;\nfor(let i=s.length-1;i>=0 && s[i]==='0';i--) c++;\nconsole.log(c);"
+    "brute": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nlet f=1n;\nfor(let i=2n;i<=BigInt(n);i++) f*=i;\nconst s=f.toString();\nlet c=0;\nfor(let i=s.length-1;i>=0 && s[i]==='0';i--) c++;\nconsole.log(c);",
+    "statement_en": "## Problem\n\nYou are given an integer n. Find how many zeros stand at the end of n!, the factorial of n, without computing the factorial itself.\n\nThe factorial grows incredibly fast, so computing it in ordinary integers is impossible for any large n. Think about where the zeros come from: every trailing zero comes from multiplying a 2 by a 5, and the factorial always holds more factors of 2 than of 5, so the real question is how often 5 divides into n!.\n\nFor example, 10! = 3628800 ends in two zeros, because the only multiples of 5 among the numbers from 1 to 10 are 5 and 10.",
+    "input_format_en": "A single line with the integer n.",
+    "output_format_en": "Print a single integer: the number of trailing zeros of n!.",
+    "constraints_en": [
+      "0 ≤ n ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "longest-balanced-prefix",

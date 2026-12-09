@@ -733,7 +733,14 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconsole.log(Math.abs(d[0]-d[1]));",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst a=d[0], b=d[1];\nconsole.log(a>b?a-b:b-a);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst a=d[0], b=d[1];\nconsole.log(a>b?a-b:b-a);",
+    "statement_en": "## Problem\n\nYou are given two integers. Find the absolute difference between them, the difference without a sign, which is always zero or positive.\n\nThe order does not matter: the difference between 5 and 12 is the same as between 12 and 5.\n\nFor example, the difference between 5 and 12 is 7, and between 3 and 3 it is 0.",
+    "input_format_en": "A single line with two integers separated by a space.",
+    "output_format_en": "Print the absolute difference.",
+    "constraints_en": [
+      "-10^9 ≤ a, b ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "gcd-of-three",
@@ -867,6 +874,13 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconst words=s.split(/\\s+/).filter(Boolean);\nconst out=words.map(w=>{\n  let c=0;\n  for(const ch of w) if('aeiou'.includes(ch)) c++;\n  return c;\n});\nconsole.log(out.join(' '));",
-    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconst words=s.split(/\\s+/).filter(Boolean);\nconst set=new Set(['a','e','i','o','u']);\nconst out=[];\nfor(const w of words){\n  let c=0;\n  for(let i=0;i<w.length;i++) if(set.has(w[i])) c++;\n  out.push(c);\n}\nconsole.log(out.join(' '));"
+    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconst words=s.split(/\\s+/).filter(Boolean);\nconst set=new Set(['a','e','i','o','u']);\nconst out=[];\nfor(const w of words){\n  let c=0;\n  for(let i=0;i<w.length;i++) if(set.has(w[i])) c++;\n  out.push(c);\n}\nconsole.log(out.join(' '));",
+    "statement_en": "## Problem\n\nYou are given a sentence of words separated by spaces. Count the vowels in each word, where the vowels are a, e, i, o and u.\n\nPrint the counts in the order the words appear, separated by spaces. A word may have a count of zero.\n\nFor example, in \"hello world\" the first word holds e and o, so 2, and the second holds o, so 1, giving 2 and 1.",
+    "input_format_en": "A single line with the sentence.",
+    "output_format_en": "Print the vowel count of every word separated by spaces.",
+    "constraints_en": [
+      "1 ≤ length of the sentence ≤ 100000",
+      "The sentence holds only lowercase English letters and spaces"
+    ]
   }
 ]

@@ -694,6 +694,15 @@
       }
     ],
     "solution": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0];\nconst a = src.slice(1, 1 + n);\nconst seen = new Array(n).fill(false);\nlet swaps = 0;\nfor (let i = 0; i < n; i += 1) {\n  if (seen[i]) continue;\n  let length = 0;\n  let j = i;\n  while (!seen[j]) { seen[j] = true; j = a[j] - 1; length += 1; }\n  swaps += length - 1;\n}\nconsole.log(swaps);",
-    "brute": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0];\nconst a = src.slice(1, 1 + n);\nlet swaps = 0;\nfor (let i = 0; i < n; i += 1) {\n  while (a[i] !== i + 1) {\n    const target = a[i] - 1;\n    const tmp = a[target];\n    a[target] = a[i];\n    a[i] = tmp;\n    swaps += 1;\n  }\n}\nconsole.log(swaps);"
+    "brute": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0];\nconst a = src.slice(1, 1 + n);\nlet swaps = 0;\nfor (let i = 0; i < n; i += 1) {\n  while (a[i] !== i + 1) {\n    const target = a[i] - 1;\n    const tmp = a[target];\n    a[target] = a[i];\n    a[i] = tmp;\n    swaps += 1;\n  }\n}\nconsole.log(swaps);",
+    "statement_en": "## Problem\n\nYou are given a permutation of the numbers from 1 to n, so every number from 1 to n appears exactly once.\n\nFind the smallest number of swaps of any two elements needed to sort the array in increasing order.\n\nFor example, [2, 1, 3] needs one swap, of 2 and 1; [3, 1, 2] needs two; and [1, 2, 3] is already sorted, so 0.",
+    "input_format_en": "The first line has n. The second line has n integers.",
+    "output_format_en": "Print a single integer: the smallest number of swaps.",
+    "constraints_en": [
+      "1 ≤ n ≤ 2000",
+      "The array is a permutation of the numbers from 1 to n",
+      "Time limit: 1 second",
+      "Memory limit: 256 megabytes"
+    ]
   }
 ]

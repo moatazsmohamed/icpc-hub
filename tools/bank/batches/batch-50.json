@@ -140,7 +140,14 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst n=BigInt(fs.readFileSync(0,'utf8').trim());\nlet lo=1n, hi=n;\nwhile(lo<=hi){\n  const mid=(lo+hi)/2n;\n  const cube=mid*mid*mid;\n  if(cube===n){ console.log('YES'); process.exit(0); }\n  if(cube<n) lo=mid+1n; else hi=mid-1n;\n}\nconsole.log('NO');",
-    "brute": "const fs=require('fs');\nconst n=BigInt(fs.readFileSync(0,'utf8').trim());\nfor(let k=1n;k*k*k<=n;k++) if(k*k*k===n){ console.log('YES'); process.exit(0); }\nconsole.log('NO');"
+    "brute": "const fs=require('fs');\nconst n=BigInt(fs.readFileSync(0,'utf8').trim());\nfor(let k=1n;k*k*k<=n;k++) if(k*k*k===n){ console.log('YES'); process.exit(0); }\nconsole.log('NO');",
+    "statement_en": "## Problem\n\nYou are given a positive integer n. Decide whether it is a perfect cube, meaning n = k³ for some integer k.\n\nFor example, 27 = 3³ and 1 = 1³ and 8 are perfect cubes, while 9 and 30 are not.\n\nPrint YES when the number is a perfect cube and NO when it is not.",
+    "input_format_en": "A single line with the number n.",
+    "output_format_en": "Print YES or NO.",
+    "constraints_en": [
+      "1 ≤ n ≤ 10^18",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "find-pivot-index",
@@ -440,6 +447,14 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], L=d[1], R=d[2];\nconst a=d.slice(3,3+n);\nfunction countAtMost(x){\n  let run=0, total=0;\n  for(let i=0;i<n;i++){\n    if(a[i]<=x){ run++; total+=run; }\n    else run=0;\n  }\n  return total;\n}\nconsole.log(countAtMost(R)-countAtMost(L-1));",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], L=d[1], R=d[2];\nconst a=d.slice(3,3+n);\nlet c=0;\nfor(let i=0;i<n;i++){\n  let mx=-Infinity;\n  for(let j=i;j<n;j++){\n    mx=Math.max(mx,a[j]);\n    if(mx>=L&&mx<=R) c++;\n  }\n}\nconsole.log(c);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], L=d[1], R=d[2];\nconst a=d.slice(3,3+n);\nlet c=0;\nfor(let i=0;i<n;i++){\n  let mx=-Infinity;\n  for(let j=i;j<n;j++){\n    mx=Math.max(mx,a[j]);\n    if(mx>=L&&mx<=R) c++;\n  }\n}\nconsole.log(c);",
+    "statement_en": "## Problem\n\nYou are given an array of n positive integers and two numbers L and R. Count the contiguous subarrays whose largest element lies between L and R, endpoints included.\n\nFor example, [2, 1, 4, 3] with L = 2 and R = 3 has the qualifying subarrays [2], [2,1] and [3], so 3, while [4, 5] with L = 1 and R = 3 gives 0.",
+    "input_format_en": "The first line has n, L and R. The second line has n positive integers.",
+    "output_format_en": "Print the number of subarrays.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "1 ≤ values, L and R ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   }
 ]

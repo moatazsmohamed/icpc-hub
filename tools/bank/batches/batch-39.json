@@ -138,7 +138,14 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst n=BigInt(fs.readFileSync(0,'utf8').trim());\nconst s=n.toString(2);\nlet ok=true;\nfor(let i=0,j=s.length-1;i<j;i++,j--) if(s[i]!==s[j]){ ok=false; break; }\nconsole.log(ok?'YES':'NO');",
-    "brute": "const fs=require('fs');\nconst n=BigInt(fs.readFileSync(0,'utf8').trim());\nconst s=n.toString(2);\nconsole.log(s.split('').reverse().join('')===s?'YES':'NO');"
+    "brute": "const fs=require('fs');\nconst n=BigInt(fs.readFileSync(0,'utf8').trim());\nconst s=n.toString(2);\nconsole.log(s.split('').reverse().join('')===s?'YES':'NO');",
+    "statement_en": "## Problem\n\nYou are given a positive integer n. Decide whether its binary representation, with no leading zeros, reads the same in both directions.\n\nFor example, n = 9 is 1001 in binary, so YES; n = 5 is 101, so YES; and n = 6 is 110, so NO.",
+    "input_format_en": "A single line with the number n.",
+    "output_format_en": "Print YES when the binary representation is a palindrome and NO when it is not.",
+    "constraints_en": [
+      "1 ≤ n ≤ 10^18",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "remove-adjacent-duplicates-length",

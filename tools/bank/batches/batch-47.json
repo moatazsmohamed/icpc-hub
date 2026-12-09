@@ -217,7 +217,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst rows=fs.readFileSync(0,'utf8').trim().split('\\n').map((l)=>l.trim().split(/\\s+/).map(Number));\nconst seen=new Set();\nlet ok=true;\nfor(let i=0;i<9;i++) for(let j=0;j<9;j++){\n  const v=rows[i][j];\n  if(v===0) continue;\n  const keys=[`r${i}-${v}`, `c${j}-${v}`, `b${Math.floor(i/3)}-${Math.floor(j/3)}-${v}`];\n  for(const k of keys){ if(seen.has(k)) ok=false; seen.add(k); }\n}\nconsole.log(ok?'YES':'NO');",
-    "brute": "const fs=require('fs');\nconst g=fs.readFileSync(0,'utf8').trim().split('\\n').map((l)=>l.trim().split(/\\s+/).map(Number));\nlet ok=true;\nfor(let i=0;i<9;i++) for(let j=0;j<9;j++){\n  if(g[i][j]===0) continue;\n  for(let k=0;k<9;k++){\n    if(k!==j && g[i][k]===g[i][j]) ok=false;\n    if(k!==i && g[k][j]===g[i][j]) ok=false;\n  }\n  const bi=Math.floor(i/3)*3, bj=Math.floor(j/3)*3;\n  for(let r=bi;r<bi+3;r++) for(let c=bj;c<bj+3;c++) if((r!==i||c!==j) && g[r][c]===g[i][j]) ok=false;\n}\nconsole.log(ok?'YES':'NO');"
+    "brute": "const fs=require('fs');\nconst g=fs.readFileSync(0,'utf8').trim().split('\\n').map((l)=>l.trim().split(/\\s+/).map(Number));\nlet ok=true;\nfor(let i=0;i<9;i++) for(let j=0;j<9;j++){\n  if(g[i][j]===0) continue;\n  for(let k=0;k<9;k++){\n    if(k!==j && g[i][k]===g[i][j]) ok=false;\n    if(k!==i && g[k][j]===g[i][j]) ok=false;\n  }\n  const bi=Math.floor(i/3)*3, bj=Math.floor(j/3)*3;\n  for(let r=bi;r<bi+3;r++) for(let c=bj;c<bj+3;c++) if((r!==i||c!==j) && g[r][c]===g[i][j]) ok=false;\n}\nconsole.log(ok?'YES':'NO');",
+    "statement_en": "## Problem\n\nYou are given a 9×9 Sudoku board filled in part, with empty cells written as 0. Decide whether the board is valid: no number repeats in the same row, in the same column, or in the same 3×3 box.\n\nFor example, a board with 5 twice in one row is not valid, and neither is one repeating a number inside a 3×3 box. The empty cells, written 0, are not counted.\n\nPrint YES or NO.",
+    "input_format_en": "Nine lines, each with 9 numbers from 0 to 9 separated by spaces.",
+    "output_format_en": "Print YES or NO.",
+    "constraints_en": [
+      "The board is always 9×9",
+      "Values are between 0 and 9",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "min-steps-to-anagram",

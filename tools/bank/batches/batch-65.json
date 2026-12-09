@@ -320,7 +320,16 @@
       }
     ],
     "solution": "const s = require('fs').readFileSync(0, 'utf8').trim();\nlet total = 0, run = 1;\nfor (let i = 1; i <= s.length; i += 1) {\n  if (i < s.length && s[i] === s[i - 1]) run += 1;\n  else { total += run * (run + 1) / 2; run = 1; }\n}\nconsole.log(total);",
-    "brute": "const s = require('fs').readFileSync(0, 'utf8').trim();\nlet total = 0;\nfor (let i = 0; i < s.length; i += 1) {\n  for (let j = i; j < s.length; j += 1) {\n    let same = true;\n    for (let k = i + 1; k <= j; k += 1) if (s[k] !== s[i]) { same = false; break; }\n    if (same) total += 1;\n  }\n}\nconsole.log(total);"
+    "brute": "const s = require('fs').readFileSync(0, 'utf8').trim();\nlet total = 0;\nfor (let i = 0; i < s.length; i += 1) {\n  for (let j = i; j < s.length; j += 1) {\n    let same = true;\n    for (let k = i + 1; k <= j; k += 1) if (s[k] !== s[i]) { same = false; break; }\n    if (same) total += 1;\n  }\n}\nconsole.log(total);",
+    "statement_en": "## Problem\n\nYou are given a string of lowercase English letters. Count the substrings in which every character is the same letter.\n\nA substring must be contiguous and non-empty, and any single character counts as a valid substring.\n\nFor example, in \"aabba\" the substrings are a, a and a (three), aa (one), b and b (two) and bb (one), for 7 in total, while \"aaaa\" has 4 + 3 + 2 + 1 = 10.",
+    "input_format_en": "A single line with the string s.",
+    "output_format_en": "Print a single integer: the number of substrings.",
+    "constraints_en": [
+      "1 ≤ length of s ≤ 500",
+      "Characters are a to z",
+      "Time limit: 1 second",
+      "Memory limit: 256 megabytes"
+    ]
   },
   {
     "slug": "trailing-zeros-in-base",

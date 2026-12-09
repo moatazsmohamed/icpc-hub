@@ -385,7 +385,15 @@
       }
     ],
     "solution": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nconst phi = new Array(n + 1);\nfor (let i = 0; i <= n; i += 1) phi[i] = i;\nfor (let p = 2; p <= n; p += 1) {\n  if (phi[p] === p) {\n    for (let j = p; j <= n; j += p) phi[j] -= phi[j] / p;\n  }\n}\nlet total = 0;\nfor (let i = 1; i <= n; i += 1) total += phi[i];\nconsole.log(total);",
-    "brute": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nlet total = 0;\nfor (let x = 1; x <= n; x += 1) {\n  let rest = x, value = x;\n  for (let p = 2; p * p <= rest; p += 1) {\n    if (rest % p !== 0) continue;\n    while (rest % p === 0) rest /= p;\n    value -= value / p;\n  }\n  if (rest > 1) value -= value / rest;\n  total += value;\n}\nconsole.log(total);"
+    "brute": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nlet total = 0;\nfor (let x = 1; x <= n; x += 1) {\n  let rest = x, value = x;\n  for (let p = 2; p * p <= rest; p += 1) {\n    if (rest % p !== 0) continue;\n    while (rest % p === 0) rest /= p;\n    value -= value / p;\n  }\n  if (rest > 1) value -= value / rest;\n  total += value;\n}\nconsole.log(total);",
+    "statement_en": "## Problem\n\nEuler's totient φ(x) is the number of integers from 1 to x whose greatest common divisor with x is 1, with φ(1) = 1.\n\nFind the sum φ(1) + φ(2) + ... + φ(n).\n\nFor example, φ(1)=1, φ(2)=1, φ(3)=2, φ(4)=2 and φ(5)=4, so the sum up to 5 is 10, and for n = 1 the answer is 1.",
+    "input_format_en": "A single line with the number n.",
+    "output_format_en": "Print a single integer: the sum of the φ values.",
+    "constraints_en": [
+      "1 ≤ n ≤ 20000",
+      "Time limit: 1 second",
+      "Memory limit: 256 megabytes"
+    ]
   },
   {
     "slug": "sum-of-xor-of-all-subarrays",

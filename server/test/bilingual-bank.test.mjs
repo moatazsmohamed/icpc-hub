@@ -12,7 +12,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
+import { execFileSync } from 'node:child_process';
 
 import {
   bilingualCoverage,
@@ -26,6 +28,18 @@ const ROOT = path.resolve(HERE, '../..');
 const BATCH_DIR = path.join(ROOT, 'tools/bank/batches');
 const FLOOR_FILE = path.join(ROOT, 'tools/bank/bilingual-coverage.json');
 const ARABIC = /[\u0600-\u06FF]/;
+
+/** تشغيل الحل المرجعي للمسألة على مدخل، زي ما خط الإنتاج بيعمل. */
+function runSolution(source, input) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'bank-'));
+  const file = path.join(dir, 'solution.cjs');
+  fs.writeFileSync(file, source);
+  try {
+    return execFileSync(process.execPath, [file], { input, encoding: 'utf8', timeout: 5000 }).trim();
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+}
 
 function loadBatches() {
   return fs
@@ -133,4 +147,28 @@ test('تغطية الترجمة مابتقلّش — الرقم المسجّل �
     everyProblem.filter(({ problem }) => isBilingual(problem)).length,
     coverage.translated,
   );
+});
+
+test('كل مثال مترجم متحقق بحل المسألة نفسه', () => {
+  // الشرح الإنجليزي لمثال لا معنى له لو المثال نفسه مش مطابق للحل. التشغيل
+  // هنا بيمسك الحالتين: مخرج مثال غلط، وحل مرجعي بيتصرف غلط على طرف (زي m = 1).
+  const translated = everyProblem.filter(({ problem }) => isBilingual(problem));
+  assert.ok(translated.length > 0, 'مفيش مسائل مترجمة لسه');
+
+  const failures = [];
+  for (const { file, problem } of translated) {
+    if (!problem.solution) {
+      failures.push(`${file}:${problem.slug} مفيش حل مرجعي`);
+      continue;
+    }
+    for (const [index, sample] of (problem.samples ?? []).entries()) {
+      const got = runSolution(problem.solution, sample.input);
+      const want = String(sample.output).trim();
+      if (got !== want) {
+        failures.push(`${file}:${problem.slug} المثال ${index + 1}: الحل بيطلع ${got} والمكتوب ${want}`);
+      }
+    }
+  }
+
+  assert.deepEqual(failures, []);
 });

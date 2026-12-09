@@ -289,8 +289,8 @@
         "text": "binary exponentiation: النتيجة تبدأ 1، وكل خطوة بتقسّم b على 2 مع تربيع الأساس وخد الباقي في كل خطوة."
       }
     ],
-    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet a=BigInt(d[0]), b=BigInt(d[1]);\nconst m=BigInt(d[2]);\nlet res=1n; a%=m;\nwhile(b>0n){\n  if(b&1n) res=(res*a)%m;\n  a=(a*a)%m; b>>=1n;\n}\nconsole.log(String(res%m));",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst m=BigInt(d[2]);\nlet res=1n%m;\nfor(let i=0;i<d[1];i++) res=(res*BigInt(d[0]))%m;\nconsole.log(String(res));"
+    "solution": "const fs=require('fs');\nconst [a0,b0,m0]=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(BigInt);\nlet a=a0%m0, b=b0;\nconst m=m0;\nlet res=1n%m;\nwhile(b>0n){\n  if(b&1n) res=(res*a)%m;\n  a=(a*a)%m; b>>=1n;\n}\nconsole.log(String(res%m));",
+    "brute": "const fs=require('fs');\nconst [a0,b0,m0]=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(BigInt);\nlet res=1n%m0;\nfor(let i=0n;i<b0;i++) res=(res*(a0%m0))%m0;\nconsole.log(res.toString());"
   },
   {
     "slug": "longest-increasing-subsequence-len",

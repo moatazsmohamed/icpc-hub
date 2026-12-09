@@ -269,7 +269,16 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst raw=fs.readFileSync(0,'utf8').trim().split(/\\s+/);\nconst n=Number(raw[0]);\nconst a=raw.slice(1,1+n).map(BigInt);\nconst MOD=1000000007n;\nconst res=new Array(n).fill(1n);\nlet pre=1n;\nfor(let i=0;i<n;i++){ res[i]=pre; pre=(pre*(a[i]%MOD))%MOD; }\nlet suf=1n;\nfor(let i=n-1;i>=0;i--){ res[i]=(res[i]*suf)%MOD; suf=(suf*(a[i]%MOD))%MOD; }\nconsole.log(res.map(String).join(' '));",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nconst MOD=1000000007n;\nconst out=[];\nfor(let i=0;i<n;i++){\n  let p=1n;\n  for(let j=0;j<n;j++) if(j!==i) p=(p*BigInt(a[j]))%MOD;\n  out.push(String(p));\n}\nconsole.log(out.join(' '));"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nconst MOD=1000000007n;\nconst out=[];\nfor(let i=0;i<n;i++){\n  let p=1n;\n  for(let j=0;j<n;j++) if(j!==i) p=(p*BigInt(a[j]))%MOD;\n  out.push(String(p));\n}\nconsole.log(out.join(' '));",
+    "statement_en": "## Problem\n\nYou are given an array of n integers. For every element, report the product of all the other elements of the array, taken modulo 1,000,000,007.\n\nFor example, [1, 2, 3, 4] gives [24, 12, 8, 6], and [0, 1, 2] gives [2, 0, 0].\n\nDivision is not allowed, because the array can contain zeros and the products grow large. Think about the product of everything to the left and the product of everything to the right of each position.",
+    "input_format_en": "The first line has n. The second line has n integers.",
+    "output_format_en": "Print n numbers separated by spaces.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "0 ≤ values ≤ 10^9",
+      "Results are modulo 1,000,000,007",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "min-insertions-for-palindrome",

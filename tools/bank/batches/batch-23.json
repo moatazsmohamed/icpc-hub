@@ -69,7 +69,16 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], T=d[1], coins=d.slice(2,2+n);\nconst dp=new Array(T+1).fill(0); dp[0]=1;\nfor(const c of coins) for(let x=c;x<=T;x++) dp[x]+=dp[x-c];\nconsole.log(dp[T]);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], T=d[1], coins=d.slice(2,2+n).sort((a,b)=>a-b);\n// تجريب كل التركيبات بترتيب غير تنازلي (عشان كل تركيبة تتعد مرة واحدة)\nconst go=(i, left)=>{\n  if(left===0) return 1;\n  if(i>=n) return 0;\n  let total=0;\n  for(let k=0;k*coins[i]<=left;k++) total += go(i+1, left-k*coins[i]);\n  return total;\n};\nconsole.log(go(0,T));"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], T=d[1], coins=d.slice(2,2+n).sort((a,b)=>a-b);\n// تجريب كل التركيبات بترتيب غير تنازلي (عشان كل تركيبة تتعد مرة واحدة)\nconst go=(i, left)=>{\n  if(left===0) return 1;\n  if(i>=n) return 0;\n  let total=0;\n  for(let k=0;k*coins[i]<=left;k++) total += go(i+1, left-k*coins[i]);\n  return total;\n};\nconsole.log(go(0,T));",
+    "statement_en": "## Problem\n\nYou are given coin values, each available in unlimited supply, and a target amount T. Count the different ways to make exactly T.\n\nWays that use the same coins in a different order count once: with the coins 1 and 2, the ways 1+2 and 2+1 are the same way.\n\nFor example, with the coins [1, 2, 5] and the amount 5 the ways are 5, 2+2+1, 2+1+1+1 and 1+1+1+1+1, so the answer is 4. An amount of zero has exactly one way, taking no coin at all.",
+    "input_format_en": "The first line has n and T. The second line has n integers: the coin values.",
+    "output_format_en": "Print the number of ways, which may be zero if the amount cannot be made.",
+    "constraints_en": [
+      "1 ≤ n ≤ 100",
+      "0 ≤ T ≤ 5000",
+      "1 ≤ coin value ≤ 5000",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "graph-has-cycle-undirected",

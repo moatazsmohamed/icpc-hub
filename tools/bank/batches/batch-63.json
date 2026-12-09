@@ -1,655 +1,665 @@
 [
- {
-  "slug": "sum-floor-divisions",
-  "code": "A",
-  "title": "مجموع أجزاء القسمة",
-  "title_en": "Sum of Floor Divisions",
-  "topic": "Number Theory",
-  "difficulty": "Medium",
-  "statement_ar": "## المسألة\n\nعندك عدد صحيح n، والمطلوب مجموع كل قيم floor(n / i) لكل i من 1 لحد n.\n\nمثال: n = 6، القيم هي 6 و3 و2 و1 و1 و1، فالمجموع 14. و n = 10 المجموع 27.\n\nالمجموع بيكبر بسرعة، فاطبعه كعدد صحيح كامل من غير أي باقي قسمة. لو مشيت على كل i لوحده هتوصل للحل، بس فيه طريقة أسرع بكتير تستغل إن قيم القسمة بتتكرر في نطاقات كبيرة.",
-  "input_format": "سطر واحد فيه عدد صحيح n.",
-  "output_format": "اطبع عدد صحيح واحد: مجموع floor(n / i) لكل i من 1 لـ n.",
-  "constraints": [
-   "1 ≤ n ≤ 10^7",
-   "الزمن المتاح: 1 ثانية",
-   "الذاكرة المتاحة: 256 ميجابايت"
-  ],
-  "points": 100,
-  "samples": [
-   {
-    "input": "6\n",
-    "output": "14\n"
-   },
-   {
-    "input": "10\n",
-    "output": "27\n"
-   }
-  ],
-  "tests": [
-   {
-    "input": "6\n",
-    "is_sample": true
-   },
-   {
-    "input": "10\n",
-    "is_sample": true
-   },
-   {
-    "input": "1\n"
-   },
-   {
-    "input": "2\n"
-   },
-   {
-    "input": "999983\n"
-   },
-   {
-    "input": "1234567\n"
-   },
-   {
-    "input": "10000000\n"
-   }
-  ],
-  "hints": [
-   {
-    "level": 1,
-    "title": "توجيه عام",
-    "text": "لو حسبت كل حد لوحده هتعمل n خطوة، وn ممكن توصل 10 مليون، وده لسه مقبول بس فيه أسرع."
-   },
-   {
-    "level": 2,
-    "title": "أقرب للحل",
-    "text": "قيم floor(n/i) بتفضل ثابتة على فترات متتالية من i. لو القيمة الحالية q، آخر i بيدي نفس q هو floor(n/q)."
-   },
-   {
-    "level": 3,
-    "title": "شبه الحل",
-    "text": "امشي بـ l = 1: q = floor(n/l)، r = floor(n/q)، اجمع q * (r - l + 1)، وخلي l = r + 1، وكرر لحد ما l تعدي n."
-   }
-  ],
-  "solution": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nlet sum = 0;\nfor (let l = 1; l <= n; ) {\n  const q = Math.floor(n / l);\n  const r = Math.floor(n / q);\n  sum += q * (r - l + 1);\n  l = r + 1;\n}\nconsole.log(sum);",
-  "brute": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nlet sum = 0;\nfor (let i = 1; i <= n; i += 1) sum += Math.floor(n / i);\nconsole.log(sum);"
- },
- {
-  "slug": "kth-smallest-pair-distance",
-  "code": "B",
-  "title": "الفرق رقم k بين زوجين",
-  "title_en": "Kth Smallest Pair Distance",
-  "topic": "Binary Search",
-  "difficulty": "Medium",
-  "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح، وعايز ترتب كل الفروق المطلقة بين أي زوجين (i, j) بحيث i < j.\n\nعدد الفروق n × (n − 1) / 2، والمطلوب الفرق اللي ترتيبه k في الترتيب التصاعدي (أصغر فرق ترتيبه 1).\n\nمثال: المصفوفة [1, 3, 1] والفروق هي 2 و0 و2، مرتبة 0 و2 و2، فلو k = 2 الجواب 2.\n\nالمصفوفة مش لازم تكون مرتبة، والفرق بيتحسب على القيمة المطلقة.",
-  "input_format": "السطر الأول فيه n و k. السطر التاني فيه n عدد صحيح.",
-  "output_format": "اطبع عدد صحيح واحد: الفرق رقم k.",
-  "constraints": [
-   "2 ≤ n ≤ 2000",
-   "1 ≤ k ≤ n × (n − 1) / 2",
-   "0 ≤ a[i] ≤ 10^9",
-   "الزمن المتاح: 2 ثانية",
-   "الذاكرة المتاحة: 256 ميجابايت"
-  ],
-  "points": 100,
-  "samples": [
-   {
-    "input": "3 2\n1 3 1\n",
-    "output": "2\n"
-   },
-   {
-    "input": "4 1\n1 1 1 1\n",
-    "output": "0\n"
-   }
-  ],
-  "tests": [
-   {
-    "input": "3 2\n1 3 1\n",
-    "is_sample": true
-   },
-   {
-    "input": "4 1\n1 1 1 1\n",
-    "is_sample": true
-   },
-   {
-    "input": "2 1\n0 1000000000\n"
-   },
-   {
-    "input": "5 10\n1 2 3 4 5\n"
-   },
-   {
-    "input": "6 4\n10 20 30 40 50 60\n"
-   },
-   {
-    "input": "7 21\n5 5 5 1 9 1 9\n"
-   },
-   {
-    "input": "8 15\n0 7 3 9 2 8 1 6\n"
-   }
-  ],
-  "hints": [
-   {
-    "level": 1,
-    "title": "توجيه عام",
-    "text": "لو ولّدت كل الفروق وترتبتها هتاخد ذاكرة ووقت كبير لما n تكبر."
-   },
-   {
-    "level": 2,
-    "title": "أقرب للحل",
-    "text": "بعد ما ترتب المصفوفة، عدد الأزواج اللي فرقها أصغر من أو يساوي قيمة d سهل تحسبه بمؤشرين، وهو بيكبر مع d."
-   },
-   {
-    "level": 3,
-    "title": "شبه الحل",
-    "text": "اعمل بحث ثنائي على قيمة الفرق بين 0 وأكبر فرق، وفي كل خطوة احسب عدد الأزواج اللي فرقها ≤ mid، واختار أصغر قيمة عددها ≥ k."
-   }
-  ],
-  "solution": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0], k = src[1];\nconst a = src.slice(2, 2 + n).sort((x, y) => x - y);\nconst countAtMost = (d) => {\n  let j = 0, total = 0;\n  for (let i = 0; i < n; i += 1) {\n    while (a[i] - a[j] > d) j += 1;\n    total += i - j;\n  }\n  return total;\n};\nlet lo = 0, hi = a[n - 1] - a[0];\nwhile (lo < hi) {\n  const mid = Math.floor((lo + hi) / 2);\n  if (countAtMost(mid) >= k) hi = mid;\n  else lo = mid + 1;\n}\nconsole.log(lo);",
-  "brute": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0], k = src[1];\nconst a = src.slice(2, 2 + n);\nconst diffs = [];\nfor (let i = 0; i < n; i += 1) for (let j = i + 1; j < n; j += 1) diffs.push(Math.abs(a[i] - a[j]));\ndiffs.sort((x, y) => x - y);\nconsole.log(diffs[k - 1]);"
- },
- {
-  "slug": "articulation-points-count",
-  "code": "C",
-  "title": "عدد النقط الحرجة في الرسم",
-  "title_en": "Count Articulation Points",
-  "topic": "Graphs",
-  "difficulty": "Hard",
-  "statement_ar": "## المسألة\n\nعندك رسم غير موجه فيه n عقدة مرقمة من 1 لـ n و m ضلع.\n\nالنقطة الحرجة هي عقدة لو شلتها من الرسم زاد عدد المكوّنات المتصلة، يعني فيه عقد كانت بتوصل لبعض بقت مش بتوصل.\n\nالمطلوب عدد النقط الحرجة في الرسم. الرسم ممكن يكون مش متصل من الأول، وده عادي.\n\nمثال: مسار 1-2-3-4-5 فيه 3 نقط حرجة (2 و3 و4)، لكن مثلث كامل مفيش فيه أي نقطة حرجة.",
-  "input_format": "السطر الأول فيه n و m. بعدهم m سطر، كل سطر فيه رأسين بينهم ضلع.",
-  "output_format": "اطبع عدد صحيح واحد: عدد النقط الحرجة.",
-  "constraints": [
-   "1 ≤ n ≤ 200",
-   "0 ≤ m ≤ 2000",
-   "مفيش ضلع مكرر",
-   "الزمن المتاح: 2 ثانية",
-   "الذاكرة المتاحة: 256 ميجابايت"
-  ],
-  "points": 100,
-  "samples": [
-   {
-    "input": "5 4\n1 2\n2 3\n3 4\n4 5\n",
-    "output": "3\n"
-   },
-   {
-    "input": "3 3\n1 2\n2 3\n1 3\n",
-    "output": "0\n"
-   }
-  ],
-  "tests": [
-   {
-    "input": "5 4\n1 2\n2 3\n3 4\n4 5\n",
-    "is_sample": true
-   },
-   {
-    "input": "3 3\n1 2\n2 3\n1 3\n",
-    "is_sample": true
-   },
-   {
-    "input": "1 0\n"
-   },
-   {
-    "input": "4 3\n1 2\n2 3\n3 4\n"
-   },
-   {
-    "input": "6 6\n1 2\n2 3\n3 1\n3 4\n4 5\n5 6\n"
-   },
-   {
-    "input": "7 6\n1 2\n2 3\n1 3\n4 5\n5 6\n6 7\n"
-   },
-   {
-    "input": "8 8\n1 2\n2 3\n3 4\n4 1\n4 5\n5 6\n6 7\n7 5\n"
-   }
-  ],
-  "hints": [
-   {
-    "level": 1,
-    "title": "توجيه عام",
-    "text": "جرب تشيل كل عقدة لوحدها وتعد المكوّنات، ده صحيح بس بطيء لو الرسم كبير."
-   },
-   {
-    "level": 2,
-    "title": "أقرب للحل",
-    "text": "استخدم DFS وسجّل وقت الدخول والوقت الأقل اللي تقدر ترجع له من الشجرة (low link)."
-   },
-   {
-    "level": 3,
-    "title": "شبه الحل",
-    "text": "العقدة u حرجة لو فيه ابن v بـ low[v] ≥ disc[u] (والجذر حرج لو عنده أكتر من ابن في شجرة DFS). عدّها وخلاص."
-   }
-  ],
-  "solution": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0], m = src[1];\nconst adj = Array.from({ length: n + 1 }, () => []);\nlet p = 2;\nfor (let i = 0; i < m; i += 1) {\n  const u = src[p++], v = src[p++];\n  adj[u].push(v); adj[v].push(u);\n}\nconst disc = new Array(n + 1).fill(0);\nconst low = new Array(n + 1).fill(0);\nconst isCut = new Array(n + 1).fill(false);\nlet timer = 0;\nconst dfs = (u, parent) => {\n  disc[u] = low[u] = ++timer;\n  let children = 0;\n  for (const v of adj[u]) {\n    if (v === parent) continue;\n    if (disc[v]) { low[u] = Math.min(low[u], disc[v]); continue; }\n    children += 1;\n    dfs(v, u);\n    low[u] = Math.min(low[u], low[v]);\n    if (parent !== 0 && low[v] >= disc[u]) isCut[u] = true;\n  }\n  if (parent === 0 && children > 1) isCut[u] = true;\n};\nfor (let i = 1; i <= n; i += 1) if (!disc[i]) dfs(i, 0);\nlet total = 0;\nfor (let i = 1; i <= n; i += 1) if (isCut[i]) total += 1;\nconsole.log(total);",
-  "brute": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0], m = src[1];\nconst edges = [];\nlet p = 2;\nfor (let i = 0; i < m; i += 1) edges.push([src[p++], src[p++]]);\nconst components = (skip) => {\n  const parent = Array.from({ length: n + 1 }, (_, i) => i);\n  const find = (x) => (parent[x] === x ? x : (parent[x] = find(parent[x])));\n  for (const [u, v] of edges) {\n    if (u === skip || v === skip) continue;\n    parent[find(u)] = find(v);\n  }\n  const seen = new Set();\n  for (let i = 1; i <= n; i += 1) if (i !== skip) seen.add(find(i));\n  return seen.size;\n};\nconst base = components(0);\nlet total = 0;\nfor (let v = 1; v <= n; v += 1) if (components(v) > base) total += 1;\nconsole.log(total);"
- },
- {
-  "slug": "distinct-substrings-count",
-  "code": "D",
-  "title": "عدد المقاطع المختلفة",
-  "title_en": "Count Distinct Substrings",
-  "topic": "Strings",
-  "difficulty": "Medium",
-  "statement_ar": "## المسألة\n\nعندك نص مكوّن من حروف إنجليزي صغيرة. المطلوب عدد المقاطع (substrings) المختلفة اللي فيه، والمقطع هو أي جزء متصل من النص، ومش فارغ.\n\nالمقاطع اللي شكلها زي بعض بتتحسب مرة واحدة، حتى لو ظهرت في مواضع مختلفة.\n\nمثال: النص ababa فيه 9 مقاطع مختلفة: a و b و ab و ba و aba و bab و abab و baba و ababa. والنص aaaa فيه 4 بس لأن كل مقطع بيتحدد بطوله.",
-  "input_format": "سطر واحد فيه النص s.",
-  "output_format": "اطبع عدد صحيح واحد: عدد المقاطع المختلفة.",
-  "constraints": [
-   "1 ≤ طول s ≤ 2000",
-   "الحروف من a إلى z",
-   "الزمن المتاح: 2 ثانية",
-   "الذاكرة المتاحة: 256 ميجابايت"
-  ],
-  "points": 100,
-  "samples": [
-   {
-    "input": "ababa\n",
-    "output": "9\n"
-   },
-   {
-    "input": "aaaa\n",
-    "output": "4\n"
-   }
-  ],
-  "tests": [
-   {
-    "input": "ababa\n",
-    "is_sample": true
-   },
-   {
-    "input": "aaaa\n",
-    "is_sample": true
-   },
-   {
-    "input": "a\n"
-   },
-   {
-    "input": "abc\n"
-   },
-   {
-    "input": "abababab\n"
-   },
-   {
-    "input": "mississippi\n"
-   },
-   {
-    "input": "zabcdefghijklmnopqrstuvwxy\n"
-   }
-  ],
-  "hints": [
-   {
-    "level": 1,
-    "title": "توجيه عام",
-    "text": "كل مقطع بيتحدد ببدايته وطوله، فعددهم الكلي O(n²)، والسؤال كام واحد منهم مختلف."
-   },
-   {
-    "level": 2,
-    "title": "أقرب للحل",
-    "text": "خزّن بصمة (hash) لكل مقطع بدل النص نفسه، وحطها في Set، وبعدها عدّ العناصر."
-   },
-   {
-    "level": 3,
-    "title": "شبه الحل",
-    "text": "احسب hash تراكمي للنص، وخذ hash أي مقطع في O(1)، ولف على كل البدايات والأطوال وحطهم في Set."
-   }
-  ],
-  "solution": "const s = require('fs').readFileSync(0, 'utf8').trim();\nconst MOD1 = 1000000007, MOD2 = 1000000009, B = 131;\nconst n = s.length;\nconst pow1 = [1], pow2 = [1];\nfor (let i = 1; i <= n; i += 1) {\n  pow1.push((pow1[i - 1] * B) % MOD1);\n  pow2.push((pow2[i - 1] * B) % MOD2);\n}\nconst h1 = [0], h2 = [0];\nfor (let i = 0; i < n; i += 1) {\n  const c = s.charCodeAt(i) - 96;\n  h1.push((h1[i] * B + c) % MOD1);\n  h2.push((h2[i] * B + c) % MOD2);\n}\nconst seen = new Set();\nfor (let i = 0; i < n; i += 1) {\n  for (let j = i; j < n; j += 1) {\n    const len = j - i + 1;\n    const a = (h1[j + 1] - h1[i] * pow1[len] % MOD1 + MOD1) % MOD1;\n    const b = (h2[j + 1] - h2[i] * pow2[len] % MOD2 + MOD2) % MOD2;\n    seen.add(`${a}:${b}`);\n  }\n}\nconsole.log(seen.size);",
-  "brute": "const s = require('fs').readFileSync(0, 'utf8').trim();\nconst seen = new Set();\nfor (let i = 0; i < s.length; i += 1) for (let j = i + 1; j <= s.length; j += 1) seen.add(s.slice(i, j));\nconsole.log(seen.size);"
- },
- {
-  "slug": "count-subsets-with-xor",
-  "code": "E",
-  "title": "عدد المجموعات الجزئية بـ XOR معين",
-  "title_en": "Count Subsets With Given XOR",
-  "topic": "Bitmask",
-  "difficulty": "Medium",
-  "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح غير سالب، وعندك قيمة k. المطلوب عدد المجموعات الجزئية (subsets) اللي الـ XOR بتاع عناصرها يساوي k بالظبط.\n\nالمجموعة الفاضية مسموحة و الـ XOR بتاعها 0، وكل عنصر بتاخده أو تسيبه، والترتيب مش مهم.\n\nمثال: المصفوفة [1, 2, 3] و k = 0: المجموعة الفاضية XORها 0، و[1, 2, 3] كمان 1 XOR 2 XOR 3 = 0، فالجواب 2.",
-  "input_format": "السطر الأول فيه n و k. السطر التاني فيه n عدد صحيح.",
-  "output_format": "اطبع عدد صحيح واحد: عدد المجموعات الجزئية.",
-  "constraints": [
-   "1 ≤ n ≤ 15",
-   "0 ≤ a[i] < 1024",
-   "0 ≤ k < 1024",
-   "الزمن المتاح: 1 ثانية",
-   "الذاكرة المتاحة: 256 ميجابايت"
-  ],
-  "points": 100,
-  "samples": [
-   {
-    "input": "3 0\n1 2 3\n",
-    "output": "2\n"
-   },
-   {
-    "input": "2 3\n1 2\n",
-    "output": "1\n"
-   }
-  ],
-  "tests": [
-   {
-    "input": "3 0\n1 2 3\n",
-    "is_sample": true
-   },
-   {
-    "input": "2 3\n1 2\n",
-    "is_sample": true
-   },
-   {
-    "input": "1 0\n0\n"
-   },
-   {
-    "input": "1 5\n5\n"
-   },
-   {
-    "input": "4 7\n1 2 4 8\n"
-   },
-   {
-    "input": "5 0\n1 1 1 1 1\n"
-   },
-   {
-    "input": "6 15\n1 2 4 8 15 3\n"
-   }
-  ],
-  "hints": [
-   {
-    "level": 1,
-    "title": "توجيه عام",
-    "text": "عدد المجموعات الجزئية 2^n، و n صغير، فتقدر تجرب كل التوليفات."
-   },
-   {
-    "level": 2,
-    "title": "أقرب للحل",
-    "text": "قيم XOR كلها أقل من 1024، فتقدر تحسب عدد الطرق لكل قيمة XOR بدل ما تخزن المجموعات."
-   },
-   {
-    "level": 3,
-    "title": "شبه الحل",
-    "text": "ابدأ dp[0] = 1، ولكل عنصر x اعمل مصفوفة جديدة: ndp[v ^ x] += dp[v] و ndp[v] += dp[v]، وبعد آخر عنصر اطبع dp[k]."
-   }
-  ],
-  "solution": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0], k = src[1];\nconst a = src.slice(2, 2 + n);\nlet dp = new Array(1024).fill(0);\ndp[0] = 1;\nfor (const x of a) {\n  const ndp = dp.slice();\n  for (let v = 0; v < 1024; v += 1) if (dp[v]) ndp[v ^ x] += dp[v];\n  dp = ndp;\n}\nconsole.log(dp[k]);",
-  "brute": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0], k = src[1];\nconst a = src.slice(2, 2 + n);\nlet total = 0;\nconst walk = (i, cur) => {\n  if (i === n) { if (cur === k) total += 1; return; }\n  walk(i + 1, cur);\n  walk(i + 1, cur ^ a[i]);\n};\nwalk(0, 0);\nconsole.log(total);"
- },
- {
-  "slug": "collatz-steps",
-  "code": "F",
-  "title": "خطوات كولاتز",
-  "title_en": "Collatz Steps",
-  "topic": "Math",
-  "difficulty": "Easy",
-  "statement_ar": "## المسألة\n\nفي مسألة شهيرة، بتبدأ من عدد صحيح موجب n وبتكرر قاعدة بسيطة: لو العدد زوجي اقسمه على 2، ولو فردي اضربه في 3 وضيف 1. بتوقف لما توصل للعدد 1.\n\nالمطلوب عدد الخطوات اللي خدتها لحد ما توصل لـ 1. لو بدأت بـ 1 فالإجابة 0.\n\nمثال: من 6 المسار هو 6 → 3 → 10 → 5 → 16 → 8 → 4 → 2 → 1، فالإجابة 8 خطوات.",
-  "input_format": "سطر واحد فيه عدد صحيح n.",
-  "output_format": "اطبع عدد صحيح واحد: عدد الخطوات.",
-  "constraints": [
-   "1 ≤ n ≤ 10^6",
-   "الزمن المتاح: 1 ثانية",
-   "الذاكرة المتاحة: 256 ميجابايت"
-  ],
-  "points": 100,
-  "samples": [
-   {
-    "input": "6\n",
-    "output": "8\n"
-   },
-   {
-    "input": "1\n",
-    "output": "0\n"
-   }
-  ],
-  "tests": [
-   {
-    "input": "6\n",
-    "is_sample": true
-   },
-   {
-    "input": "1\n",
-    "is_sample": true
-   },
-   {
-    "input": "2\n"
-   },
-   {
-    "input": "3\n"
-   },
-   {
-    "input": "27\n"
-   },
-   {
-    "input": "999999\n"
-   },
-   {
-    "input": "1000000\n"
-   }
-  ],
-  "hints": [
-   {
-    "level": 1,
-    "title": "توجيه عام",
-    "text": "امشي خطوة خطوة، وخلي عداد يزيد مع كل قاعدة بتطبقها."
-   },
-   {
-    "level": 2,
-    "title": "أقرب للحل",
-    "text": "اختبر الزوجي بـ n % 2 === 0، وبعدها حدّث n، وكرر لحد ما n يبقى 1."
-   },
-   {
-    "level": 3,
-    "title": "شبه الحل",
-    "text": "let steps = 0; while (n > 1) { n = n % 2 === 0 ? n / 2 : 3 * n + 1; steps++; } واطبع steps."
-   }
-  ],
-  "solution": "let n = Number(require('fs').readFileSync(0, 'utf8').trim());\nlet steps = 0;\nwhile (n > 1) {\n  n = n % 2 === 0 ? n / 2 : 3 * n + 1;\n  steps += 1;\n}\nconsole.log(steps);",
-  "brute": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nconst go = (x) => (x === 1 ? 0 : 1 + go(x % 2 === 0 ? x / 2 : 3 * x + 1));\nconsole.log(go(n));"
- },
- {
-  "slug": "lru-cache-misses",
-  "code": "G",
-  "title": "عدد مرات فقدان الكاش",
-  "title_en": "LRU Cache Misses",
-  "topic": "Data Structures",
-  "difficulty": "Medium",
-  "statement_ar": "## المسألة\n\nعندك كاش سعته c مفتاح، وبيوصلك q عملية على شكل سطرين:\n\n- G x يعني اقرأ المفتاح x.\n- P x يعني حط المفتاح x في الكاش.\n\nلو المفتاح مش موجود في الكاش وقت القراءة أو وقت الإضافة، دي مرة فقدان (miss). أي عملية على مفتاح بتخليه الأحدث استخدامًا. لو الكاش اتملى، بيتشال منه المفتاح الأقل استخدامًا من وقت طويل.\n\nالمطلوب عدد مرات الفقدان في كل العمليات.\n\nمثال: سعة 2 والعمليات G 1 و P 2 و G 1 و P 3 و G 2 → الفقدان 4 مرات. ولما السعة 1 والعمليات G 5 و P 6 و G 5 → الفقدان 3 مرات.",
-  "input_format": "السطر الأول فيه c و q. بعدهم q سطر، كل سطر فيه حرف العملية (G أو P) وبعده المفتاح.",
-  "output_format": "اطبع عدد صحيح واحد: عدد مرات الفقدان.",
-  "constraints": [
-   "1 ≤ c ≤ 1000",
-   "1 ≤ q ≤ 200000",
-   "0 ≤ المفتاح ≤ 10^9",
-   "الزمن المتاح: 2 ثانية",
-   "الذاكرة المتاحة: 256 ميجابايت"
-  ],
-  "points": 100,
-  "samples": [
-   {
-    "input": "2 5\nG 1\nP 2\nG 1\nP 3\nG 2\n",
-    "output": "4\n"
-   },
-   {
-    "input": "1 3\nG 5\nP 6\nG 5\n",
-    "output": "3\n"
-   }
-  ],
-  "tests": [
-   {
-    "input": "2 5\nG 1\nP 2\nG 1\nP 3\nG 2\n",
-    "is_sample": true
-   },
-   {
-    "input": "1 3\nG 5\nP 6\nG 5\n",
-    "is_sample": true
-   },
-   {
-    "input": "3 1\nP 7\n"
-   },
-   {
-    "input": "2 6\nP 1\nP 2\nP 1\nP 3\nG 2\nG 3\n"
-   },
-   {
-    "input": "1 5\nP 1\nP 2\nP 3\nP 4\nP 5\n"
-   },
-   {
-    "input": "3 8\nP 1\nP 2\nP 3\nG 1\nP 4\nG 2\nG 4\nG 1\n"
-   },
-   {
-    "input": "4 10\nP 9\nP 8\nP 7\nP 6\nG 9\nP 5\nG 8\nG 6\nG 7\nG 5\n"
-   }
-  ],
-  "hints": [
-   {
-    "level": 1,
-    "title": "توجيه عام",
-    "text": "محتاج تعرف بسرعة هل المفتاح موجود، وكمان مين أقدم مفتاح لما تحتاج تشيل واحد."
-   },
-   {
-    "level": 2,
-    "title": "أقرب للحل",
-    "text": "خلي المفاتيح في ترتيب من الأقدم للأحدث، وكل عملية على مفتاح تنقله لآخر الترتيب."
-   },
-   {
-    "level": 3,
-    "title": "شبه الحل",
-    "text": "استخدم Map: لو المفتاح موجود اعمله delete وبعدها set، ولو مش موجود زوّد العداد، ولو الحجم عدى c امسح أول مفتاح (Map بيحفظ ترتيب الإدخال)."
-   }
-  ],
-  "solution": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst [c, q] = lines[0].trim().split(/\\s+/).map(Number);\nconst cache = new Map();\nlet misses = 0;\nfor (let i = 1; i <= q; i += 1) {\n  const parts = lines[i].trim().split(/\\s+/);\n  const key = Number(parts[1]);\n  if (cache.has(key)) {\n    cache.delete(key);\n    cache.set(key, 1);\n    continue;\n  }\n  misses += 1;\n  cache.set(key, 1);\n  if (cache.size > c) {\n    const oldest = cache.keys().next().value;\n    cache.delete(oldest);\n  }\n}\nconsole.log(misses);",
-  "brute": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst [c, q] = lines[0].trim().split(/\\s+/).map(Number);\nlet order = [];\nlet misses = 0;\nfor (let i = 1; i <= q; i += 1) {\n  const parts = lines[i].trim().split(/\\s+/);\n  const key = Number(parts[1]);\n  const at = order.indexOf(key);\n  if (at >= 0) { order.splice(at, 1); order.push(key); continue; }\n  misses += 1;\n  order.push(key);\n  if (order.length > c) order.shift();\n}\nconsole.log(misses);"
- },
- {
-  "slug": "minimum-refueling-stops",
-  "code": "H",
-  "title": "أقل عدد محطات بنزين",
-  "title_en": "Minimum Refueling Stops",
-  "topic": "Greedy",
-  "difficulty": "Medium",
-  "statement_ar": "## المسألة\n\nعندك طريق طوله L كيلومتر، وعربيتك بتبدأ بـ fuel لتر وكل لتر بيمشي كيلومتر واحد، وخزانك بيتملى لأي كمية في المحطة.\n\nعلى الطريق n محطة، كل محطة ليها موقع وكمية بنزين متاحة. المطلوب أقل عدد محطات تقف فيها عشان توصل لنهاية الطريق، أو -1 لو مش ممكن.\n\nمثال: الطريق 100 والبنزين 10، ومحطة عند 10 فيها 60 ومحطة عند 20 فيها 30 → محطتين، لأنك توصل 10 وتاخد 60، بعدها توصل 20 وتاخد 30 وتوصل 100.",
-  "input_format": "السطر الأول فيه L و fuel و n. بعدهم n سطر، كل سطر فيه موقع المحطة والبنزين المتاح فيها.",
-  "output_format": "اطبع عدد صحيح واحد: أقل عدد محطات، أو -1 لو مستحيل.",
-  "constraints": [
-   "1 ≤ L ≤ 10^6",
-   "0 ≤ fuel ≤ 10^6",
-   "0 ≤ n ≤ 500",
-   "0 < الموقع < L",
-   "0 < بنزين المحطة ≤ 10^6",
-   "الزمن المتاح: 2 ثانية",
-   "الذاكرة المتاحة: 256 ميجابايت"
-  ],
-  "points": 100,
-  "samples": [
-   {
-    "input": "100 10 2\n10 60\n20 30\n",
-    "output": "2\n"
-   },
-   {
-    "input": "10 5 1\n5 10\n",
-    "output": "1\n"
-   }
-  ],
-  "tests": [
-   {
-    "input": "100 10 2\n10 60\n20 30\n",
-    "is_sample": true
-   },
-   {
-    "input": "10 5 1\n5 10\n",
-    "is_sample": true
-   },
-   {
-    "input": "10 5 0\n"
-   },
-   {
-    "input": "10 10 0\n"
-   },
-   {
-    "input": "100 1 3\n1 1\n2 1\n3 1\n"
-   },
-   {
-    "input": "50 10 3\n10 5\n20 5\n40 100\n"
-   },
-   {
-    "input": "1000 10 4\n100 100\n200 100\n300 100\n900 1\n"
-   }
-  ],
-  "hints": [
-   {
-    "level": 1,
-    "title": "توجيه عام",
-    "text": "لو المحطة الجاية أبعد من البنزين اللي معاك، لازم تكون وقفت في محطة قبلها."
-   },
-   {
-    "level": 2,
-    "title": "أقرب للحل",
-    "text": "امشي على المحطات بالترتيب، وكل ما البنزين ميكفيش، ارجع لخيار من المحطات اللي عديتها."
-   },
-   {
-    "level": 3,
-    "title": "شبه الحل",
-    "text": "حط بنزين كل محطة عديتها في طابور أولوية بالبنزين الأكبر، ولما تعجز خد أكبر واحد وزوّد عداد الوقفات، ولو الطابور فضي اطبع -1."
-   }
-  ],
-  "solution": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst L = src[0], start = src[1], n = src[2];\nconst st = [];\nlet p = 3;\nfor (let i = 0; i < n; i += 1) { st.push([src[p], src[p + 1]]); p += 2; }\nst.sort((a, b) => a[0] - b[0]);\nconst heap = [];\nconst push = (x) => { heap.push(x); let i = heap.length - 1; while (i > 0) { const par = (i - 1) >> 1; if (heap[par] >= heap[i]) break; [heap[par], heap[i]] = [heap[i], heap[par]]; i = par; } };\nconst pop = () => { const top = heap[0]; const last = heap.pop(); if (heap.length) { heap[0] = last; let i = 0; for (;;) { const l = 2 * i + 1, r = l + 1; let big = i; if (l < heap.length && heap[l] > heap[big]) big = l; if (r < heap.length && heap[r] > heap[big]) big = r; if (big === i) break; [heap[big], heap[i]] = [heap[i], heap[big]]; i = big; } } return top; };\nlet fuel = start, pos = 0, stops = 0;\nfor (let i = 0; i < n; i += 1) {\n  const [where, amount] = st[i];\n  while (fuel < where - pos) {\n    if (!heap.length) { console.log(-1); process.exit(0); }\n    fuel += pop();\n    stops += 1;\n  }\n  push(amount);\n}\nwhile (fuel < L - pos) {\n  if (!heap.length) { console.log(-1); process.exit(0); }\n  fuel += pop();\n  stops += 1;\n}\nconsole.log(stops);",
-  "brute": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst L = src[0], start = src[1], n = src[2];\nconst st = [];\nlet p = 3;\nfor (let i = 0; i < n; i += 1) { st.push([src[p], src[p + 1]]); p += 2; }\nst.sort((a, b) => a[0] - b[0]);\nconst best = new Array(n + 1).fill(-1);\nbest[0] = start;\nlet answer = -1;\nfor (let stops = 0; stops <= n; stops += 1) {\n  for (let i = 0; i <= n; i += 1) {\n    if (best[i] < 0) continue;\n    const pos = i === 0 ? 0 : st[i - 1][0];\n    if (pos + best[i] >= L) { answer = stops; break; }\n  }\n  if (answer >= 0) break;\n  const next = new Array(n + 1).fill(-1);\n  for (let i = 0; i <= n; i += 1) {\n    if (best[i] < 0) continue;\n    const pos = i === 0 ? 0 : st[i - 1][0];\n    for (let j = i + 1; j <= n; j += 1) {\n      const dist = st[j - 1][0] - pos;\n      if (dist <= best[i]) {\n        const fuel = best[i] - dist + st[j - 1][1];\n        if (fuel > next[j]) next[j] = fuel;\n      }\n    }\n  }\n  for (let i = 0; i <= n; i += 1) best[i] = next[i];\n}\nconsole.log(answer);"
- },
- {
-  "slug": "longest-repeating-substring",
-  "code": "I",
-  "title": "أطول مقطع متكرر",
-  "title_en": "Longest Repeating Substring",
-  "topic": "Strings",
-  "difficulty": "Medium",
-  "statement_ar": "## المسألة\n\nعندك نص مكوّن من حروف إنجليزي صغيرة. المطلوب طول أطول مقطع بيظهر في النص مرتين على الأقل.\n\nالتكرار ممكن يكون متداخل، يعني في النص aaaa المقطع aa بيظهر أكتر من مرة، ولو مفيش أي مقطع متكرر اطبع 0.\n\nمثال: النص banana فيه ana بيظهر مرتين (عند الموضع 1 وعند الموضع 3)، فالجواب 3. والنص abcd مفيش فيه أي تكرار، فالجواب 0.",
-  "input_format": "سطر واحد فيه النص s.",
-  "output_format": "اطبع عدد صحيح واحد: طول أطول مقطع متكرر، أو 0 لو مفيش.",
-  "constraints": [
-   "1 ≤ طول s ≤ 500",
-   "الحروف من a إلى z",
-   "الزمن المتاح: 2 ثانية",
-   "الذاكرة المتاحة: 256 ميجابايت"
-  ],
-  "points": 100,
-  "samples": [
-   {
-    "input": "banana\n",
-    "output": "3\n"
-   },
-   {
-    "input": "abcd\n",
-    "output": "0\n"
-   }
-  ],
-  "tests": [
-   {
-    "input": "banana\n",
-    "is_sample": true
-   },
-   {
-    "input": "abcd\n",
-    "is_sample": true
-   },
-   {
-    "input": "a\n"
-   },
-   {
-    "input": "aaaa\n"
-   },
-   {
-    "input": "abcabcabc\n"
-   },
-   {
-    "input": "mississippi\n"
-   },
-   {
-    "input": "zzyzxzyzxz\n"
-   }
-  ],
-  "hints": [
-   {
-    "level": 1,
-    "title": "توجيه عام",
-    "text": "لو فيه مقطع طوله len متكرر، فأي مقطع أقصر منه برضه متكرر. الخاصية دي بتخليك تقدر تجرب الأطوال بترتيب."
-   },
-   {
-    "level": 2,
-    "title": "أقرب للحل",
-    "text": "دالة تتحقق هل فيه مقطع بطول معين متكرر: خزّن كل المقاطع بالطول ده في Set، ولو حصل تصادم يبقى فيه تكرار."
-   },
-   {
-    "level": 3,
-    "title": "شبه الحل",
-    "text": "اعمل بحث ثنائي على الطول بين 0 و n−1، وكل مرة نادي دالة التحقق، وخد أكبر طول بيرجع true."
-   }
-  ],
-  "solution": "const s = require('fs').readFileSync(0, 'utf8').trim();\nconst n = s.length;\nconst exists = (len) => {\n  if (len === 0) return true;\n  const seen = new Set();\n  for (let i = 0; i + len <= n; i += 1) {\n    const piece = s.slice(i, i + len);\n    if (seen.has(piece)) return true;\n    seen.add(piece);\n  }\n  return false;\n};\nlet lo = 0, hi = n - 1;\nwhile (lo < hi) {\n  const mid = Math.floor((lo + hi + 1) / 2);\n  if (exists(mid)) lo = mid;\n  else hi = mid - 1;\n}\nconsole.log(lo);",
-  "brute": "const s = require('fs').readFileSync(0, 'utf8').trim();\nconst n = s.length;\nlet best = 0;\nfor (let i = 0; i < n; i += 1) {\n  for (let j = i + 1; j < n; j += 1) {\n    let len = 0;\n    while (j + len < n && s[i + len] === s[j + len]) len += 1;\n    if (len > best) best = len;\n  }\n}\nconsole.log(best);"
- }
+  {
+    "slug": "sum-floor-divisions",
+    "code": "A",
+    "title": "مجموع أجزاء القسمة",
+    "title_en": "Sum of Floor Divisions",
+    "topic": "Number Theory",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك عدد صحيح n، والمطلوب مجموع كل قيم floor(n / i) لكل i من 1 لحد n.\n\nمثال: n = 6، القيم هي 6 و3 و2 و1 و1 و1، فالمجموع 14. و n = 10 المجموع 27.\n\nالمجموع بيكبر بسرعة، فاطبعه كعدد صحيح كامل من غير أي باقي قسمة. لو مشيت على كل i لوحده هتوصل للحل، بس فيه طريقة أسرع بكتير تستغل إن قيم القسمة بتتكرر في نطاقات كبيرة.",
+    "input_format": "سطر واحد فيه عدد صحيح n.",
+    "output_format": "اطبع عدد صحيح واحد: مجموع floor(n / i) لكل i من 1 لـ n.",
+    "constraints": [
+      "1 ≤ n ≤ 10^7",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "6\n",
+        "output": "14\n"
+      },
+      {
+        "input": "10\n",
+        "output": "27\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "6\n",
+        "is_sample": true
+      },
+      {
+        "input": "10\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n"
+      },
+      {
+        "input": "2\n"
+      },
+      {
+        "input": "999983\n"
+      },
+      {
+        "input": "1234567\n"
+      },
+      {
+        "input": "10000000\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 1,
+        "title": "توجيه عام",
+        "text": "لو حسبت كل حد لوحده هتعمل n خطوة، وn ممكن توصل 10 مليون، وده لسه مقبول بس فيه أسرع."
+      },
+      {
+        "level": 2,
+        "title": "أقرب للحل",
+        "text": "قيم floor(n/i) بتفضل ثابتة على فترات متتالية من i. لو القيمة الحالية q، آخر i بيدي نفس q هو floor(n/q)."
+      },
+      {
+        "level": 3,
+        "title": "شبه الحل",
+        "text": "امشي بـ l = 1: q = floor(n/l)، r = floor(n/q)، اجمع q * (r - l + 1)، وخلي l = r + 1، وكرر لحد ما l تعدي n."
+      }
+    ],
+    "solution": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nlet sum = 0;\nfor (let l = 1; l <= n; ) {\n  const q = Math.floor(n / l);\n  const r = Math.floor(n / q);\n  sum += q * (r - l + 1);\n  l = r + 1;\n}\nconsole.log(sum);",
+    "brute": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nlet sum = 0;\nfor (let i = 1; i <= n; i += 1) sum += Math.floor(n / i);\nconsole.log(sum);"
+  },
+  {
+    "slug": "kth-smallest-pair-distance",
+    "code": "B",
+    "title": "الفرق رقم k بين زوجين",
+    "title_en": "Kth Smallest Pair Distance",
+    "topic": "Binary Search",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح، وعايز ترتب كل الفروق المطلقة بين أي زوجين (i, j) بحيث i < j.\n\nعدد الفروق n × (n − 1) / 2، والمطلوب الفرق اللي ترتيبه k في الترتيب التصاعدي (أصغر فرق ترتيبه 1).\n\nمثال: المصفوفة [1, 3, 1] والفروق هي 2 و0 و2، مرتبة 0 و2 و2، فلو k = 2 الجواب 2.\n\nالمصفوفة مش لازم تكون مرتبة، والفرق بيتحسب على القيمة المطلقة.",
+    "input_format": "السطر الأول فيه n و k. السطر التاني فيه n عدد صحيح.",
+    "output_format": "اطبع عدد صحيح واحد: الفرق رقم k.",
+    "constraints": [
+      "2 ≤ n ≤ 2000",
+      "1 ≤ k ≤ n × (n − 1) / 2",
+      "0 ≤ a[i] ≤ 10^9",
+      "الزمن المتاح: 2 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "3 2\n1 3 1\n",
+        "output": "2\n"
+      },
+      {
+        "input": "4 1\n1 1 1 1\n",
+        "output": "0\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "3 2\n1 3 1\n",
+        "is_sample": true
+      },
+      {
+        "input": "4 1\n1 1 1 1\n",
+        "is_sample": true
+      },
+      {
+        "input": "2 1\n0 1000000000\n"
+      },
+      {
+        "input": "5 10\n1 2 3 4 5\n"
+      },
+      {
+        "input": "6 4\n10 20 30 40 50 60\n"
+      },
+      {
+        "input": "7 21\n5 5 5 1 9 1 9\n"
+      },
+      {
+        "input": "8 15\n0 7 3 9 2 8 1 6\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 1,
+        "title": "توجيه عام",
+        "text": "لو ولّدت كل الفروق وترتبتها هتاخد ذاكرة ووقت كبير لما n تكبر."
+      },
+      {
+        "level": 2,
+        "title": "أقرب للحل",
+        "text": "بعد ما ترتب المصفوفة، عدد الأزواج اللي فرقها أصغر من أو يساوي قيمة d سهل تحسبه بمؤشرين، وهو بيكبر مع d."
+      },
+      {
+        "level": 3,
+        "title": "شبه الحل",
+        "text": "اعمل بحث ثنائي على قيمة الفرق بين 0 وأكبر فرق، وفي كل خطوة احسب عدد الأزواج اللي فرقها ≤ mid، واختار أصغر قيمة عددها ≥ k."
+      }
+    ],
+    "solution": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0], k = src[1];\nconst a = src.slice(2, 2 + n).sort((x, y) => x - y);\nconst countAtMost = (d) => {\n  let j = 0, total = 0;\n  for (let i = 0; i < n; i += 1) {\n    while (a[i] - a[j] > d) j += 1;\n    total += i - j;\n  }\n  return total;\n};\nlet lo = 0, hi = a[n - 1] - a[0];\nwhile (lo < hi) {\n  const mid = Math.floor((lo + hi) / 2);\n  if (countAtMost(mid) >= k) hi = mid;\n  else lo = mid + 1;\n}\nconsole.log(lo);",
+    "brute": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0], k = src[1];\nconst a = src.slice(2, 2 + n);\nconst diffs = [];\nfor (let i = 0; i < n; i += 1) for (let j = i + 1; j < n; j += 1) diffs.push(Math.abs(a[i] - a[j]));\ndiffs.sort((x, y) => x - y);\nconsole.log(diffs[k - 1]);"
+  },
+  {
+    "slug": "articulation-points-count",
+    "code": "C",
+    "title": "عدد النقط الحرجة في الرسم",
+    "title_en": "Count Articulation Points",
+    "topic": "Graphs",
+    "difficulty": "Hard",
+    "statement_ar": "## المسألة\n\nعندك رسم غير موجه فيه n عقدة مرقمة من 1 لـ n و m ضلع.\n\nالنقطة الحرجة هي عقدة لو شلتها من الرسم زاد عدد المكوّنات المتصلة، يعني فيه عقد كانت بتوصل لبعض بقت مش بتوصل.\n\nالمطلوب عدد النقط الحرجة في الرسم. الرسم ممكن يكون مش متصل من الأول، وده عادي.\n\nمثال: مسار 1-2-3-4-5 فيه 3 نقط حرجة (2 و3 و4)، لكن مثلث كامل مفيش فيه أي نقطة حرجة.",
+    "input_format": "السطر الأول فيه n و m. بعدهم m سطر، كل سطر فيه رأسين بينهم ضلع.",
+    "output_format": "اطبع عدد صحيح واحد: عدد النقط الحرجة.",
+    "constraints": [
+      "1 ≤ n ≤ 200",
+      "0 ≤ m ≤ 2000",
+      "مفيش ضلع مكرر",
+      "الزمن المتاح: 2 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "5 4\n1 2\n2 3\n3 4\n4 5\n",
+        "output": "3\n"
+      },
+      {
+        "input": "3 3\n1 2\n2 3\n1 3\n",
+        "output": "0\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "5 4\n1 2\n2 3\n3 4\n4 5\n",
+        "is_sample": true
+      },
+      {
+        "input": "3 3\n1 2\n2 3\n1 3\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 0\n"
+      },
+      {
+        "input": "4 3\n1 2\n2 3\n3 4\n"
+      },
+      {
+        "input": "6 6\n1 2\n2 3\n3 1\n3 4\n4 5\n5 6\n"
+      },
+      {
+        "input": "7 6\n1 2\n2 3\n1 3\n4 5\n5 6\n6 7\n"
+      },
+      {
+        "input": "8 8\n1 2\n2 3\n3 4\n4 1\n4 5\n5 6\n6 7\n7 5\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 1,
+        "title": "توجيه عام",
+        "text": "جرب تشيل كل عقدة لوحدها وتعد المكوّنات، ده صحيح بس بطيء لو الرسم كبير."
+      },
+      {
+        "level": 2,
+        "title": "أقرب للحل",
+        "text": "استخدم DFS وسجّل وقت الدخول والوقت الأقل اللي تقدر ترجع له من الشجرة (low link)."
+      },
+      {
+        "level": 3,
+        "title": "شبه الحل",
+        "text": "العقدة u حرجة لو فيه ابن v بـ low[v] ≥ disc[u] (والجذر حرج لو عنده أكتر من ابن في شجرة DFS). عدّها وخلاص."
+      }
+    ],
+    "solution": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0], m = src[1];\nconst adj = Array.from({ length: n + 1 }, () => []);\nlet p = 2;\nfor (let i = 0; i < m; i += 1) {\n  const u = src[p++], v = src[p++];\n  adj[u].push(v); adj[v].push(u);\n}\nconst disc = new Array(n + 1).fill(0);\nconst low = new Array(n + 1).fill(0);\nconst isCut = new Array(n + 1).fill(false);\nlet timer = 0;\nconst dfs = (u, parent) => {\n  disc[u] = low[u] = ++timer;\n  let children = 0;\n  for (const v of adj[u]) {\n    if (v === parent) continue;\n    if (disc[v]) { low[u] = Math.min(low[u], disc[v]); continue; }\n    children += 1;\n    dfs(v, u);\n    low[u] = Math.min(low[u], low[v]);\n    if (parent !== 0 && low[v] >= disc[u]) isCut[u] = true;\n  }\n  if (parent === 0 && children > 1) isCut[u] = true;\n};\nfor (let i = 1; i <= n; i += 1) if (!disc[i]) dfs(i, 0);\nlet total = 0;\nfor (let i = 1; i <= n; i += 1) if (isCut[i]) total += 1;\nconsole.log(total);",
+    "brute": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0], m = src[1];\nconst edges = [];\nlet p = 2;\nfor (let i = 0; i < m; i += 1) edges.push([src[p++], src[p++]]);\nconst components = (skip) => {\n  const parent = Array.from({ length: n + 1 }, (_, i) => i);\n  const find = (x) => (parent[x] === x ? x : (parent[x] = find(parent[x])));\n  for (const [u, v] of edges) {\n    if (u === skip || v === skip) continue;\n    parent[find(u)] = find(v);\n  }\n  const seen = new Set();\n  for (let i = 1; i <= n; i += 1) if (i !== skip) seen.add(find(i));\n  return seen.size;\n};\nconst base = components(0);\nlet total = 0;\nfor (let v = 1; v <= n; v += 1) if (components(v) > base) total += 1;\nconsole.log(total);"
+  },
+  {
+    "slug": "distinct-substrings-count",
+    "code": "D",
+    "title": "عدد المقاطع المختلفة",
+    "title_en": "Count Distinct Substrings",
+    "topic": "Strings",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك نص مكوّن من حروف إنجليزي صغيرة. المطلوب عدد المقاطع (substrings) المختلفة اللي فيه، والمقطع هو أي جزء متصل من النص، ومش فارغ.\n\nالمقاطع اللي شكلها زي بعض بتتحسب مرة واحدة، حتى لو ظهرت في مواضع مختلفة.\n\nمثال: النص ababa فيه 9 مقاطع مختلفة: a و b و ab و ba و aba و bab و abab و baba و ababa. والنص aaaa فيه 4 بس لأن كل مقطع بيتحدد بطوله.",
+    "input_format": "سطر واحد فيه النص s.",
+    "output_format": "اطبع عدد صحيح واحد: عدد المقاطع المختلفة.",
+    "constraints": [
+      "1 ≤ طول s ≤ 2000",
+      "الحروف من a إلى z",
+      "الزمن المتاح: 2 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "ababa\n",
+        "output": "9\n"
+      },
+      {
+        "input": "aaaa\n",
+        "output": "4\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "ababa\n",
+        "is_sample": true
+      },
+      {
+        "input": "aaaa\n",
+        "is_sample": true
+      },
+      {
+        "input": "a\n"
+      },
+      {
+        "input": "abc\n"
+      },
+      {
+        "input": "abababab\n"
+      },
+      {
+        "input": "mississippi\n"
+      },
+      {
+        "input": "zabcdefghijklmnopqrstuvwxy\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 1,
+        "title": "توجيه عام",
+        "text": "كل مقطع بيتحدد ببدايته وطوله، فعددهم الكلي O(n²)، والسؤال كام واحد منهم مختلف."
+      },
+      {
+        "level": 2,
+        "title": "أقرب للحل",
+        "text": "خزّن بصمة (hash) لكل مقطع بدل النص نفسه، وحطها في Set، وبعدها عدّ العناصر."
+      },
+      {
+        "level": 3,
+        "title": "شبه الحل",
+        "text": "احسب hash تراكمي للنص، وخذ hash أي مقطع في O(1)، ولف على كل البدايات والأطوال وحطهم في Set."
+      }
+    ],
+    "solution": "const s = require('fs').readFileSync(0, 'utf8').trim();\nconst MOD1 = 1000000007, MOD2 = 1000000009, B = 131;\nconst n = s.length;\nconst pow1 = [1], pow2 = [1];\nfor (let i = 1; i <= n; i += 1) {\n  pow1.push((pow1[i - 1] * B) % MOD1);\n  pow2.push((pow2[i - 1] * B) % MOD2);\n}\nconst h1 = [0], h2 = [0];\nfor (let i = 0; i < n; i += 1) {\n  const c = s.charCodeAt(i) - 96;\n  h1.push((h1[i] * B + c) % MOD1);\n  h2.push((h2[i] * B + c) % MOD2);\n}\nconst seen = new Set();\nfor (let i = 0; i < n; i += 1) {\n  for (let j = i; j < n; j += 1) {\n    const len = j - i + 1;\n    const a = (h1[j + 1] - h1[i] * pow1[len] % MOD1 + MOD1) % MOD1;\n    const b = (h2[j + 1] - h2[i] * pow2[len] % MOD2 + MOD2) % MOD2;\n    seen.add(`${a}:${b}`);\n  }\n}\nconsole.log(seen.size);",
+    "brute": "const s = require('fs').readFileSync(0, 'utf8').trim();\nconst seen = new Set();\nfor (let i = 0; i < s.length; i += 1) for (let j = i + 1; j <= s.length; j += 1) seen.add(s.slice(i, j));\nconsole.log(seen.size);"
+  },
+  {
+    "slug": "count-subsets-with-xor",
+    "code": "E",
+    "title": "عدد المجموعات الجزئية بـ XOR معين",
+    "title_en": "Count Subsets With Given XOR",
+    "topic": "Bitmask",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح غير سالب، وعندك قيمة k. المطلوب عدد المجموعات الجزئية (subsets) اللي الـ XOR بتاع عناصرها يساوي k بالظبط.\n\nالمجموعة الفاضية مسموحة و الـ XOR بتاعها 0، وكل عنصر بتاخده أو تسيبه، والترتيب مش مهم.\n\nمثال: المصفوفة [1, 2, 3] و k = 0: المجموعة الفاضية XORها 0، و[1, 2, 3] كمان 1 XOR 2 XOR 3 = 0، فالجواب 2.",
+    "input_format": "السطر الأول فيه n و k. السطر التاني فيه n عدد صحيح.",
+    "output_format": "اطبع عدد صحيح واحد: عدد المجموعات الجزئية.",
+    "constraints": [
+      "1 ≤ n ≤ 15",
+      "0 ≤ a[i] < 1024",
+      "0 ≤ k < 1024",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "3 0\n1 2 3\n",
+        "output": "2\n"
+      },
+      {
+        "input": "2 3\n1 2\n",
+        "output": "1\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "3 0\n1 2 3\n",
+        "is_sample": true
+      },
+      {
+        "input": "2 3\n1 2\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 0\n0\n"
+      },
+      {
+        "input": "1 5\n5\n"
+      },
+      {
+        "input": "4 7\n1 2 4 8\n"
+      },
+      {
+        "input": "5 0\n1 1 1 1 1\n"
+      },
+      {
+        "input": "6 15\n1 2 4 8 15 3\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 1,
+        "title": "توجيه عام",
+        "text": "عدد المجموعات الجزئية 2^n، و n صغير، فتقدر تجرب كل التوليفات."
+      },
+      {
+        "level": 2,
+        "title": "أقرب للحل",
+        "text": "قيم XOR كلها أقل من 1024، فتقدر تحسب عدد الطرق لكل قيمة XOR بدل ما تخزن المجموعات."
+      },
+      {
+        "level": 3,
+        "title": "شبه الحل",
+        "text": "ابدأ dp[0] = 1، ولكل عنصر x اعمل مصفوفة جديدة: ndp[v ^ x] += dp[v] و ndp[v] += dp[v]، وبعد آخر عنصر اطبع dp[k]."
+      }
+    ],
+    "solution": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0], k = src[1];\nconst a = src.slice(2, 2 + n);\nlet dp = new Array(1024).fill(0);\ndp[0] = 1;\nfor (const x of a) {\n  const ndp = dp.slice();\n  for (let v = 0; v < 1024; v += 1) if (dp[v]) ndp[v ^ x] += dp[v];\n  dp = ndp;\n}\nconsole.log(dp[k]);",
+    "brute": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0], k = src[1];\nconst a = src.slice(2, 2 + n);\nlet total = 0;\nconst walk = (i, cur) => {\n  if (i === n) { if (cur === k) total += 1; return; }\n  walk(i + 1, cur);\n  walk(i + 1, cur ^ a[i]);\n};\nwalk(0, 0);\nconsole.log(total);",
+    "statement_en": "## Problem\n\nYou are given an array of n non-negative integers and a value k. Count the subsets whose elements XOR together to exactly k.\n\nThe empty subset is allowed and its XOR is 0. Each element is either taken or left out, and the order does not matter.\n\nFor example, for [1, 2, 3] with k = 0 the empty subset has XOR 0 and the subset [1, 2, 3] has 1 XOR 2 XOR 3 = 0, so the answer is 2.",
+    "input_format_en": "The first line has n and k. The second line has n integers.",
+    "output_format_en": "Print a single integer: the number of subsets.",
+    "constraints_en": [
+      "1 ≤ n ≤ 15",
+      "0 ≤ a[i] < 1024",
+      "0 ≤ k < 1024",
+      "Time limit: 1 second",
+      "Memory limit: 256 megabytes"
+    ]
+  },
+  {
+    "slug": "collatz-steps",
+    "code": "F",
+    "title": "خطوات كولاتز",
+    "title_en": "Collatz Steps",
+    "topic": "Math",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nفي مسألة شهيرة، بتبدأ من عدد صحيح موجب n وبتكرر قاعدة بسيطة: لو العدد زوجي اقسمه على 2، ولو فردي اضربه في 3 وضيف 1. بتوقف لما توصل للعدد 1.\n\nالمطلوب عدد الخطوات اللي خدتها لحد ما توصل لـ 1. لو بدأت بـ 1 فالإجابة 0.\n\nمثال: من 6 المسار هو 6 → 3 → 10 → 5 → 16 → 8 → 4 → 2 → 1، فالإجابة 8 خطوات.",
+    "input_format": "سطر واحد فيه عدد صحيح n.",
+    "output_format": "اطبع عدد صحيح واحد: عدد الخطوات.",
+    "constraints": [
+      "1 ≤ n ≤ 10^6",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "6\n",
+        "output": "8\n"
+      },
+      {
+        "input": "1\n",
+        "output": "0\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "6\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n",
+        "is_sample": true
+      },
+      {
+        "input": "2\n"
+      },
+      {
+        "input": "3\n"
+      },
+      {
+        "input": "27\n"
+      },
+      {
+        "input": "999999\n"
+      },
+      {
+        "input": "1000000\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 1,
+        "title": "توجيه عام",
+        "text": "امشي خطوة خطوة، وخلي عداد يزيد مع كل قاعدة بتطبقها."
+      },
+      {
+        "level": 2,
+        "title": "أقرب للحل",
+        "text": "اختبر الزوجي بـ n % 2 === 0، وبعدها حدّث n، وكرر لحد ما n يبقى 1."
+      },
+      {
+        "level": 3,
+        "title": "شبه الحل",
+        "text": "let steps = 0; while (n > 1) { n = n % 2 === 0 ? n / 2 : 3 * n + 1; steps++; } واطبع steps."
+      }
+    ],
+    "solution": "let n = Number(require('fs').readFileSync(0, 'utf8').trim());\nlet steps = 0;\nwhile (n > 1) {\n  n = n % 2 === 0 ? n / 2 : 3 * n + 1;\n  steps += 1;\n}\nconsole.log(steps);",
+    "brute": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nconst go = (x) => (x === 1 ? 0 : 1 + go(x % 2 === 0 ? x / 2 : 3 * x + 1));\nconsole.log(go(n));"
+  },
+  {
+    "slug": "lru-cache-misses",
+    "code": "G",
+    "title": "عدد مرات فقدان الكاش",
+    "title_en": "LRU Cache Misses",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك كاش سعته c مفتاح، وبيوصلك q عملية على شكل سطرين:\n\n- G x يعني اقرأ المفتاح x.\n- P x يعني حط المفتاح x في الكاش.\n\nلو المفتاح مش موجود في الكاش وقت القراءة أو وقت الإضافة، دي مرة فقدان (miss). أي عملية على مفتاح بتخليه الأحدث استخدامًا. لو الكاش اتملى، بيتشال منه المفتاح الأقل استخدامًا من وقت طويل.\n\nالمطلوب عدد مرات الفقدان في كل العمليات.\n\nمثال: سعة 2 والعمليات G 1 و P 2 و G 1 و P 3 و G 2 → الفقدان 4 مرات. ولما السعة 1 والعمليات G 5 و P 6 و G 5 → الفقدان 3 مرات.",
+    "input_format": "السطر الأول فيه c و q. بعدهم q سطر، كل سطر فيه حرف العملية (G أو P) وبعده المفتاح.",
+    "output_format": "اطبع عدد صحيح واحد: عدد مرات الفقدان.",
+    "constraints": [
+      "1 ≤ c ≤ 1000",
+      "1 ≤ q ≤ 200000",
+      "0 ≤ المفتاح ≤ 10^9",
+      "الزمن المتاح: 2 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "2 5\nG 1\nP 2\nG 1\nP 3\nG 2\n",
+        "output": "4\n"
+      },
+      {
+        "input": "1 3\nG 5\nP 6\nG 5\n",
+        "output": "3\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "2 5\nG 1\nP 2\nG 1\nP 3\nG 2\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 3\nG 5\nP 6\nG 5\n",
+        "is_sample": true
+      },
+      {
+        "input": "3 1\nP 7\n"
+      },
+      {
+        "input": "2 6\nP 1\nP 2\nP 1\nP 3\nG 2\nG 3\n"
+      },
+      {
+        "input": "1 5\nP 1\nP 2\nP 3\nP 4\nP 5\n"
+      },
+      {
+        "input": "3 8\nP 1\nP 2\nP 3\nG 1\nP 4\nG 2\nG 4\nG 1\n"
+      },
+      {
+        "input": "4 10\nP 9\nP 8\nP 7\nP 6\nG 9\nP 5\nG 8\nG 6\nG 7\nG 5\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 1,
+        "title": "توجيه عام",
+        "text": "محتاج تعرف بسرعة هل المفتاح موجود، وكمان مين أقدم مفتاح لما تحتاج تشيل واحد."
+      },
+      {
+        "level": 2,
+        "title": "أقرب للحل",
+        "text": "خلي المفاتيح في ترتيب من الأقدم للأحدث، وكل عملية على مفتاح تنقله لآخر الترتيب."
+      },
+      {
+        "level": 3,
+        "title": "شبه الحل",
+        "text": "استخدم Map: لو المفتاح موجود اعمله delete وبعدها set، ولو مش موجود زوّد العداد، ولو الحجم عدى c امسح أول مفتاح (Map بيحفظ ترتيب الإدخال)."
+      }
+    ],
+    "solution": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst [c, q] = lines[0].trim().split(/\\s+/).map(Number);\nconst cache = new Map();\nlet misses = 0;\nfor (let i = 1; i <= q; i += 1) {\n  const parts = lines[i].trim().split(/\\s+/);\n  const key = Number(parts[1]);\n  if (cache.has(key)) {\n    cache.delete(key);\n    cache.set(key, 1);\n    continue;\n  }\n  misses += 1;\n  cache.set(key, 1);\n  if (cache.size > c) {\n    const oldest = cache.keys().next().value;\n    cache.delete(oldest);\n  }\n}\nconsole.log(misses);",
+    "brute": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst [c, q] = lines[0].trim().split(/\\s+/).map(Number);\nlet order = [];\nlet misses = 0;\nfor (let i = 1; i <= q; i += 1) {\n  const parts = lines[i].trim().split(/\\s+/);\n  const key = Number(parts[1]);\n  const at = order.indexOf(key);\n  if (at >= 0) { order.splice(at, 1); order.push(key); continue; }\n  misses += 1;\n  order.push(key);\n  if (order.length > c) order.shift();\n}\nconsole.log(misses);"
+  },
+  {
+    "slug": "minimum-refueling-stops",
+    "code": "H",
+    "title": "أقل عدد محطات بنزين",
+    "title_en": "Minimum Refueling Stops",
+    "topic": "Greedy",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك طريق طوله L كيلومتر، وعربيتك بتبدأ بـ fuel لتر وكل لتر بيمشي كيلومتر واحد، وخزانك بيتملى لأي كمية في المحطة.\n\nعلى الطريق n محطة، كل محطة ليها موقع وكمية بنزين متاحة. المطلوب أقل عدد محطات تقف فيها عشان توصل لنهاية الطريق، أو -1 لو مش ممكن.\n\nمثال: الطريق 100 والبنزين 10، ومحطة عند 10 فيها 60 ومحطة عند 20 فيها 30 → محطتين، لأنك توصل 10 وتاخد 60، بعدها توصل 20 وتاخد 30 وتوصل 100.",
+    "input_format": "السطر الأول فيه L و fuel و n. بعدهم n سطر، كل سطر فيه موقع المحطة والبنزين المتاح فيها.",
+    "output_format": "اطبع عدد صحيح واحد: أقل عدد محطات، أو -1 لو مستحيل.",
+    "constraints": [
+      "1 ≤ L ≤ 10^6",
+      "0 ≤ fuel ≤ 10^6",
+      "0 ≤ n ≤ 500",
+      "0 < الموقع < L",
+      "0 < بنزين المحطة ≤ 10^6",
+      "الزمن المتاح: 2 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "100 10 2\n10 60\n20 30\n",
+        "output": "2\n"
+      },
+      {
+        "input": "10 5 1\n5 10\n",
+        "output": "1\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "100 10 2\n10 60\n20 30\n",
+        "is_sample": true
+      },
+      {
+        "input": "10 5 1\n5 10\n",
+        "is_sample": true
+      },
+      {
+        "input": "10 5 0\n"
+      },
+      {
+        "input": "10 10 0\n"
+      },
+      {
+        "input": "100 1 3\n1 1\n2 1\n3 1\n"
+      },
+      {
+        "input": "50 10 3\n10 5\n20 5\n40 100\n"
+      },
+      {
+        "input": "1000 10 4\n100 100\n200 100\n300 100\n900 1\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 1,
+        "title": "توجيه عام",
+        "text": "لو المحطة الجاية أبعد من البنزين اللي معاك، لازم تكون وقفت في محطة قبلها."
+      },
+      {
+        "level": 2,
+        "title": "أقرب للحل",
+        "text": "امشي على المحطات بالترتيب، وكل ما البنزين ميكفيش، ارجع لخيار من المحطات اللي عديتها."
+      },
+      {
+        "level": 3,
+        "title": "شبه الحل",
+        "text": "حط بنزين كل محطة عديتها في طابور أولوية بالبنزين الأكبر، ولما تعجز خد أكبر واحد وزوّد عداد الوقفات، ولو الطابور فضي اطبع -1."
+      }
+    ],
+    "solution": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst L = src[0], start = src[1], n = src[2];\nconst st = [];\nlet p = 3;\nfor (let i = 0; i < n; i += 1) { st.push([src[p], src[p + 1]]); p += 2; }\nst.sort((a, b) => a[0] - b[0]);\nconst heap = [];\nconst push = (x) => { heap.push(x); let i = heap.length - 1; while (i > 0) { const par = (i - 1) >> 1; if (heap[par] >= heap[i]) break; [heap[par], heap[i]] = [heap[i], heap[par]]; i = par; } };\nconst pop = () => { const top = heap[0]; const last = heap.pop(); if (heap.length) { heap[0] = last; let i = 0; for (;;) { const l = 2 * i + 1, r = l + 1; let big = i; if (l < heap.length && heap[l] > heap[big]) big = l; if (r < heap.length && heap[r] > heap[big]) big = r; if (big === i) break; [heap[big], heap[i]] = [heap[i], heap[big]]; i = big; } } return top; };\nlet fuel = start, pos = 0, stops = 0;\nfor (let i = 0; i < n; i += 1) {\n  const [where, amount] = st[i];\n  while (fuel < where - pos) {\n    if (!heap.length) { console.log(-1); process.exit(0); }\n    fuel += pop();\n    stops += 1;\n  }\n  push(amount);\n}\nwhile (fuel < L - pos) {\n  if (!heap.length) { console.log(-1); process.exit(0); }\n  fuel += pop();\n  stops += 1;\n}\nconsole.log(stops);",
+    "brute": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst L = src[0], start = src[1], n = src[2];\nconst st = [];\nlet p = 3;\nfor (let i = 0; i < n; i += 1) { st.push([src[p], src[p + 1]]); p += 2; }\nst.sort((a, b) => a[0] - b[0]);\nconst best = new Array(n + 1).fill(-1);\nbest[0] = start;\nlet answer = -1;\nfor (let stops = 0; stops <= n; stops += 1) {\n  for (let i = 0; i <= n; i += 1) {\n    if (best[i] < 0) continue;\n    const pos = i === 0 ? 0 : st[i - 1][0];\n    if (pos + best[i] >= L) { answer = stops; break; }\n  }\n  if (answer >= 0) break;\n  const next = new Array(n + 1).fill(-1);\n  for (let i = 0; i <= n; i += 1) {\n    if (best[i] < 0) continue;\n    const pos = i === 0 ? 0 : st[i - 1][0];\n    for (let j = i + 1; j <= n; j += 1) {\n      const dist = st[j - 1][0] - pos;\n      if (dist <= best[i]) {\n        const fuel = best[i] - dist + st[j - 1][1];\n        if (fuel > next[j]) next[j] = fuel;\n      }\n    }\n  }\n  for (let i = 0; i <= n; i += 1) best[i] = next[i];\n}\nconsole.log(answer);"
+  },
+  {
+    "slug": "longest-repeating-substring",
+    "code": "I",
+    "title": "أطول مقطع متكرر",
+    "title_en": "Longest Repeating Substring",
+    "topic": "Strings",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك نص مكوّن من حروف إنجليزي صغيرة. المطلوب طول أطول مقطع بيظهر في النص مرتين على الأقل.\n\nالتكرار ممكن يكون متداخل، يعني في النص aaaa المقطع aa بيظهر أكتر من مرة، ولو مفيش أي مقطع متكرر اطبع 0.\n\nمثال: النص banana فيه ana بيظهر مرتين (عند الموضع 1 وعند الموضع 3)، فالجواب 3. والنص abcd مفيش فيه أي تكرار، فالجواب 0.",
+    "input_format": "سطر واحد فيه النص s.",
+    "output_format": "اطبع عدد صحيح واحد: طول أطول مقطع متكرر، أو 0 لو مفيش.",
+    "constraints": [
+      "1 ≤ طول s ≤ 500",
+      "الحروف من a إلى z",
+      "الزمن المتاح: 2 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "banana\n",
+        "output": "3\n"
+      },
+      {
+        "input": "abcd\n",
+        "output": "0\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "banana\n",
+        "is_sample": true
+      },
+      {
+        "input": "abcd\n",
+        "is_sample": true
+      },
+      {
+        "input": "a\n"
+      },
+      {
+        "input": "aaaa\n"
+      },
+      {
+        "input": "abcabcabc\n"
+      },
+      {
+        "input": "mississippi\n"
+      },
+      {
+        "input": "zzyzxzyzxz\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 1,
+        "title": "توجيه عام",
+        "text": "لو فيه مقطع طوله len متكرر، فأي مقطع أقصر منه برضه متكرر. الخاصية دي بتخليك تقدر تجرب الأطوال بترتيب."
+      },
+      {
+        "level": 2,
+        "title": "أقرب للحل",
+        "text": "دالة تتحقق هل فيه مقطع بطول معين متكرر: خزّن كل المقاطع بالطول ده في Set، ولو حصل تصادم يبقى فيه تكرار."
+      },
+      {
+        "level": 3,
+        "title": "شبه الحل",
+        "text": "اعمل بحث ثنائي على الطول بين 0 و n−1، وكل مرة نادي دالة التحقق، وخد أكبر طول بيرجع true."
+      }
+    ],
+    "solution": "const s = require('fs').readFileSync(0, 'utf8').trim();\nconst n = s.length;\nconst exists = (len) => {\n  if (len === 0) return true;\n  const seen = new Set();\n  for (let i = 0; i + len <= n; i += 1) {\n    const piece = s.slice(i, i + len);\n    if (seen.has(piece)) return true;\n    seen.add(piece);\n  }\n  return false;\n};\nlet lo = 0, hi = n - 1;\nwhile (lo < hi) {\n  const mid = Math.floor((lo + hi + 1) / 2);\n  if (exists(mid)) lo = mid;\n  else hi = mid - 1;\n}\nconsole.log(lo);",
+    "brute": "const s = require('fs').readFileSync(0, 'utf8').trim();\nconst n = s.length;\nlet best = 0;\nfor (let i = 0; i < n; i += 1) {\n  for (let j = i + 1; j < n; j += 1) {\n    let len = 0;\n    while (j + len < n && s[i + len] === s[j + len]) len += 1;\n    if (len > best) best = len;\n  }\n}\nconsole.log(best);"
+  }
 ]

@@ -680,7 +680,16 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst s=lines[0].trim(), p=lines[1].trim();\nlet c=0, i=0;\nwhile(true){\n  const at=s.indexOf(p,i);\n  if(at===-1) break;\n  c++; i=at+1;\n}\nconsole.log(c);",
-    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst s=lines[0].trim(), p=lines[1].trim();\nlet c=0;\nfor(let i=0;i+p.length<=s.length;i++){\n  let ok=true;\n  for(let j=0;j<p.length;j++) if(s[i+j]!==p[j]){ ok=false; break; }\n  if(ok) c++;\n}\nconsole.log(c);"
+    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst s=lines[0].trim(), p=lines[1].trim();\nlet c=0;\nfor(let i=0;i+p.length<=s.length;i++){\n  let ok=true;\n  for(let j=0;j<p.length;j++) if(s[i+j]!==p[j]){ ok=false; break; }\n  if(ok) c++;\n}\nconsole.log(c);",
+    "statement_en": "## Problem\n\nYou are given a long text and a pattern. Count how many times the pattern occurs inside the text, where occurrences may overlap.\n\nFor example, in \"aaaa\" the pattern \"aa\" occurs at positions 0, 1 and 2, so the answer is 3. If the pattern is longer than the text, the answer is zero.",
+    "input_format_en": "The first line has the text. The second line has the pattern.",
+    "output_format_en": "Print the number of occurrences.",
+    "constraints_en": [
+      "1 ≤ length of the text ≤ 200000",
+      "1 ≤ length of the pattern ≤ 200000",
+      "Both strings contain only lowercase English letters",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "divisor-count-queries",

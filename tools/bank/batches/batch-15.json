@@ -338,7 +338,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconst n=s.length;\nconst dp=new Array(n+1).fill(0);\ndp[0]=1;\nfor(let i=1;i<=n;i++){\n  const one=Number(s[i-1]);\n  if(one>=1) dp[i]+=dp[i-1];\n  if(i>=2){\n    const two=Number(s.slice(i-2,i));\n    if(two>=10 && two<=26) dp[i]+=dp[i-2];\n  }\n}\nconsole.log(dp[n]);",
-    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconst memo=new Map();\nfunction go(pos){\n  if(pos===s.length) return 1;\n  if(memo.has(pos)) return memo.get(pos);\n  let total=0;\n  const one=Number(s[pos]);\n  if(one>=1) total+=go(pos+1);\n  if(pos+1<s.length){\n    const two=Number(s.slice(pos,pos+2));\n    if(two>=10 && two<=26) total+=go(pos+2);\n  }\n  memo.set(pos,total);\n  return total;\n}\nconsole.log(go(0));"
+    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconst memo=new Map();\nfunction go(pos){\n  if(pos===s.length) return 1;\n  if(memo.has(pos)) return memo.get(pos);\n  let total=0;\n  const one=Number(s[pos]);\n  if(one>=1) total+=go(pos+1);\n  if(pos+1<s.length){\n    const two=Number(s.slice(pos,pos+2));\n    if(two>=10 && two<=26) total+=go(pos+2);\n  }\n  memo.set(pos,total);\n  return total;\n}\nconsole.log(go(0));",
+    "statement_en": "## Problem\n\nA message is encoded with digits, one letter per number: A = 1, B = 2, and so on up to Z = 26. You are given a string of digits and must count the different ways it can be decoded back into letters. A zero on its own is not a valid letter.\n\nFor example, \"12\" decodes in two ways, A then B, or L, and \"226\" decodes in 3 ways.",
+    "input_format_en": "A single line with the string of digits.",
+    "output_format_en": "Print the number of ways.",
+    "constraints_en": [
+      "1 ≤ length of the string ≤ 5000",
+      "The string contains only the digits 0 to 9",
+      "The answer is smaller than 2^31"
+    ]
   },
   {
     "slug": "tiling-dominoes",

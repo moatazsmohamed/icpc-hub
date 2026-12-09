@@ -66,7 +66,16 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nif(n===1){ console.log(0); process.exit(0); }\nlet jumps=0, curEnd=0, farthest=0;\nfor(let i=0;i<n-1;i++){\n  farthest=Math.max(farthest, i+a[i]);\n  if(i===curEnd){ jumps++; curEnd=farthest; }\n}\nconsole.log(jumps);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nconst INF=1e9;\nconst dp=new Array(n).fill(INF);\ndp[0]=0;\nfor(let i=0;i<n;i++){\n  for(let j=1;j<=a[i]&&i+j<n;j++) dp[i+j]=Math.min(dp[i+j], dp[i]+1);\n}\nconsole.log(dp[n-1]);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nconst INF=1e9;\nconst dp=new Array(n).fill(INF);\ndp[0]=0;\nfor(let i=0;i<n;i++){\n  for(let j=1;j<=a[i]&&i+j<n;j++) dp[i+j]=Math.min(dp[i+j], dp[i]+1);\n}\nconsole.log(dp[n-1]);",
+    "statement_en": "## Problem\n\nYou are given an array of n non-negative integers. Each value is the largest number of steps you may jump forward from that position. You start at the first element and must reach the last one using the smallest number of jumps. It is guaranteed that the last element is reachable.\n\nFor example, for [2, 3, 1, 1, 4] the best is a jump from 0 to 1 and then from 1 to 4, which takes 2 jumps.",
+    "input_format_en": "The first line has n. The second line has n non-negative integers.",
+    "output_format_en": "Print the smallest number of jumps.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "0 ≤ values ≤ 10^5",
+      "Reaching the last element is guaranteed",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "count-triplets-sum-zero",

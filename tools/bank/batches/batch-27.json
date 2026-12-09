@@ -351,7 +351,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1];\nconst a=d.slice(2,2+n);\nconst heap=[];\nconst push=(v)=>{\n  heap.push(v);\n  let i=heap.length-1;\n  while(i>0){ const p=(i-1)>>1; if(heap[p]<=heap[i]) break; [heap[p],heap[i]]=[heap[i],heap[p]]; i=p; }\n};\nconst pop=()=>{\n  const top=heap[0]; const last=heap.pop();\n  if(heap.length){ heap[0]=last; let i=0;\n    while(true){ const l=2*i+1, r=l+1; let s=i;\n      if(l<heap.length && heap[l]<heap[s]) s=l;\n      if(r<heap.length && heap[r]<heap[s]) s=r;\n      if(s===i) break; [heap[s],heap[i]]=[heap[i],heap[s]]; i=s; } }\n  return top;\n};\nfor(const x of a){\n  if(heap.length<k) push(x);\n  else if(x>heap[0]){ pop(); push(x); }\n}\nconsole.log(heap[0]);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1];\nconst a=d.slice(2,2+n).sort((x,y)=>y-x);\nconsole.log(a[k-1]);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1];\nconst a=d.slice(2,2+n).sort((x,y)=>y-x);\nconsole.log(a[k-1]);",
+    "statement_en": "## Problem\n\nYou are given an array of n integers and a number k. Find the k-th largest element, counting from 1 for the largest, with duplicate values counted separately.\n\nFor example, [3, 2, 1, 5, 6, 4] with k = 2 gives 5, and [3, 2, 3, 1, 2, 4, 5, 5, 6] with k = 4 gives 4.",
+    "input_format_en": "The first line has n and k. The second line has n integers.",
+    "output_format_en": "Print the k-th largest element.",
+    "constraints_en": [
+      "1 ≤ k ≤ n ≤ 200000",
+      "-10^9 ≤ values ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "house-robber-max-sum",

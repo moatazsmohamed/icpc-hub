@@ -473,7 +473,17 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], m=d[1];\nconst deg=new Array(n+1).fill(0);\nlet p=2;\nfor(let i=0;i<m;i++){ const u=d[p++], v=d[p++]; deg[u]++; deg[v]++; }\nlet best=0;\nfor(let i=1;i<=n;i++) if(deg[i]>best) best=deg[i];\nconsole.log(best);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], m=d[1];\nconst edges=[];\nlet p=2;\nfor(let i=0;i<m;i++){ edges.push([d[p++],d[p++]]); }\nlet best=0;\nfor(let u=1;u<=n;u++){\n  let c=0;\n  for(const [a,b] of edges) if(a===u||b===u) c++;\n  if(c>best) best=c;\n}\nconsole.log(best);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], m=d[1];\nconst edges=[];\nlet p=2;\nfor(let i=0;i<m;i++){ edges.push([d[p++],d[p++]]); }\nlet best=0;\nfor(let u=1;u<=n;u++){\n  let c=0;\n  for(const [a,b] of edges) if(a===u||b===u) c++;\n  if(c>best) best=c;\n}\nconsole.log(best);",
+    "statement_en": "## Problem\n\nYou are given an undirected graph with n vertices and m edges. The degree of a vertex is the number of edges that touch it.\n\nFind the largest degree in the graph. If the graph has no edges at all, every degree is zero, so the answer is 0.\n\nFor example, in a graph with the edges 1-2, 2-3 and 2-4, vertex 2 has degree 3, which is the largest.",
+    "input_format_en": "The first line has n and m. Each of the next m lines has u and v, the endpoints of one edge.",
+    "output_format_en": "Print the largest degree.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "0 ≤ m ≤ 200000",
+      "1 ≤ u, v ≤ n",
+      "No edge joins a vertex to itself",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "count-odd-xor-subarrays",
@@ -609,7 +619,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst m=d[0], n=d[1], k=d[2];\nlet lo=1, hi=m*n;\nwhile(lo<hi){\n  const mid=Math.floor((lo+hi)/2);\n  let cnt=0;\n  for(let i=1;i<=m;i++) cnt+=Math.min(n, Math.floor(mid/i));\n  if(cnt>=k) hi=mid; else lo=mid+1;\n}\nconsole.log(lo);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst m=d[0], n=d[1], k=d[2];\nconst all=[];\nfor(let i=1;i<=m;i++) for(let j=1;j<=n;j++) all.push(i*j);\nall.sort((x,y)=>x-y);\nconsole.log(all[k-1]);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst m=d[0], n=d[1], k=d[2];\nconst all=[];\nfor(let i=1;i<=m;i++) for(let j=1;j<=n;j++) all.push(i*j);\nall.sort((x,y)=>x-y);\nconsole.log(all[k-1]);",
+    "statement_en": "## Problem\n\nConsider a multiplication table with m rows and n columns, where the cell in row i and column j holds i × j.\n\nSort all m × n values of the table in non-decreasing order, counting from 1 and counting duplicates. Find the k-th value in that order.\n\nFor example, a 3×3 table holds 1, 2, 3, 2, 4, 6, 3, 6, 9, which sorts to 1 2 2 3 3 4 6 6 9, so the 5th value is 3.",
+    "input_format_en": "A single line with m, n and k.",
+    "output_format_en": "Print the k-th value.",
+    "constraints_en": [
+      "1 ≤ m, n ≤ 30000",
+      "1 ≤ k ≤ m × n",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "longest-word",

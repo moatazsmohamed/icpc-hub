@@ -1,652 +1,661 @@
 [
- {
-  "slug": "graph-diameter-unweighted",
-  "code": "A",
-  "title": "قطر الرسم غير الموجه",
-  "title_en": "Diameter of an Unweighted Graph",
-  "topic": "Graphs",
-  "difficulty": "Medium",
-  "statement_ar": "## المسألة\n\nعندك رسم غير موجه وبدون أوزان، فيه n عقدة مرقمة من 1 لـ n و m ضلع.\n\nالمسافة بين عقدتين هي أقل عدد أضلاع بينهم. القطر هو أكبر مسافة بين أي عقدتين في الرسم. لو الرسم مش متصل (فيه عقد مش بتوصل لبعض) اطبع -1.\n\nمثال: مسار 1-2-3-4 قطره 3 (بين 1 و4). ومربع 1-2-3-4-1 قطره 2.",
-  "input_format": "السطر الأول فيه n و m. بعدهم m سطر، كل سطر فيه u و v.",
-  "output_format": "اطبع عدد صحيح واحد: القطر، أو -1 لو الرسم مش متصل.",
-  "constraints": [
-   "1 ≤ n ≤ 200",
-   "0 ≤ m ≤ 2000",
-   "مفيش ضلع مكرر",
-   "الزمن المتاح: 1 ثانية",
-   "الذاكرة المتاحة: 256 ميجابايت"
-  ],
-  "points": 100,
-  "samples": [
-   {
-    "input": "4 3\n1 2\n2 3\n3 4\n",
-    "output": "3\n"
-   },
-   {
-    "input": "4 4\n1 2\n2 3\n3 4\n4 1\n",
-    "output": "2\n"
-   }
-  ],
-  "tests": [
-   {
-    "input": "4 3\n1 2\n2 3\n3 4\n",
-    "is_sample": true
-   },
-   {
-    "input": "4 4\n1 2\n2 3\n3 4\n4 1\n",
-    "is_sample": true
-   },
-   {
-    "input": "1 0\n"
-   },
-   {
-    "input": "3 1\n1 2\n"
-   },
-   {
-    "input": "5 4\n1 2\n2 3\n3 4\n4 5\n"
-   },
-   {
-    "input": "6 5\n1 2\n1 3\n1 4\n1 5\n1 6\n"
-   },
-   {
-    "input": "7 7\n1 2\n2 3\n3 1\n3 4\n4 5\n5 6\n6 7\n"
-   }
-  ],
-  "hints": [
-   {
-    "level": 1,
-    "title": "توجيه عام",
-    "text": "محتاج أقصر مسافة بين كل زوجين، وبعدها أكبر واحدة فيهم."
-   },
-   {
-    "level": 2,
-    "title": "أقرب للحل",
-    "text": "من أي عقدة، BFS بيديك المسافات لكل العقد في نفس المكوّن."
-   },
-   {
-    "level": 3,
-    "title": "شبه الحل",
-    "text": "اعمل BFS من كل عقدة، ولو لقيت عقدة مش متزارة في أي مرة يبقى الرسم مش متصل، وإلا اطبع أكبر مسافة لقيتها."
-   }
-  ],
-  "solution": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0], m = src[1];\nconst adj = Array.from({ length: n + 1 }, () => []);\nlet p = 2;\nfor (let i = 0; i < m; i += 1) {\n  const u = src[p++], v = src[p++];\n  adj[u].push(v); adj[v].push(u);\n}\nlet diameter = 0;\nfor (let s = 1; s <= n; s += 1) {\n  const dist = new Array(n + 1).fill(-1);\n  dist[s] = 0;\n  const queue = [s];\n  for (let qi = 0; qi < queue.length; qi += 1) {\n    const u = queue[qi];\n    for (const v of adj[u]) if (dist[v] === -1) { dist[v] = dist[u] + 1; queue.push(v); }\n  }\n  for (let v = 1; v <= n; v += 1) {\n    if (dist[v] === -1) { console.log(-1); process.exit(0); }\n    if (dist[v] > diameter) diameter = dist[v];\n  }\n}\nconsole.log(diameter);",
-  "brute": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0], m = src[1];\nconst INF = 1e9;\nconst dist = Array.from({ length: n + 1 }, () => new Array(n + 1).fill(INF));\nfor (let i = 1; i <= n; i += 1) dist[i][i] = 0;\nlet p = 2;\nfor (let i = 0; i < m; i += 1) {\n  const u = src[p++], v = src[p++];\n  dist[u][v] = 1; dist[v][u] = 1;\n}\nfor (let k = 1; k <= n; k += 1) for (let i = 1; i <= n; i += 1) for (let j = 1; j <= n; j += 1) {\n  if (dist[i][k] + dist[k][j] < dist[i][j]) dist[i][j] = dist[i][k] + dist[k][j];\n}\nlet diameter = 0;\nfor (let i = 1; i <= n; i += 1) for (let j = 1; j <= n; j += 1) {\n  if (dist[i][j] >= INF) { console.log(-1); process.exit(0); }\n  if (dist[i][j] > diameter) diameter = dist[i][j];\n}\nconsole.log(diameter);"
- },
- {
-  "slug": "components-after-union-queries",
-  "code": "B",
-  "title": "عدد المكوّنات بعد كل ضلع",
-  "title_en": "Components After Each Union",
-  "topic": "Graphs",
-  "difficulty": "Medium",
-  "statement_ar": "## المسألة\n\nعندك n عقدة مفيهاش أي ضلع، وبتوصلك q عملية، كل عملية بتضيف ضلع بين عقدتين.\n\nالمطلوب بعد كل عملية عدد المكوّنات المتصلة في الرسم. لو الضلع بيوصل عقدتين في نفس المكوّن، العدد مبيتغيرش.\n\nمثال: 4 عقد، وبعد إضافة 1-2 العدد بيبقى 3، وبعدها 3-4 بيبقى 2، وبعدها 2-3 بيبقى 1.",
-  "input_format": "السطر الأول فيه n و q. بعدهم q سطر، كل سطر فيه u و v.",
-  "output_format": "اطبع q سطر، كل سطر فيه عدد المكوّنات بعد العملية.",
-  "constraints": [
-   "1 ≤ n ≤ 200000",
-   "1 ≤ q ≤ 200000",
-   "الزمن المتاح: 1 ثانية",
-   "الذاكرة المتاحة: 256 ميجابايت"
-  ],
-  "points": 100,
-  "samples": [
-   {
-    "input": "4 3\n1 2\n3 4\n2 3\n",
-    "output": "3\n2\n1\n"
-   },
-   {
-    "input": "2 1\n1 2\n",
-    "output": "1\n"
-   }
-  ],
-  "tests": [
-   {
-    "input": "4 3\n1 2\n3 4\n2 3\n",
-    "is_sample": true
-   },
-   {
-    "input": "2 1\n1 2\n",
-    "is_sample": true
-   },
-   {
-    "input": "1 1\n1 1\n"
-   },
-   {
-    "input": "3 3\n1 2\n2 3\n1 3\n"
-   },
-   {
-    "input": "5 2\n1 1\n2 2\n"
-   },
-   {
-    "input": "6 5\n1 2\n2 3\n3 1\n4 5\n5 6\n"
-   },
-   {
-    "input": "4 4\n1 2\n3 4\n1 3\n2 4\n"
-   }
-  ],
-  "hints": [
-   {
-    "level": 1,
-    "title": "توجيه عام",
-    "text": "كل ضلع بيقلل عدد المكوّنات بواحد بس لو وصّل مكوّنين مختلفين."
-   },
-   {
-    "level": 2,
-    "title": "أقرب للحل",
-    "text": "محتاج تعرف بسرعة هل العقدتين في نفس المجموعة، وتقدر توحّد مجموعتين."
-   },
-   {
-    "level": 3,
-    "title": "شبه الحل",
-    "text": "استخدم Disjoint Set Union: ابدأ المكوّنات بـ n، وكل ضلع فيه اتحاد لمجموعتين قلل العداد واطبعه."
-   }
-  ],
-  "solution": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0], q = src[1];\nconst parent = Array.from({ length: n + 1 }, (_, i) => i);\nconst rank = new Array(n + 1).fill(0);\nconst find = (x) => { while (parent[x] !== x) { parent[x] = parent[parent[x]]; x = parent[x]; } return x; };\nlet components = n;\nconst out = [];\nlet p = 2;\nfor (let i = 0; i < q; i += 1) {\n  const u = src[p++], v = src[p++];\n  const a = find(u), b = find(v);\n  if (a !== b) {\n    if (rank[a] < rank[b]) parent[a] = b;\n    else if (rank[a] > rank[b]) parent[b] = a;\n    else { parent[b] = a; rank[a] += 1; }\n    components -= 1;\n  }\n  out.push(components);\n}\nconsole.log(out.join('\\n'));",
-  "brute": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0], q = src[1];\nconst edges = [];\nlet p = 2;\nfor (let i = 0; i < q; i += 1) { edges.push([src[p], src[p + 1]]); p += 2; }\nconst out = [];\nfor (let i = 0; i < q; i += 1) {\n  const adj = Array.from({ length: n + 1 }, () => []);\n  for (let j = 0; j <= i; j += 1) {\n    const [u, v] = edges[j];\n    adj[u].push(v); adj[v].push(u);\n  }\n  const seen = new Array(n + 1).fill(false);\n  let comps = 0;\n  for (let s = 1; s <= n; s += 1) {\n    if (seen[s]) continue;\n    comps += 1;\n    const stack = [s];\n    seen[s] = true;\n    while (stack.length) {\n      const u = stack.pop();\n      for (const v of adj[u]) if (!seen[v]) { seen[v] = true; stack.push(v); }\n    }\n  }\n  out.push(comps);\n}\nconsole.log(out.join('\\n'));"
- },
- {
-  "slug": "merged-intervals-total-length",
-  "code": "C",
-  "title": "طول المقاطع بعد الدمج",
-  "title_en": "Total Length After Merging Intervals",
-  "topic": "Greedy",
-  "difficulty": "Medium",
-  "statement_ar": "## المسألة\n\nعندك n مقطع على خط الأعداد، كل مقطع من l لـ r. المقاطع اللي بتتقاطع أو بتلمس بعض بتتدمج في مقطع واحد.\n\nالمطلوب الطول الكلي بعد الدمج، يعني عدد النقط الصحيحة المغطاة.\n\nمثال: المقاطع [1, 4] و [3, 6] و [10, 12] → الدمج بيدي [1, 6] و [10, 12]، والطول الكلي 6 + 3 = 9.",
-  "input_format": "السطر الأول فيه n. بعدهم n سطر، كل سطر فيه l و r.",
-  "output_format": "اطبع عدد صحيح واحد: الطول الكلي.",
-  "constraints": [
-   "1 ≤ n ≤ 1000",
-   "0 ≤ l ≤ r ≤ 1000",
-   "الزمن المتاح: 1 ثانية",
-   "الذاكرة المتاحة: 256 ميجابايت"
-  ],
-  "points": 100,
-  "samples": [
-   {
-    "input": "3\n1 4\n3 6\n10 12\n",
-    "output": "9\n"
-   },
-   {
-    "input": "1\n5 5\n",
-    "output": "1\n"
-   }
-  ],
-  "tests": [
-   {
-    "input": "3\n1 4\n3 6\n10 12\n",
-    "is_sample": true
-   },
-   {
-    "input": "1\n5 5\n",
-    "is_sample": true
-   },
-   {
-    "input": "2\n0 0\n1 1\n"
-   },
-   {
-    "input": "3\n1 3\n2 5\n4 8\n"
-   },
-   {
-    "input": "4\n0 10\n2 3\n4 5\n20 21\n"
-   },
-   {
-    "input": "2\n1 2\n4 5\n"
-   },
-   {
-    "input": "5\n5 6\n1 2\n9 9\n2 3\n6 7\n"
-   }
-  ],
-  "hints": [
-   {
-    "level": 1,
-    "title": "توجيه عام",
-    "text": "لو رتبت المقاطع ببدايتها، هتعرف بسهولة أي مقطع بيكمل اللي قبله."
-   },
-   {
-    "level": 2,
-    "title": "أقرب للحل",
-    "text": "امشي على المقاطع بالترتيب واحتفظ بآخر نهاية وصلت لها."
-   },
-   {
-    "level": 3,
-    "title": "شبه الحل",
-    "text": "لكل مقطع: لو بدايته أكبر من آخر نهاية + 1، اقفل المقطع الحالي وابدأ واحد جديد، وإلا مدّ النهاية. واجمع الأطوال."
-   }
-  ],
-  "solution": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0];\nconst segs = [];\nlet p = 1;\nfor (let i = 0; i < n; i += 1) { segs.push([src[p], src[p + 1]]); p += 2; }\nsegs.sort((a, b) => a[0] - b[0] || a[1] - b[1]);\nlet total = 0;\nlet start = segs[0][0], end = segs[0][1];\nfor (let i = 1; i < n; i += 1) {\n  const [l, r] = segs[i];\n  if (l <= end + 1) { if (r > end) end = r; }\n  else { total += end - start + 1; start = l; end = r; }\n}\ntotal += end - start + 1;\nconsole.log(total);",
-  "brute": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0];\nconst covered = new Array(2001).fill(false);\nlet p = 1;\nfor (let i = 0; i < n; i += 1) {\n  const l = src[p++], r = src[p++];\n  for (let x = l; x <= r; x += 1) covered[x] = true;\n}\nlet total = 0;\nfor (let x = 0; x <= 2000; x += 1) if (covered[x]) total += 1;\nconsole.log(total);"
- },
- {
-  "slug": "assign-mice-to-holes",
-  "code": "D",
-  "title": "توزيع الفئران على الجحور",
-  "title_en": "Assign Mice to Holes",
-  "topic": "Greedy",
-  "difficulty": "Medium",
-  "statement_ar": "## المسألة\n\nعندك n فار في مواضع على خط، و n جحر في مواضع تانية. كل فار بيدخل جحر واحد، وكل جحر بياخد فار واحد.\n\nتكلفة إدخال فار في جحر هي المسافة بينهم، والمطلوب أقل مجموع تكلفة ممكن.\n\nمثال: الفئران في 1 و4 و7، والجحور في 2 و5 و9 → الأفضل 1→2 و4→5 و7→9، والتكلفة 1 + 1 + 2 = 4.",
-  "input_format": "السطر الأول فيه n. السطر التاني فيه n موضع للفئران. السطر التالت فيه n موضع للجحور.",
-  "output_format": "اطبع عدد صحيح واحد: أقل مجموع تكلفة.",
-  "constraints": [
-   "1 ≤ n ≤ 7",
-   "0 ≤ الموضع ≤ 10^6",
-   "الزمن المتاح: 1 ثانية",
-   "الذاكرة المتاحة: 256 ميجابايت"
-  ],
-  "points": 100,
-  "samples": [
-   {
-    "input": "3\n1 4 7\n2 5 9\n",
-    "output": "4\n"
-   },
-   {
-    "input": "1\n10\n10\n",
-    "output": "0\n"
-   }
-  ],
-  "tests": [
-   {
-    "input": "3\n1 4 7\n2 5 9\n",
-    "is_sample": true
-   },
-   {
-    "input": "1\n10\n10\n",
-    "is_sample": true
-   },
-   {
-    "input": "2\n0 100\n50 60\n"
-   },
-   {
-    "input": "3\n5 5 5\n1 2 3\n"
-   },
-   {
-    "input": "4\n1 2 3 4\n4 3 2 1\n"
-   },
-   {
-    "input": "5\n0 10 20 30 40\n40 30 20 10 0\n"
-   },
-   {
-    "input": "6\n7 1 4 9 2 8\n3 6 1 10 5 0\n"
-   }
-  ],
-  "hints": [
-   {
-    "level": 1,
-    "title": "توجيه عام",
-    "text": "لو فيه فارين وجحرين، الترتيب اللي بيقلل المسافات هو إن كل واحد يروح لأقرب جحر متاح بالترتيب."
-   },
-   {
-    "level": 2,
-    "title": "أقرب للحل",
-    "text": "جرب ترتب الفئران والجحور بنفس الاتجاه."
-   },
-   {
-    "level": 3,
-    "title": "شبه الحل",
-    "text": "رتب المصفوفتين تصاعديًا، واجمع |mice[i] − holes[i]| لكل i."
-   }
-  ],
-  "solution": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst n = Number(lines[0]);\nconst mice = lines[1].trim().split(/\\s+/).map(Number).slice(0, n).sort((a, b) => a - b);\nconst holes = lines[2].trim().split(/\\s+/).map(Number).slice(0, n).sort((a, b) => a - b);\nlet total = 0;\nfor (let i = 0; i < n; i += 1) total += Math.abs(mice[i] - holes[i]);\nconsole.log(total);",
-  "brute": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst n = Number(lines[0]);\nconst mice = lines[1].trim().split(/\\s+/).map(Number).slice(0, n);\nconst holes = lines[2].trim().split(/\\s+/).map(Number).slice(0, n);\nconst used = new Array(n).fill(false);\nlet best = Infinity;\nconst walk = (i, cost) => {\n  if (i === n) { if (cost < best) best = cost; return; }\n  for (let j = 0; j < n; j += 1) {\n    if (used[j]) continue;\n    used[j] = true;\n    walk(i + 1, cost + Math.abs(mice[i] - holes[j]));\n    used[j] = false;\n  }\n};\nwalk(0, 0);\nconsole.log(best);"
- },
- {
-  "slug": "totient-sum-prefix",
-  "code": "E",
-  "title": "مجموع دالة أويلر لحد n",
-  "title_en": "Sum of Totients Up To N",
-  "topic": "Number Theory",
-  "difficulty": "Medium",
-  "statement_ar": "## المسألة\n\nدالة أويلر φ(x) هي عدد الأعداد الصحيحة من 1 لـ x اللي القاسم المشترك الأكبر بينها وبين x يساوي 1 (مع اعتبار φ(1) = 1).\n\nالمطلوب مجموع φ(1) + φ(2) + ... + φ(n).\n\nمثال: φ(1)=1 وφ(2)=1 وφ(3)=2 وφ(4)=2 وφ(5)=4، فمجموعهم لحد 5 هو 10. ولما n = 1 الجواب 1.",
-  "input_format": "سطر واحد فيه العدد n.",
-  "output_format": "اطبع عدد صحيح واحد: مجموع قيم φ.",
-  "constraints": [
-   "1 ≤ n ≤ 20000",
-   "الزمن المتاح: 1 ثانية",
-   "الذاكرة المتاحة: 256 ميجابايت"
-  ],
-  "points": 100,
-  "samples": [
-   {
-    "input": "5\n",
-    "output": "10\n"
-   },
-   {
-    "input": "1\n",
-    "output": "1\n"
-   }
-  ],
-  "tests": [
-   {
-    "input": "5\n",
-    "is_sample": true
-   },
-   {
-    "input": "1\n",
-    "is_sample": true
-   },
-   {
-    "input": "2\n"
-   },
-   {
-    "input": "10\n"
-   },
-   {
-    "input": "100\n"
-   },
-   {
-    "input": "1000\n"
-   },
-   {
-    "input": "20000\n"
-   }
-  ],
-  "hints": [
-   {
-    "level": 1,
-    "title": "توجيه عام",
-    "text": "لو حسبت φ لكل عدد لوحده بتحليل عوامل، هتكرر شغل كتير."
-   },
-   {
-    "level": 2,
-    "title": "أقرب للحل",
-    "text": "في طريقة تحسب φ لكل الأعداد مرة واحدة: ابدأ بـ φ[i] = i، ولكل عدد أولي p قلل كل مضاعفاته."
-   },
-   {
-    "level": 3,
-    "title": "شبه الحل",
-    "text": "اعمل غربال: لكل i من 2 لـ n، لو φ[i] لسه بيساوي i يبقى i أولي، فامشي على مضاعفاته واضربها في (p−1)/p، واجمع في الآخر."
-   }
-  ],
-  "solution": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nconst phi = new Array(n + 1);\nfor (let i = 0; i <= n; i += 1) phi[i] = i;\nfor (let p = 2; p <= n; p += 1) {\n  if (phi[p] === p) {\n    for (let j = p; j <= n; j += p) phi[j] -= phi[j] / p;\n  }\n}\nlet total = 0;\nfor (let i = 1; i <= n; i += 1) total += phi[i];\nconsole.log(total);",
-  "brute": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nlet total = 0;\nfor (let x = 1; x <= n; x += 1) {\n  let rest = x, value = x;\n  for (let p = 2; p * p <= rest; p += 1) {\n    if (rest % p !== 0) continue;\n    while (rest % p === 0) rest /= p;\n    value -= value / p;\n  }\n  if (rest > 1) value -= value / rest;\n  total += value;\n}\nconsole.log(total);"
- },
- {
-  "slug": "sum-of-xor-of-all-subarrays",
-  "code": "F",
-  "title": "مجموع XOR كل المقاطع",
-  "title_en": "Sum of XOR of All Subarrays",
-  "topic": "Bitmask",
-  "difficulty": "Medium",
-  "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح غير سالب. المطلوب مجموع قيمة XOR لكل المقاطع المتصلة (subarrays) غير الفارغة.\n\nمثال: المصفوفة [1, 2, 3] → المقاطع: [1] و[2] و[3] و[1,2] و[2,3] و[1,2,3]، وقيم XOR هي 1 و2 و3 و3 و1 و0، فالمجموع 10.",
-  "input_format": "السطر الأول فيه n. السطر التاني فيه n عدد صحيح.",
-  "output_format": "اطبع عدد صحيح واحد: المجموع.",
-  "constraints": [
-   "1 ≤ n ≤ 2000",
-   "0 ≤ a[i] < 2^20",
-   "الزمن المتاح: 1 ثانية",
-   "الذاكرة المتاحة: 256 ميجابايت"
-  ],
-  "points": 100,
-  "samples": [
-   {
-    "input": "3\n1 2 3\n",
-    "output": "10\n"
-   },
-   {
-    "input": "1\n7\n",
-    "output": "7\n"
-   }
-  ],
-  "tests": [
-   {
-    "input": "3\n1 2 3\n",
-    "is_sample": true
-   },
-   {
-    "input": "1\n7\n",
-    "is_sample": true
-   },
-   {
-    "input": "2\n0 0\n"
-   },
-   {
-    "input": "2\n1 1\n"
-   },
-   {
-    "input": "4\n1 1 1 1\n"
-   },
-   {
-    "input": "5\n0 1 2 3 4\n"
-   },
-   {
-    "input": "6\n1048575 1 524288 7 0 3\n"
-   }
-  ],
-  "hints": [
-   {
-    "level": 1,
-    "title": "توجيه عام",
-    "text": "جرب كل المقاطع هيكلفك O(n²) وده كفاية هنا، بس فكر كمان في كل بت لوحده."
-   },
-   {
-    "level": 2,
-    "title": "أقرب للحل",
-    "text": "لكل بت، البت بيساهم في XOR المقطع لو عدد العناصر اللي فيها البت في المقطع فردي."
-   },
-   {
-    "level": 3,
-    "title": "شبه الحل",
-    "text": "خد XOR تراكمي، ولكل بت احسب عدد الأزواج (i, j) اللي البت في px[j] XOR px[i] بيطلع 1، واضرب في 2^bit واجمع."
-   }
-  ],
-  "solution": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0];\nconst a = src.slice(1, 1 + n);\nconst px = new Array(n + 1).fill(0);\nfor (let i = 1; i <= n; i += 1) px[i] = px[i - 1] ^ a[i - 1];\nlet total = 0;\nfor (let bit = 0; bit < 20; bit += 1) {\n  let ones = 0;\n  for (let i = 0; i <= n; i += 1) if ((px[i] >> bit) & 1) ones += 1;\n  const zeros = n + 1 - ones;\n  total += ones * zeros * Math.pow(2, bit);\n}\nconsole.log(total);",
-  "brute": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0];\nconst a = src.slice(1, 1 + n);\nlet total = 0;\nfor (let i = 0; i < n; i += 1) {\n  let cur = 0;\n  for (let j = i; j < n; j += 1) { cur ^= a[j]; total += cur; }\n}\nconsole.log(total);"
- },
- {
-  "slug": "polygon-area-doubled",
-  "code": "G",
-  "title": "مساحة المضلع مضروبة في اتنين",
-  "title_en": "Doubled Polygon Area",
-  "topic": "Math",
-  "difficulty": "Medium",
-  "statement_ar": "## المسألة\n\nعندك مضلع محدب، ورؤوسه معطاة بالترتيب (ساعة أو عكسها)، وكل رأس إحداثياته أعداد صحيحة.\n\nالمطلوب مساحة المضلع مضروبة في 2، عشان الناتج يبقى عدد صحيح دايمًا من غير كسور.\n\nمثال: مربع رؤوسه (0,0) و(1,0) و(1,1) و(0,1) مساحته 1، فالجواب 2. ومثلث (0,0) و(4,0) و(0,3) مساحته 6، فالجواب 12.",
-  "input_format": "السطر الأول فيه n. بعدهم n سطر، كل سطر فيه x و y لرأس.",
-  "output_format": "اطبع عدد صحيح واحد: المساحة × 2.",
-  "constraints": [
-   "3 ≤ n ≤ 1000",
-   "−10^6 ≤ x, y ≤ 10^6",
-   "الرؤوس بالترتيب ومفيش تقاطع",
-   "الزمن المتاح: 1 ثانية",
-   "الذاكرة المتاحة: 256 ميجابايت"
-  ],
-  "points": 100,
-  "samples": [
-   {
-    "input": "4\n0 0\n1 0\n1 1\n0 1\n",
-    "output": "2\n"
-   },
-   {
-    "input": "3\n0 0\n4 0\n0 3\n",
-    "output": "12\n"
-   }
-  ],
-  "tests": [
-   {
-    "input": "4\n0 0\n1 0\n1 1\n0 1\n",
-    "is_sample": true
-   },
-   {
-    "input": "3\n0 0\n4 0\n0 3\n",
-    "is_sample": true
-   },
-   {
-    "input": "3\n0 0\n1 0\n0 1\n"
-   },
-   {
-    "input": "4\n0 0\n0 2\n2 2\n2 0\n"
-   },
-   {
-    "input": "5\n0 0\n2 0\n3 2\n1 3\n-1 2\n"
-   },
-   {
-    "input": "3\n-2 -3\n2 -3\n0 3\n"
-   },
-   {
-    "input": "4\n-1000000 -1000000\n1000000 -1000000\n1000000 1000000\n-1000000 1000000\n"
-   }
-  ],
-  "hints": [
-   {
-    "level": 1,
-    "title": "توجيه عام",
-    "text": "في قانون جاهز بيحسب المساحة من الإحداثيات مباشرة."
-   },
-   {
-    "level": 2,
-    "title": "أقرب للحل",
-    "text": "اجمع حاصل ضرب x لكل رأس في y للرأس اللي بعده، واطرح منه حاصل الضرب العكسي."
-   },
-   {
-    "level": 3,
-    "title": "شبه الحل",
-    "text": "المساحة × 2 = |مجموع (x[i]×y[i+1] − x[i+1]×y[i])| مع لف آخر رأس على أول واحد."
-   }
-  ],
-  "solution": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0];\nconst pts = [];\nlet p = 1;\nfor (let i = 0; i < n; i += 1) { pts.push([src[p], src[p + 1]]); p += 2; }\nlet sum = 0;\nfor (let i = 0; i < n; i += 1) {\n  const [x1, y1] = pts[i];\n  const [x2, y2] = pts[(i + 1) % n];\n  sum += x1 * y2 - x2 * y1;\n}\nconsole.log(Math.abs(sum));",
-  "brute": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0];\nconst pts = [];\nlet p = 1;\nfor (let i = 0; i < n; i += 1) { pts.push([src[p], src[p + 1]]); p += 2; }\nlet total = 0;\nfor (let i = 1; i + 1 < n; i += 1) {\n  const [ax, ay] = pts[0], [bx, by] = pts[i], [cx, cy] = pts[i + 1];\n  total += Math.abs((bx - ax) * (cy - ay) - (cx - ax) * (by - ay));\n}\nconsole.log(total);"
- },
- {
-  "slug": "lattice-points-on-segment",
-  "code": "H",
-  "title": "النقط الصحيحة على قطعة مستقيمة",
-  "title_en": "Lattice Points on a Segment",
-  "topic": "Number Theory",
-  "difficulty": "Easy",
-  "statement_ar": "## المسألة\n\nعندك نقطتين بإحداثيات صحيحة، وعايز تعرف كام نقطة بإحداثيات صحيحة (اتنين الاتنين) بتقع على القطعة المستقيمة بينهم، مع حساب النقطتين نفسهم.\n\nمثال: من (0,0) لـ (4,2) النقط الصحيحة هي (0,0) و(2,1) و(4,2)، فالجواب 3. ومن (1,1) لـ (1,5) النقط (1,1) و(1,2) و(1,3) و(1,4) و(1,5)، فالجواب 5.",
-  "input_format": "سطر واحد فيه x1 و y1 و x2 و y2.",
-  "output_format": "اطبع عدد صحيح واحد: عدد النقط الصحيحة على القطعة.",
-  "constraints": [
-   "−200 ≤ x, y ≤ 200",
-   "النقطتين مختلفتين",
-   "الزمن المتاح: 1 ثانية",
-   "الذاكرة المتاحة: 256 ميجابايت"
-  ],
-  "points": 100,
-  "samples": [
-   {
-    "input": "0 0 4 2\n",
-    "output": "3\n"
-   },
-   {
-    "input": "1 1 1 5\n",
-    "output": "5\n"
-   }
-  ],
-  "tests": [
-   {
-    "input": "0 0 4 2\n",
-    "is_sample": true
-   },
-   {
-    "input": "1 1 1 5\n",
-    "is_sample": true
-   },
-   {
-    "input": "0 0 1 0\n"
-   },
-   {
-    "input": "0 0 0 7\n"
-   },
-   {
-    "input": "0 0 3 3\n"
-   },
-   {
-    "input": "-2 -2 2 2\n"
-   },
-   {
-    "input": "5 5 5 6\n"
-   }
-  ],
-  "hints": [
-   {
-    "level": 1,
-    "title": "توجيه عام",
-    "text": "جرب تمشي على كل نقطة في المستطيل اللي بيحيط بالقطعة وتشوف هل هي عليها."
-   },
-   {
-    "level": 2,
-    "title": "أقرب للحل",
-    "text": "عدد الخطوات الصحيحة بين النقطتين مرتبط بأكبر عدد بيقسم الفرق في x والفرق في y."
-   },
-   {
-    "level": 3,
-    "title": "شبه الحل",
-    "text": "الجواب = gcd(|x2−x1|, |y2−y1|) + 1، وخلي بالك من الحالة اللي فيها فرق صفر في محور واحد."
-   }
-  ],
-  "solution": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst [x1, y1, x2, y2] = src;\nconst gcd = (a, b) => (b === 0 ? a : gcd(b, a % b));\nconst dx = Math.abs(x2 - x1), dy = Math.abs(y2 - y1);\nconsole.log(gcd(dx, dy) + 1);",
-  "brute": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst [x1, y1, x2, y2] = src;\nlet count = 0;\nfor (let x = Math.min(x1, x2); x <= Math.max(x1, x2); x += 1) {\n  for (let y = Math.min(y1, y2); y <= Math.max(y1, y2); y += 1) {\n    const cross = (x2 - x1) * (y - y1) - (y2 - y1) * (x - x1);\n    if (cross === 0) count += 1;\n  }\n}\nconsole.log(count);"
- },
- {
-  "slug": "count-subarrays-with-sum-in-range",
-  "code": "I",
-  "title": "مقاطع مجموعها في نطاق",
-  "title_en": "Subarrays With Sum In Range",
-  "topic": "Data Structures",
-  "difficulty": "Medium",
-  "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح غير سالب، وعندك حد أدنى lo وحد أعلى hi.\n\nالمطلوب عدد المقاطع المتصلة (subarrays) غير الفارغة اللي مجموعها بين lo و hi بالظبط (يعني ≥ lo و ≤ hi).\n\nمثال: المصفوفة [1, 2, 3] و lo = 3 و hi = 4 → المقاطع: [3] مجموعه 3، و[1,2] مجموعه 3، و[1,2,3] مجموعه 6 لأ، و[2,3] مجموعه 5 لأ، فالجواب 2.",
-  "input_format": "السطر الأول فيه n و lo و hi. السطر التاني فيه n عدد صحيح.",
-  "output_format": "اطبع عدد صحيح واحد: عدد المقاطع.",
-  "constraints": [
-   "1 ≤ n ≤ 2000",
-   "0 ≤ a[i] ≤ 10^6",
-   "0 ≤ lo ≤ hi ≤ 10^9",
-   "الزمن المتاح: 1 ثانية",
-   "الذاكرة المتاحة: 256 ميجابايت"
-  ],
-  "points": 100,
-  "samples": [
-   {
-    "input": "3 3 4\n1 2 3\n",
-    "output": "2\n"
-   },
-   {
-    "input": "2 0 0\n0 0\n",
-    "output": "3\n"
-   }
-  ],
-  "tests": [
-   {
-    "input": "3 3 4\n1 2 3\n",
-    "is_sample": true
-   },
-   {
-    "input": "2 0 0\n0 0\n",
-    "is_sample": true
-   },
-   {
-    "input": "1 5 10\n3\n"
-   },
-   {
-    "input": "1 3 10\n3\n"
-   },
-   {
-    "input": "4 2 5\n1 1 1 1\n"
-   },
-   {
-    "input": "5 10 20\n5 5 5 5 5\n"
-   },
-   {
-    "input": "6 1 100\n0 1 0 2 0 3\n"
-   }
-  ],
-  "hints": [
-   {
-    "level": 1,
-    "title": "توجيه عام",
-    "text": "المصفوفة كلها أعداد غير سالبة، فاللي بيشتغل على مقطع صغير بيشتغل على أي مقطع أكبر منه."
-   },
-   {
-    "level": 2,
-    "title": "أقرب للحل",
-    "text": "خزّن مجموع البداية لكل موضع، وسلّم المقطع من l لـ r بيبقى فرق مجموعين."
-   },
-   {
-    "level": 3,
-    "title": "شبه الحل",
-    "text": "لكل بداية i، وسّع النهاية لحد أول مجموع ≥ lo، وبعدها لحد آخر مجموع ≤ hi، وزد عدد النهايات دي على الجواب."
-   }
-  ],
-  "solution": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0], lo = src[1], hi = src[2];\nconst a = src.slice(3, 3 + n);\nlet total = 0;\nfor (let i = 0; i < n; i += 1) {\n  let sum = 0;\n  for (let j = i; j < n; j += 1) {\n    sum += a[j];\n    if (sum > hi) break;\n    if (sum >= lo) total += 1;\n  }\n}\nconsole.log(total);",
-  "brute": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0], lo = src[1], hi = src[2];\nconst a = src.slice(3, 3 + n);\nlet total = 0;\nfor (let i = 0; i < n; i += 1) {\n  let sum = 0;\n  for (let j = i; j < n; j += 1) {\n    sum += a[j];\n    if (sum >= lo && sum <= hi) total += 1;\n  }\n}\nconsole.log(total);"
- }
+  {
+    "slug": "graph-diameter-unweighted",
+    "code": "A",
+    "title": "قطر الرسم غير الموجه",
+    "title_en": "Diameter of an Unweighted Graph",
+    "topic": "Graphs",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك رسم غير موجه وبدون أوزان، فيه n عقدة مرقمة من 1 لـ n و m ضلع.\n\nالمسافة بين عقدتين هي أقل عدد أضلاع بينهم. القطر هو أكبر مسافة بين أي عقدتين في الرسم. لو الرسم مش متصل (فيه عقد مش بتوصل لبعض) اطبع -1.\n\nمثال: مسار 1-2-3-4 قطره 3 (بين 1 و4). ومربع 1-2-3-4-1 قطره 2.",
+    "input_format": "السطر الأول فيه n و m. بعدهم m سطر، كل سطر فيه u و v.",
+    "output_format": "اطبع عدد صحيح واحد: القطر، أو -1 لو الرسم مش متصل.",
+    "constraints": [
+      "1 ≤ n ≤ 200",
+      "0 ≤ m ≤ 2000",
+      "مفيش ضلع مكرر",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "4 3\n1 2\n2 3\n3 4\n",
+        "output": "3\n"
+      },
+      {
+        "input": "4 4\n1 2\n2 3\n3 4\n4 1\n",
+        "output": "2\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "4 3\n1 2\n2 3\n3 4\n",
+        "is_sample": true
+      },
+      {
+        "input": "4 4\n1 2\n2 3\n3 4\n4 1\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 0\n"
+      },
+      {
+        "input": "3 1\n1 2\n"
+      },
+      {
+        "input": "5 4\n1 2\n2 3\n3 4\n4 5\n"
+      },
+      {
+        "input": "6 5\n1 2\n1 3\n1 4\n1 5\n1 6\n"
+      },
+      {
+        "input": "7 7\n1 2\n2 3\n3 1\n3 4\n4 5\n5 6\n6 7\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 1,
+        "title": "توجيه عام",
+        "text": "محتاج أقصر مسافة بين كل زوجين، وبعدها أكبر واحدة فيهم."
+      },
+      {
+        "level": 2,
+        "title": "أقرب للحل",
+        "text": "من أي عقدة، BFS بيديك المسافات لكل العقد في نفس المكوّن."
+      },
+      {
+        "level": 3,
+        "title": "شبه الحل",
+        "text": "اعمل BFS من كل عقدة، ولو لقيت عقدة مش متزارة في أي مرة يبقى الرسم مش متصل، وإلا اطبع أكبر مسافة لقيتها."
+      }
+    ],
+    "solution": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0], m = src[1];\nconst adj = Array.from({ length: n + 1 }, () => []);\nlet p = 2;\nfor (let i = 0; i < m; i += 1) {\n  const u = src[p++], v = src[p++];\n  adj[u].push(v); adj[v].push(u);\n}\nlet diameter = 0;\nfor (let s = 1; s <= n; s += 1) {\n  const dist = new Array(n + 1).fill(-1);\n  dist[s] = 0;\n  const queue = [s];\n  for (let qi = 0; qi < queue.length; qi += 1) {\n    const u = queue[qi];\n    for (const v of adj[u]) if (dist[v] === -1) { dist[v] = dist[u] + 1; queue.push(v); }\n  }\n  for (let v = 1; v <= n; v += 1) {\n    if (dist[v] === -1) { console.log(-1); process.exit(0); }\n    if (dist[v] > diameter) diameter = dist[v];\n  }\n}\nconsole.log(diameter);",
+    "brute": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0], m = src[1];\nconst INF = 1e9;\nconst dist = Array.from({ length: n + 1 }, () => new Array(n + 1).fill(INF));\nfor (let i = 1; i <= n; i += 1) dist[i][i] = 0;\nlet p = 2;\nfor (let i = 0; i < m; i += 1) {\n  const u = src[p++], v = src[p++];\n  dist[u][v] = 1; dist[v][u] = 1;\n}\nfor (let k = 1; k <= n; k += 1) for (let i = 1; i <= n; i += 1) for (let j = 1; j <= n; j += 1) {\n  if (dist[i][k] + dist[k][j] < dist[i][j]) dist[i][j] = dist[i][k] + dist[k][j];\n}\nlet diameter = 0;\nfor (let i = 1; i <= n; i += 1) for (let j = 1; j <= n; j += 1) {\n  if (dist[i][j] >= INF) { console.log(-1); process.exit(0); }\n  if (dist[i][j] > diameter) diameter = dist[i][j];\n}\nconsole.log(diameter);"
+  },
+  {
+    "slug": "components-after-union-queries",
+    "code": "B",
+    "title": "عدد المكوّنات بعد كل ضلع",
+    "title_en": "Components After Each Union",
+    "topic": "Graphs",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك n عقدة مفيهاش أي ضلع، وبتوصلك q عملية، كل عملية بتضيف ضلع بين عقدتين.\n\nالمطلوب بعد كل عملية عدد المكوّنات المتصلة في الرسم. لو الضلع بيوصل عقدتين في نفس المكوّن، العدد مبيتغيرش.\n\nمثال: 4 عقد، وبعد إضافة 1-2 العدد بيبقى 3، وبعدها 3-4 بيبقى 2، وبعدها 2-3 بيبقى 1.",
+    "input_format": "السطر الأول فيه n و q. بعدهم q سطر، كل سطر فيه u و v.",
+    "output_format": "اطبع q سطر، كل سطر فيه عدد المكوّنات بعد العملية.",
+    "constraints": [
+      "1 ≤ n ≤ 200000",
+      "1 ≤ q ≤ 200000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "4 3\n1 2\n3 4\n2 3\n",
+        "output": "3\n2\n1\n"
+      },
+      {
+        "input": "2 1\n1 2\n",
+        "output": "1\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "4 3\n1 2\n3 4\n2 3\n",
+        "is_sample": true
+      },
+      {
+        "input": "2 1\n1 2\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 1\n1 1\n"
+      },
+      {
+        "input": "3 3\n1 2\n2 3\n1 3\n"
+      },
+      {
+        "input": "5 2\n1 1\n2 2\n"
+      },
+      {
+        "input": "6 5\n1 2\n2 3\n3 1\n4 5\n5 6\n"
+      },
+      {
+        "input": "4 4\n1 2\n3 4\n1 3\n2 4\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 1,
+        "title": "توجيه عام",
+        "text": "كل ضلع بيقلل عدد المكوّنات بواحد بس لو وصّل مكوّنين مختلفين."
+      },
+      {
+        "level": 2,
+        "title": "أقرب للحل",
+        "text": "محتاج تعرف بسرعة هل العقدتين في نفس المجموعة، وتقدر توحّد مجموعتين."
+      },
+      {
+        "level": 3,
+        "title": "شبه الحل",
+        "text": "استخدم Disjoint Set Union: ابدأ المكوّنات بـ n، وكل ضلع فيه اتحاد لمجموعتين قلل العداد واطبعه."
+      }
+    ],
+    "solution": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0], q = src[1];\nconst parent = Array.from({ length: n + 1 }, (_, i) => i);\nconst rank = new Array(n + 1).fill(0);\nconst find = (x) => { while (parent[x] !== x) { parent[x] = parent[parent[x]]; x = parent[x]; } return x; };\nlet components = n;\nconst out = [];\nlet p = 2;\nfor (let i = 0; i < q; i += 1) {\n  const u = src[p++], v = src[p++];\n  const a = find(u), b = find(v);\n  if (a !== b) {\n    if (rank[a] < rank[b]) parent[a] = b;\n    else if (rank[a] > rank[b]) parent[b] = a;\n    else { parent[b] = a; rank[a] += 1; }\n    components -= 1;\n  }\n  out.push(components);\n}\nconsole.log(out.join('\\n'));",
+    "brute": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0], q = src[1];\nconst edges = [];\nlet p = 2;\nfor (let i = 0; i < q; i += 1) { edges.push([src[p], src[p + 1]]); p += 2; }\nconst out = [];\nfor (let i = 0; i < q; i += 1) {\n  const adj = Array.from({ length: n + 1 }, () => []);\n  for (let j = 0; j <= i; j += 1) {\n    const [u, v] = edges[j];\n    adj[u].push(v); adj[v].push(u);\n  }\n  const seen = new Array(n + 1).fill(false);\n  let comps = 0;\n  for (let s = 1; s <= n; s += 1) {\n    if (seen[s]) continue;\n    comps += 1;\n    const stack = [s];\n    seen[s] = true;\n    while (stack.length) {\n      const u = stack.pop();\n      for (const v of adj[u]) if (!seen[v]) { seen[v] = true; stack.push(v); }\n    }\n  }\n  out.push(comps);\n}\nconsole.log(out.join('\\n'));"
+  },
+  {
+    "slug": "merged-intervals-total-length",
+    "code": "C",
+    "title": "طول المقاطع بعد الدمج",
+    "title_en": "Total Length After Merging Intervals",
+    "topic": "Greedy",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك n مقطع على خط الأعداد، كل مقطع من l لـ r. المقاطع اللي بتتقاطع أو بتلمس بعض بتتدمج في مقطع واحد.\n\nالمطلوب الطول الكلي بعد الدمج، يعني عدد النقط الصحيحة المغطاة.\n\nمثال: المقاطع [1, 4] و [3, 6] و [10, 12] → الدمج بيدي [1, 6] و [10, 12]، والطول الكلي 6 + 3 = 9.",
+    "input_format": "السطر الأول فيه n. بعدهم n سطر، كل سطر فيه l و r.",
+    "output_format": "اطبع عدد صحيح واحد: الطول الكلي.",
+    "constraints": [
+      "1 ≤ n ≤ 1000",
+      "0 ≤ l ≤ r ≤ 1000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "3\n1 4\n3 6\n10 12\n",
+        "output": "9\n"
+      },
+      {
+        "input": "1\n5 5\n",
+        "output": "1\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "3\n1 4\n3 6\n10 12\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n5 5\n",
+        "is_sample": true
+      },
+      {
+        "input": "2\n0 0\n1 1\n"
+      },
+      {
+        "input": "3\n1 3\n2 5\n4 8\n"
+      },
+      {
+        "input": "4\n0 10\n2 3\n4 5\n20 21\n"
+      },
+      {
+        "input": "2\n1 2\n4 5\n"
+      },
+      {
+        "input": "5\n5 6\n1 2\n9 9\n2 3\n6 7\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 1,
+        "title": "توجيه عام",
+        "text": "لو رتبت المقاطع ببدايتها، هتعرف بسهولة أي مقطع بيكمل اللي قبله."
+      },
+      {
+        "level": 2,
+        "title": "أقرب للحل",
+        "text": "امشي على المقاطع بالترتيب واحتفظ بآخر نهاية وصلت لها."
+      },
+      {
+        "level": 3,
+        "title": "شبه الحل",
+        "text": "لكل مقطع: لو بدايته أكبر من آخر نهاية + 1، اقفل المقطع الحالي وابدأ واحد جديد، وإلا مدّ النهاية. واجمع الأطوال."
+      }
+    ],
+    "solution": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0];\nconst segs = [];\nlet p = 1;\nfor (let i = 0; i < n; i += 1) { segs.push([src[p], src[p + 1]]); p += 2; }\nsegs.sort((a, b) => a[0] - b[0] || a[1] - b[1]);\nlet total = 0;\nlet start = segs[0][0], end = segs[0][1];\nfor (let i = 1; i < n; i += 1) {\n  const [l, r] = segs[i];\n  if (l <= end + 1) { if (r > end) end = r; }\n  else { total += end - start + 1; start = l; end = r; }\n}\ntotal += end - start + 1;\nconsole.log(total);",
+    "brute": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0];\nconst covered = new Array(2001).fill(false);\nlet p = 1;\nfor (let i = 0; i < n; i += 1) {\n  const l = src[p++], r = src[p++];\n  for (let x = l; x <= r; x += 1) covered[x] = true;\n}\nlet total = 0;\nfor (let x = 0; x <= 2000; x += 1) if (covered[x]) total += 1;\nconsole.log(total);"
+  },
+  {
+    "slug": "assign-mice-to-holes",
+    "code": "D",
+    "title": "توزيع الفئران على الجحور",
+    "title_en": "Assign Mice to Holes",
+    "topic": "Greedy",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك n فار في مواضع على خط، و n جحر في مواضع تانية. كل فار بيدخل جحر واحد، وكل جحر بياخد فار واحد.\n\nتكلفة إدخال فار في جحر هي المسافة بينهم، والمطلوب أقل مجموع تكلفة ممكن.\n\nمثال: الفئران في 1 و4 و7، والجحور في 2 و5 و9 → الأفضل 1→2 و4→5 و7→9، والتكلفة 1 + 1 + 2 = 4.",
+    "input_format": "السطر الأول فيه n. السطر التاني فيه n موضع للفئران. السطر التالت فيه n موضع للجحور.",
+    "output_format": "اطبع عدد صحيح واحد: أقل مجموع تكلفة.",
+    "constraints": [
+      "1 ≤ n ≤ 7",
+      "0 ≤ الموضع ≤ 10^6",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "3\n1 4 7\n2 5 9\n",
+        "output": "4\n"
+      },
+      {
+        "input": "1\n10\n10\n",
+        "output": "0\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "3\n1 4 7\n2 5 9\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n10\n10\n",
+        "is_sample": true
+      },
+      {
+        "input": "2\n0 100\n50 60\n"
+      },
+      {
+        "input": "3\n5 5 5\n1 2 3\n"
+      },
+      {
+        "input": "4\n1 2 3 4\n4 3 2 1\n"
+      },
+      {
+        "input": "5\n0 10 20 30 40\n40 30 20 10 0\n"
+      },
+      {
+        "input": "6\n7 1 4 9 2 8\n3 6 1 10 5 0\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 1,
+        "title": "توجيه عام",
+        "text": "لو فيه فارين وجحرين، الترتيب اللي بيقلل المسافات هو إن كل واحد يروح لأقرب جحر متاح بالترتيب."
+      },
+      {
+        "level": 2,
+        "title": "أقرب للحل",
+        "text": "جرب ترتب الفئران والجحور بنفس الاتجاه."
+      },
+      {
+        "level": 3,
+        "title": "شبه الحل",
+        "text": "رتب المصفوفتين تصاعديًا، واجمع |mice[i] − holes[i]| لكل i."
+      }
+    ],
+    "solution": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst n = Number(lines[0]);\nconst mice = lines[1].trim().split(/\\s+/).map(Number).slice(0, n).sort((a, b) => a - b);\nconst holes = lines[2].trim().split(/\\s+/).map(Number).slice(0, n).sort((a, b) => a - b);\nlet total = 0;\nfor (let i = 0; i < n; i += 1) total += Math.abs(mice[i] - holes[i]);\nconsole.log(total);",
+    "brute": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst n = Number(lines[0]);\nconst mice = lines[1].trim().split(/\\s+/).map(Number).slice(0, n);\nconst holes = lines[2].trim().split(/\\s+/).map(Number).slice(0, n);\nconst used = new Array(n).fill(false);\nlet best = Infinity;\nconst walk = (i, cost) => {\n  if (i === n) { if (cost < best) best = cost; return; }\n  for (let j = 0; j < n; j += 1) {\n    if (used[j]) continue;\n    used[j] = true;\n    walk(i + 1, cost + Math.abs(mice[i] - holes[j]));\n    used[j] = false;\n  }\n};\nwalk(0, 0);\nconsole.log(best);"
+  },
+  {
+    "slug": "totient-sum-prefix",
+    "code": "E",
+    "title": "مجموع دالة أويلر لحد n",
+    "title_en": "Sum of Totients Up To N",
+    "topic": "Number Theory",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nدالة أويلر φ(x) هي عدد الأعداد الصحيحة من 1 لـ x اللي القاسم المشترك الأكبر بينها وبين x يساوي 1 (مع اعتبار φ(1) = 1).\n\nالمطلوب مجموع φ(1) + φ(2) + ... + φ(n).\n\nمثال: φ(1)=1 وφ(2)=1 وφ(3)=2 وφ(4)=2 وφ(5)=4، فمجموعهم لحد 5 هو 10. ولما n = 1 الجواب 1.",
+    "input_format": "سطر واحد فيه العدد n.",
+    "output_format": "اطبع عدد صحيح واحد: مجموع قيم φ.",
+    "constraints": [
+      "1 ≤ n ≤ 20000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "5\n",
+        "output": "10\n"
+      },
+      {
+        "input": "1\n",
+        "output": "1\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "5\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n",
+        "is_sample": true
+      },
+      {
+        "input": "2\n"
+      },
+      {
+        "input": "10\n"
+      },
+      {
+        "input": "100\n"
+      },
+      {
+        "input": "1000\n"
+      },
+      {
+        "input": "20000\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 1,
+        "title": "توجيه عام",
+        "text": "لو حسبت φ لكل عدد لوحده بتحليل عوامل، هتكرر شغل كتير."
+      },
+      {
+        "level": 2,
+        "title": "أقرب للحل",
+        "text": "في طريقة تحسب φ لكل الأعداد مرة واحدة: ابدأ بـ φ[i] = i، ولكل عدد أولي p قلل كل مضاعفاته."
+      },
+      {
+        "level": 3,
+        "title": "شبه الحل",
+        "text": "اعمل غربال: لكل i من 2 لـ n، لو φ[i] لسه بيساوي i يبقى i أولي، فامشي على مضاعفاته واضربها في (p−1)/p، واجمع في الآخر."
+      }
+    ],
+    "solution": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nconst phi = new Array(n + 1);\nfor (let i = 0; i <= n; i += 1) phi[i] = i;\nfor (let p = 2; p <= n; p += 1) {\n  if (phi[p] === p) {\n    for (let j = p; j <= n; j += p) phi[j] -= phi[j] / p;\n  }\n}\nlet total = 0;\nfor (let i = 1; i <= n; i += 1) total += phi[i];\nconsole.log(total);",
+    "brute": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nlet total = 0;\nfor (let x = 1; x <= n; x += 1) {\n  let rest = x, value = x;\n  for (let p = 2; p * p <= rest; p += 1) {\n    if (rest % p !== 0) continue;\n    while (rest % p === 0) rest /= p;\n    value -= value / p;\n  }\n  if (rest > 1) value -= value / rest;\n  total += value;\n}\nconsole.log(total);"
+  },
+  {
+    "slug": "sum-of-xor-of-all-subarrays",
+    "code": "F",
+    "title": "مجموع XOR كل المقاطع",
+    "title_en": "Sum of XOR of All Subarrays",
+    "topic": "Bitmask",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح غير سالب. المطلوب مجموع قيمة XOR لكل المقاطع المتصلة (subarrays) غير الفارغة.\n\nمثال: المصفوفة [1, 2, 3] → المقاطع: [1] و[2] و[3] و[1,2] و[2,3] و[1,2,3]، وقيم XOR هي 1 و2 و3 و3 و1 و0، فالمجموع 10.",
+    "input_format": "السطر الأول فيه n. السطر التاني فيه n عدد صحيح.",
+    "output_format": "اطبع عدد صحيح واحد: المجموع.",
+    "constraints": [
+      "1 ≤ n ≤ 2000",
+      "0 ≤ a[i] < 2^20",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "3\n1 2 3\n",
+        "output": "10\n"
+      },
+      {
+        "input": "1\n7\n",
+        "output": "7\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "3\n1 2 3\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n7\n",
+        "is_sample": true
+      },
+      {
+        "input": "2\n0 0\n"
+      },
+      {
+        "input": "2\n1 1\n"
+      },
+      {
+        "input": "4\n1 1 1 1\n"
+      },
+      {
+        "input": "5\n0 1 2 3 4\n"
+      },
+      {
+        "input": "6\n1048575 1 524288 7 0 3\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 1,
+        "title": "توجيه عام",
+        "text": "جرب كل المقاطع هيكلفك O(n²) وده كفاية هنا، بس فكر كمان في كل بت لوحده."
+      },
+      {
+        "level": 2,
+        "title": "أقرب للحل",
+        "text": "لكل بت، البت بيساهم في XOR المقطع لو عدد العناصر اللي فيها البت في المقطع فردي."
+      },
+      {
+        "level": 3,
+        "title": "شبه الحل",
+        "text": "خد XOR تراكمي، ولكل بت احسب عدد الأزواج (i, j) اللي البت في px[j] XOR px[i] بيطلع 1، واضرب في 2^bit واجمع."
+      }
+    ],
+    "solution": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0];\nconst a = src.slice(1, 1 + n);\nconst px = new Array(n + 1).fill(0);\nfor (let i = 1; i <= n; i += 1) px[i] = px[i - 1] ^ a[i - 1];\nlet total = 0;\nfor (let bit = 0; bit < 20; bit += 1) {\n  let ones = 0;\n  for (let i = 0; i <= n; i += 1) if ((px[i] >> bit) & 1) ones += 1;\n  const zeros = n + 1 - ones;\n  total += ones * zeros * Math.pow(2, bit);\n}\nconsole.log(total);",
+    "brute": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0];\nconst a = src.slice(1, 1 + n);\nlet total = 0;\nfor (let i = 0; i < n; i += 1) {\n  let cur = 0;\n  for (let j = i; j < n; j += 1) { cur ^= a[j]; total += cur; }\n}\nconsole.log(total);",
+    "statement_en": "## Problem\n\nYou are given an array of n non-negative integers. Find the sum of the XOR values of all non-empty contiguous subarrays.\n\nFor example, for [1, 2, 3] the subarrays are [1], [2], [3], [1,2], [2,3] and [1,2,3] with XOR values 1, 2, 3, 3, 1 and 0, so the sum is 10.",
+    "input_format_en": "The first line has n. The second line has n integers.",
+    "output_format_en": "Print a single integer: the sum.",
+    "constraints_en": [
+      "1 ≤ n ≤ 2000",
+      "0 ≤ a[i] < 2^20",
+      "Time limit: 1 second",
+      "Memory limit: 256 megabytes"
+    ]
+  },
+  {
+    "slug": "polygon-area-doubled",
+    "code": "G",
+    "title": "مساحة المضلع مضروبة في اتنين",
+    "title_en": "Doubled Polygon Area",
+    "topic": "Math",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك مضلع محدب، ورؤوسه معطاة بالترتيب (ساعة أو عكسها)، وكل رأس إحداثياته أعداد صحيحة.\n\nالمطلوب مساحة المضلع مضروبة في 2، عشان الناتج يبقى عدد صحيح دايمًا من غير كسور.\n\nمثال: مربع رؤوسه (0,0) و(1,0) و(1,1) و(0,1) مساحته 1، فالجواب 2. ومثلث (0,0) و(4,0) و(0,3) مساحته 6، فالجواب 12.",
+    "input_format": "السطر الأول فيه n. بعدهم n سطر، كل سطر فيه x و y لرأس.",
+    "output_format": "اطبع عدد صحيح واحد: المساحة × 2.",
+    "constraints": [
+      "3 ≤ n ≤ 1000",
+      "−10^6 ≤ x, y ≤ 10^6",
+      "الرؤوس بالترتيب ومفيش تقاطع",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "4\n0 0\n1 0\n1 1\n0 1\n",
+        "output": "2\n"
+      },
+      {
+        "input": "3\n0 0\n4 0\n0 3\n",
+        "output": "12\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "4\n0 0\n1 0\n1 1\n0 1\n",
+        "is_sample": true
+      },
+      {
+        "input": "3\n0 0\n4 0\n0 3\n",
+        "is_sample": true
+      },
+      {
+        "input": "3\n0 0\n1 0\n0 1\n"
+      },
+      {
+        "input": "4\n0 0\n0 2\n2 2\n2 0\n"
+      },
+      {
+        "input": "5\n0 0\n2 0\n3 2\n1 3\n-1 2\n"
+      },
+      {
+        "input": "3\n-2 -3\n2 -3\n0 3\n"
+      },
+      {
+        "input": "4\n-1000000 -1000000\n1000000 -1000000\n1000000 1000000\n-1000000 1000000\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 1,
+        "title": "توجيه عام",
+        "text": "في قانون جاهز بيحسب المساحة من الإحداثيات مباشرة."
+      },
+      {
+        "level": 2,
+        "title": "أقرب للحل",
+        "text": "اجمع حاصل ضرب x لكل رأس في y للرأس اللي بعده، واطرح منه حاصل الضرب العكسي."
+      },
+      {
+        "level": 3,
+        "title": "شبه الحل",
+        "text": "المساحة × 2 = |مجموع (x[i]×y[i+1] − x[i+1]×y[i])| مع لف آخر رأس على أول واحد."
+      }
+    ],
+    "solution": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0];\nconst pts = [];\nlet p = 1;\nfor (let i = 0; i < n; i += 1) { pts.push([src[p], src[p + 1]]); p += 2; }\nlet sum = 0;\nfor (let i = 0; i < n; i += 1) {\n  const [x1, y1] = pts[i];\n  const [x2, y2] = pts[(i + 1) % n];\n  sum += x1 * y2 - x2 * y1;\n}\nconsole.log(Math.abs(sum));",
+    "brute": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0];\nconst pts = [];\nlet p = 1;\nfor (let i = 0; i < n; i += 1) { pts.push([src[p], src[p + 1]]); p += 2; }\nlet total = 0;\nfor (let i = 1; i + 1 < n; i += 1) {\n  const [ax, ay] = pts[0], [bx, by] = pts[i], [cx, cy] = pts[i + 1];\n  total += Math.abs((bx - ax) * (cy - ay) - (cx - ax) * (by - ay));\n}\nconsole.log(total);"
+  },
+  {
+    "slug": "lattice-points-on-segment",
+    "code": "H",
+    "title": "النقط الصحيحة على قطعة مستقيمة",
+    "title_en": "Lattice Points on a Segment",
+    "topic": "Number Theory",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك نقطتين بإحداثيات صحيحة، وعايز تعرف كام نقطة بإحداثيات صحيحة (اتنين الاتنين) بتقع على القطعة المستقيمة بينهم، مع حساب النقطتين نفسهم.\n\nمثال: من (0,0) لـ (4,2) النقط الصحيحة هي (0,0) و(2,1) و(4,2)، فالجواب 3. ومن (1,1) لـ (1,5) النقط (1,1) و(1,2) و(1,3) و(1,4) و(1,5)، فالجواب 5.",
+    "input_format": "سطر واحد فيه x1 و y1 و x2 و y2.",
+    "output_format": "اطبع عدد صحيح واحد: عدد النقط الصحيحة على القطعة.",
+    "constraints": [
+      "−200 ≤ x, y ≤ 200",
+      "النقطتين مختلفتين",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "0 0 4 2\n",
+        "output": "3\n"
+      },
+      {
+        "input": "1 1 1 5\n",
+        "output": "5\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "0 0 4 2\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 1 1 5\n",
+        "is_sample": true
+      },
+      {
+        "input": "0 0 1 0\n"
+      },
+      {
+        "input": "0 0 0 7\n"
+      },
+      {
+        "input": "0 0 3 3\n"
+      },
+      {
+        "input": "-2 -2 2 2\n"
+      },
+      {
+        "input": "5 5 5 6\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 1,
+        "title": "توجيه عام",
+        "text": "جرب تمشي على كل نقطة في المستطيل اللي بيحيط بالقطعة وتشوف هل هي عليها."
+      },
+      {
+        "level": 2,
+        "title": "أقرب للحل",
+        "text": "عدد الخطوات الصحيحة بين النقطتين مرتبط بأكبر عدد بيقسم الفرق في x والفرق في y."
+      },
+      {
+        "level": 3,
+        "title": "شبه الحل",
+        "text": "الجواب = gcd(|x2−x1|, |y2−y1|) + 1، وخلي بالك من الحالة اللي فيها فرق صفر في محور واحد."
+      }
+    ],
+    "solution": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst [x1, y1, x2, y2] = src;\nconst gcd = (a, b) => (b === 0 ? a : gcd(b, a % b));\nconst dx = Math.abs(x2 - x1), dy = Math.abs(y2 - y1);\nconsole.log(gcd(dx, dy) + 1);",
+    "brute": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst [x1, y1, x2, y2] = src;\nlet count = 0;\nfor (let x = Math.min(x1, x2); x <= Math.max(x1, x2); x += 1) {\n  for (let y = Math.min(y1, y2); y <= Math.max(y1, y2); y += 1) {\n    const cross = (x2 - x1) * (y - y1) - (y2 - y1) * (x - x1);\n    if (cross === 0) count += 1;\n  }\n}\nconsole.log(count);"
+  },
+  {
+    "slug": "count-subarrays-with-sum-in-range",
+    "code": "I",
+    "title": "مقاطع مجموعها في نطاق",
+    "title_en": "Subarrays With Sum In Range",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح غير سالب، وعندك حد أدنى lo وحد أعلى hi.\n\nالمطلوب عدد المقاطع المتصلة (subarrays) غير الفارغة اللي مجموعها بين lo و hi بالظبط (يعني ≥ lo و ≤ hi).\n\nمثال: المصفوفة [1, 2, 3] و lo = 3 و hi = 4 → المقاطع: [3] مجموعه 3، و[1,2] مجموعه 3، و[1,2,3] مجموعه 6 لأ، و[2,3] مجموعه 5 لأ، فالجواب 2.",
+    "input_format": "السطر الأول فيه n و lo و hi. السطر التاني فيه n عدد صحيح.",
+    "output_format": "اطبع عدد صحيح واحد: عدد المقاطع.",
+    "constraints": [
+      "1 ≤ n ≤ 2000",
+      "0 ≤ a[i] ≤ 10^6",
+      "0 ≤ lo ≤ hi ≤ 10^9",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "3 3 4\n1 2 3\n",
+        "output": "2\n"
+      },
+      {
+        "input": "2 0 0\n0 0\n",
+        "output": "3\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "3 3 4\n1 2 3\n",
+        "is_sample": true
+      },
+      {
+        "input": "2 0 0\n0 0\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 5 10\n3\n"
+      },
+      {
+        "input": "1 3 10\n3\n"
+      },
+      {
+        "input": "4 2 5\n1 1 1 1\n"
+      },
+      {
+        "input": "5 10 20\n5 5 5 5 5\n"
+      },
+      {
+        "input": "6 1 100\n0 1 0 2 0 3\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 1,
+        "title": "توجيه عام",
+        "text": "المصفوفة كلها أعداد غير سالبة، فاللي بيشتغل على مقطع صغير بيشتغل على أي مقطع أكبر منه."
+      },
+      {
+        "level": 2,
+        "title": "أقرب للحل",
+        "text": "خزّن مجموع البداية لكل موضع، وسلّم المقطع من l لـ r بيبقى فرق مجموعين."
+      },
+      {
+        "level": 3,
+        "title": "شبه الحل",
+        "text": "لكل بداية i، وسّع النهاية لحد أول مجموع ≥ lo، وبعدها لحد آخر مجموع ≤ hi، وزد عدد النهايات دي على الجواب."
+      }
+    ],
+    "solution": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0], lo = src[1], hi = src[2];\nconst a = src.slice(3, 3 + n);\nlet total = 0;\nfor (let i = 0; i < n; i += 1) {\n  let sum = 0;\n  for (let j = i; j < n; j += 1) {\n    sum += a[j];\n    if (sum > hi) break;\n    if (sum >= lo) total += 1;\n  }\n}\nconsole.log(total);",
+    "brute": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0], lo = src[1], hi = src[2];\nconst a = src.slice(3, 3 + n);\nlet total = 0;\nfor (let i = 0; i < n; i += 1) {\n  let sum = 0;\n  for (let j = i; j < n; j += 1) {\n    sum += a[j];\n    if (sum >= lo && sum <= hi) total += 1;\n  }\n}\nconsole.log(total);"
+  }
 ]

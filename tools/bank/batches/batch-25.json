@@ -356,7 +356,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst raw=fs.readFileSync(0,'utf8').split('\\n');\nconst A=(raw[0]??'').replace(/\\r/g,'').trim();\nconst B=(raw[1]??'').replace(/\\r/g,'').trim();\nconst n=A.length, m=B.length;\nlet prev=new Array(m+1).fill(0);\nfor(let i=1;i<=n;i++){\n  const cur=new Array(m+1).fill(0);\n  for(let j=1;j<=m;j++){\n    cur[j] = A[i-1]===B[j-1] ? prev[j-1]+1 : Math.max(prev[j], cur[j-1]);\n  }\n  prev=cur;\n}\nconsole.log(prev[m]);",
-    "brute": "const fs=require('fs');\nconst raw=fs.readFileSync(0,'utf8').split('\\n');\nconst A=(raw[0]??'').replace(/\\r/g,'').trim();\nconst B=(raw[1]??'').replace(/\\r/g,'').trim();\nconst memo=new Map();\nconst go=(i,j)=>{\n  if(i===A.length || j===B.length) return 0;\n  const key=i+','+j;\n  if(memo.has(key)) return memo.get(key);\n  const v = A[i]===B[j] ? 1+go(i+1,j+1) : Math.max(go(i+1,j), go(i,j+1));\n  memo.set(key,v);\n  return v;\n};\nconsole.log(go(0,0));"
+    "brute": "const fs=require('fs');\nconst raw=fs.readFileSync(0,'utf8').split('\\n');\nconst A=(raw[0]??'').replace(/\\r/g,'').trim();\nconst B=(raw[1]??'').replace(/\\r/g,'').trim();\nconst memo=new Map();\nconst go=(i,j)=>{\n  if(i===A.length || j===B.length) return 0;\n  const key=i+','+j;\n  if(memo.has(key)) return memo.get(key);\n  const v = A[i]===B[j] ? 1+go(i+1,j+1) : Math.max(go(i+1,j), go(i,j+1));\n  memo.set(key,v);\n  return v;\n};\nconsole.log(go(0,0));",
+    "statement_en": "## Problem\n\nYou are given two strings. A common subsequence is a sequence of characters that appears in both strings in the same order, though not necessarily next to each other in either. Find the length of the longest common subsequence.\n\nFor example, for \"abcde\" and \"ace\" the longest common subsequence is \"ace\", of length 3. For \"abc\" and \"def\" only the empty subsequence is common, so the answer is 0.",
+    "input_format_en": "The first line has the first string. The second line has the second string.",
+    "output_format_en": "Print the length of the longest common subsequence.",
+    "constraints_en": [
+      "0 ≤ length of either string ≤ 2000",
+      "Characters are a-z only",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "gray-code-value",

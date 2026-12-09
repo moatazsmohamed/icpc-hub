@@ -737,7 +737,7 @@
     "title_en": "Split the Array Into Two Equal Sums",
     "topic": "DP",
     "difficulty": "Medium",
-    "statement_ar": "## المسألة\n\nعندك مصفوفة أعداد صحيحة موجبة. المطلوب تعرف لو ممكن تقسيم عناصرها لمجموعتين بحيث مجموع كل مجموعة يساوي التاني، وكل عنصر يتحط في مجموعة واحدة بس.\n\nاطبع YES لو ممكن، و NO لو مستحيل.\n\nمثال: [1, 5, 11, 5] ممكن نقسمها لـ [11] و [1, 5, 5] فالمجموع 11 للاتنين، لكن [1, 2, 5] مجموعها 8 (عدد فردي) فمستحيل.",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة أعداد صحيحة موجبة. المطلوب تعرف لو ممكن تقسيم عناصرها لمجموعتين بحيث مجموع كل مجموعة يساوي التاني، وكل عنصر يتحط في مجموعة واحدة بس.\n\nاطبع YES لو ممكن، و NO لو مستحيل.\n\nمثال: [1, 5, 11, 5] ممكن نقسمها لـ [11] و [1, 5, 5] فالمجموع 11 للاتنين، لكن [1, 2, 5] مجموعها 8 ونصه 4، ومفيش أي مجموعة من عناصرها مجموعها 4، فمستحيل.",
     "input_format": "السطر الأول فيه n، والسطر التاني فيه n عدد صحيح.",
     "output_format": "اطبع YES أو NO.",
     "constraints": [
@@ -801,7 +801,7 @@
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nlet total=0;\nfor(const x of a) total+=x;\nif(total%2!==0){ console.log('NO'); process.exit(0); }\nconst half=total/2;\nconst dp=new Array(half+1).fill(false);\ndp[0]=true;\nfor(const x of a){\n  for(let s=half;s>=x;s--) if(dp[s-x]) dp[s]=true;\n}\nconsole.log(dp[half]?'YES':'NO');",
     "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nlet total=0;\nfor(const x of a) total+=x;\nlet ok=false;\nfor(let mask=0; mask<(1<<n); mask++){\n  let s=0;\n  for(let i=0;i<n;i++) if(mask&(1<<i)) s+=a[i];\n  if(s*2===total){ ok=true; break; }\n}\nconsole.log(ok?'YES':'NO');",
-    "statement_en": "## Problem\n\nYou are given an array of positive integers. Decide whether its elements can be split into two groups with equal sums, with every element going into exactly one group.\n\nPrint YES if it is possible and NO if it is not.\n\nFor example, [1, 5, 11, 5] splits into [11] and [1, 5, 5] with 11 on each side, while [1, 2, 5] sums to 8, an odd number, so it is impossible.",
+    "statement_en": "## Problem\n\nYou are given an array of positive integers. Decide whether its elements can be split into two groups with equal sums, with every element going into exactly one group.\n\nPrint YES if it is possible and NO if it is not.\n\nFor example, [1, 5, 11, 5] splits into [11] and [1, 5, 5] with 11 on each side, while [1, 2, 5] sums to 8, whose half is 4, and no group of its elements sums to 4, so it is impossible.",
     "input_format_en": "The first line contains n, and the second line contains n integers.",
     "output_format_en": "Print YES or NO.",
     "constraints_en": [

@@ -396,7 +396,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nconst dp=new Array(n).fill(1);\nlet best=0;\nfor(let i=n-1;i>=0;i--){\n  for(let j=i+1;j<n;j++) if(a[j]>a[i] && dp[j]+1>dp[i]) dp[i]=dp[j]+1;\n  if(dp[i]>best) best=dp[i];\n}\nconsole.log(best);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\n// تجريب كل التتابعات الجزئية (n صغيرة في الاختبارات)\nlet best=0;\nconst go=(i,last,len)=>{\n  if(i===n){ if(len>best) best=len; return; }\n  go(i+1,last,len);\n  if(a[i]>last) go(i+1,a[i],len+1);\n};\ngo(0,-Infinity,0);\nconsole.log(best);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\n// تجريب كل التتابعات الجزئية (n صغيرة في الاختبارات)\nlet best=0;\nconst go=(i,last,len)=>{\n  if(i===n){ if(len>best) best=len; return; }\n  go(i+1,last,len);\n  if(a[i]>last) go(i+1,a[i],len+1);\n};\ngo(0,-Infinity,0);\nconsole.log(best);",
+    "statement_en": "## Problem\n\nYou are given an array of n integers. An increasing subsequence is a set of elements you pick in order without changing their order in the array, where every element is larger than the one before it. Find the length of the longest increasing subsequence.\n\nFor example, [10, 9, 2, 5, 3, 7, 101, 18] has a longest increasing subsequence of length 4, either [2, 3, 7, 101] or [2, 3, 7, 18].\n\nThe subsequence need not be contiguous, only in order. Think of a function giving the best length that can start at element i.",
+    "input_format_en": "The first line has n. The second line has n integers.",
+    "output_format_en": "Print the length of the longest increasing subsequence.",
+    "constraints_en": [
+      "1 ≤ n ≤ 2000",
+      "-10^9 ≤ ai ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "longest-common-prefix-length",

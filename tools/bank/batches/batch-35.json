@@ -66,7 +66,16 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1]%n;\nconst a=d.slice(2,2+n);\nconst out=k===0?a.slice():a.slice(n-k).concat(a.slice(0,n-k));\nconsole.log(out.join(' '));",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nlet k=d[1];\nconst a=d.slice(2,2+n);\nfor(let t=0;t<k;t++){\n  const last=a[n-1];\n  for(let i=n-1;i>0;i--) a[i]=a[i-1];\n  a[0]=last;\n}\nconsole.log(a.join(' '));"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nlet k=d[1];\nconst a=d.slice(2,2+n);\nfor(let t=0;t<k;t++){\n  const last=a[n-1];\n  for(let i=n-1;i>0;i--) a[i]=a[i-1];\n  a[0]=last;\n}\nconsole.log(a.join(' '));",
+    "statement_en": "## Problem\n\nYou are given an array of n integers and a number k. Rotate the array k steps to the right: every element moves k places right, and whatever leaves the end comes back at the front.\n\nFor example, [1, 2, 3, 4, 5] with k = 2 becomes [4, 5, 1, 2, 3], and k = 7 with the same array gives the same result as k = 2, since 7 % 5 = 2.\n\nMind that k can be larger than n, so take the remainder first.",
+    "input_format_en": "The first line has n and k. The second line has n integers.",
+    "output_format_en": "Print the rotated array with spaces between the numbers.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "0 ≤ k ≤ 10^9",
+      "-10^9 ≤ values ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "is-armstrong-number",
@@ -133,7 +142,14 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconst n=BigInt(s);\nconst len=BigInt(s.length);\nlet sum=0n;\nfor(const ch of s) sum += BigInt(ch)**len;\nconsole.log(sum===n?'YES':'NO');",
-    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconst n=BigInt(s);\nconst len=BigInt(s.length);\nlet sum=0n;\nfor(const ch of s) sum += BigInt(ch)**len;\nconsole.log(sum===n?'YES':'NO');"
+    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconst n=BigInt(s);\nconst len=BigInt(s.length);\nlet sum=0n;\nfor(const ch of s) sum += BigInt(ch)**len;\nconsole.log(sum===n?'YES':'NO');",
+    "statement_en": "## Problem\n\nAn Armstrong number equals the sum of its digits, each raised to the power of the number of digits. You are given a positive integer n. Decide whether it is an Armstrong number.\n\nFor example, 153 has three digits and 1³ + 5³ + 3³ = 1 + 125 + 27 = 153, so YES; 9474 has four digits and 9⁴ + 4⁴ + 7⁴ + 4⁴ = 9474, so YES; and 100 sums to 1, so NO.\n\nPrint YES or NO in capital letters.",
+    "input_format_en": "A single line with the number n.",
+    "output_format_en": "Print YES when the number is an Armstrong number and NO otherwise.",
+    "constraints_en": [
+      "1 ≤ n ≤ 10^18",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "subarray-product-less-than-k",

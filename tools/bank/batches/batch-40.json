@@ -210,7 +210,16 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1];\nconst cnt=new Map();\nfor(let i=0;i<n;i++){\n  let r=((d[2+i]%k)+k)%k;\n  cnt.set(r,(cnt.get(r)??0)+1);\n}\nlet res=0;\nfor(const [r,c] of cnt){\n  if(r===0) res += c*(c-1)/2;\n  else {\n    const o=k-r;\n    if(o>r) res += c*(cnt.get(o)??0);\n    else if(o===r) res += c*(c-1)/2;\n  }\n}\nconsole.log(res);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1];\nconst a=d.slice(2,2+n);\nlet c=0;\nfor(let i=0;i<n;i++) for(let j=i+1;j<n;j++) if((a[i]+a[j])%k===0) c++;\nconsole.log(c);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1];\nconst a=d.slice(2,2+n);\nlet c=0;\nfor(let i=0;i<n;i++) for(let j=i+1;j<n;j++) if((a[i]+a[j])%k===0) c++;\nconsole.log(c);",
+    "statement_en": "## Problem\n\nYou are given an array of n integers and a number k. Count the pairs (i < j) whose sum is divisible by k.\n\nFor example, [1, 2, 3, 4, 5] with k = 5 has only the pairs (1,4) and (2,3), so 2.\n\nEvery pair counts once, and the order does not matter.",
+    "input_format_en": "The first line has n and k. The second line has n integers.",
+    "output_format_en": "Print the number of pairs.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "1 ≤ k ≤ 10^9",
+      "-10^9 ≤ values ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "bitwise-and-range",

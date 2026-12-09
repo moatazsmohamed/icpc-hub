@@ -645,7 +645,17 @@
       }
     ],
     "solution": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0], r = src[1];\nconst taps = src.slice(2, 3 + n);\nlet covered = -1, count = 0, i = 0;\nwhile (i <= n) {\n  if (covered >= i) { i = covered + 1; continue; }\n  let best = -1;\n  for (let t = Math.min(n, i + r); t >= Math.max(0, i - r); t -= 1) {\n    if (taps[t] === 1) { best = t; break; }\n  }\n  if (best === -1) { console.log(-1); process.exit(0); }\n  count += 1;\n  covered = best + r;\n  i = covered + 1;\n}\nconsole.log(count);",
-    "brute": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0], r = src[1];\nconst taps = src.slice(2, 3 + n);\nconst INF = Infinity;\nconst best = new Array(n + 2).fill(INF);\nbest[0] = 0;\nfor (let pos = 0; pos <= n; pos += 1) {\n  if (best[pos] === INF) continue;\n  for (let t = 0; t <= n; t += 1) {\n    if (taps[t] !== 1) continue;\n    if (t - r > pos) continue;\n    if (t + r < pos) continue;\n    const reach = Math.min(n + 1, t + r + 1);\n    if (best[pos] + 1 < best[reach]) best[reach] = best[pos] + 1;\n  }\n}\nconsole.log(best[n + 1] === INF ? -1 : best[n + 1]);"
+    "brute": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0], r = src[1];\nconst taps = src.slice(2, 3 + n);\nconst INF = Infinity;\nconst best = new Array(n + 2).fill(INF);\nbest[0] = 0;\nfor (let pos = 0; pos <= n; pos += 1) {\n  if (best[pos] === INF) continue;\n  for (let t = 0; t <= n; t += 1) {\n    if (taps[t] !== 1) continue;\n    if (t - r > pos) continue;\n    if (t + r < pos) continue;\n    const reach = Math.min(n + 1, t + r + 1);\n    if (best[pos] + 1 < best[reach]) best[reach] = best[pos] + 1;\n  }\n}\nconsole.log(best[n + 1] === INF ? -1 : best[n + 1]);",
+    "statement_en": "## Problem\n\nYou have a garden on a line of length n running from 0 to n, with n + 1 points where a tap can stand. A tap at point i waters every point from i − r to i + r.\n\nFind the smallest number of taps that water the whole garden from 0 to n, or -1 when that is impossible.\n\nFor example, n = 5 with r = 1 and every point from 0 to 5 holding a working tap gives 2, since a tap at 1 covers 0, 1 and 2, and a tap at 4 covers 3, 4 and 5.",
+    "input_format_en": "The first line has n and r. The second line has n + 1 values, 0 or 1, for the points, where 1 means a working tap.",
+    "output_format_en": "Print a single integer: the smallest number of taps, or -1.",
+    "constraints_en": [
+      "1 ≤ n ≤ 10000",
+      "0 ≤ r ≤ n",
+      "The array holds only 0 and 1",
+      "Time limit: 1 second",
+      "Memory limit: 256 megabytes"
+    ]
   },
   {
     "slug": "lcm-of-range-mod",

@@ -906,6 +906,13 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nif(n===1){ console.log('NO'); process.exit(0); }\nlet sum=1;\nfor(let d=2; d*d<=n; d++){\n  if(n%d===0){ sum+=d; if(d!==n/d) sum+=n/d; }\n}\nconsole.log(sum===n?'YES':'NO');",
-    "brute": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nlet sum=0;\nfor(let d=1; d<n; d++) if(n%d===0) sum+=d;\nconsole.log(sum===n?'YES':'NO');"
+    "brute": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nlet sum=0;\nfor(let d=1; d<n; d++) if(n%d===0) sum+=d;\nconsole.log(sum===n?'YES':'NO');",
+    "statement_en": "## Problem\n\nA perfect number equals the sum of its proper divisors, the divisors that divide it with no remainder other than itself.\n\nYou are given a positive integer n. Decide whether it is perfect.\n\nFor example, the proper divisors of 6 are 1, 2 and 3, which sum to 6, so YES, while the proper divisors of 8 are 1, 2 and 4, which sum to 7, so NO.",
+    "input_format_en": "A single line with n.",
+    "output_format_en": "Print YES when the number is perfect and NO otherwise.",
+    "constraints_en": [
+      "1 ≤ n ≤ 10^8",
+      "Time limit: 1 second"
+    ]
   }
 ]

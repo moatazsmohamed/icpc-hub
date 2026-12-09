@@ -66,7 +66,16 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconst cnt=new Array(26).fill(0);\nfor(const ch of s) cnt[ch.charCodeAt(0)-97]++;\nlet res=0;\nfor(const c of cnt) res+=c*(c+1)/2;\nconsole.log(res);",
-    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nlet c=0;\nfor(let i=0;i<s.length;i++) for(let j=i;j<s.length;j++) if(s[i]===s[j]) c++;\nconsole.log(c);"
+    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nlet c=0;\nfor(let i=0;i<s.length;i++) for(let j=i;j<s.length;j++) if(s[i]===s[j]) c++;\nconsole.log(c);",
+    "statement_en": "## Problem\n\nYou are given a string of lowercase English letters. Count the contiguous substrings whose first character is the same as their last.\n\nFor example, \"aba\" has the substrings a, b, a, ab, ba and aba, of which a, b, a and aba start and end with the same character, so 4, and \"abc\" gives 3, the single letters.\n\nA character appearing c times forms c×(c+1)/2 such substrings, so counting the occurrences of each character is enough.",
+    "input_format_en": "A single line with the string.",
+    "output_format_en": "Print the number of substrings.",
+    "constraints_en": [
+      "1 ≤ length of the string ≤ 200000",
+      "Lowercase English letters",
+      "A substring of one character counts",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "count-pairs-with-given-xor",

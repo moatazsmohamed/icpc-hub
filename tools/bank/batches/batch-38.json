@@ -141,7 +141,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1];\nconst a=d.slice(2,2+n);\nlet lo=0, hi=n-1, target=k-1;\nwhile(lo<=hi){\n  const pivot=a[hi];\n  let i=lo;\n  for(let j=lo;j<hi;j++){ if(a[j]<pivot){ const t=a[i]; a[i]=a[j]; a[j]=t; i++; } }\n  const t=a[i]; a[i]=a[hi]; a[hi]=t;\n  if(i===target) break;\n  if(i<target) lo=i+1; else hi=i-1;\n}\nconsole.log(a[target]);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1];\nconst a=d.slice(2,2+n).sort((x,y)=>x-y);\nconsole.log(a[k-1]);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1];\nconst a=d.slice(2,2+n).sort((x,y)=>x-y);\nconsole.log(a[k-1]);",
+    "statement_en": "## Problem\n\nYou are given an array of n integers and a number k. Find the value in position k after sorting the array in increasing order, counting from 1, so k = 1 asks for the smallest element.\n\nFor example, [7, 10, 4, 3, 20, 15] sorts to [3, 4, 7, 10, 15, 20], so k = 3 gives 7, and k = 1 gives 3.",
+    "input_format_en": "The first line has n and k. The second line has n integers.",
+    "output_format_en": "Print the element in position k.",
+    "constraints_en": [
+      "1 ≤ k ≤ n ≤ 200000",
+      "-10^9 ≤ values ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "count-bst-shapes",
@@ -282,7 +290,14 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nconst full=(1<<n)-1;\nlet count=0;\nfunction solve(cols, d1, d2){\n  if(cols===full){ count++; return; }\n  let avail=~(cols|d1|d2)&full;\n  while(avail){\n    const bit=avail&-avail;\n    avail-=bit;\n    solve(cols|bit, ((d1|bit)<<1)&full, (d2|bit)>>1);\n  }\n}\nsolve(0,0,0);\nconsole.log(count);",
-    "brute": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nconst cols=[], d1=[], d2=[];\nlet count=0;\nfunction go(row){\n  if(row===n){ count++; return; }\n  for(let c=0;c<n;c++){\n    if(cols[c]||d1[row+c]||d2[row-c+n]) continue;\n    cols[c]=d1[row+c]=d2[row-c+n]=true;\n    go(row+1);\n    cols[c]=d1[row+c]=d2[row-c+n]=false;\n  }\n}\ngo(0);\nconsole.log(count);"
+    "brute": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nconst cols=[], d1=[], d2=[];\nlet count=0;\nfunction go(row){\n  if(row===n){ count++; return; }\n  for(let c=0;c<n;c++){\n    if(cols[c]||d1[row+c]||d2[row-c+n]) continue;\n    cols[c]=d1[row+c]=d2[row-c+n]=true;\n    go(row+1);\n    cols[c]=d1[row+c]=d2[row-c+n]=false;\n  }\n}\ngo(0);\nconsole.log(count);",
+    "statement_en": "## Problem\n\nYou are given an n×n chessboard. Count the ways to place n queens so that no two share a row, a column or a diagonal.\n\nFor example, n = 4 has two solutions, n = 1 has one, and n = 2 and n = 3 have none.\n\nTwo queens may not meet on either diagonal, the main one or the other.",
+    "input_format_en": "A single line with n.",
+    "output_format_en": "Print the number of solutions.",
+    "constraints_en": [
+      "1 ≤ n ≤ 12",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "sum-of-all-subarray-mins",

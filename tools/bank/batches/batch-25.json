@@ -232,7 +232,14 @@
       }
     ],
     "solution": "const fs=require('fs');\nlet n=BigInt(fs.readFileSync(0,'utf8').trim());\nlet count=0;\nfor(let d=2n; d*d<=n; d++){\n  if(n%d===0n){\n    count++;\n    while(n%d===0n) n/=d;\n  }\n}\nif(n>1n) count++;\nconsole.log(count);",
-    "brute": "const fs=require('fs');\nlet n=BigInt(fs.readFileSync(0,'utf8').trim());\nconst factors=new Set();\nfor(let d=2n; d<=n; d++){\n  while(n%d===0n){ factors.add(d); n/=d; }\n}\nconsole.log(factors.size);"
+    "brute": "const fs=require('fs');\nlet n=BigInt(fs.readFileSync(0,'utf8').trim());\nconst factors=new Set();\nfor(let d=2n; d<=n; d++){\n  while(n%d===0n){ factors.add(d); n/=d; }\n}\nconsole.log(factors.size);",
+    "statement_en": "## Problem\n\nYou are given a positive integer n. Count the distinct prime factors that divide it.\n\nFor example, 12 = 2 × 2 × 3 has the distinct prime factors 2 and 3, so 2, even though 2 repeats; 7 has one, so 1; and 1 has no prime factors, so 0.\n\nWalking every number from 2 to n works for small numbers, but n can be large. Note that you never need to search past the square root, and anything left after that is a single prime factor.",
+    "input_format_en": "A single line with the number n.",
+    "output_format_en": "Print the number of distinct prime factors.",
+    "constraints_en": [
+      "1 ≤ n ≤ 10^12",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "balanced-brackets-valid",

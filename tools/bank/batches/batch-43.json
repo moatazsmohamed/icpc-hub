@@ -208,7 +208,14 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst n=BigInt(fs.readFileSync(0,'utf8').trim());\nconst bits=n.toString(2).length;\nconst mask=(1n<<BigInt(bits))-1n;\nconsole.log(String(n^mask));",
-    "brute": "const fs=require('fs');\nconst s=BigInt(fs.readFileSync(0,'utf8').trim()).toString(2);\nlet out='';\nfor(const c of s) out += c==='1'?'0':'1';\nconsole.log(String(BigInt('0b'+out)));"
+    "brute": "const fs=require('fs');\nconst s=BigInt(fs.readFileSync(0,'utf8').trim()).toString(2);\nlet out='';\nfor(const c of s) out += c==='1'?'0':'1';\nconsole.log(String(BigInt('0b'+out)));",
+    "statement_en": "## Problem\n\nYou are given a positive integer n. Flip every bit of its binary representation, leaving out the leading zeros, and print the result as a decimal number.\n\nFor example, 5 is 101 in binary, which becomes 010 = 2; 1 is 1, which becomes 0; and 10 is 1010, which becomes 0101 = 5.\n\nYou can turn the number into a string and flip the characters, or build a mask of the same width and use XOR.",
+    "input_format_en": "A single line with the number n.",
+    "output_format_en": "Print the decimal result.",
+    "constraints_en": [
+      "1 ≤ n ≤ 10^18",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "find-duplicate-number",

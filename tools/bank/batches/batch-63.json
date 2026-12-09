@@ -468,7 +468,15 @@
       }
     ],
     "solution": "let n = Number(require('fs').readFileSync(0, 'utf8').trim());\nlet steps = 0;\nwhile (n > 1) {\n  n = n % 2 === 0 ? n / 2 : 3 * n + 1;\n  steps += 1;\n}\nconsole.log(steps);",
-    "brute": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nconst go = (x) => (x === 1 ? 0 : 1 + go(x % 2 === 0 ? x / 2 : 3 * x + 1));\nconsole.log(go(n));"
+    "brute": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nconst go = (x) => (x === 1 ? 0 : 1 + go(x % 2 === 0 ? x / 2 : 3 * x + 1));\nconsole.log(go(n));",
+    "statement_en": "## Problem\n\nIn a well-known problem you start from a positive integer n and repeat a simple rule: divide the number by 2 when it is even, and multiply it by 3 and add 1 when it is odd. You stop on reaching 1.\n\nCount the steps needed to reach 1. Starting from 1 takes 0 steps.\n\nFor example, from 6 the path is 6 → 3 → 10 → 5 → 16 → 8 → 4 → 2 → 1, so the answer is 8 steps.",
+    "input_format_en": "A single line with the integer n.",
+    "output_format_en": "Print a single integer: the number of steps.",
+    "constraints_en": [
+      "1 ≤ n ≤ 10^6",
+      "Time limit: 1 second",
+      "Memory limit: 256 megabytes"
+    ]
   },
   {
     "slug": "lru-cache-misses",
@@ -541,7 +549,17 @@
       }
     ],
     "solution": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst [c, q] = lines[0].trim().split(/\\s+/).map(Number);\nconst cache = new Map();\nlet misses = 0;\nfor (let i = 1; i <= q; i += 1) {\n  const parts = lines[i].trim().split(/\\s+/);\n  const key = Number(parts[1]);\n  if (cache.has(key)) {\n    cache.delete(key);\n    cache.set(key, 1);\n    continue;\n  }\n  misses += 1;\n  cache.set(key, 1);\n  if (cache.size > c) {\n    const oldest = cache.keys().next().value;\n    cache.delete(oldest);\n  }\n}\nconsole.log(misses);",
-    "brute": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst [c, q] = lines[0].trim().split(/\\s+/).map(Number);\nlet order = [];\nlet misses = 0;\nfor (let i = 1; i <= q; i += 1) {\n  const parts = lines[i].trim().split(/\\s+/);\n  const key = Number(parts[1]);\n  const at = order.indexOf(key);\n  if (at >= 0) { order.splice(at, 1); order.push(key); continue; }\n  misses += 1;\n  order.push(key);\n  if (order.length > c) order.shift();\n}\nconsole.log(misses);"
+    "brute": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst [c, q] = lines[0].trim().split(/\\s+/).map(Number);\nlet order = [];\nlet misses = 0;\nfor (let i = 1; i <= q; i += 1) {\n  const parts = lines[i].trim().split(/\\s+/);\n  const key = Number(parts[1]);\n  const at = order.indexOf(key);\n  if (at >= 0) { order.splice(at, 1); order.push(key); continue; }\n  misses += 1;\n  order.push(key);\n  if (order.length > c) order.shift();\n}\nconsole.log(misses);",
+    "statement_en": "## Problem\n\nYou have a cache holding c keys, and q operations arrive as two tokens each:\n\n- G x reads the key x\n- P x puts the key x into the cache\n\nAn operation is a miss when the key is not in the cache, whether it reads or puts. Any operation on a key makes it the most recently used, and when the cache is full the least recently used key is evicted.\n\nCount the misses over all the operations.\n\nFor example, with capacity 2 and the operations G 1, P 2, G 1, P 3, G 2 there are 4 misses, and with capacity 1 and the operations G 5, P 6, G 5 there are 3.",
+    "input_format_en": "The first line has c and q. Each of the next q lines has the operation letter, G or P, followed by the key.",
+    "output_format_en": "Print a single integer: the number of misses.",
+    "constraints_en": [
+      "1 ≤ c ≤ 1000",
+      "1 ≤ q ≤ 200000",
+      "0 ≤ key ≤ 10^9",
+      "Time limit: 2 seconds",
+      "Memory limit: 256 megabytes"
+    ]
   },
   {
     "slug": "minimum-refueling-stops",

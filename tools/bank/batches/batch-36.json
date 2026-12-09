@@ -292,7 +292,16 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nconst res=[];\nfor(let i=0;i<n;i++){\n  const idx=Math.abs(a[i])-1;\n  if(a[idx]<0) res.push(Math.abs(a[i]));\n  else a[idx]=-a[idx];\n}\nres.sort((x,y)=>x-y);\nconsole.log(res.join(' '));",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nconst cnt=new Map();\nfor(const x of a) cnt.set(x,(cnt.get(x)??0)+1);\nconst res=[];\nfor(const [v,c] of cnt) if(c===2) res.push(v);\nres.sort((x,y)=>x-y);\nconsole.log(res.join(' '));"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nconst cnt=new Map();\nfor(const x of a) cnt.set(x,(cnt.get(x)??0)+1);\nconst res=[];\nfor(const [v,c] of cnt) if(c===2) res.push(v);\nres.sort((x,y)=>x-y);\nconsole.log(res.join(' '));",
+    "statement_en": "## Problem\n\nYou are given an array of n integers where every value lies between 1 and n and appears once or twice. Print the values that appear twice, in increasing order and separated by spaces.\n\nFor example, [4, 3, 2, 7, 8, 2, 3, 1] repeats 2 and 3, so the answer is \"2 3\".\n\nSince every value lies in 1..n, the positions of the array itself can serve as marks instead of an extra map: when you see a value, mark its position, and a position already marked belongs to a repeated value.",
+    "input_format_en": "The first line has n. The second line has n integers.",
+    "output_format_en": "Print the repeated values in increasing order separated by spaces.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "1 ≤ values ≤ n",
+      "Every value appears once or twice",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "min-swaps-to-group-ones",

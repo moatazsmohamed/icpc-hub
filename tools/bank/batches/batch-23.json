@@ -291,7 +291,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet k=0;\nconst n=d[k++], m=d[k++];\nconst kids=d.slice(k,k+n); k+=n;\nconst cookies=d.slice(k,k+m);\nkids.sort((a,b)=>a-b); cookies.sort((a,b)=>a-b);\nlet i=0, j=0;\nwhile(i<n && j<m){\n  if(cookies[j]>=kids[i]){ i++; j++; } else j++;\n}\nconsole.log(i);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet k=0;\nconst n=d[k++], m=d[k++];\nconst kids=d.slice(k,k+n); k+=n;\nconst cookies=d.slice(k,k+m);\n// تجريب كل التوزيعات الممكنة (الاختبارات صغيرة)\nlet best=0;\nconst used=new Array(m).fill(false);\nconst go=(child, count)=>{\n  if(child===n){ if(count>best) best=count; return; }\n  go(child+1, count); // الطفل ده مبياخدش حاجة\n  for(let j=0;j<m;j++){\n    if(used[j] || cookies[j]<kids[child]) continue;\n    used[j]=true;\n    go(child+1, count+1);\n    used[j]=false;\n  }\n};\ngo(0,0);\nconsole.log(best);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet k=0;\nconst n=d[k++], m=d[k++];\nconst kids=d.slice(k,k+n); k+=n;\nconst cookies=d.slice(k,k+m);\n// تجريب كل التوزيعات الممكنة (الاختبارات صغيرة)\nlet best=0;\nconst used=new Array(m).fill(false);\nconst go=(child, count)=>{\n  if(child===n){ if(count>best) best=count; return; }\n  go(child+1, count); // الطفل ده مبياخدش حاجة\n  for(let j=0;j<m;j++){\n    if(used[j] || cookies[j]<kids[child]) continue;\n    used[j]=true;\n    go(child+1, count+1);\n    used[j]=false;\n  }\n};\ngo(0,0);\nconsole.log(best);",
+    "statement_en": "## Problem\n\nYou have n children, each with a minimum cookie size that satisfies them, and m cookies, each of some size. Every child takes at most one cookie, and a cookie is never split.\n\nFind the largest number of children you can satisfy.\n\nFor example, with the needs [1, 2, 3] and the cookie sizes [1, 1] you satisfy only one child, the one needing 1, while with the sizes [1, 2, 3] you satisfy all three.\n\nThink about the order in which to hand out the cookies so that a large cookie is not wasted on a child who does not need it.",
+    "input_format_en": "The first line has n and m. The second line has n integers, the needs of the children. The third line has m integers, the cookie sizes.",
+    "output_format_en": "Print the largest number of children you can satisfy.",
+    "constraints_en": [
+      "1 ≤ n, m ≤ 200000",
+      "1 ≤ needs and cookie sizes ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "xor-from-one-to-n",

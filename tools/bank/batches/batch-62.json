@@ -215,7 +215,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst n=Number(lines[0].trim());\nconst g=Array.from({length:n},()=>[]);\nconst rev=Array.from({length:n},()=>[]);\nconst outdeg=new Array(n).fill(0);\nfor(let i=0;i<n;i++){\n  const parts=(lines[i+1]||'0').trim().split(/\\s+/).map(Number);\n  const k=parts[0];\n  for(let t=0;t<k;t++){ const v=parts[t+1]; g[i].push(v); rev[v].push(i); }\n  outdeg[i]=k;\n}\nconst safe=new Array(n).fill(false);\nconst q=[];\nfor(let i=0;i<n;i++) if(outdeg[i]===0){ safe[i]=true; q.push(i); }\nwhile(q.length){\n  const u=q.pop();\n  for(const v of rev[u]){\n    if(safe[v]) continue;\n    outdeg[v]--;\n    if(outdeg[v]===0){ safe[v]=true; q.push(v); }\n  }\n}\nconst out=[];\nfor(let i=0;i<n;i++) if(safe[i]) out.push(i);\nconsole.log(out.join(' '));",
-    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst n=Number(lines[0].trim());\nconst g=Array.from({length:n},()=>[]);\nfor(let i=0;i<n;i++){\n  const parts=(lines[i+1]||'0').trim().split(/\\s+/).map(Number);\n  const k=parts[0];\n  for(let t=0;t<k;t++) g[i].push(parts[t+1]);\n}\nconst safe=new Array(n).fill(false);\nfor(let s=0;s<n;s++){\n  const color=new Array(n).fill(0);\n  let hasCycle=false;\n  const dfs=(u)=>{\n    color[u]=1;\n    for(const v of g[u]){\n      if(color[v]===1){ hasCycle=true; return; }\n      if(color[v]===0) dfs(v);\n      if(hasCycle) return;\n    }\n    color[u]=2;\n  };\n  dfs(s);\n  safe[s]=!hasCycle;\n}\nconst out=[];\nfor(let i=0;i<n;i++) if(safe[i]) out.push(i);\nconsole.log(out.join(' '));"
+    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst n=Number(lines[0].trim());\nconst g=Array.from({length:n},()=>[]);\nfor(let i=0;i<n;i++){\n  const parts=(lines[i+1]||'0').trim().split(/\\s+/).map(Number);\n  const k=parts[0];\n  for(let t=0;t<k;t++) g[i].push(parts[t+1]);\n}\nconst safe=new Array(n).fill(false);\nfor(let s=0;s<n;s++){\n  const color=new Array(n).fill(0);\n  let hasCycle=false;\n  const dfs=(u)=>{\n    color[u]=1;\n    for(const v of g[u]){\n      if(color[v]===1){ hasCycle=true; return; }\n      if(color[v]===0) dfs(v);\n      if(hasCycle) return;\n    }\n    color[u]=2;\n  };\n  dfs(s);\n  safe[s]=!hasCycle;\n}\nconst out=[];\nfor(let i=0;i<n;i++) if(safe[i]) out.push(i);\nconsole.log(out.join(' '));",
+    "statement_en": "## Problem\n\nYou are given a directed graph with n nodes numbered from 0 to n-1. A node is safe when every path starting from it ends at a node with no outgoing edges, so no cycle is reachable from it.\n\nList every safe node in increasing order.\n\nFor example, the graph [[1,2],[2,3],[5],[0],[5],[]] has the safe nodes 2, 4 and 5, and [[1,2,3,4],[1,2],[3,4],[0,4],[]] has only the safe node 4.",
+    "input_format_en": "The first line has n. Each of the next n lines starts with the number of neighbours, followed by their numbers, and may hold only that zero.",
+    "output_format_en": "Print the numbers of the safe nodes separated by spaces, or an empty line when there are none.",
+    "constraints_en": [
+      "1 ≤ n ≤ 100",
+      "Every edge goes from one node to a single node",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "critical-connections",

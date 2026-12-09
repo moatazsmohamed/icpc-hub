@@ -289,7 +289,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nconst cnt=new Map();\ncnt.set(0,1);\nlet sum=0, res=0;\nfor(let i=0;i<n;i++){\n  sum += a[i]===0?-1:1;\n  const c=cnt.get(sum)??0;\n  res+=c;\n  cnt.set(sum,c+1);\n}\nconsole.log(res);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nlet res=0;\nfor(let i=0;i<n;i++){\n  let zeros=0, ones=0;\n  for(let j=i;j<n;j++){ if(a[j]===0) zeros++; else ones++; if(zeros===ones) res++; }\n}\nconsole.log(res);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nlet res=0;\nfor(let i=0;i<n;i++){\n  let zeros=0, ones=0;\n  for(let j=i;j<n;j++){ if(a[j]===0) zeros++; else ones++; if(zeros===ones) res++; }\n}\nconsole.log(res);",
+    "statement_en": "## Problem\n\nYou are given an array holding only zeros and ones. Count the contiguous subarrays in which the number of zeros equals the number of ones.\n\nFor example, [0, 1, 1, 0, 0, 1] has the qualifying subarrays [0,1] at the start, [1,0], [1,1,0,0], [0,1,1,0], [1,0,0,1], [0,1] at the end and the whole array [0,1,1,0,0,1], so 7.\n\nOne trick: treat zero as -1, and the running sum repeats at every two positions that bound a qualifying subarray, so count the prefixes that share a sum.",
+    "input_format_en": "The first line has n. The second line has n values, each 0 or 1.",
+    "output_format_en": "Print the number of subarrays.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "Values are 0 or 1",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "sum-of-first-n-primes",

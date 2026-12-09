@@ -152,7 +152,16 @@
       }
     ],
     "solution": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0], q = src[1];\nconst parent = Array.from({ length: n + 1 }, (_, i) => i);\nconst rank = new Array(n + 1).fill(0);\nconst find = (x) => { while (parent[x] !== x) { parent[x] = parent[parent[x]]; x = parent[x]; } return x; };\nlet components = n;\nconst out = [];\nlet p = 2;\nfor (let i = 0; i < q; i += 1) {\n  const u = src[p++], v = src[p++];\n  const a = find(u), b = find(v);\n  if (a !== b) {\n    if (rank[a] < rank[b]) parent[a] = b;\n    else if (rank[a] > rank[b]) parent[b] = a;\n    else { parent[b] = a; rank[a] += 1; }\n    components -= 1;\n  }\n  out.push(components);\n}\nconsole.log(out.join('\\n'));",
-    "brute": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0], q = src[1];\nconst edges = [];\nlet p = 2;\nfor (let i = 0; i < q; i += 1) { edges.push([src[p], src[p + 1]]); p += 2; }\nconst out = [];\nfor (let i = 0; i < q; i += 1) {\n  const adj = Array.from({ length: n + 1 }, () => []);\n  for (let j = 0; j <= i; j += 1) {\n    const [u, v] = edges[j];\n    adj[u].push(v); adj[v].push(u);\n  }\n  const seen = new Array(n + 1).fill(false);\n  let comps = 0;\n  for (let s = 1; s <= n; s += 1) {\n    if (seen[s]) continue;\n    comps += 1;\n    const stack = [s];\n    seen[s] = true;\n    while (stack.length) {\n      const u = stack.pop();\n      for (const v of adj[u]) if (!seen[v]) { seen[v] = true; stack.push(v); }\n    }\n  }\n  out.push(comps);\n}\nconsole.log(out.join('\\n'));"
+    "brute": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0], q = src[1];\nconst edges = [];\nlet p = 2;\nfor (let i = 0; i < q; i += 1) { edges.push([src[p], src[p + 1]]); p += 2; }\nconst out = [];\nfor (let i = 0; i < q; i += 1) {\n  const adj = Array.from({ length: n + 1 }, () => []);\n  for (let j = 0; j <= i; j += 1) {\n    const [u, v] = edges[j];\n    adj[u].push(v); adj[v].push(u);\n  }\n  const seen = new Array(n + 1).fill(false);\n  let comps = 0;\n  for (let s = 1; s <= n; s += 1) {\n    if (seen[s]) continue;\n    comps += 1;\n    const stack = [s];\n    seen[s] = true;\n    while (stack.length) {\n      const u = stack.pop();\n      for (const v of adj[u]) if (!seen[v]) { seen[v] = true; stack.push(v); }\n    }\n  }\n  out.push(comps);\n}\nconsole.log(out.join('\\n'));",
+    "statement_en": "## Problem\n\nYou have n nodes and no edges, and q operations arrive, each adding an edge between two nodes.\n\nAfter every operation report the number of connected components in the graph. An edge joining two nodes already in the same component changes nothing.\n\nFor example, with 4 nodes the count is 3 after adding 1-2, then 2 after adding 3-4, then 1 after adding 2-3.",
+    "input_format_en": "The first line has n and q. Each of the next q lines has u and v.",
+    "output_format_en": "Print q lines, each with the number of components after that operation.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "1 ≤ q ≤ 200000",
+      "Time limit: 1 second",
+      "Memory limit: 256 megabytes"
+    ]
   },
   {
     "slug": "merged-intervals-total-length",
@@ -701,6 +710,16 @@
       }
     ],
     "solution": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0], lo = src[1], hi = src[2];\nconst a = src.slice(3, 3 + n);\nlet total = 0;\nfor (let i = 0; i < n; i += 1) {\n  let sum = 0;\n  for (let j = i; j < n; j += 1) {\n    sum += a[j];\n    if (sum > hi) break;\n    if (sum >= lo) total += 1;\n  }\n}\nconsole.log(total);",
-    "brute": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0], lo = src[1], hi = src[2];\nconst a = src.slice(3, 3 + n);\nlet total = 0;\nfor (let i = 0; i < n; i += 1) {\n  let sum = 0;\n  for (let j = i; j < n; j += 1) {\n    sum += a[j];\n    if (sum >= lo && sum <= hi) total += 1;\n  }\n}\nconsole.log(total);"
+    "brute": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0], lo = src[1], hi = src[2];\nconst a = src.slice(3, 3 + n);\nlet total = 0;\nfor (let i = 0; i < n; i += 1) {\n  let sum = 0;\n  for (let j = i; j < n; j += 1) {\n    sum += a[j];\n    if (sum >= lo && sum <= hi) total += 1;\n  }\n}\nconsole.log(total);",
+    "statement_en": "## Problem\n\nYou are given an array of n non-negative integers, a lower bound lo and an upper bound hi.\n\nCount the non-empty contiguous subarrays whose sum lies between lo and hi exactly, that is at least lo and at most hi.\n\nFor example, for [1, 2, 3] with lo = 3 and hi = 4 the qualifying subarrays are [3], whose sum is 3, and [1,2], whose sum is 3, while [1,2,3] sums to 6 and [2,3] to 5, so the answer is 2.",
+    "input_format_en": "The first line has n, lo and hi. The second line has n integers.",
+    "output_format_en": "Print a single integer: the number of subarrays.",
+    "constraints_en": [
+      "1 ≤ n ≤ 2000",
+      "0 ≤ a[i] ≤ 10^6",
+      "0 ≤ lo ≤ hi ≤ 10^9",
+      "Time limit: 1 second",
+      "Memory limit: 256 megabytes"
+    ]
   }
 ]

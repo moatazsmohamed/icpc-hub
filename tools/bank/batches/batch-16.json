@@ -807,7 +807,14 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nfunction gcd(x,y){ while(y){ const t=x%y; x=y; y=t; } return x; }\nconsole.log(gcd(gcd(d[0],d[1]),d[2]));",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst [a,b,c]=d;\nlet g=1;\nfor(let x=1;x<=Math.min(a,b,c);x++) if(a%x===0&&b%x===0&&c%x===0) g=x;\nconsole.log(g);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst [a,b,c]=d;\nlet g=1;\nfor(let x=1;x<=Math.min(a,b,c);x++) if(a%x===0&&b%x===0&&c%x===0) g=x;\nconsole.log(g);",
+    "statement_en": "## Problem\n\nYou are given three positive integers. Find their greatest common divisor, the largest number that divides all three with no remainder.\n\nYou can take the divisor of the first two numbers and then the divisor of that result with the third.\n\nFor example, 12, 18 and 24 have 6 as their greatest common divisor, and 7, 11 and 13 have 1.",
+    "input_format_en": "A single line with three numbers separated by spaces.",
+    "output_format_en": "Print the greatest common divisor.",
+    "constraints_en": [
+      "1 ≤ a, b, c ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "vowel-count-per-word",

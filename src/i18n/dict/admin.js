@@ -77,4 +77,8 @@ export default {
     'Your account does not have admin access. If you need it, ask the platform owner.',
   'محتاج تسجيل دخول بحساب أدمن عشان تفتح الصفحة دي.': 'Sign in with an admin account to open this page.',
   'تستات': 'Tests',
+  'المسألة اتنشرت — بس لو هتحطها في مسابقة لسه مابدأتش، اربطها بالمسابقة الأول.':
+    'The problem is published — but if you will use it in a contest that has not started yet, link it to the contest first.',
+  'المسألة دي مش مربوطة بأي مسابقة. لو هتستخدمها في مسابقة لسه مابدأتش، اربطها بالمسابقة الأول — القفل بيبدأ من لحظة الربط.':
+    'This problem is not linked to any contest. If you will use it in a contest that has not started yet, link it to the contest first — the lock starts the moment it is linked.',
 };

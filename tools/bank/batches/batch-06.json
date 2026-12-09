@@ -900,6 +900,7 @@
     "output_format": "اطبع عدد الطرق.",
     "constraints": [
       "1 ≤ n ≤ 90",
+      "الجواب ممكن يوصل 4.6 × 10^18، فاستخدم عدد صحيح 64-بت",
       "الزمن المتاح: 1 ثانية"
     ],
     "points": 100,
@@ -937,6 +938,15 @@
       },
       {
         "input": "10\n"
+      },
+      {
+        "input": "77\n"
+      },
+      {
+        "input": "78\n"
+      },
+      {
+        "input": "90\n"
       }
     ],
     "hints": [
@@ -956,13 +966,14 @@
         "text": "dp[1] = 1 و dp[2] = 2، و dp[i] = dp[i−1] + dp[i−2]."
       }
     ],
-    "solution": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nlet a=1, b=2;\nif(n===1){ console.log(1); process.exit(0); }\nfor(let i=3;i<=n;i++){ const c=a+b; a=b; b=c; }\nconsole.log(b);",
-    "brute": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nconst memo=new Map();\nfunction go(rem){\n  if(rem===0) return 1;\n  if(rem<0) return 0;\n  if(memo.has(rem)) return memo.get(rem);\n  const v=go(rem-1)+go(rem-2);\n  memo.set(rem,v);\n  return v;\n}\nconsole.log(go(n));",
+    "solution": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nlet a=1n, b=2n;\nif(n===1){ console.log('1'); process.exit(0); }\nfor(let i=3;i<=n;i++){ const c=a+b; a=b; b=c; }\nconsole.log(String(b));",
+    "brute": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nconst memo=new Map();\nfunction go(rem){\n  if(rem===0) return 1n;\n  if(rem<0) return 0n;\n  if(memo.has(rem)) return memo.get(rem);\n  const v=go(rem-1)+go(rem-2);\n  memo.set(rem,v);\n  return v;\n}\nconsole.log(String(go(n)));",
     "statement_en": "## Problem\n\nYou are given a staircase with n steps, and you start below the first step. Each move takes you up either one step or two steps.\n\nCount the different ways to reach the top exactly, where a different order of moves is a different way.\n\nFor example, a staircase of 3 steps has 3 ways: 1+1+1, 1+2 and 2+1.",
     "input_format_en": "One line with the integer n.",
     "output_format_en": "Print the number of ways.",
     "constraints_en": [
       "1 ≤ n ≤ 90",
+      "The answer can reach 4.6 × 10^18, so use a 64-bit integer",
       "Time limit: 1 second"
     ]
   }

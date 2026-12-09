@@ -337,7 +337,7 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst raw=fs.readFileSync(0,'utf8').trim().split(/\\s+/);\nconst n=Number(raw[0]);\nconst limit=BigInt(raw[1]);\nconst a=raw.slice(2,2+n).map(BigInt);\nlet left=0, best=0;\nlet sum=0n;\nfor(let right=0;right<n;right++){\n  sum+=a[right];\n  while(sum>limit){ sum-=a[left]; left++; }\n  if(right-left+1>best) best=right-left+1;\n}\nconsole.log(best);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet k=0;\nconst n=d[k++];\nconst limit=d[k++];\nconst a=d.slice(k,k+n);\nlet best=0;\nfor(let i=0;i<n;i++){ let s=0; for(let j=i;j<n;j++){ s+=a[j]; if(s<=limit){ if(j-i+1>best) best=j-i+1; } else break; } }\nconsole.log(best);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/);\nconst n=Number(d[0]);\nconst limit=BigInt(d[1]);\nconst a=[];\nfor(let i=0;i<n;i++) a.push(BigInt(d[2+i]));\nlet best=0;\nfor(let i=0;i<n;i++){ let s=0n; for(let j=i;j<n;j++){ s+=a[j]; if(s<=limit){ if(j-i+1>best) best=j-i+1; } else break; } }\nconsole.log(best);"
   },
   {
     "slug": "dijkstra-shortest-path",

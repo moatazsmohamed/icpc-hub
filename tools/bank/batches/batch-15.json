@@ -659,6 +659,9 @@
       },
       {
         "input": "999 1000\n"
+      },
+      {
+        "input": "999999937 1000000000\n"
       }
     ],
     "hints": [
@@ -678,8 +681,8 @@
         "text": "اقسم الأول على القاسم المشترك الأكبر الأول، وبعدها اضرب في التاني عشان تتجنب الطفح."
       }
     ],
-    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst a=d[0], b=d[1];\nfunction gcd(x,y){ while(y){ const t=x%y; x=y; y=t; } return x; }\nconsole.log(a/gcd(a,b)*b);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst a=d[0], b=d[1];\nlet l=Math.max(a,b);\nwhile(true){\n  if(l%a===0 && l%b===0) break;\n  l++;\n}\nconsole.log(l);"
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/);\nconst a=BigInt(d[0]), b=BigInt(d[1]);\nfunction gcd(x,y){ while(y){ const t=x%y; x=y; y=t; } return x; }\nconsole.log(String(a/gcd(a,b)*b));",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/);\nconst a=BigInt(d[0]), b=BigInt(d[1]);\nfunction factor(x){ const f=new Map(); let p=2n; while(p*p<=x){ while(x%p===0n){ f.set(p,(f.get(p)||0n)+1n); x/=p; } p++; } if(x>1n) f.set(x,1n); return f; }\nconst fa=factor(a), fb=factor(b);\nconst all=new Set([...fa.keys(),...fb.keys()]);\nlet l=1n;\nfor(const q of all){ const e=fa.get(q)||0n, g=fb.get(q)||0n; l*= q**((e>g)?e:g); }\nconsole.log(String(l));"
   },
   {
     "slug": "longest-common-suffix",

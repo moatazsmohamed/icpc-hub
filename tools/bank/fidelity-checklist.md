@@ -22,3 +22,14 @@
 
 بعد ما الستاك يتدمج، مراجعة واحدة لكل المسائل المترجمة: العربي والإنجليزي جنب
 بعض سطر بسطر، وأي فرق يتسجل بالـ slug.
+
+## حدود الأعداد (Number مقابل BigInt)
+
+- أي مسألة قيودها بتسمح بقيمة أو بجواب أكبر من 2^53 − 1 لازم يكون لها قرار في
+  `tools/bank/bigint-boundary.json`: `bigint-answer` أو `bigint-input` أو
+  `string` أو `safe`، وسبب مكتوب.
+- `bigint-answer`: الحل والـ brute لازم يستخدموا BigInt (لترال زي `1n` أو `BigInt(`).
+- `bigint-input`: ممنوع `.map(Number)` أو `Number(fs.readFileSync(...))` على المدخل.
+- كل مسألة مش `safe` لازم يكون لها حالة حدّية في `cases` بقيمة متوقعة محسوبة بالإيد.
+- `tools/bank/pipeline.mjs` بيرفض الدفعة، و`server/test/bank-bigint.test.mjs`
+  بيفشل، لو أي شرط من دول اتحل.

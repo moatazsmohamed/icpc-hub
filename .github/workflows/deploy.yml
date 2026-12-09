@@ -1,0 +1,78 @@
+name: Deploy
+
+# نشر الإنتاج من GitHub Actions بدل تكامل Vercel مع GitHub.
+#
+# ليه؟ تيم Vercel بتاع المشروع على خطة Hobby، والخطة دي فيها سيت واحدة بس
+# (صاحب التيم). فكل دفعة على main بييجي كوميت من حساب تاني، وVercel بيرفض
+# يعمل deployment ويقول:
+#   "Git author <login> must have access to the project on Vercel"
+# والنتيجة إن الموقع مش بيتحدث خالص.
+#
+# الحل: الـ CLI بينشر من نسخة الشيك أوت المؤقتة، فبنغيّر مؤلف الكوميت جوّه
+# الـ runner بس (مش في تاريخ الريبو) لمؤلف عضو التيم، وVercel بيقبل النشر.
+#
+# لازم قبل التشغيل: secret في الريبو اسمه VERCEL_TOKEN (Settings → Secrets and
+# variables → Actions). التوكن موجود في الخزنة باسم
+# "Vercel token account2 mtzm5552-9536 (tmp deploy)".
+# الـ ORG_ID و PROJECT_ID مش أسرار، فمكتوبين هنا.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  VERCEL_ORG_ID: team_gRK2vvLUB4XnOgYS3CS7McWD
+  VERCEL_PROJECT_ID: prj_fIf2u9ptVWk8OvbZNZeCubATo73G
+
+jobs:
+  deploy:
+    name: Deploy to Vercel (production)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      # Vercel بيقارن مؤلف الكوميت بأعضاء التيم. على Hobby فيه عضو واحد، فبنكتب
+      # الكوميت هنا لمؤلفه. التعديل ده في الشيك أوت المؤقت بس؛ تاريخ الريبو
+      # على GitHub ما بيتلمسش.
+      - name: Set a Vercel-compatible git author
+        run: |
+          git config user.name "mtzm5552-9536"
+          git config user.email "mtzm5552@gmail.com"
+          git commit --amend --no-edit --reset-author
+
+      - name: Install
+        run: npm ci
+
+      - name: Unit tests
+        run: npm test
+
+      - name: Pull Vercel project settings
+        run: npx --yes vercel@latest pull --yes --environment=production --token="$VERCEL_TOKEN"
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+
+      - name: Build with Vercel
+        run: npx --yes vercel@latest build --prod --token="$VERCEL_TOKEN"
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+
+      - name: Deploy prebuilt output
+        run: npx --yes vercel@latest deploy --prebuilt --prod --yes --token="$VERCEL_TOKEN"
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}

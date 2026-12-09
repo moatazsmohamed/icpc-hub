@@ -437,6 +437,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').split('\\n');\nconst n=Number(lines[0].trim());\nconst cnt=new Map();\nfor(let i=1;i<=n;i++){\n  const w=(lines[i]??'').replace(/\\r$/,'').trim();\n  if(!w) continue;\n  cnt.set(w,(cnt.get(w)??0)+1);\n}\nlet best=null, bestC=-1;\nfor(const [w,c] of cnt){\n  if(c>bestC || (c===bestC && w<best)){ best=w; bestC=c; }\n}\nconsole.log(best);",
-    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').split('\\n');\nconst n=Number(lines[0].trim());\nconst words=[];\nfor(let i=1;i<=n;i++){ const w=(lines[i]??'').replace(/\\r$/,'').trim(); if(w) words.push(w); }\nwords.sort();\nlet best=null,bestC=-1,i=0;\nwhile(i<words.length){\n  let j=i; while(j<words.length && words[j]===words[i]) j++;\n  const c=j-i;\n  if(c>bestC){ bestC=c; best=words[i]; }\n  i=j;\n}\nconsole.log(best);"
+    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').split('\\n');\nconst n=Number(lines[0].trim());\nconst words=[];\nfor(let i=1;i<=n;i++){ const w=(lines[i]??'').replace(/\\r$/,'').trim(); if(w) words.push(w); }\nwords.sort();\nlet best=null,bestC=-1,i=0;\nwhile(i<words.length){\n  let j=i; while(j<words.length && words[j]===words[i]) j++;\n  const c=j-i;\n  if(c>bestC){ bestC=c; best=words[i]; }\n  i=j;\n}\nconsole.log(best);",
+    "statement_en": "## Problem\n\nYou are given n words, one per line, all of lowercase English letters. Find the word that repeats most often.\n\nIf several words tie on the count, print the smallest one in alphabetical order.\n\nFor example, for apple, banana, apple, cherry, banana, apple the word apple appears 3 times and banana twice, so the answer is apple. For b, a, b, a both words appear twice and the answer is a, because it comes first alphabetically.",
+    "input_format_en": "The first line has n. Each of the next n lines has one word.",
+    "output_format_en": "Print the most frequent word, the alphabetically smallest one when counts tie.",
+    "constraints_en": [
+      "1 ≤ n ≤ 100000",
+      "1 ≤ length of a word ≤ 50",
+      "Characters are a-z only",
+      "Time limit: 1 second"
+    ]
   }
 ]

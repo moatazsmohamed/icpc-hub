@@ -144,7 +144,16 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], s=d[1];\nconst a=d.slice(2,2+n);\nlet i=0, j=n-1, c=0;\nwhile(i<j){\n  const sum=a[i]+a[j];\n  if(sum<s) i++;\n  else if(sum>s) j--;\n  else {\n    if(a[i]===a[j]){ const cnt=j-i+1; c+=cnt*(cnt-1)/2; break; }\n    let li=1, lj=1;\n    while(i+1<j && a[i]===a[i+1]){ i++; li++; }\n    while(j-1>i && a[j]===a[j-1]){ j--; lj++; }\n    c+=li*lj; i++; j--;\n  }\n}\nconsole.log(c);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], s=d[1];\nconst a=d.slice(2,2+n);\nlet c=0;\nfor(let i=0;i<n;i++) for(let j=i+1;j<n;j++) if(a[i]+a[j]===s) c++;\nconsole.log(c);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], s=d[1];\nconst a=d.slice(2,2+n);\nlet c=0;\nfor(let i=0;i<n;i++) for(let j=i+1;j<n;j++) if(a[i]+a[j]===s) c++;\nconsole.log(c);",
+    "statement_en": "## Problem\n\nYou are given an array of n integers sorted in increasing order and a value s. Count the pairs (i, j) with i < j and a[i] + a[j] = s exactly.\n\nBecause the array is sorted you can use that order instead of trying every pair: start from the two ends and close in.\n\nFor example, for [1, 2, 3, 4, 5] with s = 5 the pairs are (1,4) and (2,3), so the answer is 2.",
+    "input_format_en": "The first line has n and s. The second line has n integers sorted in increasing order.",
+    "output_format_en": "Print the number of pairs.",
+    "constraints_en": [
+      "2 ≤ n ≤ 200000",
+      "-10^9 ≤ ai and s ≤ 10^9",
+      "The array is sorted in increasing order",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "min-ship-capacity-days",

@@ -210,7 +210,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst n=d[p++];\nconst g=[];\nfor(let i=0;i<n;i++){ g.push(d.slice(p,p+n)); p+=n; }\nconst seen=new Array(n).fill(false);\nlet count=0;\nfor(let i=0;i<n;i++){\n  if(seen[i]) continue;\n  count++;\n  const st=[i];\n  seen[i]=true;\n  while(st.length){\n    const u=st.pop();\n    for(let v=0;v<n;v++) if(g[u][v]===1 && !seen[v]){ seen[v]=true; st.push(v); }\n  }\n}\nconsole.log(count);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst n=d[p++];\nconst g=[];\nfor(let i=0;i<n;i++){ g.push(d.slice(p,p+n)); p+=n; }\nconst reach=g.map(row=>row.slice());\nfor(let k=0;k<n;k++) for(let i=0;i<n;i++) for(let j=0;j<n;j++){\n  if(reach[i][k]===1 && reach[k][j]===1) reach[i][j]=1;\n}\nconst groups=new Set();\nfor(let i=0;i<n;i++){\n  let key='';\n  for(let j=0;j<n;j++) key+=reach[i][j];\n  groups.add(key);\n}\nconsole.log(groups.size);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst n=d[p++];\nconst g=[];\nfor(let i=0;i<n;i++){ g.push(d.slice(p,p+n)); p+=n; }\nconst reach=g.map(row=>row.slice());\nfor(let k=0;k<n;k++) for(let i=0;i<n;i++) for(let j=0;j<n;j++){\n  if(reach[i][k]===1 && reach[k][j]===1) reach[i][j]=1;\n}\nconst groups=new Set();\nfor(let i=0;i<n;i++){\n  let key='';\n  for(let j=0;j<n;j++) key+=reach[i][j];\n  groups.add(key);\n}\nconsole.log(groups.size);",
+    "statement_en": "## Problem\n\nYou have n cities and an n×n matrix saying whether city i is connected to city j, with 1 for connected and 0 for not. Connection carries over: if i is connected to j and j to k, then i and k belong to the same group. A province is a group of cities all connected to one another.\n\nCount the provinces.\n\nFor example, [[1,1,0],[1,1,0],[0,0,1]] gives 2, one province holding cities 1 and 2 and another holding city 3, and [[1,0,0],[0,1,0],[0,0,1]] gives 3.",
+    "input_format_en": "The first line has n. Each of the next n lines has n numbers, 0 or 1.",
+    "output_format_en": "Print the number of provinces.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200",
+      "The matrix is symmetric and its diagonal is all 1",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "find-k-pairs-smallest-sums",

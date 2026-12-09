@@ -147,7 +147,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').replace(/\\r/g,'').trim();\nconst last=new Map();\nlet l=0, best=0;\nfor(let r=0;r<s.length;r++){\n  const ch=s[r];\n  const p=last.get(ch);\n  if(p!==undefined && p>=l) l=p+1;\n  last.set(ch,r);\n  if(r-l+1>best) best=r-l+1;\n}\nconsole.log(best);",
-    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').replace(/\\r/g,'').trim();\nlet best=0;\nfor(let i=0;i<s.length;i++){\n  const seen=new Set();\n  for(let j=i;j<s.length;j++){\n    if(seen.has(s[j])) break;\n    seen.add(s[j]);\n    if(j-i+1>best) best=j-i+1;\n  }\n}\nconsole.log(best);"
+    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').replace(/\\r/g,'').trim();\nlet best=0;\nfor(let i=0;i<s.length;i++){\n  const seen=new Set();\n  for(let j=i;j<s.length;j++){\n    if(seen.has(s[j])) break;\n    seen.add(s[j]);\n    if(j-i+1>best) best=j-i+1;\n  }\n}\nconsole.log(best);",
+    "statement_en": "## Problem\n\nYou are given a string of lowercase English letters. Find the length of the longest contiguous substring in which no character repeats.\n\nFor example, \"abcabcbb\" has \"abc\", so the answer is 3; \"bbbbb\" has \"b\", so 1; and \"pwwkew\" has \"wke\", so 3.",
+    "input_format_en": "A single line with the string.",
+    "output_format_en": "Print the length of the longest substring without repeated characters.",
+    "constraints_en": [
+      "1 ≤ length of the string ≤ 200000",
+      "Characters are a-z only",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "trapping-rain-water",

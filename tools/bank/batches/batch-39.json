@@ -206,7 +206,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconst st=[];\nfor(const ch of s){\n  if(st.length && st[st.length-1]===ch) st.pop();\n  else st.push(ch);\n}\nconsole.log(st.length);",
-    "brute": "const fs=require('fs');\nlet s=fs.readFileSync(0,'utf8').trim();\nlet changed=true;\nwhile(changed){\n  changed=false;\n  let out='';\n  for(let i=0;i<s.length;i++){\n    if(i+1<s.length && s[i]===s[i+1]){ i++; changed=true; }\n    else out+=s[i];\n  }\n  s=out;\n}\nconsole.log(s.length);"
+    "brute": "const fs=require('fs');\nlet s=fs.readFileSync(0,'utf8').trim();\nlet changed=true;\nwhile(changed){\n  changed=false;\n  let out='';\n  for(let i=0;i<s.length;i++){\n    if(i+1<s.length && s[i]===s[i+1]){ i++; changed=true; }\n    else out+=s[i];\n  }\n  s=out;\n}\nconsole.log(s.length);",
+    "statement_en": "## Problem\n\nYou are given a string of lowercase English letters. Whenever two equal characters stand next to each other, remove both, and keep doing that until no two neighbours are equal. Report the length of what remains.\n\nFor example, \"abbaca\" loses \"bb\" to give \"aaca\", then loses \"aa\" to give \"ca\", so the length is 2. \"aab\" becomes \"b\" with length 1, and \"abba\" becomes empty with length 0.\n\nA removal can make new neighbours equal, so you have to resume from the right place instead of starting over.",
+    "input_format_en": "A single line with the string.",
+    "output_format_en": "Print the length of the final string.",
+    "constraints_en": [
+      "1 ≤ length of the string ≤ 200000",
+      "Lowercase English letters",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "count-subarrays-with-equal-zeros-ones",

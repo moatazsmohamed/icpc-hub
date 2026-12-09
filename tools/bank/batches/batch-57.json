@@ -68,7 +68,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nlet diff=0;\nfor(let i=0;i<s.length;i++){\n  const v=s.charCodeAt(i)-48;\n  diff += (i%2===0)? v : -v;\n}\nconsole.log(diff%11===0?'YES':'NO');",
-    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconst v=BigInt(s);\nconsole.log(v%11n===0n?'YES':'NO');"
+    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconst v=BigInt(s);\nconsole.log(v%11n===0n?'YES':'NO');",
+    "statement_en": "## Problem\n\nYou are given a large integer written as a string, which may be very long. Decide whether it is divisible by 11, printing YES if it is and NO if it is not.\n\nThe rule: a number is divisible by 11 when the difference between the sum of its digits in odd positions and the sum of its digits in even positions is a multiple of 11, zero included.\n\nFor example, 121 gives 1 - 2 + 1 = 0, so YES; 1234 gives 1 - 2 + 3 - 4 = -2, so NO; 0 gives YES; and 1001 gives 1 - 0 + 0 - 1 = 0, so YES.\n\nYou may not convert a long string to an ordinary number, so walk the digits one by one.",
+    "input_format_en": "A single line with the number as a string, with no minus sign.",
+    "output_format_en": "Print YES or NO.",
+    "constraints_en": [
+      "1 ≤ number of digits ≤ 100000",
+      "The number is non-negative",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "linear-congruence-solutions",

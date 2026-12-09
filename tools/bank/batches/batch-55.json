@@ -67,7 +67,14 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nconst neg=n<0;\nlet x=Math.abs(n);\nlet r=0;\nwhile(x>0){ r=r*10+(x%10); x=Math.floor(x/10); }\nconsole.log(neg?-r:r);",
-    "brute": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nconst neg=n<0;\nconst digits=String(Math.abs(n)).split('').reverse().join('');\nconst v=Number(digits);\nconsole.log(neg?-v:v);"
+    "brute": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nconst neg=n<0;\nconst digits=String(Math.abs(n)).split('').reverse().join('');\nconst v=Number(digits);\nconsole.log(neg?-v:v);",
+    "statement_en": "## Problem\n\nYou are given an integer n, which may be negative. Reverse the order of its digits and drop any zeros that end up at the front.\n\nFor example, 123 becomes 321, -450 becomes -54 because the digits 054 lose their leading zero and keep the minus sign, 100 becomes 1, and 0 stays 0.\n\nThe sign stays as it was, and zero itself stays zero.",
+    "input_format_en": "A single line with the number n.",
+    "output_format_en": "Print the number with its digits reversed.",
+    "constraints_en": [
+      "-10^9 ≤ n ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "flood-fill-region",

@@ -66,7 +66,16 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet k=0;\nconst n=d[k++], m=d[k++];\nconst g=[];\nfor(let i=0;i<n;i++){ g.push(d.slice(k,k+m)); k+=m; }\nlet count=0;\nfor(let i=0;i<n;i++){\n  let lo=0, hi=m;\n  while(lo<hi){ const mid=(lo+hi)>>1; if(g[i][mid]>=0) lo=mid+1; else hi=mid; }\n  count += m-lo;\n}\nconsole.log(count);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet k=0;\nconst n=d[k++], m=d[k++];\nlet count=0;\nfor(let i=0;i<n*m;i++) if(d[k+i]<0) count++;\nconsole.log(count);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet k=0;\nconst n=d[k++], m=d[k++];\nlet count=0;\nfor(let i=0;i<n*m;i++) if(d[k+i]<0) count++;\nconsole.log(count);",
+    "statement_en": "## Problem\n\nYou are given a grid with n rows and m columns where every row is sorted in decreasing order and every column is sorted in decreasing order as well. Count the negative numbers in the grid.\n\nFor example, the 2×3 grid\n4 3 -1\n1 -1 -2\nholds 3 negative numbers.\n\nWalking every cell works but costs n×m. Use the order: find the first negative in a row quickly, and because the rows are ordered you can carry that knowledge from one row to the next.",
+    "input_format_en": "The first line has n and m. Each of the next n lines has m integers sorted in decreasing order.",
+    "output_format_en": "Print the number of negative numbers.",
+    "constraints_en": [
+      "1 ≤ n, m ≤ 500",
+      "-10^9 ≤ values ≤ 10^9",
+      "Every row and every column is sorted in decreasing order",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "sort-colors-dutch-flag",
@@ -134,7 +143,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nlet low=0, mid=0, high=n-1;\nwhile(mid<=high){\n  if(a[mid]===0){ [a[low],a[mid]]=[a[mid],a[low]]; low++; mid++; }\n  else if(a[mid]===2){ [a[mid],a[high]]=[a[high],a[mid]]; high--; }\n  else mid++;\n}\nconsole.log(a.join(' '));",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nconst c=[0,0,0];\nfor(const x of a) c[x]++;\nconst out=[];\nfor(let v=0;v<3;v++) for(let i=0;i<c[v];i++) out.push(v);\nconsole.log(out.join(' '));"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nconst c=[0,0,0];\nfor(const x of a) c[x]++;\nconst out=[];\nfor(let v=0;v<3;v++) for(let i=0;i<c[v];i++) out.push(v);\nconsole.log(out.join(' '));",
+    "statement_en": "## Problem\n\nYou are given an array of n numbers, each of them 0, 1 or 2, standing for three colours. Sort the array in increasing order: all the zeros first, then the ones, then the twos.\n\nFor example, [2, 0, 2, 1, 1, 0] becomes [0, 0, 1, 1, 2, 2].\n\nAn ordinary sort works, but here you want a single pass with almost no extra memory. Think of three pointers: one for the last zero, one for the first two, and one walking the array.",
+    "input_format_en": "The first line has n. The second line has n numbers, each 0, 1 or 2.",
+    "output_format_en": "Print the sorted array with spaces between the numbers.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "Every value is 0, 1 or 2",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "string-compression-length",
@@ -287,7 +304,16 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], T=d[1];\nconst pos=new Map();\nfor(let i=0;i<n;i++){\n  const x=d[2+i];\n  if(!pos.has(x)) pos.set(x,[]);\n  pos.get(x).push(i);\n}\nlet out='-1';\nfor(let i=0;i<n && out==='-1';i++){\n  const need=T-d[2+i];\n  const arr=pos.get(need);\n  if(!arr) continue;\n  let lo=0, hi=arr.length;\n  while(lo<hi){ const mid=(lo+hi)>>1; if(arr[mid]<=i) lo=mid+1; else hi=mid; }\n  if(lo<arr.length) out=(i+1)+' '+(arr[lo]+1);\n}\nconsole.log(out);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], T=d[1];\nlet out='-1';\nfor(let i=0;i<n && out==='-1';i++) for(let j=i+1;j<n;j++) if(d[2+i]+d[2+j]===T){ out=(i+1)+' '+(j+1); break; }\nconsole.log(out);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], T=d[1];\nlet out='-1';\nfor(let i=0;i<n && out==='-1';i++) for(let j=i+1;j<n;j++) if(d[2+i]+d[2+j]===T){ out=(i+1)+' '+(j+1); break; }\nconsole.log(out);",
+    "statement_en": "## Problem\n\nYou are given an array of n integers and a target T. Find the first pair of positions (i, j) with i < j and a[i] + a[j] = T. If several pairs qualify, take the one with the smallest i, and among those the smallest j.\n\nIf no pair exists, print -1.\n\nFor example, [2, 7, 11, 15] with T = 9 gives the pair (1, 2), since 2 + 7 = 9, and [3, 2, 4] with T = 6 gives (2, 3), since 2 + 4 = 6.\n\nPositions count from 1.",
+    "input_format_en": "The first line has n and T. The second line has n integers.",
+    "output_format_en": "Print the two positions separated by a space, or -1 when no pair exists.",
+    "constraints_en": [
+      "2 ≤ n ≤ 200000",
+      "-10^9 ≤ values and T ≤ 10^9",
+      "Positions count from 1",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "missing-number-in-range",

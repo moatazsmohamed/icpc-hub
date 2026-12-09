@@ -144,7 +144,16 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst words=fs.readFileSync(0,'utf8').replace(/\\r/g,'').trim().split(' ');\nlet best=words[0], bestLen=best.length;\nfor(const w of words) if(w.length>bestLen){ best=w; bestLen=w.length; }\nconsole.log(best);",
-    "brute": "const fs=require('fs');\nconst words=fs.readFileSync(0,'utf8').replace(/\\r/g,'').trim().split(' ');\nlet bestLen=0;\nfor(const w of words) bestLen=Math.max(bestLen,w.length);\nfor(const w of words) if(w.length===bestLen){ console.log(w); break; }"
+    "brute": "const fs=require('fs');\nconst words=fs.readFileSync(0,'utf8').replace(/\\r/g,'').trim().split(' ');\nlet bestLen=0;\nfor(const w of words) bestLen=Math.max(bestLen,w.length);\nfor(const w of words) if(w.length===bestLen){ console.log(w); break; }",
+    "statement_en": "## Problem\n\nYou are given a sentence of lowercase English words separated by single spaces. Find the longest word in it.\n\nIf several words share the longest length, print the first of them in the sentence.\n\nFor example, in \"the quick brown fox\" the longest word is \"quick\" with 5 letters, and in \"aa bb cc\" every word has length 2 and the answer is \"aa\", the first one.",
+    "input_format_en": "A single line with the sentence.",
+    "output_format_en": "Print the longest word.",
+    "constraints_en": [
+      "1 ≤ length of the sentence ≤ 100000",
+      "Only the letters a-z and spaces appear",
+      "Words are separated by a single space",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "sum-of-even-fibonacci",

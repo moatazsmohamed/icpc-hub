@@ -147,7 +147,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nlet bal=0, best=0;\nfor(let i=0;i<s.length;i++){\n  bal += s[i]==='(' ? 1 : -1;\n  if(bal<0) break;\n  if(bal===0) best=i+1;\n}\nconsole.log(best);",
-    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nlet best=0;\nfor(let len=2;len<=s.length;len+=2){\n  let bal=0, ok=true;\n  for(let i=0;i<len;i++){ bal += s[i]==='('?1:-1; if(bal<0){ ok=false; break; } }\n  if(ok && bal===0) best=len;\n}\nconsole.log(best);"
+    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nlet best=0;\nfor(let len=2;len<=s.length;len+=2){\n  let bal=0, ok=true;\n  for(let i=0;i<len;i++){ bal += s[i]==='('?1:-1; if(bal<0){ ok=false; break; } }\n  if(ok && bal===0) best=len;\n}\nconsole.log(best);",
+    "statement_en": "## Problem\n\nYou are given a string made only of the parentheses ( and ). A prefix is the first k characters of the string.\n\nA prefix is balanced when it holds as many opening as closing parentheses and, at every point inside it, the closing parentheses never outnumber the opening ones.\n\nFor example, in \"(()))(\" the prefix \"(()))\" is not balanced because it holds more closings, while the first four characters are balanced: two openings, two closings, and the closings never got ahead.\n\nFind the length of the longest balanced prefix, or 0 when none exists.",
+    "input_format_en": "A single line with the string, between 1 and 10^6 characters long, holding only parentheses.",
+    "output_format_en": "Print a single integer: the length of the longest balanced prefix, or 0 when none exists.",
+    "constraints_en": [
+      "1 ≤ length of the string ≤ 10^6",
+      "Only the characters ( and ) appear",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "min-coins-to-amount",

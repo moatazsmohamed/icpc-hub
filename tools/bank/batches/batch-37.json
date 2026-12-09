@@ -290,7 +290,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconst vowels='aeiou';\nlet total=0;\nfor(let mask=0;mask<32;mask++){\n  let count=0;\n  for(let i=0;i<s.length;i++){\n    const ch=s[i];\n    const vi=vowels.indexOf(ch);\n    if(vi!==-1 && (mask>>vi)&1) continue;\n    let j=i;\n    while(j<s.length){\n      const vj=vowels.indexOf(s[j]);\n      if(vj!==-1 && (mask>>vj)&1) break;\n      j++;\n    }\n    const len=j-i;\n    count += len*(len+1)/2;\n    i=j;\n  }\n  let bits=0;\n  for(let b=0;b<5;b++) if((mask>>b)&1) bits++;\n  total += (bits%2===0?1:-1)*count;\n}\nconsole.log(total);",
-    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nlet c=0;\nfor(let i=0;i<s.length;i++){\n  const seen=new Set();\n  for(let j=i;j<s.length;j++){\n    if('aeiou'.includes(s[j])) seen.add(s[j]);\n    if(seen.size===5) c++;\n  }\n}\nconsole.log(c);"
+    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nlet c=0;\nfor(let i=0;i<s.length;i++){\n  const seen=new Set();\n  for(let j=i;j<s.length;j++){\n    if('aeiou'.includes(s[j])) seen.add(s[j]);\n    if(seen.size===5) c++;\n  }\n}\nconsole.log(c);",
+    "statement_en": "## Problem\n\nYou are given a string of lowercase English letters. Count the contiguous substrings that hold all five vowels (a, e, i, o, u) at least once each.\n\nFor example, \"aeiou\" has exactly one such substring, the whole string, so the answer is 1; \"aaeeiioouu\" also gives 1, since no shorter substring holds all five; and \"abc\" gives 0.\n\nCounting the substrings one by one is too slow. Think of counting all substrings and subtracting those that miss at least one vowel.",
+    "input_format_en": "A single line with the string.",
+    "output_format_en": "Print the number of substrings.",
+    "constraints_en": [
+      "1 ≤ length of the string ≤ 200000",
+      "Lowercase English letters",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "gas-station-circuit",

@@ -732,7 +732,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconst words=s.split(/\\s+/).filter(Boolean);\nlet best=words[0];\nfor(const w of words) if(w.length>best.length) best=w;\nconsole.log(best);",
-    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconst words=s.split(/\\s+/).filter(Boolean);\nwords.sort((a,b)=> b.length-a.length);\nconsole.log(words[0]);"
+    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconst words=s.split(/\\s+/).filter(Boolean);\nwords.sort((a,b)=> b.length-a.length);\nconsole.log(words[0]);",
+    "statement_en": "## Problem\n\nYou are given a sentence of words separated by spaces, possibly with extra spaces at the start or the end.\n\nFind the longest word in the sentence. If several words share the longest length, print the one that comes first.\n\nFor example, in \"the quick brown fox\" the longest word is \"quick\", with 5 letters.",
+    "input_format_en": "A single line with the sentence.",
+    "output_format_en": "Print the longest word.",
+    "constraints_en": [
+      "1 ≤ length of the sentence ≤ 100000",
+      "The sentence holds only letters and spaces",
+      "The sentence holds at least one word"
+    ]
   },
   {
     "slug": "factorize-number",

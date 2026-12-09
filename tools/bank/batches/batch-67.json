@@ -214,7 +214,16 @@
       }
     ],
     "solution": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0];\nconst segs = [];\nlet p = 1;\nfor (let i = 0; i < n; i += 1) { segs.push([src[p], src[p + 1]]); p += 2; }\nsegs.sort((a, b) => a[0] - b[0] || a[1] - b[1]);\nlet total = 0;\nlet start = segs[0][0], end = segs[0][1];\nfor (let i = 1; i < n; i += 1) {\n  const [l, r] = segs[i];\n  if (l <= end + 1) { if (r > end) end = r; }\n  else { total += end - start + 1; start = l; end = r; }\n}\ntotal += end - start + 1;\nconsole.log(total);",
-    "brute": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0];\nconst covered = new Array(2001).fill(false);\nlet p = 1;\nfor (let i = 0; i < n; i += 1) {\n  const l = src[p++], r = src[p++];\n  for (let x = l; x <= r; x += 1) covered[x] = true;\n}\nlet total = 0;\nfor (let x = 0; x <= 2000; x += 1) if (covered[x]) total += 1;\nconsole.log(total);"
+    "brute": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0];\nconst covered = new Array(2001).fill(false);\nlet p = 1;\nfor (let i = 0; i < n; i += 1) {\n  const l = src[p++], r = src[p++];\n  for (let x = l; x <= r; x += 1) covered[x] = true;\n}\nlet total = 0;\nfor (let x = 0; x <= 2000; x += 1) if (covered[x]) total += 1;\nconsole.log(total);",
+    "statement_en": "## Problem\n\nYou are given n segments on the number line, each running from l to r. Segments that overlap or touch merge into one.\n\nReport the total length after merging, which is the number of integer points covered.\n\nFor example, the segments [1, 4], [3, 6] and [10, 12] merge into [1, 6] and [10, 12], so the total length is 6 + 3 = 9.",
+    "input_format_en": "The first line has n. Each of the next n lines has l and r.",
+    "output_format_en": "Print a single integer: the total length.",
+    "constraints_en": [
+      "1 ≤ n ≤ 1000",
+      "0 ≤ l ≤ r ≤ 1000",
+      "Time limit: 1 second",
+      "Memory limit: 256 megabytes"
+    ]
   },
   {
     "slug": "assign-mice-to-holes",

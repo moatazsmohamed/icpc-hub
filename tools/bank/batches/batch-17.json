@@ -490,7 +490,16 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], m=d[1];\nconst deg=new Array(n+1).fill(0);\nlet p=2;\nfor(let i=0;i<m;i++){ const u=d[p++], v=d[p++]; deg[v]++; }\nconst out=[];\nfor(let i=1;i<=n;i++) out.push(deg[i]);\nconsole.log(out.join(' '));",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], m=d[1];\nconst edges=[];\nlet p=2;\nfor(let i=0;i<m;i++) edges.push([d[p++],d[p++]]);\nconst out=[];\nfor(let i=1;i<=n;i++){\n  let c=0;\n  for(const [u,v] of edges) if(v===i) c++;\n  out.push(c);\n}\nconsole.log(out.join(' '));"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], m=d[1];\nconst edges=[];\nlet p=2;\nfor(let i=0;i<m;i++) edges.push([d[p++],d[p++]]);\nconst out=[];\nfor(let i=1;i<=n;i++){\n  let c=0;\n  for(const [u,v] of edges) if(v===i) c++;\n  out.push(c);\n}\nconsole.log(out.join(' '));",
+    "statement_en": "## Problem\n\nYou are given a directed graph with n nodes numbered from 1 to n and m edges.\n\nThe in-degree of a node is the number of edges that enter it. Print the in-degree of every node from 1 to n, separated by spaces.\n\nFor example, with an edge from 1 to 2 and an edge from 1 to 3 the in-degrees are 0, 1 and 1.",
+    "input_format_en": "The first line has n and m. Each of the next m lines has u and v, an edge from u to v.",
+    "output_format_en": "Print the in-degree of every node separated by spaces.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "0 ≤ m ≤ 200000",
+      "1 ≤ u, v ≤ n",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "parity-set-bits",
@@ -557,7 +566,14 @@
       }
     ],
     "solution": "const fs=require('fs');\nlet x=Number(fs.readFileSync(0,'utf8').trim());\nlet c=0;\nwhile(x>0){ x&=x-1; c++; }\nconsole.log(c%2===1?'ODD':'EVEN');",
-    "brute": "const fs=require('fs');\nconst x=Number(fs.readFileSync(0,'utf8').trim());\nconst bits=x.toString(2).split('1').length-1;\nconsole.log(bits%2===1?'ODD':'EVEN');"
+    "brute": "const fs=require('fs');\nconst x=Number(fs.readFileSync(0,'utf8').trim());\nconst bits=x.toString(2).split('1').length-1;\nconsole.log(bits%2===1?'ODD':'EVEN');",
+    "statement_en": "## Problem\n\nYou are given a non-negative integer n. Count the bits set to 1 in its binary representation.\n\nPrint ODD when that count is odd and EVEN when it is even. Zero has no set bits, so it is even.\n\nFor example, 7 is 111 with three set bits, so ODD; 4 is 100 with a single set bit, also ODD; and 3 has two set bits, so EVEN.",
+    "input_format_en": "A single line with n.",
+    "output_format_en": "Print ODD or EVEN.",
+    "constraints_en": [
+      "0 ≤ n < 2^31",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "sqrt-floor",
@@ -624,7 +640,14 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nlet lo=0, hi=Math.floor(Math.sqrt(n))+2;\nwhile(lo<hi){\n  const mid=Math.floor((lo+hi+1)/2);\n  if(mid*mid<=n) lo=mid; else hi=mid-1;\n}\nconsole.log(lo);",
-    "brute": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nlet r=0;\nwhile((r+1)*(r+1)<=n) r++;\nconsole.log(r);"
+    "brute": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nlet r=0;\nwhile((r+1)*(r+1)<=n) r++;\nconsole.log(r);",
+    "statement_en": "## Problem\n\nYou are given a non-negative integer n. Find the largest integer r whose square is at most n.\n\nThat is the square root rounded down. When n is a perfect square the answer is its exact root.\n\nFor example, for n = 10 the answer is 3, since 3×3 = 9 and 4×4 = 16 is larger than 10, and for 16 the answer is 4.",
+    "input_format_en": "A single line with n.",
+    "output_format_en": "Print the integer square root.",
+    "constraints_en": [
+      "0 ≤ n ≤ 10^12",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "sign-of-number",

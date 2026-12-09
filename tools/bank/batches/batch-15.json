@@ -427,7 +427,14 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nlet a=1, b=2;\nif(n===1){ console.log(1); process.exit(0); }\nfor(let i=3;i<=n;i++){ const c=a+b; a=b; b=c; }\nconsole.log(b);",
-    "brute": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nconst memo=new Map();\nfunction go(w){\n  if(w===0) return 1;\n  if(w<0) return 0;\n  if(memo.has(w)) return memo.get(w);\n  const v=go(w-1)+go(w-2);\n  memo.set(w,v);\n  return v;\n}\nconsole.log(go(n));"
+    "brute": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nconst memo=new Map();\nfunction go(w){\n  if(w===0) return 1;\n  if(w<0) return 0;\n  if(memo.has(w)) return memo.get(w);\n  const v=go(w-1)+go(w-2);\n  memo.set(w,v);\n  return v;\n}\nconsole.log(go(n));",
+    "statement_en": "## Problem\n\nYou have a board 2 wide and n long. You also have dominoes, each covering two cells, which may be placed lengthwise or across.\n\nCount the different ways to cover the whole board with no overlaps and nothing sticking out.\n\nFor example, a 2×1 board has one tiling and a 2×3 board has three.",
+    "input_format_en": "A single line with n.",
+    "output_format_en": "Print the number of tilings.",
+    "constraints_en": [
+      "1 ≤ n ≤ 60",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "is-tree",
@@ -863,6 +870,14 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], m=d.slice(1,1+n);\nif(n===1){ console.log(m[0]); process.exit(0); }\nfunction rob(lo,hi){\n  let a=0, b=0;\n  for(let i=lo;i<=hi;i++){ const t=Math.max(b, a+m[i]); a=b; b=t; }\n  return b;\n}\nconsole.log(Math.max(rob(0,n-2), rob(1,n-1)));",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], m=d.slice(1,1+n);\nif(n===1){ console.log(m[0]); process.exit(0); }\nlet best=0;\nfor(let mask=0; mask<(1<<n); mask++){\n  let ok=true, sum=0;\n  for(let i=0;i<n;i++){\n    if(!(mask&(1<<i))) continue;\n    const prev=(i-1+n)%n, next=(i+1)%n;\n    if(mask&(1<<prev)){ ok=false; break; }\n    if(mask&(1<<next)){ ok=false; break; }\n    sum+=m[i];\n  }\n  if(ok && sum>best) best=sum;\n}\nconsole.log(best);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], m=d.slice(1,1+n);\nif(n===1){ console.log(m[0]); process.exit(0); }\nlet best=0;\nfor(let mask=0; mask<(1<<n); mask++){\n  let ok=true, sum=0;\n  for(let i=0;i<n;i++){\n    if(!(mask&(1<<i))) continue;\n    const prev=(i-1+n)%n, next=(i+1)%n;\n    if(mask&(1<<prev)){ ok=false; break; }\n    if(mask&(1<<next)){ ok=false; break; }\n    sum+=m[i];\n  }\n  if(ok && sum>best) best=sum;\n}\nconsole.log(best);",
+    "statement_en": "## Problem\n\nYou have houses arranged in a circle, each holding some money. You may not enter two neighbouring houses on the same night, and the first and last houses count as neighbours because of the circle.\n\nFind the largest amount you can take.\n\nFor example, for [2, 3, 2] the first and last houses are neighbours so they cannot both be taken, and the best choice is 3.",
+    "input_format_en": "The first line has n. The second line has n amounts.",
+    "output_format_en": "Print the largest amount.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "0 ≤ money ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   }
 ]

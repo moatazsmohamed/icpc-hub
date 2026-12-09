@@ -736,7 +736,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nlet s=0;\nfor(const x of a) s+=x;\nconsole.log(Math.floor(s/n));",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nconst s=a.reduce((x,y)=>x+y,0);\nlet q=Math.trunc(s/n);\nif(q*n>s) q--;\nconsole.log(q);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nconst s=a.reduce((x,y)=>x+y,0);\nlet q=Math.trunc(s/n);\nif(q*n>s) q--;\nconsole.log(q);",
+    "statement_en": "## Problem\n\nYou are given an array of integers. Report the average of its elements rounded down to a whole number.\n\nThat is, add the elements, divide by their count, and take the integer part of the result. When the sum is negative the rounding goes towards the lower value.\n\nFor example, [1, 2, 3, 4] sums to 10 over 4 elements, so the average is 2.5 and rounded down it is 2.",
+    "input_format_en": "The first line has n. The second line has n integers.",
+    "output_format_en": "Print the average rounded down.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ ai ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "sum-distinct-prime-factors",
@@ -803,7 +811,14 @@
       }
     ],
     "solution": "const fs=require('fs');\nlet n=Number(fs.readFileSync(0,'utf8').trim());\nlet sum=0;\nfor(let p=2; p*p<=n; p++){\n  if(n%p===0){ sum+=p; while(n%p===0) n/=p; }\n}\nif(n>1) sum+=n;\nconsole.log(sum);",
-    "brute": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nconst spf=new Array(n+1).fill(0);\nfor(let i=2;i<=n;i++) if(spf[i]===0) for(let j=i;j<=n;j+=i) if(spf[j]===0) spf[j]=i;\nconst seen=new Set();\nlet x=n;\nwhile(x>1){ seen.add(spf[x]); x/=spf[x]; }\nlet sum=0;\nfor(const p of seen) sum+=p;\nconsole.log(sum);"
+    "brute": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nconst spf=new Array(n+1).fill(0);\nfor(let i=2;i<=n;i++) if(spf[i]===0) for(let j=i;j<=n;j+=i) if(spf[j]===0) spf[j]=i;\nconst seen=new Set();\nlet x=n;\nwhile(x>1){ seen.add(spf[x]); x/=spf[x]; }\nlet sum=0;\nfor(const p of seen) sum+=p;\nconsole.log(sum);",
+    "statement_en": "## Problem\n\nYou are given an integer n. Find the sum of its distinct prime factors, counting every prime factor once no matter how high its power is.\n\nFor example, 12 = 2 × 2 × 3 has the distinct factors 2 and 3, so the sum is 5. The prime 97 gives 97, and 1 gives 0.",
+    "input_format_en": "A single line with n.",
+    "output_format_en": "Print the sum of the distinct prime factors.",
+    "constraints_en": [
+      "1 ≤ n ≤ 10^6",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "queue-simulate",

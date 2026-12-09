@@ -153,7 +153,16 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nlet swaps=0;\nconst sort=(arr)=>{\n  if(arr.length<2) return arr;\n  const mid=arr.length>>1;\n  const L=sort(arr.slice(0,mid)), R=sort(arr.slice(mid));\n  const out=[]; let i=0,j=0;\n  while(i<L.length && j<R.length){\n    if(L[i]<=R[j]) out.push(L[i++]);\n    else { swaps += L.length-i; out.push(R[j++]); }\n  }\n  while(i<L.length) out.push(L[i++]);\n  while(j<R.length) out.push(R[j++]);\n  return out;\n};\nsort(a);\nconsole.log(swaps);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nlet swaps=0;\nfor(let i=0;i<n;i++) for(let j=0;j+1<n-i;j++) if(a[j]>a[j+1]){ const t=a[j]; a[j]=a[j+1]; a[j+1]=t; swaps++; }\nconsole.log(swaps);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nlet swaps=0;\nfor(let i=0;i<n;i++) for(let j=0;j+1<n-i;j++) if(a[j]>a[j+1]){ const t=a[j]; a[j]=a[j+1]; a[j+1]=t; swaps++; }\nconsole.log(swaps);",
+    "statement_en": "## Problem\n\nBubble sort walks the array comparing every element with the one after it and swaps them when they are out of order. Count how many swaps it performs to sort the array in increasing order.\n\nFor example, [3, 1, 2] swaps (3,1) and then (3,2), so 2 swaps, while [1, 2, 3] needs none.",
+    "input_format_en": "The first line has n. The second line has n integers.",
+    "output_format_en": "Print the number of swaps.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ values ≤ 10^9",
+      "The answer may be large",
+      "Time limit: 2 seconds"
+    ]
   },
   {
     "slug": "move-zeroes-end",

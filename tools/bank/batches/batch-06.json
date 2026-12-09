@@ -17,11 +17,15 @@
     "samples": [
       {
         "input": "38\n",
-        "output": "2\n"
+        "output": "2\n",
+        "explanation_ar": "مجموع أرقام 38 هو 11، ومجموع أرقام 11 هو 2.",
+        "explanation_en": "The digits of 38 add up to 11, and the digits of 11 add up to 2."
       },
       {
         "input": "0\n",
-        "output": "0\n"
+        "output": "0\n",
+        "explanation_ar": "الصفر جذره الرقمي صفر من غير أي جمع.",
+        "explanation_en": "Zero has digital root zero without any addition."
       }
     ],
     "tests": [
@@ -64,13 +68,20 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nconsole.log(n===0?0:1+(n-1)%9);",
-    "brute": "const fs=require('fs');\nlet n=Number(fs.readFileSync(0,'utf8').trim());\nwhile(n>=10){\n  let s=0; let x=n;\n  while(x>0){ s+=x%10; x=Math.floor(x/10); }\n  n=s;\n}\nconsole.log(n);"
+    "brute": "const fs=require('fs');\nlet n=Number(fs.readFileSync(0,'utf8').trim());\nwhile(n>=10){\n  let s=0; let x=n;\n  while(x>0){ s+=x%10; x=Math.floor(x/10); }\n  n=s;\n}\nconsole.log(n);",
+    "statement_en": "## Problem\n\nThe digital root of a number is what you get by adding its digits, then adding the digits of the result if it is still more than one digit, and repeating until a single digit remains.\n\nFind the digital root of n. The digital root of zero is zero.\n\nFor example, the digits of 38 add to 11, and the digits of 11 add to 2, so the digital root is 2.",
+    "input_format_en": "One line with the integer n.",
+    "output_format_en": "Print the digital root.",
+    "constraints_en": [
+      "0 ≤ n ≤ 10^12",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "perfect-square-check",
     "code": "B",
     "title": "هل العدد مربع كامل",
-    "title_en": "Perfect Square Check",
+    "title_en": "Is the Number a Perfect Square",
     "topic": "Math",
     "difficulty": "Easy",
     "statement_ar": "## المسألة\n\nالمربع الكامل هو عدد صحيح بيطلع من ضرب عدد صحيح في نفسه، زي 1 و 4 و 9 و 16.\n\nعندك عدد n، والمطلوب تعرف لو مربع كامل ولا لأ. الصفر مربع كامل لأن 0 × 0 = 0.\n\nمثال: 16 = 4 × 4 فالجواب YES، لكن 14 مفيش عدد صحيح مربعه 14 فالجواب NO.",
@@ -84,11 +95,15 @@
     "samples": [
       {
         "input": "16\n",
-        "output": "YES\n"
+        "output": "YES\n",
+        "explanation_ar": "16 = 4 × 4، فهو مربع كامل.",
+        "explanation_en": "16 = 4 × 4, so it is a perfect square."
       },
       {
         "input": "14\n",
-        "output": "NO\n"
+        "output": "NO\n",
+        "explanation_ar": "14 بيقع بين 9 (3×3) و 16 (4×4)، فمفيش عدد صحيح مربعه 14.",
+        "explanation_en": "14 sits between 9 (3×3) and 16 (4×4), so no integer squared gives 14."
       }
     ],
     "tests": [
@@ -131,7 +146,14 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nlet r=Math.floor(Math.sqrt(n));\nwhile((r+1)*(r+1)<=n) r++;\nwhile(r*r>n) r--;\nconsole.log(r*r===n?'YES':'NO');",
-    "brute": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nlet lo=0, hi=10000000, ans=-1;\nwhile(lo<=hi){\n  const mid=Math.floor((lo+hi)/2);\n  const sq=mid*mid;\n  if(sq===n){ ans=mid; break; }\n  if(sq<n) lo=mid+1; else hi=mid-1;\n}\nconsole.log(ans>=0?'YES':'NO');"
+    "brute": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nlet lo=0, hi=10000000, ans=-1;\nwhile(lo<=hi){\n  const mid=Math.floor((lo+hi)/2);\n  const sq=mid*mid;\n  if(sq===n){ ans=mid; break; }\n  if(sq<n) lo=mid+1; else hi=mid-1;\n}\nconsole.log(ans>=0?'YES':'NO');",
+    "statement_en": "## Problem\n\nA perfect square is an integer that comes from multiplying an integer by itself, like 1, 4, 9 and 16.\n\nYou are given a number n. Decide whether it is a perfect square. Zero is a perfect square, because 0 × 0 = 0.\n\nFor example, 16 = 4 × 4 so the answer is YES, while no integer squared gives 14, so the answer is NO.",
+    "input_format_en": "One line with the integer n.",
+    "output_format_en": "Print YES if it is a perfect square, otherwise NO.",
+    "constraints_en": [
+      "0 ≤ n ≤ 10^12",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "first-last-occurrence",
@@ -153,11 +175,15 @@
     "samples": [
       {
         "input": "6 2\n1 2 2 2 3 4\n",
-        "output": "1 3\n"
+        "output": "1 3\n",
+        "explanation_ar": "الموضع 1 هو أول 2 والموضع 3 هو آخر 2، والعد من صفر.",
+        "explanation_en": "Position 1 is the first 2 and position 3 is the last 2, counting from zero."
       },
       {
         "input": "4 5\n1 2 3 4\n",
-        "output": "-1 -1\n"
+        "output": "-1 -1\n",
+        "explanation_ar": "5 مش موجود في المصفوفة خالص، فالجواب -1 -1.",
+        "explanation_en": "5 is not in the array at all, so the answer is -1 -1."
       }
     ],
     "tests": [
@@ -200,13 +226,22 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], x=d[1], a=d.slice(2,2+n);\nfunction lb(t){\n  let lo=0, hi=n;\n  while(lo<hi){ const mid=(lo+hi)>>1; if(a[mid]<t) lo=mid+1; else hi=mid; }\n  return lo;\n}\nconst first=lb(x), last=lb(x+1)-1;\nif(first>=n || a[first]!==x) console.log('-1 -1');\nelse console.log(first+' '+last);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], x=d[1], a=d.slice(2,2+n);\nlet first=-1, last=-1;\nfor(let i=0;i<n;i++){\n  if(a[i]===x){ if(first===-1) first=i; last=i; }\n}\nconsole.log(first===-1?'-1 -1':first+' '+last);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], x=d[1], a=d.slice(2,2+n);\nlet first=-1, last=-1;\nfor(let i=0;i<n;i++){\n  if(a[i]===x){ if(first===-1) first=i; last=i; }\n}\nconsole.log(first===-1?'-1 -1':first+' '+last);",
+    "statement_en": "## Problem\n\nYou are given an array sorted in ascending order and a value x. Find the first and the last position holding x, with positions counted from zero.\n\nIf the value does not appear at all, print -1 -1.\n\nFor example, for the array [1, 2, 2, 2, 3, 4] and x = 2 the first occurrence is position 1 and the last is position 3.",
+    "input_format_en": "The first line contains n and x, and the second line contains n integers in ascending order.",
+    "output_format_en": "Print the first and last position separated by a space, or -1 -1.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ ai, x ≤ 10^9",
+      "The array is sorted in ascending order",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "max-difference-later",
     "code": "D",
     "title": "أكبر ربح بشراء وبيع",
-    "title_en": "Best Time to Buy and Sell",
+    "title_en": "Best Profit From One Buy and One Sell",
     "topic": "Greedy",
     "difficulty": "Medium",
     "statement_ar": "## المسألة\n\nعندك أسعار سهم على أيام متتالية. مسموح تشتري وحدة واحدة في يوم وتبيعها في يوم بعده، ومش مسموح تبيع قبل ما تشتري.\n\nالمطلوب أكبر ربح ممكن، ولو مفيش ربح موجب اطبع 0.\n\nمثال: الأسعار [7, 1, 5, 3, 6, 4] أفضل شراء في اليوم الثاني بسعر 1 وبيع في اليوم الخامس بسعر 6 فالفايدة 5.",
@@ -221,11 +256,15 @@
     "samples": [
       {
         "input": "6\n7 1 5 3 6 4\n",
-        "output": "5\n"
+        "output": "5\n",
+        "explanation_ar": "الشراء بأقل سعر 1 والبيع بعده بسعر 6 بيدي أكبر فرق، وهو 5.",
+        "explanation_en": "Buying at the lowest price 1 and selling later at 6 gives the largest difference, 5."
       },
       {
         "input": "5\n7 6 4 3 1\n",
-        "output": "0\n"
+        "output": "0\n",
+        "explanation_ar": "الأسعار بتنزل على طول، فأي بيع بعد الشراء بيخسر، فالجواب 0.",
+        "explanation_en": "Prices only fall, so any sale after a purchase loses money, and the answer is 0."
       }
     ],
     "tests": [
@@ -268,7 +307,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], p=d.slice(1,1+n);\nlet best=0, low=p[0];\nfor(let i=1;i<n;i++){\n  if(p[i]-low>best) best=p[i]-low;\n  if(p[i]<low) low=p[i];\n}\nconsole.log(best);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], p=d.slice(1,1+n);\nlet best=0;\nfor(let i=0;i<n;i++) for(let j=i+1;j<n;j++) if(p[j]-p[i]>best) best=p[j]-p[i];\nconsole.log(best);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], p=d.slice(1,1+n);\nlet best=0;\nfor(let i=0;i<n;i++) for(let j=i+1;j<n;j++) if(p[j]-p[i]>best) best=p[j]-p[i];\nconsole.log(best);",
+    "statement_en": "## Problem\n\nYou are given the price of a stock over consecutive days. You may buy one unit on some day and sell it on a later day, and you may not sell before you buy.\n\nFind the largest profit possible. If no positive profit exists, print 0.\n\nFor example, for the prices [7, 1, 5, 3, 6, 4] the best is to buy on day 2 at 1 and sell on day 5 at 6, for a profit of 5.",
+    "input_format_en": "The first line contains n, and the second line contains n prices.",
+    "output_format_en": "Print the largest profit.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "0 ≤ price ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "longest-increasing-contiguous",
@@ -289,11 +336,15 @@
     "samples": [
       {
         "input": "6\n1 2 3 2 3 4\n",
-        "output": "3\n"
+        "output": "3\n",
+        "explanation_ar": "المقطع الأول 1 2 3 والثاني 2 3 4، والاتنين طولهم 3.",
+        "explanation_en": "The first run is 1 2 3 and the second is 2 3 4, and both have length 3."
       },
       {
         "input": "3\n5 4 3\n",
-        "output": "1\n"
+        "output": "1\n",
+        "explanation_ar": "كل عنصر أصغر من اللي قبله، فمفيش مقطع متزايد غير عنصر واحد.",
+        "explanation_en": "Every element is smaller than the one before it, so the longest run is a single element."
       }
     ],
     "tests": [
@@ -336,13 +387,21 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nlet cur=1, best=1;\nfor(let i=1;i<n;i++){\n  if(a[i]>a[i-1]) cur++; else cur=1;\n  if(cur>best) best=cur;\n}\nconsole.log(best);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nlet best=0;\nfor(let i=0;i<n;i++){\n  let len=1;\n  for(let j=i+1;j<n;j++){\n    if(a[j]>a[j-1]) len++; else break;\n  }\n  if(len>best) best=len;\n}\nconsole.log(best);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nlet best=0;\nfor(let i=0;i<n;i++){\n  let len=1;\n  for(let j=i+1;j<n;j++){\n    if(a[j]>a[j-1]) len++; else break;\n  }\n  if(len>best) best=len;\n}\nconsole.log(best);",
+    "statement_en": "## Problem\n\nYou are given an array of integers. Find the length of the longest contiguous run in which every element is larger than the one before it.\n\nA single element is a run of length 1, so the answer is at least 1 whenever the array has at least one element.\n\nFor example, in [1, 2, 3, 2, 3, 4] the longest increasing contiguous run is [1, 2, 3] with length 3, and [2, 3, 4] also has length 3.",
+    "input_format_en": "The first line contains n, and the second line contains n integers.",
+    "output_format_en": "Print the length of the longest increasing run.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ ai ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "two-sum-count-pairs",
     "code": "F",
     "title": "عدد الأزواج بمجموع معين",
-    "title_en": "Count Pairs With Sum",
+    "title_en": "Count Pairs With a Given Sum",
     "topic": "Binary Search",
     "difficulty": "Medium",
     "statement_ar": "## المسألة\n\nعندك مصفوفة مرتبة تصاعديًا وقيمة target. المطلوب عدد الأزواج (i, j) بحيث i < j و a[i] + a[j] = target بالظبط.\n\nكل زوج بيتحسب مرة واحدة، والأزواج اللي فيها نفس القيم في مواضع مختلفة بتتحسب كل واحدة لوحدها.\n\nمثال: [1, 2, 3, 4, 5, 6] و target = 5، الأزواج هي (1,4) و (2,3) فالجواب 2.",
@@ -358,11 +417,15 @@
     "samples": [
       {
         "input": "6 5\n1 2 3 4 5 6\n",
-        "output": "2\n"
+        "output": "2\n",
+        "explanation_ar": "الزوجين 1+4 و 2+3 بيدّوا 5، ومفيش غيرهم.",
+        "explanation_en": "The pairs 1+4 and 2+3 both give 5, and there are no others."
       },
       {
         "input": "4 10\n5 5 5 5\n",
-        "output": "6\n"
+        "output": "6\n",
+        "explanation_ar": "الأربعة كلهم 5، وأي زوج منهم مجموعه 10، فعدد الأزواج 4 اختار 2 = 6.",
+        "explanation_en": "All four values are 5, and any two of them add to 10, so there are 4 choose 2 = 6 pairs."
       }
     ],
     "tests": [
@@ -405,7 +468,16 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], target=d[1], a=d.slice(2,2+n);\nconst cnt=new Map();\nlet pairs=0;\nfor(const x of a){\n  const need=target-x;\n  pairs+=cnt.get(need)||0;\n  cnt.set(x,(cnt.get(x)||0)+1);\n}\nconsole.log(pairs);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], target=d[1], a=d.slice(2,2+n);\nlet pairs=0;\nfor(let i=0;i<n;i++) for(let j=i+1;j<n;j++) if(a[i]+a[j]===target) pairs++;\nconsole.log(pairs);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], target=d[1], a=d.slice(2,2+n);\nlet pairs=0;\nfor(let i=0;i<n;i++) for(let j=i+1;j<n;j++) if(a[i]+a[j]===target) pairs++;\nconsole.log(pairs);",
+    "statement_en": "## Problem\n\nYou are given an array sorted in ascending order and a target value. Count the pairs (i, j) with i < j and a[i] + a[j] = target exactly.\n\nEach pair counts once, and pairs that use equal values at different positions count separately.\n\nFor example, for [1, 2, 3, 4, 5, 6] and target = 5 the pairs are (1,4) and (2,3), so the answer is 2.",
+    "input_format_en": "The first line contains n and target, and the second line contains n integers in ascending order.",
+    "output_format_en": "Print the number of pairs.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ ai, target ≤ 10^9",
+      "The array is sorted in ascending order",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "stack-min-operations",
@@ -426,11 +498,15 @@
     "samples": [
       {
         "input": "5\npush 5\npush 3\nmin\npop\nmin\n",
-        "output": "3\n5\n"
+        "output": "3\n5\n",
+        "explanation_ar": "بعد ما دخل 5 و 3، أصغر عنصر 3، وبعد ما 3 خرج رجع 5 أصغر عنصر.",
+        "explanation_en": "After 5 and 3 are pushed the smallest is 3, and once 3 is popped the smallest is 5 again."
       },
       {
         "input": "3\npush 1\nmin\nmin\n",
-        "output": "1\n1\n"
+        "output": "1\n1\n",
+        "explanation_ar": "المكدس فيه عنصر واحد بس قيمته 1، فأصغر عنصر 1 في السؤالين.",
+        "explanation_en": "The stack holds a single element, 1, so the smallest is 1 for both queries."
       }
     ],
     "tests": [
@@ -473,7 +549,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst q=Number(lines[0].trim());\nconst st=[], mn=[];\nconst out=[];\nfor(let i=1;i<=q;i++){\n  const parts=lines[i].trim().split(/\\s+/);\n  if(parts[0]==='push'){\n    const x=Number(parts[1]);\n    st.push(x);\n    mn.push(mn.length?Math.min(mn[mn.length-1],x):x);\n  } else if(parts[0]==='pop'){\n    st.pop(); mn.pop();\n  } else {\n    out.push(mn[mn.length-1]);\n  }\n}\nconsole.log(out.join('\\n'));",
-    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst q=Number(lines[0].trim());\nconst st=[];\nconst out=[];\nfor(let i=1;i<=q;i++){\n  const parts=lines[i].trim().split(/\\s+/);\n  if(parts[0]==='push') st.push(Number(parts[1]));\n  else if(parts[0]==='pop') st.pop();\n  else {\n    let m=st[0];\n    for(const v of st) if(v<m) m=v;\n    out.push(m);\n  }\n}\nconsole.log(out.join('\\n'));"
+    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst q=Number(lines[0].trim());\nconst st=[];\nconst out=[];\nfor(let i=1;i<=q;i++){\n  const parts=lines[i].trim().split(/\\s+/);\n  if(parts[0]==='push') st.push(Number(parts[1]));\n  else if(parts[0]==='pop') st.pop();\n  else {\n    let m=st[0];\n    for(const v of st) if(v<m) m=v;\n    out.push(m);\n  }\n}\nconsole.log(out.join('\\n'));",
+    "statement_en": "## Problem\n\nYou have an empty stack and a list of commands. The command push x puts the number x on top of the stack, pop removes the top element, and min asks for the smallest element currently in the stack.\n\nIt is guaranteed that pop is never called on an empty stack, and min is never called on an empty stack.\n\nFor example, push 5 then push 3 then min returns 3, and after pop min returns 5.",
+    "input_format_en": "The first line contains q, the number of commands, followed by q lines each with one command.",
+    "output_format_en": "Print the smallest element on its own line for every min command.",
+    "constraints_en": [
+      "1 ≤ q ≤ 200000",
+      "-10^9 ≤ x ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "swap-adjacent-bits",
@@ -493,11 +577,15 @@
     "samples": [
       {
         "input": "23\n",
-        "output": "43\n"
+        "output": "43\n",
+        "explanation_ar": "23 = 10111، وبعد تبديل كل بتين متجاورين الناتج 101011 اللي هو 43.",
+        "explanation_en": "23 is 10111, and after swapping each pair of adjacent bits the result is 101011, which is 43."
       },
       {
         "input": "0\n",
-        "output": "0\n"
+        "output": "0\n",
+        "explanation_ar": "الصفر كله أصفار، فمفيش أي بت بيتحرك.",
+        "explanation_en": "Zero is all zeros, so no bit moves."
       }
     ],
     "tests": [
@@ -543,13 +631,20 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nconst even=n & 0x55555555, odd=n & 0xAAAAAAAA;\nconsole.log(((even<<1) | (odd>>>1))>>>0);",
-    "brute": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nlet s=n.toString(2);\nif(s.length%2===1) s='0'+s;\nlet out='';\nfor(let i=0;i<s.length;i+=2) out+=s[i+1]+s[i];\nconsole.log(parseInt(out,2));"
+    "brute": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nlet s=n.toString(2);\nif(s.length%2===1) s='0'+s;\nlet out='';\nfor(let i=0;i<s.length;i+=2) out+=s[i+1]+s[i];\nconsole.log(parseInt(out,2));",
+    "statement_en": "## Problem\n\nYou are given a non-negative integer n. Swap every pair of adjacent bits in its binary representation: bit 0 with bit 1, bit 2 with bit 3, and so on up to the last bit.\n\nIf the number of bits is odd, the last bit pairs with a zero on its left, which means it moves one place to the left.\n\nFor example, 23 is 10111 in binary. The pair (1,1) stays as it is, the pair (1,0) becomes (0,1), and the last single 1 takes a zero on its left and becomes 10, so the result is 101011, which is 43.",
+    "input_format_en": "One line with the integer n.",
+    "output_format_en": "Print the number after the swap.",
+    "constraints_en": [
+      "0 ≤ n < 2^30",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "word-break-possible",
     "code": "I",
     "title": "تقطيع النص لكلمات",
-    "title_en": "Word Break",
+    "title_en": "Can the Text Be Split Into Words",
     "topic": "DP",
     "difficulty": "Hard",
     "statement_ar": "## المسألة\n\nعندك نص s وقائمة كلمات. المطلوب تعرف لو ممكن تقطع النص كله لقطع، كل قطعة فيهم لازم تكون موجودة في القائمة، والقطع بتحافظ على ترتيب الحروف ومفيش حرف بيتشال أو بيتكرر.\n\nالكلمة ممكن تتستخدم أكتر من مرة، ومفيش كلمة فاضية في القائمة.\n\nمثال: \"leetcode\" والقائمة [leet, code] الجواب YES، لكن \"catsandog\" والقائمة [cats, dog, sand] الجواب NO.",
@@ -566,11 +661,15 @@
     "samples": [
       {
         "input": "leetcode\n2\nleet\ncode\n",
-        "output": "YES\n"
+        "output": "YES\n",
+        "explanation_ar": "النص بيتقسم لـ leet و code، والاتنين في القائمة.",
+        "explanation_en": "The text splits into leet and code, and both are in the list."
       },
       {
         "input": "catsandog\n3\ncats\ndog\nsand\n",
-        "output": "NO\n"
+        "output": "NO\n",
+        "explanation_ar": "cats و sand بيدّوا catsand، وبعديهم og مش في القائمة فمفيش تقسيم كامل.",
+        "explanation_en": "cats and sand give catsand, and og is not in the list, so no full split exists."
       }
     ],
     "tests": [
@@ -613,13 +712,23 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst s=lines[0].trim();\nconst n=Number(lines[1].trim());\nconst words=lines.slice(2,2+n).map(w=>w.trim());\nconst dp=new Array(s.length+1).fill(false);\ndp[0]=true;\nfor(let i=0;i<=s.length;i++){\n  if(!dp[i]) continue;\n  for(const w of words){\n    if(s.startsWith(w, i)) dp[i+w.length]=true;\n  }\n}\nconsole.log(dp[s.length]?'YES':'NO');",
-    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst s=lines[0].trim();\nconst n=Number(lines[1].trim());\nconst words=lines.slice(2,2+n).map(w=>w.trim());\nconst memo=new Map();\nfunction go(pos){\n  if(pos===s.length) return true;\n  if(memo.has(pos)) return memo.get(pos);\n  let ok=false;\n  for(const w of words){\n    if(s.startsWith(w,pos) && go(pos+w.length)){ ok=true; break; }\n  }\n  memo.set(pos,ok);\n  return ok;\n}\nconsole.log(go(0)?'YES':'NO');"
+    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst s=lines[0].trim();\nconst n=Number(lines[1].trim());\nconst words=lines.slice(2,2+n).map(w=>w.trim());\nconst memo=new Map();\nfunction go(pos){\n  if(pos===s.length) return true;\n  if(memo.has(pos)) return memo.get(pos);\n  let ok=false;\n  for(const w of words){\n    if(s.startsWith(w,pos) && go(pos+w.length)){ ok=true; break; }\n  }\n  memo.set(pos,ok);\n  return ok;\n}\nconsole.log(go(0)?'YES':'NO');",
+    "statement_en": "## Problem\n\nYou are given a text s and a list of words. Decide whether the whole text can be split into pieces, where every piece must appear in the list, and the pieces keep the order of the characters with nothing dropped or repeated.\n\nA word may be used more than once, and the list has no empty words.\n\nFor example, \"leetcode\" with the list [leet, code] gives YES, while \"catsandog\" with [cats, dog, sand] gives NO.",
+    "input_format_en": "The first line contains the text, the second line contains n, the number of words, followed by n lines each with one word.",
+    "output_format_en": "Print YES if it is possible, otherwise NO.",
+    "constraints_en": [
+      "1 ≤ length of the text ≤ 1000",
+      "1 ≤ n ≤ 500",
+      "Every word is at most 100 characters long",
+      "Lowercase English letters only",
+      "Time limit: 2 seconds"
+    ]
   },
   {
     "slug": "matrix-spiral-order",
     "code": "J",
     "title": "ترتيب المصفوفة الحلزوني",
-    "title_en": "Spiral Matrix Order",
+    "title_en": "Spiral Order of a Matrix",
     "topic": "Data Structures",
     "difficulty": "Medium",
     "statement_ar": "## المسألة\n\nعندك مصفوفة بعدد صفوف r وأعمدة c. المطلوب تطبع كل عناصرها بترتيب حلزوني: تبدأ من أول صف وتتحرك لليمين لآخر عمود، بعدها لتحت، بعدها لليسار، بعدها لفوق، وتفضل تلف للداخل لحد ما تخلص كل العناصر.\n\nمثال: مصفوفة 2×3 قيمها 1 2 3 في الصف الأول و 4 5 6 في التاني، الترتيب الحلزوني هو 1 2 3 6 5 4.",
@@ -635,11 +744,15 @@
     "samples": [
       {
         "input": "2 3\n1 2 3\n4 5 6\n",
-        "output": "1 2 3 6 5 4\n"
+        "output": "1 2 3 6 5 4\n",
+        "explanation_ar": "بتبدأ بالصف الأول لليمين 1 2 3، تنزل على 6، ترجع شمال على 5 و 4.",
+        "explanation_en": "It starts along the first row to the right as 1 2 3, goes down to 6, then back left through 5 and 4."
       },
       {
         "input": "3 1\n1\n2\n3\n",
-        "output": "1 2 3\n"
+        "output": "1 2 3\n",
+        "explanation_ar": "عمود واحد بس، فالترتيب الحلزوني هو نفسه من فوق لتحت.",
+        "explanation_en": "There is a single column, so the spiral order is just top to bottom."
       }
     ],
     "tests": [
@@ -682,7 +795,16 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst rc=lines[0].trim().split(/\\s+/).map(Number);\nconst r=rc[0], c=rc[1];\nconst g=lines.slice(1,1+r).map(l=>l.trim().split(/\\s+/).map(Number));\nlet top=0, bottom=r-1, left=0, right=c-1;\nconst out=[];\nwhile(top<=bottom && left<=right){\n  for(let j=left;j<=right;j++) out.push(g[top][j]);\n  top++;\n  for(let i=top;i<=bottom;i++) out.push(g[i][right]);\n  right--;\n  if(top<=bottom){\n    for(let j=right;j>=left;j--) out.push(g[bottom][j]);\n    bottom--;\n  }\n  if(left<=right){\n    for(let i=bottom;i>=top;i--) out.push(g[i][left]);\n    left++;\n  }\n}\nconsole.log(out.join(' '));",
-    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst rc=lines[0].trim().split(/\\s+/).map(Number);\nconst r=rc[0], c=rc[1];\nlet g=lines.slice(1,1+r).map(l=>l.trim().split(/\\s+/).map(Number));\nconst out=[];\nwhile(g.length && g[0].length){\n  out.push(...g[0]);\n  g=g.slice(1);\n  g=g[0]?g[0].map((_,j)=>g.map(row=>row[j])).reverse():[];\n}\nconsole.log(out.join(' '));"
+    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst rc=lines[0].trim().split(/\\s+/).map(Number);\nconst r=rc[0], c=rc[1];\nlet g=lines.slice(1,1+r).map(l=>l.trim().split(/\\s+/).map(Number));\nconst out=[];\nwhile(g.length && g[0].length){\n  out.push(...g[0]);\n  g=g.slice(1);\n  g=g[0]?g[0].map((_,j)=>g.map(row=>row[j])).reverse():[];\n}\nconsole.log(out.join(' '));",
+    "statement_en": "## Problem\n\nYou are given a matrix with r rows and c columns. Print all its elements in spiral order: start at the first row and move right to the last column, then down, then left, then up, and keep turning inward until every element is printed.\n\nFor example, a 2×3 matrix with 1 2 3 in the first row and 4 5 6 in the second has the spiral order 1 2 3 6 5 4.",
+    "input_format_en": "The first line contains r and c, followed by r lines each with c integers.",
+    "output_format_en": "Print the elements in spiral order separated by spaces.",
+    "constraints_en": [
+      "1 ≤ r, c ≤ 1000",
+      "r × c ≤ 10^6",
+      "-10^9 ≤ value ≤ 10^9",
+      "Time limit: 2 seconds"
+    ]
   },
   {
     "slug": "word-frequency-top",
@@ -704,11 +826,15 @@
     "samples": [
       {
         "input": "5\nthe cat the dog the\n",
-        "output": "the\n"
+        "output": "the\n",
+        "explanation_ar": "the اتكررت 3 مرات، وأي كلمة تانية مرة واحدة بس.",
+        "explanation_en": "the appears 3 times, and every other word appears once."
       },
       {
         "input": "3\nb a b\n",
-        "output": "b\n"
+        "output": "b\n",
+        "explanation_ar": "b اتكررت مرتين و a مرة واحدة، فالأكثر تكرارًا b.",
+        "explanation_en": "b appears twice and a once, so the most frequent is b."
       }
     ],
     "tests": [
@@ -751,13 +877,22 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/);\nconst n=Number(d[0]);\nconst words=d.slice(1,1+n);\nconst cnt=new Map();\nfor(const w of words) cnt.set(w,(cnt.get(w)||0)+1);\nlet best=null, bestC=-1;\nfor(const [w,c] of cnt){\n  if(c>bestC || (c===bestC && w<best)){ best=w; bestC=c; }\n}\nconsole.log(best);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/);\nconst n=Number(d[0]);\nconst words=d.slice(1,1+n);\nconst uniq=[...new Set(words)];\nuniq.sort((a,b)=>{\n  const ca=words.filter(w=>w===a).length;\n  const cb=words.filter(w=>w===b).length;\n  if(ca!==cb) return cb-ca;\n  return a<b?-1:1;\n});\nconsole.log(uniq[0]);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/);\nconst n=Number(d[0]);\nconst words=d.slice(1,1+n);\nconst uniq=[...new Set(words)];\nuniq.sort((a,b)=>{\n  const ca=words.filter(w=>w===a).length;\n  const cb=words.filter(w=>w===b).length;\n  if(ca!==cb) return cb-ca;\n  return a<b?-1:1;\n});\nconsole.log(uniq[0]);",
+    "statement_en": "## Problem\n\nYou are given a list of words. Find the word that appears more often than any other. If several words share the highest count, choose the one that comes first alphabetically.\n\nAll words are lowercase English letters, and a word is counted exactly as written.\n\nFor example, in \"the cat the dog the\" the most frequent word is \"the\", with 3 occurrences.",
+    "input_format_en": "The first line contains n, and the second line contains n words separated by spaces.",
+    "output_format_en": "Print the most frequent word.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "The words are lowercase English letters",
+      "Every word is at most 100 characters long",
+      "Time limit: 2 seconds"
+    ]
   },
   {
     "slug": "count-ways-stairs",
     "code": "L",
     "title": "طرق طلوع السلم",
-    "title_en": "Climbing Stairs",
+    "title_en": "Ways to Climb the Stairs",
     "topic": "DP",
     "difficulty": "Easy",
     "statement_ar": "## المسألة\n\nعندك سلم فيه n درجة، وواقف تحت الدرجة الأولى. في كل حركة تقدر تطلع درجة واحدة أو درجتين بس.\n\nالمطلوب عدد الطرق المختلفة اللي توصلك لأعلى السلم بالظبط، والطرق بتختلف لو ترتيب الحركات مختلف.\n\nمثال: سلم 3 درجات فيه 3 طرق: 1+1+1 و 1+2 و 2+1.",
@@ -771,11 +906,15 @@
     "samples": [
       {
         "input": "3\n",
-        "output": "3\n"
+        "output": "3\n",
+        "explanation_ar": "الطرق التلاتة هي 1+1+1 و 1+2 و 2+1.",
+        "explanation_en": "The three ways are 1+1+1, 1+2 and 2+1."
       },
       {
         "input": "1\n",
-        "output": "1\n"
+        "output": "1\n",
+        "explanation_ar": "درجة واحدة بس، فطريقة واحدة: خطوة واحدة.",
+        "explanation_en": "Only one step, so there is one way: a single step."
       }
     ],
     "tests": [
@@ -818,6 +957,13 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nlet a=1, b=2;\nif(n===1){ console.log(1); process.exit(0); }\nfor(let i=3;i<=n;i++){ const c=a+b; a=b; b=c; }\nconsole.log(b);",
-    "brute": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nconst memo=new Map();\nfunction go(rem){\n  if(rem===0) return 1;\n  if(rem<0) return 0;\n  if(memo.has(rem)) return memo.get(rem);\n  const v=go(rem-1)+go(rem-2);\n  memo.set(rem,v);\n  return v;\n}\nconsole.log(go(n));"
+    "brute": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nconst memo=new Map();\nfunction go(rem){\n  if(rem===0) return 1;\n  if(rem<0) return 0;\n  if(memo.has(rem)) return memo.get(rem);\n  const v=go(rem-1)+go(rem-2);\n  memo.set(rem,v);\n  return v;\n}\nconsole.log(go(n));",
+    "statement_en": "## Problem\n\nYou are given a staircase with n steps, and you start below the first step. Each move takes you up either one step or two steps.\n\nCount the different ways to reach the top exactly, where a different order of moves is a different way.\n\nFor example, a staircase of 3 steps has 3 ways: 1+1+1, 1+2 and 2+1.",
+    "input_format_en": "One line with the integer n.",
+    "output_format_en": "Print the number of ways.",
+    "constraints_en": [
+      "1 ≤ n ≤ 90",
+      "Time limit: 1 second"
+    ]
   }
 ]

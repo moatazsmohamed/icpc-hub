@@ -1,0 +1,46 @@
+name: فكرة أو ميزة جديدة (Feature)
+description: حاجة جديدة عاوزينها في المنصة
+title: "[ميزة] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: المشكلة اللي بتحلها
+      description: مين اللي محتاجها (متسابق، مدرب، منظّم) ولسه بيعمل إيه دلوقتي؟
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: الفكرة
+      description: إزاي تشتغل من ناحية المستخدم.
+    validations:
+      required: true
+  - type: dropdown
+    id: module
+    attributes:
+      label: بتخص أنهي وحدة؟
+      options:
+        - تدريب
+        - تحليل (فرق)
+        - محاكاة
+        - مجتمع
+        - عامة
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: بدائل فكرت فيها
+  - type: checkboxes
+    id: touches
+    attributes:
+      label: هتلمس حاجة من دول؟
+      description: دي مسارات محمية، ومحتاجة اتفاق قبل الشغل.
+      options:
+        - label: الـ API أو شكل الرد
+        - label: الداتابيز (migrations / RLS)
+        - label: بنك المسائل
+        - label: التصحيح (judge)
+        - label: مفيش حاجة منهم

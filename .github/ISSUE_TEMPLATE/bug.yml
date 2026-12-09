@@ -1,0 +1,62 @@
+name: مشكلة (Bug)
+description: حاجة شغالة غلط أو واقعة
+title: "[مشكلة] "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: إيه اللي حصل؟
+      description: اوصف المشكلة في سطرين.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: الخطوات اللي بتوصّل للمشكلة
+      placeholder: |
+        1. افتح ...
+        2. دوس على ...
+        3. هتلاقي ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: المفروض يحصل إيه؟
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: فين؟
+      options:
+        - التدريب (بنك المسائل / صفحة الحل)
+        - المحاكاة (المسابقة / لوحة النتائج)
+        - لوحة المدرب
+        - الدخول والحسابات
+        - الـ API
+        - التصحيح (judge)
+        - مش عارف
+    validations:
+      required: true
+  - type: dropdown
+    id: lang
+    attributes:
+      label: كنت بتستخدم أي لغة؟
+      options:
+        - العربي (RTL)
+        - الإنجليزي (LTR)
+        - الاتنين
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: المتصفح والجهاز
+      placeholder: "Chrome على Windows / Safari على iPhone"
+  - type: textarea
+    id: extra
+    attributes:
+      label: لقطة شاشة أو رسالة خطأ
+      description: اسحب الصورة هنا. متحطش أي باسورد أو توكن.

@@ -1,0 +1,49 @@
+name: مهمة (Task)
+description: شغل محدد عاوزين نخلّصه
+title: "[مهمة] "
+labels: ["task"]
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: المطلوب
+      description: إيه اللي لازم يتعمل، في جملتين.
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: امتى نقول خلصت؟
+      value: |
+        - [ ]
+        - [ ]
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: فين؟
+      options:
+        - الواجهة (src/)
+        - الـ API (server/)
+        - الداتابيز (supabase/)
+        - بنك المسائل (data/ و tools/bank/)
+        - التصحيح (judge/)
+        - توثيق / ملفات المسابقة
+        - CI / بيئة التشغيل
+    validations:
+      required: true
+  - type: input
+    id: owner
+    attributes:
+      label: مين هياخدها؟
+      placeholder: "@username"
+  - type: input
+    id: due
+    attributes:
+      label: الموعد (لو فيه)
+      placeholder: "مثلًا: قبل التسليم يوم ..."
+  - type: textarea
+    id: notes
+    attributes:
+      label: ملاحظات أو روابط

@@ -6,7 +6,7 @@
     "title_en": "Pairs With Given Difference",
     "topic": "Binary Search",
     "difficulty": "Medium",
-    "statement_ar": "## المسألة\n\nعندك مصفوفة أعداد صحيحة وعدد d غير سالب. عايز عدد الأزواج (i, j) بحيث i < j و |a[i] − a[j]| = d بالظبط.\n\nالفرق المطلق معناه الفرق من غير إشارة، فزوج (3, 1) فرقه 2 زي (1, 3).\n\nمثال: المصفوفة [1, 5, 3, 4, 2] و d = 2 → الأزواج هي (1,3) و (3,5) و (2,4) فالعدد 3.",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة أعداد صحيحة وعدد d غير سالب. عايز عدد الأزواج (i, j) بحيث i < j و |a[i] − a[j]| = d بالظبط.\n\nالفرق المطلق معناه الفرق من غير إشارة، فالقيمتين 3 و 1 فرقهم 2 زي 1 و 3.\n\nمثال: المصفوفة [1, 5, 3, 4, 2] و d = 2 → الأزواج هنا مواضع العناصر (مش قيمها) وعددها 3: (1,3) و (2,3) و (4,5).",
     "input_format": "السطر الأول فيه n و d، والسطر التاني فيه n عدد صحيح.",
     "output_format": "اطبع عدد الأزواج.",
     "constraints": [
@@ -19,11 +19,15 @@
     "samples": [
       {
         "input": "5 2\n1 5 3 4 2\n",
-        "output": "3\n"
+        "output": "3\n",
+        "explanation_ar": "الأزواج (1,3) و(2,3) و(4,5) — دي مواضع العناصر (من 1) — فرق كل واحد منهم 2.",
+        "explanation_en": "The pairs (1,3), (2,3) and (4,5) — these are 1-based positions, not values — each differ by 2."
       },
       {
         "input": "3 0\n1 1 1\n",
-        "output": "3\n"
+        "output": "3\n",
+        "explanation_ar": "كل الأعداد متساوية و d = 0، فكل زوج من التلاتة فرقه 0.",
+        "explanation_en": "All three values are equal and d = 0, so all three pairs differ by 0."
       }
     ],
     "tests": [
@@ -69,7 +73,16 @@
       }
     ],
     "solution": "const d0=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number); const n=d0[0], diff=d0[1]; const a=d0.slice(2,2+n).sort((x,y)=>x-y); const freq=new Map(); for(const v of a) freq.set(v,(freq.get(v)??0)+1); let total=0; if(diff===0){ for(const c of freq.values()) total += c*(c-1)/2; } else { for(const v of a){ const c=freq.get(v+diff); if(c) total += c; } } console.log(total);",
-    "brute": "const d0=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number); const n=d0[0], diff=d0[1]; const a=d0.slice(2,2+n); let total=0; for(let i=0;i<n;i++) for(let j=i+1;j<n;j++) if(Math.abs(a[i]-a[j])===diff) total++; console.log(total);"
+    "brute": "const d0=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number); const n=d0[0], diff=d0[1]; const a=d0.slice(2,2+n); let total=0; for(let i=0;i<n;i++) for(let j=i+1;j<n;j++) if(Math.abs(a[i]-a[j])===diff) total++; console.log(total);",
+    "statement_en": "## Problem\n\nYou are given an array of integers and a non-negative number d. Count the pairs (i, j) with i < j and |a[i] − a[j]| = d exactly.\n\nThe absolute difference ignores the sign, so the values 3 and 1 differ by 2 just like 1 and 3.\n\nFor example, for [1, 5, 3, 4, 2] and d = 2 the pairs of positions (1-based indices, not values) are (1,3), (2,3) and (4,5), so the answer is 3.",
+    "input_format_en": "The first line contains n and d. The second line contains n integers.",
+    "output_format_en": "Print the number of pairs.",
+    "constraints_en": [
+      "1 ≤ n ≤ 2000",
+      "-10^9 ≤ ai ≤ 10^9",
+      "0 ≤ d ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "activity-selection",
@@ -78,7 +91,7 @@
     "title_en": "Activity Selection",
     "topic": "Greedy",
     "difficulty": "Easy",
-    "statement_ar": "## المسألة\n\nعندك قايمة تدريبات، كل تدريب ليه وقت بداية ووقت نهاية. عايز تحضر أكبر عدد تدريبات ممكن من غير تعارض: التدريبين بيتعارضوا لو واحد بيبدأ قبل ما التاني يخلص.\n\nالتدريب اللي بيخلص في نفس اللحظة اللي التاني بيبدأ فيها مش تعارض.\n\nاطبع أكبر عدد تدريبات تقدر تحضرها.\n\nمثال: (1,2) و (2,3) و (3,4) كلهم ممكن تحضرهم، فالعدد 3.",
+    "statement_ar": "## المسألة\n\nعندك قايمة تدريبات، كل تدريب ليه وقت بداية ووقت نهاية. عايز تحضر أكبر عدد تدريبات ممكن من غير تعارض: التدريبين بيتعارضوا لو الفترتين بيتقاطعوا، يعني بداية المتأخر فيهم بتيجي قبل نهاية الأول.\n\nالتدريب اللي بيخلص في نفس اللحظة اللي التاني بيبدأ فيها مش تعارض.\n\nاطبع أكبر عدد تدريبات تقدر تحضرها.\n\nمثال: (1,2) و (2,3) و (3,4) كلهم ممكن تحضرهم، فالعدد 3.",
     "input_format": "السطر الأول فيه n، وبعده n سطر كل واحد فيه وقت البداية ووقت النهاية.",
     "output_format": "اطبع أكبر عدد تدريبات.",
     "constraints": [
@@ -90,11 +103,15 @@
     "samples": [
       {
         "input": "3\n1 2\n2 3\n3 4\n",
-        "output": "3\n"
+        "output": "3\n",
+        "explanation_ar": "التلات تدريبات ورا بعض من غير أي تعارض.",
+        "explanation_en": "The three sessions follow each other with no conflict."
       },
       {
         "input": "2\n1 5\n2 3\n",
-        "output": "1\n"
+        "output": "1\n",
+        "explanation_ar": "التدريب (1,5) بيمتد جوه (2,3)، فتقدر تحضر واحد بس.",
+        "explanation_en": "The session (1,5) swallows (2,3), so only one can be attended."
       }
     ],
     "tests": [
@@ -140,7 +157,15 @@
       }
     ],
     "solution": "const d=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number); const n=d[0]; const iv=[]; for(let i=0;i<n;i++) iv.push([d[1+2*i], d[2+2*i]]); iv.sort((x,y)=>x[1]-y[1]||x[0]-y[0]); let count=0, lastEnd=-Infinity; for(const [s,e] of iv){ if(s>=lastEnd){ count++; lastEnd=e; } } console.log(count);",
-    "brute": "const d=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number); const n=d[0]; const iv=[];\nfor(let i=0;i<n;i++) iv.push([d[1+2*i], d[2+2*i]]);\niv.sort((x,y)=>x[1]-y[1]||x[0]-y[0]);\n// DP مستقل عن الجشع: dp[i] = أفضل عدد باستخدام أول i تدريب\nconst dp=new Array(n+1).fill(0);\nfor(let i=1;i<=n;i++){\n  let best=dp[i-1];\n  for(let j=0;j<=n;j++){\n    if(j===0 || iv[j-1][1]<=iv[i-1][0]){ if(dp[j]+1>best) best=dp[j]+1; }\n  }\n  dp[i]=best;\n}\nconsole.log(dp[n]);"
+    "brute": "const d=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number); const n=d[0]; const iv=[];\nfor(let i=0;i<n;i++) iv.push([d[1+2*i], d[2+2*i]]);\niv.sort((x,y)=>x[1]-y[1]||x[0]-y[0]);\n// DP مستقل عن الجشع: dp[i] = أفضل عدد باستخدام أول i تدريب\nconst dp=new Array(n+1).fill(0);\nfor(let i=1;i<=n;i++){\n  let best=dp[i-1];\n  for(let j=0;j<=n;j++){\n    if(j===0 || iv[j-1][1]<=iv[i-1][0]){ if(dp[j]+1>best) best=dp[j]+1; }\n  }\n  dp[i]=best;\n}\nconsole.log(dp[n]);",
+    "statement_en": "## Problem\n\nYou are given a list of sessions, each with a start time and an end time. Attend as many sessions as possible without a conflict: two sessions conflict when their intervals overlap, that is when the later start comes before the earlier end.\n\nA session that ends at the exact moment another starts is not a conflict.\n\nPrint the largest number of sessions you can attend.\n\nFor example, (1,2), (2,3) and (3,4) can all be attended, so the answer is 3.",
+    "input_format_en": "The first line contains n, followed by n lines each with the start and the end of one session.",
+    "output_format_en": "Print the largest number of sessions.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "0 ≤ start < end ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "factorial-trailing-zeros",
@@ -160,11 +185,15 @@
     "samples": [
       {
         "input": "5\n",
-        "output": "1\n"
+        "output": "1\n",
+        "explanation_ar": "‏5! = 120، وفيه زيرو واحد في الآخر.",
+        "explanation_en": "5! = 120, which ends in a single zero."
       },
       {
         "input": "25\n",
-        "output": "6\n"
+        "output": "6\n",
+        "explanation_ar": "‏25 فيه 5 و10 و15 و20 و25، و25 لوحدها بتضيف زيروين.",
+        "explanation_en": "The multiples 5, 10, 15, 20 and 25 all contribute, and 25 alone contributes two zeros."
       }
     ],
     "tests": [
@@ -210,7 +239,14 @@
       }
     ],
     "solution": "const n=Number(require('fs').readFileSync(0,'utf8').trim()); let c=0; for(let p=5;p<=n;p*=5) c+=Math.floor(n/p); console.log(c);",
-    "brute": "const n=Number(require('fs').readFileSync(0,'utf8').trim()); let f=1n; for(let i=2n;i<=BigInt(n);i++) f*=i; const s=f.toString(); let c=0; for(let i=s.length-1;i>=0 && s[i]==='0';i--) c++; console.log(c);"
+    "brute": "const n=Number(require('fs').readFileSync(0,'utf8').trim()); let f=1n; for(let i=2n;i<=BigInt(n);i++) f*=i; const s=f.toString(); let c=0; for(let i=s.length-1;i>=0 && s[i]==='0';i--) c++; console.log(c);",
+    "statement_en": "## Problem\n\nYou are given an integer n, and you want the number of trailing zeros of n! (the factorial of n).\n\nA trailing zero comes from multiplying 2 by 5, and a factorial always holds more factors of 2 than factors of 5, so the question becomes: how many times does 5 go into the numbers from 1 to n?\n\nThe answer is n/5 + n/25 + n/125 + … until a term becomes zero.\n\nFor example, for n = 25 the answer is 5 + 1 = 6.",
+    "input_format_en": "A single line with one integer n.",
+    "output_format_en": "Print the number of trailing zeros of n!.",
+    "constraints_en": [
+      "0 ≤ n ≤ 2000",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "sum-proper-divisors",
@@ -219,7 +255,7 @@
     "title_en": "Sum of Proper Divisors",
     "topic": "Number Theory",
     "difficulty": "Easy",
-    "statement_ar": "## المسألة\n\nالقواسم الحقيقية للعدد n هي كل الأعداد اللي بتقسمه من غير العدد نفسه، وبتشمل 1.\n\nمعاك n، احسب مجموع قواسمه الحقيقية. لو n = 1 فالمجموع 0 لأن مفيش قواسم حقيقية.\n\nمثال: n = 220 قواسمه الحقيقية 1 و 2 و 4 و 5 و 10 و 11 و 20 و 22 و 44 و 55 و 110، ومجموعهم 284.",
+    "statement_ar": "## المسألة\n\nالقواسم الحقيقية للعدد n هي كل الأعداد الصحيحة الموجبة اللي بتقسمه من غير العدد نفسه، وبتشمل 1. المدخل موجب دايمًا فمفيش قواسم سالبة.\n\nمعاك n، احسب مجموع قواسمه الحقيقية. لو n = 1 فالمجموع 0 لأن مفيش قواسم حقيقية.\n\nمثال: n = 220 قواسمه الحقيقية 1 و 2 و 4 و 5 و 10 و 11 و 20 و 22 و 44 و 55 و 110، ومجموعهم 284.",
     "input_format": "سطر واحد فيه عدد صحيح n.",
     "output_format": "اطبع مجموع القواسم الحقيقية.",
     "constraints": [
@@ -230,11 +266,15 @@
     "samples": [
       {
         "input": "220\n",
-        "output": "284\n"
+        "output": "284\n",
+        "explanation_ar": "قواسم 220 الحقيقية مجموعها 284، وعشان كده 220 و284 بيتسموا عددين صديقين.",
+        "explanation_en": "The proper divisors of 220 add up to 284, which is why 220 and 284 are called an amicable pair."
       },
       {
         "input": "1\n",
-        "output": "0\n"
+        "output": "0\n",
+        "explanation_ar": "العدد 1 مفيش له قواسم حقيقية، فالمجموع 0.",
+        "explanation_en": "1 has no proper divisors, so the sum is 0."
       }
     ],
     "tests": [
@@ -280,7 +320,14 @@
       }
     ],
     "solution": "const n=Number(require('fs').readFileSync(0,'utf8').trim()); if(n===1){ console.log(0); } else { let sum=1; for(let d=2; d*d<=n; d++){ if(n%d===0){ sum+=d; const other=n/d; if(other!==d) sum+=other; } } console.log(sum); }",
-    "brute": "const n=Number(require('fs').readFileSync(0,'utf8').trim()); let sum=0; for(let d=1; d<n; d++) if(n%d===0) sum+=d; console.log(sum);"
+    "brute": "const n=Number(require('fs').readFileSync(0,'utf8').trim()); let sum=0; for(let d=1; d<n; d++) if(n%d===0) sum+=d; console.log(sum);",
+    "statement_en": "## Problem\n\nThe proper divisors of n are the positive integers that divide it other than n itself, and they include 1. The input is always positive, so negative divisors never come up.\n\nYou are given n. Find the sum of its proper divisors. For n = 1 the sum is 0, since it has no proper divisors.\n\nFor example, the proper divisors of 220 are 1, 2, 4, 5, 10, 11, 20, 22, 44, 55 and 110, and they add up to 284.",
+    "input_format_en": "A single line with one integer n.",
+    "output_format_en": "Print the sum of the proper divisors.",
+    "constraints_en": [
+      "1 ≤ n ≤ 1,000,000",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "longest-increasing-subsequence",
@@ -301,11 +348,15 @@
     "samples": [
       {
         "input": "8\n10 9 2 5 3 7 101 18\n",
-        "output": "4\n"
+        "output": "4\n",
+        "explanation_ar": "‏[2, 3, 7, 101] طولها 4، ومفيش متتالية أطول منها.",
+        "explanation_en": "[2, 3, 7, 101] has length 4, and no longer subsequence exists."
       },
       {
         "input": "3\n7 7 7\n",
-        "output": "1\n"
+        "output": "1\n",
+        "explanation_ar": "التصاعد صارم، فالتساوي مش مسموح والطول 1.",
+        "explanation_en": "The increase must be strict, so equal values are not allowed and the answer is 1."
       }
     ],
     "tests": [
@@ -351,7 +402,15 @@
       }
     ],
     "solution": "const d=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number); const n=d[0]; const a=d.slice(1,1+n); const tails=[]; for(const x of a){ let lo=0, hi=tails.length; while(lo<hi){ const mid=(lo+hi)>>1; if(tails[mid]<x) lo=mid+1; else hi=mid; } tails[lo]=x; } console.log(tails.length);",
-    "brute": "const d=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number); const n=d[0]; const a=d.slice(1,1+n); const dp=new Array(n).fill(1); for(let i=0;i<n;i++) for(let j=0;j<i;j++) if(a[j]<a[i] && dp[j]+1>dp[i]) dp[i]=dp[j]+1; console.log(Math.max(...dp));"
+    "brute": "const d=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number); const n=d[0]; const a=d.slice(1,1+n); const dp=new Array(n).fill(1); for(let i=0;i<n;i++) for(let j=0;j<i;j++) if(a[j]<a[i] && dp[j]+1>dp[i]) dp[i]=dp[j]+1; console.log(Math.max(...dp));",
+    "statement_en": "## Problem\n\nYou are given an array of integers. Find the length of the longest increasing subsequence: a subsequence, not necessarily contiguous, in which every element is strictly greater than the one before it.\n\nThe elements keep their order in the array, and you may skip elements in between.\n\nFor example, for [10, 9, 2, 5, 3, 7, 101, 18] the longest subsequence is [2, 3, 7, 101] or [2, 3, 7, 18], with length 4.",
+    "input_format_en": "The first line contains n. The second line contains n integers.",
+    "output_format_en": "Print the length of the longest increasing subsequence.",
+    "constraints_en": [
+      "1 ≤ n ≤ 2000",
+      "-10^9 ≤ ai ≤ 10^9",
+      "Time limit: 2 seconds"
+    ]
   },
   {
     "slug": "run-length-encoding",
@@ -372,11 +431,15 @@
     "samples": [
       {
         "input": "aaabbc\n",
-        "output": "a3b2c1\n"
+        "output": "a3b2c1\n",
+        "explanation_ar": "تلات a بعدهم b وc، فيطلع a3b2c1.",
+        "explanation_en": "Three a's, then one b and one c give a3b2c1."
       },
       {
         "input": "abc\n",
-        "output": "a1b1c1\n"
+        "output": "a1b1c1\n",
+        "explanation_ar": "كل حرف ظهر مرة واحدة، فالعدد بعد كل حرف 1.",
+        "explanation_en": "Every letter appears once, so each is followed by 1."
       }
     ],
     "tests": [
@@ -422,7 +485,15 @@
       }
     ],
     "solution": "const s=require('fs').readFileSync(0,'utf8').trim(); let out=''; let i=0; while(i<s.length){ let j=i; while(j<s.length && s[j]===s[i]) j++; out += s[i] + (j-i); i=j; } console.log(out);",
-    "brute": "const s=require('fs').readFileSync(0,'utf8').trim(); const groups=[]; for(const ch of s){ if(groups.length && groups[groups.length-1][0]===ch) groups[groups.length-1][1]++; else groups.push([ch,1]); } console.log(groups.map(([c,n])=>c+n).join(''));"
+    "brute": "const s=require('fs').readFileSync(0,'utf8').trim(); const groups=[]; for(const ch of s){ if(groups.length && groups[groups.length-1][0]===ch) groups[groups.length-1][1]++; else groups.push([ch,1]); } console.log(groups.map(([c,n])=>c+n).join(''));",
+    "statement_en": "## Problem\n\nIn text compression a run of equal letters is written once, followed by the length of the run: aaabb becomes a3b2.\n\nYou are given a word of lowercase Latin letters. Print it after compression, with every run written as one letter followed by its count, even when the count is 1.\n\nFor example, \"aaabbc\" becomes \"a3b2c1\".",
+    "input_format_en": "A single line with a word of lowercase Latin letters.",
+    "output_format_en": "Print the compressed word.",
+    "constraints_en": [
+      "1 ≤ word length ≤ 200000",
+      "The letters are lowercase Latin",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "connected-components-count",
@@ -444,11 +515,15 @@
     "samples": [
       {
         "input": "5 2\n1 2\n3 4\n",
-        "output": "3\n"
+        "output": "3\n",
+        "explanation_ar": "اتنين أزواج متصلة والعقدة 5 لوحدها، فالمجموع 3.",
+        "explanation_en": "Two connected pairs plus the lone vertex 5 make three components."
       },
       {
         "input": "3 0\n",
-        "output": "3\n"
+        "output": "3\n",
+        "explanation_ar": "مفيش أي ضلع في الرسم، فكل عقدة مكوّن لوحدها.",
+        "explanation_en": "There are no edges, so every vertex is its own component."
       }
     ],
     "tests": [
@@ -494,7 +569,16 @@
       }
     ],
     "solution": "const d=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number); const n=d[0], m=d[1]; const p=Array.from({length:n+1},(_,i)=>i); const find=(x)=>{ while(p[x]!==x){ p[x]=p[p[x]]; x=p[x]; } return x; }; for(let i=0;i<m;i++){ const u=find(d[2+2*i]), v=find(d[3+2*i]); if(u!==v) p[u]=v; } let c=0; for(let i=1;i<=n;i++) if(find(i)===i) c++; console.log(c);",
-    "brute": "const d=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number); const n=d[0], m=d[1]; const adj=Array.from({length:n+1},()=>[]); for(let i=0;i<m;i++){ const u=d[2+2*i], v=d[3+2*i]; adj[u].push(v); adj[v].push(u); } const seen=new Array(n+1).fill(false); let c=0; for(let i=1;i<=n;i++){ if(seen[i]) continue; c++; const st=[i]; seen[i]=true; while(st.length){ const u=st.pop(); for(const v of adj[u]) if(!seen[v]){ seen[v]=true; st.push(v); } } } console.log(c);"
+    "brute": "const d=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number); const n=d[0], m=d[1]; const adj=Array.from({length:n+1},()=>[]); for(let i=0;i<m;i++){ const u=d[2+2*i], v=d[3+2*i]; adj[u].push(v); adj[v].push(u); } const seen=new Array(n+1).fill(false); let c=0; for(let i=1;i<=n;i++){ if(seen[i]) continue; c++; const st=[i]; seen[i]=true; while(st.length){ const u=st.pop(); for(const v of adj[u]) if(!seen[v]){ seen[v]=true; st.push(v); } } } console.log(c);",
+    "statement_en": "## Problem\n\nYou are given an undirected graph with n vertices numbered from 1 to n and m edges. A connected component is a set of vertices joined by an edge or by a chain of edges.\n\nPrint the number of connected components. A vertex with no edge is a component of its own.\n\nFor example, five vertices with the edges 1-2 and 3-4 give the components {1,2}, {3,4} and {5}, so the answer is 3.",
+    "input_format_en": "The first line contains n and m, followed by m lines each with u v, meaning an edge between u and v.",
+    "output_format_en": "Print the number of connected components.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "0 ≤ m ≤ 200000",
+      "1 ≤ u, v ≤ n",
+      "Time limit: 2 seconds"
+    ]
   },
   {
     "slug": "power-of-two-check",
@@ -514,11 +598,15 @@
     "samples": [
       {
         "input": "8\n",
-        "output": "YES\n"
+        "output": "YES\n",
+        "explanation_ar": "‏8 = 1000 في الثنائي، وفيها بت واحد بس مضبوط.",
+        "explanation_en": "8 is 1000 in binary, with a single set bit."
       },
       {
         "input": "6\n",
-        "output": "NO\n"
+        "output": "NO\n",
+        "explanation_ar": "‏6 = 110 في الثنائي، فيها بتين مضبوطين فمش قوة للـ 2.",
+        "explanation_en": "6 is 110 in binary with two set bits, so it is not a power of two."
       }
     ],
     "tests": [
@@ -564,7 +652,14 @@
       }
     ],
     "solution": "const n=Number(require('fs').readFileSync(0,'utf8').trim()); console.log(n>0 && (n & (n-1))===0 ? 'YES' : 'NO');",
-    "brute": "let n=Number(require('fs').readFileSync(0,'utf8').trim()); while(n>1 && n%2===0) n/=2; console.log(n===1?'YES':'NO');"
+    "brute": "let n=Number(require('fs').readFileSync(0,'utf8').trim()); while(n>1 && n%2===0) n/=2; console.log(n===1?'YES':'NO');",
+    "statement_en": "## Problem\n\nA power of two is what you get by multiplying 2 by itself some number of times: 1, 2, 4, 8, 16, …\n\nYou are given a positive integer n. Print YES if it is a power of two and NO otherwise.\n\nThere is a bit trick: a power of two has exactly one set bit, and n & (n − 1) clears the lowest set bit, so the answer is YES exactly when that value is zero.",
+    "input_format_en": "A single line with one integer n.",
+    "output_format_en": "Print YES or NO.",
+    "constraints_en": [
+      "1 ≤ n ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "max-nesting-depth",
@@ -585,11 +680,15 @@
     "samples": [
       {
         "input": "(())()\n",
-        "output": "2\n"
+        "output": "2\n",
+        "explanation_ar": "القوسين الجداد جوه بعض بيوصلوا العمق لـ 2.",
+        "explanation_en": "The two inner brackets nest to depth 2."
       },
       {
         "input": "()()()\n",
-        "output": "1\n"
+        "output": "1\n",
+        "explanation_ar": "الأقواس بتفتح وتقفل واحد ورا التاني، فالعمق بيفضل 1.",
+        "explanation_en": "The brackets open and close one after another, so the depth stays at 1."
       }
     ],
     "tests": [
@@ -635,7 +734,15 @@
       }
     ],
     "solution": "const s=require('fs').readFileSync(0,'utf8').trim(); let cur=0, best=0; for(const ch of s){ cur += ch==='(' ? 1 : -1; if(cur>best) best=cur; } console.log(best);",
-    "brute": "let s=require('fs').readFileSync(0,'utf8').trim(); let rounds=0; while(s.length){ s=s.replace(/\\(\\)/g,''); rounds++; } console.log(rounds);"
+    "brute": "let s=require('fs').readFileSync(0,'utf8').trim(); let rounds=0; while(s.length){ s=s.replace(/\\(\\)/g,''); rounds++; } console.log(rounds);",
+    "statement_en": "## Problem\n\nYou are given a balanced string of parentheses ( and ), and you want the deepest nesting: the largest number of open parentheses at any single moment.\n\nFor example, \"(())()\" reaches depth 2, while \"()()()\" reaches depth 1.\n\nThe depth is counted after every opening bracket, and its maximum is the answer.",
+    "input_format_en": "A single line with a string of parentheses.",
+    "output_format_en": "Print the maximum depth.",
+    "constraints_en": [
+      "2 ≤ length of the string ≤ 200000",
+      "The string is balanced and holds brackets only",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "ship-capacity",
@@ -657,11 +764,15 @@
     "samples": [
       {
         "input": "10 5\n1 2 3 4 5 6 7 8 9 10\n",
-        "output": "15\n"
+        "output": "15\n",
+        "explanation_ar": "بسعة 15 الشحنة بتتقسم 1-5 و6-7 و8 و9 و10، يعني خمس أيام.",
+        "explanation_en": "With capacity 15 the shipment splits into 1-5, 6-7, 8, 9 and 10, which is five days."
       },
       {
         "input": "3 3\n1 2 3\n",
-        "output": "3\n"
+        "output": "3\n",
+        "explanation_ar": "كل يوم بياخد وزن واحد، فأقل سعة هي أكبر وزن.",
+        "explanation_en": "One weight per day, so the smallest capacity is the heaviest weight."
       }
     ],
     "tests": [
@@ -707,7 +818,16 @@
       }
     ],
     "solution": "const d=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number); const n=d[0], days=d[1]; const w=d.slice(2,2+n); const need=(cap)=>{ let dayCount=1, cur=0; for(const x of w){ if(cur+x>cap){ dayCount++; cur=0; } cur+=x; } return dayCount; }; let lo=Math.max(...w), hi=w.reduce((a,b)=>a+b,0); while(lo<hi){ const mid=(lo+hi)>>1; if(need(mid)<=days) hi=mid; else lo=mid+1; } console.log(lo);",
-    "brute": "const d=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number); const n=d[0], days=d[1]; const w=d.slice(2,2+n); const need=(cap)=>{ let dayCount=1, cur=0; for(const x of w){ if(cur+x>cap){ dayCount++; cur=0; } cur+=x; } return dayCount; }; let cap=Math.max(...w); while(need(cap)>days) cap++; console.log(cap);"
+    "brute": "const d=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number); const n=d[0], days=d[1]; const w=d.slice(2,2+n); const need=(cap)=>{ let dayCount=1, cur=0; for(const x of w){ if(cur+x>cap){ dayCount++; cur=0; } cur+=x; } return dayCount; }; let cap=Math.max(...w); while(need(cap)>days) cap++; console.log(cap);",
+    "statement_en": "## Problem\n\nA shipment is given as weights in order, and a ship must carry all of it in at most d days. Each day the ship takes the next contiguous part of the shipment, in order, and its capacity is fixed.\n\nFind the smallest capacity that carries the whole shipment in at most d days.\n\nThe capacity must be at least the heaviest weight, since a heavier single item could never be loaded.\n\nFor example, for the weights [1,2,3,4,5,6,7,8,9,10] and d = 5 the answer is 15.",
+    "input_format_en": "The first line contains n and d. The second line contains n weights.",
+    "output_format_en": "Print the smallest capacity.",
+    "constraints_en": [
+      "1 ≤ n ≤ 2000",
+      "1 ≤ d ≤ n",
+      "1 ≤ wi ≤ 500",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "count-divisors",
@@ -716,7 +836,7 @@
     "title_en": "Count Divisors",
     "topic": "Math",
     "difficulty": "Easy",
-    "statement_ar": "## المسألة\n\nمعاك عدد صحيح موجب n، وعايز عدد القواسم الموجبة بتاعته. القاسم هو أي عدد صحيح يقسم n من غير باقي، وبيشمل 1 و n نفسه.\n\nمثال: n = 12 قواسمه 1 و 2 و 3 و 4 و 6 و 12، فالعدد 6.\n\nالمرور من 1 لـ n بسيط، بس الأسرع إنك تمشي لحد جذر n وتحسب القواسم في أزواج.",
+    "statement_ar": "## المسألة\n\nمعاك عدد صحيح موجب n، وعايز عدد القواسم الموجبة بتاعته. القاسم الموجب هو أي عدد صحيح موجب يقسم n من غير باقي، وبيشمل 1 و n نفسه. المدخل موجب دايمًا، والقواسم السالبة مش بتتحسب خالص.\n\nمثال: n = 12 قواسمه 1 و 2 و 3 و 4 و 6 و 12، فالعدد 6.\n\nالمرور من 1 لـ n بسيط، بس الأسرع إنك تمشي لحد جذر n وتحسب القواسم في أزواج.",
     "input_format": "سطر واحد فيه عدد صحيح n.",
     "output_format": "اطبع عدد القواسم.",
     "constraints": [
@@ -727,11 +847,15 @@
     "samples": [
       {
         "input": "12\n",
-        "output": "6\n"
+        "output": "6\n",
+        "explanation_ar": "القواسم بتتجمّع في أزواج: 1×12 و2×6 و3×4.",
+        "explanation_en": "The divisors come in pairs: 1×12, 2×6 and 3×4."
       },
       {
         "input": "1\n",
-        "output": "1\n"
+        "output": "1\n",
+        "explanation_ar": "العدد 1 بيقسم نفسه بس، فله قاسم واحد.",
+        "explanation_en": "1 is divided only by itself, so it has a single divisor."
       }
     ],
     "tests": [
@@ -777,7 +901,14 @@
       }
     ],
     "solution": "const n=Number(require('fs').readFileSync(0,'utf8').trim()); let c=0; for(let d=1; d*d<=n; d++){ if(n%d===0) c += (d*d===n) ? 1 : 2; } console.log(c);",
-    "brute": "const n=Number(require('fs').readFileSync(0,'utf8').trim()); let c=0; for(let d=1; d<=n; d++) if(n%d===0) c++; console.log(c);"
+    "brute": "const n=Number(require('fs').readFileSync(0,'utf8').trim()); let c=0; for(let d=1; d<=n; d++) if(n%d===0) c++; console.log(c);",
+    "statement_en": "## Problem\n\nYou are given a positive integer n, and you want the number of its positive divisors. A positive divisor is any positive integer that divides n with no remainder, and it includes 1 and n itself. The input is always positive, and negative divisors are never counted.\n\nFor example, the divisors of 12 are 1, 2, 3, 4, 6 and 12, so the answer is 6.\n\nWalking from 1 to n is simple, but walking only up to the square root of n and counting divisors in pairs is faster.",
+    "input_format_en": "A single line with one integer n.",
+    "output_format_en": "Print the number of divisors.",
+    "constraints_en": [
+      "1 ≤ n ≤ 1,000,000",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "max-product-pair",
@@ -798,11 +929,15 @@
     "samples": [
       {
         "input": "4\n-10 -3 1 2\n",
-        "output": "30\n"
+        "output": "30\n",
+        "explanation_ar": "ضرب السالبين بيدّي 30، وده أكبر من 1 × 2.",
+        "explanation_en": "Multiplying the two negatives gives 30, which beats 1 × 2."
       },
       {
         "input": "3\n1 2 3\n",
-        "output": "6\n"
+        "output": "6\n",
+        "explanation_ar": "كل الأعداد موجبة، فأكبر حاصل ضرب هو أكبر عددين: 2 × 3 = 6.",
+        "explanation_en": "All values are positive, so the largest product is the two largest: 2 × 3 = 6."
       }
     ],
     "tests": [
@@ -848,6 +983,14 @@
       }
     ],
     "solution": "const d=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(BigInt); const n=Number(d[0]); const a=d.slice(1,1+n).sort((x,y)=> x<y?-1 : x>y?1 : 0); const hi=a[n-1]*a[n-2], lo=a[0]*a[1]; console.log((hi>lo?hi:lo).toString());",
-    "brute": "const d=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(BigInt); const n=Number(d[0]); const a=d.slice(1,1+n); let best=null; for(let i=0;i<n;i++) for(let j=i+1;j<n;j++){ const p=a[i]*a[j]; if(best===null || p>best) best=p; } console.log(best.toString());"
+    "brute": "const d=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(BigInt); const n=Number(d[0]); const a=d.slice(1,1+n); let best=null; for(let i=0;i<n;i++) for(let j=i+1;j<n;j++){ const p=a[i]*a[j]; if(best===null || p>best) best=p; } console.log(best.toString());",
+    "statement_en": "## Problem\n\nYou are given an array of integers, and you want the largest product of two elements at different positions.\n\nCareful: the numbers can be negative, and a negative times a negative is a large positive, so the two largest values are not always the answer.\n\nFor example, for [-10, -3, 1, 2] the largest product is (-10) × (-3) = 30, not 1 × 2 = 2.",
+    "input_format_en": "The first line contains n. The second line contains n integers.",
+    "output_format_en": "Print the largest product.",
+    "constraints_en": [
+      "2 ≤ n ≤ 200000",
+      "-10^9 ≤ ai ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   }
 ]

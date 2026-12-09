@@ -201,7 +201,7 @@
         "text": "لكل نهاية: اضرب، وقلّص البداية لحد ما الحاصل < k، وزوّد العدّاد بـ (النهاية - البداية + 1)."
       }
     ],
-    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst k=BigInt(d[1]);\nconst a=d.slice(2,2+n);\nlet left=0, count=0, prod=1n;\nfor(let right=0;right<n;right++){\n  prod*=BigInt(a[right]);\n  while(prod>=k && left<=right){ prod/=BigInt(a[left]); left++; }\n  if(prod<k) count += right-left+1;\n}\nconsole.log(count);",
+    "solution": "const fs=require('fs');\nconst raw=fs.readFileSync(0,'utf8').trim().split(/\\s+/);\nconst n=Number(raw[0]);\nconst k=BigInt(raw[1]);\nconst a=raw.slice(2,2+n).map(BigInt);\nlet left=0, count=0, prod=1n;\nfor(let right=0;right<n;right++){\n  prod*=a[right];\n  while(prod>=k && left<=right){ prod/=a[left]; left++; }\n  if(prod<k) count += right-left+1;\n}\nconsole.log(count);",
     "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst k=d[1];\nconst a=d.slice(2,2+n);\nlet count=0;\nfor(let i=0;i<n;i++){ let p=1; for(let j=i;j<n;j++){ p*=a[j]; if(p<k) count++; else break; } }\nconsole.log(count);"
   },
   {

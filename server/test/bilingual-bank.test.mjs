@@ -230,3 +230,50 @@ test('مفيش حل مرجعي بيعمل dequeue بـ shift() — ده بيحو
 
   assert.deepEqual(offenders, [], 'حل مرجعي بيستخدم shift() على طابور');
 });
+
+/**
+ * مسائل أرقامها بتعدي 2^53: أي قراءة بتمر على Number بتقرّب الرقم، فلازم
+ * المدخلات تتقري كنصوص وتتحول لـ BigInt على طول. الأجوبة هنا محسوبة بحساب
+ * صحيح مستقل مش بالحل نفسه.
+ */
+const BIG_NUMBER_CASES = {
+  'product-of-array-elements': [['2\n1000000000000000000 3\n', '147']],
+  'longest-subarray-sum-at-most-k': [['3 1000000000000000000\n600000000000000000 400000000000000000 1\n', '2']],
+  'subarray-product-less-than-k': [['2 1000000000000000001\n1000000000000000000 1\n', '3']],
+  'sum-of-all-subarray-mins': [['2\n1000000000000000000 1\n', '51']],
+  'product-except-self': [['2\n1000000000000000000 2\n', '2 49']],
+  'sum-of-all-odd-length-subarrays': [['1\n1000000000000000000\n', '49']],
+  'count-subsets-with-even-sum': [['2\n1000000000000000000 1000000000000000001\n', '2']],
+  'sum-of-absolute-differences': [['2\n0 1000000000000000000\n', '1000000000000000000']],
+  'check-straight-line': [['3\n0 0\n1 1\n1000000000000000000 1000000000000000000\n', 'YES']],
+  'min-moves-to-equal-array-elements': [['2\n0 1000000000000000000\n', '1000000000000000000']],
+  'count-ways-to-split-into-three': [['3\n1000000000000000000 1000000000000000000 1000000000000000000\n', '1']],
+};
+
+test('مسائل الأرقام الكبيرة: الحل بيطلع الجواب الصح على قيم فوق 2^53', () => {
+  const bySlug = new Map(everyProblem.map(({ problem }) => [problem.slug, problem]));
+  const failures = [];
+  for (const [slug, cases] of Object.entries(BIG_NUMBER_CASES)) {
+    const problem = bySlug.get(slug);
+    if (!problem) {
+      failures.push(`${slug}: مش موجود في الدفعات`);
+      continue;
+    }
+    for (const [input, want] of cases) {
+      const got = runSolution(problem.solution, input);
+      if (got !== want) failures.push(`${slug} على ${JSON.stringify(input)}: طلع ${got} بدل ${want}`);
+    }
+  }
+  assert.deepEqual(failures, []);
+});
+
+test('مفيش حل مرجعي بيقرأ الأرقام بـ Number وبعدين يحوّلها BigInt', () => {
+  const offenders = everyProblem
+    .filter(({ problem }) => {
+      const source = problem.solution ?? '';
+      return source.includes('.map(Number)') && source.includes('BigInt(');
+    })
+    .map(({ file, problem }) => `${file}:${problem.slug}`);
+
+  assert.deepEqual(offenders, [], 'حل مرجعي بيقرأ بـ Number قبل BigInt — أي قيمة فوق 2^53 هتتقرّب');
+});

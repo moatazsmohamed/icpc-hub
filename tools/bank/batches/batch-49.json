@@ -131,7 +131,7 @@
         "text": "الجواب = مجموع (a[i] - أصغر قيمة) لكل العناصر."
       }
     ],
-    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nconst mn=Math.min(...a);\nlet sum=0n;\nfor(const x of a) sum+=BigInt(x-mn);\nconsole.log(String(sum));",
+    "solution": "const fs=require('fs');\nconst raw=fs.readFileSync(0,'utf8').trim().split(/\\s+/);\nconst n=Number(raw[0]);\nconst a=raw.slice(1,1+n).map(BigInt);\nlet mn=a[0];\nfor(const x of a) if(x<mn) mn=x;\nlet sum=0n;\nfor(const x of a) sum+=x-mn;\nconsole.log(String(sum));",
     "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nlet moves=0;\nwhile(true){\n  let mn=Infinity, mx=-Infinity, mxIdx=-1;\n  for(let i=0;i<n;i++){ if(a[i]<mn) mn=a[i]; if(a[i]>mx){ mx=a[i]; mxIdx=i; } }\n  if(mn===mx) break;\n  a[mxIdx]--;\n  moves++;\n}\nconsole.log(moves);"
   },
   {

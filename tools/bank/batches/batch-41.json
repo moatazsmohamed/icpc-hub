@@ -268,7 +268,7 @@
         "text": "مرة من الشمال تجمع البادئات، ومرة من اليمين تجمع اللواحق، واضربهم مع بعض."
       }
     ],
-    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nconst MOD=1000000007n;\nconst res=new Array(n).fill(1n);\nlet pre=1n;\nfor(let i=0;i<n;i++){ res[i]=pre; pre=(pre*BigInt(a[i]))%MOD; }\nlet suf=1n;\nfor(let i=n-1;i>=0;i--){ res[i]=(res[i]*suf)%MOD; suf=(suf*BigInt(a[i]))%MOD; }\nconsole.log(res.map(String).join(' '));",
+    "solution": "const fs=require('fs');\nconst raw=fs.readFileSync(0,'utf8').trim().split(/\\s+/);\nconst n=Number(raw[0]);\nconst a=raw.slice(1,1+n).map(BigInt);\nconst MOD=1000000007n;\nconst res=new Array(n).fill(1n);\nlet pre=1n;\nfor(let i=0;i<n;i++){ res[i]=pre; pre=(pre*(a[i]%MOD))%MOD; }\nlet suf=1n;\nfor(let i=n-1;i>=0;i--){ res[i]=(res[i]*suf)%MOD; suf=(suf*(a[i]%MOD))%MOD; }\nconsole.log(res.map(String).join(' '));",
     "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nconst MOD=1000000007n;\nconst out=[];\nfor(let i=0;i<n;i++){\n  let p=1n;\n  for(let j=0;j<n;j++) if(j!==i) p=(p*BigInt(a[j]))%MOD;\n  out.push(String(p));\n}\nconsole.log(out.join(' '));"
   },
   {

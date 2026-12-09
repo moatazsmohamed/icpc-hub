@@ -405,7 +405,7 @@
         "text": "امشي: لو البادئة = ثلثين، أضف عدّاد البادئات اللي كانت ثلث؛ ولو = ثلث، زوّد العدّاد (مع استثناء آخر موضع)."
       }
     ],
-    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nconst MOD=1000000007n;\nlet total=0n;\nfor(const x of a) total+=BigInt(x);\nif(total%3n!==0n){ console.log(0); process.exit(0); }\nconst third=total/3n;\nlet pre=0n, countThird=0n, ways=0n;\nfor(let i=0;i<n-1;i++){\n  pre+=BigInt(a[i]);\n  if(pre===2n*third){ ways=(ways+countThird)%MOD; }\n  if(pre===third){ countThird=(countThird+1n)%MOD; }\n}\nconsole.log(String(ways));",
+    "solution": "const fs=require('fs');\nconst raw=fs.readFileSync(0,'utf8').trim().split(/\\s+/);\nconst n=Number(raw[0]);\nconst a=raw.slice(1,1+n).map(BigInt);\nconst MOD=1000000007n;\nlet total=0n;\nfor(const x of a) total+=x;\nif(total%3n!==0n){ console.log(0); process.exit(0); }\nconst third=total/3n;\nlet pre=0n, countThird=0n, ways=0n;\nfor(let i=0;i<n-1;i++){\n  pre+=a[i];\n  if(pre===2n*third){ ways=(ways+countThird)%MOD; }\n  if(pre===third){ countThird=(countThird+1n)%MOD; }\n}\nconsole.log(String(ways));",
     "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nlet ways=0;\nfor(let i=1;i<n;i++) for(let j=i+1;j<n;j++){\n  let s1=0,s2=0,s3=0;\n  for(let k=0;k<i;k++) s1+=a[k];\n  for(let k=i;k<j;k++) s2+=a[k];\n  for(let k=j;k<n;k++) s3+=a[k];\n  if(s1===s2&&s2===s3) ways++;\n}\nconsole.log(ways%1000000007);"
   }
 ]

@@ -64,7 +64,14 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nlet ok=true;\nfor(let i=0,j=s.length-1;i<j;i++,j--) if(s[i]!==s[j]){ ok=false; break; }\nconsole.log(ok?'YES':'NO');",
-    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconst rev=s.split('').reverse().join('');\nconsole.log(rev===s?'YES':'NO');"
+    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconst rev=s.split('').reverse().join('');\nconsole.log(rev===s?'YES':'NO');",
+    "statement_en": "## Problem\n\nYou are given a non-negative integer n. Decide whether its digits read the same from left to right and from right to left.\n\nFor example, 121 is YES, 123 is NO, 7 is YES because it is a single digit, and 1000 is NO because it reads 0001 backwards.\n\nThe easy way is to turn the number into a string and compare from both ends, or to reverse the digits and compare with the original number.",
+    "input_format_en": "A single line with the number n.",
+    "output_format_en": "Print YES if it is a palindrome and NO otherwise.",
+    "constraints_en": [
+      "0 ≤ n ≤ 10^18",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "binary-representation-palindrome",

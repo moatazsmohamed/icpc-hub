@@ -286,7 +286,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nlet a=1n, b=2n;\nif(n===1) console.log('1');\nelse {\n  for(let i=3;i<=n;i++){ const t=a+b; a=b; b=t; }\n  console.log(String(b));\n}",
-    "brute": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nconst memo=new Map();\nconst go=(rest)=>{ if(rest===0) return 1n; if(rest<0) return 0n; if(memo.has(rest)) return memo.get(rest); const v=go(rest-1)+go(rest-2); memo.set(rest,v); return v; };\nconsole.log(String(go(n)));"
+    "brute": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nconst memo=new Map();\nconst go=(rest)=>{ if(rest===0) return 1n; if(rest<0) return 0n; if(memo.has(rest)) return memo.get(rest); const v=go(rest-1)+go(rest-2); memo.set(rest,v); return v; };\nconsole.log(String(go(n)));",
+    "statement_en": "## Problem\n\nYou are given a staircase with n steps, and each move climbs either one step or two. Count the different ways to get from the ground to the top step.\n\nFor example, for n = 3 the ways are 1+1+1, 1+2 and 2+1, so the answer is 3. For n = 1 it is 1 and for n = 2 it is 2.\n\nDo not count the ways by trying them: the last move before step n came either from n-1 or from n-2, so the count follows the Fibonacci pattern.",
+    "input_format_en": "A single line with n.",
+    "output_format_en": "Print the number of ways.",
+    "constraints_en": [
+      "1 ≤ n ≤ 90",
+      "The answer may be large; print it as an ordinary integer",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "integer-sqrt-floor",

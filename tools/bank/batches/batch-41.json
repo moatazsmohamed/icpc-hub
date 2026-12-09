@@ -132,7 +132,14 @@
       }
     ],
     "solution": "const fs=require('fs');\nlet n=Number(fs.readFileSync(0,'utf8').trim());\nconst table=[[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']];\nlet out='';\nfor(const [v,sym] of table){ while(n>=v){ out+=sym; n-=v; } }\nconsole.log(out);",
-    "brute": "const fs=require('fs');\nlet n=Number(fs.readFileSync(0,'utf8').trim());\nconst digits=[['','I','II','III','IV','V','VI','VII','VIII','IX'],['','X','XX','XXX','XL','L','LX','LXX','LXXX','XC'],['','C','CC','CCC','CD','D','DC','DCC','DCCC','CM'],['','M','MM','MMM']];\nlet out='';\nout+=digits[3][Math.floor(n/1000)%10];\nout+=digits[2][Math.floor(n/100)%10];\nout+=digits[1][Math.floor(n/10)%10];\nout+=digits[0][n%10];\nconsole.log(out);"
+    "brute": "const fs=require('fs');\nlet n=Number(fs.readFileSync(0,'utf8').trim());\nconst digits=[['','I','II','III','IV','V','VI','VII','VIII','IX'],['','X','XX','XXX','XL','L','LX','LXX','LXXX','XC'],['','C','CC','CCC','CD','D','DC','DCC','DCCC','CM'],['','M','MM','MMM']];\nlet out='';\nout+=digits[3][Math.floor(n/1000)%10];\nout+=digits[2][Math.floor(n/100)%10];\nout+=digits[1][Math.floor(n/10)%10];\nout+=digits[0][n%10];\nconsole.log(out);",
+    "statement_en": "## Problem\n\nYou are given an integer from 1 to 3999. Convert it to Roman numerals.\n\nThe values are I = 1, V = 5, X = 10, L = 50, C = 100, D = 500 and M = 1000, with the subtractive forms IV = 4, IX = 9, XL = 40, XC = 90, CD = 400 and CM = 900.\n\nFor example, 1994 becomes MCMXCIV, 4 becomes IV, 9 becomes IX and 3999 becomes MMMCMXCIX.",
+    "input_format_en": "A single line with the number n.",
+    "output_format_en": "Print the Roman numeral.",
+    "constraints_en": [
+      "1 ≤ n ≤ 3999",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "roman-to-number",

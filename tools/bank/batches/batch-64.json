@@ -514,7 +514,16 @@
       }
     ],
     "solution": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst q = Number(lines[0]);\nconst inStack = [], outStack = [];\nconst result = [];\nfor (let i = 1; i <= q; i += 1) {\n  const parts = lines[i].trim().split(/\\s+/);\n  if (parts[0] === 'push') inStack.push(Number(parts[1]));\n  else {\n    if (outStack.length === 0) while (inStack.length) outStack.push(inStack.pop());\n    result.push(outStack.pop());\n  }\n}\nconsole.log(result.join('\\n'));",
-    "brute": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst q = Number(lines[0]);\nconst queue = [];\nconst result = [];\nfor (let i = 1; i <= q; i += 1) {\n  const parts = lines[i].trim().split(/\\s+/);\n  if (parts[0] === 'push') queue.push(Number(parts[1]));\n  else result.push(queue.shift());\n}\nconsole.log(result.join('\\n'));"
+    "brute": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst q = Number(lines[0]);\nconst queue = [];\nconst result = [];\nfor (let i = 1; i <= q; i += 1) {\n  const parts = lines[i].trim().split(/\\s+/);\n  if (parts[0] === 'push') queue.push(Number(parts[1]));\n  else result.push(queue.shift());\n}\nconsole.log(result.join('\\n'));",
+    "statement_en": "## Problem\n\nYou must implement a queue, first in first out, using only two stacks. You receive q operations:\n\n- push x: add x to the back of the queue\n- pop: remove the element at the front of the queue and print it\n\nEvery pop comes with at least one element in the queue. Print the removed values in order.\n\nFor example, push 1, push 2, pop, push 3, pop prints 1 and then 2.",
+    "input_format_en": "The first line has q. Each of the next q lines holds push followed by a number, or pop on its own.",
+    "output_format_en": "Print one line per pop with the value that left the queue.",
+    "constraints_en": [
+      "1 ≤ q ≤ 200000",
+      "0 ≤ x ≤ 10^9",
+      "Time limit: 1 second",
+      "Memory limit: 256 megabytes"
+    ]
   },
   {
     "slug": "next-smaller-element",

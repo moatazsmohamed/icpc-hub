@@ -65,7 +65,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nlet sum=0;\nfor(const x of a) sum+=x;\nlet c=0;\nfor(const x of a) if(x*n>sum) c++;\nconsole.log(c);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nconst avg=a.reduce((x,y)=>x+y,0)/n;\nlet c=0;\nfor(const x of a) if(x>avg) c++;\nconsole.log(c);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nconst avg=a.reduce((x,y)=>x+y,0)/n;\nlet c=0;\nfor(const x of a) if(x>avg) c++;\nconsole.log(c);",
+    "statement_en": "## Problem\n\nYou are given an array of integers. Count the elements that are strictly larger than the average of the array.\n\nThe average is the sum of the elements divided by their count, and it may be a fraction.\n\nFor example, [1, 2, 3, 4] has average 2.5 and the elements above it are 3 and 4, so the answer is 2.",
+    "input_format_en": "The first line has n. The second line has n integers.",
+    "output_format_en": "Print the number of elements above the average.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ ai ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "adjacent-difference-sum",
@@ -275,7 +283,14 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nlet ok=s.length>0;\nfor(const ch of s) if(ch<'0'||ch>'9'){ ok=false; break; }\nconsole.log(ok?'YES':'NO');",
-    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nlet ok=true;\nfor(const ch of s) if(!/[0-9]/.test(ch)){ ok=false; break; }\nconsole.log(ok?'YES':'NO');"
+    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nlet ok=true;\nfor(const ch of s) if(!/[0-9]/.test(ch)){ ok=false; break; }\nconsole.log(ok?'YES':'NO');",
+    "statement_en": "## Problem\n\nYou are given a string. Decide whether every character in it is a digit from 0 to 9, with no letters and no spaces.\n\nPrint YES if it is all digits and NO if anything else appears; the empty string is not tested.\n\nFor example, \"12345\" is all digits, so YES, while \"12a45\" holds a letter, so NO.",
+    "input_format_en": "A single line with the string.",
+    "output_format_en": "Print YES or NO.",
+    "constraints_en": [
+      "1 ≤ length of the string ≤ 100000",
+      "The string may hold digits, letters and spaces"
+    ]
   },
   {
     "slug": "knapsack-01",

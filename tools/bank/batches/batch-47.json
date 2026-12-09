@@ -270,7 +270,16 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst t=fs.readFileSync(0,'utf8').trim().split('\\n').map((x)=>x.trim());\nconst a=t[0], b=t[1];\nconst ca=new Array(26).fill(0), cb=new Array(26).fill(0);\nfor(const ch of a) ca[ch.charCodeAt(0)-97]++;\nfor(const ch of b) cb[ch.charCodeAt(0)-97]++;\nlet same=0;\nfor(let i=0;i<26;i++) same+=Math.min(ca[i],cb[i]);\nconsole.log(a.length-same);",
-    "brute": "const fs=require('fs');\nconst t=fs.readFileSync(0,'utf8').trim().split('\\n').map((x)=>x.trim());\nconst a=t[0], b=t[1];\nconst pool=b.split('');\nlet matched=0;\nfor(const ch of a){\n  const idx=pool.indexOf(ch);\n  if(idx!==-1){ pool.splice(idx,1); matched++; }\n}\nconsole.log(a.length-matched);"
+    "brute": "const fs=require('fs');\nconst t=fs.readFileSync(0,'utf8').trim().split('\\n').map((x)=>x.trim());\nconst a=t[0], b=t[1];\nconst pool=b.split('');\nlet matched=0;\nfor(const ch of a){\n  const idx=pool.indexOf(ch);\n  if(idx!==-1){ pool.splice(idx,1); matched++; }\n}\nconsole.log(a.length-matched);",
+    "statement_en": "## Problem\n\nYou are given two strings of the same length made of lowercase English letters. In one step you may replace one character of the first string with any other character. Find the smallest number of steps that makes the first string an anagram of the second, meaning the same letters with the same multiplicities.\n\nFor example, \"bab\" and \"aba\" need one step, since the first holds two b and one a while the second holds two a and one b, so replacing one b with a is enough. \"abc\" and \"cba\" need 0.",
+    "input_format_en": "The first line has the first string. The second line has the second string.",
+    "output_format_en": "Print the smallest number of steps.",
+    "constraints_en": [
+      "1 ≤ length ≤ 200000",
+      "Both strings have the same length",
+      "Lowercase English letters",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "count-numbers-with-unique-digits",

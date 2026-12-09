@@ -201,7 +201,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst acts=[];\nfor(let i=0;i<n;i++) acts.push([d[1+2*i],d[2+2*i]]);\nacts.sort((a,b)=>a[1]-b[1]);\nlet count=0, last=-Infinity;\nfor(const [s,e] of acts){ if(s>=last){ count++; last=e; } }\nconsole.log(count);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst acts=[];\nfor(let i=0;i<n;i++) acts.push([d[1+2*i],d[2+2*i]]);\nfunction go(idx,lastEnd){\n  if(idx===n) return 0;\n  let best=go(idx+1,lastEnd);\n  if(acts[idx][0]>=lastEnd) best=Math.max(best,1+go(idx+1,acts[idx][1]));\n  return best;\n}\nconsole.log(go(0,-Infinity));"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst acts=[];\nfor(let i=0;i<n;i++) acts.push([d[1+2*i],d[2+2*i]]);\nfunction go(idx,lastEnd){\n  if(idx===n) return 0;\n  let best=go(idx+1,lastEnd);\n  if(acts[idx][0]>=lastEnd) best=Math.max(best,1+go(idx+1,acts[idx][1]));\n  return best;\n}\nconsole.log(go(0,-Infinity));",
+    "statement_en": "## Problem\n\nYou are given n activities, each with a start time and an end time. Find the largest number of activities you can attend without any overlap, where an activity starting exactly when the previous one ends is allowed.\n\nFor example, with the activities (1,4), (3,5) and (5,7) you take (1,4) and (5,7), so the answer is 2. Taking (3,5) instead would block both of the others for no gain.",
+    "input_format_en": "The first line has n. Each of the next n lines has a start time and an end time.",
+    "output_format_en": "Print the largest number of compatible activities.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "0 ≤ start < end ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "prefix-sum-range-query",

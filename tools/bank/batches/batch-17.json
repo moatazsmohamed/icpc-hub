@@ -269,7 +269,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').replace(/\\n$/,'').split('\\n');\nconst s=lines[0], ch=lines[1].trim();\nlet c=0;\nfor(const x of s) if(x===ch) c++;\nconsole.log(c);",
-    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').replace(/\\n$/,'').split('\\n');\nconst s=lines[0], ch=lines[1].trim();\nconsole.log(s.split(ch).length-1);"
+    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').replace(/\\n$/,'').split('\\n');\nconst s=lines[0], ch=lines[1].trim();\nconsole.log(s.split(ch).length-1);",
+    "statement_en": "## Problem\n\nYou are given a string and a single character. Count how many times that character appears in the string.\n\nIf the character does not appear the answer is zero, and spaces are never counted because they are not the requested character.\n\nFor example, in \"banana\" the character a appears 3 times, while the character z gives 0.",
+    "input_format_en": "The first line has the string. The second line has the character.",
+    "output_format_en": "Print the number of occurrences.",
+    "constraints_en": [
+      "1 ≤ length of the string ≤ 100000",
+      "The string contains only lowercase English letters",
+      "The character is a single lowercase letter"
+    ]
   },
   {
     "slug": "triangle-min-path",

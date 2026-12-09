@@ -443,7 +443,16 @@
       }
     ],
     "solution": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0], k = src[1];\nconst a = src.slice(2, 2 + n);\nconst dq = [];\nlet head = 0;\nconst out = [];\nfor (let i = 0; i < n; i += 1) {\n  while (dq.length > head && dq[head] <= i - k) head += 1;\n  while (dq.length > head && a[dq[dq.length - 1]] >= a[i]) dq.pop();\n  dq.push(i);\n  if (i >= k - 1) out.push(a[dq[head]]);\n}\nconsole.log(out.join(' '));",
-    "brute": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0], k = src[1];\nconst a = src.slice(2, 2 + n);\nconst out = [];\nfor (let i = 0; i + k <= n; i += 1) {\n  let best = a[i];\n  for (let j = i; j < i + k; j += 1) if (a[j] < best) best = a[j];\n  out.push(best);\n}\nconsole.log(out.join(' '));"
+    "brute": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0], k = src[1];\nconst a = src.slice(2, 2 + n);\nconst out = [];\nfor (let i = 0; i + k <= n; i += 1) {\n  let best = a[i];\n  for (let j = i; j < i + k; j += 1) if (a[j] < best) best = a[j];\n  out.push(best);\n}\nconsole.log(out.join(' '));",
+    "statement_en": "## Problem\n\nYou are given an array of n integers and a window size k. The window starts at the beginning of the array and moves one position at a time until it reaches the end.\n\nReport the smallest value in every window, in the order the windows appear. There are n − k + 1 windows.\n\nFor example, for [4, 2, 7, 1, 5] with k = 3 the windows are [4,2,7], [2,7,1] and [7,1,5], and their minimums are 2, 1 and 1.",
+    "input_format_en": "The first line has n and k. The second line has n integers.",
+    "output_format_en": "Print the minimum of each window separated by spaces.",
+    "constraints_en": [
+      "1 ≤ k ≤ n ≤ 2000",
+      "−10^9 ≤ a[i] ≤ 10^9",
+      "Time limit: 1 second",
+      "Memory limit: 256 megabytes"
+    ]
   },
   {
     "slug": "xor-sum-of-all-pairs",

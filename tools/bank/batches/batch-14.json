@@ -133,7 +133,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nconst MOD=1000000007;\nlet p=1;\nfor(const x of a) p=(p*(x%MOD))%MOD;\nconsole.log(p);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nlet p=1n;\nfor(const x of a) p=(p*BigInt(x))%1000000007n;\nconsole.log(p.toString());"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nlet p=1n;\nfor(const x of a) p=(p*BigInt(x))%1000000007n;\nconsole.log(p.toString());",
+    "statement_en": "## Problem\n\nYou are given an array of non-negative integers. Find the product of all its elements modulo 1,000,000,007.\n\nTake the remainder after every multiplication so the numbers never grow larger than necessary.\n\nFor example, [2, 3, 4] multiplies to 24, so the answer is 24.",
+    "input_format_en": "The first line has n. The second line has n integers.",
+    "output_format_en": "Print the product modulo 1,000,000,007.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "0 ≤ ai ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "first-nonrepeating-char",
@@ -560,7 +568,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nlet x=0;\nfor(const v of a) x^=v;\nconsole.log(x);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nconst cnt=new Map();\nfor(const v of a) cnt.set(v,(cnt.get(v)||0)+1);\nlet x=0;\nfor(const [k,c] of cnt) if(c%2===1) x^=k;\nconsole.log(x);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nconst cnt=new Map();\nfor(const v of a) cnt.set(v,(cnt.get(v)||0)+1);\nlet x=0;\nfor(const [k,c] of cnt) if(c%2===1) x^=k;\nconsole.log(x);",
+    "statement_en": "## Problem\n\nYou are given an array of non-negative integers. Find the XOR of all its elements together.\n\nXOR gives a 1 bit where the bits differ and a 0 where they are the same, so a value that appears twice cancels itself out.\n\nFor example, [1, 2, 4, 8] XORs to 15, and [5, 5, 5] XORs to 5.",
+    "input_format_en": "The first line has n. The second line has n integers.",
+    "output_format_en": "Print the XOR of the array.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "0 ≤ ai < 2^30",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "count-in-range-queries",

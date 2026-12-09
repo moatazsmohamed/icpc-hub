@@ -290,7 +290,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nlet m=Number(fs.readFileSync(0,'utf8').trim());\nconst coins=[100,50,10,5,1];\nlet c=0;\nfor(const v of coins){ c+=Math.floor(m/v); m%=v; }\nconsole.log(c);",
-    "brute": "const fs=require('fs');\nconst m=Number(fs.readFileSync(0,'utf8').trim());\nconst coins=[1,5,10,50,100];\nconst dp=new Array(m+1).fill(Infinity);\ndp[0]=0;\nfor(let x=1;x<=m;x++) for(const v of coins) if(x>=v) dp[x]=Math.min(dp[x], dp[x-v]+1);\nconsole.log(dp[m]);"
+    "brute": "const fs=require('fs');\nconst m=Number(fs.readFileSync(0,'utf8').trim());\nconst coins=[1,5,10,50,100];\nconst dp=new Array(m+1).fill(Infinity);\ndp[0]=0;\nfor(let x=1;x<=m;x++) for(const v of coins) if(x>=v) dp[x]=Math.min(dp[x], dp[x-v]+1);\nconsole.log(dp[m]);",
+    "statement_en": "## Problem\n\nYou need to pay a total of m pounds using notes of the denominations 1, 5, 10, 50 and 100. Find the smallest number of notes that adds up to exactly m.\n\nEvery denomination is available in unlimited supply, and what matters is the fewest notes, not just any split.\n\nFor example, 288 pounds takes 100 + 100 + 50 + 10 + 10 + 10 + 5 + 1 + 1 + 1, which is 10 notes.",
+    "input_format_en": "A single line with m.",
+    "output_format_en": "Print the smallest number of notes.",
+    "constraints_en": [
+      "1 ≤ m ≤ 100000",
+      "Denominations: 1, 5, 10, 50, 100",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "first-non-repeating-letter",
@@ -434,6 +442,14 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nfunction gcd(x,y){ while(y){ const t=x%y; x=y; y=t; } return x; }\nlet g=a[0];\nfor(let i=1;i<n;i++) g=gcd(g,a[i]);\nconsole.log(g);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nconst mn=Math.min(...a);\nlet best=1;\nfor(let k=1;k<=mn;k++){ let ok=true; for(const x of a) if(x%k!==0){ ok=false; break; } if(ok) best=k; }\nconsole.log(best);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nconst mn=Math.min(...a);\nlet best=1;\nfor(let k=1;k<=mn;k++){ let ok=true; for(const x of a) if(x%k!==0){ ok=false; break; } if(ok) best=k; }\nconsole.log(best);",
+    "statement_en": "## Problem\n\nYou are given n positive integers. Find the largest integer that divides all of them with no remainder.\n\nThat is the greatest common divisor of the whole array, and it can be built step by step: the gcd of the first two numbers, then the gcd of that result with the next number, and so on.\n\nFor example, for 12, 18 and 24 the gcd of 12 and 18 is 6 and the gcd of 6 and 24 is 6, so the answer is 6.",
+    "input_format_en": "The first line has n. The second line has n integers.",
+    "output_format_en": "Print the greatest common divisor.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "1 ≤ ai ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   }
 ]

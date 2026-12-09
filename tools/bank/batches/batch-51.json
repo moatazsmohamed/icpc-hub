@@ -65,7 +65,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconst seen=new Set();\nfor(const ch of s) if(ch>='a'&&ch<='z') seen.add(ch);\nconsole.log(seen.size===26?'YES':'NO');",
-    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nlet count=0;\nfor(let c=97;c<=122;c++){\n  if(s.includes(String.fromCharCode(c))) count++;\n}\nconsole.log(count===26?'YES':'NO');"
+    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nlet count=0;\nfor(let c=97;c<=122;c++){\n  if(s.includes(String.fromCharCode(c))) count++;\n}\nconsole.log(count===26?'YES':'NO');",
+    "statement_en": "## Problem\n\nYou are given a string of lowercase English letters and spaces. Decide whether the string contains every one of the 26 letters of the English alphabet at least once.\n\nFor example, \"thequickbrownfoxjumpsoverthelazydog\" is YES and \"abc\" is NO.\n\nCount the distinct letters that appear; 26 of them means YES.",
+    "input_format_en": "A single line with the string.",
+    "output_format_en": "Print YES or NO.",
+    "constraints_en": [
+      "1 ≤ length ≤ 200000",
+      "Lowercase English letters and spaces",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "sum-of-even-digits",

@@ -358,7 +358,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst n=d[p++];\nconst gas=d.slice(p,p+n); p+=n;\nconst cost=d.slice(p,p+n);\nlet totalGas=0, totalCost=0;\nfor(let i=0;i<n;i++){ totalGas+=gas[i]; totalCost+=cost[i]; }\nif(totalGas<totalCost){ console.log(-1); process.exit(0); }\nlet start=0, tank=0;\nfor(let i=0;i<n;i++){\n  tank += gas[i]-cost[i];\n  if(tank<0){ start=i+1; tank=0; }\n}\nconsole.log(start+1);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst n=d[p++];\nconst gas=d.slice(p,p+n); p+=n;\nconst cost=d.slice(p,p+n);\nlet answer=-1;\nfor(let s=0;s<n;s++){\n  let tank=0, ok=true;\n  for(let k=0;k<n;k++){\n    const i=(s+k)%n;\n    tank += gas[i]-cost[i];\n    if(tank<0){ ok=false; break; }\n  }\n  if(ok){ answer=s+1; break; }\n}\nconsole.log(answer);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst n=d[p++];\nconst gas=d.slice(p,p+n); p+=n;\nconst cost=d.slice(p,p+n);\nlet answer=-1;\nfor(let s=0;s<n;s++){\n  let tank=0, ok=true;\n  for(let k=0;k<n;k++){\n    const i=(s+k)%n;\n    tank += gas[i]-cost[i];\n    if(tank<0){ ok=false; break; }\n  }\n  if(ok){ answer=s+1; break; }\n}\nconsole.log(answer);",
+    "statement_en": "## Problem\n\nThere are n stations on a circle. Each station holds some petrol, and the distance to the next station consumes a known amount. You start with an empty tank at one station and must complete the whole circle. Find the number of the station to start from, or print -1 if it is impossible. A unique answer is guaranteed when one exists.\n\nFor example, with petrol [1, 2, 3, 4, 5] and cost [3, 4, 5, 1, 2] the start is station 4, counting from 1, because the total petrol is larger than the total cost.",
+    "input_format_en": "The first line has n. The second line has n numbers, the petrol. The third line has n numbers, the cost.",
+    "output_format_en": "Print the station number, counting from 1, or -1.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "0 ≤ values ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "count-occurrences-of-anagram",

@@ -282,7 +282,14 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconst c=new Array(10).fill(0);\nfor(const ch of s) c[ch.charCodeAt(0)-48]++;\nlet best=0;\nfor(let d=9;d>=0;d--) if(c[d]>c[best]) best=d;\nconsole.log(best);",
-    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nlet best=-1, bestC=-1;\nfor(let d=9;d>=0;d--){\n  const cnt=s.split(String(d)).length-1;\n  if(cnt>bestC){ bestC=cnt; best=d; }\n}\nconsole.log(best);"
+    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nlet best=-1, bestC=-1;\nfor(let d=9;d>=0;d--){\n  const cnt=s.split(String(d)).length-1;\n  if(cnt>bestC){ bestC=cnt; best=d; }\n}\nconsole.log(best);",
+    "statement_en": "## Problem\n\nYou are given a non-negative integer written as a string. Find the digit that repeats most often in it.\n\nIf several digits tie on the count, print the largest of them.\n\nFor example, in 1122333 the digit 3 appears 3 times, so the answer is 3, and in 9876 every digit appears once, so the answer is 9 because it is the largest.",
+    "input_format_en": "A single line with the number as a string.",
+    "output_format_en": "Print the most frequent digit.",
+    "constraints_en": [
+      "1 ≤ length of the string ≤ 100000",
+      "The string holds digits only"
+    ]
   },
   {
     "slug": "merge-two-sorted",
@@ -777,7 +784,14 @@
       }
     ],
     "solution": "const fs=require('fs');\nlet n=Number(fs.readFileSync(0,'utf8').trim());\nconst out=[];\nfor(let p=2; p*p<=n; p++){\n  while(n%p===0){ out.push(p); n/=p; }\n}\nif(n>1) out.push(n);\nconsole.log(out.join(' '));",
-    "brute": "const fs=require('fs');\nlet n=Number(fs.readFileSync(0,'utf8').trim());\nconst out=[];\nlet d=2;\nwhile(n>1){\n  if(n%d===0){ out.push(d); n/=d; }\n  else d++;\n}\nconsole.log(out.join(' '));"
+    "brute": "const fs=require('fs');\nlet n=Number(fs.readFileSync(0,'utf8').trim());\nconst out=[];\nlet d=2;\nwhile(n>1){\n  if(n%d===0){ out.push(d); n/=d; }\n  else d++;\n}\nconsole.log(out.join(' '));",
+    "statement_en": "## Problem\n\nYou are given an integer greater than one. Factor it into primes and print the factors in increasing order, repeating each factor as often as it appears.\n\nThe product of the printed factors must equal the original number.\n\nFor example, 12 = 2 × 2 × 3, so print 2 2 3, and a prime such as 97 is printed as it is.",
+    "input_format_en": "A single line with n.",
+    "output_format_en": "Print the prime factors separated by spaces.",
+    "constraints_en": [
+      "2 ≤ n ≤ 10^12",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "count-digits",

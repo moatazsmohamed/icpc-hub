@@ -255,7 +255,7 @@
     "title_en": "Sum of Proper Divisors",
     "topic": "Number Theory",
     "difficulty": "Easy",
-    "statement_ar": "## المسألة\n\nالقواسم الحقيقية للعدد n هي كل الأعداد اللي بتقسمه من غير العدد نفسه، وبتشمل 1.\n\nمعاك n، احسب مجموع قواسمه الحقيقية. لو n = 1 فالمجموع 0 لأن مفيش قواسم حقيقية.\n\nمثال: n = 220 قواسمه الحقيقية 1 و 2 و 4 و 5 و 10 و 11 و 20 و 22 و 44 و 55 و 110، ومجموعهم 284.",
+    "statement_ar": "## المسألة\n\nالقواسم الحقيقية للعدد n هي كل الأعداد الصحيحة الموجبة اللي بتقسمه من غير العدد نفسه، وبتشمل 1. المدخل موجب دايمًا فمفيش قواسم سالبة.\n\nمعاك n، احسب مجموع قواسمه الحقيقية. لو n = 1 فالمجموع 0 لأن مفيش قواسم حقيقية.\n\nمثال: n = 220 قواسمه الحقيقية 1 و 2 و 4 و 5 و 10 و 11 و 20 و 22 و 44 و 55 و 110، ومجموعهم 284.",
     "input_format": "سطر واحد فيه عدد صحيح n.",
     "output_format": "اطبع مجموع القواسم الحقيقية.",
     "constraints": [
@@ -321,7 +321,7 @@
     ],
     "solution": "const n=Number(require('fs').readFileSync(0,'utf8').trim()); if(n===1){ console.log(0); } else { let sum=1; for(let d=2; d*d<=n; d++){ if(n%d===0){ sum+=d; const other=n/d; if(other!==d) sum+=other; } } console.log(sum); }",
     "brute": "const n=Number(require('fs').readFileSync(0,'utf8').trim()); let sum=0; for(let d=1; d<n; d++) if(n%d===0) sum+=d; console.log(sum);",
-    "statement_en": "## Problem\n\nThe proper divisors of n are the numbers that divide it other than n itself, and they include 1.\n\nYou are given n. Find the sum of its proper divisors. For n = 1 the sum is 0, since it has no proper divisors.\n\nFor example, the proper divisors of 220 are 1, 2, 4, 5, 10, 11, 20, 22, 44, 55 and 110, and they add up to 284.",
+    "statement_en": "## Problem\n\nThe proper divisors of n are the positive integers that divide it other than n itself, and they include 1. The input is always positive, so negative divisors never come up.\n\nYou are given n. Find the sum of its proper divisors. For n = 1 the sum is 0, since it has no proper divisors.\n\nFor example, the proper divisors of 220 are 1, 2, 4, 5, 10, 11, 20, 22, 44, 55 and 110, and they add up to 284.",
     "input_format_en": "A single line with one integer n.",
     "output_format_en": "Print the sum of the proper divisors.",
     "constraints_en": [
@@ -836,7 +836,7 @@
     "title_en": "Count Divisors",
     "topic": "Math",
     "difficulty": "Easy",
-    "statement_ar": "## المسألة\n\nمعاك عدد صحيح موجب n، وعايز عدد القواسم الموجبة بتاعته. القاسم هو أي عدد صحيح يقسم n من غير باقي، وبيشمل 1 و n نفسه.\n\nمثال: n = 12 قواسمه 1 و 2 و 3 و 4 و 6 و 12، فالعدد 6.\n\nالمرور من 1 لـ n بسيط، بس الأسرع إنك تمشي لحد جذر n وتحسب القواسم في أزواج.",
+    "statement_ar": "## المسألة\n\nمعاك عدد صحيح موجب n، وعايز عدد القواسم الموجبة بتاعته. القاسم الموجب هو أي عدد صحيح موجب يقسم n من غير باقي، وبيشمل 1 و n نفسه. المدخل موجب دايمًا، والقواسم السالبة مش بتتحسب خالص.\n\nمثال: n = 12 قواسمه 1 و 2 و 3 و 4 و 6 و 12، فالعدد 6.\n\nالمرور من 1 لـ n بسيط، بس الأسرع إنك تمشي لحد جذر n وتحسب القواسم في أزواج.",
     "input_format": "سطر واحد فيه عدد صحيح n.",
     "output_format": "اطبع عدد القواسم.",
     "constraints": [
@@ -902,7 +902,7 @@
     ],
     "solution": "const n=Number(require('fs').readFileSync(0,'utf8').trim()); let c=0; for(let d=1; d*d<=n; d++){ if(n%d===0) c += (d*d===n) ? 1 : 2; } console.log(c);",
     "brute": "const n=Number(require('fs').readFileSync(0,'utf8').trim()); let c=0; for(let d=1; d<=n; d++) if(n%d===0) c++; console.log(c);",
-    "statement_en": "## Problem\n\nYou are given a positive integer n, and you want the number of its positive divisors. A divisor is any integer that divides n with no remainder, and it includes 1 and n itself.\n\nFor example, the divisors of 12 are 1, 2, 3, 4, 6 and 12, so the answer is 6.\n\nWalking from 1 to n is simple, but walking only up to the square root of n and counting divisors in pairs is faster.",
+    "statement_en": "## Problem\n\nYou are given a positive integer n, and you want the number of its positive divisors. A positive divisor is any positive integer that divides n with no remainder, and it includes 1 and n itself. The input is always positive, and negative divisors are never counted.\n\nFor example, the divisors of 12 are 1, 2, 3, 4, 6 and 12, so the answer is 6.\n\nWalking from 1 to n is simple, but walking only up to the square root of n and counting divisors in pairs is faster.",
     "input_format_en": "A single line with one integer n.",
     "output_format_en": "Print the number of divisors.",
     "constraints_en": [

@@ -10,7 +10,7 @@ import { conflict, forbidden, notFound } from '../lib/errors.js';
 import { optionalAuth, requireAuth, isAdmin } from '../lib/auth.js';
 import { submissionLimiter } from '../lib/rateLimit.js';
 import { clientIp } from '../lib/sanitize.js';
-import { SEALED_MESSAGE, loadSealedProblemIds, problemSealDecision } from '../lib/contestSeal.js';
+import { SEALED_MESSAGE, loadSealedProblemIds, problemSealDecision, sealedFilterValue } from '../lib/contestSeal.js';
 import { log } from '../lib/logger.js';
 import { remember } from '../lib/microCache.js';
 import { createHash } from 'node:crypto';
@@ -31,10 +31,21 @@ problemsRouter.get('/', optionalAuth, async (req, res, next) => {
   try {
     const query = parse(problemFilterSchema, req.query);
 
+    // مسائل مسابقة لسه مابدأتش مش بتظهر في البنك لحد غير الأدمن. بنستثنيها في
+    // الاستعلام نفسه مش بعد الصفحة، عشان العدّ (total) والترقيم يفضلوا مضبوطين:
+    // الفلترة بعد range كانت بتخلي total أكبر من عدد المسائل اللي بتتعرض،
+    // وصفحة كاملة تطلع فيها أقل من limit مسألة.
+    const sealedIds = isAdmin(req.user) ? new Set() : await loadSealedProblemIds(supabaseAdmin);
+    const sealedFilter = sealedFilterValue(sealedIds);
+
     let builder = supabaseAdmin
       .from('problems')
       .select(LIST_COLUMNS, { count: 'exact' })
-      .eq('is_published', true)
+      .eq('is_published', true);
+
+    if (sealedFilter) builder = builder.not('id', 'in', sealedFilter);
+
+    builder = builder
       // الترتيب لازم يكون حتمي: كود المسألة (A، B، …) متكرر على عشرات المسائل،
       // و`code` لوحده بيخلي Postgres يرجّع الصفوف بترتيب مختلف بين صفحة وصفحة،
       // فالصفحات بتكرر مسائل وتفوت مسائل تانية. `id` بيكسر التعادل.
@@ -46,23 +57,10 @@ problemsRouter.get('/', optionalAuth, async (req, res, next) => {
     if (query.difficulty) builder = builder.eq('difficulty', query.difficulty);
     if (query.q) builder = builder.ilike('title', `%${query.q.replace(/[%_\\]/g, '')}%`);
 
-    // مسائل مسابقة لسه مابدأتش مش بتظهر في البنك لحد غير الأدمن. الاستعلام ده
-    // مستقل عن استعلام الصفحة، فبيمشي معاه في نفس الوقت بدل ما يستناه.
-    // (مش متخزّن في كاش: لحظة بداية المسابقة لازم تظهر فورًا.)
-    const [sealedIds, page] = await Promise.all([
-      isAdmin(req.user) ? Promise.resolve(new Set()) : loadSealedProblemIds(supabaseAdmin),
-      builder,
-    ]);
-    if (sealedIds.size) {
-      // الفلترة بعد الاستعلام: نفس النتيجة، بس من غير رحلة زيادة للداتابيز.
-      // بنعيد الاستعلام بالسلب بس لو في مسائل مقفولة فعلًا.
-    }
-
-    const { data, error, count } = page;
+    const { data, error, count } = await builder;
     if (error) throw error;
 
     let items = data ?? [];
-    if (sealedIds.size) items = items.filter((p) => !sealedIds.has(p.id));
     let solvedIds = new Set();
     if (req.user && items.length) {
       const { data: accepted } = await supabaseAdmin

@@ -277,10 +277,15 @@ test('مفيش حالة اختبار بتخالف قيود المسألة — و
  * نفس عدد القيود، ونفس الأرقام والحدود فيها، وصيغة مدخل ومخرج موجودة.
  */
 function numbersIn(text) {
-  return (String(text).match(/\d+/g) ?? []).sort().join(',');
+  // الأرقام بإشارتها: سالب وموجب مختلفين، والأس بيتقارن كجزء من الرقم (10^9).
+  const normalized = String(text).replace(/[\u2212\u2013]/g, '-');
+  return (normalized.match(/-?\d+(?:\^\d+)?/g) ?? []).sort().join(',');
 }
 
 test('أمانة الترجمة: القيود الإنجليزية بنفس عدد وأرقام القيود العربية', () => {
+  // الحارس نفسه: تغيير إشارة حد لازم يتلقط.
+  assert.notEqual(numbersIn('-10^9 ≤ ai'), numbersIn('10^9 ≤ ai'), 'الحارس بيسقط إشارة السالب');
+  assert.notEqual(numbersIn('-10^9 ≤ ai'), numbersIn('-10^8 ≤ ai'), 'الحارس بيسقط قيمة الأس');
   const failures = [];
   for (const { file, problem } of everyProblem) {
     if (!isBilingual(problem)) continue;

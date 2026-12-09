@@ -485,7 +485,7 @@
         "text": "BFS أو DFS على كل مكوّن، ولما تلاقي ضلع طرفيه بنفس اللون اطبع NO."
       }
     ],
-    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], m=d[1];\nconst adj=Array.from({length:n+1},()=>[]);\nlet p=2;\nfor(let i=0;i<m;i++){ const u=d[p++], v=d[p++]; adj[u].push(v); adj[v].push(u); }\nconst color=new Array(n+1).fill(-1);\nlet ok=true;\nfor(let s=1;s<=n&&ok;s++){\n  if(color[s]!==-1) continue;\n  color[s]=0; const q=[s];\n  while(q.length&&ok){\n    const u=q.shift();\n    for(const v of adj[u]){\n      if(color[v]===-1){ color[v]=1-color[u]; q.push(v); }\n      else if(color[v]===color[u]){ ok=false; break; }\n    }\n  }\n}\nconsole.log(ok?'YES':'NO');",
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], m=d[1];\nconst adj=Array.from({length:n+1},()=>[]);\nlet p=2;\nfor(let i=0;i<m;i++){ const u=d[p++], v=d[p++]; adj[u].push(v); adj[v].push(u); }\nconst color=new Array(n+1).fill(-1);\nlet ok=true;\nfor(let s=1;s<=n&&ok;s++){\n  if(color[s]!==-1) continue;\n  color[s]=0; const q=[s]; let head=0;\n  while(head<q.length&&ok){\n    const u=q[head++];\n    for(const v of adj[u]){\n      if(color[v]===-1){ color[v]=1-color[u]; q.push(v); }\n      else if(color[v]===color[u]){ ok=false; break; }\n    }\n  }\n}\nconsole.log(ok?'YES':'NO');",
     "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], m=d[1];\nconst E=[]; let p=2;\nfor(let i=0;i<m;i++){ E.push([d[p++],d[p++]]); }\nlet ok=false;\nfor(let mask=0; mask<(1<<n) && !ok; mask++){\n  let good=true;\n  for(const [u,v] of E){\n    const a=(mask>>(u-1))&1, b=(mask>>(v-1))&1;\n    if(a===b){ good=false; break; }\n  }\n  if(good) ok=true;\n}\nconsole.log(ok?'YES':'NO');",
     "statement_en": "## Problem\n\nYou are given an undirected graph with n vertices and m edges. The graph is bipartite when its vertices can be split into two sets so that both ends of every edge lie in different sets.\n\nPrint YES if that is possible and NO otherwise.\n\nFor example, a square with four vertices and four edges forming a cycle of length 4 is bipartite, while a triangle is not, because it holds an odd cycle.",
     "input_format_en": "The first line contains n and m, followed by m lines each with u and v, an edge between two vertices.",
@@ -918,7 +918,7 @@
     "title_en": "GCD of Array",
     "topic": "Number Theory",
     "difficulty": "Easy",
-    "statement_ar": "## المسألة\n\nعندك مصفوفة أعداد صحيحة غير سالبة. المطلوب القاسم المشترك الأكبر لكل عناصرها، يعني أكبر عدد يقبل القسمة على كل عناصر المصفوفة من غير باقي.\n\nالصفر بيقبل القسمة على أي عدد، فوجوده مع عدد تاني مش بيغير الجواب.\n\nمثال: [12, 18, 24, 30] القاسم المشترك الأكبر ليهم 6.",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة أعداد صحيحة غير سالبة. المطلوب القاسم المشترك الأكبر لكل عناصرها: أكبر عدد صحيح موجب يقبل القسمة على كل عنصر غير صفري من غير باقي. الصفر نفسه بيقبل القسمة على أي عدد غير صفري، فوجوده مع عنصر تاني مش بيغير الجواب. ولو كل العناصر أصفار، الجواب 0.\n\nمثال: [12, 18, 24, 30] القاسم المشترك الأكبر ليهم 6.",
     "input_format": "السطر الأول فيه n، والسطر التاني فيه n عدد صحيح.",
     "output_format": "اطبع القاسم المشترك الأكبر.",
     "constraints": [

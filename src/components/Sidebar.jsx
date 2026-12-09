@@ -7,7 +7,6 @@ import { currentUser as sessionUser, initialsOf, clearSession } from '../lib/ses
 import { roleLabel } from '../lib/roles.js';
 import { logout } from '../lib/endpoints.js';
 import { useT } from '../i18n/index.js';
-import ThemeSwitch from './ThemeSwitch';
 
 
 export default function Sidebar() {
@@ -44,7 +43,6 @@ export default function Sidebar() {
           </Link>
           <span className="sidebar__brand-sub">{t('منصة تدريب ومسابقات')}</span>
         </div>
-        <ThemeSwitch iconOnly className="sidebar__theme" />
       </div>
 
       <div className="sidebar__section">{t('المنصة')}</div>
@@ -69,16 +67,18 @@ export default function Sidebar() {
       ))}
 
       <div className="sidebar__foot">
-        <div className="user-chip">
-          <span className="avatar">{user.initials}</span>
-          <div style={{ minWidth: 0 }}>
-            <div className="user-chip__name">{user.name}</div>
-            <div className="user-chip__role">
-              {user.role}
-              {user.team ? ` · ${user.team}` : ''}
+        {session && (
+          <div className="user-chip">
+            <span className="avatar">{user.initials}</span>
+            <div style={{ minWidth: 0 }}>
+              <div className="user-chip__name">{user.name}</div>
+              <div className="user-chip__role">
+                {user.role}
+                {user.team ? ` · ${user.team}` : ''}
+              </div>
             </div>
           </div>
-        </div>
+        )}
         {session ? (
           <button
             type="button"

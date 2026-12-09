@@ -27,6 +27,27 @@ const Privacy = lazy(() => import('./pages/Privacy'));
  * رابط الاستعادة ممكن يرجع على أي مسار حسب Site URL في Supabase، والتوكنات
  * بتبقى في الهاش. لو لقينا هاش استعادة، بنوديه لصفحة تعيين كلمة المرور.
  */
+/**
+ * انتهاء الجلسة (التجديد في api.js فشل): نحذّر صفحة الدخول بـ ?expired=1
+ * عشان المستخدم يعرف إن جلسته خلصت بدل ما يقابل أخطاء غامضة. الصفحات
+ * العامة (اللاندنج والبنك والقانوني) مش بتتحوّل — الجلسة مش لازمة ليها.
+ */
+const PUBLIC_PATHS = new Set(['/', '/login', '/forgot-password', '/reset-password', '/terms', '/privacy', '/problems', '/contest', '/leaderboard', '/start']);
+
+function SessionExpiryRedirect() {
+  const navigate = useNavigate();
+  const { pathname } = useLocation();
+  useEffect(() => {
+    const onExpired = () => {
+      if (PUBLIC_PATHS.has(pathname) || pathname.startsWith('/problem/') || pathname.startsWith('/u/')) return;
+      navigate('/login?expired=1', { replace: true });
+    };
+    window.addEventListener('icpc:session-expired', onExpired);
+    return () => window.removeEventListener('icpc:session-expired', onExpired);
+  }, [navigate, pathname]);
+  return null;
+}
+
 function RecoveryRedirect() {
   const navigate = useNavigate();
   const { pathname } = useLocation();
@@ -66,6 +87,7 @@ export default function App() {
   return (
     <>
       <RecoveryRedirect />
+      <SessionExpiryRedirect />
       <Suspense fallback={<div className="route-loading" role="status">{t('جاري التحميل…')}</div>}>
       <Routes>
       <Route path="/" element={<Landing />} />

@@ -81,4 +81,24 @@ export default {
     'The problem is published — but if you will use it in a contest that has not started yet, link it to the contest first.',
   'المسألة دي مش مربوطة بأي مسابقة. لو هتستخدمها في مسابقة لسه مابدأتش، اربطها بالمسابقة الأول — القفل بيبدأ من لحظة الربط.':
     'This problem is not linked to any contest. If you will use it in a contest that has not started yet, link it to the contest first — the lock starts the moment it is linked.',
+
+  // المستخدمون والأدوار
+  'إدارة كاملة للمسائل والمسابقات والأدوار: نشر وإلغاء نشر، تعديل، وترقية مدربين.':
+    'Full control of problems, contests, and roles: publish and unpublish, edit, and promote coaches.',
+  'المستخدمون': 'Users',
+  'المستخدمون والأدوار': 'Users & roles',
+  'دوّر بالاسم أو الـ handle': 'Search by name or handle',
+  'بحث في المستخدمين': 'Search users',
+  'المستخدم': 'User',
+  'الجامعة': 'University',
+  'الدور': 'Role',
+  'طلب مدرب': 'Coach request',
+  'طلب مدرب معلّق': 'Pending coach request',
+  'دور المستخدم': 'User role',
+  'ده حسابك — الدور بيتغيّر لحساب تاني بس': 'This is your account — roles change for other accounts only',
+  'الدور اتغيّر': 'Role updated',
+  'مفيش مستخدمين': 'No users',
+  'مينفعش تغيّر دور حسابك بنفسك': "You can't change your own role",
+  'ده الأدمن الوحيد على المنصة — عيّن أدمن تاني الأول': 'This is the only admin on the platform — appoint another admin first',
+  'المستخدم مش موجود': 'User not found',
 };

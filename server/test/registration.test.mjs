@@ -1,10 +1,10 @@
 /**
  * اختبارات التسجيل.
  *
- * القواعد الحالية (بعد قرار اختيار الدور):
- *   • التسجيل بياخد student أو coach بس، والقيمة الافتراضية student.
- *   • 'admin' مستحيل يجي من العميل — 400 قبل ما الطلب يوصل لـ Supabase،
- *     وTrigger handle_new_user بيعيد نفس الفحص (شوف migration 0005).
+ * القواعد الحالية:
+ *   • التسجيل بيبدأ student دايمًا: أي role جاي من العميل بيتجاهل،
+ *     وTrigger handle_new_user بيفرض نفس القاعدة (شوف migration 0008).
+ *   • الترقية لـ coach/admin بأدمن بس من لوحة الإدارة (roleChange.js).
  *   • email_confirm: false دايمًا — الحساب مابيفتحش غير بعد تأكيد الإيميل.
  *   • الرد واحد في كل الحالات (مفيش كشف إن الإيميل مسجّل).
  */
@@ -21,16 +21,14 @@ import { parse, registerSchema } from '../src/lib/validate.js';
 
 const base = { name: 'معتز', email: 'moataz@icpc.test', password: 'longenough1' };
 
-test('الدور الافتراضي طالب لما مفيش دور في الطلب', () => {
+test('التسجيل بيبدأ طالب دايمًا', () => {
   const body = parse(registerSchema, base);
-  assert.equal(body.role, 'student');
   assert.equal(buildCreateUserPayload(body).user_metadata.role, 'student');
 });
 
-test('التسجيل كمدرب بيعدي وبيروح Supabase كـ coach', () => {
+test('محاولة التسجيل كمدرب بتتجاهل: الحساب بيبدأ student', () => {
   const body = parse(registerSchema, { ...base, role: 'coach' });
-  assert.equal(body.role, 'coach');
-  assert.equal(buildCreateUserPayload(body).user_metadata.role, 'coach');
+  assert.equal(buildCreateUserPayload(body).user_metadata.role, 'student');
 });
 
 test('التسجيل كطالب صريح بيفضل student', () => {
@@ -38,13 +36,10 @@ test('التسجيل كطالب صريح بيفضل student', () => {
   assert.equal(buildCreateUserPayload(body).user_metadata.role, 'student');
 });
 
-test('admin مرفوض من التسجيل (400) قبل ما يوصل لأي حاجة', () => {
-  assert.throws(() => parse(registerSchema, { ...base, role: 'admin' }), /مشكلة/);
-});
-
-test('أي دور برّه student/coach مرفوض', () => {
-  for (const role of ['teacher', 'ADMIN', 'root', '', 1, null]) {
-    assert.throws(() => parse(registerSchema, { ...base, role }), /مشكلة/, `لازم يرفض ${JSON.stringify(role)}`);
+test('admin من التسجيل مستحيل: أي دور جاي من العميل بيتجاهل', () => {
+  for (const role of ['admin', 'teacher', 'ADMIN', 'root', '', 1, null]) {
+    const payload = buildCreateUserPayload(parse(registerSchema, { ...base, role }));
+    assert.equal(payload.user_metadata.role, 'student', `role=${JSON.stringify(role)} لازم يبقى student`);
   }
 });
 
@@ -66,7 +61,7 @@ test('الحقول الغريبة في الـ body مش بتوصل لـ Supabase
   const body = parse(registerSchema, { ...base, role: 'coach', email_confirm: true, points: 500, is_admin: true });
   const payload = buildCreateUserPayload(body);
   assert.equal(payload.email_confirm, false);
-  assert.equal(payload.user_metadata.role, 'coach');
+  assert.equal(payload.user_metadata.role, 'student');
   assert.equal(payload.user_metadata.points, undefined);
   assert.equal(payload.user_metadata.is_admin, undefined);
   assert.equal(payload.points, undefined);

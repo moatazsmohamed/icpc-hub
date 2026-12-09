@@ -40,10 +40,10 @@ test('register: رد 202 من غير جلسة = محتاج تأكيد إيميل
     assert.equal('session' in result, false);
     assert.equal('user' in result, false);
     assert.equal(sent.url.endsWith('/api/auth/register'), true);
-    // اتغيّر بقرار من المستخدم: صفحة الدخول بقت بتختار طالب/مدرب والدور
-    // بيتبعت مع التسجيل (اختبارات registerRole.test.mjs بتغطي الحالتين).
-    assert.equal(sent.body.role, 'coach', 'الدور المختار بيتبعت مع التسجيل');
-    assert.deepEqual(Object.keys(sent.body).sort(), ['email', 'name', 'password', 'role']);
+    // عقد التسجيل الحالي: الحساب بيبدأ student دايمًا والسيرفر بيفرض ده —
+    // الواجهة مابتبعتش role أصلًا حتى لو المتصل عدّاه (شوف registerRole.test.mjs).
+    assert.equal('role' in sent.body, false, 'مفيش حقل دور في طلب التسجيل');
+    assert.deepEqual(Object.keys(sent.body).sort(), ['email', 'name', 'password']);
   } finally {
     restore();
   }

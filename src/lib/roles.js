@@ -20,9 +20,9 @@ export function isAdmin(role) {
   return role === 'admin';
 }
 
-/** فين يروح المستخدم بعد تسجيل الدخول: الأدمن للوحته، والمدرب لوحته، والباقي لبنك المسائل. */
+/** فين يروح المستخدم بعد تسجيل الدخول: الأدمن للوحته، والمدرب للوحة فريقه، والطالب لملفه (لوحته الشخصية: تقدمه وآخر تسليماته). */
 export function landingPathFor(role) {
   if (isAdmin(role)) return '/admin';
   if (role === 'coach') return '/coach';
-  return '/problems';
+  return '/profile';
 }

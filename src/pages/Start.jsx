@@ -21,7 +21,7 @@ async function loadBank() {
 
 export default function Start() {
   const t = useT();
-  const { data } = useResource(loadBank);
+  const { data, loading, error, reload } = useResource(loadBank);
   const [level, setLevel] = useState('beginner');
 
   useEffect(() => {
@@ -102,7 +102,7 @@ export default function Start() {
         </div>
       </section>
 
-      <section className="start-picks" aria-labelledby="start-picks-title">
+      <section className="start-picks" aria-labelledby="start-picks-title" aria-busy={loading}>
         <h2 className="start-h2" id="start-picks-title">
           <IconCheck width={17} height={17} />
           {t('أول 3 مسائل ليك')}
@@ -110,8 +110,19 @@ export default function Start() {
         <p className="start-picks__note">
           {t('كلها {level} ومن مواضيع مختلفة — ابدأ بأي واحدة.', { level: t(current.label) })}
         </p>
-        {picks.length === 0 ? (
-          <p className="start-picks__empty">{t('المسائل بتحمّل دلوقتي — جرّب تحديث الصفحة بعد لحظة.')}</p>
+        {loading ? (
+          <p className="start-picks__empty" role="status" aria-live="polite">
+            {t('جاري تحميل المسائل…')}
+          </p>
+        ) : error ? (
+          <div className="start-picks__empty" role="alert">
+            <p>{t('المسائل مش متاحة دلوقتي. جرّب تاني.')}</p>
+            <button type="button" className="btn btn--secondary btn--sm" onClick={reload}>
+              {t('حاول تاني')}
+            </button>
+          </div>
+        ) : picks.length === 0 ? (
+          <p className="start-picks__empty">{t('مفيش مسائل متاحة للمستوى ده دلوقتي.')}</p>
         ) : (
           <ol className="start-picks__list">
             {picks.map((problem, index) => (

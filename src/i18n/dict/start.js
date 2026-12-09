@@ -35,7 +35,8 @@ export default {
   'أول 3 مسائل ليك': 'Your first 3 problems',
   'كلها {level} ومن مواضيع مختلفة — ابدأ بأي واحدة.':
     'All {level}, each from a different topic. Start with any one.',
-  'المسائل بتحمّل دلوقتي — جرّب تحديث الصفحة بعد لحظة.':
-    'Problems are still loading. Refresh the page in a moment.',
+  'جاري تحميل المسائل…': 'Loading problems…',
+  'المسائل مش متاحة دلوقتي. جرّب تاني.': 'Problems are unavailable right now. Try again.',
+  'مفيش مسائل متاحة للمستوى ده دلوقتي.': 'No problems are available at this level yet.',
   'شوف البنك كله': 'See the whole bank',
 };

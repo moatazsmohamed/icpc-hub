@@ -6,6 +6,8 @@
   display: grid;
   gap: 18px;
   max-width: 820px;
+  margin-inline: auto;
+  width: 100%;
 }
 
 .cm-head {

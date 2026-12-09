@@ -44,4 +44,7 @@ export default {
   'سجّل الدخول عشان تشوف التسليمات اللحظية.': 'Sign in to see the live submission feed.',
   'مفيش محاكاة منشورة دلوقتي.': 'No contest is published right now.',
   'المسابقة خلصت': 'Contest finished',
+  'الترتيب بعدد المسائل المحلولة ثم مجموع الجزاء · مفيش تجميد في المسابقة دي':
+    'Ranked by problems solved, then total penalty · no freeze in this contest',
+  'من غير تجميد': 'No freeze',
 };

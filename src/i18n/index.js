@@ -77,13 +77,36 @@ function lookup(text) {
   return text;
 }
 
+// الإنجليزية: «1 days» غلط. القاموس والأنماط بترجّع الجمع دايمًا، فبنصلّح
+// المفرد بعد التعويض في مكان واحد — بيغطي النصوص الجاهزة والأنماط معًا.
+const SINGULAR = {
+  days: 'day',
+  problems: 'problem',
+  attempts: 'attempt',
+  teams: 'team',
+  contests: 'contest',
+  tests: 'test',
+  hours: 'hour',
+  minutes: 'minute',
+  submissions: 'submission',
+  members: 'member',
+  users: 'user',
+  weeks: 'week',
+  items: 'item',
+  rounds: 'round',
+};
+
+function singularizeEnglish(out) {
+  return out.replace(/\b1 (days|problems|attempts|teams|contests|tests|hours|minutes|submissions|members|users|weeks|items|rounds)\b/g, (m, plural) => `1 ${SINGULAR[plural]}`);
+}
+
 export function translate(text, vars) {
   if (typeof text !== 'string') return text;
   let out = current === 'en' ? lookup(text) : text;
   if (vars) {
     out = out.replace(/\{(\w+)\}/g, (m, key) => (vars[key] !== undefined ? String(vars[key]) : m));
   }
-  return out;
+  return current === 'en' ? singularizeEnglish(out) : out;
 }
 
 export function useLanguage() {

@@ -176,6 +176,45 @@ button {
   height: 30px;
 }
 
+/* الاسم المكتوب حيّ جنب أيقونة mark (بديل صورة lockup — شوف Brand.jsx) */
+.brand__wordmark {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 19px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  margin-inline-start: 8px;
+  white-space: nowrap;
+}
+
+.brand__wordmark-b {
+  color: var(--accent);
+}
+
+.topbar .brand__wordmark {
+  font-size: 12px;
+  margin-inline-start: 6px;
+}
+
+.auth-mobile-brand .brand__wordmark {
+  font-size: 16px;
+}
+
+/* الـ stacked: الأيقونة فوق الاسم المكتوب (شاشات الدخول) */
+.brand--stacked {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.brand--stacked .brand__wordmark {
+  margin: 16px 0 0;
+}
+
+.auth__wordmark .brand__wordmark {
+  font-size: 46px;
+}
+
 .sidebar__brand-sub {
   display: block;
   margin-top: 6px;
@@ -351,6 +390,12 @@ button {
   gap: 10px;
 }
 
+.topbar__switches {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
 /* زر قائمة الموبايل — مخفي على سطح المكتب (السايدبار ظاهر).
    محدَّد بـ .topbar__actions عشان يغلب .btn اللي بيحدد display بعد كده. */
 .topbar__actions .topbar__menu {
@@ -433,16 +478,19 @@ button {
 
 .btn--primary:hover {
   background: var(--accent-strong);
+  color: var(--on-accent);
 }
 
 .btn--secondary {
-  background: var(--accent-2-soft);
-  border-color: var(--accent-2-line);
-  color: var(--accent-2-text);
+  background: var(--accent-soft);
+  border-color: var(--accent-line);
+  color: var(--accent);
 }
 
 .btn--secondary:hover {
-  background: rgba(108, 92, 231, 0.22);
+  background: var(--accent-soft);
+  border-color: var(--accent-strong);
+  color: var(--accent-strong);
 }
 
 .btn--ghost {
@@ -454,6 +502,56 @@ button {
 .btn--ghost:hover {
   background: rgba(var(--tint), 0.04);
   border-color: var(--border-strong);
+}
+
+.btn--danger {
+  background: var(--danger);
+  border: 1px solid var(--danger);
+  color: var(--on-accent);
+}
+
+.btn--danger:hover:not(:disabled) {
+  filter: brightness(0.92);
+}
+
+.btn--danger:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* حذف الحساب — كان في legal.css (مستورد في الشروط/الخصوصية بس) فكان
+   القسم بلا تنسيق في الملف الشخصي. مكانه هنا مع باقي مكوّنات الأزرار. */
+.delete-account {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 420px;
+}
+
+.delete-account__warn {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.delete-account__field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.delete-account__error {
+  margin: 0;
+  font-size: 13px;
+  color: var(--hard);
 }
 
 .btn--block {
@@ -558,10 +656,15 @@ button {
   padding-inline-end: 34px;
   background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%),
     linear-gradient(135deg, var(--muted) 50%, transparent 50%);
-  background-position: calc(0% + 16px) 19px, calc(0% + 11px) 19px;
+  /* في المنتصف الرأسي: بيشتغل مع أي ارتفاع (الافتراضي 42 أو المخصص 32-33) */
+  background-position: right 16px center, right 11px center;
   background-size: 5px 5px, 5px 5px;
   background-repeat: no-repeat;
   cursor: pointer;
+}
+
+.select:dir(rtl) {
+  background-position: left 16px center, left 11px center;
 }
 
 .select option {
@@ -579,6 +682,37 @@ button {
   font-size: 12.5px;
   font-weight: 600;
   color: var(--text-dim);
+}
+
+/* حقل كلمة المرور بزرار إظهار/إخفاء */
+.field__pass {
+  position: relative;
+  display: block;
+}
+
+.field__pass .input {
+  padding-inline-end: 44px;
+}
+
+.field__pass-btn {
+  position: absolute;
+  inset-inline-end: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.field__pass-btn:hover {
+  color: var(--text);
+  background: rgba(var(--tint), 0.06);
 }
 
 .search {
@@ -821,6 +955,67 @@ button {
   transform: translateY(-2px);
   border-color: var(--accent-line);
   box-shadow: 0 22px 44px -32px rgba(34, 211, 174, 0.55);
+}
+
+/* هياكل تحميل (skeleton): نفس شكل الكارت الحقيقي لحد ما البيانات توصل */
+.skel-card {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  padding: 16px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  min-height: 168px;
+}
+
+.skel-bar {
+  height: 12px;
+  border-radius: 6px;
+  background: rgba(var(--tint), 0.07);
+  animation: skel-pulse 1.4s ease-in-out infinite;
+}
+
+.skel-bar--title {
+  height: 16px;
+  width: 62%;
+}
+
+.skel-bar--short {
+  width: 42%;
+}
+
+@keyframes skel-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skel-bar {
+    animation: none;
+  }
+}
+
+/* أهداف لمس أكبر على الشاشات الصغيرة (فلاتر وأزرار صغيرة) */
+@media (max-width: 720px) {
+  .chip {
+    min-height: 40px;
+    padding-inline: 14px;
+  }
+
+  .btn--sm {
+    min-height: 38px;
+  }
+
+  .pager__page {
+    min-width: 40px;
+    height: 40px;
+  }
 }
 
 .problem-card__top {
@@ -1091,9 +1286,13 @@ button {
   font-size: 12.5px;
   border-radius: 9px;
   padding-inline: 10px 28px;
-  background-position: calc(0% + 13px) 14px, calc(0% + 8px) 14px;
+  background-position: right 13px center, right 8px center;
   direction: ltr;
   font-family: var(--font-en);
+}
+
+.editor-bar__lang:dir(rtl) {
+  background-position: left 13px center, left 8px center;
 }
 
 .editor-bar__spacer {
@@ -1114,7 +1313,7 @@ button {
   align-items: center;
   justify-content: center;
   gap: 10px;
-  min-height: 330px;
+  min-height: 440px;
   color: var(--muted);
   background: var(--editor-bg);
   border-radius: var(--radius-md);
@@ -1144,7 +1343,7 @@ button {
 }
 
 .editor-host .cm-scroller {
-  max-height: 330px;
+  max-height: 460px;
 }
 
 .console {
@@ -2650,11 +2849,6 @@ button {
   justify-content: center;
 }
 
-.sidebar__theme {
-  margin-inline-start: auto;
-  align-self: flex-start;
-}
-
 /* زراير شاشة الدخول: جنب بعض */
 
 @media (max-width: 560px) {
@@ -2679,9 +2873,13 @@ button {
   .editor-bar {
     padding: 10px;
   }
-  .editor-bar__lang {
+  .editor-card .editor-bar__lang {
     flex: 1 1 100%;
     min-width: 0;
+    background-position: right 13px center, right 8px center;
+  }
+  .editor-card .editor-bar__lang:dir(rtl) {
+    background-position: left 13px center, left 8px center;
   }
   .editor-bar__spacer {
     display: none;

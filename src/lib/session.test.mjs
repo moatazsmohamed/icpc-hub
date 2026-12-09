@@ -91,6 +91,18 @@ test('قيمة بايظة في التخزين مبتكسرش الصفحة', () =
   assert.equal(local.getItem('icpc.session'), null, 'القيمة البايظة لازم تتشال');
 });
 
+test('"افتكرني" متشال: الجلسة في sessionStorage بس ومش في localStorage', () => {
+  const local = fakeStore();
+  const session = fakeStore();
+  useWindow(local, session);
+
+  saveSession(sample, { remember: false });
+
+  assert.deepEqual(getSession(), sample, 'الجلسة شغالة في التاب الحالي');
+  assert.equal(local.dump()['icpc.session'], undefined, 'مفيش نسخة دائمة في localStorage');
+  assert.equal(session.dump()['icpc.session'], JSON.stringify(sample), 'الجلسة في sessionStorage بس');
+});
+
 test('تسجيل الخروج بيمسح الجلسة من كل الأماكن', () => {
   const local = fakeStore();
   const session = fakeStore();

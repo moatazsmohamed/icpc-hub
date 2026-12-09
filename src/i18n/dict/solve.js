@@ -67,4 +67,10 @@ export default {
   'كل تلميح بيتفتح من السيرفر وبيتسجل هناك — الخصم بيتحسب على التسليم في السيرفر، مش من المتصفح.':
     'Every hint opens from the server and is recorded there — the penalty is computed on the server at submission, not in the browser.',
   'التصحيح لسه شغال. النتيجة هتظهر هنا وفي': 'Still judging. The result will appear here and in',
+
+  // بوابة الزائر في صفحة الحل
+  'سجّل دخولك الأول عشان تفتح التلميحات': 'Sign in first to open hints',
+  'سجّل دخولك الأول عشان تسلّم': 'Sign in first to submit',
+  'تقدر تقرا البيان وتتصفح المسائل من غير حساب — الحل والتسليم والتلميحات محتاجين تسجيل دخول.':
+    'You can read the statement and browse problems without an account — solving, submitting, and hints require sign-in.',
 };

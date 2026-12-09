@@ -72,6 +72,14 @@ export default function ProblemBank() {
     setSearchParams(writeFilters(filters), { replace: true });
   }, [filters, setSearchParams]);
 
+  // تصفّح عملي: البنك بيوصل لمئات المسائل، وتصييرهم كلهم مرة واحدة تقيل
+  // وبيطوّل الصفحة بلا نهاية. 24 في الصفحة، والصفحة بترجع للأولى مع أي فلتر.
+  const PAGE_SIZE = 24;
+  const [page, setPage] = useState(1);
+  useEffect(() => {
+    setPage(1);
+  }, [topic, diff, status, query, sort]);
+
   const items = data?.items ?? [];
   const topics = useMemo(() => [...new Set(items.map((p) => p.topic))], [items]);
   const difficulties = ['Easy', 'Medium', 'Hard'];
@@ -83,6 +91,25 @@ export default function ProblemBank() {
   const canFilterStatus = Boolean(getSession()?.user) || items.some((p) => p.solved);
 
   const stats = data?.stats ?? { solved: 0, total: 0, acceptance: 0, attempts: 0, streak: 0, rank: null };
+
+  const pageCount = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+  const safePage = Math.min(page, pageCount);
+  const visible = filtered.slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE);
+  const pageNumbers = useMemo(() => {
+    if (pageCount <= 7) return Array.from({ length: pageCount }, (_, i) => i + 1);
+    const near = [safePage - 1, safePage, safePage + 1].filter((n) => n >= 1 && n <= pageCount);
+    return [...new Set([1, pageCount, ...near])].sort((a, b) => a - b);
+  }, [pageCount, safePage]);
+
+  const goToPage = (next) => {
+    const target = Math.min(Math.max(1, next), pageCount);
+    setPage(target);
+    const grid = document.querySelector('.problem-grid');
+    if (grid) {
+      const y = grid.getBoundingClientRect().top + window.scrollY - 86;
+      window.scrollTo({ top: Math.max(0, y) });
+    }
+  };
 
   return (
     <AppShell title={t('بنك المسائل')} crumb="بنك المسائل">
@@ -123,6 +150,8 @@ export default function ProblemBank() {
         </div>
       </div>
 
+      {/* أرقام شخصية: للزائر بتظهر أصفار مضللة، فبنخفي الصف كله */}
+      {Boolean(getSession()?.user) && (
       <div className="stat-row">
         <Stat
           label={t('مسائل محلولة')}
@@ -157,6 +186,7 @@ export default function ProblemBank() {
           icon={<IconTrophy width={14} height={14} />}
         />
       </div>
+      )}
 
       <div className="filters">
         <div className="filters__row">
@@ -264,7 +294,23 @@ export default function ProblemBank() {
         )}
       </div>
 
-      {loading && !items.length && <div className="card empty">{t('جاري تحميل المسائل من الـ API…')}</div>}
+      {loading && !items.length && (
+        <>
+          <div className="problem-grid" aria-busy="true" aria-hidden="true">
+            {Array.from({ length: 6 }).map((_, i) => (
+              <div className="skel-card" key={i}>
+                <span className="skel-bar skel-bar--short" />
+                <span className="skel-bar skel-bar--title" />
+                <span className="skel-bar" style={{ width: '78%' }} />
+                <span className="skel-bar skel-bar--short" />
+              </div>
+            ))}
+          </div>
+          <p className="muted" role="status" style={{ margin: 0, fontSize: 13 }}>
+            {t('جاري تحميل المسائل من الـ API…')}
+          </p>
+        </>
+      )}
 
       {!loading && !items.length && error && (
         <div className="card empty">
@@ -286,7 +332,7 @@ export default function ProblemBank() {
         <div className="card empty">{t('مفيش مسائل مطابقة للفلتر ده. جرّب تشيل فلتر أو تغيّر كلمة البحث.')}</div>
       ) : (
         <div className="problem-grid">
-          {filtered.map((p) => (
+          {visible.map((p) => (
             <ProblemCard key={p.slug} problem={p} />
           ))}
         </div>
@@ -294,11 +340,40 @@ export default function ProblemBank() {
 
       <div className="pager">
         <span>
-          {t('بتشوف')} <b style={{ color: 'var(--text-dim)' }}>{filtered.length}</b> {t('من {n} مسألة', { n: items.length })}
+          {t('بتشوف')}{' '}
+          <b style={{ color: 'var(--text-dim)' }}>
+            {filtered.length ? (safePage - 1) * PAGE_SIZE + 1 : 0}–{Math.min(safePage * PAGE_SIZE, filtered.length)}
+          </b>{' '}
+          {t('من {n} مسألة', { n: items.length })}
         </span>
-        <span>
-          {t('نسب الحل محسوبة من التسليمات الحقيقية على المنصة')}
-        </span>
+        {pageCount > 1 && (
+          <nav className="pager__pages" aria-label={t('صفحات المسائل')}>
+            <button type="button" className="pager__page" disabled={safePage <= 1} onClick={() => goToPage(safePage - 1)}>
+              {t('السابق')}
+            </button>
+            {pageNumbers.map((n, i) =>
+              n === pageNumbers[i - 1] + 1 || i === 0 ? (
+                <button
+                  key={n}
+                  type="button"
+                  className={`pager__page${n === safePage ? ' pager__page--active' : ''}`}
+                  aria-current={n === safePage ? 'page' : undefined}
+                  onClick={() => goToPage(n)}
+                >
+                  {n}
+                </button>
+              ) : (
+                <span key={`gap-${n}`} aria-hidden="true" style={{ color: 'var(--muted-2)', alignSelf: 'center' }}>
+                  …
+                </span>
+              ),
+            )}
+            <button type="button" className="pager__page" disabled={safePage >= pageCount} onClick={() => goToPage(safePage + 1)}>
+              {t('التالي')}
+            </button>
+          </nav>
+        )}
+        <span>{t('نسب الحل محسوبة من التسليمات الحقيقية على المنصة')}</span>
       </div>
     </AppShell>
   );

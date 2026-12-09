@@ -1,9 +1,9 @@
 <div align="center">
 
 <!-- اللوجو الكامل (public/brand/icpc-hub-logo.png) بييجي مع PR الهوية #5.
-     لحد ما يتمرّج، بنستخدم علامة المشروع الموجودة في public/favicon.svg.
+     لحد ما يتمرّج، بنستخدم علامة المشروع الموجودة في public/favicon-512.png.
      بعد الدمج: استبدل السطر اللي تحت بـ public/brand/icpc-hub-logo.png -->
-<img src="public/favicon.svg" alt="ICPC Hub" width="84" />
+<img src="public/favicon-512.png" alt="ICPC Hub" width="84" />
 
 # ICPC Hub
 

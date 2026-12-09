@@ -397,6 +397,8 @@ export function teamFromApi(data) {
   const totalSolved = members.reduce((sum, m) => sum + m.solved, 0);
 
   return {
+    // السيرفر بيحدد نطاق العرض: coach/admin بيشوفوا الفريق كله، والعضو نفسه بس
+    viewerRole: data.viewer_role ?? 'coach',
     team: {
       id: data.team?.id,
       name: data.team?.name ?? 'فريقك',

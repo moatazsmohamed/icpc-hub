@@ -74,7 +74,17 @@ export default function CoachDashboard() {
     );
   }
 
-  const { team, members, topics, mastery, alerts, weeklyActivity, stats, topicStats = [] } = data;
+  const { team, members, topics, mastery, alerts, weeklyActivity, stats, topicStats = [], viewerRole } = data;
+
+  const exportReport = () => {
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'team-report.json';
+    a.click();
+    URL.revokeObjectURL(url);
+  };
   const activeMember = members.find((m) => m.id === memberId) ?? members[0] ?? null;
   const activeTimeline = activeMember?.timeline ?? [];
   const maxAttempts = Math.max(1, ...activeTimeline.map((d) => d.attempts));
@@ -109,11 +119,23 @@ export default function CoachDashboard() {
             <IconClock width={13} height={13} />
             {t('آخر تحديث')}: {updatedLabel}
           </span>
-          <button className="btn btn--secondary btn--sm" type="button">
+          <button className="btn btn--secondary btn--sm" type="button" onClick={exportReport}>
             {t('تصدير التقرير')}
           </button>
         </div>
       </div>
+
+      {viewerRole === 'member' && (
+        <div className="alert" role="status">
+          <span className="alert__icon">
+            <IconUsers width={16} height={16} />
+          </span>
+          <div style={{ minWidth: 0 }}>
+            <div className="alert__title">{t('إنت عضو في الفريق')}</div>
+            <div className="alert__text">{t('الأرقام المعروضة هنا تسليماتك وإتقانك إنت بس — لوحة الفريق الكاملة بتظهر للمدرب.')}</div>
+          </div>
+        </div>
+      )}
 
       <div className="kpi-row">
         <Stat
@@ -232,9 +254,8 @@ export default function CoachDashboard() {
                   <div style={{ minWidth: 0 }}>
                     <div className="alert__title">{t(a.title)}</div>
                     <div className="alert__text">{t(a.text)}</div>
-                    <button className="btn btn--ghost btn--sm" type="button" style={{ marginTop: 8 }}>
-                      {t(a.action)}
-                    </button>
+                    {/* مفيش إجراء خلف التنبيهات الحالية (مفيش endpoint إرسال/حجز) —
+                        التنبيه معلومة للمدرب، مش زرار وهمي. */}
                   </div>
                 </div>
               ))}

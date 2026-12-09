@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import Brand from '../components/Brand';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { IconCheck, IconBolt, IconTarget, IconUsers } from '../components/Icons';
+import { IconCheck, IconBolt, IconEye, IconTarget, IconUsers } from '../components/Icons';
 import { adoptSession, login, register } from '../lib/endpoints.js';
 import { API_CONFIGURED, API_HOST } from '../lib/api.js';
 import { request } from '../lib/api.js';
@@ -46,12 +46,14 @@ export default function Login() {
       alive = false;
     };
   }, []);
-  // الصفحة الرئيسية بتبعت `?mode=register&role=coach` على زرار "سجل كمدرب"،
-  // فالفورم بيفتح على التسجيل والدور الصح من أول لحظة.
+  // الصفحة الرئيسية بتبعت `?mode=register&role=coach` على زرار "سجل كمدرب":
+  // النية دي بتظهر ملحوظة إن دور المدرب بيحتاج موافقة أدمن بعد التسجيل
+  // (الحساب بيبدأ student دايمًا — محدش يرقّي نفسه).
   const [searchParams] = useSearchParams();
   const [mode, setMode] = useState(() => (searchParams.get('mode') === 'register' ? 'register' : 'login'));
-  // الدور بيتختار قبل التسجيل، وبيظهر على وضع الدخول ووضع إنشاء الحساب.
-  const [role, setRole] = useState(() => (searchParams.get('role') === 'coach' ? 'coach' : 'student'));
+  const coachIntent = searchParams.get('role') === 'coach';
+  const [remember, setRemember] = useState(true);
+  const [showPassword, setShowPassword] = useState(false);
   // مفيش أي بيانات دخول مكتوبة في الكود: كل اللي بيوصل للمتصفح بيتشاف.
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -61,8 +63,13 @@ export default function Login() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(null);
   // لينك التأكيد في الإيميل بيرجع هنا بـ `?confirmed=1`، فنقول للطالب إن حسابه اتفتح.
+  // وانتهاء الجلسة (تجديد التوكن فشل) بيرجع بـ `?expired=1` من App.jsx.
   const [notice, setNotice] = useState(() =>
-    searchParams.get('confirmed') === '1' ? 'الإيميل اتأكد. تقدر تدخل دلوقتي.' : null,
+    searchParams.get('confirmed') === '1'
+      ? 'الإيميل اتأكد. تقدر تدخل دلوقتي.'
+      : searchParams.get('expired') === '1'
+        ? 'جلستك انتهت. سجّل دخول تاني عشان تكمل.'
+        : null,
   );
 
   const goToApp = (user) => {
@@ -114,7 +121,7 @@ export default function Login() {
     setNotice(null);
     try {
       if (mode === 'login') {
-        const session = await login({ email, password });
+        const session = await login({ email, password, remember });
         goToApp(session.user);
         return;
       }
@@ -125,12 +132,16 @@ export default function Login() {
         name,
         handle: handle || undefined,
         university: university || undefined,
-        role,
+        remember,
       });
 
       // الـ API بيرد 202 من غير جلسة: الحساب اتعمل بس محتاج تأكيد الإيميل.
       if (result?.needsEmailConfirmation) {
-        setNotice(result.message);
+        setNotice(
+          coachIntent
+            ? `${result.message} ${t('لو ناوي تدرب فريق: بعد ما تأكد إيميلك وتدخل، اطلب دور المدرب من ملفك الشخصي والأدمن هيفعّله.')}`
+            : result.message,
+        );
         setMode('login');
         setPassword('');
         return;
@@ -204,44 +215,12 @@ export default function Login() {
             </p>
           </div>
 
-          <div className="auth-role">
-            <span className="auth-role__label" id="auth-role-label">
-              {t('نوع الحساب')}
-            </span>
-            <div className="auth-tabs auth-tabs--role" role="radiogroup" aria-labelledby="auth-role-label">
-              <button
-                type="button"
-                role="radio"
-                aria-checked={role === 'student'}
-                className={`auth-tab ${role === 'student' ? 'auth-tab--active' : ''}`}
-                onClick={() => {
-                  setRole('student');
-                  setError(null);
-                }}
-              >
-                {t('طالب')}
-              </button>
-              <button
-                type="button"
-                role="radio"
-                aria-checked={role === 'coach'}
-                className={`auth-tab ${role === 'coach' ? 'auth-tab--active' : ''}`}
-                onClick={() => {
-                  setRole('coach');
-                  setError(null);
-                }}
-              >
-                {t('مدرب')}
-              </button>
+          {mode === 'register' && coachIntent && (
+            <div className="auth-note" role="status">
+              <span style={{ color: 'var(--accent)' }}>●</span>
+              <span>{t('حساب المدرب بيحتاج موافقة أدمن: اعمل حسابك عادي، وبعد تأكيد الإيميل اطلب دور المدرب من ملفك الشخصي والأدمن هيفعّله.')}</span>
             </div>
-            <span className="auth-role__hint">
-              {mode === 'register'
-                ? role === 'coach'
-                  ? t('متابعة فريق')
-                  : t('تدريب ومحاكاة')
-                : t('الدخول واحد للطالب والمدرب — الدور بيتحدد وقت إنشاء الحساب.')}
-            </span>
-          </div>
+          )}
 
           <div className="auth-tabs" role="tablist" aria-label={t('الدخول أو إنشاء حساب')}>
             <button
@@ -322,26 +301,44 @@ export default function Login() {
               placeholder="name@university.edu.eg"
               autoComplete="email"
               required
+              aria-invalid={error ? true : undefined}
+              aria-describedby={error ? 'auth-form-error' : undefined}
             />
           </label>
 
           <label className="field">
             <span className="field__label">{t('كلمة المرور')}</span>
-            <input
-              className="input"
-              type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="••••••••"
-              autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
-              minLength={mode === 'register' ? 10 : 1}
-              required
-            />
+            <span className="field__pass">
+              <input
+                className="input"
+                type={showPassword ? 'text' : 'password'}
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="••••••••"
+                autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
+                minLength={mode === 'register' ? 10 : 1}
+                required
+                aria-invalid={error ? true : undefined}
+                aria-describedby={error ? 'auth-form-error' : undefined}
+              />
+              <button
+                type="button"
+                className="field__pass-btn"
+                aria-label={t(showPassword ? 'إخفاء كلمة المرور' : 'إظهار كلمة المرور')}
+                aria-pressed={showPassword}
+                onClick={(e) => {
+                  e.preventDefault();
+                  setShowPassword((v) => !v);
+                }}
+              >
+                <IconEye width={17} height={17} />
+              </button>
+            </span>
           </label>
 
           <div className="auth-row">
             <label className="check">
-              <input type="checkbox" defaultChecked />
+              <input type="checkbox" checked={remember} onChange={(e) => setRemember(e.target.checked)} />
               <span>{t('افتكرني على الجهاز ده')}</span>
             </label>
             <Link to="/forgot-password" className="auth-row__link">
@@ -362,7 +359,7 @@ export default function Login() {
           )}
 
           {error && (
-            <div className="auth-note" role="alert">
+            <div className="auth-note" role="alert" id="auth-form-error">
               <span style={{ color: 'var(--hard)' }}>●</span>
               <span>
                 {t(error)}

@@ -76,6 +76,8 @@ export default function DeleteAccount() {
               autoComplete="current-password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
+              aria-invalid={error ? true : undefined}
+              aria-describedby={error ? 'delete-account-error' : undefined}
             />
           </label>
           <label className="delete-account__field">
@@ -86,9 +88,15 @@ export default function DeleteAccount() {
               dir="ltr"
               value={confirm}
               onChange={(e) => setConfirm(e.target.value)}
+              aria-invalid={error ? true : undefined}
+              aria-describedby={error ? 'delete-account-error' : undefined}
             />
           </label>
-          {error ? <p className="delete-account__error">{error}</p> : null}
+          {error ? (
+            <p className="delete-account__error" role="alert" id="delete-account-error">
+              {t(error)}
+            </p>
+          ) : null}
           <button className="btn btn--danger btn--sm" type="submit" disabled={!canSubmit}>
             {busy ? t('بيتحذف…') : t('احذف الحساب نهائيًا')}
           </button>

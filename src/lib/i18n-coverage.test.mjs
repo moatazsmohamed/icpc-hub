@@ -9,11 +9,14 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 import { EN_DICT } from '../i18n/dict/index.js';
 import PATTERNS from '../i18n/dict/patterns.js';
 
-const SRC = path.resolve(new URL('..', import.meta.url).pathname);
+// fileURLToPath مش pathname: على ويندوز pathname بيبقى /C:/... ومتشفّر (non-ASCII)،
+// فبيبوّظ المسار لو اسم المجلد فيه حروف غير لاتينية.
+const SRC = fileURLToPath(new URL('..', import.meta.url));
 
 function walk(dir, out = []) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {

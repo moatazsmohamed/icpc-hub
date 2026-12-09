@@ -42,4 +42,39 @@ export default {
   'اللوحة بتتعبّى من التسليمات المقبولة في الفترة اللي فوق. أول ما حد يحل مسألة، اسمه بيظهر هنا.':
     'The board fills up from accepted submissions in the period above. As soon as someone solves a problem, their name shows up here.',
   'روح لبنك المسائل': 'Go to the problem bank',
+
+  // بوابة الزائر + الإعلانات والمسابقات + طلب دور المدرب
+  'ملفك الشخصي وتقدمك بيظهر بعد تسجيل الدخول.': 'Your profile and progress appear after sign-in.',
+  'آخر الإعلانات': 'Latest announcements',
+  'من مدربين المنصة والأدمن': 'From platform coaches and admins',
+  'لسه مفيش إعلانات.': 'No announcements yet.',
+  'مسابقات منشورة': 'Published contests',
+  'الأقرب في الوقت': 'Soonest first',
+  'تبدأ': 'Starts',
+  'تنتهي': 'Ends',
+  'لسه مفيش مسابقات منشورة.': 'No published contests yet.',
+  'دور المدرب': 'Coach role',
+  'لو بتدرب فريق، اطلب تفعيل دور المدرب والأدمن هيوافق عليه من لوحة الإدارة.':
+    'If you coach a team, request coach activation — an admin approves it from the admin panel.',
+  'اطلب دور مدرب': 'Request coach role',
+  'بيتبعت…': 'Sending…',
+  'الطلب اتبعت. أول ما الأدمن يفعّل دور المدرب هتلاقي لوحة المدرب ظاهرة في التنقّل.':
+    'Request sent. As soon as an admin activates coach access, the coach dashboard will appear in your navigation.',
+  'مش قادر أبعت الطلب دلوقتي': "I can't send the request right now",
+  'طلب دور المدرب اتبعت قبل كده — الأدمن بيراجعه من لوحة الإدارة': 'A coach request was already sent — an admin reviews it in the admin panel',
+  'حسابك دوره مش طالب — دور المدرب مفعّل عندك بالفعل أو أعلى': 'Your role is not student — coach access is already active (or higher)',
+
+  // حذف الحساب (DeleteAccount) + رسالة السيرفر
+  'حذف الحساب': 'Delete account',
+  'بيشيل حسابك وكل تسليماتك وعضويتك في الفرق. الخطوة دي نهائية ومش ممكن ترجع.':
+    'It removes your account, all your submissions, and your team memberships. This step is final and irreversible.',
+  'لو عندك فريق كمدرب، لازم تحذفه أو تنقل ملكيته الأول قبل حذف الحساب.':
+    'If you own a team as a coach, you must delete or transfer it before deleting your account.',
+  'اكتب DELETE للتأكيد': 'Type DELETE to confirm',
+  'احذف الحساب نهائيًا': 'Delete account permanently',
+  'بيتحذف…': 'Deleting…',
+  'الحساب اتحذف': 'Account deleted',
+  'كل بياناتك اتشالت. هنرجعك للصفحة الرئيسية.': 'All your data has been removed. Taking you back to the home page.',
+  'مش عارفين نحذف الحساب دلوقتي. جرّب تاني.': "We can't delete the account right now. Try again.",
+  'كلمة المرور غلط.': 'Wrong password.',
 };

@@ -76,6 +76,25 @@ async function withToken(token, fn) {
   }
 }
 
+/**
+ * تبنّي جلسة جاهزة جاية من رابط تأكيد الإيميل.
+ *
+ * Supabase بيرجّع التوكنات في الهاش بعد ما الإيميل يتأكد (`type=signup`)،
+ * فبنستخدمها على طول بدل ما نطلب من الطالب يكتب الإيميل والباسورد تاني بعد
+ * ما أكّد — وده كان بيخلي اللي بيأكد إيميله يحس إن حسابه مش متسجل.
+ */
+export async function adoptSession({ access_token, refresh_token, expires_at }) {
+  const profile = await withToken(access_token, () => api.get('/api/auth/me'));
+  const session = {
+    access_token,
+    refresh_token: refresh_token ?? null,
+    expires_at: expires_at ? Number(expires_at) : null,
+    user: profile.user,
+  };
+  saveSession(session);
+  return session;
+}
+
 /** نسيت كلمة المرور: السيرفر بيطلب من Supabase يبعت رابط الاستعادة. */
 export const requestPasswordReset = (email) =>
   api.post('/api/auth/forgot-password', { email }, { auth: false });

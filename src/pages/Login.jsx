@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import Brand from '../components/Brand';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { IconCheck, IconBolt, IconTarget, IconUsers } from '../components/Icons';
-import { login, register } from '../lib/endpoints.js';
+import { adoptSession, login, register } from '../lib/endpoints.js';
 import { API_CONFIGURED, API_HOST } from '../lib/api.js';
 import { request } from '../lib/api.js';
 import { useT } from '../i18n/index.js';
@@ -68,6 +68,43 @@ export default function Login() {
   const goToApp = (user) => {
     navigate(landingPathFor(user?.role));
   };
+
+  // رابط تأكيد الإيميل بيرجع بتوكنات جاهزة في الهاش (`type=signup`)، فبنستخدمها
+  // على طول: اللي أكّد إيميله بيدخل من غير ما يكتب الإيميل والباسورد تاني.
+  // روابط الاستعادة (`type=recovery`) مش بتتلمس هنا — صفحتها ليها.
+  useEffect(() => {
+    const raw = String(window.location.hash || '').replace(/^#/, '');
+    if (!raw) return undefined;
+    const params = new URLSearchParams(raw);
+    const accessToken = params.get('access_token');
+    if (!accessToken || params.get('type') === 'recovery') return undefined;
+
+    let alive = true;
+    setBusy(true);
+    setNotice('بنجهّز حسابك…');
+    adoptSession({
+      access_token: accessToken,
+      refresh_token: params.get('refresh_token'),
+      expires_at: params.get('expires_at'),
+    })
+      .then((session) => {
+        if (!alive) return;
+        window.history.replaceState({}, '', window.location.pathname);
+        goToApp(session.user);
+      })
+      .catch(() => {
+        if (!alive) return;
+        window.history.replaceState({}, '', window.location.pathname);
+        setBusy(false);
+        setNotice('الإيميل اتأكد. سجّل دخولك.');
+      });
+
+    return () => {
+      alive = false;
+    };
+    // مرة واحدة عند فتح الصفحة
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const submit = async (e) => {
     e.preventDefault();

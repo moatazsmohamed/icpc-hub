@@ -220,3 +220,13 @@ test('كل مسألة فيها مودولاس كمدخل: الحل والـ brut
 
   assert.deepEqual(failures, []);
 });
+
+test('مفيش حل مرجعي بيعمل dequeue بـ shift() — ده بيحوّل الطابور لـ O(n²)', () => {
+  // shift() على مصفوفة بينقل كل العناصر، فطابور بيكبر لـ n بيبقى تربيعي حتى لو
+  // الخوارزمية نفسها خطية. الحل: مؤشر رأس أو deque حقيقي (pushFront/popFront).
+  const offenders = everyProblem
+    .filter(({ problem }) => /\.shift\(\)/.test(problem.solution ?? ''))
+    .map(({ file, problem }) => `${file}:${problem.slug}`);
+
+  assert.deepEqual(offenders, [], 'حل مرجعي بيستخدم shift() على طابور');
+});

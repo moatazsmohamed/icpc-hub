@@ -1,9 +1,18 @@
 /**
- * تحقق حي من محرك التصحيح على ce.judge0.com — بنفس كود الإنتاج
- * (runOnJudge0 + effectiveLimits)، من غير أي نشر.
+ * تحقق حي من محرك التصحيح — بنفس كود الإنتاج، وعلى المحرك اللي الإعدادات
+ * بتقول عليه دلوقتي (judge0 أو الـ judge service بتاعنا على VPS).
+ *
+ *   cd server
+ *   JUDGE_BACKEND=judge0 JUDGE0_ALLOW_HIDDEN_TESTS=1 npm run judge:live-check
+ *   JUDGE_BACKEND=docker JUDGE_SERVICE_URL=http://127.0.0.1:2358 \
+ *     JUDGE_SERVICE_TOKEN=<التوكن> npm run judge:live-check
+ *
+ * بيتحقق من: قبول بثلاث لغات، جواب غلط، خطأ ترجمة، وحلقة لا نهائية (TLE).
+ * وبيقيس كمان الحدود الفعلية لكل لغة من limits.js — نفس اللي بيحصل في الإنتاج.
  */
-import { runOnJudge0 } from '../src/judge/judge0.js';
+import { judgeSubmission } from '../src/judge/index.js';
 import { effectiveLimits } from '../src/judge/limits.js';
+import { config } from '../src/config.js';
 
 const sumTests = [
   { input: '2 3\n', expected_output: '5\n', is_sample: true },
@@ -61,13 +70,15 @@ const cases = [
   },
 ];
 
+console.log(`المحرك المظبوط: JUDGE_BACKEND=${config.JUDGE_BACKEND}\n`);
+
 let failures = 0;
 for (const c of cases) {
   const limits = effectiveLimits({ language: c.language, time_limit_ms: c.base, memory_limit_mb: 256 });
   const started = Date.now();
   let out;
   try {
-    out = await runOnJudge0({
+    out = await judgeSubmission({
       language: c.language,
       code: c.code,
       tests: c.tests,
@@ -90,11 +101,11 @@ for (const c of cases) {
           : statuses.includes('time_limit');
   if (!ok) failures += 1;
   console.log(
-    `${ok ? '✓' : '✗'} ${c.name}: status=${out.status} tests=[${statuses.join(',')}] ` +
+    `${ok ? '✓' : '✗'} ${c.name}: backend=${out.backend} status=${out.status} tests=[${statuses.join(',')}] ` +
       `limit=${limits.time_limit_ms}ms mem=${limits.memory_limit_mb}MB ` +
       `times=${out.tests.map((t) => t.time_ms).join('/')}ms (${Date.now() - started}ms للنداء)`,
   );
 }
 
-console.log(failures ? `\nفشل ${failures} من ${cases.length}` : `\n${cases.length}/${cases.length} عدّت على المحرك الحي`);
+console.log(failures ? `\nفشل ${failures} من ${cases.length}` : `\n${cases.length}/${cases.length} عدّت على ${config.JUDGE_BACKEND}`);
 process.exit(failures ? 1 : 0);

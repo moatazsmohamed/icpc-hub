@@ -143,3 +143,35 @@ ufw enable
 - **التصحيح مقفول** (`JUDGE_BACKEND=none`) هو وضع النشر الحالي على Vercel؛
   لما الجهاز يوصل، التغيير هو سطر واحد في `api.env`:
   `JUDGE_BACKEND=docker` + `JUDGE_SERVICE_URL` + `JUDGE_SERVICE_TOKEN`.
+
+## ١٠) الانتقال من Judge0 للـ VPS (الخطة الجاهزة للتنفيذ)
+
+الوضع الحالي: الإنتاج على Vercel بيحكم بـ`JUDGE_BACKEND=judge0` (خدمة عامة
+مجانية). لما بيانات الـ VPS توصل، النقل بيبقى ٤ خطوات من غير أي كود جديد:
+
+1. **الجهاز:** الأقسام ١–٦ فوق (Docker + الصور التلاتة + systemd + ufw)،
+   وبعدها `sudo -u icpc-judge ./smoke-test.sh` لازم يعدي كله.
+2. **الاتصال:** الـ judge على `127.0.0.1:2358` والـ API على نفس الجهاز.
+   لو الـ API فضل على Vercel (مش مستضاف على الـ VPS)، محتاج نفق —
+   Cloudflare Tunnel بتوكن، والـ judge يفضل مربوط بـlocalhost.
+3. **إعدادات الـ API:** على Vercel، غيّر التلاتة دول وأعد النشر:
+   - `JUDGE_BACKEND=docker`
+   - `JUDGE_SERVICE_URL=http://127.0.0.1:2358` (أو عنوان النفق)
+   - `JUDGE_SERVICE_TOKEN=<نفس التوكن اللي في /etc/icpc-hub/judge.env>`
+   و`JUDGE0_ALLOW_HIDDEN_TESTS` يتشال (مش محتاجينه خلاص: التستات المخفية
+   بقت بتفضل عندنا).
+4. **التحقق (نفس الأمر اللي اتشغّل على judge0):**
+   ```bash
+   cd server && JUDGE_BACKEND=docker JUDGE_SERVICE_URL=... JUDGE_SERVICE_TOKEN=... \
+     npm run judge:live-check     # 6/6، وكل سطر بيقول backend=docker
+   ```
+   + تسليم حقيقي من الواجهة، و`journalctl -u icpc-api | grep judge.finished`
+   بيوري `backend: "docker"`.
+
+**الرجوع في ثانية:** رجّع `JUDGE_BACKEND=judge0` + `JUDGE0_ALLOW_HIDDEN_TESTS=1`
+وأعد النشر. الحكم بيرجع للخدمة العامة زي ما كان، من غير أي تغيير في الداتابيز
+(الـ verdicts القديمة متسجلة باسم المحرك اللي حكمها).
+
+**اللي بيتحسّن بعد النقل:** التستات المخفية بتفضل عندنا (مش بتطلع لخدمة
+عامة)، سقف الاستخدام بيبقى سيرفرنا، ونسخ اللغات بتتحدد من صورنا مش من خدمة
+بتغيّر نسخها.

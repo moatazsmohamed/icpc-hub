@@ -3,7 +3,7 @@
     "slug": "sum-of-digits-string",
     "code": "A",
     "title": "مجموع أرقام عدد كبير",
-    "title_en": "Sum of Digits",
+    "title_en": "Sum of the Digits of a Large Number",
     "topic": "Math",
     "difficulty": "Easy",
     "statement_ar": "## المسألة\n\nعندك عدد صحيح غير سالب مكتوب كنص، وممكن يكون طويل جدًا لدرجة إنه ما يتخزنش في متغير عادي من نوع عدد صحيح.\n\nالمطلوب مجموع أرقام العدد ده، يعني تجمع كل رقم من أرقامه وتطلع الناتج. الأصفار مش بتأثر في المجموع، والعدد نفسه ممكن يبدأ بصفر.\n\nمثال: العدد 12345 مجموع أرقامه 1 + 2 + 3 + 4 + 5 = 15، والعدد 0 مجموعه 0، والعدد 1000000 مجموعه 1.",
@@ -17,11 +17,15 @@
     "samples": [
       {
         "input": "12345\n",
-        "output": "15\n"
+        "output": "15\n",
+        "explanation_ar": "1 + 2 + 3 + 4 + 5 = 15.",
+        "explanation_en": "1 + 2 + 3 + 4 + 5 = 15."
       },
       {
         "input": "0\n",
-        "output": "0\n"
+        "output": "0\n",
+        "explanation_ar": "الصفر رقم واحد قيمته صفر، فالمجموع صفر.",
+        "explanation_en": "Zero is a single digit worth nothing, so the sum is 0."
       }
     ],
     "tests": [
@@ -64,13 +68,20 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nlet sum=0;\nfor(const ch of s) sum+=ch.charCodeAt(0)-48;\nconsole.log(sum);",
-    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nlet sum=0;\nfor(let i=0;i<s.length;i++) sum+=Number(s[i]);\nconsole.log(sum);"
+    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nlet sum=0;\nfor(let i=0;i<s.length;i++) sum+=Number(s[i]);\nconsole.log(sum);",
+    "statement_en": "## Problem\n\nYou are given a non-negative integer written as a string, and it can be so long that it does not fit in an ordinary integer variable.\n\nFind the sum of its digits, that is add up every digit and print the total. Zeros do not change the sum, and the number itself may start with a zero.\n\nFor example, the digits of 12345 add to 1 + 2 + 3 + 4 + 5 = 15, the number 0 sums to 0, and 1000000 sums to 1.",
+    "input_format_en": "One line with the number as a string.",
+    "output_format_en": "Print the sum of the digits.",
+    "constraints_en": [
+      "1 ≤ length of the string ≤ 100000",
+      "The string holds digits from 0 to 9 only"
+    ]
   },
   {
     "slug": "second-max-element",
     "code": "B",
     "title": "تاني أكبر قيمة",
-    "title_en": "Second Maximum",
+    "title_en": "Second Largest Value",
     "topic": "Data Structures",
     "difficulty": "Easy",
     "statement_ar": "## المسألة\n\nعندك مصفوفة أعداد صحيحة. المطلوب تاني أكبر قيمة مختلفة في المصفوفة.\n\nلو كل القيم متساوية أو المصفوفة فيها قيمة واحدة بس، اطبع -1 لأن مفيش تاني أكبر.\n\nمثال: [1, 5, 3, 5, 2] أكبر قيمة 5 وتاني أكبر قيمة 3، فالجواب 3.",
@@ -85,11 +96,15 @@
     "samples": [
       {
         "input": "5\n1 5 3 5 2\n",
-        "output": "3\n"
+        "output": "3\n",
+        "explanation_ar": "أكبر قيمة 5 وتاني أكبر قيمة مختلفة 3.",
+        "explanation_en": "The largest value is 5 and the second largest distinct value is 3."
       },
       {
         "input": "2\n4 4\n",
-        "output": "-1\n"
+        "output": "-1\n",
+        "explanation_ar": "القيمتين متساويتين، فمفيش تاني أكبر.",
+        "explanation_en": "Both values are equal, so there is no second largest."
       }
     ],
     "tests": [
@@ -132,7 +147,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nlet first=-Infinity, second=-Infinity;\nfor(const x of a){\n  if(x>first){ second=first; first=x; }\n  else if(x<first && x>second) second=x;\n}\nconsole.log(second===-Infinity?-1:second);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nconst uniq=[...new Set(a)].sort((x,y)=>y-x);\nconsole.log(uniq.length>=2?uniq[1]:-1);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nconst uniq=[...new Set(a)].sort((x,y)=>y-x);\nconsole.log(uniq.length>=2?uniq[1]:-1);",
+    "statement_en": "## Problem\n\nYou are given an array of integers. Find the second largest distinct value in the array.\n\nIf every value is the same, or the array holds a single value, print -1 because there is no second largest.\n\nFor example, in [1, 5, 3, 5, 2] the largest value is 5 and the second largest is 3, so the answer is 3.",
+    "input_format_en": "The first line contains n, and the second line contains n integers.",
+    "output_format_en": "Print the second largest distinct value, or -1.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ ai ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "char-frequency-max",
@@ -152,11 +175,15 @@
     "samples": [
       {
         "input": "aabbbcc\n",
-        "output": "b\n"
+        "output": "b\n",
+        "explanation_ar": "b اتكرر 3 مرات، و a مرتين و c مرتين.",
+        "explanation_en": "b appears 3 times, while a and c appear twice each."
       },
       {
         "input": "abc\n",
-        "output": "a\n"
+        "output": "a\n",
+        "explanation_ar": "كل حرف ظهر مرة واحدة، فالأول أبجديًا a.",
+        "explanation_en": "Every character appears once, so the alphabetically first one, a, wins."
       }
     ],
     "tests": [
@@ -199,13 +226,20 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconst c=new Array(26).fill(0);\nfor(const ch of s) c[ch.charCodeAt(0)-97]++;\nlet best=0;\nfor(let i=1;i<26;i++) if(c[i]>c[best]) best=i;\nconsole.log(String.fromCharCode(97+best));",
-    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconst uniq=[...new Set(s.split(''))].sort();\nlet best=uniq[0], bestC=-1;\nfor(const ch of uniq){\n  const cnt=s.split('').filter(x=>x===ch).length;\n  if(cnt>bestC){ best=ch; bestC=cnt; }\n}\nconsole.log(best);"
+    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconst uniq=[...new Set(s.split(''))].sort();\nlet best=uniq[0], bestC=-1;\nfor(const ch of uniq){\n  const cnt=s.split('').filter(x=>x===ch).length;\n  if(cnt>bestC){ best=ch; bestC=cnt; }\n}\nconsole.log(best);",
+    "statement_en": "## Problem\n\nYou are given a string of lowercase English letters. Find the character that appears more often than any other.\n\nIf several characters share the highest count, print the one that comes first alphabetically.\n\nFor example, in \"aabbbcc\" the most frequent character is b, with 3 occurrences.",
+    "input_format_en": "One line with the string.",
+    "output_format_en": "Print the most frequent character.",
+    "constraints_en": [
+      "1 ≤ length of the string ≤ 100000",
+      "The string contains lowercase English letters only"
+    ]
   },
   {
     "slug": "max-sum-window-k",
     "code": "D",
     "title": "أكبر مجموع نافذة",
-    "title_en": "Maximum Sum Window of Size K",
+    "title_en": "Largest Window Sum",
     "topic": "Data Structures",
     "difficulty": "Medium",
     "statement_ar": "## المسألة\n\nعندك مصفوفة أعداد صحيحة وعدد k. المطلوب أكبر مجموع لأي مقطع متصل طوله k بالظبط.\n\nكل عناصر المصفوفة ممكن تكون سالبة، والمقطع لازم يكون طوله k.\n\nمثال: [1, 2, 3, 4, 5] و k = 3، المقاطع هي 1+2+3 = 6 و 2+3+4 = 9 و 3+4+5 = 12، فالأكبر 12.",
@@ -220,11 +254,15 @@
     "samples": [
       {
         "input": "5 3\n1 2 3 4 5\n",
-        "output": "12\n"
+        "output": "12\n",
+        "explanation_ar": "المجموع التلاتة 6 و 9 و 12، والأكبر 12.",
+        "explanation_en": "The three sums are 6, 9 and 12, and the largest is 12."
       },
       {
         "input": "3 1\n5 6 7\n",
-        "output": "7\n"
+        "output": "7\n",
+        "explanation_ar": "طول النافذة 1، فأكبر مجموع هو أكبر عنصر وهو 7.",
+        "explanation_en": "The window has length 1, so the largest sum is the largest element, 7."
       }
     ],
     "tests": [
@@ -267,13 +305,21 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1], a=d.slice(2,2+n);\nlet sum=0;\nfor(let i=0;i<k;i++) sum+=a[i];\nlet best=sum;\nfor(let i=k;i<n;i++){ sum+=a[i]-a[i-k]; if(sum>best) best=sum; }\nconsole.log(best);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1], a=d.slice(2,2+n);\nlet best=-Infinity;\nfor(let i=0;i+k<=n;i++){\n  let s=0;\n  for(let j=i;j<i+k;j++) s+=a[j];\n  if(s>best) best=s;\n}\nconsole.log(best);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1], a=d.slice(2,2+n);\nlet best=-Infinity;\nfor(let i=0;i+k<=n;i++){\n  let s=0;\n  for(let j=i;j<i+k;j++) s+=a[j];\n  if(s>best) best=s;\n}\nconsole.log(best);",
+    "statement_en": "## Problem\n\nYou are given an array of integers and a number k. Find the largest sum of any contiguous block of exactly k elements.\n\nEvery element can be negative, and the block must have length exactly k.\n\nFor example, for [1, 2, 3, 4, 5] and k = 3 the blocks are 1+2+3 = 6, 2+3+4 = 9 and 3+4+5 = 12, so the largest is 12.",
+    "input_format_en": "The first line contains n and k, and the second line contains n integers.",
+    "output_format_en": "Print the largest sum.",
+    "constraints_en": [
+      "1 ≤ k ≤ n ≤ 200000",
+      "-10^9 ≤ ai ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "rotate-matrix-90",
     "code": "E",
     "title": "تدوير المصفوفة 90 درجة",
-    "title_en": "Rotate Matrix 90 Degrees",
+    "title_en": "Rotate the Matrix 90 Degrees",
     "topic": "Data Structures",
     "difficulty": "Medium",
     "statement_ar": "## المسألة\n\nعندك مصفوفة بعدد صفوف r وأعمدة c. المطلوب تدويرها 90 درجة في اتجاه عقارب الساعة.\n\nبعد التدوير عدد الصفوف بيبقى c وعدد الأعمدة بيبقى r، وأول عمود في الأصل بيبقى أول صف بالعكس.\n\nمثال: مصفوفة 2×3 قيمها 1 2 3 و 4 5 6 بتصبح 2×3 تانية قيمها 4 1 و 5 2 و 6 3.",
@@ -289,11 +335,15 @@
     "samples": [
       {
         "input": "2 3\n1 2 3\n4 5 6\n",
-        "output": "4 1\n5 2\n6 3\n"
+        "output": "4 1\n5 2\n6 3\n",
+        "explanation_ar": "العمود الأول 1 و 4 بقى أول صف بالعكس 4 و 1، وهكذا لباقي الأعمدة.",
+        "explanation_en": "The first column, 1 and 4, becomes the first row reversed as 4 and 1, and the same happens to the other columns."
       },
       {
         "input": "1 1\n7\n",
-        "output": "7\n"
+        "output": "7\n",
+        "explanation_ar": "مصفوفة 1×1، فالتدوير مابيغيرهاش.",
+        "explanation_en": "A 1×1 matrix, which the rotation leaves unchanged."
       }
     ],
     "tests": [
@@ -336,13 +386,22 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst rc=lines[0].trim().split(/\\s+/).map(Number);\nconst r=rc[0], c=rc[1];\nconst g=lines.slice(1,1+r).map(l=>l.trim().split(/\\s+/).map(Number));\nconst out=Array.from({length:c},()=>new Array(r));\nfor(let i=0;i<r;i++) for(let j=0;j<c;j++) out[j][r-1-i]=g[i][j];\nconsole.log(out.map(row=>row.join(' ')).join('\\n'));",
-    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst rc=lines[0].trim().split(/\\s+/).map(Number);\nconst r=rc[0], c=rc[1];\nlet g=lines.slice(1,1+r).map(l=>l.trim().split(/\\s+/).map(Number));\n// transpose ثم اعكس كل صف\nconst t=Array.from({length:c},()=>new Array(r));\nfor(let i=0;i<r;i++) for(let j=0;j<c;j++) t[j][i]=g[i][j];\nconst out=t.map(row=>row.slice().reverse());\nconsole.log(out.map(row=>row.join(' ')).join('\\n'));"
+    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst rc=lines[0].trim().split(/\\s+/).map(Number);\nconst r=rc[0], c=rc[1];\nlet g=lines.slice(1,1+r).map(l=>l.trim().split(/\\s+/).map(Number));\n// transpose ثم اعكس كل صف\nconst t=Array.from({length:c},()=>new Array(r));\nfor(let i=0;i<r;i++) for(let j=0;j<c;j++) t[j][i]=g[i][j];\nconst out=t.map(row=>row.slice().reverse());\nconsole.log(out.map(row=>row.join(' ')).join('\\n'));",
+    "statement_en": "## Problem\n\nYou are given a matrix with r rows and c columns. Rotate it 90 degrees clockwise.\n\nAfter the rotation there are c rows and r columns, and the first column of the original becomes the first row reversed.\n\nFor example, a 2×3 matrix with the rows 1 2 3 and 4 5 6 becomes a 3×2 matrix with the rows 4 1, 5 2 and 6 3.",
+    "input_format_en": "The first line contains r and c, followed by r lines each with c integers.",
+    "output_format_en": "Print the rotated matrix, one row per line with the elements separated by spaces.",
+    "constraints_en": [
+      "1 ≤ r, c ≤ 1000",
+      "r × c ≤ 10^6",
+      "-10^9 ≤ value ≤ 10^9",
+      "Time limit: 2 seconds"
+    ]
   },
   {
     "slug": "min-path-sum-grid",
     "code": "F",
     "title": "أقل مجموع مسار في شبكة",
-    "title_en": "Minimum Path Sum",
+    "title_en": "Smallest Path Sum in a Grid",
     "topic": "DP",
     "difficulty": "Medium",
     "statement_ar": "## المسألة\n\nعندك شبكة أعداد صحيحة غير سالبة. بتبدأ من الخلية اللي فوق على الشمال، والمسموح تتحرك لليمين أو لتحت بس.\n\nالمطلوب أقل مجموع للأرقام على أي مسار يوصل للخلية اللي تحت على اليمين، والخلية اللي بتبدأ منها والخلية اللي بتخلص عندها بيتحسبوا.\n\nمثال: شبكة 2×3 قيمها 1 3 1 و 1 5 1، أقل مسار 1 + 3 + 1 + 1 = 6.",
@@ -357,11 +416,15 @@
     "samples": [
       {
         "input": "2 3\n1 3 1\n1 5 1\n",
-        "output": "6\n"
+        "output": "6\n",
+        "explanation_ar": "المسار 1 ثم 3 ثم 1 ثم 1 مجموعه 6، وأي مسار تاني مجموعه أكبر.",
+        "explanation_en": "The path 1, 3, 1 then 1 sums to 6, and every other path sums to more."
       },
       {
         "input": "1 1\n5\n",
-        "output": "5\n"
+        "output": "5\n",
+        "explanation_ar": "خلية واحدة، فهي البداية والنهاية ومجموعها 5.",
+        "explanation_en": "A single cell, which is both the start and the end, summing to 5."
       }
     ],
     "tests": [
@@ -404,13 +467,21 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst rc=lines[0].trim().split(/\\s+/).map(Number);\nconst r=rc[0], c=rc[1];\nconst g=lines.slice(1,1+r).map(l=>l.trim().split(/\\s+/).map(Number));\nconst dp=new Array(c).fill(0);\nfor(let i=0;i<r;i++){\n  for(let j=0;j<c;j++){\n    if(i===0&&j===0) dp[j]=g[i][j];\n    else if(i===0) dp[j]=dp[j-1]+g[i][j];\n    else if(j===0) dp[j]=dp[j]+g[i][j];\n    else dp[j]=Math.min(dp[j],dp[j-1])+g[i][j];\n  }\n}\nconsole.log(dp[c-1]);",
-    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst rc=lines[0].trim().split(/\\s+/).map(Number);\nconst r=rc[0], c=rc[1];\nconst g=lines.slice(1,1+r).map(l=>l.trim().split(/\\s+/).map(Number));\nfunction go(i,j){\n  if(i===0&&j===0) return g[0][0];\n  if(i===0) return go(0,j-1)+g[i][j];\n  if(j===0) return go(i-1,0)+g[i][j];\n  return Math.min(go(i-1,j), go(i,j-1))+g[i][j];\n}\nconsole.log(go(r-1,c-1));"
+    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst rc=lines[0].trim().split(/\\s+/).map(Number);\nconst r=rc[0], c=rc[1];\nconst g=lines.slice(1,1+r).map(l=>l.trim().split(/\\s+/).map(Number));\nfunction go(i,j){\n  if(i===0&&j===0) return g[0][0];\n  if(i===0) return go(0,j-1)+g[i][j];\n  if(j===0) return go(i-1,0)+g[i][j];\n  return Math.min(go(i-1,j), go(i,j-1))+g[i][j];\n}\nconsole.log(go(r-1,c-1));",
+    "statement_en": "## Problem\n\nYou are given a grid of non-negative integers. You start at the top-left cell, and you may only move right or down.\n\nFind the smallest sum of values along any path to the bottom-right cell, counting both the cell you start at and the cell you end at.\n\nFor example, for a 2×3 grid with the rows 1 3 1 and 1 5 1, the smallest path is 1 + 3 + 1 + 1 = 6.",
+    "input_format_en": "The first line contains r and c, followed by r lines each with c integers.",
+    "output_format_en": "Print the smallest path sum.",
+    "constraints_en": [
+      "1 ≤ r, c ≤ 1000",
+      "0 ≤ value ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "cycle-undirected-graph",
     "code": "G",
     "title": "هل فيه دورة في رسم غير موجه",
-    "title_en": "Cycle in Undirected Graph",
+    "title_en": "Does an Undirected Graph Have a Cycle",
     "topic": "Graphs",
     "difficulty": "Medium",
     "statement_ar": "## المسألة\n\nعندك رسم غير موجه بعدد n رأس و m ضلع. المطلوب تعرف لو فيه دورة، يعني مسار مغلق بيبدأ وينتهي عند نفس الرأس ومش بيكرر ضلع.\n\nاطبع YES لو فيه دورة و NO لو الرسم شجرة أو غابة.\n\nمثال: مثلث بثلاث رءوس وتلات أضلاع فيه دورة، لكن سلسلة من تلات رءوس بضلعين مفيهاش.",
@@ -427,11 +498,15 @@
     "samples": [
       {
         "input": "3 3\n1 2\n2 3\n3 1\n",
-        "output": "YES\n"
+        "output": "YES\n",
+        "explanation_ar": "التلات رءوس مربوطين في دايرة، ففيه دورة.",
+        "explanation_en": "The three vertices form a ring, so there is a cycle."
       },
       {
         "input": "3 2\n1 2\n2 3\n",
-        "output": "NO\n"
+        "output": "NO\n",
+        "explanation_ar": "سلسلة بضلعين مفيهاش أي مسار مغلق.",
+        "explanation_en": "A chain with two edges has no closed path."
       }
     ],
     "tests": [
@@ -474,13 +549,23 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], m=d[1];\nconst parent=new Array(n+1).fill(0).map((_,i)=>i);\nfunction find(x){ while(parent[x]!==x){ parent[x]=parent[parent[x]]; x=parent[x]; } return x; }\nlet cyc=false, p=2;\nfor(let i=0;i<m;i++){\n  const u=d[p++], v=d[p++];\n  const a=find(u), b=find(v);\n  if(a===b) cyc=true; else parent[a]=b;\n}\nconsole.log(cyc?'YES':'NO');",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], m=d[1];\nconst adj=Array.from({length:n+1},()=>[]);\nlet p=2;\nfor(let i=0;i<m;i++){ const u=d[p++], v=d[p++]; adj[u].push(v); adj[v].push(u); }\nconst seen=new Array(n+1).fill(false);\nlet cyc=false;\nfor(let s=1;s<=n;s++){\n  if(seen[s]) continue;\n  const st=[[s,0]];\n  seen[s]=true;\n  while(st.length){\n    const [u,par]=st.pop();\n    for(const v of adj[u]){\n      if(!seen[v]){ seen[v]=true; st.push([v,u]); }\n      else if(v!==par) cyc=true;\n    }\n  }\n}\nconsole.log(cyc?'YES':'NO');"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], m=d[1];\nconst adj=Array.from({length:n+1},()=>[]);\nlet p=2;\nfor(let i=0;i<m;i++){ const u=d[p++], v=d[p++]; adj[u].push(v); adj[v].push(u); }\nconst seen=new Array(n+1).fill(false);\nlet cyc=false;\nfor(let s=1;s<=n;s++){\n  if(seen[s]) continue;\n  const st=[[s,0]];\n  seen[s]=true;\n  while(st.length){\n    const [u,par]=st.pop();\n    for(const v of adj[u]){\n      if(!seen[v]){ seen[v]=true; st.push([v,u]); }\n      else if(v!==par) cyc=true;\n    }\n  }\n}\nconsole.log(cyc?'YES':'NO');",
+    "statement_en": "## Problem\n\nYou are given an undirected graph with n vertices and m edges. Decide whether it has a cycle, that is a closed path that starts and ends at the same vertex without repeating an edge.\n\nPrint YES if there is a cycle and NO if the graph is a tree or a forest.\n\nFor example, a triangle with three vertices and three edges has a cycle, while a chain of three vertices with two edges does not.",
+    "input_format_en": "The first line contains n and m, followed by m lines each with u and v.",
+    "output_format_en": "Print YES or NO.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "0 ≤ m ≤ 200000",
+      "1 ≤ u, v ≤ n",
+      "No edge from a vertex to itself",
+      "Time limit: 2 seconds"
+    ]
   },
   {
     "slug": "parse-integer-string",
     "code": "H",
     "title": "تحويل نص لعدد صحيح",
-    "title_en": "Parse Integer String",
+    "title_en": "Parse a String Into an Integer",
     "topic": "Strings",
     "difficulty": "Medium",
     "statement_ar": "## المسألة\n\nعندك نص، والمطلوب تحوله لعدد صحيح مع التحقق من صيغته.\n\nالنص مقبول لو فيه أرقام بس، وممكن يبدأ بإشارة سالب واحدة، ومش مسموح أصفار بادئة إلا لو العدد نفسه صفر. أي نص غير كده يعتبر غير صالح.\n\nمثال: \"123\" صالح وقيمته 123، و \"007\" غير صالح بسبب الأصفار البادئة.",
@@ -495,11 +580,15 @@
     "samples": [
       {
         "input": "123\n",
-        "output": "123\n"
+        "output": "123\n",
+        "explanation_ar": "النص أرقام بس من غير أصفار بادئة، فقيمته 123.",
+        "explanation_en": "The string holds digits only with no leading zeros, so it is 123."
       },
       {
         "input": "007\n",
-        "output": "INVALID\n"
+        "output": "INVALID\n",
+        "explanation_ar": "الأصفار البادئة ممنوعة إلا لو العدد نفسه صفر، فـ 007 غير صالح.",
+        "explanation_en": "Leading zeros are not allowed unless the number itself is zero, so 007 is invalid."
       }
     ],
     "tests": [
@@ -545,13 +634,21 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nlet body=s, neg=false;\nif(body[0]==='-'){ neg=true; body=body.slice(1); }\nlet ok=body.length>0;\nfor(const ch of body) if(ch<'0'||ch>'9') ok=false;\nif(ok && body.length>1 && body[0]==='0') ok=false;\nif(!ok){ console.log('INVALID'); process.exit(0); }\nconst v=Number(body);\nconsole.log(neg&&v!==0?'-'+v:String(v));",
-    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nif(!/^-?(0|[1-9][0-9]*)$/.test(s)){ console.log('INVALID'); process.exit(0); }\nconst v=Number(s);\nconsole.log(String(v));"
+    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nif(!/^-?(0|[1-9][0-9]*)$/.test(s)){ console.log('INVALID'); process.exit(0); }\nconst v=Number(s);\nconsole.log(String(v));",
+    "statement_en": "## Problem\n\nYou are given a string, and you have to turn it into an integer after checking its form.\n\nThe string is accepted only if it holds digits only, possibly with a single leading minus sign, and no leading zeros unless the number itself is zero. Anything else is invalid.\n\nFor example, \"123\" is valid and worth 123, while \"007\" is invalid because of the leading zeros.",
+    "input_format_en": "One line with the string.",
+    "output_format_en": "Print the number if the string is valid, otherwise print INVALID.",
+    "constraints_en": [
+      "1 ≤ length of the string ≤ 18",
+      "The string may hold digits and a minus sign at the front",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "max-xor-pair",
     "code": "I",
     "title": "أكبر XOR بين عددين",
-    "title_en": "Maximum XOR of Two Numbers",
+    "title_en": "Largest XOR Between Two Numbers",
     "topic": "Bitmask",
     "difficulty": "Medium",
     "statement_ar": "## المسألة\n\nعندك مصفوفة أعداد صحيحة غير سالبة. المطلوب أكبر قيمة XOR ممكنة بين أي عددين مختلفين في المصفوفة.\n\nلو المصفوفة فيها عنصر واحد بس فالجواب صفر، لأن مفيش زوج.\n\nمثال: [3, 10, 5] الاحتمالات 3 XOR 10 = 9 و 3 XOR 5 = 6 و 10 XOR 5 = 15، فالأكبر 15.",
@@ -566,11 +663,15 @@
     "samples": [
       {
         "input": "3\n3 10 5\n",
-        "output": "15\n"
+        "output": "15\n",
+        "explanation_ar": "10 XOR 5 = 15 أكبر قيمة بين التلات احتمالات.",
+        "explanation_en": "10 XOR 5 = 15 is the largest of the three possibilities."
       },
       {
         "input": "1\n7\n",
-        "output": "0\n"
+        "output": "0\n",
+        "explanation_ar": "عنصر واحد بس، فمفيش زوج والجواب صفر.",
+        "explanation_en": "A single element, so there is no pair and the answer is zero."
       }
     ],
     "tests": [
@@ -613,13 +714,21 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nconst root={};\nfor(const x of a){\n  let node=root;\n  for(let b=29;b>=0;b--){\n    const bit=(x>>b)&1;\n    if(!node[bit]) node[bit]={};\n    node=node[bit];\n  }\n}\nlet best=0;\nfor(const x of a){\n  let node=root, cur=0;\n  for(let b=29;b>=0;b--){\n    const bit=(x>>b)&1;\n    const want=1-bit;\n    if(node[want]){ cur|=(1<<b); node=node[want]; }\n    else node=node[bit];\n  }\n  if(cur>best) best=cur;\n}\nconsole.log(best);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nlet best=0;\nfor(let i=0;i<n;i++) for(let j=i+1;j<n;j++){ const v=a[i]^a[j]; if(v>best) best=v; }\nconsole.log(best);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nlet best=0;\nfor(let i=0;i<n;i++) for(let j=i+1;j<n;j++){ const v=a[i]^a[j]; if(v>best) best=v; }\nconsole.log(best);",
+    "statement_en": "## Problem\n\nYou are given an array of non-negative integers. Find the largest XOR of any two different numbers in the array.\n\nIf the array holds a single element, the answer is zero because there is no pair.\n\nFor example, for [3, 10, 5] the possibilities are 3 XOR 10 = 9, 3 XOR 5 = 6 and 10 XOR 5 = 15, so the largest is 15.",
+    "input_format_en": "The first line contains n, and the second line contains n integers.",
+    "output_format_en": "Print the largest XOR.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "0 ≤ ai < 2^30",
+      "Time limit: 2 seconds"
+    ]
   },
   {
     "slug": "partition-equal-subset",
     "code": "J",
     "title": "تقسيم المصفوفة لنصين متساويين",
-    "title_en": "Partition Equal Subset Sum",
+    "title_en": "Split the Array Into Two Equal Sums",
     "topic": "DP",
     "difficulty": "Medium",
     "statement_ar": "## المسألة\n\nعندك مصفوفة أعداد صحيحة موجبة. المطلوب تعرف لو ممكن تقسيم عناصرها لمجموعتين بحيث مجموع كل مجموعة يساوي التاني، وكل عنصر يتحط في مجموعة واحدة بس.\n\nاطبع YES لو ممكن، و NO لو مستحيل.\n\nمثال: [1, 5, 11, 5] ممكن نقسمها لـ [11] و [1, 5, 5] فالمجموع 11 للاتنين، لكن [1, 2, 5] مجموعها 8 (عدد فردي) فمستحيل.",
@@ -634,11 +743,15 @@
     "samples": [
       {
         "input": "4\n1 5 11 5\n",
-        "output": "YES\n"
+        "output": "YES\n",
+        "explanation_ar": "[11] و [1, 5, 5] مجموع كل واحدة 11.",
+        "explanation_en": "[11] and [1, 5, 5] each sum to 11."
       },
       {
         "input": "3\n1 2 5\n",
-        "output": "NO\n"
+        "output": "NO\n",
+        "explanation_ar": "مجموع المصفوفة 8، ومجموع أي مجموعة صحيحة، فمستحيل يتقسم لنصين متساويين.",
+        "explanation_en": "The array sums to 8, and any group has an integer sum, so it cannot split into two equal halves."
       }
     ],
     "tests": [
@@ -681,13 +794,21 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nlet total=0;\nfor(const x of a) total+=x;\nif(total%2!==0){ console.log('NO'); process.exit(0); }\nconst half=total/2;\nconst dp=new Array(half+1).fill(false);\ndp[0]=true;\nfor(const x of a){\n  for(let s=half;s>=x;s--) if(dp[s-x]) dp[s]=true;\n}\nconsole.log(dp[half]?'YES':'NO');",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nlet total=0;\nfor(const x of a) total+=x;\nlet ok=false;\nfor(let mask=0; mask<(1<<n); mask++){\n  let s=0;\n  for(let i=0;i<n;i++) if(mask&(1<<i)) s+=a[i];\n  if(s*2===total){ ok=true; break; }\n}\nconsole.log(ok?'YES':'NO');"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nlet total=0;\nfor(const x of a) total+=x;\nlet ok=false;\nfor(let mask=0; mask<(1<<n); mask++){\n  let s=0;\n  for(let i=0;i<n;i++) if(mask&(1<<i)) s+=a[i];\n  if(s*2===total){ ok=true; break; }\n}\nconsole.log(ok?'YES':'NO');",
+    "statement_en": "## Problem\n\nYou are given an array of positive integers. Decide whether its elements can be split into two groups with equal sums, with every element going into exactly one group.\n\nPrint YES if it is possible and NO if it is not.\n\nFor example, [1, 5, 11, 5] splits into [11] and [1, 5, 5] with 11 on each side, while [1, 2, 5] sums to 8, an odd number, so it is impossible.",
+    "input_format_en": "The first line contains n, and the second line contains n integers.",
+    "output_format_en": "Print YES or NO.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200",
+      "1 ≤ ai ≤ 1000",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "search-rotated-array",
     "code": "K",
     "title": "بحث في مصفوفة مدورة",
-    "title_en": "Search in Rotated Array",
+    "title_en": "Search in a Rotated Array",
     "topic": "Binary Search",
     "difficulty": "Medium",
     "statement_ar": "## المسألة\n\nعندك مصفوفة مرتبة تصاعديًا، بس اتلفت حوالين نقطة مجهولة، يعني جزء من آخرها انتقل لأولها. المصفوفة فيها قيم مختلفة ومفيش تكرار.\n\nالمطلوب موضع قيمة معينة x بالعد من صفر، أو -1 لو مش موجودة.\n\nمثال: [4, 5, 6, 7, 0, 1, 2] والقيمة 4 موجودة في الموضع 0، والقيمة 3 مش موجودة.",
@@ -703,11 +824,15 @@
     "samples": [
       {
         "input": "7 4\n4 5 6 7 0 1 2\n",
-        "output": "0\n"
+        "output": "0\n",
+        "explanation_ar": "4 هو أول عنصر بعد التدوير، فموضعه 0.",
+        "explanation_en": "4 is the first element after the rotation, so its position is 0."
       },
       {
         "input": "5 9\n1 2 3 4 5\n",
-        "output": "-1\n"
+        "output": "-1\n",
+        "explanation_ar": "9 أكبر من كل القيم، فمش موجود والجواب -1.",
+        "explanation_en": "9 is larger than every value, so it is not there and the answer is -1."
       }
     ],
     "tests": [
@@ -750,13 +875,22 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], x=d[1], a=d.slice(2,2+n);\nlet lo=0, hi=n-1, ans=-1;\nwhile(lo<=hi){\n  const mid=(lo+hi)>>1;\n  if(a[mid]===x){ ans=mid; break; }\n  if(a[lo]<=a[mid]){\n    if(a[lo]<=x && x<a[mid]) hi=mid-1; else lo=mid+1;\n  } else {\n    if(a[mid]<x && x<=a[hi]) lo=mid+1; else hi=mid-1;\n  }\n}\nconsole.log(ans);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], x=d[1], a=d.slice(2,2+n);\nlet ans=-1;\nfor(let i=0;i<n;i++) if(a[i]===x) ans=i;\nconsole.log(ans);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], x=d[1], a=d.slice(2,2+n);\nlet ans=-1;\nfor(let i=0;i<n;i++) if(a[i]===x) ans=i;\nconsole.log(ans);",
+    "statement_en": "## Problem\n\nYou are given an array sorted in ascending order that has been rotated around an unknown point, so a piece of the end moved to the front. The values are distinct with no repeats.\n\nFind the position of a given value x, counting from zero, or -1 if it is not there.\n\nFor example, for [4, 5, 6, 7, 0, 1, 2] the value 4 sits at position 0, and the value 3 is not in the array.",
+    "input_format_en": "The first line contains n and x, and the second line contains n integers.",
+    "output_format_en": "Print the position, or -1.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ ai, x ≤ 10^9",
+      "Every value is distinct",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "max-rectangle-histogram",
     "code": "L",
     "title": "أكبر مستطيل في مدرج تكراري",
-    "title_en": "Largest Rectangle in Histogram",
+    "title_en": "Largest Rectangle in a Histogram",
     "topic": "Data Structures",
     "difficulty": "Hard",
     "statement_ar": "## المسألة\n\nعندك مدرج تكراري بعدد n عمود، كل عمود عرضه 1 وطوله h[i]. المطلوب أكبر مساحة مستطيل ممكن ترسمه جوه المدرج، والمستطيل لازم يكون قاعدته على الخط الأرضي وارتفاعه ما يزيدش عن أقصر عمود داخله.\n\nمثال: الأطوال [2, 1, 5, 6, 2, 3, 1] أكبر مستطيل بين العمودين 5 و 6 بارتفاع 5 وعرض 2 فالمساحة 10.",
@@ -771,11 +905,15 @@
     "samples": [
       {
         "input": "7\n2 1 5 6 2 3 1\n",
-        "output": "10\n"
+        "output": "10\n",
+        "explanation_ar": "العمودين 5 و 6 بيدّوا عرض 2 وارتفاع 5، فالمساحة 10، ومفيش مستطيل أكبر.",
+        "explanation_en": "The columns 5 and 6 give width 2 and height 5, so the area is 10, and no rectangle is larger."
       },
       {
         "input": "1\n5\n",
-        "output": "5\n"
+        "output": "5\n",
+        "explanation_ar": "عمود واحد طوله 5، فأكبر مستطيل مساحته 5.",
+        "explanation_en": "A single column of height 5, so the largest rectangle has area 5."
       }
     ],
     "tests": [
@@ -818,6 +956,14 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], h=d.slice(1,1+n);\nconst st=[];\nlet best=0;\nfor(let i=0;i<=n;i++){\n  const cur = i===n?0:h[i];\n  while(st.length && h[st[st.length-1]]>cur){\n    const top=st.pop();\n    const left = st.length ? st[st.length-1]+1 : 0;\n    const area=h[top]*(i-left);\n    if(area>best) best=area;\n  }\n  st.push(i);\n}\nconsole.log(best);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], h=d.slice(1,1+n);\nlet best=0;\nfor(let i=0;i<n;i++){\n  let mn=h[i];\n  for(let j=i;j<n;j++){\n    if(h[j]<mn) mn=h[j];\n    const area=mn*(j-i+1);\n    if(area>best) best=area;\n  }\n}\nconsole.log(best);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], h=d.slice(1,1+n);\nlet best=0;\nfor(let i=0;i<n;i++){\n  let mn=h[i];\n  for(let j=i;j<n;j++){\n    if(h[j]<mn) mn=h[j];\n    const area=mn*(j-i+1);\n    if(area>best) best=area;\n  }\n}\nconsole.log(best);",
+    "statement_en": "## Problem\n\nYou are given a histogram with n columns, each of width 1 and height h[i]. Find the largest rectangle you can draw inside the histogram, with its base on the ground line and its height no more than the shortest column inside it.\n\nFor example, for the heights [2, 1, 5, 6, 2, 3, 1] the largest rectangle spans the columns of height 5 and 6, with height 5 and width 2, for an area of 10.",
+    "input_format_en": "The first line contains n, and the second line contains n heights.",
+    "output_format_en": "Print the largest area.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "0 ≤ h[i] ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   }
 ]

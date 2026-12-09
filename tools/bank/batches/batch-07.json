@@ -3,7 +3,7 @@
     "slug": "sum-even-odd",
     "code": "A",
     "title": "مجموع الزوجي والفردي",
-    "title_en": "Sum of Even and Odd",
+    "title_en": "Sum of Even and Odd Numbers",
     "topic": "Math",
     "difficulty": "Easy",
     "statement_ar": "## المسألة\n\nعندك عدد صحيح n. المطلوب مجموع كل الأعداد الزوجية من 1 لـ n، ومجموع كل الأعداد الفردية من 1 لـ n.\n\nلو مفيش أعداد زوجية في النطاق فمجموعها صفر.\n\nمثال: n = 5، الزوجي 2 و 4 مجموعهما 6، والفردي 1 و 3 و 5 مجموعهما 9.",
@@ -17,11 +17,15 @@
     "samples": [
       {
         "input": "5\n",
-        "output": "6 9\n"
+        "output": "6 9\n",
+        "explanation_ar": "الزوجي 2 و 4 مجموعهما 6، والفردي 1 و 3 و 5 مجموعهما 9.",
+        "explanation_en": "The even numbers 2 and 4 add up to 6, and the odd numbers 1, 3 and 5 add up to 9."
       },
       {
         "input": "1\n",
-        "output": "0 1\n"
+        "output": "0 1\n",
+        "explanation_ar": "النطاق فيه 1 بس، فمفيش زوجي والفردي مجموعه 1.",
+        "explanation_en": "The range holds only 1, so there is no even number and the odd sum is 1."
       }
     ],
     "tests": [
@@ -64,13 +68,20 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nconst k=Math.floor(n/2), m=Math.floor((n+1)/2);\nconsole.log((k*(k+1))+' '+(m*m));",
-    "brute": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nlet e=0, o=0;\nfor(let i=1;i<=n;i++){ if(i%2===0) e+=i; else o+=i; }\nconsole.log(e+' '+o);"
+    "brute": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nlet e=0, o=0;\nfor(let i=1;i<=n;i++){ if(i%2===0) e+=i; else o+=i; }\nconsole.log(e+' '+o);",
+    "statement_en": "## Problem\n\nYou are given an integer n. Find the sum of every even number from 1 to n, and the sum of every odd number from 1 to n.\n\nIf the range holds no even numbers, their sum is zero.\n\nFor example, for n = 5 the even numbers 2 and 4 add up to 6, and the odd numbers 1, 3 and 5 add up to 9.",
+    "input_format_en": "One line with the integer n.",
+    "output_format_en": "Print the sum of the even numbers and then the sum of the odd numbers, separated by a space.",
+    "constraints_en": [
+      "1 ≤ n ≤ 10^6",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "count-vowels",
     "code": "B",
     "title": "عدد حروف العلة",
-    "title_en": "Count Vowels",
+    "title_en": "Count the Vowels",
     "topic": "Strings",
     "difficulty": "Easy",
     "statement_ar": "## المسألة\n\nعندك نص مكون من حروف إنجليزي صغيرة ومسافات. حروف العلة هي a و e و i و o و u.\n\nالمطلوب عدد حروف العلة في النص، والمسافات والحروف التانية مش بتتحسب.\n\nمثال: \"hello world\" فيها e و o و o فالمجموع 3.",
@@ -84,11 +95,15 @@
     "samples": [
       {
         "input": "hello world\n",
-        "output": "3\n"
+        "output": "3\n",
+        "explanation_ar": "الحروف e و o و o هي حروف العلة الوحيدة في النص.",
+        "explanation_en": "The letters e, o and o are the only vowels in the string."
       },
       {
         "input": "xyz\n",
-        "output": "0\n"
+        "output": "0\n",
+        "explanation_ar": "مفيش ولا حرف علة في xyz.",
+        "explanation_en": "There is no vowel in xyz."
       }
     ],
     "tests": [
@@ -131,13 +146,20 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nlet c=0;\nfor(const ch of s) if('aeiou'.includes(ch)) c++;\nconsole.log(c);",
-    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconst set=new Set(['a','e','i','o','u']);\nlet c=0;\nfor(let i=0;i<s.length;i++) if(set.has(s[i])) c++;\nconsole.log(c);"
+    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconst set=new Set(['a','e','i','o','u']);\nlet c=0;\nfor(let i=0;i<s.length;i++) if(set.has(s[i])) c++;\nconsole.log(c);",
+    "statement_en": "## Problem\n\nYou are given a string of lowercase English letters and spaces. The vowels are a, e, i, o and u.\n\nCount the vowels in the string. Spaces and every other letter do not count.\n\nFor example, \"hello world\" has e, o and o, so the answer is 3.",
+    "input_format_en": "One line with the string.",
+    "output_format_en": "Print the number of vowels.",
+    "constraints_en": [
+      "1 ≤ length of the string ≤ 100000",
+      "The string contains lowercase English letters and spaces only"
+    ]
   },
   {
     "slug": "reverse-array",
     "code": "C",
     "title": "عكس المصفوفة",
-    "title_en": "Reverse Array",
+    "title_en": "Reverse the Array",
     "topic": "Data Structures",
     "difficulty": "Easy",
     "statement_ar": "## المسألة\n\nعندك مصفوفة أعداد صحيحة. المطلوب تطبعها بالترتيب المعكوس، يعني آخر عنصر يبقى الأول وأول عنصر يبقى الأخير.\n\nالترتيب بيتعكس كله، والقيم نفسها ما بتتغيرش.\n\nمثال: [1, 2, 3, 4, 5] بالعكس بتبقى [5, 4, 3, 2, 1].",
@@ -152,11 +174,15 @@
     "samples": [
       {
         "input": "5\n1 2 3 4 5\n",
-        "output": "5 4 3 2 1\n"
+        "output": "5 4 3 2 1\n",
+        "explanation_ar": "الآخر بقى الأول والأول بقى الآخر، والقيم زي ما هي.",
+        "explanation_en": "The last element became the first and the first became the last, with the values unchanged."
       },
       {
         "input": "1\n7\n",
-        "output": "7\n"
+        "output": "7\n",
+        "explanation_ar": "عنصر واحد، فعكسه هو نفسه.",
+        "explanation_en": "A single element, so its reverse is itself."
       }
     ],
     "tests": [
@@ -199,13 +225,21 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nconst out=[];\nfor(let i=n-1;i>=0;i--) out.push(a[i]);\nconsole.log(out.join(' '));",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nlet i=0, j=n-1;\nwhile(i<j){ const t=a[i]; a[i]=a[j]; a[j]=t; i++; j--; }\nconsole.log(a.join(' '));"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nlet i=0, j=n-1;\nwhile(i<j){ const t=a[i]; a[i]=a[j]; a[j]=t; i++; j--; }\nconsole.log(a.join(' '));",
+    "statement_en": "## Problem\n\nYou are given an array of integers. Print it in reverse order: the last element becomes the first and the first becomes the last.\n\nThe order is reversed completely, and the values themselves do not change.\n\nFor example, [1, 2, 3, 4, 5] reversed is [5, 4, 3, 2, 1].",
+    "input_format_en": "The first line contains n, and the second line contains n integers.",
+    "output_format_en": "Print the elements in reverse separated by spaces.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ ai ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "third-largest-distinct",
     "code": "D",
     "title": "ثالث أكبر قيمة مختلفة",
-    "title_en": "Third Largest Distinct",
+    "title_en": "Third Largest Distinct Value",
     "topic": "Data Structures",
     "difficulty": "Medium",
     "statement_ar": "## المسألة\n\nعندك مصفوفة أعداد صحيحة. المطلوب ثالث أكبر قيمة مختلفة في المصفوفة، والقيم المكررة بتتحسب مرة واحدة بس.\n\nلو المصفوفة فيها أقل من تلات قيم مختلفة اطبع -1.\n\nمثال: [5, 1, 5, 3, 2, 4] القيم المختلفة هي 5 و 4 و 3 و 2 و 1، فثالث أكبر قيمة هي 3.",
@@ -220,11 +254,15 @@
     "samples": [
       {
         "input": "6\n5 1 5 3 2 4\n",
-        "output": "3\n"
+        "output": "3\n",
+        "explanation_ar": "القيم المختلفة 5 و 4 و 3 و 2 و 1، فالثالثة 3.",
+        "explanation_en": "The distinct values are 5, 4, 3, 2 and 1, so the third is 3."
       },
       {
         "input": "3\n1 1 1\n",
-        "output": "-1\n"
+        "output": "-1\n",
+        "explanation_ar": "قيمة مختلفة واحدة بس، فمفيش ثالث.",
+        "explanation_en": "There is only one distinct value, so there is no third."
       }
     ],
     "tests": [
@@ -267,13 +305,21 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nconst uniq=[...new Set(a)].sort((x,y)=>y-x);\nconsole.log(uniq.length>=3?uniq[2]:-1);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nlet first=-Infinity, second=-Infinity, third=-Infinity;\nfor(const x of a){\n  if(x===first||x===second||x===third) continue;\n  if(x>first){ third=second; second=first; first=x; }\n  else if(x>second){ third=second; second=x; }\n  else if(x>third){ third=x; }\n}\nconsole.log(third===-Infinity?-1:third);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nlet first=-Infinity, second=-Infinity, third=-Infinity;\nfor(const x of a){\n  if(x===first||x===second||x===third) continue;\n  if(x>first){ third=second; second=first; first=x; }\n  else if(x>second){ third=second; second=x; }\n  else if(x>third){ third=x; }\n}\nconsole.log(third===-Infinity?-1:third);",
+    "statement_en": "## Problem\n\nYou are given an array of integers. Find the third largest distinct value in the array, counting a repeated value only once.\n\nIf the array holds fewer than three distinct values, print -1.\n\nFor example, the distinct values of [5, 1, 5, 3, 2, 4] are 5, 4, 3, 2 and 1, so the third largest is 3.",
+    "input_format_en": "The first line contains n, and the second line contains n integers.",
+    "output_format_en": "Print the third largest distinct value, or -1.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ ai ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "max-prime-gap",
     "code": "E",
     "title": "أكبر فرق بين أعداد أولية متتالية",
-    "title_en": "Maximum Prime Gap",
+    "title_en": "Largest Gap Between Consecutive Primes",
     "topic": "Number Theory",
     "difficulty": "Medium",
     "statement_ar": "## المسألة\n\nعندك عدد n. اعتبر كل الأعداد الأولية من 2 لحد n، ورتبهم تصاعديًا. المطلوب أكبر فرق بين عددين أوليين متتاليين في الترتيب ده.\n\nلو فيه عدد أولي واحد بس أو مفيش، اطبع 0.\n\nمثال: n = 10 الأعداد الأولية 2 و 3 و 5 و 7، والفروق 1 و 2 و 2، فأكبر فرق 2.",
@@ -287,11 +333,15 @@
     "samples": [
       {
         "input": "10\n",
-        "output": "2\n"
+        "output": "2\n",
+        "explanation_ar": "الأعداد الأولية 2 و 3 و 5 و 7، وأكبر فرق بين متتاليين 2.",
+        "explanation_en": "The primes are 2, 3, 5 and 7, and the largest gap between consecutive ones is 2."
       },
       {
         "input": "3\n",
-        "output": "1\n"
+        "output": "1\n",
+        "explanation_ar": "الأعداد الأولية لحد 3 هي 2 و 3، والفرق بينهم 1.",
+        "explanation_en": "The primes up to 3 are 2 and 3, and the gap between them is 1."
       }
     ],
     "tests": [
@@ -334,7 +384,14 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nconst isP=new Uint8Array(n+1).fill(1);\nif(n>=0) isP[0]=0;\nif(n>=1) isP[1]=0;\nfor(let i=2;i*i<=n;i++) if(isP[i]) for(let j=i*i;j<=n;j+=i) isP[j]=0;\nlet prev=-1, best=0;\nfor(let i=2;i<=n;i++){\n  if(!isP[i]) continue;\n  if(prev!==-1 && i-prev>best) best=i-prev;\n  prev=i;\n}\nconsole.log(best);",
-    "brute": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nfunction isPrime(x){ if(x<2) return false; for(let d=2;d*d<=x;d++) if(x%d===0) return false; return true; }\nlet prev=-1, best=0;\nfor(let i=2;i<=n;i++){\n  if(!isPrime(i)) continue;\n  if(prev!==-1 && i-prev>best) best=i-prev;\n  prev=i;\n}\nconsole.log(best);"
+    "brute": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nfunction isPrime(x){ if(x<2) return false; for(let d=2;d*d<=x;d++) if(x%d===0) return false; return true; }\nlet prev=-1, best=0;\nfor(let i=2;i<=n;i++){\n  if(!isPrime(i)) continue;\n  if(prev!==-1 && i-prev>best) best=i-prev;\n  prev=i;\n}\nconsole.log(best);",
+    "statement_en": "## Problem\n\nYou are given a number n. Take every prime from 2 up to n and sort them in ascending order. Find the largest gap between two consecutive primes in that order.\n\nIf there is only one prime or none, print 0.\n\nFor example, for n = 10 the primes are 2, 3, 5 and 7, the gaps are 1, 2 and 2, so the largest gap is 2.",
+    "input_format_en": "One line with the integer n.",
+    "output_format_en": "Print the largest gap.",
+    "constraints_en": [
+      "1 ≤ n ≤ 10^6",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "binary-string-to-decimal",
@@ -355,11 +412,15 @@
     "samples": [
       {
         "input": "1011\n",
-        "output": "11\n"
+        "output": "11\n",
+        "explanation_ar": "1011 يعني 8 + 0 + 2 + 1 = 11.",
+        "explanation_en": "1011 means 8 + 0 + 2 + 1 = 11."
       },
       {
         "input": "0\n",
-        "output": "0\n"
+        "output": "0\n",
+        "explanation_ar": "النص \"0\" قيمته العشرية صفر.",
+        "explanation_en": "The string \"0\" has the decimal value zero."
       }
     ],
     "tests": [
@@ -402,13 +463,21 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nlet v=0n;\nfor(const ch of s) v=v*2n+BigInt(ch);\nconsole.log(v.toString());",
-    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nlet total=0n;\nfor(let i=0;i<s.length;i++){\n  if(s[i]==='1') total += 2n**BigInt(s.length-1-i);\n}\nconsole.log(total.toString());"
+    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nlet total=0n;\nfor(let i=0;i<s.length;i++){\n  if(s[i]==='1') total += 2n**BigInt(s.length-1-i);\n}\nconsole.log(total.toString());",
+    "statement_en": "## Problem\n\nYou are given a binary string of zeros and ones. Find its value in decimal.\n\nThe string can be long and the value can be larger than a normal variable holds, so mind the data type you use.\n\nFor example, \"1011\" is 11 in decimal, because 8 + 0 + 2 + 1 = 11.",
+    "input_format_en": "One line with the binary string.",
+    "output_format_en": "Print the decimal value.",
+    "constraints_en": [
+      "1 ≤ length of the string ≤ 50",
+      "The string holds zeros and ones only",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "longest-subarray-sum-at-most",
     "code": "G",
     "title": "أطول مقطع بمجموع محدود",
-    "title_en": "Longest Subarray With Sum At Most K",
+    "title_en": "Longest Subarray With Sum at Most k",
     "topic": "Greedy",
     "difficulty": "Medium",
     "statement_ar": "## المسألة\n\nعندك مصفوفة أعداد صحيحة موجبة وحد أقصى k. المطلوب طول أطول مقطع متصل مجموع عناصره ما يزيدش عن k.\n\nكل العناصر موجبة، ولو مفيش أي عنصر لوحده أصغر من أو يساوي k فالجواب صفر.\n\nمثال: [1, 2, 3, 4, 5] و k = 7، أطول مقطع مجموعه ≤ 7 هو [1, 2, 3] مجموعه 6 وطوله 3.",
@@ -424,11 +493,15 @@
     "samples": [
       {
         "input": "5 7\n1 2 3 4 5\n",
-        "output": "3\n"
+        "output": "3\n",
+        "explanation_ar": "المقطع [1, 2, 3] مجموعه 6 وطوله 3، وأي مقطع أطول بيعدي 7.",
+        "explanation_en": "The subarray [1, 2, 3] sums to 6 and has length 3, and any longer one goes above 7."
       },
       {
         "input": "3 0\n1 2 3\n",
-        "output": "0\n"
+        "output": "0\n",
+        "explanation_ar": "k = 0 وكل العناصر موجبة، فمفيش أي عنصر يقدر يدخل المقطع.",
+        "explanation_en": "k = 0 and every element is positive, so no element can be included."
       }
     ],
     "tests": [
@@ -471,13 +544,22 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1], a=d.slice(2,2+n);\nlet left=0, sum=0, best=0;\nfor(let right=0;right<n;right++){\n  sum+=a[right];\n  while(sum>k && left<=right){ sum-=a[left]; left++; }\n  if(right-left+1>best) best=right-left+1;\n}\nconsole.log(best);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1], a=d.slice(2,2+n);\nlet best=0;\nfor(let i=0;i<n;i++){\n  let sum=0;\n  for(let j=i;j<n;j++){\n    sum+=a[j];\n    if(sum>k) break;\n    if(j-i+1>best) best=j-i+1;\n  }\n}\nconsole.log(best);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1], a=d.slice(2,2+n);\nlet best=0;\nfor(let i=0;i<n;i++){\n  let sum=0;\n  for(let j=i;j<n;j++){\n    sum+=a[j];\n    if(sum>k) break;\n    if(j-i+1>best) best=j-i+1;\n  }\n}\nconsole.log(best);",
+    "statement_en": "## Problem\n\nYou are given an array of positive integers and a maximum k. Find the length of the longest contiguous subarray whose elements add up to no more than k.\n\nEvery element is positive, so if no single element is at most k the answer is zero.\n\nFor example, for [1, 2, 3, 4, 5] and k = 7 the longest subarray with sum at most 7 is [1, 2, 3], with sum 6 and length 3.",
+    "input_format_en": "The first line contains n and k, and the second line contains n positive integers.",
+    "output_format_en": "Print the length of the longest subarray.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "1 ≤ ai ≤ 10^9",
+      "0 ≤ k ≤ 10^18",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "min-remove-balanced",
     "code": "H",
     "title": "أقل حذف لتوازن الأقواس",
-    "title_en": "Minimum Removals to Balance",
+    "title_en": "Fewest Removals to Balance the Brackets",
     "topic": "Strings",
     "difficulty": "Medium",
     "statement_ar": "## المسألة\n\nعندك نص مكون من أقواس فتح '(' وأقواس قفل ')' بس. المطلوب أقل عدد أقواس تشيلها عشان النص اللي فاضل يبقى متوازن.\n\nالنص المتوازن هو اللي كل قوس قفل فيه بيقابله قوس فتح قبله، ومفيش قوس قفل زيادة، ومفيش قوس فتح من غير قفل.\n\nمثال: \"(()\" محتاج تشيل قوس فتح واحد، و \"())(\" محتاج تشيل قوسين.",
@@ -492,11 +574,15 @@
     "samples": [
       {
         "input": "(()\n",
-        "output": "1\n"
+        "output": "1\n",
+        "explanation_ar": "قوس الفتح الزيادة في الآخر هو اللي بيتشال.",
+        "explanation_en": "The extra opening bracket at the end is the one to remove."
       },
       {
         "input": "())(\n",
-        "output": "2\n"
+        "output": "2\n",
+        "explanation_ar": "قوس فتح زيادة في الأول وقوس قفل زيادة في الآخر، فبيتشال اتنين.",
+        "explanation_en": "One extra opening bracket at the front and one extra closing bracket at the end, so two are removed."
       }
     ],
     "tests": [
@@ -542,7 +628,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nlet open=0, bad=0;\nfor(const ch of s){\n  if(ch==='(') open++;\n  else { if(open>0) open--; else bad++; }\n}\nconsole.log(open+bad);",
-    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconst st=[];\nlet removed=0;\nfor(const ch of s){\n  if(ch==='(') st.push(ch);\n  else if(st.length) st.pop();\n  else removed++;\n}\nconsole.log(removed+st.length);"
+    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconst st=[];\nlet removed=0;\nfor(const ch of s){\n  if(ch==='(') st.push(ch);\n  else if(st.length) st.pop();\n  else removed++;\n}\nconsole.log(removed+st.length);",
+    "statement_en": "## Problem\n\nYou are given a string made of opening brackets '(' and closing brackets ')' only. Find the smallest number of brackets to remove so that what is left is balanced.\n\nA string is balanced when every closing bracket has an opening bracket before it, with no extra closing bracket and no opening bracket left without a close.\n\nFor example, \"(()\" needs one opening bracket removed, and \"())(\" needs two brackets removed.",
+    "input_format_en": "One line with the string.",
+    "output_format_en": "Print the smallest number of brackets to remove.",
+    "constraints_en": [
+      "1 ≤ length of the string ≤ 200000",
+      "The string holds opening and closing brackets only",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "tree-diameter",
@@ -564,11 +658,15 @@
     "samples": [
       {
         "input": "4\n1 2\n2 3\n3 4\n",
-        "output": "3\n"
+        "output": "3\n",
+        "explanation_ar": "السلسلة فيها تلات أضلاع من أول عقدة لآخرها، فالقطر 3.",
+        "explanation_en": "The chain has three edges from one end to the other, so the diameter is 3."
       },
       {
         "input": "1\n",
-        "output": "0\n"
+        "output": "0\n",
+        "explanation_ar": "عقدة واحدة بس، فمفيش أي ضلع والقطر صفر.",
+        "explanation_en": "A single node, so there is no edge and the diameter is zero."
       }
     ],
     "tests": [
@@ -611,13 +709,22 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst n=Number(lines[0].trim());\nconst adj=Array.from({length:n+1},()=>[]);\nfor(let i=1;i<n;i++){\n  const [u,v]=lines[i].trim().split(/\\s+/).map(Number);\n  adj[u].push(v); adj[v].push(u);\n}\nfunction bfs(s){\n  const dist=new Array(n+1).fill(-1);\n  dist[s]=0; const q=[s]; let head=0;\n  let far=s;\n  while(head<q.length){\n    const u=q[head++];\n    if(dist[u]>dist[far]) far=u;\n    for(const v of adj[u]) if(dist[v]===-1){ dist[v]=dist[u]+1; q.push(v); }\n  }\n  return [far, dist[far]];\n}\nif(n===1){ console.log(0); process.exit(0); }\nconst [a]=bfs(1);\nconst [,d]=bfs(a);\nconsole.log(d);",
-    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst n=Number(lines[0].trim());\nconst adj=Array.from({length:n+1},()=>[]);\nfor(let i=1;i<n;i++){\n  const [u,v]=lines[i].trim().split(/\\s+/).map(Number);\n  adj[u].push(v); adj[v].push(u);\n}\nlet best=0;\nfor(let s=1;s<=n;s++){\n  const dist=new Array(n+1).fill(-1);\n  dist[s]=0; const q=[s];\n  while(q.length){\n    const u=q.shift();\n    for(const v of adj[u]) if(dist[v]===-1){ dist[v]=dist[u]+1; q.push(v); }\n  }\n  for(let i=1;i<=n;i++) if(dist[i]>best) best=dist[i];\n}\nconsole.log(best);"
+    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst n=Number(lines[0].trim());\nconst adj=Array.from({length:n+1},()=>[]);\nfor(let i=1;i<n;i++){\n  const [u,v]=lines[i].trim().split(/\\s+/).map(Number);\n  adj[u].push(v); adj[v].push(u);\n}\nlet best=0;\nfor(let s=1;s<=n;s++){\n  const dist=new Array(n+1).fill(-1);\n  dist[s]=0; const q=[s];\n  while(q.length){\n    const u=q.shift();\n    for(const v of adj[u]) if(dist[v]===-1){ dist[v]=dist[u]+1; q.push(v); }\n  }\n  for(let i=1;i<=n;i++) if(dist[i]>best) best=dist[i];\n}\nconsole.log(best);",
+    "statement_en": "## Problem\n\nYou are given a tree with n nodes, numbered from 1 to n. The diameter of a tree is the longest path between any two nodes, measured in edges.\n\nThe tree is connected and has no cycles, and it has exactly n−1 edges.\n\nFor example, a tree that is the chain 1-2-3-4 has a diameter of 3 edges.",
+    "input_format_en": "The first line contains n, followed by n−1 lines each with u and v connected by an edge.",
+    "output_format_en": "Print the diameter length in edges.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "1 ≤ u, v ≤ n",
+      "The graph is a tree",
+      "Time limit: 2 seconds"
+    ]
   },
   {
     "slug": "minimum-platforms",
     "code": "J",
     "title": "أقل عدد أرصفة",
-    "title_en": "Minimum Platforms",
+    "title_en": "Fewest Platforms",
     "topic": "Greedy",
     "difficulty": "Medium",
     "statement_ar": "## المسألة\n\nعندك مجموعة قطارات، كل قطار له وقت وصول ووقت مغادرة. المطلوب أقل عدد أرصفة تخلي كل القطارات توقف من غير ما اتنين يتزاحموا على نفس الرصيف.\n\nلو قطار بيوصل في نفس لحظة مغادرة قطار تاني، القطار التاني بيسيب الرصيف فورًا فالرصيف متاح.\n\nمثال: قطارين، الأول من 100 لـ 200 والتاني من 150 لـ 250، محتاجين رصيفين لأن أوقاتهم متداخلة.",
@@ -632,11 +739,15 @@
     "samples": [
       {
         "input": "3\n900 910\n940 1200\n950 1120\n",
-        "output": "2\n"
+        "output": "2\n",
+        "explanation_ar": "القطار الأول من 900 لـ 910 والتاني من 940 لـ 1200، فالأول خرج قبل ما التاني يوصل.",
+        "explanation_en": "The first train runs 900 to 910 and the second 940 to 1200, so the first leaves before the second arrives."
       },
       {
         "input": "2\n100 200\n150 250\n",
-        "output": "2\n"
+        "output": "2\n",
+        "explanation_ar": "الاتنين متداخلين بين 150 و 200، فكل واحد محتاج رصيف.",
+        "explanation_en": "They overlap between 150 and 200, so each one needs its own platform."
       }
     ],
     "tests": [
@@ -679,13 +790,21 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst n=Number(lines[0].trim());\nconst arr=[], dep=[];\nfor(let i=1;i<=n;i++){\n  const [a,d]=lines[i].trim().split(/\\s+/).map(Number);\n  arr.push(a); dep.push(d);\n}\narr.sort((x,y)=>x-y); dep.sort((x,y)=>x-y);\nlet i=0, j=0, cur=0, best=0;\nwhile(i<n){\n  if(arr[i]<dep[j]){ cur++; if(cur>best) best=cur; i++; }\n  else { cur--; j++; }\n}\nconsole.log(best);",
-    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst n=Number(lines[0].trim());\nconst ev=[];\nfor(let i=1;i<=n;i++){\n  const [a,d]=lines[i].trim().split(/\\s+/).map(Number);\n  ev.push([a,1]); ev.push([d,-1]);\n}\nev.sort((x,y)=> x[0]!==y[0] ? x[0]-y[0] : x[1]-y[1]);\nlet cur=0, best=0;\nfor(const [t,delta] of ev){\n  cur+=delta;\n  if(cur>best) best=cur;\n}\nconsole.log(best);"
+    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst n=Number(lines[0].trim());\nconst ev=[];\nfor(let i=1;i<=n;i++){\n  const [a,d]=lines[i].trim().split(/\\s+/).map(Number);\n  ev.push([a,1]); ev.push([d,-1]);\n}\nev.sort((x,y)=> x[0]!==y[0] ? x[0]-y[0] : x[1]-y[1]);\nlet cur=0, best=0;\nfor(const [t,delta] of ev){\n  cur+=delta;\n  if(cur>best) best=cur;\n}\nconsole.log(best);",
+    "statement_en": "## Problem\n\nYou are given a set of trains, each with an arrival time and a departure time. Find the smallest number of platforms so that every train can stop without two of them sharing a platform at the same time.\n\nIf a train arrives at the very moment another departs, the other train leaves the platform immediately, so the platform is free.\n\nFor example, with one train from 100 to 200 and another from 150 to 250 you need two platforms, because their times overlap.",
+    "input_format_en": "The first line contains n, followed by n lines each with an arrival time and a departure time.",
+    "output_format_en": "Print the smallest number of platforms.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "0 ≤ arrival < departure ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "string-rotation-check",
     "code": "K",
     "title": "هل النص دوران للتاني",
-    "title_en": "String Rotation Check",
+    "title_en": "Is One String a Rotation of the Other",
     "topic": "Strings",
     "difficulty": "Easy",
     "statement_ar": "## المسألة\n\nنص b بيعتبر دوران للنص a لو ممكن تطلع b بأنك تشيل جزء من أول a وتحطه في آخره، زي ما بتلف شريط.\n\nعندك نصين، والمطلوب تعرف لو واحد فيهم دوران للتاني.\n\nمثال: \"cdeab\" دوران لـ \"abcde\"، لكن \"acb\" مش دوران لـ \"abc\" لأن ترتيب الحروف مختلف.",
@@ -700,11 +819,15 @@
     "samples": [
       {
         "input": "abcde\ncdeab\n",
-        "output": "YES\n"
+        "output": "YES\n",
+        "explanation_ar": "نقل أول حرفين abcde لآخر النص بيدي cdeab.",
+        "explanation_en": "Moving the first two letters of abcde to the end gives cdeab."
       },
       {
         "input": "abc\nacb\n",
-        "output": "NO\n"
+        "output": "NO\n",
+        "explanation_ar": "الحروف نفسها بس الترتيب الداخلي مختلف، فمفيش تدوير بيوصلهم.",
+        "explanation_en": "The letters are the same but their inner order differs, so no rotation connects them."
       }
     ],
     "tests": [
@@ -750,13 +873,21 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst a=lines[0].trim(), b=lines[1].trim();\nif(a.length!==b.length) console.log('NO');\nelse console.log((a+a).includes(b)?'YES':'NO');",
-    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst a=lines[0].trim(), b=lines[1].trim();\nif(a.length!==b.length){ console.log('NO'); process.exit(0); }\nlet ok=false;\nfor(let k=0;k<a.length;k++){\n  let same=true;\n  for(let i=0;i<a.length;i++) if(a[(i+k)%a.length]!==b[i]){ same=false; break; }\n  if(same){ ok=true; break; }\n}\nconsole.log(ok?'YES':'NO');"
+    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst a=lines[0].trim(), b=lines[1].trim();\nif(a.length!==b.length){ console.log('NO'); process.exit(0); }\nlet ok=false;\nfor(let k=0;k<a.length;k++){\n  let same=true;\n  for(let i=0;i<a.length;i++) if(a[(i+k)%a.length]!==b[i]){ same=false; break; }\n  if(same){ ok=true; break; }\n}\nconsole.log(ok?'YES':'NO');",
+    "statement_en": "## Problem\n\nA string b is a rotation of a string a when you can get b by moving a prefix of a to its end, like turning a tape.\n\nYou are given two strings. Decide whether one of them is a rotation of the other.\n\nFor example, \"cdeab\" is a rotation of \"abcde\", while \"acb\" is not a rotation of \"abc\" because the letters are in a different order.",
+    "input_format_en": "The first line contains the first string, and the second line contains the second string.",
+    "output_format_en": "Print YES if one is a rotation of the other, otherwise NO.",
+    "constraints_en": [
+      "1 ≤ length of each string ≤ 100000",
+      "The strings contain lowercase English letters only",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "count-bits-flipped",
     "code": "L",
     "title": "عدد البتات اللي تتبدل",
-    "title_en": "Count Bits to Flip",
+    "title_en": "Number of Bits to Flip",
     "topic": "Bitmask",
     "difficulty": "Easy",
     "statement_ar": "## المسألة\n\nعندك عددين صحيحين غير سالبين a و b. المطلوب عدد البتات اللي لازم تتبدل في التمثيل الثنائي عشان a يتحول لـ b.\n\nالبت اللي قيمته مختلفة بين العددين لازم يتبدل، والبت اللي نفس القيمة ما بيتغيرش.\n\nمثال: a = 10 (1010) و b = 7 (0111)، البتات المختلفة 3 فالجواب 3.",
@@ -770,11 +901,15 @@
     "samples": [
       {
         "input": "10 7\n",
-        "output": "3\n"
+        "output": "3\n",
+        "explanation_ar": "1010 و 0111 بيختلفوا في تلات مواضع، فمحتاجين 3 تبديلات.",
+        "explanation_en": "1010 and 0111 differ in three positions, so three flips are needed."
       },
       {
         "input": "5 5\n",
-        "output": "0\n"
+        "output": "0\n",
+        "explanation_ar": "العددين متطابقين، فمفيش أي بت محتاج تبديل.",
+        "explanation_en": "The two numbers are identical, so no bit needs flipping."
       }
     ],
     "tests": [
@@ -817,6 +952,13 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet x=d[0]^d[1];\nlet c=0;\nwhile(x>0){ x&=x-1; c++; }\nconsole.log(c);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst a=d[0], b=d[1];\nlet c=0;\nfor(let bit=0; bit<31; bit++){\n  const x=Math.floor(a/Math.pow(2,bit))%2;\n  const y=Math.floor(b/Math.pow(2,bit))%2;\n  if(x!==y) c++;\n}\nconsole.log(c);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst a=d[0], b=d[1];\nlet c=0;\nfor(let bit=0; bit<31; bit++){\n  const x=Math.floor(a/Math.pow(2,bit))%2;\n  const y=Math.floor(b/Math.pow(2,bit))%2;\n  if(x!==y) c++;\n}\nconsole.log(c);",
+    "statement_en": "## Problem\n\nYou are given two non-negative integers a and b. Count the bits that have to be flipped in the binary representation to turn a into b.\n\nA bit that differs between the two numbers has to be flipped, and a bit with the same value stays as it is.\n\nFor example, a = 10 (1010) and b = 7 (0111) differ in 3 bits, so the answer is 3.",
+    "input_format_en": "One line with a and b.",
+    "output_format_en": "Print the number of differing bits.",
+    "constraints_en": [
+      "0 ≤ a, b < 2^31",
+      "Time limit: 1 second"
+    ]
   }
 ]

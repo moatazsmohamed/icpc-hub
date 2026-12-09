@@ -202,7 +202,16 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst raw=fs.readFileSync(0,'utf8').trim().split(/\\s+/);\nconst n=Number(raw[0]);\nconst k=BigInt(raw[1]);\nconst a=raw.slice(2,2+n).map(BigInt);\nlet left=0, count=0, prod=1n;\nfor(let right=0;right<n;right++){\n  prod*=a[right];\n  while(prod>=k && left<=right){ prod/=a[left]; left++; }\n  if(prod<k) count += right-left+1;\n}\nconsole.log(count);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/);\nconst n=Number(d[0]);\nconst k=BigInt(d[1]);\nconst a=[];\nfor(let i=0;i<n;i++) a.push(BigInt(d[2+i]));\nlet count=0;\nfor(let i=0;i<n;i++){ let p=1n; for(let j=i;j<n;j++){ p*=a[j]; if(p<k) count++; else break; } }\nconsole.log(count);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/);\nconst n=Number(d[0]);\nconst k=BigInt(d[1]);\nconst a=[];\nfor(let i=0;i<n;i++) a.push(BigInt(d[2+i]));\nlet count=0;\nfor(let i=0;i<n;i++){ let p=1n; for(let j=i;j<n;j++){ p*=a[j]; if(p<k) count++; else break; } }\nconsole.log(count);",
+    "statement_en": "## Problem\n\nYou are given an array of n positive integers and a number k. Count the contiguous subarrays whose product is smaller than k.\n\nFor example, [10, 5, 2, 6] with k = 100 gives [10], [5], [2], [6], [10,5], [5,2], [5,2,6] and [2,6], so 8, while [1, 2, 3] with k = 0 gives 0, since every product is positive.",
+    "input_format_en": "The first line has n and k. The second line has n positive integers.",
+    "output_format_en": "Print the number of subarrays with a product smaller than k.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "0 ≤ k ≤ 10^18",
+      "1 ≤ values ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "max-sum-circular-subarray",

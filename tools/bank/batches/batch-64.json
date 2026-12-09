@@ -70,7 +70,17 @@
       }
     ],
     "solution": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0], m = src[1];\nconst adj = Array.from({ length: n + 1 }, () => []);\nconst indeg = new Array(n + 1).fill(0);\nlet p = 2;\nfor (let i = 0; i < m; i += 1) {\n  const u = src[p++], v = src[p++];\n  adj[u].push(v); indeg[v] += 1;\n}\nconst heap = [];\nconst push = (x) => { heap.push(x); let i = heap.length - 1; while (i > 0) { const par = (i - 1) >> 1; if (heap[par] <= heap[i]) break; [heap[par], heap[i]] = [heap[i], heap[par]]; i = par; } };\nconst pop = () => { const top = heap[0]; const last = heap.pop(); if (heap.length) { heap[0] = last; let i = 0; for (;;) { const l = 2 * i + 1, r = l + 1; let small = i; if (l < heap.length && heap[l] < heap[small]) small = l; if (r < heap.length && heap[r] < heap[small]) small = r; if (small === i) break; [heap[small], heap[i]] = [heap[i], heap[small]]; i = small; } } return top; };\nfor (let i = 1; i <= n; i += 1) if (indeg[i] === 0) push(i);\nconst order = [];\nwhile (heap.length) {\n  const u = pop();\n  order.push(u);\n  for (const v of adj[u]) { indeg[v] -= 1; if (indeg[v] === 0) push(v); }\n}\nif (order.length !== n) console.log(-1);\nelse console.log(order.join(' '));",
-    "brute": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0], m = src[1];\nconst edges = [];\nlet p = 2;\nfor (let i = 0; i < m; i += 1) { edges.push([src[p], src[p + 1]]); p += 2; }\nconst done = new Array(n + 1).fill(false);\nconst order = [];\nfor (let step = 0; step < n; step += 1) {\n  let pick = -1;\n  for (let v = 1; v <= n; v += 1) {\n    if (done[v]) continue;\n    let ready = true;\n    for (const [a, b] of edges) if (b === v && !done[a]) { ready = false; break; }\n    if (ready) { pick = v; break; }\n  }\n  if (pick === -1) { console.log(-1); process.exit(0); }\n  done[pick] = true;\n  order.push(pick);\n}\nconsole.log(order.join(' '));"
+    "brute": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0], m = src[1];\nconst edges = [];\nlet p = 2;\nfor (let i = 0; i < m; i += 1) { edges.push([src[p], src[p + 1]]); p += 2; }\nconst done = new Array(n + 1).fill(false);\nconst order = [];\nfor (let step = 0; step < n; step += 1) {\n  let pick = -1;\n  for (let v = 1; v <= n; v += 1) {\n    if (done[v]) continue;\n    let ready = true;\n    for (const [a, b] of edges) if (b === v && !done[a]) { ready = false; break; }\n    if (ready) { pick = v; break; }\n  }\n  if (pick === -1) { console.log(-1); process.exit(0); }\n  done[pick] = true;\n  order.push(pick);\n}\nconsole.log(order.join(' '));",
+    "statement_en": "## Problem\n\nYou have n tasks numbered from 1 to n and m ordering rules: the rule u v means task u must be done before task v.\n\nFind an order of all the tasks that satisfies every rule. When several valid orders exist, choose the lexicographically smallest one, the one that starts with the smallest possible number and then the next smallest, and so on.\n\nIf the rules contain a cycle and no order exists, print -1.\n\nFor example, with 2 tasks and the rule 2 1 the only order is 2 1, and with no rules at all the smallest order is 1 2 3.",
+    "input_format_en": "The first line has n and m. Each of the next m lines has u and v, meaning u before v.",
+    "output_format_en": "Print the order separated by spaces, or -1 when it is impossible.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "0 ≤ m ≤ 200000",
+      "No rule is repeated",
+      "Time limit: 2 seconds",
+      "Memory limit: 256 megabytes"
+    ]
   },
   {
     "slug": "max-flow-value",
@@ -376,7 +386,17 @@
       }
     ],
     "solution": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0], threshold = src[1];\nconst a = src.slice(2, 2 + n);\nlet max = 0;\nfor (const x of a) if (x > max) max = x;\nlet lo = 1, hi = max;\nwhile (lo < hi) {\n  const mid = Math.floor((lo + hi) / 2);\n  let sum = 0;\n  for (const x of a) { sum += Math.ceil(x / mid); if (sum > threshold) break; }\n  if (sum <= threshold) hi = mid;\n  else lo = mid + 1;\n}\nconsole.log(lo);",
-    "brute": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0], threshold = src[1];\nconst a = src.slice(2, 2 + n);\nlet max = 0;\nfor (const x of a) if (x > max) max = x;\nfor (let d = 1; d <= max; d += 1) {\n  let sum = 0;\n  for (const x of a) sum += Math.ceil(x / d);\n  if (sum <= threshold) { console.log(d); process.exit(0); }\n}\nconsole.log(max);"
+    "brute": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0], threshold = src[1];\nconst a = src.slice(2, 2 + n);\nlet max = 0;\nfor (const x of a) if (x > max) max = x;\nfor (let d = 1; d <= max; d += 1) {\n  let sum = 0;\n  for (const x of a) sum += Math.ceil(x / d);\n  if (sum <= threshold) { console.log(d); process.exit(0); }\n}\nconsole.log(max);",
+    "statement_en": "## Problem\n\nYou are given an array of positive integers and a threshold.\n\nFor any positive divisor d, add up ceil(a[i] / d) over the elements. Find the smallest d for which that total is at most the threshold.\n\nFor example, for [1, 2, 5, 9] with a threshold of 6: at d = 5 the total is 1 + 1 + 1 + 2 = 5, while at d = 4 it is 1 + 1 + 2 + 3 = 7, which is above 6, so the answer is 5.",
+    "input_format_en": "The first line has n and the threshold. The second line has n integers.",
+    "output_format_en": "Print a single integer: the smallest divisor.",
+    "constraints_en": [
+      "1 ≤ n ≤ 50000",
+      "1 ≤ threshold ≤ 10^6",
+      "1 ≤ a[i] ≤ 10^6",
+      "Time limit: 2 seconds",
+      "Memory limit: 256 megabytes"
+    ]
   },
   {
     "slug": "matrix-median-sorted-rows",

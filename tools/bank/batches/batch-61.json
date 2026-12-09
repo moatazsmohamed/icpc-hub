@@ -450,6 +450,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1];\nconst pr=d.slice(2,2+n);\nconst NEG=-Infinity;\nconst buy=Array.from({length:k+1},()=>new Array(n).fill(NEG));\nconst sell=Array.from({length:k+1},()=>new Array(n).fill(0));\nfor(let t=1;t<=k;t++){\n  for(let i=0;i<n;i++){\n    const prevSell = i>0 ? sell[t-1][i-1] : 0;\n    const prevBuy = i>0 ? buy[t][i-1] : NEG;\n    buy[t][i] = Math.max(prevBuy, prevSell - pr[i]);\n    const prevSellSame = i>0 ? sell[t][i-1] : 0;\n    sell[t][i] = Math.max(prevSellSame, buy[t][i] + pr[i]);\n  }\n}\nconsole.log(sell[k][n-1]);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1];\nconst pr=d.slice(2,2+n);\nconst memo=new Map();\nconst go=(day, holding, bought, used)=>{\n  if(day>=n) return 0;\n  const key=day+','+holding+','+bought+','+used;\n  if(memo.has(key)) return memo.get(key);\n  let best=go(day+1, holding, bought, used);\n  if(holding){\n    const v=(pr[day]-bought)+go(day+1,false,0,used);\n    if(v>best) best=v;\n  } else if(used<k){\n    const v=go(day+1,true,pr[day],used+1);\n    if(v>best) best=v;\n  }\n  memo.set(key,best);\n  return best;\n};\nconsole.log(go(0,false,0,0));"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1];\nconst pr=d.slice(2,2+n);\nconst memo=new Map();\nconst go=(day, holding, bought, used)=>{\n  if(day>=n) return 0;\n  const key=day+','+holding+','+bought+','+used;\n  if(memo.has(key)) return memo.get(key);\n  let best=go(day+1, holding, bought, used);\n  if(holding){\n    const v=(pr[day]-bought)+go(day+1,false,0,used);\n    if(v>best) best=v;\n  } else if(used<k){\n    const v=go(day+1,true,pr[day],used+1);\n    if(v>best) best=v;\n  }\n  memo.set(key,best);\n  return best;\n};\nconsole.log(go(0,false,0,0));",
+    "statement_en": "## Problem\n\nYou are given the price of a stock for every day and a maximum number of transactions k. One transaction is a buy on some day and a sell on a later day. You may not be in two transactions at once, so you must sell before buying again. Find the largest total profit using at most k transactions.\n\nFor example, [2, 4, 1] with k = 2 gives a profit of 2 by buying at 2 and selling at 4. And [3, 2, 6, 5, 0, 3] with k = 2 gives 4 from buying at 2 and selling at 6, plus 3 from buying at 0 and selling at 3, for 7.",
+    "input_format_en": "The first line has n and k. The second line has n prices.",
+    "output_format_en": "Print the largest profit.",
+    "constraints_en": [
+      "1 ≤ n ≤ 10",
+      "1 ≤ k ≤ 5",
+      "0 ≤ price ≤ 1000",
+      "Time limit: 1 second"
+    ]
   }
 ]

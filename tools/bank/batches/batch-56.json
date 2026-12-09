@@ -136,7 +136,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconst last=new Map();\nfor(let i=0;i<s.length;i++) last.set(s[i],i);\nconst sizes=[];\nlet start=0, end=0;\nfor(let i=0;i<s.length;i++){\n  end=Math.max(end, last.get(s[i]));\n  if(i===end){ sizes.push(end-start+1); start=i+1; }\n}\nconsole.log(sizes.length);\nconsole.log(sizes.join(' '));",
-    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconst n=s.length;\nlet bestCount=-1, bestSizes=null;\nfor(let mask=0;mask<(1<<(n-1));mask++){\n  const sizes=[];\n  let cur=0;\n  const parts=[];\n  let st=0;\n  for(let i=0;i<n-1;i++){\n    cur++;\n    if(mask&(1<<i)){ parts.push([st,st+cur-1]); st=st+cur; cur=0; }\n  }\n  cur++;\n  parts.push([st,st+cur-1]);\n  const owner=new Map();\n  let ok=true;\n  for(let pi=0;pi<parts.length&&ok;pi++){\n    const [a,b]=parts[pi];\n    for(let i=a;i<=b;i++){\n      const ch=s[i];\n      if(owner.has(ch)){ if(owner.get(ch)!==pi){ ok=false; break; } }\n      else owner.set(ch,pi);\n    }\n  }\n  if(!ok) continue;\n  if(parts.length>bestCount){ bestCount=parts.length; bestSizes=parts.map(([a,b])=>b-a+1); }\n}\nconsole.log(bestCount);\nconsole.log(bestSizes.join(' '));"
+    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconst n=s.length;\nlet bestCount=-1, bestSizes=null;\nfor(let mask=0;mask<(1<<(n-1));mask++){\n  const sizes=[];\n  let cur=0;\n  const parts=[];\n  let st=0;\n  for(let i=0;i<n-1;i++){\n    cur++;\n    if(mask&(1<<i)){ parts.push([st,st+cur-1]); st=st+cur; cur=0; }\n  }\n  cur++;\n  parts.push([st,st+cur-1]);\n  const owner=new Map();\n  let ok=true;\n  for(let pi=0;pi<parts.length&&ok;pi++){\n    const [a,b]=parts[pi];\n    for(let i=a;i<=b;i++){\n      const ch=s[i];\n      if(owner.has(ch)){ if(owner.get(ch)!==pi){ ok=false; break; } }\n      else owner.set(ch,pi);\n    }\n  }\n  if(!ok) continue;\n  if(parts.length>bestCount){ bestCount=parts.length; bestSizes=parts.map(([a,b])=>b-a+1); }\n}\nconsole.log(bestCount);\nconsole.log(bestSizes.join(' '));",
+    "statement_en": "## Problem\n\nYou are given a string s of lowercase English letters. Split it into as many consecutive parts as possible such that every letter appears in exactly one part. Report the number of parts and the length of each.\n\nFor example, \"ababcbacadefegdehijhklij\" splits into \"ababcbaca\", \"defegde\" and \"hijhklij\", so 3 parts of lengths 9, 7 and 8. And \"eccbbbbdec\" is one part of length 10, because the letter e appears at both ends of the string.",
+    "input_format_en": "A single line with the string s.",
+    "output_format_en": "The first line has the number of parts. The second line has the lengths of the parts separated by spaces.",
+    "constraints_en": [
+      "1 ≤ length of the string ≤ 15",
+      "Lowercase English letters",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "task-scheduler-min-interval",
@@ -285,7 +293,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1];\nconst a=d.slice(2,2+n);\nconst cnt=new Map();\nfor(const x of a) cnt.set(x,(cnt.get(x)||0)+1);\nconst keys=[...cnt.keys()];\nkeys.sort((x,y)=>{\n  const cx=cnt.get(x), cy=cnt.get(y);\n  if(cx!==cy) return cy-cx;\n  return x-y;\n});\nconsole.log(keys.slice(0,k).join(' '));",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1];\nconst a=d.slice(2,2+n);\nconst vals=[...new Set(a)];\nconst count=(v)=>{ let c=0; for(const x of a) if(x===v) c++; return c; };\nconst out=[];\nconst pool=vals.slice();\nfor(let t=0;t<k;t++){\n  let bi=0;\n  for(let i=1;i<pool.length;i++){\n    const ci=count(pool[i]), cb=count(pool[bi]);\n    if(ci>cb || (ci===cb && pool[i]<pool[bi])) bi=i;\n  }\n  out.push(pool[bi]);\n  pool.splice(bi,1);\n}\nconsole.log(out.join(' '));"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1];\nconst a=d.slice(2,2+n);\nconst vals=[...new Set(a)];\nconst count=(v)=>{ let c=0; for(const x of a) if(x===v) c++; return c; };\nconst out=[];\nconst pool=vals.slice();\nfor(let t=0;t<k;t++){\n  let bi=0;\n  for(let i=1;i<pool.length;i++){\n    const ci=count(pool[i]), cb=count(pool[bi]);\n    if(ci>cb || (ci===cb && pool[i]<pool[bi])) bi=i;\n  }\n  out.push(pool[bi]);\n  pool.splice(bi,1);\n}\nconsole.log(out.join(' '));",
+    "statement_en": "## Problem\n\nYou are given an array of integers and a number k. Find the k most frequent elements, ordered from the most frequent down. When two elements tie on the count, the smaller value comes first.\n\nFor example, [1, 1, 1, 2, 2, 3] with k = 2 gives 1, which appears 3 times, and 2, which appears twice, so the answer is \"1 2\". And [5, 5, 6, 6, 7] with k = 2 gives \"5 6\", since 5 and 6 tie at two and the smaller value wins the tie.",
+    "input_format_en": "The first line has n and k. The second line has n numbers.",
+    "output_format_en": "Print k numbers separated by spaces.",
+    "constraints_en": [
+      "1 ≤ k ≤ number of distinct elements ≤ n ≤ 200000",
+      "-10^9 ≤ values ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "stock-with-cooldown",

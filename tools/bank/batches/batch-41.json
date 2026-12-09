@@ -65,7 +65,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst t=fs.readFileSync(0,'utf8').trim().split('\\n').map((x)=>x.trim());\nlet a=t[0], b=t[1];\nlet i=a.length-1, j=b.length-1, carry=0;\nconst out=[];\nwhile(i>=0||j>=0||carry){\n  const x=i>=0?Number(a[i]):0;\n  const y=j>=0?Number(b[j]):0;\n  const s=x+y+carry;\n  out.push(String(s%2));\n  carry=s>=2?1:0;\n  i--; j--;\n}\nlet res=out.reverse().join('').replace(/^0+(?=\\d)/,'');\nconsole.log(res.length?res:'0');",
-    "brute": "const fs=require('fs');\nconst t=fs.readFileSync(0,'utf8').trim().split('\\n').map((x)=>x.trim());\nconst sum=BigInt('0b'+t[0])+BigInt('0b'+t[1]);\nconsole.log(sum.toString(2));"
+    "brute": "const fs=require('fs');\nconst t=fs.readFileSync(0,'utf8').trim().split('\\n').map((x)=>x.trim());\nconst sum=BigInt('0b'+t[0])+BigInt('0b'+t[1]);\nconsole.log(sum.toString(2));",
+    "statement_en": "## Problem\n\nYou are given two strings holding binary numbers. Add them and print the result as a binary string with no leading zeros.\n\nFor example, \"1011\" + \"1101\" = \"11000\", \"0\" + \"0\" = \"0\", and \"1\" + \"11\" = \"100\".\n\nYou can convert them to numbers and add, or add digit by digit from the right the way you would by hand, carrying as you go.",
+    "input_format_en": "The first line has the first binary string. The second line has the second binary string.",
+    "output_format_en": "Print the result as a binary string.",
+    "constraints_en": [
+      "1 ≤ length of either string ≤ 100000",
+      "The strings hold only 0 and 1",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "number-to-roman",

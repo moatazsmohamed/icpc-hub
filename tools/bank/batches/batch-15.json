@@ -657,7 +657,16 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nlet lo=0, hi=n-1;\nwhile(lo<hi){\n  const mid=(lo+hi)>>1;\n  if(a[mid]>a[hi]) lo=mid+1; else hi=mid;\n}\nconsole.log(lo);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nlet idx=0;\nfor(let i=1;i<n;i++) if(a[i]<a[idx]) idx=i;\nconsole.log(idx);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nlet idx=0;\nfor(let i=1;i<n;i++) if(a[i]<a[idx]) idx=i;\nconsole.log(idx);",
+    "statement_en": "## Problem\n\nYou are given an array sorted in increasing order that has been rotated to the left some number of times, with all values distinct.\n\nFind the position of the smallest value after the rotation, counting from zero.\n\nFor example, [3, 4, 5, 1, 2] has its smallest value 1 at position 3, so the answer is 3, while an array that was not rotated, such as [1, 2, 3], gives 0.",
+    "input_format_en": "The first line has n. The second line has n integers.",
+    "output_format_en": "Print the position of the smallest value.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ ai ≤ 10^9",
+      "All values are distinct",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "lcm-of-two",

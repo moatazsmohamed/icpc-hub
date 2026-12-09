@@ -139,7 +139,15 @@
       }
     ],
     "solution": "const s=require('fs').readFileSync(0,'utf8').trim();\nlet c=0;\nfor(const ch of s) if('aeiou'.includes(ch)) c++;\nconsole.log(c);",
-    "brute": "const s=require('fs').readFileSync(0,'utf8').trim();\nconst v=['a','e','i','o','u'];\nlet c=0;\nfor(let i=0;i<s.length;i++) if(v.indexOf(s[i])!==-1) c++;\nconsole.log(c);"
+    "brute": "const s=require('fs').readFileSync(0,'utf8').trim();\nconst v=['a','e','i','o','u'];\nlet c=0;\nfor(let i=0;i<s.length;i++) if(v.indexOf(s[i])!==-1) c++;\nconsole.log(c);",
+    "statement_en": "## Problem\n\nYou are given a word of lowercase English letters. Count the vowels in it (a, e, i, o, u).\n\nFor example, \"banana\" holds three a, so the answer is 3, while \"sky\" holds none, so 0.\n\nWalk over the letters and check whether each one is one of the five.",
+    "input_format_en": "A single line with the word, lowercase English letters and no spaces.",
+    "output_format_en": "Print the number of vowels.",
+    "constraints_en": [
+      "1 ≤ length of the word ≤ 200000",
+      "Only lowercase letters",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "second-largest-distinct",
@@ -207,7 +215,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nlet first=-Infinity, second=-Infinity;\nfor(let i=0;i<n;i++){\n  const x=d[1+i];\n  if(x>first){ second=first; first=x; }\n  else if(x<first && x>second){ second=x; }\n}\nconsole.log(second===-Infinity?-1:second);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst s=[...new Set(d.slice(1,1+n))].sort((a,b)=>b-a);\nconsole.log(s.length<2?-1:s[1]);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst s=[...new Set(d.slice(1,1+n))].sort((a,b)=>b-a);\nconsole.log(s.length<2?-1:s[1]);",
+    "statement_en": "## Problem\n\nYou are given an array of n integers. Find the second largest distinct value in it. If the array holds fewer than two distinct values, print -1.\n\nFor example, [5, 1, 5, 4] has 5 as its largest and 4 as the second largest distinct value, so the answer is 4, while [3, 3, 3] has only one distinct value, so -1.\n\nMind the repeats: 5 and 5 are not two distinct values.",
+    "input_format_en": "The first line has n. The second line has n integers.",
+    "output_format_en": "Print the second largest distinct value, or -1 when it does not exist.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ values ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "count-words-starting-with-vowel",

@@ -522,7 +522,16 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], m=d[1];\nconst adj=Array.from({length:n+1},()=>[]);\nlet p=2;\nfor(let i=0;i<m;i++){ const u=d[p++], v=d[p++]; adj[u].push(v); adj[v].push(u); }\nconst dist=new Array(n+1).fill(-1);\ndist[1]=0;\nconst q=[1];\nfor(let h=0;h<q.length;h++){\n  const u=q[h];\n  for(const v of adj[u]) if(dist[v]===-1){ dist[v]=dist[u]+1; q.push(v); }\n}\nconst out=[];\nfor(let i=1;i<=n;i++) out.push(dist[i]);\nconsole.log(out.join(' '));",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], m=d[1];\nconst adj=Array.from({length:n+1},()=>[]);\nlet p=2;\nfor(let i=0;i<m;i++){ const u=d[p++], v=d[p++]; adj[u].push(v); adj[v].push(u); }\nconst INF=Infinity;\nconst dist=new Array(n+1).fill(INF);\ndist[1]=0;\nfor(let step=0; step<n; step++){\n  for(let u=1;u<=n;u++){\n    if(dist[u]===INF) continue;\n    for(const v of adj[u]) if(dist[u]+1<dist[v]) dist[v]=dist[u]+1;\n  }\n}\nconst out=[];\nfor(let i=1;i<=n;i++) out.push(dist[i]===INF?-1:dist[i]);\nconsole.log(out.join(' '));"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], m=d[1];\nconst adj=Array.from({length:n+1},()=>[]);\nlet p=2;\nfor(let i=0;i<m;i++){ const u=d[p++], v=d[p++]; adj[u].push(v); adj[v].push(u); }\nconst INF=Infinity;\nconst dist=new Array(n+1).fill(INF);\ndist[1]=0;\nfor(let step=0; step<n; step++){\n  for(let u=1;u<=n;u++){\n    if(dist[u]===INF) continue;\n    for(const v of adj[u]) if(dist[u]+1<dist[v]) dist[v]=dist[u]+1;\n  }\n}\nconst out=[];\nfor(let i=1;i<=n;i++) out.push(dist[i]===INF?-1:dist[i]);\nconsole.log(out.join(' '));",
+    "statement_en": "## Problem\n\nYou are given an undirected graph with n nodes numbered from 1 to n and m edges, where every edge costs a single step.\n\nFind the distance from node 1 to every node, the smallest number of edges needed to reach it. If a node cannot be reached from node 1, print -1 for it.\n\nFor example, with the edges 1-2, 2-3 and 1-4 the distances from node 1 are 0, 1, 2 and 1.",
+    "input_format_en": "The first line has n and m. Each of the next m lines has u and v.",
+    "output_format_en": "Print n distances in order from node 1 to node n, separated by spaces.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "0 ≤ m ≤ 200000",
+      "1 ≤ u, v ≤ n",
+      "Time limit: 2 seconds"
+    ]
   },
   {
     "slug": "max-and-pair",

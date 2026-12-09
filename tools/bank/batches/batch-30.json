@@ -222,7 +222,14 @@
       }
     ],
     "solution": "const fs=require('fs');\nlet n=BigInt(fs.readFileSync(0,'utf8').trim());\nlet sum=0n;\nwhile(n>0n){ sum += n%10n; n/=10n; }\nconsole.log(String(sum));",
-    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nlet sum=0;\nfor(const ch of s) sum+=Number(ch);\nconsole.log(sum);"
+    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nlet sum=0;\nfor(const ch of s) sum+=Number(ch);\nconsole.log(sum);",
+    "statement_en": "## Problem\n\nYou are given a non-negative integer n. Find the sum of its digits.\n\nFor example, 1234 sums to 1+2+3+4 = 10, the number 0 sums to 0, and 999 sums to 27.\n\nYou can turn the number into a string and add the digits, or use division and remainder by 10.",
+    "input_format_en": "A single line with the number n.",
+    "output_format_en": "Print the sum of the digits.",
+    "constraints_en": [
+      "0 ≤ n ≤ 10^18",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "count-pairs-with-given-difference",

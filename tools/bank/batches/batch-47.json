@@ -141,7 +141,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst cnt=new Map();\nfor(let i=0;i<n;i++){ const x=d[1+i]; cnt.set(x,(cnt.get(x)??0)+1); }\nlet sum=0;\nfor(const [v,c] of cnt) if(c===1) sum+=v;\nconsole.log(sum);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nlet sum=0;\nfor(let i=0;i<n;i++){\n  let c=0;\n  for(let j=0;j<n;j++) if(a[j]===a[i]) c++;\n  if(c===1) sum+=a[i];\n}\nconsole.log(sum);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nlet sum=0;\nfor(let i=0;i<n;i++){\n  let c=0;\n  for(let j=0;j<n;j++) if(a[j]===a[i]) c++;\n  if(c===1) sum+=a[i];\n}\nconsole.log(sum);",
+    "statement_en": "## Problem\n\nYou are given an array of n integers. Find the sum of the values that appear exactly once in the array.\n\nFor example, [1, 2, 3, 2] has the unique values 1 and 3, so the sum is 4; [1, 1, 1, 1] gives 0; and [5] gives 5.\n\nCount how often every value appears, then add the ones with a count of 1.",
+    "input_format_en": "The first line has n. The second line has n integers.",
+    "output_format_en": "Print the sum.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ values ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "is-valid-sudoku",

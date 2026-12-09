@@ -139,7 +139,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nlet k=0;\nfor(const ch of s) if('aeiou'.includes(ch)) k++;\nconsole.log(k*(k+1)/2);",
-    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconst v='aeiou';\nlet c=0;\nfor(let i=0;i<s.length;i++) for(let j=i;j<s.length;j++) if(v.includes(s[i])&&v.includes(s[j])) c++;\nconsole.log(c);"
+    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconst v='aeiou';\nlet c=0;\nfor(let i=0;i<s.length;i++) for(let j=i;j<s.length;j++) if(v.includes(s[i])&&v.includes(s[j])) c++;\nconsole.log(c);",
+    "statement_en": "## Problem\n\nYou are given a string of lowercase English letters. Count the contiguous substrings whose first and last characters are both vowels (a, e, i, o, u).\n\nFor example, in \"aba\" the three substrings a, aba and a qualify, so the answer is 3, while \"bcd\" has none, so 0.\n\nWhat matters is only the two ends, not the letters between them. With k vowels in the string there are k×(k+1)/2 such substrings.",
+    "input_format_en": "A single line with the string.",
+    "output_format_en": "Print the number of substrings.",
+    "constraints_en": [
+      "1 ≤ length of the string ≤ 200000",
+      "Lowercase English letters",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "set-matrix-zeroes",

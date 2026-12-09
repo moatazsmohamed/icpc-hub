@@ -209,7 +209,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').replace(/\\n$/,'').split('\\n');\nconst s=lines[0], from=lines[1].trim(), to=lines[2].trim();\nlet out='';\nfor(const ch of s) out += ch===from ? to : ch;\nconsole.log(out);",
-    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').replace(/\\n$/,'').split('\\n');\nconst s=lines[0], from=lines[1].trim(), to=lines[2].trim();\nconsole.log(s.split(from).join(to));"
+    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').replace(/\\n$/,'').split('\\n');\nconst s=lines[0], from=lines[1].trim(), to=lines[2].trim();\nconsole.log(s.split(from).join(to));",
+    "statement_en": "## Problem\n\nYou are given a string and two characters. Replace every occurrence of the first character with the second and print the new string.\n\nIf the first character does not appear the string stays as it is.\n\nFor example, \"banana\" with a replaced by o gives \"bonono\", while replacing z changes nothing.",
+    "input_format_en": "The first line has the string. The second line has the old character. The third line has the new character.",
+    "output_format_en": "Print the string after the replacement.",
+    "constraints_en": [
+      "1 ≤ length of the string ≤ 100000",
+      "The string holds only lowercase English letters",
+      "Each of the two characters is a single lowercase letter"
+    ]
   },
   {
     "slug": "count-char",

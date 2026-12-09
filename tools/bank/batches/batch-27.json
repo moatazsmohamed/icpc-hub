@@ -305,7 +305,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').replace(/\\r/g,'').trim();\nconst n=s.length;\nconst isPal=Array.from({length:n},()=>new Uint8Array(n));\nfor(let i=0;i<n;i++) isPal[i][i]=1;\nfor(let len=2;len<=n;len++){\n  for(let i=0;i+len-1<n;i++){\n    const j=i+len-1;\n    if(s[i]===s[j] && (len===2 || isPal[i+1][j-1])) isPal[i][j]=1;\n  }\n}\nconst dp=new Array(n+1).fill(Infinity);\ndp[0]=0;\nfor(let i=1;i<=n;i++){\n  for(let j=0;j<i;j++){\n    if(isPal[j][i-1] && dp[j]+1<dp[i]) dp[i]=dp[j]+1;\n  }\n}\nconsole.log(dp[n]-1);",
-    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').replace(/\\r/g,'').trim();\nconst isPal=(a,b)=>{ while(a<b){ if(s[a]!==s[b]) return false; a++; b--; } return true; };\n// تجريب كل التقسيمات (الاختبارات صغيرة)\nlet best=Infinity;\nconst go=(pos, parts)=>{\n  if(pos===s.length){ if(parts-1<best) best=parts-1; return; }\n  for(let end=pos;end<s.length;end++) if(isPal(pos,end)) go(end+1, parts+1);\n};\ngo(0,0);\nconsole.log(best);\n"
+    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').replace(/\\r/g,'').trim();\nconst isPal=(a,b)=>{ while(a<b){ if(s[a]!==s[b]) return false; a++; b--; } return true; };\n// تجريب كل التقسيمات (الاختبارات صغيرة)\nlet best=Infinity;\nconst go=(pos, parts)=>{\n  if(pos===s.length){ if(parts-1<best) best=parts-1; return; }\n  for(let end=pos;end<s.length;end++) if(isPal(pos,end)) go(end+1, parts+1);\n};\ngo(0,0);\nconsole.log(best);\n",
+    "statement_en": "## Problem\n\nYou are given a string of lowercase English letters. Split it into parts so that every part is a palindrome, one that reads the same in both directions, using as few cuts as possible.\n\nThe number of cuts is the number of parts minus one, so a string that is a palindrome as a whole needs 0 cuts.\n\nFor example, \"aab\" needs 1 cut (aa | b), \"ab\" needs 1 cut (a | b), and \"a\" needs 0.\n\nTrying every split explodes, so think of the fewest cuts up to every position, with the palindromic parts known quickly.",
+    "input_format_en": "A single line with the string.",
+    "output_format_en": "Print the smallest number of cuts.",
+    "constraints_en": [
+      "1 ≤ length of the string ≤ 2000",
+      "Characters are a-z only",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "kth-largest-element-heap",
@@ -456,6 +464,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst m=d.slice(1,1+n);\nlet prev2=0, prev1=m[0];\nfor(let i=1;i<n;i++){ const cur=Math.max(prev1, prev2+m[i]); prev2=prev1; prev1=cur; }\nconsole.log(prev1);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst m=d.slice(1,1+n);\nconst go=(i)=>{ if(i>=n) return 0; return Math.max(go(i+1), m[i]+go(i+2)); };\nconsole.log(go(0));"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst m=d.slice(1,1+n);\nconst go=(i)=>{ if(i>=n) return 0; return Math.max(go(i+1), m[i]+go(i+2)); };\nconsole.log(go(0));",
+    "statement_en": "## Problem\n\nYou have a row of houses, each holding some money. You may rob houses, but never two neighbouring ones on the same night, or the alarm goes off.\n\nFind the largest amount you can collect.\n\nFor example, the amounts [2, 7, 9, 3, 1] give 2 + 9 + 1 = 12, and [2, 1, 1, 2] gives 2 + 2 = 4.\n\nThink of one decision per house, rob it or skip it, and the best total up to that house.",
+    "input_format_en": "The first line has n. The second line has n integers, the money in each house.",
+    "output_format_en": "Print the largest possible amount.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "0 ≤ money ≤ 10^4",
+      "Two neighbouring houses may not both be robbed",
+      "Time limit: 1 second"
+    ]
   }
 ]

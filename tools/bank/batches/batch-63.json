@@ -68,7 +68,15 @@
       }
     ],
     "solution": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nlet sum = 0;\nfor (let l = 1; l <= n; ) {\n  const q = Math.floor(n / l);\n  const r = Math.floor(n / q);\n  sum += q * (r - l + 1);\n  l = r + 1;\n}\nconsole.log(sum);",
-    "brute": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nlet sum = 0;\nfor (let i = 1; i <= n; i += 1) sum += Math.floor(n / i);\nconsole.log(sum);"
+    "brute": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nlet sum = 0;\nfor (let i = 1; i <= n; i += 1) sum += Math.floor(n / i);\nconsole.log(sum);",
+    "statement_en": "## Problem\n\nYou are given an integer n. Find the sum of floor(n / i) over every i from 1 to n.\n\nFor example, for n = 6 the values are 6, 3, 2, 1, 1 and 1, so the sum is 14, and for n = 10 the sum is 27.\n\nThe total grows quickly, so print it as a full integer with no remainder. Walking every i reaches the answer, but a much faster way uses the fact that the quotients repeat over long ranges.",
+    "input_format_en": "A single line with the integer n.",
+    "output_format_en": "Print a single integer: the sum of floor(n / i) for i from 1 to n.",
+    "constraints_en": [
+      "1 ≤ n ≤ 10^7",
+      "Time limit: 1 second",
+      "Memory limit: 256 megabytes"
+    ]
   },
   {
     "slug": "kth-smallest-pair-distance",

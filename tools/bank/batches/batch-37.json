@@ -222,7 +222,16 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst k=d[p++];\nconst arrs=[];\nfor(let i=0;i<k;i++){ const len=d[p++]; arrs.push(d.slice(p,p+len)); p+=len; }\nconst heap=[];\nfunction push(x){ heap.push(x); let i=heap.length-1; while(i>0){ const par=(i-1)>>1; if(heap[par][0]<=heap[i][0]) break; [heap[par],heap[i]]=[heap[i],heap[par]]; i=par; } }\nfunction pop(){ const top=heap[0]; const last=heap.pop(); if(heap.length){ heap[0]=last; let i=0; for(;;){ const l=2*i+1, r=l+1; let m=i; if(l<heap.length&&heap[l][0]<heap[m][0]) m=l; if(r<heap.length&&heap[r][0]<heap[m][0]) m=r; if(m===i) break; [heap[m],heap[i]]=[heap[i],heap[m]]; i=m; } } return top; }\nfor(let i=0;i<k;i++) if(arrs[i].length) push([arrs[i][0], i, 0]);\nconst out=[];\nwhile(heap.length){\n  const [val, ai, idx]=pop();\n  out.push(val);\n  if(idx+1<arrs[ai].length) push([arrs[ai][idx+1], ai, idx+1]);\n}\nconsole.log(out.join(' '));",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst k=d[p++];\nconst all=[];\nfor(let i=0;i<k;i++){ const len=d[p++]; for(let j=0;j<len;j++) all.push(d[p++]); }\nall.sort((x,y)=>x-y);\nconsole.log(all.join(' '));"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst k=d[p++];\nconst all=[];\nfor(let i=0;i<k;i++){ const len=d[p++]; for(let j=0;j<len;j++) all.push(d[p++]); }\nall.sort((x,y)=>x-y);\nconsole.log(all.join(' '));",
+    "statement_en": "## Problem\n\nYou are given k arrays, each sorted in increasing order. Merge them all into one sorted array.\n\nFor example, [1, 4, 7], [2, 5] and [3, 6, 8] merge into [1, 2, 3, 4, 5, 6, 7, 8].\n\nValues may repeat across the arrays, and the arrays may have different lengths.",
+    "input_format_en": "The first line has k. Each of the next k lines starts with the number of elements of one array, followed by those elements.",
+    "output_format_en": "Print the merged array separated by spaces.",
+    "constraints_en": [
+      "1 ≤ k ≤ 1000",
+      "The total number of elements is at most 200000",
+      "-10^9 ≤ values ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "count-substrings-with-all-vowels",

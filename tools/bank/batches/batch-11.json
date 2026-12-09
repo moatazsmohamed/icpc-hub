@@ -215,7 +215,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nlet c=0;\nfor(const x of a) if(x<0) c++;\nconsole.log(c);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nconsole.log(a.filter(x=>x<0).length);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nconsole.log(a.filter(x=>x<0).length);",
+    "statement_en": "## Problem\n\nYou are given an array of integers. Count the elements whose value is below zero.\n\nZero is not negative and does not count, and positive numbers do not count either.\n\nFor example, [-1, 2, -3, 4, -5] holds three negatives, while [1, 2, 3] holds none.",
+    "input_format_en": "The first line has n. The second line has n integers.",
+    "output_format_en": "Print the number of negative numbers.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ ai ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "distinct-in-windows",

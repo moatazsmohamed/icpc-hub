@@ -371,7 +371,16 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nlet best=1, cur=1;\nfor(let i=1;i<n;i++){\n  if(d[1+i]>d[i]) cur++; else cur=1;\n  if(cur>best) best=cur;\n}\nconsole.log(best);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nlet best=0;\nfor(let i=0;i<n;i++){\n  let len=1;\n  for(let j=i+1;j<n;j++){ if(d[1+j]>d[j]) len++; else break; }\n  if(len>best) best=len;\n}\nconsole.log(best);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nlet best=0;\nfor(let i=0;i<n;i++){\n  let len=1;\n  for(let j=i+1;j<n;j++){ if(d[1+j]>d[j]) len++; else break; }\n  if(len>best) best=len;\n}\nconsole.log(best);",
+    "statement_en": "## Problem\n\nYou are given an array of n integers. Find the length of the longest contiguous subarray in which every element is larger than the one before it, a strictly increasing run.\n\nFor example, [1, 2, 3, 1, 2] has the longest increasing run [1, 2, 3] of length 3, [5, 4, 3] has 1, and [2, 2, 2] also has 1 because the increase must be strict.\n\nOne pass is enough: extend the current run as long as the element is larger than the one before.",
+    "input_format_en": "The first line has n. The second line has n integers.",
+    "output_format_en": "Print the length of the longest increasing subarray.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ values ≤ 10^9",
+      "The increase is strict",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "count-subarrays-with-odd-sum",
@@ -439,6 +448,14 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nlet even=1, odd=0, sum=0, res=0;\nfor(let i=0;i<n;i++){\n  sum += d[1+i];\n  if(sum%2===0){ res+=odd; even++; } else { res+=even; odd++; }\n}\nconsole.log(res);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nlet res=0;\nfor(let i=0;i<n;i++){ let s=0; for(let j=i;j<n;j++){ s+=d[1+j]; if(s%2===1) res++; } }\nconsole.log(res);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nlet res=0;\nfor(let i=0;i<n;i++){ let s=0; for(let j=i;j<n;j++){ s+=d[1+j]; if(s%2===1) res++; } }\nconsole.log(res);",
+    "statement_en": "## Problem\n\nYou are given an array of n positive integers. Count the contiguous subarrays whose sum is an odd number.\n\nFor example, for [1, 2, 3] the subarrays with an odd sum are [1], [1,2], [2,3] and [3], so the answer is 4.\n\nA subarray sums to an odd number when its two ends have different remainders modulo 2, so count the even and odd prefixes instead of trying every subarray.",
+    "input_format_en": "The first line has n. The second line has n positive integers.",
+    "output_format_en": "Print the number of subarrays with an odd sum.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "1 ≤ values ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   }
 ]

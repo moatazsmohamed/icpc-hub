@@ -460,6 +460,13 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst i=Number(fs.readFileSync(0,'utf8').trim());\nconsole.log(i ^ (i >> 1));",
-    "brute": "const fs=require('fs');\nconst idx=Number(fs.readFileSync(0,'utf8').trim());\nlet seq=[0];\nwhile(seq.length<=idx){\n  const bit=1<<Math.round(Math.log2(seq.length));\n  const mirror=seq.slice().reverse().map((v)=>v+bit);\n  seq=seq.concat(mirror);\n}\nconsole.log(seq[idx]);"
+    "brute": "const fs=require('fs');\nconst idx=Number(fs.readFileSync(0,'utf8').trim());\nlet seq=[0];\nwhile(seq.length<=idx){\n  const bit=1<<Math.round(Math.log2(seq.length));\n  const mirror=seq.slice().reverse().map((v)=>v+bit);\n  seq=seq.concat(mirror);\n}\nconsole.log(seq[idx]);",
+    "statement_en": "## Problem\n\nThe Gray code is a sequence of numbers in which every two consecutive numbers differ in exactly one bit. The sequence starts at 0 and is built by reflection: take the current sequence and append the same values reversed with the highest bit set.\n\nFor example, the first 8 values are 0, 1, 3, 2, 6, 7, 5, 4.\n\nGiven a position i, counted from 0, print the Gray code value at that position.\n\nYou can build the whole sequence, but there is a direct relation between i and its value that skips the build.",
+    "input_format_en": "A single line with the number i.",
+    "output_format_en": "Print the Gray code value at position i.",
+    "constraints_en": [
+      "0 ≤ i ≤ 10^6",
+      "Time limit: 1 second"
+    ]
   }
 ]

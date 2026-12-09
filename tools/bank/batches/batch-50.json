@@ -287,7 +287,16 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nfunction isPal(l,r){ while(l<r){ if(s[l]!==s[r]) return false; l++; r--; } return true; }\nlet l=0, r=s.length-1, ok=true;\nwhile(l<r){\n  if(s[l]!==s[r]){ ok = isPal(l+1,r) || isPal(l,r-1); break; }\n  l++; r--;\n}\nconsole.log(ok?'YES':'NO');",
-    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nfunction isPal(t){ return t===t.split('').reverse().join(''); }\nif(isPal(s)){ console.log('YES'); process.exit(0); }\nfor(let i=0;i<s.length;i++){\n  const t=s.slice(0,i)+s.slice(i+1);\n  if(isPal(t)){ console.log('YES'); process.exit(0); }\n}\nconsole.log('NO');"
+    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nfunction isPal(t){ return t===t.split('').reverse().join(''); }\nif(isPal(s)){ console.log('YES'); process.exit(0); }\nfor(let i=0;i<s.length;i++){\n  const t=s.slice(0,i)+s.slice(i+1);\n  if(isPal(t)){ console.log('YES'); process.exit(0); }\n}\nconsole.log('NO');",
+    "statement_en": "## Problem\n\nYou are given a string of lowercase English letters. Decide whether deleting at most one character can make it a palindrome.\n\nFor example, \"aba\" is YES because it is already a palindrome, \"abca\" is YES by deleting the c, and \"abc\" is NO.\n\nAn empty string or a single character is YES.",
+    "input_format_en": "A single line with the string.",
+    "output_format_en": "Print YES or NO.",
+    "constraints_en": [
+      "1 ≤ length ≤ 200000",
+      "Lowercase English letters",
+      "At most one character may be deleted",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "count-pairs-with-sum-in-range",

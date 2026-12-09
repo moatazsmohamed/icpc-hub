@@ -430,6 +430,14 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst t=fs.readFileSync(0,'utf8').trim().split('\\n').map((x)=>x.trim());\nconst a=t[0], b=t[1];\nconst n=a.length, m=b.length;\nlet prev=new Array(m+1).fill(0);\nfor(let i=1;i<=n;i++){\n  const cur=new Array(m+1).fill(0);\n  for(let j=1;j<=m;j++){\n    if(a[i-1]===b[j-1]) cur[j]=prev[j-1]+1;\n    else cur[j]=Math.max(prev[j],cur[j-1]);\n  }\n  prev=cur;\n}\nconsole.log(n+m-2*prev[m]);",
-    "brute": "const fs=require('fs');\nconst t=fs.readFileSync(0,'utf8').trim().split('\\n').map((x)=>x.trim());\nconst a=t[0], b=t[1];\nfunction lcs(i,j){\n  if(i===a.length||j===b.length) return 0;\n  if(a[i]===b[j]) return 1+lcs(i+1,j+1);\n  return Math.max(lcs(i+1,j), lcs(i,j+1));\n}\nconsole.log(a.length+b.length-2*lcs(0,0));"
+    "brute": "const fs=require('fs');\nconst t=fs.readFileSync(0,'utf8').trim().split('\\n').map((x)=>x.trim());\nconst a=t[0], b=t[1];\nfunction lcs(i,j){\n  if(i===a.length||j===b.length) return 0;\n  if(a[i]===b[j]) return 1+lcs(i+1,j+1);\n  return Math.max(lcs(i+1,j), lcs(i,j+1));\n}\nconsole.log(a.length+b.length-2*lcs(0,0));",
+    "statement_en": "## Problem\n\nYou are given two strings of lowercase English letters. In one step you may delete a character from either string. Find the smallest number of steps that makes the two strings equal.\n\nFor example, \"sea\" and \"eat\" need two steps, deleting s from the first and t from the second to leave \"ea\"; \"abc\" with \"abc\" needs 0; and \"abc\" with \"def\" needs 6.\n\nBoth strings keep their order, so what remains is a common part of both. The answer is the length of the first plus the length of the second minus twice the length of their longest common part.",
+    "input_format_en": "The first line has the first string. The second line has the second string.",
+    "output_format_en": "Print the smallest number of steps.",
+    "constraints_en": [
+      "1 ≤ length of either string ≤ 2000",
+      "Lowercase English letters",
+      "Time limit: 1 second"
+    ]
   }
 ]

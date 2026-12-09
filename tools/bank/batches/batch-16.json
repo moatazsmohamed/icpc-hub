@@ -277,7 +277,14 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst a=lines[0].trim(), b=lines[1].trim();\nconsole.log(b.startsWith(a)?'YES':'NO');",
-    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst a=lines[0].trim(), b=lines[1].trim();\nlet ok=a.length<=b.length;\nif(ok) for(let i=0;i<a.length;i++) if(a[i]!==b[i]){ ok=false; break; }\nconsole.log(ok?'YES':'NO');"
+    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst a=lines[0].trim(), b=lines[1].trim();\nlet ok=a.length<=b.length;\nif(ok) for(let i=0;i<a.length;i++) if(a[i]!==b[i]){ ok=false; break; }\nconsole.log(ok?'YES':'NO');",
+    "statement_en": "## Problem\n\nYou are given two strings. Decide whether the first is a prefix of the second, meaning the second starts with all the characters of the first in the same order.\n\nIf the first string is longer than the second it cannot be a prefix of it.\n\nFor example, \"abc\" is a prefix of \"abcdef\", so YES, but \"abc\" is not a prefix of \"abd\", so NO.",
+    "input_format_en": "The first line has the first string. The second line has the second string.",
+    "output_format_en": "Print YES or NO.",
+    "constraints_en": [
+      "1 ≤ length of either string ≤ 100000",
+      "Both strings hold only lowercase English letters"
+    ]
   },
   {
     "slug": "longest-common-substring",
@@ -573,7 +580,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1];\nconsole.log(n^(1<<k));",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1];\nlet v=0;\nfor(let b=0;b<30;b++){\n  let bit=Math.floor(n/Math.pow(2,b))%2;\n  if(b===k) bit=1-bit;\n  if(bit) v+=Math.pow(2,b);\n}\nconsole.log(v);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1];\nlet v=0;\nfor(let b=0;b<30;b++){\n  let bit=Math.floor(n/Math.pow(2,b))%2;\n  if(b===k) bit=1-bit;\n  if(bit) v+=Math.pow(2,b);\n}\nconsole.log(v);",
+    "statement_en": "## Problem\n\nYou are given a non-negative integer n and a bit position k, counted from zero so that bit zero is the lowest bit.\n\nFlip the value of that bit: a 1 becomes 0 and a 0 becomes 1, while every other bit stays as it was.\n\nFor example, 10 is 1010 in binary, and flipping bit 1 turns it into 1000, which is 8.",
+    "input_format_en": "A single line with n and k.",
+    "output_format_en": "Print the number after the flip.",
+    "constraints_en": [
+      "0 ≤ n < 2^30",
+      "0 ≤ k < 30",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "upper-bound-index",

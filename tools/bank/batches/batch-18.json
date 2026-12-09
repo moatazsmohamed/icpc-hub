@@ -360,7 +360,17 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], W=d[1];\nconst dp=new Array(W+1).fill(0);\nlet p=2;\nfor(let i=0;i<n;i++){\n  const w=d[p++], v=d[p++];\n  for(let x=W;x>=w;x--) if(dp[x-w]+v>dp[x]) dp[x]=dp[x-w]+v;\n}\nconsole.log(dp[W]);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], W=d[1];\nconst items=[];\nlet p=2;\nfor(let i=0;i<n;i++) items.push([d[p++],d[p++]]);\nlet best=0;\nfor(let mask=0; mask<(1<<n); mask++){\n  let wsum=0, vsum=0;\n  for(let i=0;i<n;i++) if(mask&(1<<i)){ wsum+=items[i][0]; vsum+=items[i][1]; }\n  if(wsum<=W && vsum>best) best=vsum;\n}\nconsole.log(best);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], W=d[1];\nconst items=[];\nlet p=2;\nfor(let i=0;i<n;i++) items.push([d[p++],d[p++]]);\nlet best=0;\nfor(let mask=0; mask<(1<<n); mask++){\n  let wsum=0, vsum=0;\n  for(let i=0;i<n;i++) if(mask&(1<<i)){ wsum+=items[i][0]; vsum+=items[i][1]; }\n  if(wsum<=W && vsum>best) best=vsum;\n}\nconsole.log(best);",
+    "statement_en": "## Problem\n\nYou have a bag that holds at most W in weight, and a set of items, each with a weight and a value. Every item may be taken once at most.\n\nFind the largest total value you can carry without exceeding the bag's capacity.\n\nFor example, with an item of weight 2 and value 3, one of weight 3 and value 4, one of weight 4 and value 5, and W = 5, the best choice is the first two, for a value of 7.",
+    "input_format_en": "The first line has n and W. Each of the next n lines has the weight and the value of one item.",
+    "output_format_en": "Print the largest value.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200",
+      "1 ≤ W ≤ 10000",
+      "1 ≤ weight ≤ W",
+      "1 ≤ value ≤ 10^9",
+      "Time limit: 2 seconds"
+    ]
   },
   {
     "slug": "max-sum-increasing-subsequence",

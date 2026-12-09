@@ -207,7 +207,14 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst [l,r]=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet c=0;\nfor(let x=l;x<=r;x++){\n  const s=String(x);\n  if(s===s.split('').reverse().join('')) c++;\n}\nconsole.log(c);",
-    "brute": "const fs=require('fs');\nconst [l,r]=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet c=0;\nfor(let x=l;x<=r;x++){\n  const digits=String(x).split('');\n  let ok=true;\n  for(let i=0,j=digits.length-1;i<j;i++,j--) if(digits[i]!==digits[j]) ok=false;\n  if(ok) c++;\n}\nconsole.log(c);"
+    "brute": "const fs=require('fs');\nconst [l,r]=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet c=0;\nfor(let x=l;x<=r;x++){\n  const digits=String(x).split('');\n  let ok=true;\n  for(let i=0,j=digits.length-1;i<j;i++,j--) if(digits[i]!==digits[j]) ok=false;\n  if(ok) c++;\n}\nconsole.log(c);",
+    "statement_en": "## Problem\n\nYou are given two numbers l and r. Count the integers from l to r, endpoints included, whose decimal representation is a palindrome.\n\nFor example, from 1 to 10 the numbers 1 to 9 are all single digits and therefore palindromes, so 9; from 10 to 20 only 11 counts, so 1; and from 100 to 105 only 101 counts, so 1.\n\nEvery number of the range has to be checked, and the check compares its digits from the two ends.",
+    "input_format_en": "A single line with l and r.",
+    "output_format_en": "Print the number of palindromic numbers.",
+    "constraints_en": [
+      "1 ≤ l ≤ r ≤ 10^7",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "sum-of-numbers-in-string",

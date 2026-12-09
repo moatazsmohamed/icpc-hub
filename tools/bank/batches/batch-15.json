@@ -504,7 +504,17 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], m=d[1];\nif(m!==n-1){ console.log('NO'); process.exit(0); }\nconst adj=Array.from({length:n+1},()=>[]);\nlet p=2;\nfor(let i=0;i<m;i++){ const u=d[p++], v=d[p++]; adj[u].push(v); adj[v].push(u); }\nconst seen=new Array(n+1).fill(false);\nconst st=[1]; seen[1]=true;\nlet cnt=1;\nwhile(st.length){\n  const u=st.pop();\n  for(const v of adj[u]) if(!seen[v]){ seen[v]=true; cnt++; st.push(v); }\n}\nconsole.log(cnt===n?'YES':'NO');",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], m=d[1];\nconst parent=new Array(n+1).fill(0).map((_,i)=>i);\nfunction find(x){ while(parent[x]!==x){ parent[x]=parent[parent[x]]; x=parent[x]; } return x; }\nlet p=2, cyc=false;\nfor(let i=0;i<m;i++){\n  const u=d[p++], v=d[p++];\n  const a=find(u), b=find(v);\n  if(a===b) cyc=true; else parent[a]=b;\n}\nconst roots=new Set();\nfor(let i=1;i<=n;i++) roots.add(find(i));\nconsole.log((!cyc && roots.size===1)?'YES':'NO');"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], m=d[1];\nconst parent=new Array(n+1).fill(0).map((_,i)=>i);\nfunction find(x){ while(parent[x]!==x){ parent[x]=parent[parent[x]]; x=parent[x]; } return x; }\nlet p=2, cyc=false;\nfor(let i=0;i<m;i++){\n  const u=d[p++], v=d[p++];\n  const a=find(u), b=find(v);\n  if(a===b) cyc=true; else parent[a]=b;\n}\nconst roots=new Set();\nfor(let i=1;i<=n;i++) roots.add(find(i));\nconsole.log((!cyc && roots.size===1)?'YES':'NO');",
+    "statement_en": "## Problem\n\nA tree is an undirected graph that is connected and holds no cycle. You are given a graph with n nodes and m edges, with no repeated edges.\n\nDecide whether it is a tree, printing YES when it is and NO when it is not.\n\nFor example, 3 nodes with the edges 1-2 and 2-3 form a tree, while 3 nodes with only the edge 1-2 are disconnected and therefore not a tree.",
+    "input_format_en": "The first line has n and m. Each of the next m lines has u and v.",
+    "output_format_en": "Print YES or NO.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "0 ≤ m ≤ 200000",
+      "1 ≤ u, v ≤ n",
+      "No repeated edges and no edge from a node to itself",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "sum-of-cubes",

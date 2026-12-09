@@ -294,7 +294,16 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet k=0;\nconst n=d[k++], q=d[k++];\nconst pre=new Array(n+1).fill(0);\nfor(let i=1;i<=n;i++) pre[i]=pre[i-1]+d[k++];\nconst out=[];\nfor(let i=0;i<q;i++){ const l=d[k++], r=d[k++]; out.push(pre[r]-pre[l-1]); }\nconsole.log(out.join('\\n'));",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet k=0;\nconst n=d[k++], q=d[k++];\nconst a=d.slice(k,k+n); k+=n;\nconst out=[];\nfor(let i=0;i<q;i++){ const l=d[k++], r=d[k++]; let s=0; for(let j=l;j<=r;j++) s+=a[j-1]; out.push(s); }\nconsole.log(out.join('\\n'));"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet k=0;\nconst n=d[k++], q=d[k++];\nconst a=d.slice(k,k+n); k+=n;\nconst out=[];\nfor(let i=0;i<q;i++){ const l=d[k++], r=d[k++]; let s=0; for(let j=l;j<=r;j++) s+=a[j-1]; out.push(s); }\nconsole.log(out.join('\\n'));",
+    "statement_en": "## Problem\n\nYou are given an array of n integers and q queries. Each query gives l and r, and you must report the sum of the elements from l to r, with positions counted from 1 and both endpoints included.\n\nFor example, for [3, 1, 4, 1, 5] the query (2, 4) gives 1 + 4 + 1 = 6.\n\nSumming every query from scratch multiplies the work by the number of queries. Think about preparing the prefix sums once and getting any range by subtraction.",
+    "input_format_en": "The first line has n and q. The second line has n integers. Each of the next q lines has l and r.",
+    "output_format_en": "Print q lines, one per query, each with the sum of that range.",
+    "constraints_en": [
+      "1 ≤ n, q ≤ 200000",
+      "1 ≤ l ≤ r ≤ n",
+      "-10^9 ≤ values ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "max-xor-of-two-numbers",

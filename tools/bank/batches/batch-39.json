@@ -425,6 +425,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1];\nconst a=d.slice(2,2+n);\nfunction atMost(limit){\n  if(limit<=0) return 0;\n  const cnt=new Map();\n  let left=0, total=0;\n  for(let right=0;right<n;right++){\n    cnt.set(a[right],(cnt.get(a[right])??0)+1);\n    while(cnt.size>limit){\n      const v=a[left];\n      const c=cnt.get(v)-1;\n      if(c===0) cnt.delete(v); else cnt.set(v,c);\n      left++;\n    }\n    total += right-left+1;\n  }\n  return total;\n}\nconsole.log(atMost(k)-atMost(k-1));",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1];\nconst a=d.slice(2,2+n);\nlet res=0;\nfor(let i=0;i<n;i++){\n  const s=new Set();\n  for(let j=i;j<n;j++){ s.add(a[j]); if(s.size===k) res++; if(s.size>k) break; }\n}\nconsole.log(res);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1];\nconst a=d.slice(2,2+n);\nlet res=0;\nfor(let i=0;i<n;i++){\n  const s=new Set();\n  for(let j=i;j<n;j++){ s.add(a[j]); if(s.size===k) res++; if(s.size>k) break; }\n}\nconsole.log(res);",
+    "statement_en": "## Problem\n\nYou are given an array of n integers and a number k. Count the contiguous subarrays holding exactly k distinct values.\n\nFor example, [1, 2, 1, 2, 3] with k = 2 gives [1,2], [2,1], [1,2], [2,1,2], [1,2,1], [1,2,1,2] and [2,3], so 7.\n\nCounting exactly k directly is hard, while at most k is easy: the answer is the number of subarrays with at most k distinct values minus the number with at most k-1, each from a sliding window.",
+    "input_format_en": "The first line has n and k. The second line has n integers.",
+    "output_format_en": "Print the number of subarrays.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "1 ≤ k ≤ n",
+      "-10^9 ≤ values ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   }
 ]

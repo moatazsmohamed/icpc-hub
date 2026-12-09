@@ -305,7 +305,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n).sort((x,y)=>y-x);\nlet h=0;\nfor(let i=0;i<n;i++){\n  if(a[i]>=i+1) h=i+1;\n  else break;\n}\nconsole.log(h);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nlet best=0;\nfor(let h=0;h<=n;h++){\n  let c=0;\n  for(const x of a) if(x>=h) c++;\n  if(c>=h && h>best) best=h;\n}\nconsole.log(best);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nlet best=0;\nfor(let h=0;h<=n;h++){\n  let c=0;\n  for(const x of a) if(x>=h) c++;\n  if(c>=h && h>best) best=h;\n}\nconsole.log(best);",
+    "statement_en": "## Problem\n\nA researcher has a list of papers, each with a number of citations. The h-index means that h papers have each been cited at least h times and the rest are cited no more than h times. Find the largest possible h.\n\nFor example, [3, 0, 6, 1, 5] gives 3, because three papers have 3 or more citations, namely 6, 5 and 3, and the rest have 1 and 0. [1, 2, 3] gives 2, and [0] gives 0.",
+    "input_format_en": "The first line has n. The second line has n citation counts.",
+    "output_format_en": "Print the h-index.",
+    "constraints_en": [
+      "1 ≤ n ≤ 100000",
+      "0 ≤ citation count ≤ 10^6",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "longest-arithmetic-subsequence",

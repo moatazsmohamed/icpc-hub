@@ -64,7 +64,14 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst [a,b,c]=d;\nfunction gcd(x,y){ while(y){ const t=x%y; x=y; y=t; } return x; }\nfunction lcm(x,y){ return x/gcd(x,y)*y; }\nconsole.log(lcm(lcm(a,b),c));",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst [a,b,c]=d;\nconst limit=a*b*c;\nlet ans=limit;\nfor(let x=1;x<=limit;x++){\n  if(x%a===0 && x%b===0 && x%c===0){ ans=x; break; }\n}\nconsole.log(ans);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst [a,b,c]=d;\nconst limit=a*b*c;\nlet ans=limit;\nfor(let x=1;x<=limit;x++){\n  if(x%a===0 && x%b===0 && x%c===0){ ans=x; break; }\n}\nconsole.log(ans);",
+    "statement_en": "## Problem\n\nYou are given three positive integers. Find their least common multiple, the smallest positive number divisible by all three.\n\nFor example, 4, 6 and 8 give 24; 3, 5 and 7 give 105; and 2, 4 and 8 give 8.\n\nThe result may be much larger than the biggest of the three.",
+    "input_format_en": "A single line with three numbers.",
+    "output_format_en": "Print the least common multiple.",
+    "constraints_en": [
+      "1 ≤ every number ≤ 10^4",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "koko-eating-bananas",

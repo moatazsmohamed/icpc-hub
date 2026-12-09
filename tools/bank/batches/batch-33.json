@@ -275,7 +275,15 @@
       }
     ],
     "solution": "const s=require('fs').readFileSync(0,'utf8').trim();\nconst words=s.split(' ');\nlet c=0;\nfor(const w of words) if(w.length && 'aeiou'.includes(w[0])) c++;\nconsole.log(c);",
-    "brute": "const s=require('fs').readFileSync(0,'utf8').trim();\nconst v=['a','e','i','o','u'];\nconst words=s.split(' ');\nlet c=0;\nfor(let i=0;i<words.length;i++){ const w=words[i]; if(w.length>0 && v.indexOf(w.charAt(0))!==-1) c++; }\nconsole.log(c);"
+    "brute": "const s=require('fs').readFileSync(0,'utf8').trim();\nconst v=['a','e','i','o','u'];\nconst words=s.split(' ');\nlet c=0;\nfor(let i=0;i<words.length;i++){ const w=words[i]; if(w.length>0 && v.indexOf(w.charAt(0))!==-1) c++; }\nconsole.log(c);",
+    "statement_en": "## Problem\n\nYou are given a sentence of lowercase English words separated by single spaces. Count the words that start with a vowel (a, e, i, o, u).\n\nFor example, in \"apple is a fruit\" the words apple, is and a start with a vowel, so the answer is 3.\n\nOnly the first letter of a word matters, not the ones in the middle.",
+    "input_format_en": "A single line with the sentence.",
+    "output_format_en": "Print the number of words starting with a vowel.",
+    "constraints_en": [
+      "1 ≤ number of words ≤ 100000",
+      "Only lowercase letters and single spaces",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "longest-subarray-sum-at-most-k",

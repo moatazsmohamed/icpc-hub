@@ -149,7 +149,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst raw=fs.readFileSync(0,'utf8').split('\\n');\nconst A=(raw[0]??'').replace(/\\r/g,'').trim();\nconst B=(raw[1]??'').replace(/\\r/g,'').trim();\nif(A.length!==B.length){ console.log('NO'); process.exit(0); }\nconst cnt=new Array(26).fill(0);\nfor(let i=0;i<A.length;i++){ cnt[A.charCodeAt(i)-97]++; cnt[B.charCodeAt(i)-97]--; }\nconsole.log(cnt.every((v)=>v===0) ? 'YES' : 'NO');",
-    "brute": "const fs=require('fs');\nconst raw=fs.readFileSync(0,'utf8').split('\\n');\nconst A=(raw[0]??'').replace(/\\r/g,'').trim();\nconst B=(raw[1]??'').replace(/\\r/g,'').trim();\nconsole.log(A.split('').sort().join('')===B.split('').sort().join('') ? 'YES' : 'NO');"
+    "brute": "const fs=require('fs');\nconst raw=fs.readFileSync(0,'utf8').split('\\n');\nconst A=(raw[0]??'').replace(/\\r/g,'').trim();\nconst B=(raw[1]??'').replace(/\\r/g,'').trim();\nconsole.log(A.split('').sort().join('')===B.split('').sort().join('') ? 'YES' : 'NO');",
+    "statement_en": "## Problem\n\nTwo strings are anagrams when one can be turned into the other by rearranging its letters, that is, when every letter appears the same number of times in both.\n\nFor example, \"listen\" and \"silent\" are anagrams, \"abc\" and \"abd\" are not, and \"aab\" with \"abb\" are not either.\n\nPrint YES when the two strings are anagrams and NO when they are not.",
+    "input_format_en": "The first line has the first string. The second line has the second string.",
+    "output_format_en": "Print YES or NO.",
+    "constraints_en": [
+      "1 ≤ length of either string ≤ 100000",
+      "Characters are a-z only",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "graph-bipartite-check",
@@ -373,7 +381,14 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst n=BigInt(fs.readFileSync(0,'utf8').trim());\nlet lo=0n, hi=n, ans=0n;\nwhile(lo<=hi){\n  const mid=(lo+hi)/2n;\n  if(mid*mid<=n){ ans=mid; lo=mid+1n; } else hi=mid-1n;\n}\nconsole.log(String(ans));",
-    "brute": "const fs=require('fs');\nconst n=BigInt(fs.readFileSync(0,'utf8').trim());\nlet x=0n;\nwhile((x+1n)*(x+1n)<=n) x++;\nconsole.log(String(x));"
+    "brute": "const fs=require('fs');\nconst n=BigInt(fs.readFileSync(0,'utf8').trim());\nlet x=0n;\nwhile((x+1n)*(x+1n)<=n) x++;\nconsole.log(String(x));",
+    "statement_en": "## Problem\n\nYou are given a non-negative integer n. Find the largest integer x with x² ≤ n, that is, the square root rounded down.\n\nFor example, n = 10 gives 3 because 3² = 9 and 4² = 16, n = 16 gives 4, and n = 0 gives 0.\n\nDo not use the ordinary square root function, which loses precision on large numbers, and do not walk up from 1, which is slow. The condition x² ≤ n is monotone, which suits a binary search.",
+    "input_format_en": "A single line with the number n.",
+    "output_format_en": "Print the largest x with x² ≤ n.",
+    "constraints_en": [
+      "0 ≤ n ≤ 10^18",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "count-perfect-squares-in-range",

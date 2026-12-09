@@ -392,7 +392,16 @@
       }
     ],
     "solution": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0], b = src[1];\nlet best = Infinity;\nlet rest = b;\nfor (let p = 2; p * p <= rest; p += 1) {\n  if (rest % p !== 0) continue;\n  let e = 0;\n  while (rest % p === 0) { rest /= p; e += 1; }\n  let count = 0;\n  for (let power = p; power <= n; power *= p) count += Math.floor(n / power);\n  best = Math.min(best, Math.floor(count / e));\n}\nif (rest > 1) {\n  let count = 0;\n  for (let power = rest; power <= n; power *= rest) count += Math.floor(n / power);\n  best = Math.min(best, count);\n}\nconsole.log(best === Infinity ? 0 : best);",
-    "brute": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0], b = BigInt(src[1]);\nlet fact = 1n;\nfor (let i = 2; i <= n; i += 1) fact *= BigInt(i);\nlet zeros = 0;\nwhile (fact % b === 0n) { fact /= b; zeros += 1; }\nconsole.log(zeros);"
+    "brute": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0], b = BigInt(src[1]);\nlet fact = 1n;\nfor (let i = 2; i <= n; i += 1) fact *= BigInt(i);\nlet zeros = 0;\nwhile (fact % b === 0n) { fact /= b; zeros += 1; }\nconsole.log(zeros);",
+    "statement_en": "## Problem\n\nYou are given a number n and a base b. Count the zeros at the end of n! (n factorial) when it is written in base b.\n\nFor example, n = 10 with b = 2 gives 8, because 10! = 3628800 is divisible by 2 eight times before it becomes odd. And n = 5 with b = 10 gives 1, because 5! = 120 ends in one zero.",
+    "input_format_en": "A single line with n and b.",
+    "output_format_en": "Print a single integer: the number of zeros.",
+    "constraints_en": [
+      "1 ≤ n ≤ 1000",
+      "2 ≤ b ≤ 1000",
+      "Time limit: 1 second",
+      "Memory limit: 256 megabytes"
+    ]
   },
   {
     "slug": "sliding-window-minimum",
@@ -545,7 +554,16 @@
       }
     ],
     "solution": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0];\nconst a = src.slice(1, 1 + n);\nlet total = 0;\nfor (let bit = 0; bit < 30; bit += 1) {\n  let ones = 0;\n  for (const x of a) if ((x >> bit) & 1) ones += 1;\n  total += ones * (n - ones) * Math.pow(2, bit);\n}\nconsole.log(total);",
-    "brute": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0];\nconst a = src.slice(1, 1 + n);\nlet total = 0;\nfor (let i = 0; i < n; i += 1) for (let j = i + 1; j < n; j += 1) total += a[i] ^ a[j];\nconsole.log(total);"
+    "brute": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0];\nconst a = src.slice(1, 1 + n);\nlet total = 0;\nfor (let i = 0; i < n; i += 1) for (let j = i + 1; j < n; j += 1) total += a[i] ^ a[j];\nconsole.log(total);",
+    "statement_en": "## Problem\n\nYou are given an array of n non-negative integers. Find the sum of a[i] XOR a[j] over every pair with i < j.\n\nFor example, for [1, 2, 3] the pairs give 1 XOR 2 = 3, 1 XOR 3 = 2 and 2 XOR 3 = 1, so the sum is 6.\n\nThe total can be very large, so watch the size of the numbers.",
+    "input_format_en": "The first line has n. The second line has n integers.",
+    "output_format_en": "Print a single integer: the sum of all the XOR values.",
+    "constraints_en": [
+      "1 ≤ n ≤ 2000",
+      "0 ≤ a[i] < 2^30",
+      "Time limit: 1 second",
+      "Memory limit: 256 megabytes"
+    ]
   },
   {
     "slug": "minimum-taps-to-water-garden",

@@ -315,3 +315,46 @@ test('contestFromApi: زائر مش مسجل — المسائل بتيجي من 
   assert.equal(data.boardAvailable, false);
   assert.equal(data.feedAvailable, false);
 });
+
+test('problemFromApiDetail بيستخدم الترجمة الإنجليزية لما اللغة إنجليزي', () => {
+  const p = problemFromApiDetail(
+    {
+      ...problemDetail,
+      title_en: 'Cheapest Path in the Power Grid',
+      statement_en: `## Problem
+The city grid story in English.
+
+## Input
+The first line holds N and M.
+
+## Output
+One line with the cheapest cost, or -1.
+
+## Examples
+**Explanation:** The cheapest path costs 9.`,
+      input_format_en: 'The first line holds N and M.',
+      output_format_en: 'One line with the cheapest cost, or -1.',
+      constraints_en: ['2 ≤ N ≤ 100000', '0 ≤ M ≤ 200000'],
+      samples: [{ input: '5 6\n1 2 4', output: '9', explanation_en: 'The cheapest path costs 9.' }],
+    },
+    'en',
+  );
+
+  assert.equal(p.lang, 'en');
+  assert.equal(p.bilingual.en, true);
+  assert.equal(p.title, 'Cheapest Path in the Power Grid');
+  assert.match(p.statement.intro.join(' '), /grid story in English/);
+  assert.equal(p.statement.input, 'The first line holds N and M.');
+  assert.deepEqual(p.statement.constraints, ['2 ≤ N ≤ 100000', '0 ≤ M ≤ 200000']);
+  assert.equal(p.statement.samples[0].note, 'The cheapest path costs 9.');
+});
+
+test('problemFromApiDetail بيرجع للعربي لو الترجمة لسه ماجتش', () => {
+  const p = problemFromApiDetail({ ...problemDetail, title_en: 'Power Grid' }, 'en');
+
+  assert.equal(p.lang, 'ar');
+  assert.equal(p.bilingual.en, false);
+  assert.equal(p.title, problemDetail.title);
+  assert.match(p.statement.input, /N و M/);
+  assert.match(p.statement.samples[0].note, /أرخص مسار/);
+});

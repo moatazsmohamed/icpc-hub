@@ -55,7 +55,11 @@ problemsRouter.get('/', optionalAuth, async (req, res, next) => {
 
     if (query.topic) builder = builder.eq('topic', query.topic);
     if (query.difficulty) builder = builder.eq('difficulty', query.difficulty);
-    if (query.q) builder = builder.ilike('title', `%${query.q.replace(/[%_\\]/g, '')}%`);
+    // البحث بيغطي العنوان العربي والإنجليزي — الفريق الإنجليزي بيدوّر بالإنجليزي.
+    if (query.q) {
+      const term = query.q.replace(/[%_\\,()]/g, '');
+      if (term) builder = builder.or(`title.ilike.%${term}%,title_en.ilike.%${term}%`);
+    }
 
     const { data, error, count } = await builder;
     if (error) throw error;
@@ -123,7 +127,9 @@ problemsRouter.get('/:slug', optionalAuth, async (req, res, next) => {
   try {
     const { data: problem, error } = await supabaseAdmin
       .from('problems')
-      .select(`${LIST_COLUMNS}, statement_ar, input_format, output_format, constraints, is_published`)
+      .select(
+        `${LIST_COLUMNS}, statement_ar, statement_en, input_format, input_format_en, output_format, output_format_en, constraints, constraints_en, is_published`,
+      )
       .eq('slug', req.params.slug)
       .maybeSingle();
     if (error) throw error;
@@ -135,7 +141,7 @@ problemsRouter.get('/:slug', optionalAuth, async (req, res, next) => {
       Promise.all([
         supabaseAdmin
           .from('problem_tests')
-          .select('ordinal, input, expected_output')
+          .select('ordinal, input, expected_output, explanation_ar, explanation_en')
           .eq('problem_id', problem.id)
           .eq('is_sample', true)
           .order('ordinal'),
@@ -169,7 +175,13 @@ problemsRouter.get('/:slug', optionalAuth, async (req, res, next) => {
       attempts: attempts ?? 0,
       accepted: accepted ?? 0,
       acceptance_rate: attempts ? Math.round(((accepted ?? 0) / attempts) * 100) : null,
-      samples: (samples ?? []).map((s) => ({ input: s.input, output: s.expected_output })),
+      // الشرح بلغتين: الواجهة بتعرض اللي يخص لغة المستخدم، ولو مفيش بترجع للعربي.
+      samples: (samples ?? []).map((s) => ({
+        input: s.input,
+        output: s.expected_output,
+        explanation_ar: s.explanation_ar ?? null,
+        explanation_en: s.explanation_en ?? null,
+      })),
       // المفتوح بس — ونصوص التلميحات المقفولة ما بتخرجش من السيرفر خالص.
       hints: visibleHints,
       hints_total: (hints ?? []).length,

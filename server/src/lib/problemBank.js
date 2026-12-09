@@ -10,6 +10,8 @@ export const testSchema = z.object({
   input: z.string().default(''),
   expected_output: z.string(),
   is_sample: z.boolean().default(false),
+  explanation_ar: z.string().optional(),
+  explanation_en: z.string().optional(),
 });
 
 export const problemSchema = z.object({
@@ -20,9 +22,15 @@ export const problemSchema = z.object({
   topic: z.string().min(2).max(40),
   difficulty: z.enum(['Easy', 'Medium', 'Hard']),
   statement_ar: z.string().min(10),
+  // الترجمة الإنجليزية: كل حقل اختياري لوحده في السكيما، لكن المسألة إما
+  // كلها إنجليزي أو لأ — tools/bank/bilingual.mjs هو اللي بيفرض ده.
+  statement_en: z.string().min(10).optional(),
   input_format: z.string().optional(),
+  input_format_en: z.string().min(1).optional(),
   output_format: z.string().optional(),
+  output_format_en: z.string().min(1).optional(),
   constraints: z.array(z.string()).default([]),
+  constraints_en: z.array(z.string()).optional(),
   points: z.number().int().min(0).max(10000).default(100),
   source: z.string().optional(),
   tags: z.array(z.string()).default([]),

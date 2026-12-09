@@ -1,4 +1,4 @@
-import { Suspense, lazy, useEffect, useState } from 'react';
+import { Suspense, lazy, useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import AppShell from '../components/AppShell';
 import NotFound from '../components/NotFound';
@@ -23,13 +23,13 @@ import {
 import { problemFromApiDetail, verdictKey } from '../lib/adapters.js';
 import { pollUntil, useResource } from '../lib/hooks.js';
 import { IconArrow, IconCheck, IconLock, IconPlay, IconSend, IconSpark } from '../components/Icons';
-import { useT } from '../i18n/index.js';
+import { useT, useLanguage, setLanguage as setUiLanguage } from '../i18n/index.js';
 
 /** علامة داخلية: الـ slug مش موجود في وضع الديمو. */
 
 async function loadProblem(slug) {
   try {
-    return problemFromApiDetail(await getProblem(slug));
+    return await getProblem(slug);
   } catch (err) {
     // 404 = المسألة نفسها مش موجودة (مش الـ API واقع) → صفحة «مش موجودة»
     if (err?.status === 404) return null;
@@ -51,6 +51,7 @@ const VERDICT_TONE = {
 
 export default function ProblemSolve() {
   const t = useT();
+  const lang = useLanguage();
   const { id } = useParams();
   const {
     data: loaded,
@@ -59,7 +60,8 @@ export default function ProblemSolve() {
   } = useResource(() => loadProblem(id), {
     deps: [id],
   });
-  const problem = loaded && !loaded.missing ? loaded : null;
+  // البيان بيتحوّل حسب لغة الواجهة: ترجمة موجودة → إنجليزي، مش موجودة → عربي.
+  const problem = useMemo(() => (loaded ? problemFromApiDetail(loaded, lang) : null), [loaded, lang]);
   const { data: capabilities } = useResource(() => featuresApi());
 
   const [language, setLanguage] = useState('cpp');
@@ -251,9 +253,46 @@ export default function ProblemSolve() {
               <span className="badge badge--muted">Standard I/O</span>
             </div>
             <h2 className="statement__title">{problem.title}</h2>
+            {problem.bilingual.en && (
+              <div
+                role="group"
+                aria-label={t('لغة البيان')}
+                style={{ display: 'inline-flex', gap: 4, marginTop: 8 }}
+              >
+                {[
+                  { code: 'ar', label: t('العربية') },
+                  { code: 'en', label: 'English' },
+                ].map((option) => (
+                  <button
+                    key={option.code}
+                    type="button"
+                    onClick={() => setUiLanguage(option.code)}
+                    aria-pressed={problem.lang === option.code}
+                    style={{
+                      cursor: 'pointer',
+                      borderRadius: 999,
+                      border: '1px solid var(--line, #2a2f3a)',
+                      background:
+                        problem.lang === option.code ? 'var(--accent, #2ee6a8)' : 'transparent',
+                      color: problem.lang === option.code ? '#04110c' : 'inherit',
+                      padding: '3px 12px',
+                      fontSize: 12,
+                      fontFamily: option.code === 'en' ? 'var(--font-en)' : 'var(--font-ar)',
+                    }}
+                  >
+                    {option.label}
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
 
           <div className="statement__body">
+            {lang === 'en' && !problem.bilingual.en && (
+              <p dir="auto" style={{ fontSize: 12.5, color: 'var(--muted-2)' }}>
+                {t('النسخة الإنجليزية من البيان لسه مش متاحة — البنك بيترجم دفعة ورا دفعة.')}
+              </p>
+            )}
             {(Array.isArray(problem.statement.intro)
               ? problem.statement.intro
               : [problem.statement.intro]

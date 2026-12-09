@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import { timeLimitMsFor } from './timelimit.mjs';
+import { bilingualIssues, hasAnyEnglish } from './bilingual.mjs';
 /**
  * خط إنتاج بنك المسائل.
  *
@@ -34,6 +35,9 @@ const MIN_SAMPLES = 2;
 const args = process.argv.slice(2);
 const batchPath = args[args.indexOf('--batch') + 1];
 const apply = args.includes('--apply');
+// الدفعات القديمة اتكتبت عربي بس؛ الدفعة الجديدة لازم تكون بلغتين إلا لو
+// اتعمل لها --allow-arabic-only بوعي.
+const allowArabicOnly = args.includes('--allow-arabic-only');
 if (!batchPath) {
   console.error('usage: node pipeline.mjs --batch <file.json> [--apply]');
   process.exit(2);
@@ -69,6 +73,9 @@ function validate(p) {
   if (!Array.isArray(p.hints) || p.hints.length !== 3) problems.push('التلميحات لازم 3');
   else if (!p.hints.every((h) => h.title && h.text)) problems.push('تلميح ناقص عنوان أو نص');
   if (!p.solution || !p.brute) problems.push('ناقص الحل المرجعي أو الساذج');
+  // الترجمة: نص-نص ممنوع دايمًا، والدفعة الجديدة لازم تكون بلغتين كاملة.
+  problems.push(...bilingualIssues(p));
+  if (!allowArabicOnly && !hasAnyEnglish(p)) problems.push('الترجمة الإنجليزية ناقصة');
   return problems;
 }
 
@@ -90,7 +97,14 @@ for (const p of problems) {
       if (fast !== slow) {
         throw new Error(`اختلاف بين الحل والساذج على اختبار ${i + 1}: ${fast.slice(0, 40)} ≠ ${slow.slice(0, 40)}`);
       }
-      tests.push({ input: t.input, output: fast, is_sample: Boolean(t.is_sample) });
+      const sample = (p.samples ?? []).find((s) => s.input === t.input);
+      tests.push({
+        input: t.input,
+        output: fast,
+        is_sample: Boolean(t.is_sample),
+        explanation_ar: sample?.explanation_ar ?? null,
+        explanation_en: sample?.explanation_en ?? null,
+      });
     }
     // الأمثلة لازم تطابق المكتوب بالإيد
     for (const s of p.samples) {
@@ -162,12 +176,12 @@ const arr = (list) => `array[${list.map(q).join(',')}]::text[]`;
 
 const lines = ['begin;'];
 for (const p of accepted) {
-  lines.push(`insert into problems (slug, code, title, title_en, topic, difficulty, statement_ar, input_format, output_format, constraints, points, source, tags, time_limit_ms, memory_limit_mb, is_published)
-values (${q(p.slug)}, ${q(p.code)}, ${q(p.title)}, ${q(p.title_en)}, ${q(p.topic)}, ${q(p.difficulty)}, ${q(p.statement_ar)}, ${q(p.input_format)}, ${q(p.output_format)}, ${arr(p.constraints)}, ${p.points ?? 100}, ${q(p.source ?? 'ICPC Hub — تأليف أصلي')}, ${arr(p.tags ?? [p.topic])}, ${timeLimitMsFor(p)}, ${p.memory_limit_mb ?? 256}, true)
+  lines.push(`insert into problems (slug, code, title, title_en, topic, difficulty, statement_ar, statement_en, input_format, input_format_en, output_format, output_format_en, constraints, constraints_en, points, source, tags, time_limit_ms, memory_limit_mb, is_published)
+values (${q(p.slug)}, ${q(p.code)}, ${q(p.title)}, ${q(p.title_en)}, ${q(p.topic)}, ${q(p.difficulty)}, ${q(p.statement_ar)}, ${q(p.statement_en ?? null)}, ${q(p.input_format)}, ${q(p.input_format_en ?? null)}, ${q(p.output_format)}, ${q(p.output_format_en ?? null)}, ${arr(p.constraints)}, ${p.constraints_en ? arr(p.constraints_en) : 'null'}, ${p.points ?? 100}, ${q(p.source ?? 'ICPC Hub — تأليف أصلي')}, ${arr(p.tags ?? [p.topic])}, ${timeLimitMsFor(p)}, ${p.memory_limit_mb ?? 256}, true)
 on conflict (slug) do nothing;`);
   for (const [i, t] of p.tests.entries()) {
-    lines.push(`insert into problem_tests (problem_id, ordinal, input, expected_output, is_sample)
-select id, ${i + 1}, ${q(t.input)}, ${q(t.output)}, ${t.is_sample} from problems where slug = ${q(p.slug)};`);
+    lines.push(`insert into problem_tests (problem_id, ordinal, input, expected_output, is_sample, explanation_ar, explanation_en)
+select id, ${i + 1}, ${q(t.input)}, ${q(t.output)}, ${t.is_sample}, ${q(t.explanation_ar ?? null)}, ${q(t.explanation_en ?? null)} from problems where slug = ${q(p.slug)};`);
   }
   for (const [i, h] of p.hints.entries()) {
     lines.push(`insert into problem_hints (problem_id, level, title, text, penalty_pct)

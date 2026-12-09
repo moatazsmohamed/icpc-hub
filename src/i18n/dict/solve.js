@@ -1,5 +1,10 @@
 // حل المسألة
 export default {
+  // بيان المسألة بلغتين (عربي/إنجليزي)
+  'لغة البيان': 'Statement language',
+  'العربية': 'Arabic',
+  'النسخة الإنجليزية من البيان لسه مش متاحة — البنك بيترجم دفعة ورا دفعة.':
+    'The English version of this statement is not available yet — the bank is being translated batch by batch.',
   'بنك المسائل / مسألة مش موجودة': 'Problem bank / Problem not found',
   'مفيش مسألة بالمعرّف «{id}». يمكن اللينك قديم أو فيه غلطة في الكتابة.':
     'No problem with the id "{id}". The link may be old or mistyped.',

@@ -275,7 +275,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nlet cur=0n, sum=0n;\nfor(const ch of s){\n  if(ch>='0'&&ch<='9') cur=cur*10n+BigInt(ch);\n  else { sum+=cur; cur=0n; }\n}\nsum+=cur;\nconsole.log(String(sum));",
-    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconst parts=s.split(/[^0-9]+/).filter((x)=>x.length>0);\nlet sum=0;\nfor(const p of parts) sum+=Number(p);\nconsole.log(sum);"
+    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconst parts=s.split(/[^0-9]+/).filter((x)=>x.length>0);\nlet sum=0;\nfor(const p of parts) sum+=Number(p);\nconsole.log(sum);",
+    "statement_en": "## Problem\n\nYou are given a string holding lowercase English letters and digits. Find the sum of every number that appears in it, where a run of consecutive digits counts as one number.\n\nFor example, \"a12b3\" gives 12 + 3 = 15, \"abc\" gives 0, and \"7a0b5\" gives 7 + 0 + 5 = 12.\n\nDigits that stand together form one number rather than several, and the numbers may be large.",
+    "input_format_en": "A single line with the string.",
+    "output_format_en": "Print the sum of the numbers.",
+    "constraints_en": [
+      "1 ≤ length ≤ 200000",
+      "Lowercase English letters and digits",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "max-consecutive-ones-with-k-flips",
@@ -422,6 +430,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n').map((x)=>x.trim());\nconst begin=lines[0], end=lines[1];\nconst m=Number(lines[2]);\nconst words=lines.slice(3,3+m).filter((w)=>w.length>0);\nfunction diff1(a,b){ let d=0; for(let i=0;i<a.length;i++) if(a[i]!==b[i]){ d++; if(d>1) return false; } return d===1; }\nif(begin===end){ console.log(1); process.exit(0); }\nconst queue=[[begin,1]];\nconst seen=new Set([begin]);\nlet head=0;\nwhile(head<queue.length){\n  const [word, dist]=queue[head++];\n  for(const w of words){\n    if(seen.has(w)) continue;\n    if(diff1(word,w)){\n      if(w===end){ console.log(dist+1); process.exit(0); }\n      seen.add(w);\n      queue.push([w, dist+1]);\n    }\n  }\n}\nconsole.log(0);",
-    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n').map((x)=>x.trim());\nconst begin=lines[0], end=lines[1];\nconst m=Number(lines[2]);\nconst words=lines.slice(3,3+m).filter((w)=>w.length>0);\nfunction diff1(a,b){ let d=0; for(let i=0;i<a.length;i++) if(a[i]!==b[i]) d++; return d===1; }\nlet best=Infinity;\nfunction dfs(word, depth, used){\n  if(word===end){ best=Math.min(best, depth); return; }\n  if(depth>=best) return;\n  for(const w of words){\n    if(used.has(w)) continue;\n    if(diff1(word,w)){ used.add(w); dfs(w, depth+1, used); used.delete(w); }\n  }\n}\ndfs(begin, 1, new Set([begin]));\nconsole.log(best===Infinity?0:best);"
+    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n').map((x)=>x.trim());\nconst begin=lines[0], end=lines[1];\nconst m=Number(lines[2]);\nconst words=lines.slice(3,3+m).filter((w)=>w.length>0);\nfunction diff1(a,b){ let d=0; for(let i=0;i<a.length;i++) if(a[i]!==b[i]) d++; return d===1; }\nlet best=Infinity;\nfunction dfs(word, depth, used){\n  if(word===end){ best=Math.min(best, depth); return; }\n  if(depth>=best) return;\n  for(const w of words){\n    if(used.has(w)) continue;\n    if(diff1(word,w)){ used.add(w); dfs(w, depth+1, used); used.delete(w); }\n  }\n}\ndfs(begin, 1, new Set([begin]));\nconsole.log(best===Infinity?0:best);",
+    "statement_en": "## Problem\n\nYou are given a start word, an end word and a list of words, all of the same length. In one step you may change a single letter of the current word, provided the new word appears in the list. Find the number of words in the shortest chain from the start to the end, counting both ends, or 0 when no chain exists.\n\nFor example, from \"hit\" to \"cog\" with the list [\"hot\",\"dot\",\"dog\",\"lot\",\"log\",\"cog\"] the chain is hit → hot → dot → dog → cog, so the answer is 5.",
+    "input_format_en": "The first line has the start word. The second line has the end word. The third line has the number of words m. Each of the next m lines has one word.",
+    "output_format_en": "Print the number of words in the chain, or 0.",
+    "constraints_en": [
+      "Every word has the same length",
+      "1 ≤ length ≤ 10",
+      "0 ≤ m ≤ 500",
+      "Time limit: 1 second"
+    ]
   }
 ]

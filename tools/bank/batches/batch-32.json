@@ -293,7 +293,16 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst raw=fs.readFileSync(0,'utf8').trim().split(/\\s+/);\nconst n=Number(raw[0]);\nconst MOD=1000000007n;\nlet prod=1n;\nfor(let i=0;i<n;i++) prod=(prod*(BigInt(raw[1+i])%MOD))%MOD;\nconsole.log(String(prod));",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nlet prod=1n;\nfor(let i=0;i<n;i++) prod*=BigInt(d[1+i]);\nconsole.log(String(prod%1000000007n));"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nlet prod=1n;\nfor(let i=0;i<n;i++) prod*=BigInt(d[1+i]);\nconsole.log(String(prod%1000000007n));",
+    "statement_en": "## Problem\n\nYou are given an array of n integers. Find the product of all its elements modulo 1,000,000,007.\n\nFor example, [2, 3, 4] multiplies to 24, so the answer is 24, and [1, 1, 1] gives 1.\n\nThe product grows extremely fast for large n, so take the remainder at every step to keep the numbers small.",
+    "input_format_en": "The first line has n. The second line has n integers.",
+    "output_format_en": "Print the product modulo 1,000,000,007.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "0 ≤ values ≤ 10^9",
+      "Results are modulo 1,000,000,007",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "longest-increasing-subarray-len",

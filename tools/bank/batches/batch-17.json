@@ -65,7 +65,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nlet c=0;\nfor(const x of a) if(x===0) c++;\nconsole.log(c);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nconsole.log(a.filter(x=>x===0).length);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nconsole.log(a.filter(x=>x===0).length);",
+    "statement_en": "## Problem\n\nYou are given an array of integers. Count the elements whose value is exactly zero.\n\nNegative and positive numbers are not counted, only zeros.\n\nFor example, [0, 1, 0, 0, 2] holds three zeros, so the answer is 3, while [1, 2, 3] holds none, so 0.",
+    "input_format_en": "The first line has n. The second line has n integers.",
+    "output_format_en": "Print the number of zeros.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ ai ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "array-is-sorted",

@@ -214,7 +214,17 @@
       }
     ],
     "solution": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0], m = src[1];\nconst adj = Array.from({ length: n + 1 }, () => []);\nlet p = 2;\nfor (let i = 0; i < m; i += 1) {\n  const u = src[p++], v = src[p++];\n  adj[u].push(v); adj[v].push(u);\n}\nconst disc = new Array(n + 1).fill(0);\nconst low = new Array(n + 1).fill(0);\nconst isCut = new Array(n + 1).fill(false);\nlet timer = 0;\nconst dfs = (u, parent) => {\n  disc[u] = low[u] = ++timer;\n  let children = 0;\n  for (const v of adj[u]) {\n    if (v === parent) continue;\n    if (disc[v]) { low[u] = Math.min(low[u], disc[v]); continue; }\n    children += 1;\n    dfs(v, u);\n    low[u] = Math.min(low[u], low[v]);\n    if (parent !== 0 && low[v] >= disc[u]) isCut[u] = true;\n  }\n  if (parent === 0 && children > 1) isCut[u] = true;\n};\nfor (let i = 1; i <= n; i += 1) if (!disc[i]) dfs(i, 0);\nlet total = 0;\nfor (let i = 1; i <= n; i += 1) if (isCut[i]) total += 1;\nconsole.log(total);",
-    "brute": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0], m = src[1];\nconst edges = [];\nlet p = 2;\nfor (let i = 0; i < m; i += 1) edges.push([src[p++], src[p++]]);\nconst components = (skip) => {\n  const parent = Array.from({ length: n + 1 }, (_, i) => i);\n  const find = (x) => (parent[x] === x ? x : (parent[x] = find(parent[x])));\n  for (const [u, v] of edges) {\n    if (u === skip || v === skip) continue;\n    parent[find(u)] = find(v);\n  }\n  const seen = new Set();\n  for (let i = 1; i <= n; i += 1) if (i !== skip) seen.add(find(i));\n  return seen.size;\n};\nconst base = components(0);\nlet total = 0;\nfor (let v = 1; v <= n; v += 1) if (components(v) > base) total += 1;\nconsole.log(total);"
+    "brute": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0], m = src[1];\nconst edges = [];\nlet p = 2;\nfor (let i = 0; i < m; i += 1) edges.push([src[p++], src[p++]]);\nconst components = (skip) => {\n  const parent = Array.from({ length: n + 1 }, (_, i) => i);\n  const find = (x) => (parent[x] === x ? x : (parent[x] = find(parent[x])));\n  for (const [u, v] of edges) {\n    if (u === skip || v === skip) continue;\n    parent[find(u)] = find(v);\n  }\n  const seen = new Set();\n  for (let i = 1; i <= n; i += 1) if (i !== skip) seen.add(find(i));\n  return seen.size;\n};\nconst base = components(0);\nlet total = 0;\nfor (let v = 1; v <= n; v += 1) if (components(v) > base) total += 1;\nconsole.log(total);",
+    "statement_en": "## Problem\n\nYou are given an undirected graph with n nodes numbered from 1 to n and m edges.\n\nAn articulation point is a node whose removal increases the number of connected components, meaning some nodes that could reach each other no longer can.\n\nCount the articulation points. The graph may already be disconnected, which is fine.\n\nFor example, the path 1-2-3-4-5 has three articulation points, 2, 3 and 4, while a complete triangle has none.",
+    "input_format_en": "The first line has n and m. Each of the next m lines has the two endpoints of one edge.",
+    "output_format_en": "Print a single integer: the number of articulation points.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200",
+      "0 ≤ m ≤ 2000",
+      "No edge is repeated",
+      "Time limit: 2 seconds",
+      "Memory limit: 256 megabytes"
+    ]
   },
   {
     "slug": "distinct-substrings-count",

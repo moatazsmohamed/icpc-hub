@@ -582,7 +582,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nlet total=0;\nfor(const x of a){ let v=x; while(v>0){ v&=v-1; total++; } }\nconsole.log(total);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nlet total=0;\nfor(const x of a) total+=x.toString(2).split('1').length-1;\nconsole.log(total);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nlet total=0;\nfor(const x of a) total+=x.toString(2).split('1').length-1;\nconsole.log(total);",
+    "statement_en": "## Problem\n\nYou are given an array of non-negative integers. Find the total number of set bits across all of them.\n\nEvery number is written in binary, its ones are counted, and the counts are added up over the whole array.\n\nFor example, [1, 2, 3] holds 1, 1 and 2 set bits, so the sum is 4, and [0, 0] sums to zero.",
+    "input_format_en": "The first line has n. The second line has n integers.",
+    "output_format_en": "Print the total number of set bits.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "0 ≤ ai < 2^30",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "count-greater-than",

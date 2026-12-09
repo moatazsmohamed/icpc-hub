@@ -339,7 +339,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst price=d.slice(1,1+n);\nconst dp=new Array(n+1).fill(0);\nfor(let len=1;len<=n;len++){\n  let best=0;\n  for(let cut=1;cut<=len;cut++) best=Math.max(best, price[cut-1]+dp[len-cut]);\n  dp[len]=best;\n}\nconsole.log(dp[n]);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst price=d.slice(1,1+n);\nfunction go(len){\n  if(len===0) return 0;\n  let best=-Infinity;\n  for(let cut=1;cut<=len;cut++) best=Math.max(best, price[cut-1]+go(len-cut));\n  return best;\n}\nconsole.log(go(n));"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst price=d.slice(1,1+n);\nfunction go(len){\n  if(len===0) return 0;\n  let best=-Infinity;\n  for(let cut=1;cut<=len;cut++) best=Math.max(best, price[cut-1]+go(len-cut));\n  return best;\n}\nconsole.log(go(n));",
+    "statement_en": "## Problem\n\nYou have a rod of length n and a price for every length from 1 to n. Find the largest profit from cutting the rod into pieces of integer length and selling every piece at its price.\n\nFor example, for n = 4 and the prices 1, 5, 8, 9 the best is 2 + 2 for 5 + 5 = 10, which beats selling the whole rod for 9.",
+    "input_format_en": "The first line has n. The second line has n integers: the price of length 1, then 2, and so on.",
+    "output_format_en": "Print the largest profit.",
+    "constraints_en": [
+      "1 ≤ n ≤ 2000",
+      "1 ≤ price ≤ 10^6",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "count-palindromic-substrings",

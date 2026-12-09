@@ -464,6 +464,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1];\nconst a=d.slice(2,2+n);\nconst total=a.reduce((s,x)=>s+x,0);\nif(total%k!==0){ console.log('NO'); process.exit(0); }\nconst target=total/k;\na.sort((x,y)=>y-x);\nif(a[0]>target){ console.log('NO'); process.exit(0); }\nconst groups=new Array(k).fill(0);\nconst used=new Array(n).fill(false);\nfunction go(idx){\n  if(idx===n) return true;\n  for(let g=0;g<k;g++){\n    if(groups[g]+a[idx]<=target){\n      groups[g]+=a[idx];\n      if(go(idx+1)) return true;\n      groups[g]-=a[idx];\n    }\n    if(groups[g]===0) break;\n  }\n  return false;\n}\nconsole.log(go(0)?'YES':'NO');",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1];\nconst a=d.slice(2,2+n);\nconst total=a.reduce((s,x)=>s+x,0);\nif(total%k!==0){ console.log('NO'); process.exit(0); }\nconst target=total/k;\nconst assign=new Array(n).fill(0);\nlet ok=false;\nconst rec=(i)=>{\n  if(ok) return;\n  if(i===n){\n    const sums=new Array(k).fill(0);\n    for(let t=0;t<n;t++) sums[assign[t]]+=a[t];\n    if(sums.every(s=>s===target)) ok=true;\n    return;\n  }\n  for(let g=0;g<k;g++){ assign[i]=g; rec(i+1); if(ok) return; }\n};\nrec(0);\nconsole.log(ok?'YES':'NO');"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1];\nconst a=d.slice(2,2+n);\nconst total=a.reduce((s,x)=>s+x,0);\nif(total%k!==0){ console.log('NO'); process.exit(0); }\nconst target=total/k;\nconst assign=new Array(n).fill(0);\nlet ok=false;\nconst rec=(i)=>{\n  if(ok) return;\n  if(i===n){\n    const sums=new Array(k).fill(0);\n    for(let t=0;t<n;t++) sums[assign[t]]+=a[t];\n    if(sums.every(s=>s===target)) ok=true;\n    return;\n  }\n  for(let g=0;g<k;g++){ assign[i]=g; rec(i+1); if(ok) return; }\n};\nrec(0);\nconsole.log(ok?'YES':'NO');",
+    "statement_en": "## Problem\n\nYou are given an array of positive integers and a number k. Decide whether all the elements can be split into k groups with the same total in each, where every element joins exactly one group.\n\nPrint YES when that is possible and NO when it is not.\n\nFor example, [4, 3, 2, 3, 5, 2, 1] with k = 4 sums to 20, so each group must total 5, and that works, so YES. [1, 2, 3, 4] with k = 3 sums to 10, which is not divisible by 3, so NO.",
+    "input_format_en": "The first line has n and k. The second line has n numbers.",
+    "output_format_en": "Print YES or NO.",
+    "constraints_en": [
+      "1 ≤ n ≤ 10",
+      "1 ≤ k ≤ n",
+      "1 ≤ values ≤ 100",
+      "Time limit: 1 second"
+    ]
   }
 ]

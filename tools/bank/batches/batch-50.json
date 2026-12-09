@@ -209,7 +209,16 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nlet total=0;\nfor(const x of a) total+=x;\nlet left=0;\nfor(let i=0;i<n;i++){\n  if(left===total-left-a[i]){ console.log(i); process.exit(0); }\n  left+=a[i];\n}\nconsole.log(-1);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nfor(let i=0;i<n;i++){\n  let l=0, r=0;\n  for(let j=0;j<i;j++) l+=a[j];\n  for(let j=i+1;j<n;j++) r+=a[j];\n  if(l===r){ console.log(i); process.exit(0); }\n}\nconsole.log(-1);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nfor(let i=0;i<n;i++){\n  let l=0, r=0;\n  for(let j=0;j<i;j++) l+=a[j];\n  for(let j=i+1;j<n;j++) r+=a[j];\n  if(l===r){ console.log(i); process.exit(0); }\n}\nconsole.log(-1);",
+    "statement_en": "## Problem\n\nYou are given an array of n integers. A pivot index is one where the sum of the elements to its left equals the sum of the elements to its right, the element itself excluded. Find the smallest pivot index, or -1 if there is none.\n\nFor example, [1, 7, 3, 6, 5, 6] has its pivot at index 3, counted from 0, where the left sums to 1+7+3 = 11 and the right to 5+6 = 11. [1, 2, 3] gives -1, and [2, 1, -1] gives 0, where the empty left side sums to 0 and the right side 1 + (-1) = 0.\n\nAdd up the whole array first, then walk it knowing the sum on the left.",
+    "input_format_en": "The first line has n. The second line has n integers.",
+    "output_format_en": "Print the pivot index, or -1.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ values ≤ 10^9",
+      "Indices count from 0",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "is-valid-palindrome-ii",

@@ -133,7 +133,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim().split('');\nconst isV=(c)=>'aeiou'.includes(c);\nlet i=0, j=s.length-1;\nwhile(i<j){\n  while(i<j&&!isV(s[i])) i++;\n  while(i<j&&!isV(s[j])) j--;\n  if(i<j){ const t=s[i]; s[i]=s[j]; s[j]=t; i++; j--; }\n}\nconsole.log(s.join(''));",
-    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconst vowels=[];\nfor(const c of s) if('aeiou'.includes(c)) vowels.push(c);\nvowels.reverse();\nlet out='', k=0;\nfor(const c of s){ if('aeiou'.includes(c)) out+=vowels[k++]; else out+=c; }\nconsole.log(out);"
+    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconst vowels=[];\nfor(const c of s) if('aeiou'.includes(c)) vowels.push(c);\nvowels.reverse();\nlet out='', k=0;\nfor(const c of s){ if('aeiou'.includes(c)) out+=vowels[k++]; else out+=c; }\nconsole.log(out);",
+    "statement_en": "## Problem\n\nYou are given a string of lowercase English letters. Reverse the order of the vowels (a, e, i, o, u) only and leave every other character where it is.\n\nFor example, \"hello\" holds the vowels e and o, which swap to give \"holle\"; \"leetcode\" becomes \"leotcede\"; and \"xyz\" has no vowels, so it stays as it is.\n\nYou can collect the vowels and put them back in reverse, or use two pointers from the ends and swap whenever both sides hold a vowel.",
+    "input_format_en": "A single line with the string.",
+    "output_format_en": "Print the string with its vowels reversed.",
+    "constraints_en": [
+      "1 ≤ length of the string ≤ 200000",
+      "Lowercase English letters",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "count-pairs-divisible-by-k",

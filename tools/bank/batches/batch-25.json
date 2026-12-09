@@ -303,7 +303,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').replace(/\\r/g,'').trim();\nlet bal=0;\nfor(const ch of s){ bal += ch==='(' ? 1 : -1; if(bal<0) break; }\nconsole.log(bal===0 ? 'YES' : 'NO');",
-    "brute": "const fs=require('fs');\nlet s=fs.readFileSync(0,'utf8').replace(/\\r/g,'').trim();\nlet prev=null;\nwhile(prev!==s){ prev=s; s=s.split('()').join(''); }\nconsole.log(s.length===0 ? 'YES' : 'NO');"
+    "brute": "const fs=require('fs');\nlet s=fs.readFileSync(0,'utf8').replace(/\\r/g,'').trim();\nlet prev=null;\nwhile(prev!==s){ prev=s; s=s.split('()').join(''); }\nconsole.log(s.length===0 ? 'YES' : 'NO');",
+    "statement_en": "## Problem\n\nYou are given a string made only of the parentheses ( and ). Decide whether it is balanced.\n\nA string is balanced when every closing parenthesis closes the most recent opening one, at no point do the closings outnumber the openings, and at the end the two counts are equal.\n\nFor example, \"(())()\" is balanced, so YES, while \"(()\" and \")(\" are not, so NO.\n\nPrint YES when it is balanced and NO when it is not.",
+    "input_format_en": "A single line with the string.",
+    "output_format_en": "Print YES or NO.",
+    "constraints_en": [
+      "1 ≤ length of the string ≤ 100000",
+      "Only the characters ( and ) appear",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "longest-common-subsequence-len",

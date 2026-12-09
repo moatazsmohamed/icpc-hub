@@ -69,7 +69,16 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nlet minP=Infinity, best=0;\nfor(let i=0;i<n;i++){ const p=d[1+i]; if(p-minP>best) best=p-minP; if(p<minP) minP=p; }\nconsole.log(best);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nlet best=0;\nfor(let i=0;i<n;i++) for(let j=i+1;j<n;j++){ const p=d[1+j]-d[1+i]; if(p>best) best=p; }\nconsole.log(best);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nlet best=0;\nfor(let i=0;i<n;i++) for(let j=i+1;j<n;j++){ const p=d[1+j]-d[1+i]; if(p>best) best=p; }\nconsole.log(best);",
+    "statement_en": "## Problem\n\nYou are given the price of a stock on consecutive days. You may buy on one day and sell on a later day, a single transaction only.\n\nFind the largest profit you can make, or 0 when no profit is possible.\n\nFor example, for the prices [7, 1, 5, 3, 6, 4] you buy at 1 on day 2 and sell at 6 on day 5, for a profit of 5. If the prices only fall, as in [7, 6, 4, 3, 1], there is no profit and the answer is 0.\n\nThink of the lowest price seen so far on each day and the gap between it and that day's price.",
+    "input_format_en": "The first line has n. The second line has n integers, the daily prices.",
+    "output_format_en": "Print the largest possible profit, or 0 when none is possible.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "0 ≤ price ≤ 10^9",
+      "The buying day comes before the selling day",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "string-anagram-check",

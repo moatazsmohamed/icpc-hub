@@ -299,7 +299,17 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n').map(s=>s.trim());\nlet p=0;\nconst n=Number(lines[p++]);\nconst cnt=new Map();\nfor(let i=0;i<n;i++){\n  const w=lines[p++];\n  let pre='';\n  for(const ch of w){ pre+=ch; cnt.set(pre,(cnt.get(pre)||0)+1); }\n}\nconst q=Number(lines[p++]);\nconst out=[];\nfor(let i=0;i<q;i++){\n  const pre=lines[p++];\n  out.push(cnt.get(pre)||0);\n}\nconsole.log(out.join('\\n'));",
-    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n').map(s=>s.trim());\nlet p=0;\nconst n=Number(lines[p++]);\nconst words=[];\nfor(let i=0;i<n;i++) words.push(lines[p++]);\nconst q=Number(lines[p++]);\nconst out=[];\nfor(let i=0;i<q;i++){\n  const pre=lines[p++];\n  let c=0;\n  for(const w of words) if(w.startsWith(pre)) c++;\n  out.push(c);\n}\nconsole.log(out.join('\\n'));"
+    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n').map(s=>s.trim());\nlet p=0;\nconst n=Number(lines[p++]);\nconst words=[];\nfor(let i=0;i<n;i++) words.push(lines[p++]);\nconst q=Number(lines[p++]);\nconst out=[];\nfor(let i=0;i<q;i++){\n  const pre=lines[p++];\n  let c=0;\n  for(const w of words) if(w.startsWith(pre)) c++;\n  out.push(c);\n}\nconsole.log(out.join('\\n'));",
+    "statement_en": "## Problem\n\nYou are given a list of words of lowercase English letters, followed by a set of queries, each a prefix. For every prefix print how many of the words start with it.\n\nFor example, with the words apple, app, ape and bat: the prefix ap matches 3 words, app matches 2, b matches 1, zz matches 0 and a matches 3.",
+    "input_format_en": "The first line has n. Each of the next n lines has one word. The next line has q. Each of the next q lines has one prefix.",
+    "output_format_en": "Print q lines, one per query, each with the number of words starting with that prefix.",
+    "constraints_en": [
+      "1 ≤ n ≤ 20000",
+      "1 ≤ q ≤ 20000",
+      "Every word or prefix is at most 30 characters",
+      "Lowercase English letters",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "matrix-chain-multiplication-cost",

@@ -65,7 +65,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nlet s=0;\nfor(const x of a) s+=x;\nconsole.log(s);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nconsole.log(a.reduce((x,y)=>x+y,0));"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nconsole.log(a.reduce((x,y)=>x+y,0));",
+    "statement_en": "## Problem\n\nYou are given an array of integers. Find the sum of all its elements.\n\nThe elements may be negative or zero, and the total may be negative as well. Keep in mind that the sum of a large array can be larger than what fits comfortably in a small variable.\n\nFor example, [1, 2, 3, 4, 5] sums to 15, and [-1, -2, -3] sums to -6.",
+    "input_format_en": "The first line has n. The second line has n integers.",
+    "output_format_en": "Print the sum of the elements.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ ai ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "max-of-three",
@@ -428,7 +436,16 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst rc=lines[0].trim().split(/\\s+/).map(Number);\nconst r=rc[0], c=rc[1];\nconst g=lines.slice(1,1+r).map(s=>s.trim());\nlet prev=new Array(c+1).fill(0);\nlet best=0;\nfor(let i=1;i<=r;i++){\n  const cur=new Array(c+1).fill(0);\n  for(let j=1;j<=c;j++){\n    if(g[i-1][j-1]==='1'){\n      cur[j]=1+Math.min(prev[j], cur[j-1], prev[j-1]);\n      if(cur[j]>best) best=cur[j];\n    }\n  }\n  prev=cur;\n}\nconsole.log(best*best);",
-    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst rc=lines[0].trim().split(/\\s+/).map(Number);\nconst r=rc[0], c=rc[1];\nconst g=lines.slice(1,1+r).map(s=>s.trim());\nlet best=0;\nfor(let i=0;i<r;i++) for(let j=0;j<c;j++){\n  for(let s=1; i+s<=r && j+s<=c; s++){\n    let ok=true;\n    for(let x=i;x<i+s && ok;x++) for(let y=j;y<j+s;y++) if(g[x][y]!=='1'){ ok=false; break; }\n    if(!ok) break;\n    if(s>best) best=s;\n  }\n}\nconsole.log(best*best);"
+    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst rc=lines[0].trim().split(/\\s+/).map(Number);\nconst r=rc[0], c=rc[1];\nconst g=lines.slice(1,1+r).map(s=>s.trim());\nlet best=0;\nfor(let i=0;i<r;i++) for(let j=0;j<c;j++){\n  for(let s=1; i+s<=r && j+s<=c; s++){\n    let ok=true;\n    for(let x=i;x<i+s && ok;x++) for(let y=j;y<j+s;y++) if(g[x][y]!=='1'){ ok=false; break; }\n    if(!ok) break;\n    if(s>best) best=s;\n  }\n}\nconsole.log(best*best);",
+    "statement_en": "## Problem\n\nYou are given a grid of zeros and ones. Find the area of the largest square whose cells are all ones, that is, the largest possible side length multiplied by itself.\n\nThe square must be filled and aligned with the rows and columns, not rotated.\n\nFor example, in a 3×4 grid that is all ones except the last column, the largest square has side 3, so the area is 9.",
+    "input_format_en": "The first line has the number of rows r and columns c, followed by r lines each holding c characters, 0 or 1.",
+    "output_format_en": "Print the area of the largest square.",
+    "constraints_en": [
+      "1 ≤ r, c ≤ 1000",
+      "r × c ≤ 10^6",
+      "Every cell is 0 or 1",
+      "Time limit: 2 seconds"
+    ]
   },
   {
     "slug": "bfs-distances",

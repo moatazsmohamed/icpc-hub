@@ -68,7 +68,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').replace(/\\r/g,'').trim();\nlet best=0;\nconst expand=(l,r)=>{ while(l>=0 && r<s.length && s[l]===s[r]){ l--; r++; } return r-l-1; };\nfor(let i=0;i<s.length;i++){\n  best=Math.max(best, expand(i,i), expand(i,i+1));\n}\nconsole.log(best);",
-    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').replace(/\\r/g,'').trim();\nconst isPal=(a,b)=>{ while(a<b){ if(s[a]!==s[b]) return false; a++; b--; } return true; };\nlet best=0;\nfor(let i=0;i<s.length;i++) for(let j=i;j<s.length;j++) if(j-i+1>best && isPal(i,j)) best=j-i+1;\nconsole.log(best);"
+    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').replace(/\\r/g,'').trim();\nconst isPal=(a,b)=>{ while(a<b){ if(s[a]!==s[b]) return false; a++; b--; } return true; };\nlet best=0;\nfor(let i=0;i<s.length;i++) for(let j=i;j<s.length;j++) if(j-i+1>best && isPal(i,j)) best=j-i+1;\nconsole.log(best);",
+    "statement_en": "## Problem\n\nYou are given a string of lowercase English letters. A palindrome reads the same from left to right and from right to left. Find the length of the longest palindromic substring, which must be contiguous.\n\nFor example, \"babad\" has \"bab\" and \"aba\" of length 3, and \"cbbd\" has \"bb\" of length 2. A single character is always a palindrome, so the answer is at least 1.",
+    "input_format_en": "A single line with the string.",
+    "output_format_en": "Print the length of the longest palindromic substring.",
+    "constraints_en": [
+      "1 ≤ length of the string ≤ 2000",
+      "Characters are a-z only",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "shortest-path-unweighted-bfs",

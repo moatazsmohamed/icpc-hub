@@ -590,7 +590,16 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nlet res=0;\nfor(let b=0;b<31;b++){\n  let c=0;\n  for(const x of a) if((x>>b)&1) c++;\n  if(c%3!==0) res|=1<<b;\n}\nconsole.log(res);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nconst m=new Map();\nfor(const x of a) m.set(x,(m.get(x)||0)+1);\nfor(const [k,v] of m) if(v===1){ console.log(k); break; }"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nconst m=new Map();\nfor(const x of a) m.set(x,(m.get(x)||0)+1);\nfor(const [k,v] of m) if(v===1){ console.log(k); break; }",
+    "statement_en": "## Problem\n\nYou are given an array in which every value appears exactly three times, except one value that appears only once.\n\nFind that single value.\n\nAll numbers are non-negative. For example, [2, 2, 2, 3] has the single value 3, and [1, 1, 1, 5, 5, 5, 9] has 9.",
+    "input_format_en": "The first line has n. The second line has n integers.",
+    "output_format_en": "Print the value that appears once.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "0 ≤ ai ≤ 10^9",
+      "Every value appears 3 times except one",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "min-in-rotated",

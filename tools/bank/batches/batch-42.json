@@ -288,7 +288,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst raw=fs.readFileSync(0,'utf8').trim().split(/\\s+/);\nconst n=Number(raw[0]);\nconst MOD=1000000007n;\nlet total=0n;\nfor(let i=0;i<n;i++){\n  const cnt=Math.floor(((i+1)*(n-i)+1)/2);\n  total=(total+((BigInt(raw[1+i])%MOD)*(BigInt(cnt)%MOD)))%MOD;\n}\nconsole.log(String(total));",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nlet total=0n;\nfor(let i=0;i<n;i++){\n  let s=0n;\n  for(let j=i;j<n;j++){\n    s+=BigInt(a[j]);\n    if((j-i)%2===0) total+=s;\n  }\n}\nconsole.log(String(total%1000000007n));"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nlet total=0n;\nfor(let i=0;i<n;i++){\n  let s=0n;\n  for(let j=i;j<n;j++){\n    s+=BigInt(a[j]);\n    if((j-i)%2===0) total+=s;\n  }\n}\nconsole.log(String(total%1000000007n));",
+    "statement_en": "## Problem\n\nYou are given an array of n positive integers. Find the sum of every contiguous subarray whose length is odd, modulo 1,000,000,007.\n\nFor example, for [1, 4, 2] the odd length subarrays are [1], [4], [2] and [1,4,2], and they sum to 1 + 4 + 2 + 7 = 14.",
+    "input_format_en": "The first line has n. The second line has n integers.",
+    "output_format_en": "Print the sum modulo 1,000,000,007.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "1 ≤ values ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "valid-mountain-array",

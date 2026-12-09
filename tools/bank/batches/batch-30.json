@@ -65,7 +65,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet k=0;\nconst n=d[k++], m=d[k++];\nconst g=[];\nfor(let i=0;i<n;i++){ g.push(d.slice(k,k+m)); k+=m; }\nconst out=[];\nfor(let j=0;j<m;j++){\n  const row=[];\n  for(let i=0;i<n;i++) row.push(g[i][j]);\n  out.push(row.join(' '));\n}\nconsole.log(out.join('\\n'));",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet k=0;\nconst n=d[k++], m=d[k++];\nconst flat=d.slice(k,k+n*m);\nconst out=[];\nfor(let j=0;j<m;j++){\n  const row=[];\n  for(let i=0;i<n;i++) row.push(flat[i*m+j]);\n  out.push(row.join(' '));\n}\nconsole.log(out.join('\\n'));"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet k=0;\nconst n=d[k++], m=d[k++];\nconst flat=d.slice(k,k+n*m);\nconst out=[];\nfor(let j=0;j<m;j++){\n  const row=[];\n  for(let i=0;i<n;i++) row.push(flat[i*m+j]);\n  out.push(row.join(' '));\n}\nconsole.log(out.join('\\n'));",
+    "statement_en": "## Problem\n\nYou are given a matrix with n rows and m columns. Its transpose is a new matrix with m rows and n columns in which the element that was in row i and column j now sits in row j and column i.\n\nPrint the transpose: m lines, each with n numbers.\n\nFor example, the 2×3 matrix\n1 2 3\n4 5 6\nhas the 3×2 transpose\n1 4\n2 5\n3 6",
+    "input_format_en": "The first line has n and m. Each of the next n lines has m integers.",
+    "output_format_en": "Print m lines, each with n numbers separated by spaces.",
+    "constraints_en": [
+      "1 ≤ n, m ≤ 200",
+      "-10^9 ≤ values ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "valid-palindrome-check",

@@ -418,6 +418,14 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconst MOD=1000000007n;\nconst last=new Array(26).fill(-1);\nconst dp=new Array(s.length+1).fill(0n);\ndp[0]=0n;\nfor(let i=1;i<=s.length;i++){\n  const c=s.charCodeAt(i-1)-97;\n  let val=(2n*dp[i-1]+1n)%MOD;\n  if(last[c]!==-1) val=((val-dp[last[c]-1]-1n)%MOD+MOD)%MOD;\n  dp[i]=val;\n  last[c]=i;\n}\nconsole.log(String(dp[s.length]));",
-    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconst set=new Set();\nconst n=s.length;\nfor(let mask=1;mask<(1<<n);mask++){\n  let cur='';\n  for(let i=0;i<n;i++) if((mask>>i)&1) cur+=s[i];\n  set.add(cur);\n}\nconsole.log(set.size%1000000007);"
+    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconst set=new Set();\nconst n=s.length;\nfor(let mask=1;mask<(1<<n);mask++){\n  let cur='';\n  for(let i=0;i<n;i++) if((mask>>i)&1) cur+=s[i];\n  set.add(cur);\n}\nconsole.log(set.size%1000000007);",
+    "statement_en": "## Problem\n\nYou are given a string of lowercase English letters. Count the distinct non-empty subsequences that can be formed from it by deleting characters without changing the order of the rest, modulo 1,000,000,007.\n\nFor example, \"aaa\" gives a, aa and aaa, so 3; \"ab\" gives a, b and ab, so 3; and \"aba\" gives a, b, aa, ab, ba and aba, so 6.\n\nWhen a character repeats, the subsequences ending with it are counted twice, so the repeated ones have to be subtracted.",
+    "input_format_en": "A single line with the string.",
+    "output_format_en": "Print the number of distinct subsequences modulo 1,000,000,007.",
+    "constraints_en": [
+      "1 ≤ length of the string ≤ 100000",
+      "Lowercase English letters",
+      "Time limit: 1 second"
+    ]
   }
 ]

@@ -153,7 +153,16 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1];\nconst x=d.slice(2,2+n).sort((a,b)=>a-b);\nfunction can(g){\n  let c=1, last=x[0];\n  for(let i=1;i<n;i++){ if(x[i]-last>=g){ c++; last=x[i]; if(c>=k) return true; } }\n  return c>=k;\n}\nlet lo=0, hi=x[n-1]-x[0], ans=0;\nwhile(lo<=hi){ const mid=Math.floor((lo+hi)/2); if(can(mid)){ ans=mid; lo=mid+1; } else hi=mid-1; }\nconsole.log(ans);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1];\nconst x=d.slice(2,2+n);\nlet best=0;\nconst chosen=[];\nconst comb=(start)=>{\n  if(chosen.length===k){\n    const s=chosen.slice().sort((a,b)=>a-b);\n    let mn=Infinity;\n    for(let i=1;i<s.length;i++) mn=Math.min(mn,s[i]-s[i-1]);\n    if(mn>best) best=mn;\n    return;\n  }\n  for(let i=start;i<n;i++){ chosen.push(x[i]); comb(i+1); chosen.pop(); }\n};\ncomb(0);\nconsole.log(best);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1];\nconst x=d.slice(2,2+n);\nlet best=0;\nconst chosen=[];\nconst comb=(start)=>{\n  if(chosen.length===k){\n    const s=chosen.slice().sort((a,b)=>a-b);\n    let mn=Infinity;\n    for(let i=1;i<s.length;i++) mn=Math.min(mn,s[i]-s[i-1]);\n    if(mn>best) best=mn;\n    return;\n  }\n  for(let i=start;i<n;i++){ chosen.push(x[i]); comb(i+1); chosen.pop(); }\n};\ncomb(0);\nconsole.log(best);",
+    "statement_en": "## Problem\n\nYou have n stalls at distinct positions on a line and k cows to place in k of them, one cow per stall. You want the smallest distance between any two cows to be as large as possible.\n\nFor example, with the positions 1, 2, 4, 8, 9 and k = 3, placing the cows at 1, 4 and 8 gives a smallest distance of 3, and no arrangement reaches 4, so the answer is 3. With k = 2 on the same positions the answer is 8, from 1 and 9.",
+    "input_format_en": "The first line has n and k. The second line has n positions.",
+    "output_format_en": "Print the largest possible smallest distance.",
+    "constraints_en": [
+      "2 ≤ k ≤ n ≤ 200000",
+      "0 ≤ position ≤ 10^9",
+      "The positions are distinct",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "rotting-oranges-minutes",

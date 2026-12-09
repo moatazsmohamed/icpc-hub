@@ -2,7 +2,8 @@ import { useLanguage, setLanguage } from '../i18n/index.js';
 
 /**
  * زرار تبديل اللغة: بيعرض اللغة اللي هتتفعّل عند الضغط (EN أو عربي).
- * بيحفظ الاختيار في localStorage من خلال setLanguage.
+ * بيحفظ الاختيار في sessionStorage من خلال setLanguage (يعني للزيارة الحالية بس،
+ * والعربي هو الافتراضي مع كل فتح جديد للمنصة).
  */
 export default function LanguageSwitch({ className = '' }) {
   const lang = useLanguage();

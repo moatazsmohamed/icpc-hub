@@ -10,7 +10,13 @@
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { buildCreateUserPayload, registerResponseBody, REGISTER_ACCEPTED_MESSAGE } from '../src/lib/registration.js';
+import {
+  buildCreateUserPayload,
+  buildSignupConfirmRequest,
+  registerResponseBody,
+  REGISTER_ACCEPTED_MESSAGE,
+  SIGNUP_CONFIRMED_PATH,
+} from '../src/lib/registration.js';
 import { parse, registerSchema } from '../src/lib/validate.js';
 
 const base = { name: 'معتز', email: 'moataz@icpc.test', password: 'longenough1' };
@@ -64,4 +70,15 @@ test('الحقول الغريبة في الـ body مش بتوصل لـ Supabase
   assert.equal(payload.user_metadata.points, undefined);
   assert.equal(payload.user_metadata.is_admin, undefined);
   assert.equal(payload.points, undefined);
+});
+
+test('بعد التسجيل بنطلب رسالة تأكيد الإيميل من Supabase', () => {
+  const req = buildSignupConfirmRequest('student@uni.edu.eg', 'https://icpc-hub.vercel.app');
+  assert.equal(req.type, 'signup');
+  assert.equal(req.email, 'student@uni.edu.eg');
+  assert.equal(req.options.emailRedirectTo, 'https://icpc-hub.vercel.app' + SIGNUP_CONFIRMED_PATH);
+});
+
+test('وجهة التأكيد هي صفحة الدخول بعلامة confirmed', () => {
+  assert.equal(SIGNUP_CONFIRMED_PATH, '/login?confirmed=1');
 });

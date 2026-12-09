@@ -60,3 +60,12 @@ export async function loadSealedProblemIds(supabase, now = Date.now()) {
 
   return sealedProblemIds({ contests: contests ?? [], contestProblems: links ?? [], now });
 }
+
+/**
+ * قيمة فلتر PostgREST لاستثناء المسائل المقفولة من استعلام البنك:
+ * `id=not.in.(uuid1,uuid2)`. null يعني مفيش حاجة مقفولة، فالفلتر مايتحطش أصلًا.
+ */
+export function sealedFilterValue(sealedIds) {
+  const ids = [...(sealedIds ?? [])].filter(Boolean);
+  return ids.length ? `(${ids.join(',')})` : null;
+}

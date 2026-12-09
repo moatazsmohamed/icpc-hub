@@ -26,6 +26,7 @@ import { judgingEnabled } from '../judge/policy.js';
 import { config } from '../config.js';
 import { generateReview } from '../lib/codereview.js';
 import { canAccessContest } from '../lib/contestAccess.js';
+import { SEALED_MESSAGE, loadSealedProblemIds, problemSealDecision } from '../lib/contestSeal.js';
 import { loadOpenedLevel } from '../lib/hintAccess.js';
 import { shouldRecheck, staleClaimIso } from '../lib/recheck.js';
 
@@ -65,6 +66,20 @@ submissionsRouter.post('/', requireAuth, submissionLimiter, async (req, res, nex
       .maybeSingle();
     if (problemError) throw problemError;
     if (!problem || !problem.is_published) throw notFound('المسألة مش موجودة');
+
+    // مسألة مسابقة لسه مابدأتش: مفيش تسليم خالص، حتى لو المستخدم عرف الـ id
+    // من برّه البنك (لينك قديم، تبويب مفتوح، أو مسابقة شافها). من غير الفحص
+    // ده كان أي حد يقدر يبعت ويستنتج من عدد الاختبارات اللي عدّت.
+    if (!isAdmin(req.user)) {
+      const sealedIds = await loadSealedProblemIds(supabaseAdmin);
+      if (problemSealDecision({ problemId: problem.id, sealedIds }).sealed) {
+        await securityEvent('problem.sealed_submission', {
+          user_id: req.user.id,
+          problem_id: problem.id,
+        });
+        throw forbidden(SEALED_MESSAGE);
+      }
+    }
 
     if (body.contest_id) {
       const { data: contest } = await supabaseAdmin

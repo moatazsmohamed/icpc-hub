@@ -13,6 +13,7 @@ import {
   SEALED_MESSAGE,
   isContestSealed,
   problemSealDecision,
+  sealedFilterValue,
   sealedProblemIds,
 } from '../src/lib/contestSeal.js';
 
@@ -58,4 +59,14 @@ test('الأدمن بيشوف المسألة المقفولة، الطالب ل�
 test('رسالة الرفض عربية وواضحة ومش 404', () => {
   assert.match(SEALED_MESSAGE, /مقفولة/);
   assert.match(SEALED_MESSAGE, /المسابقة/);
+});
+
+test('فلتر الاستثناء: مفيش مسائل مقفولة = مفيش فلتر', () => {
+  assert.equal(sealedFilterValue(new Set()), null);
+  assert.equal(sealedFilterValue(null), null);
+});
+
+test('فلتر الاستثناء: بيطلع صيغة PostgREST بصيغة (id1,id2)', () => {
+  assert.equal(sealedFilterValue(new Set(['a', 'b'])), '(a,b)');
+  assert.equal(sealedFilterValue(['a']), '(a)');
 });

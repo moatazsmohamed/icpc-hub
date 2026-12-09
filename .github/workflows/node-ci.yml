@@ -1,7 +1,8 @@
 name: Node CI (reusable)
 
 # سير عمل مشترك: أي ريبو بيستدعيه بثلاث سطور بدل ما يكرر خطوات التركيب
-# والاختبارات والبناء. أي خطوة بتتخطى لو الـ package.json مفيهوش الـ script بتاعها.
+# والاختبارات والبناء. بيختار مدير الحزم من الـ lockfile (pnpm أو yarn أو npm)،
+# وأي خطوة بتتخطى لو الـ package.json مفيهوش الـ script بتاعها.
 
 on:
   workflow_call:
@@ -14,12 +15,16 @@ on:
         description: Folder that contains package.json
         type: string
         default: "."
+      package-manager:
+        description: npm, pnpm, yarn, or auto (auto uses pnpm/yarn when their lockfile is committed)
+        type: string
+        default: auto
       run-test:
-        description: Run "npm test" when package.json has a test script
+        description: Run the "test" script when package.json has one
         type: boolean
         default: true
       run-build:
-        description: Run "npm run build" when package.json has a build script
+        description: Run the "build" script when package.json has one
         type: boolean
         default: true
 
@@ -33,22 +38,74 @@ jobs:
     timeout-minutes: 20
     defaults:
       run:
+        shell: bash
         working-directory: ${{ inputs.working-directory }}
     steps:
       - uses: actions/checkout@v4
+
+      - name: Pick package manager
+        id: pm
+        run: |
+          pm="${{ inputs.package-manager }}"
+          if [ "$pm" = "auto" ]; then
+            if [ -f pnpm-lock.yaml ]; then pm=pnpm
+            elif [ -f yarn.lock ]; then pm=yarn
+            else pm=npm; fi
+          fi
+          echo "pm=$pm" >> "$GITHUB_OUTPUT"
+          echo "package manager: $pm"
+
+      - uses: pnpm/action-setup@v4
+        if: steps.pm.outputs.pm == 'pnpm'
+
       - uses: actions/setup-node@v4
         with:
           node-version: ${{ inputs.node-version }}
+
       - name: Install dependencies
+        env:
+          COREPACK_ENABLE_DOWNLOAD_PROMPT: "0"
         run: |
-          if [ -f package-lock.json ]; then
-            npm ci --no-audit --no-fund
-          else
-            npm install --no-audit --no-fund
-          fi
+          case "${{ steps.pm.outputs.pm }}" in
+            pnpm)
+              pnpm install --frozen-lockfile ;;
+            yarn)
+              corepack enable
+              yarn install --frozen-lockfile ;;
+            *)
+              if [ -f package-lock.json ]; then
+                npm ci --no-audit --no-fund
+              else
+                npm install --no-audit --no-fund
+              fi ;;
+          esac
+
       - name: Tests
         if: ${{ inputs.run-test }}
-        run: npm run test --if-present
+        env:
+          COREPACK_ENABLE_DOWNLOAD_PROMPT: "0"
+        run: |
+          if node -e "process.exit(require('./package.json').scripts?.test ? 0 : 1)"; then
+            case "${{ steps.pm.outputs.pm }}" in
+              pnpm) pnpm run test ;;
+              yarn) yarn run test ;;
+              *) npm run test ;;
+            esac
+          else
+            echo "no test script in package.json - skipped"
+          fi
+
       - name: Build
         if: ${{ inputs.run-build }}
-        run: npm run build --if-present
+        env:
+          COREPACK_ENABLE_DOWNLOAD_PROMPT: "0"
+        run: |
+          if node -e "process.exit(require('./package.json').scripts?.build ? 0 : 1)"; then
+            case "${{ steps.pm.outputs.pm }}" in
+              pnpm) pnpm run build ;;
+              yarn) yarn run build ;;
+              *) npm run build ;;
+            esac
+          else
+            echo "no build script in package.json - skipped"
+          fi

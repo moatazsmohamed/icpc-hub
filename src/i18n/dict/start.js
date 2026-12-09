@@ -6,11 +6,11 @@ export default {
   'أول مرة هنا؟ ابدأ في 3 خطوات': 'First time here? Start in 3 steps',
   'المنصة بتشتغل إزاي': 'How the platform works',
   'اختار مسألة': 'Pick a problem',
-  'بنك فيه 500 مسألة بالعربي، مقسمة بمواضيع وصعوبة، وكل مسألة فيها أمثلة واختبارات وتلميحات متدرجة.':
-    'A bank of 500 problems in Arabic, sorted by topic and difficulty, each with examples, tests and hints that step up in strength.',
+  'بنك مسائل بالعربي، مقسم بمواضيع وصعوبة، وكل مسألة فيها أمثلة واختبارات وتلميحات متدرجة.':
+    'An Arabic problem bank sorted by topic and difficulty, each problem with examples, tests and hints that step up in strength.',
   'اكتب الحل وجرّبه': 'Write your solution and run it',
-  'محرر كود جوه الصفحة بيدعم C++ وPython وJava، والتصحيح بيشغّل حلك على اختبارات المسألة ويقول لك النتيجة.':
-    'The editor in the page supports C++, Python and Java, and judging runs your code on the problem tests and reports the result.',
+  'محرر كود جوه الصفحة بيدعم C++ وPython وJava، ولما التصحيح يكون متفعّل بيشغّل حلك على اختبارات المسألة ويقول لك النتيجة.':
+    'The editor in the page supports C++, Python and Java; when judging is enabled it runs your code on the problem tests and reports the result.',
   'شوف تقدمك': 'See your progress',
   'سجل التسليمات وملفك الشخصي والترتيب العام بيوروك فين، ولو مدربك معاك بيقدر يشوف تقدمك من لوحته.':
     'Your submission history, profile and the overall rank show where you stand, and if you have a coach they can follow your progress from their dashboard.',

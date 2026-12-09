@@ -1,9 +1,10 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Brand from '../components/Brand';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { IconCheck, IconBolt, IconTarget, IconUsers } from '../components/Icons';
 import { login, register } from '../lib/endpoints.js';
 import { API_CONFIGURED, API_HOST } from '../lib/api.js';
+import { request } from '../lib/api.js';
 import { useT } from '../i18n/index.js';
 import { landingPathFor } from '../lib/roles.js';
 
@@ -23,9 +24,28 @@ const points = [
   },
 ];
 
+/** أرقام بفاصلة الآلاف زي اللاندنج (3,625 مش 3625). */
+function fmt(value) {
+  return Number.isFinite(value) ? value.toLocaleString('en-US') : '—';
+}
+
 export default function Login() {
   const navigate = useNavigate();
   const t = useT();
+  // أرقام المنصة بتتقرأ من الـ API وقت فتح الصفحة — مفيش رقم مكتوب في الكود،
+  // وبتبقى «—» لو الـ API مش متاح بدل ما تعرض رقم قديم.
+  const [stats, setStats] = useState(null);
+  useEffect(() => {
+    let alive = true;
+    request('/api/stats', { auth: false })
+      .then((data) => {
+        if (alive && data && Number.isFinite(data.problems)) setStats(data);
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, []);
   // الصفحة الرئيسية بتبعت `?mode=register&role=coach` على زرار "سجل كمدرب"،
   // فالفورم بيفتح على التسجيل والدور الصح من أول لحظة.
   const [searchParams] = useSearchParams();
@@ -110,20 +130,22 @@ export default function Login() {
           ))}
         </div>
 
-        <div className="auth__stats">
-          <div className="auth__stat">
-            <b className="num">20</b>
-            <span>{t('مسألة في البنك')}</span>
+        {stats && (
+          <div className="auth__stats">
+            <div className="auth__stat">
+              <b className="num">{fmt(stats.problems)}</b>
+              <span>{t('مسألة في البنك')}</span>
+            </div>
+            <div className="auth__stat">
+              <b className="num">{fmt(stats.tests)}</b>
+              <span>{t('اختبار بيتحسب عليه الحل')}</span>
+            </div>
+            <div className="auth__stat">
+              <b className="num">{fmt(stats.contests)}</b>
+              <span>{t('مسابقة عامة')}</span>
+            </div>
           </div>
-          <div className="auth__stat">
-            <b className="num">8</b>
-            <span>{t('فرق مسجّلة')}</span>
-          </div>
-          <div className="auth__stat">
-            <b className="num">5</b>
-            <span>{t('جولات محاكاة')}</span>
-          </div>
-        </div>
+        )}
       </section>
 
       <section className="auth__panel">

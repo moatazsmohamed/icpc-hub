@@ -1,9 +1,9 @@
 /**
  * مراجعات المجتمع على الحلول.
- * قواعد العمل (زي ما هي في RLS بالحرف):
+ * قواعد العمل (زي ما هي في RLS بالحرف، وشوف lib/submissionAccess.js):
  *   • ممنوع تراجع حل نفسك.
- *   • تراجع حل حد في فريقك بس.
- *   • تقدر تشوف مراجعات حلك أو مراجعاتك إنت.
+ *   • تراجع حل حد في فريقك، وبشرط إنه سامح زمايله يشوفوا التسليم.
+ *   • تقدر تشوف مراجعات حلك، أو مراجعات تسليم مسموح لك تشوفه.
  * النص بيتنضف قبل التخزين (control chars + طول)، والـ XSS بيتعالج عند العرض
  * في React + CSP.
  */
@@ -11,28 +11,15 @@ import { Router } from 'express';
 import { supabaseAdmin } from '../lib/supabase.js';
 import { parse, paginationSchema, reviewSchema } from '../lib/validate.js';
 import { conflict, forbidden, notFound } from '../lib/errors.js';
-import { requireAuth, isAdmin } from '../lib/auth.js';
+import { requireAuth } from '../lib/auth.js';
 import { reviewLimiter } from '../lib/rateLimit.js';
 import { cleanText } from '../lib/sanitize.js';
 import { securityEvent } from '../lib/logger.js';
+import { resolveSubmissionAccess } from '../lib/submissionAccess.js';
 
 export const reviewsRouter = Router();
 
-async function teammateOf(userId, otherId) {
-  const { data } = await supabaseAdmin
-    .from('team_members')
-    .select('team_id')
-    .eq('user_id', userId);
-  const myTeams = (data ?? []).map((r) => r.team_id);
-  if (!myTeams.length) return false;
-  const { data: other } = await supabaseAdmin
-    .from('team_members')
-    .select('team_id')
-    .eq('user_id', otherId)
-    .in('team_id', myTeams)
-    .limit(1);
-  return Array.isArray(other) && other.length > 0;
-}
+const NOT_SHARED = 'صاحب التسليم لسه ماسمحش لزمايله في الفريق يشوفوا التسليم ده';
 
 reviewsRouter.get('/', requireAuth, async (req, res, next) => {
   try {
@@ -46,16 +33,16 @@ reviewsRouter.get('/', requireAuth, async (req, res, next) => {
 
     const { data: submission } = await supabaseAdmin
       .from('submissions')
-      .select('id, user_id')
+      .select('id, user_id, shared_with_team')
       .eq('id', submissionId)
       .maybeSingle();
     if (!submission) throw notFound('التسليم مش موجود');
 
-    const allowed =
-      submission.user_id === req.user.id ||
-      isAdmin(req.user) ||
-      (await teammateOf(req.user.id, submission.user_id));
-    if (!allowed) throw forbidden('مش مسموح تشوف مراجعات التسليم ده');
+    const access = await resolveSubmissionAccess(supabaseAdmin, req.user, submission);
+    if (!access.canView) {
+      if (access.teammateOfOwner) throw forbidden(NOT_SHARED);
+      throw forbidden('مش مسموح تشوف مراجعات التسليم ده');
+    }
 
     const { data, error, count } = await supabaseAdmin
       .from('reviews')
@@ -79,17 +66,20 @@ reviewsRouter.post('/', requireAuth, reviewLimiter, async (req, res, next) => {
 
     const { data: submission } = await supabaseAdmin
       .from('submissions')
-      .select('id, user_id, verdict')
+      .select('id, user_id, verdict, shared_with_team')
       .eq('id', body.submission_id)
       .maybeSingle();
     if (!submission) throw notFound('التسليم مش موجود');
     if (submission.user_id === req.user.id) throw forbidden('مينفعش تراجع حل نفسك');
-    if (!(await teammateOf(req.user.id, submission.user_id))) {
+
+    const access = await resolveSubmissionAccess(supabaseAdmin, req.user, submission);
+    if (!access.canReview) {
       await securityEvent('review.outsider_attempt', {
         user_id: req.user.id,
         submission_id: body.submission_id,
+        reason: access.teammateOfOwner ? 'not_shared' : 'not_teammate',
       });
-      throw forbidden('المراجعة لزمايلك في الفريق بس');
+      throw forbidden(access.teammateOfOwner ? NOT_SHARED : 'المراجعة لزمايلك في الفريق بس');
     }
 
     const { data, error } = await supabaseAdmin

@@ -14,6 +14,7 @@ import submissions from './submissions.js';
 import start from './start.js';
 import legal from './legal.js';
 import people from './people.js';
+import reviews from './reviews.js';
 
 // كل القاموس: المفتاح هو النص العربي الأصلي كما هو في الكود، والقيمة الإنجليزي.
-export const EN_DICT = Object.assign({}, shell, landing, login, reset, problembank, coach, profile, live, solve, data, admin, community, submissions, start, legal, people);
+export const EN_DICT = Object.assign({}, shell, landing, login, reset, problembank, coach, profile, live, solve, data, admin, community, submissions, start, legal, people, reviews);

@@ -8,6 +8,7 @@ import { verdictKey, whenLabel } from '../lib/adapters.js';
 import { getSession } from '../lib/session.js';
 import { useT } from '../i18n/index.js';
 import '../styles/submissions.css';
+import './SubmissionReview.css';
 
 /**
  * سجل التسليمات — كل تسليمات المستخدم بالحالة واللغة والزمن والنقاط.
@@ -145,6 +146,9 @@ export default function Submissions() {
                   {r.lang} · {r.runtime}
                   {r.points ? ` · ${r.points} ${t('نقطة')}` : ''}
                 </span>
+                <Link to={`/submissions/${r.id}`} className="btn btn--ghost btn--sm sb-row__detail">
+                  التفاصيل والمراجعات
+                </Link>
               </span>
               <time className="sb-row__when" dateTime={r.when}>
                 {t(r.when)}

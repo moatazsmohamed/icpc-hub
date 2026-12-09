@@ -350,11 +350,62 @@ async function main() {
     assert(c === 1, `المتوقع 1، طلع ${c}`);
   });
 
-  await check('الزميل يراجع حل زميله', async () => {
-    const r = await as(U.s1,
+  // ===========================================================================
+  // مشاركة التسليم مع الزمايل (0007): صاحب التسليم بس اللي يسمح
+  // ===========================================================================
+  await check('الزميل مايشوفش كود تسليم مش مسموح', async () => {
+    // أحمد ومريم في نفس الفريق، لكن تسليم مريم مقفول
+    const r = await as(U.s1, 'select id from public.submissions where id = $1', [
+      'e0000000-0000-4000-8000-000000000002',
+    ]);
+    assert(r.rowCount === 0, 'الزميل شاف تسليم مش مسموح');
+  });
+
+  await check('الزميل يشوف كود تسليم مسموح', async () => {
+    const r = await as(U.s2, 'select id, code, shared_with_team from public.submissions where id = $1', [
+      'e0000000-0000-4000-8000-000000000001',
+    ]);
+    assert(r.rowCount === 1, 'الزميل مش شايف التسليم المسموح');
+    assert(r.rows[0].shared_with_team === true, 'العمود مش راجع صح');
+    assert(typeof r.rows[0].code === 'string' && r.rows[0].code.length > 0, 'الكود مش راجع');
+  });
+
+  await check('ممنوع تراجع تسليم مش مسموح (حتى لو زميلك)', async () => {
+    await expectDenied(U.s1,
       `insert into public.reviews (submission_id, reviewer_id, comment, rating)
-       values ('e0000000-0000-4000-8000-000000000002', $1, 'مراجعة من زميل في نفس الفريق', 5)`, [U.s1]);
-    assert(r.rowCount === 1, 'المراجعة ما اشتغلتش');
+       values ('e0000000-0000-4000-8000-000000000002', $1, 'مراجعة من غير سماح', 4)`, [U.s1]);
+  });
+
+  await check('الزميل يراجع حل زميله بعد ما صاحبه يسمح', async () => {
+    // صاحب التسليم فتح المشاركة من الـ API (هنا بنعملها بـ superuser زي الـ API)
+    await client.query(
+      "update public.submissions set shared_with_team = true where id = 'e0000000-0000-4000-8000-000000000002'",
+    );
+    try {
+      const r = await as(U.s1,
+        `insert into public.reviews (submission_id, reviewer_id, comment, rating)
+         values ('e0000000-0000-4000-8000-000000000002', $1, 'مراجعة من زميل في نفس الفريق', 5)`, [U.s1]);
+      assert(r.rowCount === 1, 'المراجعة ما اشتغلتش بعد السماح');
+    } finally {
+      await client.query(
+        "update public.submissions set shared_with_team = false where id = 'e0000000-0000-4000-8000-000000000002'",
+      );
+    }
+  });
+
+  await check('الطالب مايغيّرش إعداد المشاركة من العميل', async () => {
+    // السماح بيتغيّر من الـ API بمفتاح السيرفر بس، زي الـ verdict:
+    // إما صلاحية الكتابة مرفوضة خالص، أو الـ update بيرجع صفر صفوف.
+    let blocked = false;
+    try {
+      const r = await as(U.s1, 'update public.submissions set shared_with_team = false where id = $1', [
+        'e0000000-0000-4000-8000-000000000001',
+      ]);
+      blocked = r.rowCount === 0;
+    } catch (err) {
+      blocked = err.code === '42501';
+    }
+    assert(blocked, 'الطالب عدّل إعداد المشاركة من العميل');
   });
 
   await check('ممنوع تراجع حل نفسك', async () => {

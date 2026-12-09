@@ -337,6 +337,14 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst r=d[p++], c=d[p++];\nconst g=[];\nfor(let i=0;i<r;i++){ g.push(d.slice(p,p+c)); p+=c; }\nconst cells=[];\nfor(let i=0;i<r;i++) for(let j=0;j<c;j++) cells.push([g[i][j],i,j]);\ncells.sort((a,b)=>a[0]-b[0]);\nconst dp=Array.from({length:r},()=>new Array(c).fill(1));\nlet best=1;\nfor(const [val,i,j] of cells){\n  const dirs=[[1,0],[-1,0],[0,1],[0,-1]];\n  for(const [di,dj] of dirs){\n    const ni=i+di, nj=j+dj;\n    if(ni>=0&&ni<r&&nj>=0&&nj<c&&g[ni][nj]<val){\n      if(dp[ni][nj]+1>dp[i][j]) dp[i][j]=dp[ni][nj]+1;\n    }\n  }\n  if(dp[i][j]>best) best=dp[i][j];\n}\nconsole.log(best);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst r=d[p++], c=d[p++];\nconst g=[];\nfor(let i=0;i<r;i++){ g.push(d.slice(p,p+c)); p+=c; }\nconst memo=new Map();\nconst go=(i,j)=>{\n  const key=i*c+j;\n  if(memo.has(key)) return memo.get(key);\n  let best=1;\n  const dirs=[[1,0],[-1,0],[0,1],[0,-1]];\n  for(const [di,dj] of dirs){\n    const ni=i+di, nj=j+dj;\n    if(ni>=0&&ni<r&&nj>=0&&nj<c&&g[ni][nj]>g[i][j]) best=Math.max(best, 1+go(ni,nj));\n  }\n  memo.set(key,best);\n  return best;\n};\nlet best=0;\nfor(let i=0;i<r;i++) for(let j=0;j<c;j++) best=Math.max(best, go(i,j));\nconsole.log(best);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst r=d[p++], c=d[p++];\nconst g=[];\nfor(let i=0;i<r;i++){ g.push(d.slice(p,p+c)); p+=c; }\nconst memo=new Map();\nconst go=(i,j)=>{\n  const key=i*c+j;\n  if(memo.has(key)) return memo.get(key);\n  let best=1;\n  const dirs=[[1,0],[-1,0],[0,1],[0,-1]];\n  for(const [di,dj] of dirs){\n    const ni=i+di, nj=j+dj;\n    if(ni>=0&&ni<r&&nj>=0&&nj<c&&g[ni][nj]>g[i][j]) best=Math.max(best, 1+go(ni,nj));\n  }\n  memo.set(key,best);\n  return best;\n};\nlet best=0;\nfor(let i=0;i<r;i++) for(let j=0;j<c;j++) best=Math.max(best, go(i,j));\nconsole.log(best);",
+    "statement_en": "## Problem\n\nYou are given a grid with r rows and c columns of integers. Find the length of the longest increasing path, moving between neighbouring cells (up, down, left or right) where every step goes to a cell with a larger value. You may not visit the same cell twice.\n\nFor example, [[9,9,4],[6,6,8],[2,1,1]] has the path 1 → 2 → 6 → 9, so the answer is 4, and [[3,4,5],[3,2,6],[2,2,1]] also gives 4. A grid of [[1]] gives 1.",
+    "input_format_en": "The first line has r and c. Each of the next r lines has c numbers.",
+    "output_format_en": "Print the length of the longest increasing path.",
+    "constraints_en": [
+      "1 ≤ r, c ≤ 100",
+      "-10^4 ≤ values ≤ 10^4",
+      "Time limit: 1 second"
+    ]
   }
 ]

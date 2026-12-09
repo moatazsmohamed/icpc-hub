@@ -136,7 +136,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').replace(/\\r/g,'').trim();\nlet i=0, j=s.length-1, ok=true;\nwhile(i<j){ if(s[i]!==s[j]){ ok=false; break; } i++; j--; }\nconsole.log(ok?'YES':'NO');",
-    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').replace(/\\r/g,'').trim();\nconsole.log(s===s.split('').reverse().join('') ? 'YES' : 'NO');"
+    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').replace(/\\r/g,'').trim();\nconsole.log(s===s.split('').reverse().join('') ? 'YES' : 'NO');",
+    "statement_en": "## Problem\n\nYou are given a string of lowercase English letters. A string is a palindrome when it reads the same from left to right and from right to left.\n\nPrint YES if the string is a palindrome and NO if it is not.\n\nFor example, \"racecar\" is YES, \"hello\" is NO, and a string with a single character is always YES.\n\nCompare the first character with the last, then the one after with the one before, and so on.",
+    "input_format_en": "A single line with the string.",
+    "output_format_en": "Print YES or NO.",
+    "constraints_en": [
+      "1 ≤ length of the string ≤ 100000",
+      "Characters are a-z only",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "sum-of-digits-of-number",

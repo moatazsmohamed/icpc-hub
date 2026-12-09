@@ -356,7 +356,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst p=d.slice(1,1+n);\nif(n===0){ console.log(0); process.exit(0); }\nlet rest=0, cool=-Infinity, hold=-p[0];\nfor(let i=1;i<n;i++){\n  const nr=Math.max(rest,cool);\n  const nc=hold+p[i];\n  const nh=Math.max(hold, rest-p[i]);\n  rest=nr; cool=nc; hold=nh;\n}\nconsole.log(Math.max(rest,cool));",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst p=d.slice(1,1+n);\nlet best=0;\nconst go=(day, holding, boughtPrice, profit, cooldown)=>{\n  if(day>=n){\n    if(holding){ const v=profit + (p[n-1]-boughtPrice); if(v>best) best=v; }\n    else if(profit>best) best=profit;\n    return;\n  }\n  if(holding){\n    if(p[day]>boughtPrice) go(day+2, false, 0, profit + (p[day]-boughtPrice), false);\n    go(day+1, true, boughtPrice, profit, false);\n  } else {\n    if(!cooldown) go(day+1, true, p[day], profit, false);\n    go(day+1, false, 0, profit, false);\n  }\n};\ngo(0,false,0,0,false);\nconsole.log(best);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst p=d.slice(1,1+n);\nlet best=0;\nconst go=(day, holding, boughtPrice, profit, cooldown)=>{\n  if(day>=n){\n    if(holding){ const v=profit + (p[n-1]-boughtPrice); if(v>best) best=v; }\n    else if(profit>best) best=profit;\n    return;\n  }\n  if(holding){\n    if(p[day]>boughtPrice) go(day+2, false, 0, profit + (p[day]-boughtPrice), false);\n    go(day+1, true, boughtPrice, profit, false);\n  } else {\n    if(!cooldown) go(day+1, true, p[day], profit, false);\n    go(day+1, false, 0, profit, false);\n  }\n};\ngo(0,false,0,0,false);\nconsole.log(best);",
+    "statement_en": "## Problem\n\nYou are given the price of a stock for every day. You may buy one share and sell it as many times as you like, but after selling you must wait one full day before buying again, which is the cooldown day. Find the largest profit you can finish with.\n\nFor example, the prices [1, 2, 3, 0, 2] give 3: buy at 1 and sell at 3 for 2, take the cooldown day, then buy at 0 and sell at 2 for another 2. The prices [2, 1, 4] give 3, buying at 1 and selling at 4.",
+    "input_format_en": "The first line has n. The second line has n prices.",
+    "output_format_en": "Print the largest profit.",
+    "constraints_en": [
+      "1 ≤ n ≤ 10",
+      "0 ≤ price ≤ 1000",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "median-of-stream",

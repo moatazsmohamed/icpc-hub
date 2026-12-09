@@ -133,7 +133,14 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst x=BigInt(fs.readFileSync(0,'utf8').trim());\nlet lo=0n, hi=x, ans=0n;\nwhile(lo<=hi){\n  const mid=(lo+hi)/2n;\n  if(mid*mid<=x){ ans=mid; lo=mid+1n; } else hi=mid-1n;\n}\nconsole.log(String(ans));",
-    "brute": "const fs=require('fs');\nconst x=BigInt(fs.readFileSync(0,'utf8').trim());\nlet y=0n;\nwhile((y+1n)*(y+1n)<=x) y++;\nconsole.log(String(y));"
+    "brute": "const fs=require('fs');\nconst x=BigInt(fs.readFileSync(0,'utf8').trim());\nlet y=0n;\nwhile((y+1n)*(y+1n)<=x) y++;\nconsole.log(String(y));",
+    "statement_en": "## Problem\n\nYou are given a non-negative integer x. Find the largest integer y whose square is at most x, that is, the square root truncated down to a whole number.\n\nFor example, x = 8 gives 2, because 2×2 = 4 is at most 8 while 3×3 = 9 is larger; x = 16 gives 4; and x = 0 gives 0.\n\nx can be very large, up to 10^18, and walking over every candidate up to the root is too slow. Think of a binary search over y.",
+    "input_format_en": "A single line with the number x.",
+    "output_format_en": "Print the largest y with y×y ≤ x.",
+    "constraints_en": [
+      "0 ≤ x ≤ 10^18",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "activity-selection-count",

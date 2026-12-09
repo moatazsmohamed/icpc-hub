@@ -140,7 +140,14 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nlet sum=0;\nfor(const ch of s){ const d=Number(ch); if(d%2===0) sum+=d; }\nconsole.log(sum);",
-    "brute": "const fs=require('fs');\nlet n=BigInt(fs.readFileSync(0,'utf8').trim());\nlet sum=0;\nwhile(n>0n){ const d=Number(n%10n); if(d%2===0) sum+=d; n/=10n; }\nconsole.log(sum);"
+    "brute": "const fs=require('fs');\nlet n=BigInt(fs.readFileSync(0,'utf8').trim());\nlet sum=0;\nwhile(n>0n){ const d=Number(n%10n); if(d%2===0) sum+=d; n/=10n; }\nconsole.log(sum);",
+    "statement_en": "## Problem\n\nYou are given a non-negative integer n. Find the sum of its even digits (0, 2, 4, 6 and 8).\n\nFor example, 1234 gives 2 + 4 = 6, 7 gives 0, 246 gives 2 + 4 + 6 = 12, and 0 gives 0.\n\nWalk over the digits of the number one by one and add the even ones.",
+    "input_format_en": "A single line with the number n.",
+    "output_format_en": "Print the sum of the even digits.",
+    "constraints_en": [
+      "0 ≤ n ≤ 10^18",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "check-arithmetic-progression",

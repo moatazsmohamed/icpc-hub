@@ -133,6 +133,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], L=d[1], M=d[2];\nconst a=d.slice(3,3+n);\nconst pre=[0];\nfor(let i=0;i<n;i++) pre.push(pre[i]+a[i]);\nfunction win(len){\n  const res=new Array(n-len+1).fill(0);\n  for(let i=0;i+len<=n;i++) res[i]=pre[i+len]-pre[i];\n  return res;\n}\nconst wl=win(L), wm=win(M);\nfunction bestForward(A,B,lenA){\n  const pref=new Array(A.length).fill(-Infinity);\n  let mx=-Infinity;\n  for(let i=0;i<A.length;i++){ mx=Math.max(mx,A[i]); pref[i]=mx; }\n  let best=-Infinity;\n  for(let j=0;j<B.length;j++){\n    const idx=j-lenA;\n    if(idx>=0 && idx<A.length && pref[idx]>-Infinity) best=Math.max(best, pref[idx]+B[j]);\n  }\n  return best;\n}\nconsole.log(Math.max(bestForward(wl,wm,L), bestForward(wm,wl,M)));",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], L=d[1], M=d[2];\nconst a=d.slice(3,3+n);\nfunction sum(i,len){ let s=0; for(let k=i;k<i+len;k++) s+=a[k]; return s; }\nlet best=-Infinity;\nfor(let i=0;i+L<=n;i++){\n  const s1=sum(i,L);\n  for(let j=0;j+M<=n;j++){\n    if(j<i+L && i<j+M) continue;\n    best=Math.max(best, s1+sum(j,M));\n  }\n}\nconsole.log(best);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], L=d[1], M=d[2];\nconst a=d.slice(3,3+n);\nfunction sum(i,len){ let s=0; for(let k=i;k<i+len;k++) s+=a[k]; return s; }\nlet best=-Infinity;\nfor(let i=0;i+L<=n;i++){\n  const s1=sum(i,L);\n  for(let j=0;j+M<=n;j++){\n    if(j<i+L && i<j+M) continue;\n    best=Math.max(best, s1+sum(j,M));\n  }\n}\nconsole.log(best);",
+    "statement_en": "## Problem\n\nYou are given an array of n integers and two lengths L and M. Find the largest possible sum of two non-overlapping contiguous subarrays, one of length L and one of length M, in either order.\n\nFor example, for [0, 6, 5, 2, 2, 5, 1, 9, 4] with L = 1 and M = 2 the best choice is [9] for the length-1 subarray and [6,5] for the length-2 one, so the answer is 9 + 11 = 20.",
+    "input_format_en": "The first line has n, L and M. The second line has n integers.",
+    "output_format_en": "Print the largest sum.",
+    "constraints_en": [
+      "1 ≤ L, M ≤ n ≤ 200000",
+      "0 ≤ values ≤ 10^4",
+      "The two subarrays do not overlap",
+      "Time limit: 1 second"
+    ]
   }
 ]

@@ -64,7 +64,14 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nlet row=[1n];\nfor(let i=1;i<n;i++){\n  const next=[1n];\n  for(let j=1;j<row.length;j++) next.push(row[j-1]+row[j]);\n  next.push(1n);\n  row=next;\n}\nconsole.log(row.join(' '));",
-    "brute": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nfunction fact(k){ let r=1n; for(let i=2n;i<=BigInt(k);i++) r*=i; return r; }\nconst out=[];\nfor(let k=0;k<n;k++) out.push(fact(n-1)/(fact(k)*fact(n-1-k)));\nconsole.log(out.join(' '));"
+    "brute": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nfunction fact(k){ let r=1n; for(let i=2n;i<=BigInt(k);i++) r*=i; return r; }\nconst out=[];\nfor(let k=0;k<n;k++) out.push(fact(n-1)/(fact(k)*fact(n-1-k)));\nconsole.log(out.join(' '));",
+    "statement_en": "## Problem\n\nPascal's triangle starts with 1 in the first row, and every element is the sum of the two elements above it. Given a row number n, counting from 1, print the elements of that row.\n\nFor example, the first row is [1], the second [1, 1], the third [1, 2, 1] and the fourth [1, 3, 3, 1].\n\nYou can build the rows one after another, or compute each element directly with the binomial coefficient C(n-1, k). The numbers grow quickly, so watch their size for large rows.",
+    "input_format_en": "A single line with the row number n.",
+    "output_format_en": "Print the elements of the row separated by spaces.",
+    "constraints_en": [
+      "1 ≤ n ≤ 60",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "count-vowel-substrings",

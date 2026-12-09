@@ -139,7 +139,16 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst r=d[p++], c=d[p++];\nconst g=[];\nfor(let i=0;i<r;i++){ g.push(d.slice(p,p+c)); p+=c; }\nconst sr=d[p++], sc=d[p++], nc=d[p++];\nconst old=g[sr][sc];\nif(old!==nc){\n  const st=[[sr,sc]];\n  g[sr][sc]=nc;\n  const dirs=[[1,0],[-1,0],[0,1],[0,-1]];\n  while(st.length){\n    const [i,j]=st.pop();\n    for(const [di,dj] of dirs){\n      const ni=i+di, nj=j+dj;\n      if(ni>=0&&ni<r&&nj>=0&&nj<c&&g[ni][nj]===old){ g[ni][nj]=nc; st.push([ni,nj]); }\n    }\n  }\n}\nconsole.log(g.map(row=>row.join(' ')).join('\\n'));",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst r=d[p++], c=d[p++];\nconst g=[];\nfor(let i=0;i<r;i++){ g.push(d.slice(p,p+c)); p+=c; }\nconst sr=d[p++], sc=d[p++], nc=d[p++];\nconst old=g[sr][sc];\nif(old!==nc){\n  const mark=Array.from({length:r},()=>new Array(c).fill(false));\n  mark[sr][sc]=true;\n  let changed=true;\n  while(changed){\n    changed=false;\n    for(let i=0;i<r;i++) for(let j=0;j<c;j++){\n      if(mark[i][j]) continue;\n      if(g[i][j]!==old) continue;\n      const nb=[[1,0],[-1,0],[0,1],[0,-1]];\n      for(const [di,dj] of nb){\n        const ni=i+di, nj=j+dj;\n        if(ni>=0&&ni<r&&nj>=0&&nj<c&&mark[ni][nj]){ mark[i][j]=true; changed=true; break; }\n      }\n    }\n  }\n  for(let i=0;i<r;i++) for(let j=0;j<c;j++) if(mark[i][j]) g[i][j]=nc;\n}\nconsole.log(g.map(row=>row.join(' ')).join('\\n'));"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst r=d[p++], c=d[p++];\nconst g=[];\nfor(let i=0;i<r;i++){ g.push(d.slice(p,p+c)); p+=c; }\nconst sr=d[p++], sc=d[p++], nc=d[p++];\nconst old=g[sr][sc];\nif(old!==nc){\n  const mark=Array.from({length:r},()=>new Array(c).fill(false));\n  mark[sr][sc]=true;\n  let changed=true;\n  while(changed){\n    changed=false;\n    for(let i=0;i<r;i++) for(let j=0;j<c;j++){\n      if(mark[i][j]) continue;\n      if(g[i][j]!==old) continue;\n      const nb=[[1,0],[-1,0],[0,1],[0,-1]];\n      for(const [di,dj] of nb){\n        const ni=i+di, nj=j+dj;\n        if(ni>=0&&ni<r&&nj>=0&&nj<c&&mark[ni][nj]){ mark[i][j]=true; changed=true; break; }\n      }\n    }\n  }\n  for(let i=0;i<r;i++) for(let j=0;j<c;j++) if(mark[i][j]) g[i][j]=nc;\n}\nconsole.log(g.map(row=>row.join(' ')).join('\\n'));",
+    "statement_en": "## Problem\n\nYou are given an image as a grid with r rows and c columns where every cell holds a colour number, plus a starting cell (sr, sc) and a new colour. Change the colour of the starting cell and of every cell connected to it (up, down, left or right) that had the original colour of the start, all to the new colour.\n\nFor example, the grid [[1,1,1],[1,1,0],[1,0,1]] with the start (1,1) and the new colour 2 becomes [[2,2,2],[2,2,0],[2,0,1]], because the cells holding 0 are a different colour.\n\nIf the starting cell already has the new colour the grid stays as it is.",
+    "input_format_en": "The first line has r and c. Each of the next r lines has c numbers. The last line has sr, sc and the new colour.",
+    "output_format_en": "Print r lines, each with c numbers separated by spaces.",
+    "constraints_en": [
+      "1 ≤ r, c ≤ 200",
+      "0 ≤ colours ≤ 1000",
+      "0 ≤ sr < r and 0 ≤ sc < c",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "next-permutation",

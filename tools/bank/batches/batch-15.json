@@ -267,7 +267,14 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconst seen=new Set();\nlet out='';\nfor(const ch of s) if(!seen.has(ch)){ seen.add(ch); out+=ch; }\nconsole.log(out);",
-    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nlet out='';\nfor(let i=0;i<s.length;i++){\n  let first=true;\n  for(let j=0;j<i;j++) if(s[j]===s[i]){ first=false; break; }\n  if(first) out+=s[i];\n}\nconsole.log(out);"
+    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nlet out='';\nfor(let i=0;i<s.length;i++){\n  let first=true;\n  for(let j=0;j<i;j++) if(s[j]===s[i]){ first=false; break; }\n  if(first) out+=s[i];\n}\nconsole.log(out);",
+    "statement_en": "## Problem\n\nYou are given a string. Remove the repeated characters so that only the first occurrence of each character remains, keeping the original order of those first appearances.\n\nIn other words, a character that appears several times stays at its first position and its later copies are removed.\n\nFor example, in \"banana\" the first appearances are b, then a, then n, so the result is \"ban\".",
+    "input_format_en": "A single line with the string.",
+    "output_format_en": "Print the string with duplicates removed.",
+    "constraints_en": [
+      "1 ≤ length of the string ≤ 100000",
+      "The string contains only lowercase English letters"
+    ]
   },
   {
     "slug": "ways-to-decode-digits",

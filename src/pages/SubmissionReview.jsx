@@ -2,11 +2,20 @@ import { useCallback, useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import AppShell from '../components/AppShell';
 import { IconStar, IconCheck, IconCode, IconSend, IconUsers } from '../components/Icons';
-import { api, ApiUnavailable } from '../lib/api.js';
-import { getSubmission, listAllProblems } from '../lib/endpoints.js';
+import { ApiUnavailable } from '../lib/api.js';
+import { createReview, getSubmission, listAllProblems, listReviews, myTeam } from '../lib/endpoints.js';
 import { timeAgo } from '../lib/community.js';
 import { whenLabel } from '../lib/adapters.js';
 import { getSession } from '../lib/session.js';
+import {
+  averageRating,
+  canReviewSubmission,
+  findMyReview,
+  isSubmissionOwner,
+  memberIdsFromTeam,
+  shownRating,
+} from '../lib/reviews.js';
+import { useT } from '../i18n/index.js';
 import '../styles/submissions.css';
 import '../styles/community.css';
 import './SubmissionReview.css';
@@ -16,7 +25,8 @@ import './SubmissionReview.css';
  *
  * البيانات من /api/submissions/:id، والمراجعات من /api/reviews. السيرفر هو
  * اللي بيحكم مين يشوف ومين يراجع (زميل في الفريق بس، ومينفعش تراجع حلك).
- * الواجهة بتخفي الفورم في الحالات دي عشان الرسالة تكون واضحة من الأول.
+ * الواجهة بتستخدم نفس القواعد من lib/reviews.js عشان تخفي الفورم قبل ما
+ * المستخدم يحاول ويرجع له 403.
  */
 
 const PAGE = 20;
@@ -39,24 +49,24 @@ const VERDICT_AR = {
 };
 const LANGUAGE_LABELS = { cpp: 'C++17', python: 'Python 3', java: 'Java 17' };
 
-function loadErrorText(err, what) {
-  if (err instanceof ApiUnavailable) return 'السيرفر مش متاح دلوقتي. جرّب تاني بعد شوية.';
-  if (err?.status === 401) return 'محتاج تسجيل دخول عشان تشوف التسليم ده.';
-  if (err?.status === 403) return 'مش مسموحلك تشوف مراجعات التسليم ده.';
-  if (err?.status === 404) return 'التسليم ده مش موجود.';
-  if (err?.status === 429) return 'عدد المحاولات كتير، استنى شوية وجرّب تاني.';
+function loadErrorText(err, what, t) {
+  if (err instanceof ApiUnavailable) return t('السيرفر مش متاح دلوقتي. جرّب تاني بعد شوية.');
+  if (err?.status === 401) return t('محتاج تسجيل دخول عشان تشوف التسليم ده.');
+  if (err?.status === 403) return t('مش مسموحلك تشوف مراجعات التسليم ده.');
+  if (err?.status === 404) return t('التسليم ده مش موجود.');
+  if (err?.status === 429) return t('عدد المحاولات كتير، استنى شوية وجرّب تاني.');
   return what === 'reviews'
-    ? 'مش قادر أجيب المراجعات دلوقتي. جرّب تاني.'
-    : 'مش قادر أجيب التسليم دلوقتي. جرّب تاني بعد شوية.';
+    ? t('مش قادر أجيب المراجعات دلوقتي. جرّب تاني.')
+    : t('مش قادر أجيب التسليم دلوقتي. جرّب تاني بعد شوية.');
 }
 
-function submitErrorText(err) {
-  if (err instanceof ApiUnavailable) return 'السيرفر مش متاح دلوقتي. جرّب تاني بعد شوية.';
-  if (err?.status === 401) return 'محتاج تسجيل دخول عشان تراجع.';
-  if (err?.status === 403) return 'المراجعة لزمايلك في الفريق بس.';
-  if (err?.status === 429) return 'عدد المحاولات كتير، استنى شوية وجرّب تاني.';
-  if (err?.status === 400) return 'اختار تقييم واكتب ملاحظتك الأول.';
-  return 'مش قادر أسجّل المراجعة دلوقتي. جرّب تاني.';
+function submitErrorText(err, t) {
+  if (err instanceof ApiUnavailable) return t('السيرفر مش متاح دلوقتي. جرّب تاني بعد شوية.');
+  if (err?.status === 401) return t('محتاج تسجيل دخول عشان تراجع.');
+  if (err?.status === 403) return t('المراجعة لزمايلك في الفريق بس.');
+  if (err?.status === 429) return t('عدد المحاولات كتير، استنى شوية وجرّب تاني.');
+  if (err?.status === 400) return t('اختار تقييم واكتب ملاحظتك الأول.');
+  return t('مش قادر أسجّل المراجعة دلوقتي. جرّب تاني.');
 }
 
 function Stars({ value, label }) {
@@ -77,6 +87,7 @@ function Stars({ value, label }) {
 
 export default function SubmissionReview() {
   const { id } = useParams();
+  const t = useT();
   const user = getSession()?.user ?? null;
   const userId = user?.id ?? null;
 
@@ -89,6 +100,10 @@ export default function SubmissionReview() {
   const [total, setTotal] = useState(0);
   const [revLoading, setRevLoading] = useState(true);
   const [revError, setRevError] = useState(null);
+
+  // أعضاء فريقي — بيحددوا مين يقدر يراجع، بنفس قاعدة السيرفر.
+  const [memberIds, setMemberIds] = useState([]);
+  const [teamLoaded, setTeamLoaded] = useState(false);
 
   const [rating, setRating] = useState(0);
   const [comment, setComment] = useState('');
@@ -115,12 +130,7 @@ export default function SubmissionReview() {
       setRevLoading(true);
       setRevError(null);
       try {
-        const qs = new URLSearchParams({
-          submission_id: id,
-          limit: String(PAGE),
-          offset: String(offset),
-        }).toString();
-        const data = await api.get(`/api/reviews?${qs}`);
+        const data = await listReviews(id, { limit: PAGE, offset });
         const next = data?.items ?? [];
         setReviews((prev) => (offset === 0 ? next : [...prev, ...next]));
         setTotal(data?.total ?? next.length);
@@ -161,29 +171,48 @@ export default function SubmissionReview() {
     };
   }, [userId]);
 
+  // فريقي: مينفعش تراجع غير زميل في نفس الفريق، فبنجيب الأعضاء قبل ما نعرض الفورم.
+  // مفيش فريق (404) = مفيش مراجعة، ومش خطأ نعرضه للمستخدم.
+  useEffect(() => {
+    if (!userId) return undefined;
+    let cancelled = false;
+    setTeamLoaded(false);
+    myTeam()
+      .then((d) => {
+        if (!cancelled) setMemberIds(memberIdsFromTeam(d));
+      })
+      .catch(() => {
+        if (!cancelled) setMemberIds([]);
+      })
+      .finally(() => {
+        if (!cancelled) setTeamLoaded(true);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [userId]);
+
   // المراجعات بتتحمّل بعد ما التسليم يتأكد إنه متاح لك.
   useEffect(() => {
     if (sub) loadReviews(0);
   }, [sub, loadReviews]);
 
-  const isOwner = Boolean(sub && userId && sub.user_id === userId);
-  const myReview = userId ? reviews.find((r) => r.reviewer_id === userId) ?? null : null;
+  const isOwner = isSubmissionOwner(sub, userId);
+  const myReview = findMyReview(reviews, userId);
   const reviewed = Boolean(myReview) || submitted !== null;
-  const shownRating = myReview ? Number(myReview.rating) : (submitted?.rating ?? null);
+  const shown = shownRating(myReview, submitted);
   const fullyLoaded = reviews.length >= total;
-  const average =
-    fullyLoaded && reviews.length
-      ? (reviews.reduce((sum, r) => sum + Number(r.rating || 0), 0) / reviews.length).toFixed(1)
-      : null;
+  const average = fullyLoaded ? averageRating(reviews) : null;
+  const mayReview = canReviewSubmission({ sub, userId, memberIds });
 
   const submit = async (e) => {
     e.preventDefault();
     const text = comment.trim();
-    if (busy || isOwner || !rating || !text) return;
+    if (busy || isOwner || !mayReview || !rating || !text) return;
     setBusy(true);
     setSubmitError(null);
     try {
-      await api.post('/api/reviews', { submission_id: id, rating, comment: text });
+      await createReview({ submissionId: id, rating, comment: text });
       setSubmitted({ rating });
       setComment('');
       setRating(0);
@@ -205,25 +234,25 @@ export default function SubmissionReview() {
   const accepted = sub?.verdict === 'accepted';
 
   return (
-    <AppShell title="سجل التسليمات" crumb="ملفي الشخصي">
+    <AppShell title={t('سجل التسليمات')} crumb={t('ملفي الشخصي')}>
       <div className="sr">
         <Link to="/submissions" className="sr-back">
-          رجوع لسجل التسليمات
+          {t('رجوع لسجل التسليمات')}
         </Link>
 
         {!user && (
           <div className="sb-note">
-            <Link to="/login">سجّل الدخول</Link> عشان تشوف التسليم والمراجعات.
+            <Link to="/login">{t('سجّل الدخول')}</Link> {t('عشان تشوف التسليم والمراجعات.')}
           </div>
         )}
 
-        {user && subLoading && <p className="sb-empty">بيحمّل التسليم…</p>}
+        {user && subLoading && <p className="sb-empty">{t('بيحمّل التسليم…')}</p>}
 
         {user && subError && (
           <div className="cm-note cm-note--error" role="alert">
-            <span>{loadErrorText(subError, 'submission')}</span>
+            <span>{loadErrorText(subError, 'submission', t)}</span>
             <button className="btn btn--secondary btn--sm" type="button" onClick={loadSubmission}>
-              جرّب تاني
+              {t('جرّب تاني')}
             </button>
           </div>
         )}
@@ -236,18 +265,18 @@ export default function SubmissionReview() {
                   {problem?.slug ? (
                     <Link to={`/problem/${problem.slug}`}>{problem.title}</Link>
                   ) : (
-                    problem?.title ?? 'مسألة'
+                    problem?.title ?? t('مسألة')
                   )}
                 </h1>
                 <span className={`sb-verdict ${accepted ? 'sb-verdict--ok' : 'sb-verdict--bad'}`}>
                   {accepted && <IconCheck width={13} height={13} />}
-                  {VERDICT_AR[sub.verdict] ?? 'التصحيح مش متاح'}
+                  {t(VERDICT_AR[sub.verdict] ?? 'التصحيح مش متاح')}
                 </span>
               </div>
               <p className="sr-meta">
                 {LANGUAGE_LABELS[sub.language] ?? sub.language ?? '—'}
                 {Number.isFinite(sub.runtime_ms) ? ` · ${(sub.runtime_ms / 1000).toFixed(2)}s` : ''}
-                {sub.tests_total ? ` · ${sub.tests_passed ?? 0} من ${sub.tests_total} اختبار` : ''}
+                {sub.tests_total ? ` · ${sub.tests_passed ?? 0} / ${sub.tests_total}` : ''}
                 {sub.created_at ? ` · ${whenLabel(sub.created_at)}` : ''}
               </p>
             </section>
@@ -255,12 +284,12 @@ export default function SubmissionReview() {
             <section className="sr-card" aria-labelledby="sr-status">
               <h2 id="sr-status" className="sr-h2">
                 <IconUsers width={16} height={16} />
-                حالة المراجعة
+                {t('حالة المراجعة')}
               </h2>
 
               {isOwner && (
                 <p className="sr-status">
-                  ده تسليمك. زمايلك في الفريق بيراجعوه، والمراجعات بتظهر تحت.
+                  {t('ده تسليمك. زمايلك في الفريق بيراجعوه، والمراجعات بتظهر تحت.')}
                 </p>
               )}
 
@@ -268,35 +297,39 @@ export default function SubmissionReview() {
                 <div className="sr-status sr-status--done">
                   <span className="sr-status__line">
                     <IconCheck width={15} height={15} />
-                    راجعت التسليم ده. شكرًا لمساهمتك.
+                    {t('راجعت التسليم ده. شكرًا لمساهمتك.')}
                   </span>
-                  {shownRating ? (
+                  {shown ? (
                     <span className="sr-status__rating">
-                      <Stars value={shownRating} label={`تقييمك ${shownRating} من 5`} />
-                      <span>{RATING_LABELS[shownRating]}</span>
+                      <Stars value={shown} label={t('تقييمك {n} من 5', { n: shown })} />
+                      <span>{t(RATING_LABELS[shown])}</span>
                     </span>
                   ) : null}
                 </div>
               )}
 
-              {!isOwner && !reviewed && (
+              {!isOwner && !reviewed && mayReview && (
                 <p className="sr-status">
-                  لسه ماراجعتش التسليم ده. اختار تقييم واكتب ملاحظتك عشان تفيد زميلك.
+                  {t('لسه ماراجعتش التسليم ده. اختار تقييم واكتب ملاحظتك عشان تفيد زميلك.')}
                 </p>
+              )}
+
+              {!isOwner && !reviewed && teamLoaded && !mayReview && (
+                <p className="sr-status">{t('مش من زمايلك في الفريق، فمش تقدر تراجعه.')}</p>
               )}
 
               {!revLoading && !revError && (
                 <p className="sr-summary">
-                  {total ? `عدد المراجعات: ${total}` : 'لسه مفيش مراجعات.'}
-                  {average ? ` · متوسط التقييم: ${average} من 5` : ''}
+                  {total ? t('عدد المراجعات: {n}', { n: total }) : t('لسه مفيش مراجعات.')}
+                  {average ? ` · ${t('متوسط التقييم: {avg} من 5', { avg: average })}` : ''}
                 </p>
               )}
 
-              {!isOwner && !reviewed && (
+              {!isOwner && !reviewed && mayReview && (
                 <form className="sr-form" onSubmit={submit}>
                   <div className="sr-field">
                     <span className="cm-field__label" id="sr-rating-label">
-                      التقييم
+                      {t('التقييم')}
                     </span>
                     <div className="sr-rates" role="radiogroup" aria-labelledby="sr-rating-label">
                       {[1, 2, 3, 4, 5].map((n) => (
@@ -310,21 +343,21 @@ export default function SubmissionReview() {
                           disabled={busy}
                         >
                           <span className="sr-rate__num">{n}</span>
-                          <span className="sr-rate__text">{RATING_LABELS[n]}</span>
+                          <span className="sr-rate__text">{t(RATING_LABELS[n])}</span>
                         </button>
                       ))}
                     </div>
                   </div>
 
                   <label className="cm-field">
-                    <span className="cm-field__label">الملاحظة</span>
+                    <span className="cm-field__label">{t('الملاحظة')}</span>
                     <textarea
                       className="input cm-textarea"
                       value={comment}
                       maxLength={2000}
                       rows={4}
                       onChange={(e) => setComment(e.target.value)}
-                      placeholder="مثال: الحل صح، بس ممكن تقلل الحلقات في الآخر"
+                      placeholder={t('مثال: الحل صح، بس ممكن تقلل الحلقات في الآخر')}
                       disabled={busy}
                       required
                     />
@@ -332,19 +365,19 @@ export default function SubmissionReview() {
 
                   {submitError && (
                     <div className="cm-note cm-note--error" role="alert">
-                      {submitErrorText(submitError)}
+                      {submitErrorText(submitError, t)}
                     </div>
                   )}
 
                   <div className="cm-composer__foot">
-                    <span className="cm-hint">الملاحظة بتظهر لكل زملاء الفريق.</span>
+                    <span className="cm-hint">{t('الملاحظة بتظهر لكل زملاء الفريق.')}</span>
                     <button
                       className="btn btn--primary btn--sm"
                       type="submit"
                       disabled={busy || !rating || !comment.trim()}
                     >
                       <IconSend width={15} height={15} />
-                      {busy ? 'بيتسجّل…' : 'سجّل المراجعة'}
+                      {busy ? t('بيتسجّل…') : t('سجّل المراجعة')}
                     </button>
                   </div>
                 </form>
@@ -353,16 +386,16 @@ export default function SubmissionReview() {
 
             <section className="sr-card" aria-labelledby="sr-feed">
               <h2 id="sr-feed" className="sr-h2">
-                المراجعات
+                {t('المراجعات')}
               </h2>
 
-              {revLoading && reviews.length === 0 && <p className="sb-empty">بيحمّل المراجعات…</p>}
+              {revLoading && reviews.length === 0 && <p className="sb-empty">{t('بيحمّل المراجعات…')}</p>}
 
               {revError && (
                 <div className="cm-note cm-note--error" role="alert">
-                  <span>{loadErrorText(revError, 'reviews')}</span>
+                  <span>{loadErrorText(revError, 'reviews', t)}</span>
                   <button className="btn btn--secondary btn--sm" type="button" onClick={() => loadReviews(0)}>
-                    جرّب تاني
+                    {t('جرّب تاني')}
                   </button>
                 </div>
               )}
@@ -370,15 +403,15 @@ export default function SubmissionReview() {
               {!revLoading && !revError && reviews.length === 0 && (
                 <p className="sb-empty">
                   {isOwner
-                    ? 'لسه مفيش مراجعات على حلك. لما زميلك يراجعه هيظهر هنا.'
-                    : 'لسه مفيش مراجعات على التسليم ده. أول مراجعة تفيد زميلك.'}
+                    ? t('لسه مفيش مراجعات على حلك. لما زميلك يراجعه هيظهر هنا.')
+                    : t('لسه مفيش مراجعات على التسليم ده. أول مراجعة تفيد زميلك.')}
                 </p>
               )}
 
               {reviews.length > 0 && (
                 <ul className="cm-list sr-feed">
                   {reviews.map((r) => {
-                    const name = r.reviewer?.name ?? r.reviewer?.handle ?? 'زميل';
+                    const name = r.reviewer?.name ?? r.reviewer?.handle ?? t('زميل');
                     const mine = r.reviewer_id === userId;
                     return (
                       <li className="cm-item" key={r.id}>
@@ -387,14 +420,14 @@ export default function SubmissionReview() {
                             {name.slice(0, 1)}
                           </span>
                           <span className="cm-item__who">
-                            <span className="cm-item__name">{mine ? 'إنت' : name}</span>
+                            <span className="cm-item__name">{mine ? t('إنت') : name}</span>
                             {r.reviewer?.handle && <span className="cm-item__role">@{r.reviewer.handle}</span>}
                           </span>
                           <time className="cm-item__time" dateTime={r.created_at}>
                             {timeAgo(r.created_at)}
                           </time>
                         </div>
-                        <Stars value={Number(r.rating)} label={`التقييم ${r.rating} من 5`} />
+                        <Stars value={Number(r.rating)} label={t('التقييم {n} من 5', { n: r.rating })} />
                         <p className="sr-comment">{r.comment}</p>
                       </li>
                     );
@@ -408,7 +441,7 @@ export default function SubmissionReview() {
                   type="button"
                   onClick={() => loadReviews(reviews.length)}
                 >
-                  هات المزيد
+                  {t('هات المزيد')}
                 </button>
               )}
             </section>
@@ -416,14 +449,14 @@ export default function SubmissionReview() {
             <section className="sr-card" aria-labelledby="sr-code">
               <h2 id="sr-code" className="sr-h2">
                 <IconCode width={16} height={16} />
-                الكود
+                {t('الكود')}
               </h2>
               {sub.code ? (
                 <pre className="sr-code" dir="ltr">
                   {sub.code}
                 </pre>
               ) : (
-                <p className="sb-empty">الكود مش متاح للتسليم ده.</p>
+                <p className="sb-empty">{t('الكود مش متاح للتسليم ده.')}</p>
               )}
             </section>
           </>

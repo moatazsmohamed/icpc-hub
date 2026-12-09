@@ -1,0 +1,72 @@
+// صفحة تفاصيل التسليم والمراجعات (SubmissionReview)
+export default {
+  // أخطاء التحميل
+  'السيرفر مش متاح دلوقتي. جرّب تاني بعد شوية.': 'The server is not available right now. Try again in a moment.',
+  'محتاج تسجيل دخول عشان تشوف التسليم ده.': 'You need to sign in to see this submission.',
+  'مش مسموحلك تشوف مراجعات التسليم ده.': 'You are not allowed to see the reviews of this submission.',
+  'التسليم ده مش موجود.': 'This submission does not exist.',
+  'عدد المحاولات كتير، استنى شوية وجرّب تاني.': 'Too many attempts. Wait a bit and try again.',
+  'مش قادر أجيب المراجعات دلوقتي. جرّب تاني.': 'Could not load the reviews right now. Try again.',
+  'مش قادر أجيب التسليم دلوقتي. جرّب تاني بعد شوية.': 'Could not load this submission right now. Try again in a moment.',
+
+  // أخطاء الإرسال
+  'محتاج تسجيل دخول عشان تراجع.': 'You need to sign in to review.',
+  'المراجعة لزمايلك في الفريق بس.': 'You can only review teammates in your team.',
+  'اختار تقييم واكتب ملاحظتك الأول.': 'Pick a rating and write your note first.',
+  'مش قادر أسجّل المراجعة دلوقتي. جرّب تاني.': 'Could not save the review right now. Try again.',
+
+  // التقييم
+  'محتاج شغل كتير': 'Needs a lot of work',
+  'محتاج شغل': 'Needs work',
+  مقبول: 'Acceptable',
+  كويس: 'Good',
+  ممتاز: 'Excellent',
+
+  // نتائج التصحيح
+  'جواب غلط': 'Wrong answer',
+  'تجاوز الوقت': 'Time limit exceeded',
+  'تجاوز الذاكرة': 'Memory limit exceeded',
+  'خطأ وقت التشغيل': 'Runtime error',
+  'خطأ ترجمة': 'Compilation error',
+  بيتصحح: 'Judging',
+  'التصحيح مش متاح': 'Judging unavailable',
+
+  // الصفحة
+  'سجل التسليمات': 'Submission history',
+  'ملفي الشخصي': 'My profile',
+  'رجوع لسجل التسليمات': 'Back to submission history',
+  'سجّل الدخول': 'Sign in',
+  'عشان تشوف التسليم والمراجعات.': 'to see the submission and its reviews.',
+  'بيحمّل التسليم…': 'Loading the submission…',
+  'جرّب تاني': 'Try again',
+  مسألة: 'Problem',
+  'حالة المراجعة': 'Review status',
+  'ده تسليمك. زمايلك في الفريق بيراجعوه، والمراجعات بتظهر تحت.':
+    'This is your submission. Your teammates review it, and their reviews show below.',
+  'راجعت التسليم ده. شكرًا لمساهمتك.': 'You reviewed this submission. Thanks for helping.',
+  'تقييمك {n} من 5': 'Your rating: {n} out of 5',
+  'لسه ماراجعتش التسليم ده. اختار تقييم واكتب ملاحظتك عشان تفيد زميلك.':
+    'You have not reviewed this submission yet. Pick a rating and write a note to help your teammate.',
+  'مش من زمايلك في الفريق، فمش تقدر تراجعه.': 'This is not a teammate, so you cannot review it.',
+  'عدد المراجعات: {n}': 'Reviews: {n}',
+  'لسه مفيش مراجعات.': 'No reviews yet.',
+  'متوسط التقييم: {avg} من 5': 'Average rating: {avg} out of 5',
+  التقييم: 'Rating',
+  الملاحظة: 'Note',
+  'مثال: الحل صح، بس ممكن تقلل الحلقات في الآخر': 'Example: the solution is correct, but you can reduce the loops at the end',
+  'الملاحظة بتظهر لكل زملاء الفريق.': 'Your note is visible to everyone in the team.',
+  'بيتسجّل…': 'Saving…',
+  'سجّل المراجعة': 'Save review',
+  المراجعات: 'Reviews',
+  'بيحمّل المراجعات…': 'Loading the reviews…',
+  'لسه مفيش مراجعات على حلك. لما زميلك يراجعه هيظهر هنا.':
+    'No reviews on your solution yet. They show here once a teammate reviews it.',
+  'لسه مفيش مراجعات على التسليم ده. أول مراجعة تفيد زميلك.':
+    'No reviews on this submission yet. Yours would be the first.',
+  إنت: 'You',
+  زميل: 'Teammate',
+  'التقييم {n} من 5': 'Rating {n} out of 5',
+  'هات المزيد': 'Load more',
+  الكود: 'Code',
+  'الكود مش متاح للتسليم ده.': 'The code is not available for this submission.',
+};

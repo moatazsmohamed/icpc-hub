@@ -213,3 +213,13 @@ export const createPost = ({ problemId, parentId, body }) => {
 export const updatePost = (id, patch) => api.patch(`/api/community/posts/${encodeURIComponent(id)}`, patch);
 
 export const deletePost = (id) => api.del(`/api/community/posts/${encodeURIComponent(id)}`);
+
+/* ============ مراجعات التسليمات ============ */
+
+export const listReviews = (submissionId, { limit = 20, offset = 0 } = {}) =>
+  api.get(
+    `/api/reviews?submission_id=${encodeURIComponent(submissionId)}&limit=${limit}&offset=${offset}`,
+  );
+
+export const createReview = ({ submissionId, rating, comment }) =>
+  api.post('/api/reviews', { submission_id: submissionId, rating, comment });

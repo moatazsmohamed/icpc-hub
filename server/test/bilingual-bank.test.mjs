@@ -172,3 +172,51 @@ test('كل مثال مترجم متحقق بحل المسألة نفسه', () =>
 
   assert.deepEqual(failures, []);
 });
+
+/**
+ * مسائل بتاخد المودولاس كمدخل (زي a^b mod m): الحل المرجعي والحل الساذج
+ * الاتنين لازم يطلعوا 0 لما m = 1، لأن أي عدد باقي قسمته على 1 هو 0.
+ * أي مسألة جديدة فيها مودولاس كمدخل لازم تتسجل هنا، وإلا الاختبار بيفشل.
+ */
+const MODULUS_INPUT_CASES = {
+  'power-mod': ['3 0 1\n', '2 5 1\n', '0 0 1\n'],
+  'power-mod-fast': ['3 0 1\n', '2 5 1\n', '0 0 1\n'],
+};
+
+test('كل مسألة فيها مودولاس كمدخل: الحل والـ brute يطلعوا 0 على m = 1', () => {
+  const bySlug = new Map(everyProblem.map(({ file, problem }) => [problem.slug, { file, problem }]));
+
+  const withModulus = everyProblem
+    .filter(({ problem }) => {
+      const text = `${problem.output_format ?? ''} ${problem.output_format_en ?? ''}`;
+      return /\bmod\s+[a-zA-Z]\b/.test(text) || /على\s*m\b/.test(text);
+    })
+    .map(({ file, problem }) => ({ file, slug: problem.slug }));
+
+  assert.deepEqual(
+    withModulus.filter(({ slug }) => !MODULUS_INPUT_CASES[slug]).map(({ file, slug }) => `${file}:${slug}`),
+    [],
+    'مسألة فيها مودولاس كمدخل ومفيش لها حالة m = 1 في MODULUS_INPUT_CASES',
+  );
+
+  const failures = [];
+  for (const [slug, cases] of Object.entries(MODULUS_INPUT_CASES)) {
+    const entry = bySlug.get(slug);
+    if (!entry) {
+      failures.push(`${slug}: مش موجود في الدفعات`);
+      continue;
+    }
+    for (const input of cases) {
+      for (const field of ['solution', 'brute']) {
+        if (!entry.problem[field]) {
+          failures.push(`${slug}: مفيش ${field}`);
+          continue;
+        }
+        const got = runSolution(entry.problem[field], input);
+        if (got !== '0') failures.push(`${slug} (${field}) على ${JSON.stringify(input)}: طلع ${got} بدل 0`);
+      }
+    }
+  }
+
+  assert.deepEqual(failures, []);
+});

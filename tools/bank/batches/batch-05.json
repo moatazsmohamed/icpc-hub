@@ -3,7 +3,7 @@
     "slug": "count-smaller-than",
     "code": "A",
     "title": "عدد العناصر الأصغر من قيمة",
-    "title_en": "Count Elements Smaller Than",
+    "title_en": "Count Elements Smaller Than a Value",
     "topic": "Binary Search",
     "difficulty": "Easy",
     "statement_ar": "## المسألة\n\nعندك مصفوفة أعداد صحيحة وعدد من الاستعلامات. كل استعلام بيسأل: كام عنصر في المصفوفة أصغر من القيمة x بالظبط؟\n\nالعناصر اللي بتساوي x مش بتتحسب، المطلوب الأصغر منها بشكل صارم.\n\nمثال: المصفوفة [1, 3, 5, 7, 9] والاستعلام x = 5، العناصر الأصغر منه هي 1 و 3 فالجواب 2.",
@@ -18,11 +18,15 @@
     "samples": [
       {
         "input": "5 3\n1 3 5 7 9\n5\n1\n10\n",
-        "output": "2\n0\n5\n"
+        "output": "2\n0\n5\n",
+        "explanation_ar": "الاستعلامات 5 و 1 و 10: أقل من 5 عنصرين، وأقل من 1 مفيش، وأقل من 10 الخمسة كلهم.",
+        "explanation_en": "The queries are 5, 1 and 10: two elements are below 5, none is below 1, and all five are below 10."
       },
       {
         "input": "3 1\n2 2 2\n2\n",
-        "output": "0\n"
+        "output": "0\n",
+        "explanation_ar": "المصفوفة كلها 2، ومفيش عنصر أصغر من 2 بشكل صارم.",
+        "explanation_en": "Every element is 2, and nothing is strictly smaller than 2."
       }
     ],
     "tests": [
@@ -65,13 +69,21 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], q=d[1], a=d.slice(2,2+n).sort((x,y)=>x-y);\nlet idx=2+n; const out=[];\nfor(let k=0;k<q;k++){\n  const x=d[idx++];\n  let lo=0, hi=n;\n  while(lo<hi){ const mid=(lo+hi)>>1; if(a[mid]<x) lo=mid+1; else hi=mid; }\n  out.push(lo);\n}\nconsole.log(out.join('\\n'));",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], q=d[1], a=d.slice(2,2+n);\nlet idx=2+n; const out=[];\nfor(let k=0;k<q;k++){\n  const x=d[idx++];\n  let c=0; for(const v of a) if(v<x) c++;\n  out.push(c);\n}\nconsole.log(out.join('\\n'));"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], q=d[1], a=d.slice(2,2+n);\nlet idx=2+n; const out=[];\nfor(let k=0;k<q;k++){\n  const x=d[idx++];\n  let c=0; for(const v of a) if(v<x) c++;\n  out.push(c);\n}\nconsole.log(out.join('\\n'));",
+    "statement_en": "## Problem\n\nYou are given an array of integers and a number of queries. Each query asks: how many elements of the array are strictly smaller than the value x?\n\nElements equal to x do not count; the comparison is strict.\n\nFor example, for the array [1, 3, 5, 7, 9] and the query x = 5, the smaller elements are 1 and 3, so the answer is 2.",
+    "input_format_en": "The first line contains n and q. The second line contains n integers, followed by q lines each with one value x.",
+    "output_format_en": "Print the answer for each query on its own line.",
+    "constraints_en": [
+      "1 ≤ n, q ≤ 200000",
+      "-10^9 ≤ ai, x ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "max-consecutive-ones",
     "code": "B",
     "title": "أطول سلسلة متتالية من الواحدات",
-    "title_en": "Max Consecutive Ones",
+    "title_en": "Longest Run of Ones",
     "topic": "Greedy",
     "difficulty": "Easy",
     "statement_ar": "## المسألة\n\nعندك مصفوفة مكونة من أصفار وواحدات بس. المطلوب أطول سلسلة متتالية من الواحدات، يعني أطول نطاق متصل كل عناصره 1.\n\nلو المصفوفة كلها أصفار فالجواب صفر.\n\nمثال: [1, 1, 0, 1, 1, 1] أطول سلسلة فيها طولها 3 في آخر المصفوفة.",
@@ -86,11 +98,15 @@
     "samples": [
       {
         "input": "6\n1 1 0 1 1 1\n",
-        "output": "3\n"
+        "output": "3\n",
+        "explanation_ar": "آخر تلاتة واحدات ورا بعض، وأول سلسلة طولها 2.",
+        "explanation_en": "The last three ones are consecutive, while the first run has length 2."
       },
       {
         "input": "3\n0 0 0\n",
-        "output": "0\n"
+        "output": "0\n",
+        "explanation_ar": "مفيش ولا واحد في المصفوفة، فالجواب 0.",
+        "explanation_en": "There is no 1 in the array, so the answer is 0."
       }
     ],
     "tests": [
@@ -133,13 +149,21 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nlet cur=0, best=0;\nfor(const x of a){ if(x===1){ cur++; if(cur>best) best=cur; } else cur=0; }\nconsole.log(best);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nlet best=0;\nfor(let i=0;i<n;i++){\n  for(let j=i;j<n;j++){\n    if(a[j]!==1) break;\n    if(j-i+1>best) best=j-i+1;\n  }\n}\nconsole.log(best);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nlet best=0;\nfor(let i=0;i<n;i++){\n  for(let j=i;j<n;j++){\n    if(a[j]!==1) break;\n    if(j-i+1>best) best=j-i+1;\n  }\n}\nconsole.log(best);",
+    "statement_en": "## Problem\n\nYou are given an array of zeros and ones only. Find the longest run of ones, that is the longest contiguous block whose elements are all 1.\n\nIf the array is all zeros, the answer is 0.\n\nFor example, in [1, 1, 0, 1, 1, 1] the longest run has length 3, at the end of the array.",
+    "input_format_en": "The first line contains n, and the second line contains n values, each 0 or 1.",
+    "output_format_en": "Print the length of the longest run.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "Every element is 0 or 1",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "rotate-array-left",
     "code": "C",
     "title": "تدوير المصفوفة لليسار",
-    "title_en": "Rotate Array Left",
+    "title_en": "Rotate the Array Left",
     "topic": "Data Structures",
     "difficulty": "Easy",
     "statement_ar": "## المسألة\n\nعندك مصفوفة أعداد صحيحة وعدد k. المطلوب تدوير المصفوفة لليسار k خطوة، يعني كل عنصر بيتحرك k مواضع لليسار والعناصر اللي بتخرج من الأول بترجع تدخل من الآخر.\n\nلو k أكبر من طول المصفوفة خد باقي القسمة على الطول الأول، لأن اللفة الكاملة بترجع المصفوفة زي ما هي.\n\nمثال: [1, 2, 3, 4, 5] و k = 2 بتصبح [3, 4, 5, 1, 2].",
@@ -155,11 +179,15 @@
     "samples": [
       {
         "input": "5 2\n1 2 3 4 5\n",
-        "output": "3 4 5 1 2\n"
+        "output": "3 4 5 1 2\n",
+        "explanation_ar": "أول عنصرين اتنقلوا للآخر، فالمصفوفة بقت تبدأ من 3.",
+        "explanation_en": "The first two elements moved to the end, so the array now starts at 3."
       },
       {
         "input": "3 4\n7 8 9\n",
-        "output": "8 9 7\n"
+        "output": "8 9 7\n",
+        "explanation_ar": "k = 4 على طول 3 يعني خطوة واحدة بعد باقي القسمة، فـ 7 راح للآخر.",
+        "explanation_en": "k = 4 on an array of length 3 is one step after the remainder, so 7 moves to the end."
       }
     ],
     "tests": [
@@ -202,13 +230,22 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1], a=d.slice(2,2+n);\nconst s=k%n, out=[];\nfor(let i=0;i<n;i++) out.push(a[(i+s)%n]);\nconsole.log(out.join(' '));",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1];\nlet a=d.slice(2,2+n);\nfor(let step=0; step<k%n; step++){\n  const first=a.shift();\n  a.push(first);\n}\nconsole.log(a.join(' '));"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1];\nlet a=d.slice(2,2+n);\nfor(let step=0; step<k%n; step++){\n  const first=a.shift();\n  a.push(first);\n}\nconsole.log(a.join(' '));",
+    "statement_en": "## Problem\n\nYou are given an array of integers and a number k. Rotate the array left by k steps: every element moves k places to the left, and the elements that leave the front come back in at the end.\n\nIf k is larger than the length of the array, take the remainder modulo the length first, because a full turn leaves the array unchanged.\n\nFor example, [1, 2, 3, 4, 5] with k = 2 becomes [3, 4, 5, 1, 2].",
+    "input_format_en": "The first line contains n and k, and the second line contains n integers.",
+    "output_format_en": "Print the rotated elements separated by spaces.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "0 ≤ k ≤ 10^9",
+      "-10^9 ≤ ai ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "distinct-prime-factors",
     "code": "D",
     "title": "عدد العوامل الأولية المختلفة",
-    "title_en": "Distinct Prime Factors",
+    "title_en": "Number of Distinct Prime Factors",
     "topic": "Number Theory",
     "difficulty": "Medium",
     "statement_ar": "## المسألة\n\nعندك عدد صحيح n. المطلوب عدد العوامل الأولية المختلفة اللي بتقسم n، يعني الأعداد الأولية اللي n بيقبل القسمة عليها.\n\nكل عامل بيتحسب مرة واحدة بس مهما كان أسه ظهر في التحليل، فمثلًا 12 = 2 × 2 × 3 عوامله المختلفة 2 و 3 فالعدد 2.\n\nالعدد 1 مالوش أي عوامل أولية فجوابه صفر.",
@@ -222,11 +259,15 @@
     "samples": [
       {
         "input": "12\n",
-        "output": "2\n"
+        "output": "2\n",
+        "explanation_ar": "12 = 2 × 2 × 3، والعوامل المختلفة 2 و 3 بس.",
+        "explanation_en": "12 = 2 × 2 × 3, and the distinct factors are only 2 and 3."
       },
       {
         "input": "1\n",
-        "output": "0\n"
+        "output": "0\n",
+        "explanation_ar": "العدد 1 مالوش عوامل أولية خالص.",
+        "explanation_en": "The number 1 has no prime factors at all."
       }
     ],
     "tests": [
@@ -272,13 +313,20 @@
       }
     ],
     "solution": "const fs=require('fs');\nlet n=Number(fs.readFileSync(0,'utf8').trim());\nlet c=0;\nfor(let d=2; d*d<=n; d++){\n  if(n%d===0){ c++; while(n%d===0) n/=d; }\n}\nif(n>1) c++;\nconsole.log(c);",
-    "brute": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nconst spf=new Array(n+1).fill(0);\nfor(let i=2;i<=n;i++) if(spf[i]===0) for(let j=i;j<=n;j+=i) if(spf[j]===0) spf[j]=i;\nconst seen=new Set();\nlet x=n;\nwhile(x>1){ seen.add(spf[x]); x/=spf[x]; }\nconsole.log(seen.size);"
+    "brute": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nconst spf=new Array(n+1).fill(0);\nfor(let i=2;i<=n;i++) if(spf[i]===0) for(let j=i;j<=n;j+=i) if(spf[j]===0) spf[j]=i;\nconst seen=new Set();\nlet x=n;\nwhile(x>1){ seen.add(spf[x]); x/=spf[x]; }\nconsole.log(seen.size);",
+    "statement_en": "## Problem\n\nYou are given an integer n. Count the distinct prime factors of n, that is the primes that divide n.\n\nEach factor counts once however many times it appears in the factorisation, so 12 = 2 × 2 × 3 has the distinct factors 2 and 3, and the answer is 2.\n\nThe number 1 has no prime factors, so its answer is 0.",
+    "input_format_en": "One line with the integer n.",
+    "output_format_en": "Print the number of distinct prime factors.",
+    "constraints_en": [
+      "1 ≤ n ≤ 10^6",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "lcm-of-array",
     "code": "E",
     "title": "المضاعف المشترك الأصغر للمصفوفة",
-    "title_en": "LCM of Array",
+    "title_en": "Least Common Multiple of an Array",
     "topic": "Number Theory",
     "difficulty": "Medium",
     "statement_ar": "## المسألة\n\nعندك مصفوفة أعداد صحيحة موجبة. المطلوب المضاعف المشترك الأصغر لكل عناصرها، يعني أصغر عدد موجب يقبل القسمة على كل عناصر المصفوفة من غير باقي.\n\nالضمان في المسألة إن الجواب مش هيزيد عن 10^15.\n\nمثال: [2, 3, 4] المضاعف المشترك الأصغر ليهم 12، لأن 12 أصغر عدد يقبل القسمة على 2 و 3 و 4.",
@@ -294,11 +342,15 @@
     "samples": [
       {
         "input": "3\n2 3 4\n",
-        "output": "12\n"
+        "output": "12\n",
+        "explanation_ar": "12 بيقبل القسمة على 2 و 3 و 4، ومفيش عدد أصغر منه بيعمل كده.",
+        "explanation_en": "12 is divisible by 2, 3 and 4, and no smaller number is."
       },
       {
         "input": "2\n5 7\n",
-        "output": "35\n"
+        "output": "35\n",
+        "explanation_ar": "5 و 7 أوليين ومختلفين، فالمضاعف المشترك هو حاصل ضربهم.",
+        "explanation_en": "5 and 7 are distinct primes, so their least common multiple is their product."
       }
     ],
     "tests": [
@@ -344,13 +396,22 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nfunction gcd(x,y){ while(y){ const t=x%y; x=y; y=t; } return x; }\nlet l=1;\nfor(const x of a) l = l/gcd(l,x)*x;\nconsole.log(l);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nfunction factor(x){ const f=new Map(); let p=2; while(p*p<=x){ while(x%p===0){ f.set(p,(f.get(p)||0)+1); x/=p; } p++; } if(x>1) f.set(x,(f.get(x)||0)+1); return f; }\nconst best=new Map();\nfor(const x of a){\n  for(const [p,e] of factor(x)) best.set(p, Math.max(best.get(p)||0, e));\n}\nlet res=1;\nfor(const [p,e] of best) res*=Math.pow(p,e);\nconsole.log(res);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nfunction factor(x){ const f=new Map(); let p=2; while(p*p<=x){ while(x%p===0){ f.set(p,(f.get(p)||0)+1); x/=p; } p++; } if(x>1) f.set(x,(f.get(x)||0)+1); return f; }\nconst best=new Map();\nfor(const x of a){\n  for(const [p,e] of factor(x)) best.set(p, Math.max(best.get(p)||0, e));\n}\nlet res=1;\nfor(const [p,e] of best) res*=Math.pow(p,e);\nconsole.log(res);",
+    "statement_en": "## Problem\n\nYou are given an array of positive integers. Find the least common multiple of all of them, that is the smallest positive number that every element divides exactly.\n\nThe problem guarantees the answer does not exceed 10^15.\n\nFor example, the least common multiple of [2, 3, 4] is 12, because 12 is the smallest number divisible by 2, 3 and 4.",
+    "input_format_en": "The first line contains n, and the second line contains n positive integers.",
+    "output_format_en": "Print the least common multiple.",
+    "constraints_en": [
+      "1 ≤ n ≤ 20",
+      "1 ≤ ai ≤ 1000",
+      "The answer is at most 10^15",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "lcs-length",
     "code": "F",
     "title": "طول أطول تسلسل مشترك",
-    "title_en": "Longest Common Subsequence",
+    "title_en": "Longest Common Subsequence Length",
     "topic": "DP",
     "difficulty": "Hard",
     "statement_ar": "## المسألة\n\nالتسلسل الفرعي هو أي مجموعة من الحروف بتظهر بنفس ترتيبها في النص بس مش لازم تكون متجاورة. المطلوب أطول تسلسل فرعي مشترك بين نصين، يعني أطول سلسلة حروف تطلع من الاتنين بنفس الترتيب.\n\nالمطلوب طول التسلسل بس، مش التسلسل نفسه.\n\nمثال: \"abcde\" و \"ace\" أطول تسلسل مشترك بينهم \"ace\" وطوله 3.",
@@ -365,11 +426,15 @@
     "samples": [
       {
         "input": "abcde\nace\n",
-        "output": "3\n"
+        "output": "3\n",
+        "explanation_ar": "الحروف a و c و e بتظهر في النصين بنفس الترتيب، فطول التسلسل 3.",
+        "explanation_en": "The letters a, c and e appear in both strings in that order, so the length is 3."
       },
       {
         "input": "abc\nabc\n",
-        "output": "3\n"
+        "output": "3\n",
+        "explanation_ar": "النصين متطابقين، فالتسلسل المشترك هو النص نفسه.",
+        "explanation_en": "The two strings are identical, so the common subsequence is the string itself."
       }
     ],
     "tests": [
@@ -412,16 +477,24 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').replace(/\\n$/,'').split('\\n');\nconst s=lines[0], t=lines[1];\nconst n=s.length, m=t.length;\nlet prev=new Array(m+1).fill(0);\nfor(let i=1;i<=n;i++){\n  const cur=new Array(m+1).fill(0);\n  for(let j=1;j<=m;j++){\n    if(s[i-1]===t[j-1]) cur[j]=prev[j-1]+1;\n    else cur[j]=Math.max(prev[j], cur[j-1]);\n  }\n  prev=cur;\n}\nconsole.log(prev[m]);",
-    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').replace(/\\n$/,'').split('\\n');\nconst s=lines[0], t=lines[1];\nfunction go(i,j){\n  if(i===0||j===0) return 0;\n  if(s[i-1]===t[j-1]) return 1+go(i-1,j-1);\n  return Math.max(go(i-1,j), go(i,j-1));\n}\nconsole.log(go(s.length,t.length));"
+    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').replace(/\\n$/,'').split('\\n');\nconst s=lines[0], t=lines[1];\nfunction go(i,j){\n  if(i===0||j===0) return 0;\n  if(s[i-1]===t[j-1]) return 1+go(i-1,j-1);\n  return Math.max(go(i-1,j), go(i,j-1));\n}\nconsole.log(go(s.length,t.length));",
+    "statement_en": "## Problem\n\nA subsequence is any selection of characters that appear in the same order as in the string, not necessarily next to each other. Find the longest common subsequence of two strings, that is the longest sequence of characters that can be taken from both in the same order.\n\nOnly the length of the subsequence is needed, not the subsequence itself.\n\nFor example, the longest common subsequence of \"abcde\" and \"ace\" is \"ace\", with length 3.",
+    "input_format_en": "The first line contains the first string, and the second line contains the second string.",
+    "output_format_en": "Print the length of the longest common subsequence.",
+    "constraints_en": [
+      "1 ≤ length of each string ≤ 1000",
+      "The strings contain lowercase English letters only",
+      "Time limit: 2 seconds"
+    ]
   },
   {
     "slug": "coin-change-ways",
     "code": "G",
     "title": "عدد طرق تكوين المبلغ",
-    "title_en": "Coin Change Ways",
+    "title_en": "Number of Ways to Make an Amount",
     "topic": "DP",
     "difficulty": "Medium",
-    "statement_ar": "## المسألة\n\nعندك مجموعة من فئات العملات ومبلغ مطلوب. المطلوب عدد الطرق المختلفة لتكوين المبلغ بالظبط باستخدام أي عدد من العملات، والترتيب مش مهم يعني (1 ثم 2) زي (2 ثم 1).\n\nلو المبلغ صفر ففيه طريقة واحدة بس: إنك تاخد مفيش عملات.\n\nمثال: الفئات [1, 2, 5] والمبلغ 5، الطرق هي 5، و 2+2+1، و 2+1+1+1، و 1+1+1+1+1 فالمجموع 4 طرق.",
+    "statement_ar": "## المسألة\n\nعندك مجموعة من فئات العملات ومبلغ مطلوب. المطلوب عدد الطرق المختلفة لتكوين المبلغ بالظبط باستخدام أي عدد من العملات، والترتيب مش مهم يعني (1 ثم 2) زي (2 ثم 1). لو الفئة اتكررت في المدخل بتتحسب فئة واحدة، لأنها نفس العملة.\n\nلو المبلغ صفر ففيه طريقة واحدة بس: إنك تاخد مفيش عملات.\n\nمثال: الفئات [1, 2, 5] والمبلغ 5، الطرق هي 5، و 2+2+1، و 2+1+1+1، و 1+1+1+1+1 فالمجموع 4 طرق.",
     "input_format": "السطر الأول فيه n و amount، والسطر التاني فيه n فئة.",
     "output_format": "اطبع عدد الطرق.",
     "constraints": [
@@ -435,11 +508,15 @@
     "samples": [
       {
         "input": "3 5\n1 2 5\n",
-        "output": "4\n"
+        "output": "4\n",
+        "explanation_ar": "الطرق الأربعة هي 5، و 2+2+1، و 2+1+1+1، و 1+1+1+1+1.",
+        "explanation_en": "The four ways are 5, 2+2+1, 2+1+1+1 and 1+1+1+1+1."
       },
       {
         "input": "1 3\n2\n",
-        "output": "0\n"
+        "output": "0\n",
+        "explanation_ar": "الفئة الوحيدة زوجية والمبلغ فردي، فمفيش أي طريقة.",
+        "explanation_en": "The only coin is even and the amount is odd, so there is no way."
       }
     ],
     "tests": [
@@ -481,14 +558,24 @@
         "text": "dp[0] = 1، ولكل عملة امشي على المبالغ من قيمتها لحد amount و dp[x] += dp[x − coin]."
       }
     ],
-    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], amount=d[1], coins=d.slice(2,2+n);\nconst dp=new Array(amount+1).fill(0);\ndp[0]=1;\nfor(const c of coins){\n  for(let x=c;x<=amount;x++) dp[x]+=dp[x-c];\n}\nconsole.log(dp[amount]);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], amount=d[1], coins=d.slice(2,2+n);\nfunction go(i, rem){\n  if(rem===0) return 1;\n  if(i===n) return 0;\n  let total=0;\n  for(let k=0; k*coins[i]<=rem; k++) total+=go(i+1, rem-k*coins[i]);\n  return total;\n}\nconsole.log(go(0, amount));"
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], amount=d[1];\nconst coins=[...new Set(d.slice(2,2+n))];\nconst dp=new Array(amount+1).fill(0);\ndp[0]=1;\nfor(const c of coins){\n  for(let x=c;x<=amount;x++) dp[x]+=dp[x-c];\n}\nconsole.log(dp[amount]);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], amount=d[1];\nconst coins=[...new Set(d.slice(2,2+n))];\nconst realN=coins.length;\nfunction go(i, rem){\n  if(rem===0) return 1;\n  if(i===realN) return 0;\n  let total=0;\n  for(let k=0; k*coins[i]<=rem; k++) total+=go(i+1, rem-k*coins[i]);\n  return total;\n}\nconsole.log(go(0, amount));",
+    "statement_en": "## Problem\n\nYou are given a set of coin denominations and a target amount. Count the different ways to make exactly that amount using any number of coins, where the order does not matter: 1 then 2 is the same as 2 then 1. A denomination that appears more than once is still one coin type, because it is the same coin.\n\nFor amount zero there is exactly one way: take no coins.\n\nFor example, with the coins [1, 2, 5] and amount 5 the ways are 5, 2+2+1, 2+1+1+1 and 1+1+1+1+1, so there are 4.",
+    "input_format_en": "The first line contains n and amount, and the second line contains n denominations.",
+    "output_format_en": "Print the number of ways.",
+    "constraints_en": [
+      "1 ≤ n ≤ 50",
+      "0 ≤ amount ≤ 5000",
+      "1 ≤ coin ≤ 10000",
+      "The answer is smaller than 10^15",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "largest-region-size",
     "code": "H",
     "title": "أكبر منطقة متصلة",
-    "title_en": "Largest Region Size",
+    "title_en": "Largest Connected Region",
     "topic": "Graphs",
     "difficulty": "Medium",
     "statement_ar": "## المسألة\n\nعندك شبكة من الأصفار والواحدات. الخلية اللي قيمتها 1 بتعتبر متصلة بأي خلية 1 تانية جنبها فوق أو تحت أو يمين أو شمال (مش بالقطر).\n\nالمطلوب حجم أكبر منطقة متصلة من الواحدات، ولو الشبكة كلها أصفار اطبع 0.\n\nمثال: شبكة 3×4 فيها مربع 2×2 من الواحدات في الشمال وخليةين في اليمين، فالجواب 4.",
@@ -504,11 +591,15 @@
     "samples": [
       {
         "input": "3 4\n1100\n1100\n0011\n",
-        "output": "4\n"
+        "output": "4\n",
+        "explanation_ar": "المربع 2×2 على الشمال أكبر منطقة، والخليتين اللي على اليمين مش متصلين بيه.",
+        "explanation_en": "The 2×2 square on the left is the largest region; the two cells on the right are not connected to it."
       },
       {
         "input": "2 2\n00\n00\n",
-        "output": "0\n"
+        "output": "0\n",
+        "explanation_ar": "مفيش ولا خلية 1، فمفيش منطقة أصلاً.",
+        "explanation_en": "There is no 1 anywhere, so there is no region at all."
       }
     ],
     "tests": [
@@ -551,16 +642,25 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst rc=lines[0].trim().split(/\\s+/).map(Number);\nconst r=rc[0], c=rc[1];\nconst g=lines.slice(1,1+r).map(s=>s.trim());\nconst seen=Array.from({length:r},()=>new Array(c).fill(false));\nlet best=0;\nfor(let i=0;i<r;i++) for(let j=0;j<c;j++){\n  if(g[i][j]!=='1'||seen[i][j]) continue;\n  let size=0; const st=[[i,j]]; seen[i][j]=true;\n  while(st.length){\n    const [x,y]=st.pop(); size++;\n    for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){\n      const nx=x+dx, ny=y+dy;\n      if(nx>=0&&nx<r&&ny>=0&&ny<c&&!seen[nx][ny]&&g[nx][ny]==='1'){ seen[nx][ny]=true; st.push([nx,ny]); }\n    }\n  }\n  if(size>best) best=size;\n}\nconsole.log(best);",
-    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst rc=lines[0].trim().split(/\\s+/).map(Number);\nconst r=rc[0], c=rc[1];\nconst g=lines.slice(1,1+r).map(s=>s.trim());\nconst parent=[];\nfor(let i=0;i<r*c;i++) parent.push(i);\nfunction find(x){ while(parent[x]!==x){ parent[x]=parent[parent[x]]; x=parent[x]; } return x; }\nfunction uni(a,b){ const ra=find(a), rb=find(b); if(ra!==rb) parent[ra]=rb; }\nfor(let i=0;i<r;i++) for(let j=0;j<c;j++){\n  if(g[i][j]!=='1') continue;\n  if(i+1<r && g[i+1][j]==='1') uni(i*c+j, (i+1)*c+j);\n  if(j+1<c && g[i][j+1]==='1') uni(i*c+j, i*c+j+1);\n}\nconst cnt=new Map();\nfor(let i=0;i<r;i++) for(let j=0;j<c;j++){\n  if(g[i][j]!=='1') continue;\n  const root=find(i*c+j);\n  cnt.set(root,(cnt.get(root)||0)+1);\n}\nlet best=0;\nfor(const v of cnt.values()) if(v>best) best=v;\nconsole.log(best);"
+    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst rc=lines[0].trim().split(/\\s+/).map(Number);\nconst r=rc[0], c=rc[1];\nconst g=lines.slice(1,1+r).map(s=>s.trim());\nconst parent=[];\nfor(let i=0;i<r*c;i++) parent.push(i);\nfunction find(x){ while(parent[x]!==x){ parent[x]=parent[parent[x]]; x=parent[x]; } return x; }\nfunction uni(a,b){ const ra=find(a), rb=find(b); if(ra!==rb) parent[ra]=rb; }\nfor(let i=0;i<r;i++) for(let j=0;j<c;j++){\n  if(g[i][j]!=='1') continue;\n  if(i+1<r && g[i+1][j]==='1') uni(i*c+j, (i+1)*c+j);\n  if(j+1<c && g[i][j+1]==='1') uni(i*c+j, i*c+j+1);\n}\nconst cnt=new Map();\nfor(let i=0;i<r;i++) for(let j=0;j<c;j++){\n  if(g[i][j]!=='1') continue;\n  const root=find(i*c+j);\n  cnt.set(root,(cnt.get(root)||0)+1);\n}\nlet best=0;\nfor(const v of cnt.values()) if(v>best) best=v;\nconsole.log(best);",
+    "statement_en": "## Problem\n\nYou are given a grid of zeros and ones. A cell holding 1 is connected to any other 1 directly above, below, left or right of it, but not diagonally.\n\nFind the size of the largest connected region of ones. If the grid is all zeros, print 0.\n\nFor example, a 3×4 grid with a 2×2 square of ones on the left and two ones on the right has the answer 4.",
+    "input_format_en": "The first line contains the number of rows r and columns c, followed by r lines each with c characters, 0 or 1, with no spaces.",
+    "output_format_en": "Print the size of the largest region.",
+    "constraints_en": [
+      "1 ≤ r, c ≤ 1000",
+      "r × c ≤ 10^6",
+      "Cells are 0 or 1 only",
+      "Time limit: 2 seconds"
+    ]
   },
   {
     "slug": "anagram-groups-count",
     "code": "I",
     "title": "عدد مجموعات الجناس",
-    "title_en": "Count Anagram Groups",
+    "title_en": "Number of Anagram Groups",
     "topic": "Strings",
     "difficulty": "Medium",
-    "statement_ar": "## المسألة\n\nكلمتين بيبقوا جناس لو كل واحدة فيهم فيها نفس الحروف بنفس التكرار بس بترتيب مختلف، زي \"eat\" و \"tea\".\n\nعندك قائمة كلمات، والمطلوب عدد المجموعات المختلفة بحيث كل مجموعة فيها كلمات جناس لبعضها. الكلمة بتنتمي لمجموعة واحدة بس.\n\nمثال: \"eat tea tan ate nat\" بتدي مجموعتين: {eat, tea, ate} و {tan, nat}.",
+    "statement_ar": "## المسألة\n\nكلمتين بيبقوا جناس لو كل واحدة فيهم فيها نفس الحروف بنفس التكرار، وممكن يكونوا بترتيب مختلف زي \"eat\" و \"tea\"، أو حتى نفس الكلمة زي \"abc\" و \"abc\".\n\nعندك قائمة كلمات، والمطلوب عدد المجموعات المختلفة بحيث كل مجموعة فيها كلمات جناس لبعضها. الكلمة بتنتمي لمجموعة واحدة بس.\n\nمثال: \"eat tea tan ate nat\" بتدي مجموعتين: {eat, tea, ate} و {tan, nat}.",
     "input_format": "السطر الأول فيه n، والسطر التاني فيه n كلمة بينهم مسافة.",
     "output_format": "اطبع عدد المجموعات.",
     "constraints": [
@@ -573,11 +673,15 @@
     "samples": [
       {
         "input": "5\neat tea tan ate nat\n",
-        "output": "2\n"
+        "output": "2\n",
+        "explanation_ar": "eat و tea و ate نفس الحروف، و tan و nat نفس الحروف في مجموعة تانية.",
+        "explanation_en": "eat, tea and ate share the same letters, while tan and nat form a second group."
       },
       {
         "input": "3\nabc abc abc\n",
-        "output": "1\n"
+        "output": "1\n",
+        "explanation_ar": "التلات كلمات متطابقة، فكلهم في مجموعة واحدة.",
+        "explanation_en": "All three words are identical, so they form a single group."
       }
     ],
     "tests": [
@@ -620,7 +724,16 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/);\nconst n=Number(d[0]);\nconst words=d.slice(1,1+n);\nconst keys=new Set();\nfor(const w of words) keys.add(w.split('').sort().join(''));\nconsole.log(keys.size);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/);\nconst n=Number(d[0]);\nconst words=d.slice(1,1+n);\nfunction sig(w){ const c=new Array(26).fill(0); for(const ch of w) c[ch.charCodeAt(0)-97]++; return c.join(','); }\nconst groups=[];\nfor(const w of words){\n  const s=sig(w);\n  if(!groups.some(g=>g===s)) groups.push(s);\n}\nconsole.log(groups.length);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/);\nconst n=Number(d[0]);\nconst words=d.slice(1,1+n);\nfunction sig(w){ const c=new Array(26).fill(0); for(const ch of w) c[ch.charCodeAt(0)-97]++; return c.join(','); }\nconst groups=[];\nfor(const w of words){\n  const s=sig(w);\n  if(!groups.some(g=>g===s)) groups.push(s);\n}\nconsole.log(groups.length);",
+    "statement_en": "## Problem\n\nTwo words are anagrams when they contain the same letters with the same counts, possibly in a different order like \"eat\" and \"tea\", or even the same word like \"abc\" and \"abc\".\n\nYou are given a list of words. Count the distinct groups such that every word in a group is an anagram of the others. Each word belongs to exactly one group.\n\nFor example, \"eat tea tan ate nat\" gives two groups: {eat, tea, ate} and {tan, nat}.",
+    "input_format_en": "The first line contains n, and the second line contains n words separated by spaces.",
+    "output_format_en": "Print the number of groups.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "Every word contains lowercase English letters only",
+      "Every word is at most 100 characters long",
+      "Time limit: 2 seconds"
+    ]
   },
   {
     "slug": "caesar-cipher",
@@ -641,11 +754,15 @@
     "samples": [
       {
         "input": "abc\n2\n",
-        "output": "cde\n"
+        "output": "cde\n",
+        "explanation_ar": "كل حرف اتحرك خطوتين لقدام: a بقى c و b بقى d و c بقى e.",
+        "explanation_en": "Every letter moved two places forward: a became c, b became d and c became e."
       },
       {
         "input": "xyz\n3\n",
-        "output": "abc\n"
+        "output": "abc\n",
+        "explanation_ar": "الإزاحة 3 بترجع x و y و z لأول الأبجدية: a و b و c.",
+        "explanation_en": "A shift of 3 wraps x, y and z back to the start of the alphabet: a, b and c."
       }
     ],
     "tests": [
@@ -688,13 +805,21 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').replace(/\\n$/,'').split('\\n');\nconst s=lines[0];\nconst k=Number(lines[1].trim())%26;\nlet out='';\nfor(const ch of s){\n  if(ch===' '){ out+=' '; continue; }\n  const c=ch.charCodeAt(0)-97;\n  out+=String.fromCharCode(97+(c+k)%26);\n}\nconsole.log(out);",
-    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').replace(/\\n$/,'').split('\\n');\nconst s=lines[0];\nconst alpha='abcdefghijklmnopqrstuvwxyz';\nconst k=Number(lines[1].trim())%26;\nlet out='';\nfor(const ch of s){\n  const i=alpha.indexOf(ch);\n  out += (i===-1) ? ch : alpha[(i+k)%26];\n}\nconsole.log(out);"
+    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').replace(/\\n$/,'').split('\\n');\nconst s=lines[0];\nconst alpha='abcdefghijklmnopqrstuvwxyz';\nconst k=Number(lines[1].trim())%26;\nlet out='';\nfor(const ch of s){\n  const i=alpha.indexOf(ch);\n  out += (i===-1) ? ch : alpha[(i+k)%26];\n}\nconsole.log(out);",
+    "statement_en": "## Problem\n\nYou are given a string of lowercase English letters and spaces, and a shift k. Encrypt the string by moving every letter k places forward in the alphabet, wrapping around from z back to a.\n\nSpaces stay exactly as they are, and the shift wraps around the 26 letters.\n\nFor example, \"abc\" with shift 2 becomes \"cde\", and \"xyz\" with shift 3 becomes \"abc\".",
+    "input_format_en": "The first line contains the string, and the second line contains k.",
+    "output_format_en": "Print the encrypted string.",
+    "constraints_en": [
+      "1 ≤ length of the string ≤ 100000",
+      "0 ≤ k ≤ 10^9",
+      "The string contains lowercase English letters and spaces only"
+    ]
   },
   {
     "slug": "subset-xor-sum",
     "code": "K",
     "title": "مجموع XOR لكل المجموعات الجزئية",
-    "title_en": "Sum of Subset XORs",
+    "title_en": "Sum of XOR Over All Subsets",
     "topic": "Bitmask",
     "difficulty": "Medium",
     "statement_ar": "## المسألة\n\nعندك مصفوفة أعداد صحيحة غير سالبة. اعتبر كل المجموعات الجزئية الممكنة، بما فيها المجموعة الفاضية، واحسب لكل مجموعة الـ XOR بتاع عناصرها، وبعدها اجمع كل النواتج دي.\n\nالمجموعة الفاضية الـ XOR بتاعها صفر فمش بتأثر في المجموع.\n\nمثال: [1, 2] المجموعات هي {} و {1} و {2} و {1,2} والـ XOR بتاعهم 0 و 1 و 2 و 3 فالمجموع 6.",
@@ -709,11 +834,15 @@
     "samples": [
       {
         "input": "2\n1 2\n",
-        "output": "6\n"
+        "output": "6\n",
+        "explanation_ar": "المجموعات الأربعة الـ XOR بتاعهم 0 و 1 و 2 و 3، ومجموعهم 6.",
+        "explanation_en": "The four subsets have XOR values 0, 1, 2 and 3, and they add up to 6."
       },
       {
         "input": "1\n5\n",
-        "output": "5\n"
+        "output": "5\n",
+        "explanation_ar": "المجموعات هي {} و {5}، والـ XOR بتاعهم 0 و 5 فالمجموع 5.",
+        "explanation_en": "The subsets are {} and {5}, with XOR values 0 and 5, so the sum is 5."
       }
     ],
     "tests": [
@@ -756,13 +885,21 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nlet orAll=0;\nfor(const x of a) orAll|=x;\nconsole.log(Math.pow(2,n-1)*orAll);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nlet sum=0;\nfor(let mask=0; mask<(1<<n); mask++){\n  let x=0;\n  for(let i=0;i<n;i++) if(mask&(1<<i)) x^=a[i];\n  sum+=x;\n}\nconsole.log(sum);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nlet sum=0;\nfor(let mask=0; mask<(1<<n); mask++){\n  let x=0;\n  for(let i=0;i<n;i++) if(mask&(1<<i)) x^=a[i];\n  sum+=x;\n}\nconsole.log(sum);",
+    "statement_en": "## Problem\n\nYou are given an array of non-negative integers. Consider every possible subset, including the empty one, take the XOR of the elements of each subset, and add all those values together.\n\nThe empty subset has XOR zero, so it does not change the sum.\n\nFor example, for [1, 2] the subsets are {}, {1}, {2} and {1,2}, with XOR values 0, 1, 2 and 3, so the sum is 6.",
+    "input_format_en": "The first line contains n, and the second line contains n integers.",
+    "output_format_en": "Print the sum of all XOR values.",
+    "constraints_en": [
+      "1 ≤ n ≤ 20",
+      "0 ≤ ai ≤ 10^6",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "boats-to-save-people",
     "code": "L",
     "title": "أقل عدد قوارب",
-    "title_en": "Boats to Save People",
+    "title_en": "Fewest Boats",
     "topic": "Greedy",
     "difficulty": "Medium",
     "statement_ar": "## المسألة\n\nعندك مجموعة أشخاص لكل واحد وزن، وقارب كل قارب بيشيل شخصين على الأكثر بشرط إن مجموع وزنهم ما يزيدش عن الحد الأقصى للقارب.\n\nالمطلوب أقل عدد قوارب تنقل كل الناس، وكل شخص لازم يركب قارب.\n\nمثال: الأوزان [1, 2, 3, 4] والحد 5، نقدر نحط (1, 4) و (2, 3) فمحتاجين قاربين بس.",
@@ -777,11 +914,15 @@
     "samples": [
       {
         "input": "4 5\n1 2 3 4\n",
-        "output": "2\n"
+        "output": "2\n",
+        "explanation_ar": "التوزيع الأمثل (1,4) و (2,3)، فقاربين كفاية.",
+        "explanation_en": "The best split is (1,4) and (2,3), so two boats are enough."
       },
       {
         "input": "3 3\n1 2 3\n",
-        "output": "2\n"
+        "output": "2\n",
+        "explanation_ar": "3 لازم ياخد قارب لوحده لأن 1+3 و 2+3 بيعدّوا الحد 3، والباقي قارب تاني.",
+        "explanation_en": "3 needs its own boat because 1+3 and 2+3 exceed the limit of 3, and the other two share a second boat."
       }
     ],
     "tests": [
@@ -797,7 +938,7 @@
         "input": "1 5\n3\n"
       },
       {
-        "input": "2 3\n4 4\n"
+        "input": "2 5\n4 4\n"
       },
       {
         "input": "5 6\n1 1 1 1 1\n"
@@ -824,6 +965,14 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], limit=d[1], w=d.slice(2,2+n).sort((a,b)=>a-b);\nlet i=0, j=n-1, boats=0;\nwhile(i<=j){\n  if(w[i]+w[j]<=limit) i++;\n  j--; boats++;\n}\nconsole.log(boats);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], limit=d[1], w=d.slice(2,2+n);\nconst memo=new Map();\nfunction go(mask){\n  if(mask===0) return 0;\n  if(memo.has(mask)) return memo.get(mask);\n  let low=0; while(!(mask&(1<<low))) low++;\n  let best=Infinity;\n  best=Math.min(best, 1+go(mask&~(1<<low)));\n  for(let k=low+1;k<n;k++){\n    if((mask&(1<<k)) && w[low]+w[k]<=limit){\n      best=Math.min(best, 1+go(mask&~(1<<low)&~(1<<k)));\n    }\n  }\n  memo.set(mask,best);\n  return best;\n}\nconsole.log(go((1<<n)-1));"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], limit=d[1], w=d.slice(2,2+n);\nconst memo=new Map();\nfunction go(mask){\n  if(mask===0) return 0;\n  if(memo.has(mask)) return memo.get(mask);\n  let low=0; while(!(mask&(1<<low))) low++;\n  let best=Infinity;\n  best=Math.min(best, 1+go(mask&~(1<<low)));\n  for(let k=low+1;k<n;k++){\n    if((mask&(1<<k)) && w[low]+w[k]<=limit){\n      best=Math.min(best, 1+go(mask&~(1<<low)&~(1<<k)));\n    }\n  }\n  memo.set(mask,best);\n  return best;\n}\nconsole.log(go((1<<n)-1));",
+    "statement_en": "## Problem\n\nYou are given a group of people, each with a weight. Every boat carries at most two people, and only if their combined weight does not exceed the boat's limit.\n\nFind the smallest number of boats that carries everyone, with every person on a boat.\n\nFor example, with the weights [1, 2, 3, 4] and a limit of 5 we can pair (1, 4) and (2, 3), so two boats are enough.",
+    "input_format_en": "The first line contains n and the boat limit, and the second line contains n weights.",
+    "output_format_en": "Print the smallest number of boats.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "1 ≤ weight ≤ limit ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   }
 ]

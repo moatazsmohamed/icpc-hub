@@ -143,7 +143,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nlet idx=0;\nfor(let i=1;i<n;i++) if(a[i]>a[idx]) idx=i;\nconsole.log(idx);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nlet mx=-Infinity;\nfor(const x of a) if(x>mx) mx=x;\nconsole.log(a.indexOf(mx));"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nlet mx=-Infinity;\nfor(const x of a) if(x>mx) mx=x;\nconsole.log(a.indexOf(mx));",
+    "statement_en": "## Problem\n\nYou are given an array of integers. Find the position of its largest value, counting from zero.\n\nWhen the largest value appears more than once, print the first position where it appears.\n\nFor example, [1, 5, 3, 5, 2] has its largest value 5 first at position 1, so the answer is 1.",
+    "input_format_en": "The first line has n. The second line has n integers.",
+    "output_format_en": "Print the position of the largest value.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ ai ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "count-consonants",
@@ -210,7 +218,14 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nlet c=0;\nfor(const ch of s) if(ch!==' '&&!'aeiou'.includes(ch)) c++;\nconsole.log(c);",
-    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconst vowels=new Set(['a','e','i','o','u',' ']);\nlet c=0;\nfor(let i=0;i<s.length;i++) if(!vowels.has(s[i])) c++;\nconsole.log(c);"
+    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconst vowels=new Set(['a','e','i','o','u',' ']);\nlet c=0;\nfor(let i=0;i<s.length;i++) if(!vowels.has(s[i])) c++;\nconsole.log(c);",
+    "statement_en": "## Problem\n\nYou are given a string of lowercase English letters. The consonants are every letter except the vowels a, e, i, o and u.\n\nCount the consonants in the string. Spaces are not counted.\n\nFor example, \"hello\" holds h, l and l, so 3, while \"aeiou\" holds only vowels, so 0.",
+    "input_format_en": "A single line with the string.",
+    "output_format_en": "Print the number of consonants.",
+    "constraints_en": [
+      "1 ≤ length of the string ≤ 100000",
+      "The string holds only lowercase English letters and spaces"
+    ]
   },
   {
     "slug": "prefix-check",

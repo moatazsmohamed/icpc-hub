@@ -465,6 +465,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst n=d[p++];\nconst w=[];\nfor(let i=0;i<n;i++){ w.push(d.slice(p,p+n)); p+=n; }\nconst INF=Infinity;\nconst full=1<<n;\nconst dp=Array.from({length:full},()=>new Array(n).fill(INF));\ndp[1][0]=0;\nfor(let mask=1;mask<full;mask++){\n  for(let i=0;i<n;i++){\n    if(dp[mask][i]===INF) continue;\n    for(let j=0;j<n;j++){\n      if(mask&(1<<j)) continue;\n      const nm=mask|(1<<j);\n      const v=dp[mask][i]+w[i][j];\n      if(v<dp[nm][j]) dp[nm][j]=v;\n    }\n  }\n}\nlet best=INF;\nfor(let i=1;i<n;i++) if(dp[full-1][i]!==INF) best=Math.min(best, dp[full-1][i]+w[i][0]);\nconsole.log(best);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst n=d[p++];\nconst w=[];\nfor(let i=0;i<n;i++){ w.push(d.slice(p,p+n)); p+=n; }\nconst used=new Array(n).fill(false);\nused[0]=true;\nlet best=Infinity;\nconst go=(i,count,cost)=>{\n  if(count===n){ best=Math.min(best, cost+w[i][0]); return; }\n  for(let j=0;j<n;j++){\n    if(used[j]) continue;\n    used[j]=true;\n    go(j,count+1,cost+w[i][j]);\n    used[j]=false;\n  }\n};\ngo(0,1,0);\nconsole.log(best);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst n=d[p++];\nconst w=[];\nfor(let i=0;i<n;i++){ w.push(d.slice(p,p+n)); p+=n; }\nconst used=new Array(n).fill(false);\nused[0]=true;\nlet best=Infinity;\nconst go=(i,count,cost)=>{\n  if(count===n){ best=Math.min(best, cost+w[i][0]); return; }\n  for(let j=0;j<n;j++){\n    if(used[j]) continue;\n    used[j]=true;\n    go(j,count+1,cost+w[i][j]);\n    used[j]=false;\n  }\n};\ngo(0,1,0);\nconsole.log(best);",
+    "statement_en": "## Problem\n\nYou have n cities, and the distance between any two of them is known in an n×n array, with the distance from a city to itself being 0. Find the cheapest tour that starts at city 0, visits every city once and returns to city 0. Print the smallest total cost.\n\nFor example, the three-city array [[0,2,5],[2,0,3],[5,3,0]] gives 10 for either tour, so the answer is 10. And the four-city array [[0,1,9,1],[1,0,9,9],[9,9,0,1],[1,9,1,0]] gives 12 along the tour 0 → 3 → 2 → 1 → 0, which costs 1 + 1 + 9 + 1.",
+    "input_format_en": "The first line has n. Each of the next n lines has n numbers.",
+    "output_format_en": "Print the smallest tour cost.",
+    "constraints_en": [
+      "2 ≤ n ≤ 8",
+      "0 ≤ distance ≤ 1000",
+      "The distance from a city to itself is 0",
+      "Time limit: 1 second"
+    ]
   }
 ]

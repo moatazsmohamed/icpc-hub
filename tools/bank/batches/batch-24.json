@@ -388,7 +388,16 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').split('\\n');\nconst n=Number(lines[0].trim());\nconst stack=[]; const mins=[];\nconst out=[];\nfor(let i=1;i<=n;i++){\n  const line=(lines[i]??'').replace(/\\r$/,'').trim();\n  if(!line) continue;\n  if(line.startsWith('push')){\n    const x=Number(line.split(/\\s+/)[1]);\n    stack.push(x);\n    mins.push(mins.length ? Math.min(x, mins[mins.length-1]) : x);\n  } else if(line==='pop'){\n    stack.pop(); mins.pop();\n  } else if(line==='min'){\n    out.push(mins[mins.length-1]);\n  }\n}\nconsole.log(out.join('\\n'));",
-    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').split('\\n');\nconst n=Number(lines[0].trim());\nconst stack=[];\nconst out=[];\nfor(let i=1;i<=n;i++){\n  const line=(lines[i]??'').replace(/\\r$/,'').trim();\n  if(!line) continue;\n  if(line.startsWith('push')) stack.push(Number(line.split(/\\s+/)[1]));\n  else if(line==='pop') stack.pop();\n  else if(line==='min') out.push(Math.min(...stack));\n}\nconsole.log(out.join('\\n'));"
+    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').split('\\n');\nconst n=Number(lines[0].trim());\nconst stack=[];\nconst out=[];\nfor(let i=1;i<=n;i++){\n  const line=(lines[i]??'').replace(/\\r$/,'').trim();\n  if(!line) continue;\n  if(line.startsWith('push')) stack.push(Number(line.split(/\\s+/)[1]));\n  else if(line==='pop') stack.pop();\n  else if(line==='min') out.push(Math.min(...stack));\n}\nconsole.log(out.join('\\n'));",
+    "statement_en": "## Problem\n\nYou are given a series of operations on a stack, one per line:\n\n- push x: put x on top of the stack\n- pop: remove the top of the stack, which is guaranteed not to be empty\n- min: print the smallest value currently in the stack\n\nPrint a line for every min operation.\n\nFor example, push 5, push 2, min gives 2, then pop, min gives 5.\n\nThe min operation must be fast, not a walk over every element each time. Think about what extra information to store with each element as it goes in.",
+    "input_format_en": "The first line has the number of operations n. Each of the next n lines has one operation: push x, pop or min.",
+    "output_format_en": "Print a line for every min operation with the smallest value in the stack at that moment.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ x ≤ 10^9",
+      "pop never comes on an empty stack",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "fibonacci-modulo",

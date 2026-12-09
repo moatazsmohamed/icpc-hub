@@ -314,7 +314,16 @@
       }
     ],
     "solution": "const s = require('fs').readFileSync(0, 'utf8').trim();\nconst MOD1 = 1000000007, MOD2 = 1000000009, B = 131;\nconst n = s.length;\nconst pow1 = [1], pow2 = [1];\nfor (let i = 1; i <= n; i += 1) {\n  pow1.push((pow1[i - 1] * B) % MOD1);\n  pow2.push((pow2[i - 1] * B) % MOD2);\n}\nconst h1 = [0], h2 = [0];\nfor (let i = 0; i < n; i += 1) {\n  const c = s.charCodeAt(i) - 96;\n  h1.push((h1[i] * B + c) % MOD1);\n  h2.push((h2[i] * B + c) % MOD2);\n}\nconst seen = new Set();\nfor (let i = 0; i < n; i += 1) {\n  for (let j = i; j < n; j += 1) {\n    const len = j - i + 1;\n    const a = (h1[j + 1] - h1[i] * pow1[len] % MOD1 + MOD1) % MOD1;\n    const b = (h2[j + 1] - h2[i] * pow2[len] % MOD2 + MOD2) % MOD2;\n    seen.add(`${a}:${b}`);\n  }\n}\nconsole.log(seen.size);",
-    "brute": "const s = require('fs').readFileSync(0, 'utf8').trim();\nconst seen = new Set();\nfor (let i = 0; i < s.length; i += 1) for (let j = i + 1; j <= s.length; j += 1) seen.add(s.slice(i, j));\nconsole.log(seen.size);"
+    "brute": "const s = require('fs').readFileSync(0, 'utf8').trim();\nconst seen = new Set();\nfor (let i = 0; i < s.length; i += 1) for (let j = i + 1; j <= s.length; j += 1) seen.add(s.slice(i, j));\nconsole.log(seen.size);",
+    "statement_en": "## Problem\n\nYou are given a string of lowercase English letters. Count the distinct non-empty substrings it holds, where a substring is any contiguous part of the string.\n\nSubstrings of the same shape count once, even when they appear at different positions.\n\nFor example, \"ababa\" holds 9 distinct substrings: a, b, ab, ba, aba, bab, abab, baba and ababa. And \"aaaa\" holds only 4, since every substring is fixed by its length.",
+    "input_format_en": "A single line with the string s.",
+    "output_format_en": "Print a single integer: the number of distinct substrings.",
+    "constraints_en": [
+      "1 ≤ length of s ≤ 2000",
+      "Characters are a to z",
+      "Time limit: 2 seconds",
+      "Memory limit: 256 megabytes"
+    ]
   },
   {
     "slug": "count-subsets-with-xor",
@@ -718,6 +727,15 @@
       }
     ],
     "solution": "const s = require('fs').readFileSync(0, 'utf8').trim();\nconst n = s.length;\nconst exists = (len) => {\n  if (len === 0) return true;\n  const seen = new Set();\n  for (let i = 0; i + len <= n; i += 1) {\n    const piece = s.slice(i, i + len);\n    if (seen.has(piece)) return true;\n    seen.add(piece);\n  }\n  return false;\n};\nlet lo = 0, hi = n - 1;\nwhile (lo < hi) {\n  const mid = Math.floor((lo + hi + 1) / 2);\n  if (exists(mid)) lo = mid;\n  else hi = mid - 1;\n}\nconsole.log(lo);",
-    "brute": "const s = require('fs').readFileSync(0, 'utf8').trim();\nconst n = s.length;\nlet best = 0;\nfor (let i = 0; i < n; i += 1) {\n  for (let j = i + 1; j < n; j += 1) {\n    let len = 0;\n    while (j + len < n && s[i + len] === s[j + len]) len += 1;\n    if (len > best) best = len;\n  }\n}\nconsole.log(best);"
+    "brute": "const s = require('fs').readFileSync(0, 'utf8').trim();\nconst n = s.length;\nlet best = 0;\nfor (let i = 0; i < n; i += 1) {\n  for (let j = i + 1; j < n; j += 1) {\n    let len = 0;\n    while (j + len < n && s[i + len] === s[j + len]) len += 1;\n    if (len > best) best = len;\n  }\n}\nconsole.log(best);",
+    "statement_en": "## Problem\n\nYou are given a string of lowercase English letters. Find the length of the longest substring that appears at least twice in it.\n\nThe repeats may overlap, so in \"aaaa\" the substring aa appears more than once. When no substring repeats, print 0.\n\nFor example, \"banana\" holds ana twice, at positions 1 and 3, so 3, while \"abcd\" holds no repeat, so 0.",
+    "input_format_en": "A single line with the string s.",
+    "output_format_en": "Print a single integer: the length of the longest repeating substring, or 0.",
+    "constraints_en": [
+      "1 ≤ length of s ≤ 500",
+      "Characters are a to z",
+      "Time limit: 2 seconds",
+      "Memory limit: 256 megabytes"
+    ]
   }
 ]

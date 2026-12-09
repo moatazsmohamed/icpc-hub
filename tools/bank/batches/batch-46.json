@@ -64,7 +64,14 @@
       }
     ],
     "solution": "const fs=require('fs');\nlet n=Number(fs.readFileSync(0,'utf8').trim());\nconst seen=new Set();\nwhile(n!==1 && !seen.has(n)){\n  seen.add(n);\n  let s=0;\n  for(const ch of String(n)) s+=Number(ch)**2;\n  n=s;\n}\nconsole.log(n===1?'YES':'NO');",
-    "brute": "const fs=require('fs');\nlet n=Number(fs.readFileSync(0,'utf8').trim());\nconst seen=[];\nwhile(n!==1){\n  if(seen.indexOf(n)!==-1){ console.log('NO'); process.exit(0); }\n  seen.push(n);\n  const digits=String(n).split('').map(Number);\n  let s=0;\n  for(const d of digits) s+=d*d;\n  n=s;\n}\nconsole.log('YES');"
+    "brute": "const fs=require('fs');\nlet n=Number(fs.readFileSync(0,'utf8').trim());\nconst seen=[];\nwhile(n!==1){\n  if(seen.indexOf(n)!==-1){ console.log('NO'); process.exit(0); }\n  seen.push(n);\n  const digits=String(n).split('').map(Number);\n  let s=0;\n  for(const d of digits) s+=d*d;\n  n=s;\n}\nconsole.log('YES');",
+    "statement_en": "## Problem\n\nA happy number is one where adding the squares of its digits and repeating the process on the result eventually reaches 1. A number that falls into a cycle without reaching 1 is not happy.\n\nFor example, 19 → 1 + 81 = 82 → 68 → 100 → 1, so YES, while 2 → 4 → 16 → 37 → 58 → 89 → 145 → 42 → 20 → 4 falls into a cycle, so NO.\n\nRecord the numbers you have seen so you can tell when a cycle starts instead of looping forever.",
+    "input_format_en": "A single line with the number n.",
+    "output_format_en": "Print YES or NO.",
+    "constraints_en": [
+      "1 ≤ n ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "is-power-of-four",
@@ -131,7 +138,14 @@
       }
     ],
     "solution": "const fs=require('fs');\nlet n=BigInt(fs.readFileSync(0,'utf8').trim());\nwhile(n%4n===0n) n/=4n;\nconsole.log(n===1n?'YES':'NO');",
-    "brute": "const fs=require('fs');\nconst n=BigInt(fs.readFileSync(0,'utf8').trim());\nlet p=1n;\nwhile(p<n) p*=4n;\nconsole.log(p===n?'YES':'NO');"
+    "brute": "const fs=require('fs');\nconst n=BigInt(fs.readFileSync(0,'utf8').trim());\nlet p=1n;\nwhile(p<n) p*=4n;\nconsole.log(p===n?'YES':'NO');",
+    "statement_en": "## Problem\n\nYou are given an integer n. Decide whether it is a power of four, meaning n = 4^k for some integer k ≥ 0.\n\nFor example, 16 = 4² so YES, 1 = 4⁰ so YES, and 8 and 5 are NO.\n\nA power of four is also a power of two, and the single set bit of its binary form must sit at an even position, 0, 2, 4 and so on.",
+    "input_format_en": "A single line with the number n.",
+    "output_format_en": "Print YES or NO.",
+    "constraints_en": [
+      "1 ≤ n ≤ 10^18",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "min-difference-between-two-arrays",

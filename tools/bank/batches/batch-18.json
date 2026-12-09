@@ -216,7 +216,14 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nif(s.length<2){ console.log(s); process.exit(0); }\nconsole.log(s[s.length-1]+s.slice(1,-1)+s[0]);",
-    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconst arr=s.split('');\nconst t=arr[0]; arr[0]=arr[arr.length-1]; arr[arr.length-1]=t;\nconsole.log(arr.join(''));"
+    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconst arr=s.split('');\nconst t=arr[0]; arr[0]=arr[arr.length-1]; arr[arr.length-1]=t;\nconsole.log(arr.join(''));",
+    "statement_en": "## Problem\n\nYou are given a string. Swap its first character with its last and print the new string, leaving the other characters where they are.\n\nA string of a single character stays as it is, since there is nothing to swap.\n\nFor example, \"hello\" becomes \"oellh\", and \"ab\" becomes \"ba\".",
+    "input_format_en": "A single line with the string.",
+    "output_format_en": "Print the string after the swap.",
+    "constraints_en": [
+      "1 ≤ length of the string ≤ 100000",
+      "The string holds only lowercase English letters"
+    ]
   },
   {
     "slug": "is-all-digits",

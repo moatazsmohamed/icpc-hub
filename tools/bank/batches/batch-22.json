@@ -148,7 +148,14 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst n=BigInt(fs.readFileSync(0,'utf8').trim());\nlet count=0;\nfor(let d=1n; d*d<=n; d++){\n  if(n%d===0n){ count += (d*d===n) ? 1 : 2; }\n}\nconsole.log(count);",
-    "brute": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nlet count=0;\nfor(let d=1; d<=n; d++) if(n%d===0) count++;\nconsole.log(count);"
+    "brute": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nlet count=0;\nfor(let d=1; d<=n; d++) if(n%d===0) count++;\nconsole.log(count);",
+    "statement_en": "## Problem\n\nYou are given a positive integer n. Count its positive divisors: the positive integers that divide n with no remainder.\n\nFor example, the divisors of 12 are 1, 2, 3, 4, 6 and 12, so 6; the divisors of 7 are 1 and 7, so 2; and 1 has a single divisor.\n\nWalking every number from 1 to n works for small numbers, but n can be very large here. Note that divisors come in pairs: when d divides n so does n/d, and one of the pair is always at most the square root.",
+    "input_format_en": "A single line with the integer n.",
+    "output_format_en": "Print a single integer: the number of positive divisors of n.",
+    "constraints_en": [
+      "1 ≤ n ≤ 10^12",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "grid-min-path-sum",

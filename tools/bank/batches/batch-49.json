@@ -64,7 +64,14 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst [l,r]=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(BigInt);\nconsole.log(String(r/3n - (l-1n)/3n));",
-    "brute": "const fs=require('fs');\nconst [l,r]=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(BigInt);\nlet c=0n;\nfor(let x=l;x<=r;x++) if(x%3n===0n) c++;\nconsole.log(String(c));"
+    "brute": "const fs=require('fs');\nconst [l,r]=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(BigInt);\nlet c=0n;\nfor(let x=l;x<=r;x++) if(x%3n===0n) c++;\nconsole.log(String(c));",
+    "statement_en": "## Problem\n\nYou are given two numbers l and r. Count the integers in the range from l to r, endpoints included, that are divisible by 3.\n\nFor example, l = 1 and r = 10 gives 3, 6 and 9, so 3; l = 3 and r = 3 gives 1; and l = 4 and r = 5 gives 0.\n\nWalking every number can be slow when the range is huge, but you can count the multiples up to r and subtract those below l.",
+    "input_format_en": "A single line with l and r.",
+    "output_format_en": "Print the number of such integers.",
+    "constraints_en": [
+      "1 ≤ l ≤ r ≤ 10^18",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "min-moves-to-equal-array-elements",

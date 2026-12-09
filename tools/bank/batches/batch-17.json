@@ -369,7 +369,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst n=Number(lines[0].trim());\nconst tri=lines.slice(1,1+n).map(l=>l.trim().split(/\\s+/).map(Number));\nlet dp=tri[0].slice();\nfor(let i=1;i<n;i++){\n  const cur=[];\n  for(let j=0;j<=i;j++){\n    const left = j>0 ? dp[j-1] : Infinity;\n    const right = j<i ? dp[j] : Infinity;\n    cur.push(tri[i][j]+Math.min(left,right));\n  }\n  dp=cur;\n}\nconsole.log(Math.min(...dp));",
-    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst n=Number(lines[0].trim());\nconst tri=lines.slice(1,1+n).map(l=>l.trim().split(/\\s+/).map(Number));\nconst memo=new Map();\nfunction go(i,j){\n  if(i===n-1) return tri[i][j];\n  const key=i*n+j;\n  if(memo.has(key)) return memo.get(key);\n  const v=tri[i][j]+Math.min(go(i+1,j), go(i+1,j+1));\n  memo.set(key,v);\n  return v;\n}\nconsole.log(go(0,0));"
+    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst n=Number(lines[0].trim());\nconst tri=lines.slice(1,1+n).map(l=>l.trim().split(/\\s+/).map(Number));\nconst memo=new Map();\nfunction go(i,j){\n  if(i===n-1) return tri[i][j];\n  const key=i*n+j;\n  if(memo.has(key)) return memo.get(key);\n  const v=tri[i][j]+Math.min(go(i+1,j), go(i+1,j+1));\n  memo.set(key,v);\n  return v;\n}\nconsole.log(go(0,0));",
+    "statement_en": "## Problem\n\nYou are given a triangle of numbers, one number in the first row, two in the second, and so on. You start at the top of the triangle.\n\nFrom every number you may only step down to the number directly below it on the left or directly below it on the right. Find the smallest sum with which you can reach the bottom of the triangle.\n\nFor example, the triangle 2, then 3 and 4, then 6, 5 and 7, then 4, 1, 8 and 3 has the best path 2 + 3 + 5 + 1 = 11.",
+    "input_format_en": "The first line has the number of rows, followed by the rows of the triangle, each with its numbers separated by spaces.",
+    "output_format_en": "Print the smallest sum.",
+    "constraints_en": [
+      "1 ≤ number of rows ≤ 1000",
+      "0 ≤ value ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "longest-decreasing-subsequence",

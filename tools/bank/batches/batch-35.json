@@ -449,6 +449,14 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nlet count=0;\nfunction expand(l,r){\n  while(l>=0 && r<s.length && s[l]===s[r]){ count++; l--; r++; }\n}\nfor(let i=0;i<s.length;i++){ expand(i,i); expand(i,i+1); }\nconsole.log(count);",
-    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nlet count=0;\nfor(let i=0;i<s.length;i++){\n  for(let j=i;j<s.length;j++){\n    let ok=true;\n    for(let a=i,b=j;a<b;a++,b--) if(s[a]!==s[b]){ ok=false; break; }\n    if(ok) count++;\n  }\n}\nconsole.log(count);"
+    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nlet count=0;\nfor(let i=0;i<s.length;i++){\n  for(let j=i;j<s.length;j++){\n    let ok=true;\n    for(let a=i,b=j;a<b;a++,b--) if(s[a]!==s[b]){ ok=false; break; }\n    if(ok) count++;\n  }\n}\nconsole.log(count);",
+    "statement_en": "## Problem\n\nYou are given a string of lowercase English letters. Count the contiguous substrings that read the same in both directions, the palindromes. Substrings count by position, so the same text appearing twice counts twice.\n\nFor example, \"aaa\" has a, a, a, aa, aa and aaa, so 6, and \"abc\" gives 3, the single letters.\n\nEvery palindrome has a centre, either one character for an odd length or between two characters for an even length, so you can try each centre and expand.",
+    "input_format_en": "A single line with the string.",
+    "output_format_en": "Print the number of palindromic substrings.",
+    "constraints_en": [
+      "1 ≤ length of the string ≤ 5000",
+      "Lowercase English letters",
+      "Time limit: 1 second"
+    ]
   }
 ]

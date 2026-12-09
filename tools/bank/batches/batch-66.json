@@ -231,7 +231,16 @@
       }
     ],
     "solution": "const s = require('fs').readFileSync(0, 'utf8').trim();\nlet balance = 0, added = 0;\nfor (const ch of s) {\n  if (ch === '(') balance += 1;\n  else {\n    if (balance === 0) added += 1;\n    else balance -= 1;\n  }\n}\nconsole.log(added + balance);",
-    "brute": "const s = require('fs').readFileSync(0, 'utf8').trim();\nconst n = s.length;\nconst INF = Infinity;\nconst dp = Array.from({ length: n + 1 }, () => new Array(n + 2).fill(INF));\ndp[0][0] = 0;\nfor (let i = 0; i < n; i += 1) {\n  for (let depth = 0; depth <= n; depth += 1) {\n    if (dp[i][depth] === INF) continue;\n    if (s[i] === '(') {\n      dp[i + 1][depth + 1] = Math.min(dp[i + 1][depth + 1], dp[i][depth]);\n      if (depth > 0) dp[i + 1][depth - 1] = Math.min(dp[i + 1][depth - 1], dp[i][depth] + 1);\n    } else {\n      if (depth > 0) dp[i + 1][depth - 1] = Math.min(dp[i + 1][depth - 1], dp[i][depth]);\n      dp[i + 1][depth] = Math.min(dp[i + 1][depth], dp[i][depth] + 1);\n    }\n  }\n}\nlet best = INF;\nfor (let depth = 0; depth <= n; depth += 1) best = Math.min(best, dp[n][depth] + depth);\nconsole.log(best);"
+    "brute": "const s = require('fs').readFileSync(0, 'utf8').trim();\nconst n = s.length;\nconst INF = Infinity;\nconst dp = Array.from({ length: n + 1 }, () => new Array(n + 2).fill(INF));\ndp[0][0] = 0;\nfor (let i = 0; i < n; i += 1) {\n  for (let depth = 0; depth <= n; depth += 1) {\n    if (dp[i][depth] === INF) continue;\n    if (s[i] === '(') {\n      dp[i + 1][depth + 1] = Math.min(dp[i + 1][depth + 1], dp[i][depth]);\n      if (depth > 0) dp[i + 1][depth - 1] = Math.min(dp[i + 1][depth - 1], dp[i][depth] + 1);\n    } else {\n      if (depth > 0) dp[i + 1][depth - 1] = Math.min(dp[i + 1][depth - 1], dp[i][depth]);\n      dp[i + 1][depth] = Math.min(dp[i + 1][depth], dp[i][depth] + 1);\n    }\n  }\n}\nlet best = INF;\nfor (let depth = 0; depth <= n; depth += 1) best = Math.min(best, dp[n][depth] + depth);\nconsole.log(best);",
+    "statement_en": "## Problem\n\nYou are given a string holding only the brackets ( and ). Find the smallest number of brackets to insert anywhere so that the string becomes balanced.\n\nA balanced string is one where every opening bracket has a closing bracket after it, and no closing bracket comes without an opening one before it.\n\nFor example, ())( needs an opening bracket at the start and a closing one at the end, so 2, while (()) is already balanced, so 0.",
+    "input_format_en": "A single line with the string.",
+    "output_format_en": "Print a single integer: the smallest number of insertions.",
+    "constraints_en": [
+      "1 ≤ length of the string ≤ 2000",
+      "The string holds only ( and )",
+      "Time limit: 1 second",
+      "Memory limit: 256 megabytes"
+    ]
   },
   {
     "slug": "sort-by-frequency",

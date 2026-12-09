@@ -151,7 +151,17 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], m=d[1];\nconst par=new Int32Array(n+1);\nfor(let i=1;i<=n;i++) par[i]=i;\nconst find=(x)=>{ while(par[x]!==x){ par[x]=par[par[x]]; x=par[x]; } return x; };\nlet cycle=false;\nfor(let i=0;i<m;i++){\n  const a=find(d[2+2*i]), b=find(d[3+2*i]);\n  if(a===b){ cycle=true; break; }\n  par[a]=b;\n}\nconsole.log(cycle?'YES':'NO');",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], m=d[1];\nconst adj=Array.from({length:n+1},()=>[]);\nfor(let i=0;i<m;i++){ const a=d[2+2*i], b=d[3+2*i]; adj[a].push(b); adj[b].push(a); }\nconst seen=new Uint8Array(n+1);\nlet cycle=false;\nfor(let s=1;s<=n && !cycle;s++){\n  if(seen[s]) continue;\n  const stack=[[s,0]];\n  seen[s]=1;\n  while(stack.length && !cycle){\n    const [v,p]=stack.pop();\n    for(const w of adj[v]){\n      if(w===p) continue;\n      if(seen[w]){ cycle=true; break; }\n      seen[w]=1; stack.push([w,v]);\n    }\n  }\n}\nconsole.log(cycle?'YES':'NO');"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], m=d[1];\nconst adj=Array.from({length:n+1},()=>[]);\nfor(let i=0;i<m;i++){ const a=d[2+2*i], b=d[3+2*i]; adj[a].push(b); adj[b].push(a); }\nconst seen=new Uint8Array(n+1);\nlet cycle=false;\nfor(let s=1;s<=n && !cycle;s++){\n  if(seen[s]) continue;\n  const stack=[[s,0]];\n  seen[s]=1;\n  while(stack.length && !cycle){\n    const [v,p]=stack.pop();\n    for(const w of adj[v]){\n      if(w===p) continue;\n      if(seen[w]){ cycle=true; break; }\n      seen[w]=1; stack.push([w,v]);\n    }\n  }\n}\nconsole.log(cycle?'YES':'NO');",
+    "statement_en": "## Problem\n\nYou are given an undirected graph with n vertices numbered from 1 to n and m edges, with no edge joining a vertex to itself. Decide whether the graph holds a cycle.\n\nA cycle is a closed path that starts at a vertex and returns to it through at least one edge, using every edge in it once.\n\nFor example, 3 vertices with the edges (1-2) and (2-3) hold no cycle, so NO, while adding the edge (3-1) creates the cycle 1-2-3-1, so YES.",
+    "input_format_en": "The first line has n and m. Each of the next m lines has two vertices joined by an edge.",
+    "output_format_en": "Print YES when there is a cycle and NO when there is none.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "0 ≤ m ≤ 200000",
+      "No edge joins a vertex to itself",
+      "No edge is repeated",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "reverse-words-in-sentence",
@@ -220,7 +230,16 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst line=fs.readFileSync(0,'utf8').replace(/\\r/g,'').trim();\nconsole.log(line.split(' ').reverse().join(' '));",
-    "brute": "const fs=require('fs');\nconst line=fs.readFileSync(0,'utf8').replace(/\\r/g,'').trim();\nconst words=[];\nlet cur='';\nfor(const ch of line){\n  if(ch===' '){ if(cur){ words.push(cur); cur=''; } }\n  else cur+=ch;\n}\nif(cur) words.push(cur);\nconst out=[];\nfor(let i=words.length-1;i>=0;i--) out.push(words[i]);\nconsole.log(out.join(' '));"
+    "brute": "const fs=require('fs');\nconst line=fs.readFileSync(0,'utf8').replace(/\\r/g,'').trim();\nconst words=[];\nlet cur='';\nfor(const ch of line){\n  if(ch===' '){ if(cur){ words.push(cur); cur=''; } }\n  else cur+=ch;\n}\nif(cur) words.push(cur);\nconst out=[];\nfor(let i=words.length-1;i>=0;i--) out.push(words[i]);\nconsole.log(out.join(' '));",
+    "statement_en": "## Problem\n\nYou are given a sentence of lowercase English words with exactly one space between neighbouring words, and no spaces at either end. Print the same words in reverse order, again separated by single spaces.\n\nFor example, \"the sky is blue\" becomes \"blue is sky the\", and \"hello\" stays \"hello\", being a single word.\n\nThe letters inside a word are not reversed, only the order of the words.",
+    "input_format_en": "A single line with the sentence, between 1 and 100000 characters long.",
+    "output_format_en": "Print the sentence with its words in reverse order.",
+    "constraints_en": [
+      "1 ≤ length of the sentence ≤ 100000",
+      "Characters are a-z and spaces only",
+      "One space between neighbouring words",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "assign-cookies-count",
@@ -378,7 +397,14 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst n=BigInt(fs.readFileSync(0,'utf8').trim());\nconst r=n%4n;\nlet ans;\nif(r===0n) ans=n;\nelse if(r===1n) ans=1n;\nelse if(r===2n) ans=n+1n;\nelse ans=0n;\nconsole.log(String(ans));",
-    "brute": "const fs=require('fs');\nconst n=BigInt(fs.readFileSync(0,'utf8').trim());\nlet x=0n;\nfor(let i=1n;i<=n;i++) x^=i;\nconsole.log(String(x));"
+    "brute": "const fs=require('fs');\nconst n=BigInt(fs.readFileSync(0,'utf8').trim());\nlet x=0n;\nfor(let i=1n;i<=n;i++) x^=i;\nconsole.log(String(x));",
+    "statement_en": "## Problem\n\nYou are given a positive integer n. Find the XOR of every number from 1 to n.\n\nFor example, 1 XOR 2 XOR 3 = 0, since 1^2 = 3 and 3^3 = 0, and 1 XOR 2 XOR 3 XOR 4 = 4.\n\nA loop XORing every number works, but the result repeats in a pattern of four, so you can reach it in one step however large n is.",
+    "input_format_en": "A single line with the number n.",
+    "output_format_en": "Print the XOR of the numbers from 1 to n.",
+    "constraints_en": [
+      "1 ≤ n ≤ 10^18",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "is-power-of-two",

@@ -556,7 +556,17 @@
       }
     ],
     "solution": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0];\nconst pts = [];\nlet p = 1;\nfor (let i = 0; i < n; i += 1) { pts.push([src[p], src[p + 1]]); p += 2; }\nlet sum = 0;\nfor (let i = 0; i < n; i += 1) {\n  const [x1, y1] = pts[i];\n  const [x2, y2] = pts[(i + 1) % n];\n  sum += x1 * y2 - x2 * y1;\n}\nconsole.log(Math.abs(sum));",
-    "brute": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0];\nconst pts = [];\nlet p = 1;\nfor (let i = 0; i < n; i += 1) { pts.push([src[p], src[p + 1]]); p += 2; }\nlet total = 0;\nfor (let i = 1; i + 1 < n; i += 1) {\n  const [ax, ay] = pts[0], [bx, by] = pts[i], [cx, cy] = pts[i + 1];\n  total += Math.abs((bx - ax) * (cy - ay) - (cx - ax) * (by - ay));\n}\nconsole.log(total);"
+    "brute": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0];\nconst pts = [];\nlet p = 1;\nfor (let i = 0; i < n; i += 1) { pts.push([src[p], src[p + 1]]); p += 2; }\nlet total = 0;\nfor (let i = 1; i + 1 < n; i += 1) {\n  const [ax, ay] = pts[0], [bx, by] = pts[i], [cx, cy] = pts[i + 1];\n  total += Math.abs((bx - ax) * (cy - ay) - (cx - ax) * (by - ay));\n}\nconsole.log(total);",
+    "statement_en": "## Problem\n\nYou are given a convex polygon whose vertices are given in order, clockwise or the other way, each with integer coordinates.\n\nFind the area of the polygon multiplied by 2, so that the result is always an integer with no fractions.\n\nFor example, the square with vertices (0,0), (1,0), (1,1) and (0,1) has area 1, so the answer is 2, and the triangle (0,0), (4,0) and (0,3) has area 6, so 12.",
+    "input_format_en": "The first line has n. Each of the next n lines has the x and y of one vertex.",
+    "output_format_en": "Print a single integer: the area multiplied by 2.",
+    "constraints_en": [
+      "3 ≤ n ≤ 1000",
+      "−10^6 ≤ x, y ≤ 10^6",
+      "The vertices are in order and the polygon does not cross itself",
+      "Time limit: 1 second",
+      "Memory limit: 256 megabytes"
+    ]
   },
   {
     "slug": "lattice-points-on-segment",

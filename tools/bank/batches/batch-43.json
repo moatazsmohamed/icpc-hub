@@ -141,7 +141,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nlet even=1, odd=0, sum=0;\nfor(let i=0;i<n;i++){\n  sum+=d[1+i];\n  if(((sum%2)+2)%2===0) even++; else odd++;\n}\nconsole.log(even*(even-1)/2 + odd*(odd-1)/2);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nlet c=0;\nfor(let i=0;i<n;i++){ let s=0; for(let j=i;j<n;j++){ s+=a[j]; if(((s%2)+2)%2===0) c++; } }\nconsole.log(c);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nlet c=0;\nfor(let i=0;i<n;i++){ let s=0; for(let j=i;j<n;j++){ s+=a[j]; if(((s%2)+2)%2===0) c++; } }\nconsole.log(c);",
+    "statement_en": "## Problem\n\nYou are given an array of n integers. Count the contiguous subarrays whose sum is even.\n\nFor example, [1, 2, 3] has [1] odd, [2] even, [3] odd, [1,2] odd, [2,3] odd and [1,2,3] even, so 2, while [2, 4] gives 3, every subarray. \n\nA subarray sums to an even number exactly when its two ends have the same parity, so count the even and the odd prefixes.",
+    "input_format_en": "The first line has n. The second line has n integers.",
+    "output_format_en": "Print the number of subarrays.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ values ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "number-complement",

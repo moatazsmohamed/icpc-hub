@@ -461,6 +461,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst raw=fs.readFileSync(0,'utf8').split('\\n');\nconst s=(raw[0]??'').replace(/\\r/g,'').trim();\nconst t=(raw[1]??'').replace(/\\r/g,'').trim();\nconst need=new Map();\nfor(const ch of t) need.set(ch,(need.get(ch)??0)+1);\nconst have=new Map();\nlet formed=0, required=need.size, best=Infinity, l=0;\nfor(let r=0;r<s.length;r++){\n  const ch=s[r];\n  have.set(ch,(have.get(ch)??0)+1);\n  if(need.has(ch) && have.get(ch)===need.get(ch)) formed++;\n  while(formed===required){\n    if(r-l+1<best) best=r-l+1;\n    const lc=s[l];\n    have.set(lc,(have.get(lc)??0)-1);\n    if(need.has(lc) && have.get(lc)<need.get(lc)) formed--;\n    l++;\n  }\n}\nconsole.log(best===Infinity?-1:best);",
-    "brute": "const fs=require('fs');\nconst raw=fs.readFileSync(0,'utf8').split('\\n');\nconst s=(raw[0]??'').replace(/\\r/g,'').trim();\nconst t=(raw[1]??'').replace(/\\r/g,'').trim();\nconst need={};\nfor(const ch of t) need[ch]=(need[ch]??0)+1;\nconst ok=(sub)=>{ const c={}; for(const ch of sub) c[ch]=(c[ch]??0)+1; for(const k in need) if((c[k]??0)<need[k]) return false; return true; };\nlet best=Infinity;\nfor(let i=0;i<s.length;i++) for(let j=i;j<s.length;j++){\n  if(j-i+1<best && ok(s.slice(i,j+1))) best=j-i+1;\n}\nconsole.log(best===Infinity?-1:best);"
+    "brute": "const fs=require('fs');\nconst raw=fs.readFileSync(0,'utf8').split('\\n');\nconst s=(raw[0]??'').replace(/\\r/g,'').trim();\nconst t=(raw[1]??'').replace(/\\r/g,'').trim();\nconst need={};\nfor(const ch of t) need[ch]=(need[ch]??0)+1;\nconst ok=(sub)=>{ const c={}; for(const ch of sub) c[ch]=(c[ch]??0)+1; for(const k in need) if((c[k]??0)<need[k]) return false; return true; };\nlet best=Infinity;\nfor(let i=0;i<s.length;i++) for(let j=i;j<s.length;j++){\n  if(j-i+1<best && ok(s.slice(i,j+1))) best=j-i+1;\n}\nconsole.log(best===Infinity?-1:best);",
+    "statement_en": "## Problem\n\nYou are given two strings, s and t. Find the length of the smallest contiguous part of s that holds every character of t with the same number of repeats, so a character appearing twice in t must appear at least twice in the part.\n\nWhen no such part exists print -1.\n\nFor example, with s = \"ADOBECODEBANC\" and t = \"ABC\" the smallest part is \"BANC\", of length 4, while with s = \"a\" and t = \"aa\" there is none, so -1.\n\nThink of a window that grows while a character is missing and shrinks once every character is inside.",
+    "input_format_en": "The first line has the string s. The second line has the string t.",
+    "output_format_en": "Print the length of the smallest window, or -1 when there is none.",
+    "constraints_en": [
+      "1 ≤ length of s ≤ 100000",
+      "1 ≤ length of t ≤ 100000",
+      "Upper and lowercase English letters",
+      "Time limit: 1 second"
+    ]
   }
 ]

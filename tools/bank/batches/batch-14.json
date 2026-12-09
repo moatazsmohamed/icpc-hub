@@ -290,7 +290,14 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconst words=s.split(/\\s+/).filter(Boolean);\nconsole.log(words.map(w=>w.split('').reverse().join('')).join(' '));",
-    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconst words=s.split(/\\s+/).filter(Boolean);\nconst out=[];\nfor(const w of words){\n  let r='';\n  for(let i=w.length-1;i>=0;i--) r+=w[i];\n  out.push(r);\n}\nconsole.log(out.join(' '));"
+    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconst words=s.split(/\\s+/).filter(Boolean);\nconst out=[];\nfor(const w of words){\n  let r='';\n  for(let i=w.length-1;i>=0;i--) r+=w[i];\n  out.push(r);\n}\nconsole.log(out.join(' '));",
+    "statement_en": "## Problem\n\nYou are given a sentence of words separated by spaces. Reverse the letters of each word on its own, keeping the order of the words as it is.\n\nThe spaces between the words stay single spaces.\n\nFor example, \"hello world\" becomes \"olleh dlrow\", with the words in the same order.",
+    "input_format_en": "A single line with the sentence.",
+    "output_format_en": "Print the sentence after reversing each word.",
+    "constraints_en": [
+      "1 ≤ length of the sentence ≤ 100000",
+      "The sentence holds only lowercase English letters and spaces"
+    ]
   },
   {
     "slug": "min-cost-climbing-stairs",
@@ -358,7 +365,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], c=d.slice(1,1+n);\nlet a=c[0], b=c[1];\nfor(let i=2;i<n;i++){ const t=Math.min(a,b)+c[i]; a=b; b=t; }\nconsole.log(Math.min(a,b));",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], c=d.slice(1,1+n);\nconst memo=new Map();\nfunction go(i){\n  if(i>=n) return 0;\n  if(memo.has(i)) return memo.get(i);\n  const v=c[i]+Math.min(go(i+1), go(i+2));\n  memo.set(i,v);\n  return v;\n}\nconsole.log(Math.min(go(0), go(1)));"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], c=d.slice(1,1+n);\nconst memo=new Map();\nfunction go(i){\n  if(i>=n) return 0;\n  if(memo.has(i)) return memo.get(i);\n  const v=c[i]+Math.min(go(i+1), go(i+2));\n  memo.set(i,v);\n  return v;\n}\nconsole.log(Math.min(go(0), go(1)));",
+    "statement_en": "## Problem\n\nYou are given a staircase where every step has a cost, paid when you stand on it. You may start at the first or the second step, and every move takes you up one step or two.\n\nFind the smallest cost with which you can reach the top, meaning past the last step.\n\nFor example, the costs [10, 15, 20] give 15 by starting at 15 and climbing two steps to the top.",
+    "input_format_en": "The first line has n. The second line has n costs.",
+    "output_format_en": "Print the smallest cost.",
+    "constraints_en": [
+      "2 ≤ n ≤ 200000",
+      "0 ≤ cost ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "binary-strings-no-adjacent",
@@ -508,7 +523,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], m=d[1];\nconsole.log(n*(n-1)/2-m);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], m=d[1];\nlet total=0;\nfor(let i=1;i<=n;i++) for(let j=i+1;j<=n;j++) total++;\nconsole.log(total-m);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], m=d[1];\nlet total=0;\nfor(let i=1;i<=n;i++) for(let j=i+1;j<=n;j++) total++;\nconsole.log(total-m);",
+    "statement_en": "## Problem\n\nA complete graph holds an edge between every pair of nodes. You are given a graph with n nodes and m edges.\n\nFind how many edges are missing to complete the graph, that is how many pairs still have no edge.\n\nFor example, a graph with 4 nodes and 3 edges needs 6 edges to be complete, so 3 are missing.",
+    "input_format_en": "A single line with n and m.",
+    "output_format_en": "Print the number of missing edges.",
+    "constraints_en": [
+      "1 ≤ n ≤ 10^9",
+      "0 ≤ m ≤ n(n−1)/2",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "xor-of-array",
@@ -805,7 +828,14 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nif(n<2){ console.log('NO'); process.exit(0); }\nlet prime=true;\nfor(let d=2; d*d<=n; d++) if(n%d===0){ prime=false; break; }\nconsole.log(prime?'YES':'NO');",
-    "brute": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nlet c=0;\nfor(let d=1;d<=n;d++) if(n%d===0) c++;\nconsole.log(c===2?'YES':'NO');"
+    "brute": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nlet c=0;\nfor(let d=1;d<=n;d++) if(n%d===0) c++;\nconsole.log(c===2?'YES':'NO');",
+    "statement_en": "## Problem\n\nA prime number is an integer greater than one divisible only by itself and by 1.\n\nYou are given a positive integer n. Decide whether it is prime.\n\nFor example, 97 is prime, so YES; 1 is not prime, so NO; and 91 = 7 × 13 is not prime either.",
+    "input_format_en": "A single line with n.",
+    "output_format_en": "Print YES when it is prime and NO otherwise.",
+    "constraints_en": [
+      "1 ≤ n ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "frequency-queries",

@@ -290,7 +290,7 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet a=BigInt(d[0]), b=BigInt(d[1]);\nconst m=BigInt(d[2]);\nlet res=1n; a%=m;\nwhile(b>0n){\n  if(b&1n) res=(res*a)%m;\n  a=(a*a)%m; b>>=1n;\n}\nconsole.log(String(res%m));",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet res=1n;\nfor(let i=0;i<d[1];i++) res=(res*BigInt(d[0]))%BigInt(d[2]);\nconsole.log(String(res));"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst m=BigInt(d[2]);\nlet res=1n%m;\nfor(let i=0;i<d[1];i++) res=(res*BigInt(d[0]))%m;\nconsole.log(String(res));"
   },
   {
     "slug": "longest-increasing-subsequence-len",

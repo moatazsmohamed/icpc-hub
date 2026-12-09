@@ -200,7 +200,7 @@
         "text": "لكل نقطة: (x - x0)*(y1 - y0) == (y - y0)*(x1 - x0)؛ لو أي نقطة فشلت يبقى NO."
       }
     ],
-    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nif(n<=2){ console.log('YES'); process.exit(0); }\nconst x0=d[1], y0=d[2], x1=d[3], y1=d[4];\nconst dx=x1-x0, dy=y1-y0;\nlet ok=true;\nfor(let i=2;i<n;i++){\n  const x=d[1+2*i], y=d[2+2*i];\n  if(BigInt(x-x0)*BigInt(dy) !== BigInt(y-y0)*BigInt(dx)) ok=false;\n}\nconsole.log(ok?'YES':'NO');",
+    "solution": "const fs=require('fs');\nconst raw=fs.readFileSync(0,'utf8').trim().split(/\\s+/);\nconst n=Number(raw[0]);\nif(n<=2){ console.log('YES'); process.exit(0); }\nconst x0=BigInt(raw[1]), y0=BigInt(raw[2]), x1=BigInt(raw[3]), y1=BigInt(raw[4]);\nconst dx=x1-x0, dy=y1-y0;\nlet ok=true;\nfor(let i=2;i<n;i++){\n  const x=BigInt(raw[1+2*i]), y=BigInt(raw[2+2*i]);\n  if((x-x0)*dy !== (y-y0)*dx) ok=false;\n}\nconsole.log(ok?'YES':'NO');",
     "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nif(n<=2){ console.log('YES'); process.exit(0); }\nconst pts=[];\nfor(let i=0;i<n;i++) pts.push([d[1+2*i], d[2+2*i]]);\nconst [x0,y0]=pts[0], [x1,y1]=pts[1];\nlet ok=true;\nfor(let i=2;i<n;i++){\n  const [x,y]=pts[i];\n  const lhs=(x-x0)*(y1-y0), rhs=(y-y0)*(x1-x0);\n  if(lhs!==rhs) ok=false;\n}\nconsole.log(ok?'YES':'NO');"
   },
   {

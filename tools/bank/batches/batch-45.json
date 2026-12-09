@@ -202,7 +202,7 @@
         "text": "رتّب، وخلي pre مجموع البادئة: المساهمة = a[i]×i - pre، وبعدها pre += a[i]."
       }
     ],
-    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n).sort((x,y)=>x-y);\nlet pre=0n, res=0n;\nfor(let i=0;i<n;i++){\n  res += BigInt(a[i])*BigInt(i) - pre;\n  pre += BigInt(a[i]);\n}\nconsole.log(String(res));",
+    "solution": "const fs=require('fs');\nconst raw=fs.readFileSync(0,'utf8').trim().split(/\\s+/);\nconst n=Number(raw[0]);\nconst a=raw.slice(1,1+n).map(BigInt).sort((x,y)=>(x<y?-1:x>y?1:0));\nlet pre=0n, res=0n;\nfor(let i=0;i<n;i++){\n  res += a[i]*BigInt(i) - pre;\n  pre += a[i];\n}\nconsole.log(String(res));",
     "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nlet s=0n;\nfor(let i=0;i<n;i++) for(let j=i+1;j<n;j++) s+=BigInt(Math.abs(a[i]-a[j]));\nconsole.log(String(s));"
   },
   {

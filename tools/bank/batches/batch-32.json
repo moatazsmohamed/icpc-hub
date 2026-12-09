@@ -267,7 +267,7 @@
         "text": "prod = 1، ولكل عنصر prod = (prod × x) % MOD (استخدم BigInt)."
       }
     ],
-    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst MOD=1000000007n;\nlet prod=1n;\nfor(let i=0;i<n;i++) prod=(prod*BigInt(d[1+i]))%MOD;\nconsole.log(String(prod));",
+    "solution": "const fs=require('fs');\nconst raw=fs.readFileSync(0,'utf8').trim().split(/\\s+/);\nconst n=Number(raw[0]);\nconst MOD=1000000007n;\nlet prod=1n;\nfor(let i=0;i<n;i++) prod=(prod*(BigInt(raw[1+i])%MOD))%MOD;\nconsole.log(String(prod));",
     "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nlet prod=1n;\nfor(let i=0;i<n;i++) prod*=BigInt(d[1+i]);\nconsole.log(String(prod%1000000007n));"
   },
   {

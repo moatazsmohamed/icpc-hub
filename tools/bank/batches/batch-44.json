@@ -269,7 +269,7 @@
         "text": "الجواب = 2^n لو كلهم زوجي، وإلا 2^(n-1)، باقي 1e9+7 بقوة سريعة."
       }
     ],
-    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst MOD=1000000007n;\nlet hasOdd=false;\nfor(let i=0;i<n;i++) if(Math.abs(d[1+i])%2===1){ hasOdd=true; break; }\nfunction power(b,e){ let r=1n; b%=MOD; while(e>0n){ if(e&1n) r=(r*b)%MOD; b=(b*b)%MOD; e>>=1n; } return r; }\nconst exp=hasOdd?BigInt(n-1):BigInt(n);\nconsole.log(String(power(2n,exp)));",
+    "solution": "const fs=require('fs');\nconst raw=fs.readFileSync(0,'utf8').trim().split(/\\s+/);\nconst n=Number(raw[0]);\nconst MOD=1000000007n;\nlet hasOdd=false;\nfor(let i=0;i<n;i++) if(BigInt(raw[1+i])%2n!==0n){ hasOdd=true; break; }\nfunction power(b,e){ let r=1n; b%=MOD; while(e>0n){ if(e&1n) r=(r*b)%MOD; b=(b*b)%MOD; e>>=1n; } return r; }\nconst exp=hasOdd?BigInt(n-1):BigInt(n);\nconsole.log(String(power(2n,exp)));",
     "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nlet c=0;\nfor(let mask=0;mask<(1<<n);mask++){\n  let s=0;\n  for(let i=0;i<n;i++) if((mask>>i)&1) s+=a[i];\n  if(((s%2)+2)%2===0) c++;\n}\nconsole.log(c%1000000007);"
   },
   {

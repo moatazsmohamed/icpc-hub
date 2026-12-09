@@ -270,7 +270,7 @@
         "text": "اجمع a[i] × عدد الأجزاء لكل موضع، وخد الباقي على 1e9+7."
       }
     ],
-    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst MOD=1000000007n;\nlet total=0n;\nfor(let i=0;i<n;i++){\n  const cnt=Math.floor(((i+1)*(n-i)+1)/2);\n  total=(total+(BigInt(d[1+i])%MOD)*(BigInt(cnt)%MOD))%MOD;\n}\nconsole.log(String(total));",
+    "solution": "const fs=require('fs');\nconst raw=fs.readFileSync(0,'utf8').trim().split(/\\s+/);\nconst n=Number(raw[0]);\nconst MOD=1000000007n;\nlet total=0n;\nfor(let i=0;i<n;i++){\n  const cnt=Math.floor(((i+1)*(n-i)+1)/2);\n  total=(total+((BigInt(raw[1+i])%MOD)*(BigInt(cnt)%MOD)))%MOD;\n}\nconsole.log(String(total));",
     "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nlet total=0n;\nfor(let i=0;i<n;i++){\n  let s=0n;\n  for(let j=i;j<n;j++){\n    s+=BigInt(a[j]);\n    if((j-i)%2===0) total+=s;\n  }\n}\nconsole.log(String(total%1000000007n));"
   },
   {

@@ -1,0 +1,54 @@
+name: Node CI (reusable)
+
+# سير عمل مشترك: أي ريبو بيستدعيه بثلاث سطور بدل ما يكرر خطوات التركيب
+# والاختبارات والبناء. أي خطوة بتتخطى لو الـ package.json مفيهوش الـ script بتاعها.
+
+on:
+  workflow_call:
+    inputs:
+      node-version:
+        description: Node.js version
+        type: string
+        default: "22"
+      working-directory:
+        description: Folder that contains package.json
+        type: string
+        default: "."
+      run-test:
+        description: Run "npm test" when package.json has a test script
+        type: boolean
+        default: true
+      run-build:
+        description: Run "npm run build" when package.json has a build script
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  node:
+    name: Node ${{ inputs.node-version }} — tests + build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: ${{ inputs.working-directory }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ inputs.node-version }}
+      - name: Install dependencies
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci --no-audit --no-fund
+          else
+            npm install --no-audit --no-fund
+          fi
+      - name: Tests
+        if: ${{ inputs.run-test }}
+        run: npm run test --if-present
+      - name: Build
+        if: ${{ inputs.run-build }}
+        run: npm run build --if-present

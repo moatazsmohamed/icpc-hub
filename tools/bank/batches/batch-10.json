@@ -3,7 +3,7 @@
     "slug": "fibonacci-first-n",
     "code": "A",
     "title": "أول n حد في فيبوناتشي",
-    "title_en": "First N Fibonacci",
+    "title_en": "The First n Fibonacci Numbers",
     "topic": "Math",
     "difficulty": "Easy",
     "statement_ar": "## المسألة\n\nمتسلسلة فيبوناتشي بتبدأ بالحد صفر يساوي 0 والحد واحد يساوي 1، وكل حد بعدهم مجموع الحدين اللي قبله مباشرة.\n\nعندك عدد n، والمطلوب تطبع أول n حد من المتسلسلة بالترتيب بداية من الحد صفر، بينهم مسافة.\n\nمثال: n = 5 الناتج 0 و 1 و 1 و 2 و 3، لأن 0+1=1 و 1+1=2 و 1+2=3.",
@@ -17,11 +17,15 @@
     "samples": [
       {
         "input": "5\n",
-        "output": "0 1 1 2 3\n"
+        "output": "0 1 1 2 3\n",
+        "explanation_ar": "الحدود الخمسة هي 0 و 1 و 1 و 2 و 3 بالترتيب.",
+        "explanation_en": "The five terms are 0, 1, 1, 2, 3 in that order."
       },
       {
         "input": "1\n",
-        "output": "0\n"
+        "output": "0\n",
+        "explanation_ar": "مطلوب حد واحد بس، وهو الحد صفر.",
+        "explanation_en": "Only one term is needed, term zero."
       }
     ],
     "tests": [
@@ -64,13 +68,20 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nlet a=0, b=1;\nconst out=[];\nfor(let i=0;i<n;i++){ out.push(a); const t=a+b; a=b; b=t; }\nconsole.log(out.join(' '));",
-    "brute": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nconst f=[0,1];\nwhile(f.length<n) f.push(f[f.length-1]+f[f.length-2]);\nconsole.log(f.slice(0,n).join(' '));"
+    "brute": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nconst f=[0,1];\nwhile(f.length<n) f.push(f[f.length-1]+f[f.length-2]);\nconsole.log(f.slice(0,n).join(' '));",
+    "statement_en": "## Problem\n\nA Fibonacci sequence starts with term zero equal to 0 and term one equal to 1, and every term after them is the sum of the two terms right before it.\n\nYou are given a number n. Print the first n terms in order starting from term zero, separated by spaces.\n\nFor example, for n = 5 the output is 0, 1, 1, 2, 3, because 0+1=1, 1+1=2 and 1+2=3.",
+    "input_format_en": "One line with n.",
+    "output_format_en": "Print the first n terms separated by spaces.",
+    "constraints_en": [
+      "1 ≤ n ≤ 40",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "remove-duplicates-sorted",
     "code": "B",
     "title": "إزالة التكرار من مصفوفة مرتبة",
-    "title_en": "Remove Duplicates",
+    "title_en": "Remove Duplicates From a Sorted Array",
     "topic": "Data Structures",
     "difficulty": "Easy",
     "statement_ar": "## المسألة\n\nعندك مصفوفة مرتبة تصاعديًا، وفيها قيم مكررة. المطلوب تطبع القيم المختلفة بس، بنفس الترتيب التصاعدي، وكل قيمة مرة واحدة.\n\nالترتيب لازم يفضل تصاعدي زي الأصل.\n\nمثال: [1, 1, 2, 3, 3, 3] بعد إزالة التكرار بتبقى [1, 2, 3].",
@@ -86,11 +97,15 @@
     "samples": [
       {
         "input": "6\n1 1 2 3 3 3\n",
-        "output": "1 2 3\n"
+        "output": "1 2 3\n",
+        "explanation_ar": "القيم المختلفة هي 1 و 2 و 3، وكل واحدة طلعت مرة واحدة.",
+        "explanation_en": "The distinct values are 1, 2 and 3, each printed once."
       },
       {
         "input": "1\n5\n",
-        "output": "5\n"
+        "output": "5\n",
+        "explanation_ar": "قيمة واحدة بس في المصفوفة، فبتفضل زي ما هي.",
+        "explanation_en": "The array holds a single value, which stays as it is."
       }
     ],
     "tests": [
@@ -133,13 +148,22 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nconst out=[];\nfor(let i=0;i<n;i++) if(i===0||a[i]!==a[i-1]) out.push(a[i]);\nconsole.log(out.join(' '));",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nconst seen=new Set();\nconst out=[];\nfor(const x of a){ if(!seen.has(x)){ seen.add(x); out.push(x); } }\nconsole.log(out.join(' '));"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nconst seen=new Set();\nconst out=[];\nfor(const x of a){ if(!seen.has(x)){ seen.add(x); out.push(x); } }\nconsole.log(out.join(' '));",
+    "statement_en": "## Problem\n\nYou are given an array sorted in ascending order that holds repeated values. Print the distinct values only, in the same ascending order, each value once.\n\nThe order has to stay ascending as in the original.\n\nFor example, [1, 1, 2, 3, 3, 3] becomes [1, 2, 3].",
+    "input_format_en": "The first line contains n, and the second line contains n integers.",
+    "output_format_en": "Print the distinct values separated by spaces.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ ai ≤ 10^9",
+      "The array is sorted in ascending order",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "common-elements-count",
     "code": "C",
     "title": "عدد القيم المشتركة",
-    "title_en": "Count Common Values",
+    "title_en": "Count the Common Values",
     "topic": "Data Structures",
     "difficulty": "Easy",
     "statement_ar": "## المسألة\n\nعندك مصفوفتين أعداد صحيحة. المطلوب عدد القيم المختلفة اللي بتظهر في المصفوفتين مع بعض.\n\nالقيمة المشتركة بتتحسب مرة واحدة بس، حتى لو متكررة في أي مصفوفة منهم.\n\nمثال: [1, 2, 3] و [2, 3, 4, 5] القيم المشتركة هي 2 و 3 فالجواب 2.",
@@ -154,11 +178,15 @@
     "samples": [
       {
         "input": "3 4\n1 2 3\n2 3 4 5\n",
-        "output": "2\n"
+        "output": "2\n",
+        "explanation_ar": "القيمتين المشتركتين هما 2 و 3.",
+        "explanation_en": "The two shared values are 2 and 3."
       },
       {
         "input": "2 2\n1 2\n3 4\n",
-        "output": "0\n"
+        "output": "0\n",
+        "explanation_ar": "مفيش أي قيمة بتظهر في المصفوفتين.",
+        "explanation_en": "No value appears in both arrays."
       }
     ],
     "tests": [
@@ -201,13 +229,21 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], m=d[1];\nconst A=d.slice(2,2+n), B=d.slice(2+n,2+n+m);\nconst setA=new Set(A);\nlet c=0;\nfor(const x of B) if(setA.has(x)){ c++; setA.delete(x); }\nconsole.log(c);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], m=d[1];\nconst A=d.slice(2,2+n), B=d.slice(2+n,2+n+m);\nconst uniqA=[...new Set(A)], uniqB=[...new Set(B)];\nlet c=0;\nfor(const x of uniqA) for(const y of uniqB) if(x===y){ c++; break; }\nconsole.log(c);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], m=d[1];\nconst A=d.slice(2,2+n), B=d.slice(2+n,2+n+m);\nconst uniqA=[...new Set(A)], uniqB=[...new Set(B)];\nlet c=0;\nfor(const x of uniqA) for(const y of uniqB) if(x===y){ c++; break; }\nconsole.log(c);",
+    "statement_en": "## Problem\n\nYou are given two arrays of integers. Count the distinct values that appear in both arrays together.\n\nA common value counts once only, even if it repeats in either array.\n\nFor example, for [1, 2, 3] and [2, 3, 4, 5] the common values are 2 and 3, so the answer is 2.",
+    "input_format_en": "The first line contains n and m, the second line contains n integers, and the third line contains m integers.",
+    "output_format_en": "Print the number of common values.",
+    "constraints_en": [
+      "1 ≤ n, m ≤ 200000",
+      "-10^9 ≤ ai ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "range-min-queries",
     "code": "D",
     "title": "أصغر قيمة في نطاق",
-    "title_en": "Range Minimum Queries",
+    "title_en": "Smallest Value in a Range",
     "topic": "Data Structures",
     "difficulty": "Medium",
     "statement_ar": "## المسألة\n\nعندك مصفوفة أعداد صحيحة وعدد من الاستعلامات. كل استعلام بيحدد نطاق [l, r] والمواضع بالعد من 1.\n\nالمطلوب أصغر قيمة في النطاق من l لـ r شامل الطرفين.\n\nمثال: المصفوفة [3, 1, 4, 1, 5] والاستعلام (3, 5) أصغر قيمة فيه 1.",
@@ -223,11 +259,15 @@
     "samples": [
       {
         "input": "5 2\n3 1 4 1 5\n3 5\n1 1\n",
-        "output": "1\n3\n"
+        "output": "1\n3\n",
+        "explanation_ar": "النطاق من 3 لـ 5 فيه 4 و 1 و 5 وأصغرهم 1، والنطاق من 1 لـ 1 فيه القيمة 3 بس.",
+        "explanation_en": "The range 3 to 5 holds 4, 1 and 5 with 1 the smallest, and the range 1 to 1 holds only the value 3."
       },
       {
         "input": "3 1\n2 2 2\n1 3\n",
-        "output": "2\n"
+        "output": "2\n",
+        "explanation_ar": "كل القيم في النطاق 2، فأصغر قيمة 2.",
+        "explanation_en": "Every value in the range is 2, so the smallest is 2."
       }
     ],
     "tests": [
@@ -270,7 +310,16 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], q=d[1], a=d.slice(2,2+n);\nconst K=Math.floor(Math.log2(n))+1;\nconst sp=[a.slice()];\nfor(let k=1;k<K;k++){\n  const prev=sp[k-1];\n  const cur=new Array(n-(1<<k)+1);\n  for(let i=0;i<cur.length;i++) cur[i]=Math.min(prev[i], prev[i+(1<<(k-1))]);\n  sp.push(cur);\n}\nconst lg=new Array(n+1).fill(0);\nfor(let i=2;i<=n;i++) lg[i]=lg[Math.floor(i/2)]+1;\nlet idx=2+n; const out=[];\nfor(let t=0;t<q;t++){\n  const l=d[idx++]-1, r=d[idx++]-1;\n  const k=lg[r-l+1];\n  out.push(Math.min(sp[k][l], sp[k][r-(1<<k)+1]));\n}\nconsole.log(out.join('\\n'));",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], q=d[1], a=d.slice(2,2+n);\nlet idx=2+n; const out=[];\nfor(let t=0;t<q;t++){\n  const l=d[idx++]-1, r=d[idx++]-1;\n  let mn=Infinity;\n  for(let i=l;i<=r;i++) if(a[i]<mn) mn=a[i];\n  out.push(mn);\n}\nconsole.log(out.join('\\n'));"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], q=d[1], a=d.slice(2,2+n);\nlet idx=2+n; const out=[];\nfor(let t=0;t<q;t++){\n  const l=d[idx++]-1, r=d[idx++]-1;\n  let mn=Infinity;\n  for(let i=l;i<=r;i++) if(a[i]<mn) mn=a[i];\n  out.push(mn);\n}\nconsole.log(out.join('\\n'));",
+    "statement_en": "## Problem\n\nYou are given an array of integers and a number of queries. Each query names a range [l, r], with positions counted from 1.\n\nPrint the smallest value in the range from l to r, both ends included.\n\nFor example, for the array [3, 1, 4, 1, 5] and the query (3, 5) the smallest value in it is 1.",
+    "input_format_en": "The first line contains n and q, the second line contains n integers, and after that come q lines each with l and r.",
+    "output_format_en": "Print the smallest value of each query on its own line.",
+    "constraints_en": [
+      "1 ≤ n, q ≤ 200000",
+      "1 ≤ l ≤ r ≤ n",
+      "-10^9 ≤ ai ≤ 10^9",
+      "Time limit: 2 seconds"
+    ]
   },
   {
     "slug": "longest-common-prefix-array",
@@ -292,11 +341,15 @@
     "samples": [
       {
         "input": "3\nflower\nflow\nflight\n",
-        "output": "fl\n"
+        "output": "fl\n",
+        "explanation_ar": "التلات نصوص كلهم بيبدأوا بـ fl، وبعد كده كل واحد بيكمل بحرف مختلف.",
+        "explanation_en": "All three strings open with fl, and after that each one continues with a different letter."
       },
       {
         "input": "2\nabc\nabd\n",
-        "output": "ab\n"
+        "output": "ab\n",
+        "explanation_ar": "أول حرفين ab متطابقين، والحرف التالت مختلف.",
+        "explanation_en": "The first two letters, ab, match, and the third one differs."
       }
     ],
     "tests": [
@@ -339,13 +392,22 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst n=Number(lines[0].trim());\nconst words=lines.slice(1,1+n).map(w=>w.trim());\nlet pre=words[0];\nfor(let i=1;i<n;i++){\n  while(!words[i].startsWith(pre)) pre=pre.slice(0,-1);\n}\nconsole.log(pre);",
-    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst n=Number(lines[0].trim());\nconst words=lines.slice(1,1+n).map(w=>w.trim());\nlet len=0;\nwhile(true){\n  const ch=words[0][len];\n  if(ch===undefined) break;\n  let ok=true;\n  for(let i=1;i<n;i++) if(words[i][len]!==ch){ ok=false; break; }\n  if(!ok) break;\n  len++;\n}\nconsole.log(words[0].slice(0,len));"
+    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst n=Number(lines[0].trim());\nconst words=lines.slice(1,1+n).map(w=>w.trim());\nlet len=0;\nwhile(true){\n  const ch=words[0][len];\n  if(ch===undefined) break;\n  let ok=true;\n  for(let i=1;i<n;i++) if(words[i][len]!==ch){ ok=false; break; }\n  if(!ok) break;\n  len++;\n}\nconsole.log(words[0].slice(0,len));",
+    "statement_en": "## Problem\n\nYou are given a set of strings. Find the longest common prefix of all of them, that is the longest opening part that is the same in every string.\n\nIf the strings share no first character, print an empty line.\n\nFor example, the longest common prefix of \"flower\", \"flow\" and \"flight\" is \"fl\".",
+    "input_format_en": "The first line contains n, followed by n lines each holding one string.",
+    "output_format_en": "Print the longest common prefix.",
+    "constraints_en": [
+      "1 ≤ n ≤ 10000",
+      "1 ≤ length of each string ≤ 1000",
+      "The strings hold lowercase English letters only",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "single-number-two",
     "code": "F",
     "title": "العددان اللي بيظهروا مرة واحدة",
-    "title_en": "Two Single Numbers",
+    "title_en": "The Two Values That Appear Once",
     "topic": "Bitmask",
     "difficulty": "Hard",
     "statement_ar": "## المسألة\n\nعندك مصفوفة كل قيمة فيها بتظهر مرتين بالظبط، ما عدا قيمتين بيظهروا مرة واحدة بس.\n\nالمطلوب القيمتين دول، مطبوعين تصاعديًا وبينهم مسافة. المصفوفة مضمون إن فيها قيمتين بالظبط بيظهروا مرة واحدة.\n\nمثال: [1, 2, 1, 3, 2, 5] القيمتين هما 3 و 5.",
@@ -361,11 +423,15 @@
     "samples": [
       {
         "input": "6\n1 2 1 3 2 5\n",
-        "output": "3 5\n"
+        "output": "3 5\n",
+        "explanation_ar": "1 و 2 كل واحدة ظهرت مرتين، و 3 و 5 ظهروا مرة واحدة بس.",
+        "explanation_en": "1 and 2 each appear twice, while 3 and 5 appear only once."
       },
       {
         "input": "2\n7 9\n",
-        "output": "7 9\n"
+        "output": "7 9\n",
+        "explanation_ar": "قيمتين بس في المصفوفة، وكل واحدة ظهرت مرة واحدة.",
+        "explanation_en": "The array holds only two values, and each appears once."
       }
     ],
     "tests": [
@@ -408,13 +474,22 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nlet x=0;\nfor(const v of a) x^=v;\nlet bit=x & (-x);\nlet p=0, q=0;\nfor(const v of a){ if(v & bit) p^=v; else q^=v; }\nconsole.log(Math.min(p,q)+' '+Math.max(p,q));",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nconst m=new Map();\nfor(const v of a) m.set(v,(m.get(v)||0)+1);\nconst single=[];\nfor(const [k,c] of m) if(c===1) single.push(k);\nsingle.sort((x,y)=>x-y);\nconsole.log(single.join(' '));"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nconst m=new Map();\nfor(const v of a) m.set(v,(m.get(v)||0)+1);\nconst single=[];\nfor(const [k,c] of m) if(c===1) single.push(k);\nsingle.sort((x,y)=>x-y);\nconsole.log(single.join(' '));",
+    "statement_en": "## Problem\n\nYou are given an array where every value appears exactly twice, except two values that appear only once.\n\nPrint those two values in ascending order, separated by a space. The array is guaranteed to hold exactly two values that appear once.\n\nFor example, in [1, 2, 1, 3, 2, 5] the two values are 3 and 5.",
+    "input_format_en": "The first line contains n, and the second line contains n integers.",
+    "output_format_en": "Print the two values in ascending order separated by a space.",
+    "constraints_en": [
+      "2 ≤ n ≤ 200000",
+      "n is even",
+      "-10^9 ≤ ai ≤ 10^9",
+      "Time limit: 2 seconds"
+    ]
   },
   {
     "slug": "mst-total-weight",
     "code": "G",
     "title": "وزن أقل شجرة ممتدة",
-    "title_en": "MST Total Weight",
+    "title_en": "Weight of the Minimum Spanning Tree",
     "topic": "Graphs",
     "difficulty": "Hard",
     "statement_ar": "## المسألة\n\nعندك رسم غير موجه متصل أو ممكن يكون مش متصل، وأضلاعه ليها أوزان موجبة. الشجرة الممتدة هي مجموعة أضلاع بتربط كل الرءوس من غير دورات.\n\nالمطلوب مجموع أوزان أقل شجرة ممتدة، ولو الرسم مش متصل اطبع -1.\n\nمثال: رسم فيه 4 رءوس وأضلاع بأوزان 1 و 2 و 3 و 4 و 5، أقل شجرة ممتدة بتاخد 1 و 2 و 3 فالمجموع 6.",
@@ -431,11 +506,15 @@
     "samples": [
       {
         "input": "4 5\n1 2 1\n2 3 2\n3 4 3\n4 1 4\n1 3 5\n",
-        "output": "6\n"
+        "output": "6\n",
+        "explanation_ar": "الأضلاع اللي وزنها 1 و 2 و 3 بتربط الأربع رءوس من غير أي دورة، ومجموع أوزانهم 6.",
+        "explanation_en": "The edges of weight 1, 2 and 3 connect all four vertices with no cycle, and their weights total 6."
       },
       {
         "input": "3 1\n1 2 5\n",
-        "output": "-1\n"
+        "output": "-1\n",
+        "explanation_ar": "الرأس 3 لوحده مش موصول بأي رأس تاني، فالرسم مش متصل.",
+        "explanation_en": "Vertex 3 stands alone, connected to no other vertex, so the graph is not connected."
       }
     ],
     "tests": [
@@ -478,7 +557,17 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], m=d[1];\nconst edges=[];\nlet p=2;\nfor(let i=0;i<m;i++){ const u=d[p++], v=d[p++], w=d[p++]; edges.push([w,u,v]); }\nedges.sort((x,y)=>x[0]-y[0]);\nconst parent=new Array(n+1).fill(0).map((_,i)=>i);\nfunction find(x){ while(parent[x]!==x){ parent[x]=parent[parent[x]]; x=parent[x]; } return x; }\nlet total=0, used=0;\nfor(const [w,u,v] of edges){\n  const a=find(u), b=find(v);\n  if(a===b) continue;\n  parent[a]=b; total+=w; used++;\n  if(used===n-1) break;\n}\nconsole.log(used===n-1?total:-1);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], m=d[1];\nconst INF=Infinity;\nconst w=Array.from({length:n+1},()=>new Array(n+1).fill(INF));\nlet p=2;\nfor(let i=0;i<m;i++){ const u=d[p++], v=d[p++], c=d[p++]; if(c<w[u][v]){ w[u][v]=c; w[v][u]=c; } }\nconst inTree=new Array(n+1).fill(false);\nconst best=new Array(n+1).fill(INF);\nbest[1]=0;\nlet total=0;\nfor(let step=0; step<n; step++){\n  let u=-1;\n  for(let i=1;i<=n;i++) if(!inTree[i] && (u===-1 || best[i]<best[u])) u=i;\n  if(u===-1 || best[u]===INF){ console.log(-1); process.exit(0); }\n  inTree[u]=true; total+=best[u];\n  for(let v=1;v<=n;v++) if(!inTree[v] && w[u][v]<best[v]) best[v]=w[u][v];\n}\nconsole.log(total);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], m=d[1];\nconst INF=Infinity;\nconst w=Array.from({length:n+1},()=>new Array(n+1).fill(INF));\nlet p=2;\nfor(let i=0;i<m;i++){ const u=d[p++], v=d[p++], c=d[p++]; if(c<w[u][v]){ w[u][v]=c; w[v][u]=c; } }\nconst inTree=new Array(n+1).fill(false);\nconst best=new Array(n+1).fill(INF);\nbest[1]=0;\nlet total=0;\nfor(let step=0; step<n; step++){\n  let u=-1;\n  for(let i=1;i<=n;i++) if(!inTree[i] && (u===-1 || best[i]<best[u])) u=i;\n  if(u===-1 || best[u]===INF){ console.log(-1); process.exit(0); }\n  inTree[u]=true; total+=best[u];\n  for(let v=1;v<=n;v++) if(!inTree[v] && w[u][v]<best[v]) best[v]=w[u][v];\n}\nconsole.log(total);",
+    "statement_en": "## Problem\n\nYou are given an undirected graph that may be connected or not, with positive edge weights. A spanning tree is a set of edges that connects every vertex with no cycles.\n\nPrint the total weight of a minimum spanning tree, or -1 if the graph is not connected.\n\nFor example, a graph with 4 vertices and edges of weight 1, 2, 3, 4 and 5 has a minimum spanning tree taking the edges of weight 1, 2 and 3, for a total of 6.",
+    "input_format_en": "The first line contains n and m, followed by m lines each with u, v and w.",
+    "output_format_en": "Print the total weight of the minimum spanning tree, or -1 if the graph is not connected.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "0 ≤ m ≤ 200000",
+      "1 ≤ u, v ≤ n",
+      "1 ≤ w ≤ 10^9",
+      "Time limit: 2 seconds"
+    ]
   },
   {
     "slug": "longest-palindromic-subsequence",
@@ -499,11 +588,15 @@
     "samples": [
       {
         "input": "bbbab\n",
-        "output": "4\n"
+        "output": "4\n",
+        "explanation_ar": "\"bbbb\" أطول تسلسل فرعي متناظر في النص، وطوله 4.",
+        "explanation_en": "\"bbbb\" is the longest palindromic subsequence in the string, and its length is 4."
       },
       {
         "input": "cbbd\n",
-        "output": "2\n"
+        "output": "2\n",
+        "explanation_ar": "حرفي b اللي في النص بيعملوا \"bb\" وطوله 2، ومفيش تسلسل أطول من كده.",
+        "explanation_en": "The two b characters give \"bb\" of length 2, and no longer palindromic subsequence exists."
       }
     ],
     "tests": [
@@ -546,13 +639,21 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconst n=s.length;\nlet dp=Array.from({length:n},()=>new Array(n).fill(0));\nfor(let i=0;i<n;i++) dp[i][i]=1;\nfor(let len=2;len<=n;len++){\n  for(let i=0;i+len-1<n;i++){\n    const j=i+len-1;\n    if(s[i]===s[j]) dp[i][j]=(len===2?0:dp[i+1][j-1])+2;\n    else dp[i][j]=Math.max(dp[i+1][j], dp[i][j-1]);\n  }\n}\nconsole.log(n?dp[0][n-1]:0);",
-    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconst n=s.length;\nfunction go(i,j){\n  if(i>j) return 0;\n  if(i===j) return 1;\n  if(s[i]===s[j]) return 2+go(i+1,j-1);\n  return Math.max(go(i+1,j), go(i,j-1));\n}\nconsole.log(go(0,n-1));"
+    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconst n=s.length;\nfunction go(i,j){\n  if(i>j) return 0;\n  if(i===j) return 1;\n  if(s[i]===s[j]) return 2+go(i+1,j-1);\n  return Math.max(go(i+1,j), go(i,j-1));\n}\nconsole.log(go(0,n-1));",
+    "statement_en": "## Problem\n\nA subsequence is any selection of characters kept in their original order, and they do not have to sit next to each other. Find the longest palindromic subsequence of the string, that is one that reads the same from both directions.\n\nPrint its length only, not the subsequence itself.\n\nFor example, the longest palindromic subsequence of \"bbbab\" is \"bbbb\", of length 4.",
+    "input_format_en": "One line with the string.",
+    "output_format_en": "Print the length of the longest palindromic subsequence.",
+    "constraints_en": [
+      "1 ≤ length of the string ≤ 1000",
+      "The string holds lowercase English letters only",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "task-deadline-profit",
     "code": "I",
     "title": "أكبر ربح من المهام",
-    "title_en": "Job Sequencing Profit",
+    "title_en": "Largest Profit From Tasks",
     "topic": "Greedy",
     "difficulty": "Medium",
     "statement_ar": "## المسألة\n\nعندك مجموعة مهام، كل مهمة ليها ربح وموعد نهائي بالأيام. كل مهمة بتاخد يوم واحد بس، ومش مسموح تخلص أكتر من مهمة في نفس اليوم.\n\nالمطلوب أكبر ربح ممكن باختيار مهام تخلصها قبل مواعيدها النهائية. اليوم الأول هو يوم 1.\n\nمثال: مهمة ربحها 100 وموعدها يوم 2، ومهمة ربحها 19 وموعدها يوم 1، ومهمة ربحها 27 وموعدها يوم 2. ناخد 27 يوم 1 و 100 يوم 2 فالمجموع 127، وده أكتر من إننا ناخد 19 و 100.",
@@ -568,11 +669,15 @@
     "samples": [
       {
         "input": "3\n100 2\n19 1\n27 2\n",
-        "output": "127\n"
+        "output": "127\n",
+        "explanation_ar": "بناخد مهمة 27 يوم 1 ومهمة 100 يوم 2 فالمجموع 127، وده أكتر من 19 + 100 = 119.",
+        "explanation_en": "Taking the task worth 27 on day 1 and the task worth 100 on day 2 totals 127, which beats 19 + 100 = 119."
       },
       {
         "input": "1\n50 1\n",
-        "output": "50\n"
+        "output": "50\n",
+        "explanation_ar": "مهمة واحدة بس، وموعدها النهائي يوم 1، فبناخدها.",
+        "explanation_en": "There is a single task, due on day 1, so we take it."
       }
     ],
     "tests": [
@@ -615,13 +720,22 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst jobs=[];\nlet p=1;\nfor(let i=0;i<n;i++){ const pr=d[p++], dl=d[p++]; jobs.push([pr,dl]); }\njobs.sort((a,b)=>b[0]-a[0]);\nconst parent=new Array(n+2).fill(0).map((_,i)=>i);\nfunction find(x){ while(parent[x]!==x){ parent[x]=parent[parent[x]]; x=parent[x]; } return x; }\nlet total=0;\nfor(const [pr,dl] of jobs){\n  const slot=find(Math.min(dl,n));\n  if(slot>0){ total+=pr; parent[slot]=find(slot-1); }\n}\nconsole.log(total);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst jobs=[];\nlet p=1;\nfor(let i=0;i<n;i++){ const pr=d[p++], dl=d[p++]; jobs.push([pr,dl]); }\nlet best=0;\nfor(let mask=0; mask<(1<<n); mask++){\n  const days=[];\n  let sum=0, ok=true;\n  for(let i=0;i<n;i++) if(mask&(1<<i)){ days.push(jobs[i][1]); sum+=jobs[i][0]; }\n  days.sort((a,b)=>a-b);\n  for(let i=0;i<days.length;i++) if(days[i]<i+1) ok=false;\n  if(ok && sum>best) best=sum;\n}\nconsole.log(best);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst jobs=[];\nlet p=1;\nfor(let i=0;i<n;i++){ const pr=d[p++], dl=d[p++]; jobs.push([pr,dl]); }\nlet best=0;\nfor(let mask=0; mask<(1<<n); mask++){\n  const days=[];\n  let sum=0, ok=true;\n  for(let i=0;i<n;i++) if(mask&(1<<i)){ days.push(jobs[i][1]); sum+=jobs[i][0]; }\n  days.sort((a,b)=>a-b);\n  for(let i=0;i<days.length;i++) if(days[i]<i+1) ok=false;\n  if(ok && sum>best) best=sum;\n}\nconsole.log(best);",
+    "statement_en": "## Problem\n\nYou are given a set of tasks, each with a profit and a deadline in days. Every task takes one day only, and you may not finish more than one task on the same day.\n\nFind the largest profit you can make by choosing tasks you finish before their deadlines. The first day is day 1.\n\nFor example, a task with profit 100 due on day 2, a task with profit 19 due on day 1, and a task with profit 27 due on day 2. Taking 27 on day 1 and 100 on day 2 gives 127, which is more than taking 19 and 100.",
+    "input_format_en": "The first line contains n, followed by n lines each with the profit and the deadline.",
+    "output_format_en": "Print the largest profit.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "1 ≤ profit ≤ 10^9",
+      "1 ≤ deadline ≤ n",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "count-occurrences-sorted",
     "code": "J",
     "title": "عدد مرات ظهور قيمة",
-    "title_en": "Count Occurrences",
+    "title_en": "How Often a Value Appears",
     "topic": "Binary Search",
     "difficulty": "Easy",
     "statement_ar": "## المسألة\n\nعندك مصفوفة أعداد مرتبة تصاعديًا وقيمة x. المطلوب عدد المرات اللي بتظهر فيها القيمة x في المصفوفة.\n\nلو القيمة مش موجودة خالص اطبع 0، ومش مطلوب منك تعرف مواضعها.\n\nمثال: المصفوفة [1, 2, 2, 2, 3, 4] والقيمة 2 بتظهر 3 مرات، والقيمة 9 مش موجودة فجوابها 0.",
@@ -637,11 +751,15 @@
     "samples": [
       {
         "input": "6 2\n1 2 2 2 3 4\n",
-        "output": "3\n"
+        "output": "3\n",
+        "explanation_ar": "القيمة 2 ظهرت في المواضع 2 و 3 و 4.",
+        "explanation_en": "The value 2 appears at positions 2, 3 and 4."
       },
       {
         "input": "3 9\n1 2 3\n",
-        "output": "0\n"
+        "output": "0\n",
+        "explanation_ar": "القيمة 9 مش موجودة في المصفوفة خالص، فالجواب 0.",
+        "explanation_en": "The value 9 is not in the array at all, so the answer is 0."
       }
     ],
     "tests": [
@@ -684,13 +802,22 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], x=d[1], a=d.slice(2,2+n);\nfunction lb(t){ let lo=0, hi=n; while(lo<hi){ const mid=(lo+hi)>>1; if(a[mid]<t) lo=mid+1; else hi=mid; } return lo; }\nconsole.log(lb(x+1)-lb(x));",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], x=d[1], a=d.slice(2,2+n);\nlet c=0;\nfor(const v of a) if(v===x) c++;\nconsole.log(c);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], x=d[1], a=d.slice(2,2+n);\nlet c=0;\nfor(const v of a) if(v===x) c++;\nconsole.log(c);",
+    "statement_en": "## Problem\n\nYou are given an array of numbers sorted in ascending order and a value x. Count how many times x appears in the array.\n\nPrint 0 if the value is not there at all. You are not asked for its positions.\n\nFor example, in the array [1, 2, 2, 2, 3, 4] the value 2 appears 3 times, and the value 9 is not there, so its answer is 0.",
+    "input_format_en": "The first line contains n and x, and the second line contains n integers sorted in ascending order.",
+    "output_format_en": "Print the number of occurrences.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ ai, x ≤ 10^9",
+      "The array is sorted in ascending order",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "run-length-decode",
     "code": "K",
     "title": "فك تشفير التكرار",
-    "title_en": "Run Length Decode",
+    "title_en": "Decode the Repetition",
     "topic": "Strings",
     "difficulty": "Medium",
     "statement_ar": "## المسألة\n\nالنص المشفر مكتوب كأزواج: عدد متكرر وبعده حرف واحد. يعني \"3a\" معناها aaa، و \"2b1c\" معناها bbc.\n\nعندك نص مشفر، والمطلوب تطبع النص الأصلي بعد فك التشفير. العدد ممكن يكون أكتر من رقم، زي \"12a\" اللي معناها 12 حرف a.\n\nمثال: \"3a2b1c\" بتفك لـ \"aaabbc\".",
@@ -705,11 +832,15 @@
     "samples": [
       {
         "input": "3a2b1c\n",
-        "output": "aaabbc\n"
+        "output": "aaabbc\n",
+        "explanation_ar": "3a بتدي aaa، و 2b بتدي bb، و 1c بتدي c.",
+        "explanation_en": "3a gives aaa, 2b gives bb and 1c gives c."
       },
       {
         "input": "1z\n",
-        "output": "z\n"
+        "output": "z\n",
+        "explanation_ar": "حرف واحد متكرر مرة واحدة، فالناتج هو نفسه.",
+        "explanation_en": "One character repeated once, so the output is the character itself."
       }
     ],
     "tests": [
@@ -752,13 +883,21 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nlet i=0, out='';\nwhile(i<s.length){\n  let num=0;\n  while(i<s.length && s[i]>='0' && s[i]<='9'){ num=num*10+(s[i].charCodeAt(0)-48); i++; }\n  const ch=s[i]; i++;\n  out+=ch.repeat(num);\n}\nconsole.log(out);",
-    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconst parts=s.match(/([0-9]+)([a-z])/g);\nlet out='';\nfor(const p of parts){\n  const m=p.match(/([0-9]+)([a-z])/);\n  out+=m[2].repeat(Number(m[1]));\n}\nconsole.log(out);"
+    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconst parts=s.match(/([0-9]+)([a-z])/g);\nlet out='';\nfor(const p of parts){\n  const m=p.match(/([0-9]+)([a-z])/);\n  out+=m[2].repeat(Number(m[1]));\n}\nconsole.log(out);",
+    "statement_en": "## Problem\n\nThe encoded string is written as pairs: a repeat count followed by a single character. So \"3a\" means aaa, and \"2b1c\" means bbc.\n\nYou are given an encoded string. Print the original text after decoding. The count may be more than one digit, like \"12a\", which means 12 copies of a.\n\nFor example, \"3a2b1c\" decodes to \"aaabbc\".",
+    "input_format_en": "One line with the encoded string.",
+    "output_format_en": "Print the text after decoding.",
+    "constraints_en": [
+      "1 ≤ length of the encoded string ≤ 100000",
+      "The count is between 1 and 1000",
+      "The decoded text is at most 10^6 characters long"
+    ]
   },
   {
     "slug": "sum-of-divisors",
     "code": "L",
     "title": "مجموع قواسم العدد",
-    "title_en": "Sum of Divisors",
+    "title_en": "Sum of the Divisors of a Number",
     "topic": "Number Theory",
     "difficulty": "Easy",
     "statement_ar": "## المسألة\n\nعندك عدد صحيح موجب n. المطلوب مجموع كل قواسمه، يعني كل الأعداد من 1 لـ n اللي n بيقبل القسمة عليها من غير باقي، وشامل الواحد والعدد نفسه.\n\nمثال: قواسم 6 هي 1 و 2 و 3 و 6، ومجموعهم 12. والعدد 1 مجموعه 1.",
@@ -772,11 +911,15 @@
     "samples": [
       {
         "input": "6\n",
-        "output": "12\n"
+        "output": "12\n",
+        "explanation_ar": "قواسم 6 هي 1 و 2 و 3 و 6، ومجموعهم 12.",
+        "explanation_en": "The divisors of 6 are 1, 2, 3 and 6, and they sum to 12."
       },
       {
         "input": "1\n",
-        "output": "1\n"
+        "output": "1\n",
+        "explanation_ar": "القاسم الوحيد للعدد 1 هو نفسه، فالمجموع 1.",
+        "explanation_en": "The only divisor of 1 is itself, so the sum is 1."
       }
     ],
     "tests": [
@@ -819,6 +962,13 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nlet sum=0;\nfor(let d=1; d*d<=n; d++){\n  if(n%d===0){ sum+=d; if(d!==n/d) sum+=n/d; }\n}\nconsole.log(sum);",
-    "brute": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nlet sum=0;\nfor(let d=1; d<=n; d++) if(n%d===0) sum+=d;\nconsole.log(sum);"
+    "brute": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nlet sum=0;\nfor(let d=1; d<=n; d++) if(n%d===0) sum+=d;\nconsole.log(sum);",
+    "statement_en": "## Problem\n\nYou are given a positive integer n. Find the sum of all its divisors, that is every number from 1 to n that divides n with no remainder, including 1 and n itself.\n\nFor example, the divisors of 6 are 1, 2, 3 and 6, and they sum to 12. The number 1 sums to 1.",
+    "input_format_en": "One line with n.",
+    "output_format_en": "Print the sum of the divisors.",
+    "constraints_en": [
+      "1 ≤ n ≤ 10^6",
+      "Time limit: 1 second"
+    ]
   }
 ]

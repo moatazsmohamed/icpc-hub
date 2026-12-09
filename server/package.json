@@ -18,6 +18,7 @@
     "judge:live-check": "node --env-file=test/env.test scripts/judge-live-check.mjs"
   },
   "dependencies": {
+    "@sentry/node": "^11.25.0",
     "@supabase/supabase-js": "^2.47.10",
     "cors": "^2.8.5",
     "dotenv": "^16.4.7",

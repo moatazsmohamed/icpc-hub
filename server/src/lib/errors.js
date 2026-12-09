@@ -3,6 +3,7 @@
  * التفاصيل. ممنوع أي stack أو رسالة من قاعدة البيانات تخرج للعميل.
  */
 import { log, newRequestId } from './logger.js';
+import { captureServerError } from '../instrument.js';
 
 export class ApiError extends Error {
   constructor(status, code, message, details) {
@@ -96,6 +97,14 @@ export function errorHandler(err, req, res, _next) {
       message: err.message,
       stack: err.stack,
       ...(err.details ? { details: err.details } : {}),
+    });
+    // نفس الخطأ بيروح لـ Sentry (لو الرصد متظبط) مع request_id عشان نربطه باللوج
+    captureServerError(err, {
+      request_id: req.id,
+      method: req.method,
+      path: req.path,
+      user_id: req.user?.id,
+      code,
     });
   } else {
     log.warn('request.rejected', {

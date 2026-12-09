@@ -271,3 +271,33 @@ test('مفيش حالة اختبار بتخالف قيود المسألة — و
   }
   assert.deepEqual(bad, []);
 });
+
+/**
+ * أمانة الترجمة — الجزء اللي ينفع يتقاس ميكانيكيًا من tools/bank/fidelity-checklist.md:
+ * نفس عدد القيود، ونفس الأرقام والحدود فيها، وصيغة مدخل ومخرج موجودة.
+ */
+function numbersIn(text) {
+  return (String(text).match(/\d+/g) ?? []).sort().join(',');
+}
+
+test('أمانة الترجمة: القيود الإنجليزية بنفس عدد وأرقام القيود العربية', () => {
+  const failures = [];
+  for (const { file, problem } of everyProblem) {
+    if (!isBilingual(problem)) continue;
+    const ar = problem.constraints ?? [];
+    const en = problem.constraints_en ?? [];
+    if (ar.length !== en.length) {
+      failures.push(`${file}:${problem.slug}: ${ar.length} قيد عربي مقابل ${en.length} إنجليزي`);
+      continue;
+    }
+    for (let i = 0; i < ar.length; i += 1) {
+      if (numbersIn(ar[i]) !== numbersIn(en[i])) {
+        failures.push(`${file}:${problem.slug} القيد ${i + 1}: أرقام مختلفة بين العربي والإنجليزي`);
+      }
+    }
+    for (const field of ['input_format_en', 'output_format_en', 'statement_en']) {
+      if (!String(problem[field] ?? '').trim()) failures.push(`${file}:${problem.slug}: ${field} فاضي`);
+    }
+  }
+  assert.deepEqual(failures, []);
+});

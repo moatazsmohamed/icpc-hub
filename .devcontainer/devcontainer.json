@@ -7,9 +7,6 @@
     "5199": { "label": "الواجهة (Vite)", "onAutoForward": "openBrowser" },
     "8787": { "label": "الـ API (Express)", "onAutoForward": "silent" }
   },
-  "containerEnv": {
-    "__VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS": ".app.github.dev"
-  },
   "hostRequirements": { "cpus": 2, "memory": "4gb", "storage": "16gb" },
   "customizations": {
     "vscode": {

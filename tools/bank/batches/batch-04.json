@@ -18,11 +18,15 @@
     "samples": [
       {
         "input": "5\n2 4 1 3 5\n",
-        "output": "3\n"
+        "output": "3\n",
+        "explanation_ar": "التلات انقلابات: 2 قبل 1، و4 قبل 1، و4 قبل 3.",
+        "explanation_en": "The three inversions are 2 before 1, 4 before 1, and 4 before 3."
       },
       {
         "input": "4\n4 3 2 1\n",
-        "output": "6\n"
+        "output": "6\n",
+        "explanation_ar": "المصفوفة متنازلة تمامًا، فكل زوج انقلاب: 4 × 3 / 2 = 6.",
+        "explanation_en": "The array is fully decreasing, so every pair is an inversion: 4 × 3 / 2 = 6."
       }
     ],
     "tests": [
@@ -68,7 +72,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nlet inv=0;\nfunction ms(arr){\n  if(arr.length<2) return arr;\n  const m=arr.length>>1;\n  const L=ms(arr.slice(0,m)), R=ms(arr.slice(m));\n  const out=[]; let i=0,j=0;\n  while(i<L.length&&j<R.length){\n    if(L[i]<=R[j]) out.push(L[i++]);\n    else { inv+=L.length-i; out.push(R[j++]); }\n  }\n  while(i<L.length) out.push(L[i++]);\n  while(j<R.length) out.push(R[j++]);\n  return out;\n}\nms(a);\nconsole.log(inv);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nlet c=0;\nfor(let i=0;i<n;i++) for(let j=i+1;j<n;j++) if(a[i]>a[j]) c++;\nconsole.log(c);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nlet c=0;\nfor(let i=0;i<n;i++) for(let j=i+1;j<n;j++) if(a[i]>a[j]) c++;\nconsole.log(c);",
+    "statement_en": "## Problem\n\nAn inversion in an array is a pair of positions (i, j) with i < j but a[i] > a[j].\n\nFind the total number of inversions in the array.\n\nFor example, for [2, 4, 1, 3, 5] the inversions are (2,1), (4,1) and (4,3), so the answer is 3.\n\nAn array sorted in increasing order has no inversions, and one sorted in decreasing order has n(n−1)/2.",
+    "input_format_en": "The first line contains n. The second line contains n integers.",
+    "output_format_en": "Print the number of inversions.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ ai ≤ 10^9",
+      "Time limit: 2 seconds"
+    ]
   },
   {
     "slug": "range-sum-queries",
@@ -90,11 +102,15 @@
     "samples": [
       {
         "input": "5 3\n1 2 3 4 5\n1 5\n2 3\n4 4\n",
-        "output": "15\n5\n4\n"
+        "output": "15\n5\n4\n",
+        "explanation_ar": "الاستعلامات: 1..5 مجموعه 15، و2..3 مجموعه 5، و4..4 مجموعه 4.",
+        "explanation_en": "The queries give 15 for 1..5, 5 for 2..3, and 4 for 4..4."
       },
       {
         "input": "3 1\n-1 -2 -3\n1 3\n",
-        "output": "-6\n"
+        "output": "-6\n",
+        "explanation_ar": "الاستعلام الوحيد بيغطي المصفوفة كلها، ومجموع السوالب −6.",
+        "explanation_en": "The only query covers the whole array, and the negatives add up to −6."
       }
     ],
     "tests": [
@@ -137,7 +153,16 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], q=d[1], a=d.slice(2,2+n);\nlet idx=2+n;\nconst pre=[0];\nfor(let i=0;i<n;i++) pre.push(pre[i]+a[i]);\nconst out=[];\nfor(let k=0;k<q;k++){ const l=d[idx++], r=d[idx++]; out.push(pre[r]-pre[l-1]); }\nconsole.log(out.join('\\n'));",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], q=d[1], a=d.slice(2,2+n);\nlet idx=2+n; const out=[];\nfor(let k=0;k<q;k++){\n  const l=d[idx++], r=d[idx++];\n  let s=0; for(let i=l-1;i<r;i++) s+=a[i];\n  out.push(s);\n}\nconsole.log(out.join('\\n'));"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], q=d[1], a=d.slice(2,2+n);\nlet idx=2+n; const out=[];\nfor(let k=0;k<q;k++){\n  const l=d[idx++], r=d[idx++];\n  let s=0; for(let i=l-1;i<r;i++) s+=a[i];\n  out.push(s);\n}\nconsole.log(out.join('\\n'));",
+    "statement_en": "## Problem\n\nYou are given an array and a set of queries. Each query gives a range [l, r], with positions counted from 1.\n\nPrint the sum of the elements from position l to position r, both ends included.\n\nFor example, for [1, 2, 3, 4, 5] the query (2, 3) has sum 2 + 3 = 5.",
+    "input_format_en": "The first line contains n and q. The second line contains n integers, followed by q lines each with l and r.",
+    "output_format_en": "For every query print the sum on its own line.",
+    "constraints_en": [
+      "1 ≤ n, q ≤ 200000",
+      "1 ≤ l ≤ r ≤ n",
+      "-10^9 ≤ ai ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "last-word-length",
@@ -158,11 +183,15 @@
     "samples": [
       {
         "input": "Hello World\n",
-        "output": "5\n"
+        "output": "5\n",
+        "explanation_ar": "‏World هي آخر كلمة وطولها 5.",
+        "explanation_en": "World is the last word and it has five letters."
       },
       {
         "input": "   fly me   to   the moon   \n",
-        "output": "4\n"
+        "output": "4\n",
+        "explanation_ar": "المسافات اللي في الآخر مش بتتحسب، وآخر كلمة moon وطولها 4.",
+        "explanation_en": "The trailing spaces do not count, and the last word is moon, with length 4."
       }
     ],
     "tests": [
@@ -208,7 +237,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconst parts=s.split(/\\s+/).filter(Boolean);\nconsole.log(parts.length?parts[parts.length-1].length:0);",
-    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').replace(/\\n$/,'');\nlet i=s.length-1;\nwhile(i>=0&&s[i]===' ') i--;\nlet c=0;\nwhile(i>=0&&s[i]!==' '){c++;i--;}\nconsole.log(c);"
+    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').replace(/\\n$/,'');\nlet i=s.length-1;\nwhile(i>=0&&s[i]===' ') i--;\nlet c=0;\nwhile(i>=0&&s[i]!==' '){c++;i--;}\nconsole.log(c);",
+    "statement_en": "## Problem\n\nYou are given a sentence of words separated by spaces. It may start or end with extra spaces, and there may be more than one space between words.\n\nFind the length of the last word, without any spaces. A word is the longest run of letters between two spaces or at either end of the sentence.\n\nFor example, the last word of \"Hello World\" is World, with length 5. In \"   fly me   to   the moon   \" the last word is moon with length 4, and the spaces after it do not count.",
+    "input_format_en": "A single line with the sentence.",
+    "output_format_en": "Print the length of the last word.",
+    "constraints_en": [
+      "1 ≤ sentence length ≤ 100000",
+      "The sentence holds upper and lower case English letters and spaces only",
+      "The sentence has at least one word"
+    ]
   },
   {
     "slug": "josephus-survivor",
@@ -229,11 +266,15 @@
     "samples": [
       {
         "input": "5 2\n",
-        "output": "3\n"
+        "output": "3\n",
+        "explanation_ar": "الخروج بالترتيب 2 ثم 4 ثم 1 ثم 5، فيفضل 3.",
+        "explanation_en": "The removals go 2, then 4, then 1, then 5, leaving 3."
       },
       {
         "input": "1 5\n",
-        "output": "1\n"
+        "output": "1\n",
+        "explanation_ar": "شخص واحد بس في الدايرة، فهو الناجي.",
+        "explanation_en": "A single person is in the circle, so that person survives."
       }
     ],
     "tests": [
@@ -279,7 +320,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1];\nlet f=0;\nfor(let i=2;i<=n;i++) f=(f+k)%i;\nconsole.log(f+1);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1];\nlet p=[]; for(let i=1;i<=n;i++) p.push(i);\nlet idx=0;\nwhile(p.length>1){\n  idx=(idx+k-1)%p.length;\n  p.splice(idx,1);\n  if(idx===p.length) idx=0;\n}\nconsole.log(p[0]);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1];\nlet p=[]; for(let i=1;i<=n;i++) p.push(i);\nlet idx=0;\nwhile(p.length>1){\n  idx=(idx+k-1)%p.length;\n  p.splice(idx,1);\n  if(idx===p.length) idx=0;\n}\nconsole.log(p[0]);",
+    "statement_en": "## Problem\n\nn people stand in a circle numbered from 1 to n. Counting starts at person 1, and every k-th person counted leaves the circle; counting then continues with the next person.\n\nThis repeats until a single person is left.\n\nFind the number of the survivor.\n\nFor example, for n = 5 and k = 2 the people who leave are 2, then 4, then 1, then 5, and the survivor is 3.",
+    "input_format_en": "A single line with n and k.",
+    "output_format_en": "Print the number of the survivor.",
+    "constraints_en": [
+      "1 ≤ n ≤ 100000",
+      "1 ≤ k ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "count-set-bits",
@@ -299,11 +348,15 @@
     "samples": [
       {
         "input": "11\n",
-        "output": "3\n"
+        "output": "3\n",
+        "explanation_ar": "‏1011 فيها تلات بتات قيمتها 1.",
+        "explanation_en": "1011 holds three bits equal to 1."
       },
       {
         "input": "0\n",
-        "output": "0\n"
+        "output": "0\n",
+        "explanation_ar": "الصفر تمثيله الثنائي 0، ومفيش فيه بت مضبوط.",
+        "explanation_en": "Zero is 0 in binary and has no set bit."
       }
     ],
     "tests": [
@@ -349,7 +402,14 @@
       }
     ],
     "solution": "const fs=require('fs');\nlet x=Number(fs.readFileSync(0,'utf8').trim());\nlet c=0;\nwhile(x>0){ c+=x%2; x=Math.floor(x/2); }\nconsole.log(c);",
-    "brute": "const fs=require('fs');\nconst x=Number(fs.readFileSync(0,'utf8').trim());\nconsole.log(x.toString(2).split('1').length-1);"
+    "brute": "const fs=require('fs');\nconst x=Number(fs.readFileSync(0,'utf8').trim());\nconsole.log(x.toString(2).split('1').length-1);",
+    "statement_en": "## Problem\n\nYou are given a non-negative integer n. Write it in binary and count the bits equal to 1, ignoring leading zeros.\n\nFor example, 11 is 1011 in binary and has three set bits, while 8 is 1000 and has a single set bit.\n\nZero has no set bits, so its answer is 0.",
+    "input_format_en": "A single line with n.",
+    "output_format_en": "Print the number of bits equal to 1.",
+    "constraints_en": [
+      "0 ≤ n < 2^31",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "bipartite-check",
@@ -372,11 +432,15 @@
     "samples": [
       {
         "input": "4 4\n1 2\n2 3\n3 4\n4 1\n",
-        "output": "YES\n"
+        "output": "YES\n",
+        "explanation_ar": "الدورة طولها 4، فنقدر نلوّن الرءوس بلونين بالتناوب.",
+        "explanation_en": "The cycle has even length, so the vertices can be coloured with two colours alternately."
       },
       {
         "input": "3 3\n1 2\n2 3\n3 1\n",
-        "output": "NO\n"
+        "output": "NO\n",
+        "explanation_ar": "الدورة طولها 3 فردية، فأول رأس وآخر رأس بياخدوا نفس اللون.",
+        "explanation_en": "The cycle has odd length, so its first and last vertex would take the same colour."
       }
     ],
     "tests": [
@@ -422,7 +486,17 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], m=d[1];\nconst adj=Array.from({length:n+1},()=>[]);\nlet p=2;\nfor(let i=0;i<m;i++){ const u=d[p++], v=d[p++]; adj[u].push(v); adj[v].push(u); }\nconst color=new Array(n+1).fill(-1);\nlet ok=true;\nfor(let s=1;s<=n&&ok;s++){\n  if(color[s]!==-1) continue;\n  color[s]=0; const q=[s];\n  while(q.length&&ok){\n    const u=q.shift();\n    for(const v of adj[u]){\n      if(color[v]===-1){ color[v]=1-color[u]; q.push(v); }\n      else if(color[v]===color[u]){ ok=false; break; }\n    }\n  }\n}\nconsole.log(ok?'YES':'NO');",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], m=d[1];\nconst E=[]; let p=2;\nfor(let i=0;i<m;i++){ E.push([d[p++],d[p++]]); }\nlet ok=false;\nfor(let mask=0; mask<(1<<n) && !ok; mask++){\n  let good=true;\n  for(const [u,v] of E){\n    const a=(mask>>(u-1))&1, b=(mask>>(v-1))&1;\n    if(a===b){ good=false; break; }\n  }\n  if(good) ok=true;\n}\nconsole.log(ok?'YES':'NO');"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], m=d[1];\nconst E=[]; let p=2;\nfor(let i=0;i<m;i++){ E.push([d[p++],d[p++]]); }\nlet ok=false;\nfor(let mask=0; mask<(1<<n) && !ok; mask++){\n  let good=true;\n  for(const [u,v] of E){\n    const a=(mask>>(u-1))&1, b=(mask>>(v-1))&1;\n    if(a===b){ good=false; break; }\n  }\n  if(good) ok=true;\n}\nconsole.log(ok?'YES':'NO');",
+    "statement_en": "## Problem\n\nYou are given an undirected graph with n vertices and m edges. The graph is bipartite when its vertices can be split into two sets so that both ends of every edge lie in different sets.\n\nPrint YES if that is possible and NO otherwise.\n\nFor example, a square with four vertices and four edges forming a cycle of length 4 is bipartite, while a triangle is not, because it holds an odd cycle.",
+    "input_format_en": "The first line contains n and m, followed by m lines each with u and v, an edge between two vertices.",
+    "output_format_en": "Print YES or NO.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "0 ≤ m ≤ 200000",
+      "1 ≤ u, v ≤ n",
+      "No repeated edges and no edge from a vertex to itself",
+      "Time limit: 2 seconds"
+    ]
   },
   {
     "slug": "edit-distance",
@@ -443,11 +517,15 @@
     "samples": [
       {
         "input": "kitten\nsitting\n",
-        "output": "3\n"
+        "output": "3\n",
+        "explanation_ar": "تبديل k بـ s، وتبديل e بـ i، وإضافة g: تلات عمليات.",
+        "explanation_en": "Replace k with s, replace e with i, and insert g: three operations."
       },
       {
         "input": "abc\nabc\n",
-        "output": "0\n"
+        "output": "0\n",
+        "explanation_ar": "النصين متطابقين، فمفيش أي عملية.",
+        "explanation_en": "The two strings are identical, so no operation is needed."
       }
     ],
     "tests": [
@@ -493,7 +571,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').replace(/\\n$/,'').split('\\n');\nconst s=lines[0], t=lines[1];\nconst n=s.length, m=t.length;\nlet prev=Array.from({length:m+1},(_,j)=>j);\nfor(let i=1;i<=n;i++){\n  const cur=[i];\n  for(let j=1;j<=m;j++){\n    if(s[i-1]===t[j-1]) cur.push(prev[j-1]);\n    else cur.push(1+Math.min(prev[j], cur[j-1], prev[j-1]));\n  }\n  prev=cur;\n}\nconsole.log(prev[m]);",
-    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').replace(/\\n$/,'').split('\\n');\nconst s=lines[0], t=lines[1];\nfunction go(i,j){\n  if(i===0) return j;\n  if(j===0) return i;\n  if(s[i-1]===t[j-1]) return go(i-1,j-1);\n  return 1+Math.min(go(i-1,j), go(i,j-1), go(i-1,j-1));\n}\nconsole.log(go(s.length,t.length));"
+    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').replace(/\\n$/,'').split('\\n');\nconst s=lines[0], t=lines[1];\nfunction go(i,j){\n  if(i===0) return j;\n  if(j===0) return i;\n  if(s[i-1]===t[j-1]) return go(i-1,j-1);\n  return 1+Math.min(go(i-1,j), go(i,j-1), go(i-1,j-1));\n}\nconsole.log(go(s.length,t.length));",
+    "statement_en": "## Problem\n\nYou are given two strings s and t. Three operations are allowed on s: delete a character, insert a character, or replace one character with another.\n\nFind the smallest number of operations that turns s into t.\n\nFor example, kitten to sitting takes three operations: replace k with s, replace e with i, and insert g.",
+    "input_format_en": "The first line contains s. The second line contains t.",
+    "output_format_en": "Print the smallest number of operations.",
+    "constraints_en": [
+      "1 ≤ length of each string ≤ 1000",
+      "The strings hold lowercase English letters only",
+      "Time limit: 2 seconds"
+    ]
   },
   {
     "slug": "longest-palindromic-substring",
@@ -514,11 +600,15 @@
     "samples": [
       {
         "input": "babad\n",
-        "output": "bab\n"
+        "output": "bab\n",
+        "explanation_ar": "‏bab وaba الاتنين طولهم 3، وbab بدايتها أبعد لليسار.",
+        "explanation_en": "bab and aba both have length 3, and bab starts further to the left."
       },
       {
         "input": "cbbd\n",
-        "output": "bb\n"
+        "output": "bb\n",
+        "explanation_ar": "أطول جزء متناظر هو bb، وطوله 2.",
+        "explanation_en": "The longest palindromic part is bb, with length 2."
       }
     ],
     "tests": [
@@ -564,7 +654,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nlet bs=0, bl=1;\nfunction grow(l,r){\n  while(l>=0&&r<s.length&&s[l]===s[r]){ l--; r++; }\n  const len=r-l-1;\n  if(len>bl){ bl=len; bs=l+1; }\n}\nfor(let i=0;i<s.length;i++){ grow(i,i); grow(i,i+1); }\nconsole.log(s.substr(bs,bl));",
-    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nlet best='';\nfor(let i=0;i<s.length;i++){\n  for(let j=i;j<s.length;j++){\n    const sub=s.slice(i,j+1);\n    const rev=sub.split('').reverse().join('');\n    if(sub===rev && sub.length>best.length) best=sub;\n  }\n}\nconsole.log(best);"
+    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nlet best='';\nfor(let i=0;i<s.length;i++){\n  for(let j=i;j<s.length;j++){\n    const sub=s.slice(i,j+1);\n    const rev=sub.split('').reverse().join('');\n    if(sub===rev && sub.length>best.length) best=sub;\n  }\n}\nconsole.log(best);",
+    "statement_en": "## Problem\n\nA substring is any contiguous part of a string, and a palindrome reads the same in both directions.\n\nFind the longest palindromic substring of the given string. If several of them share the same length, print the one that starts furthest to the left.\n\nFor example, in \"babad\" both \"bab\" and \"aba\" have length 3, so we print \"bab\" because it starts further left.",
+    "input_format_en": "A single line with the string.",
+    "output_format_en": "Print the longest palindromic substring.",
+    "constraints_en": [
+      "1 ≤ string length ≤ 2000",
+      "The string holds lowercase English letters only",
+      "Time limit: 2 seconds"
+    ]
   },
   {
     "slug": "majority-element",
@@ -585,11 +683,15 @@
     "samples": [
       {
         "input": "5\n1 2 1 1 3\n",
-        "output": "1\n"
+        "output": "1\n",
+        "explanation_ar": "‏1 ظهر 3 مرات من 5، وده أكتر من النص.",
+        "explanation_en": "1 appears three times out of five, which is more than half."
       },
       {
         "input": "4\n1 2 3 4\n",
-        "output": "-1\n"
+        "output": "-1\n",
+        "explanation_ar": "كل عدد ظهر مرة واحدة، فمفيش عنصر أغلبي.",
+        "explanation_en": "Every value appears once, so there is no majority element."
       }
     ],
     "tests": [
@@ -635,7 +737,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nlet cand=null, cnt=0;\nfor(const x of a){\n  if(cnt===0){ cand=x; cnt=1; }\n  else if(x===cand) cnt++;\n  else cnt--;\n}\nlet real=0; for(const x of a) if(x===cand) real++;\nconsole.log(real*2>n?cand:-1);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nconst m=new Map();\nfor(const x of a) m.set(x,(m.get(x)||0)+1);\nlet ans=-1;\nfor(const [k,v] of m) if(v*2>n) ans=k;\nconsole.log(ans);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nconst m=new Map();\nfor(const x of a) m.set(x,(m.get(x)||0)+1);\nlet ans=-1;\nfor(const [k,v] of m) if(v*2>n) ans=k;\nconsole.log(ans);",
+    "statement_en": "## Problem\n\nYou are given an array of integers. The majority element is the one that appears more than half the time, strictly more than n/2.\n\nPrint the majority element if it exists, or -1 if none does.\n\nFor example, in [1, 2, 1, 1, 3] the value 1 appears 3 times out of 5, and 3 is more than 2.5, so the answer is 1.",
+    "input_format_en": "The first line contains n. The second line contains n integers.",
+    "output_format_en": "Print the majority element, or -1.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ ai ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "min-steps-to-one",
@@ -655,11 +765,15 @@
     "samples": [
       {
         "input": "10\n",
-        "output": "3\n"
+        "output": "3\n",
+        "explanation_ar": "‏10 ← 9 ← 3 ← 1 تلات عمليات، ومفيش أقصر منها.",
+        "explanation_en": "10 → 9 → 3 → 1 is three operations, and no shorter route exists."
       },
       {
         "input": "1\n",
-        "output": "0\n"
+        "output": "0\n",
+        "explanation_ar": "إحنا واقفين على 1 خلاص، فمفيش عمليات مطلوبة.",
+        "explanation_en": "We are already at 1, so no operation is needed."
       }
     ],
     "tests": [
@@ -705,7 +819,14 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nconst dp=new Array(n+1).fill(0);\nfor(let x=2;x<=n;x++){\n  dp[x]=dp[x-1]+1;\n  if(x%2===0) dp[x]=Math.min(dp[x], dp[x/2]+1);\n  if(x%3===0) dp[x]=Math.min(dp[x], dp[x/3]+1);\n}\nconsole.log(dp[n]);",
-    "brute": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nconst dist=new Map([[n,0]]);\nconst q=[n];\nwhile(q.length){\n  const x=q.shift();\n  const d=dist.get(x);\n  if(x===1){ console.log(d); break; }\n  const nxt=[x-1];\n  if(x%2===0) nxt.push(x/2);\n  if(x%3===0) nxt.push(x/3);\n  for(const y of nxt){\n    if(!dist.has(y)){ dist.set(y,d+1); q.push(y); }\n  }\n}"
+    "brute": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nconst dist=new Map([[n,0]]);\nconst q=[n];\nwhile(q.length){\n  const x=q.shift();\n  const d=dist.get(x);\n  if(x===1){ console.log(d); break; }\n  const nxt=[x-1];\n  if(x%2===0) nxt.push(x/2);\n  if(x%3===0) nxt.push(x/3);\n  for(const y of nxt){\n    if(!dist.has(y)){ dist.set(y,d+1); q.push(y); }\n  }\n}",
+    "statement_en": "## Problem\n\nYou are given an integer n, and three operations are allowed: subtract 1, divide by 2 when the number is even, or divide by 3 when it is divisible by 3.\n\nFind the smallest number of operations that takes n to 1.\n\nFor example, 10 → 9 → 3 → 1 takes three operations, and nothing does it in fewer.",
+    "input_format_en": "A single line with n.",
+    "output_format_en": "Print the smallest number of operations.",
+    "constraints_en": [
+      "1 ≤ n ≤ 1000000",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "jump-game-reach",
@@ -726,11 +847,15 @@
     "samples": [
       {
         "input": "5\n2 3 1 1 4\n",
-        "output": "YES\n"
+        "output": "YES\n",
+        "explanation_ar": "الطريق 0 → 1 → 4 ممكن.",
+        "explanation_en": "The route 0 → 1 → 4 is possible."
       },
       {
         "input": "5\n3 2 1 0 4\n",
-        "output": "NO\n"
+        "output": "NO\n",
+        "explanation_ar": "الموضع 3 قيمته 0، فمفيش طريقة تعدّيه.",
+        "explanation_en": "Position 3 holds 0, so there is no way past it."
       }
     ],
     "tests": [
@@ -776,7 +901,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nlet reach=0;\nfor(let i=0;i<n;i++){\n  if(i>reach) break;\n  reach=Math.max(reach, i+a[i]);\n}\nconsole.log(reach>=n-1?'YES':'NO');",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nconst seen=new Array(n).fill(false);\nconst q=[0]; seen[0]=true;\nwhile(q.length){\n  const i=q.shift();\n  for(let s=1;s<=a[i]&&i+s<n;s++){\n    if(!seen[i+s]){ seen[i+s]=true; q.push(i+s); }\n  }\n}\nconsole.log(seen[n-1]?'YES':'NO');"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nconst seen=new Array(n).fill(false);\nconst q=[0]; seen[0]=true;\nwhile(q.length){\n  const i=q.shift();\n  for(let s=1;s<=a[i]&&i+s<n;s++){\n    if(!seen[i+s]){ seen[i+s]=true; q.push(i+s); }\n  }\n}\nconsole.log(seen[n-1]?'YES':'NO');",
+    "statement_en": "## Problem\n\nYou are given an array of non-negative numbers and you stand on its first element. The value at position i is the furthest number of steps you can jump forward from that position.\n\nDecide whether the last position can be reached.\n\nFor example, [2, 3, 1, 1, 4] reaches the end (0 → 1 → 4), while [3, 2, 1, 0, 4] does not, because position 3 holds 0 and cannot be left.",
+    "input_format_en": "The first line contains n. The second line contains n integers.",
+    "output_format_en": "Print YES if the last position can be reached, and NO otherwise.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "0 ≤ ai ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "gcd-of-array",
@@ -797,11 +930,15 @@
     "samples": [
       {
         "input": "4\n12 18 24 30\n",
-        "output": "6\n"
+        "output": "6\n",
+        "explanation_ar": "‏6 بيقسم الأربعة أعداد كلهم، ومفيش أكبر منه بيقسمهم.",
+        "explanation_en": "6 divides all four numbers, and nothing larger divides them all."
       },
       {
         "input": "3\n7 11 13\n",
-        "output": "1\n"
+        "output": "1\n",
+        "explanation_ar": "التلات أعداد أولية مختلفة، فالقاسم المشترك الوحيد 1.",
+        "explanation_en": "The three numbers are distinct primes, so their only common divisor is 1."
       }
     ],
     "tests": [
@@ -847,6 +984,14 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nfunction gcd(x,y){ while(y){ const t=x%y; x=y; y=t; } return x; }\nlet g=0;\nfor(const x of a) g=gcd(g,x);\nconsole.log(g);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n).filter(x=>x>0);\nif(a.length===0){ console.log(0); process.exit(0); }\nfunction factor(x){ const f=new Map(); let p=2; while(p*p<=x){ while(x%p===0){ f.set(p,(f.get(p)||0)+1); x/=p; } p++; } if(x>1) f.set(x,(f.get(x)||0)+1); return f; }\nconst first=factor(a[0]);\nlet res=1;\nfor(const [p,e] of first){\n  let mn=e;\n  for(let i=1;i<a.length;i++){ const f=factor(a[i]); mn=Math.min(mn, f.get(p)||0); }\n  res*=Math.pow(p,mn);\n}\nconsole.log(res);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n).filter(x=>x>0);\nif(a.length===0){ console.log(0); process.exit(0); }\nfunction factor(x){ const f=new Map(); let p=2; while(p*p<=x){ while(x%p===0){ f.set(p,(f.get(p)||0)+1); x/=p; } p++; } if(x>1) f.set(x,(f.get(x)||0)+1); return f; }\nconst first=factor(a[0]);\nlet res=1;\nfor(const [p,e] of first){\n  let mn=e;\n  for(let i=1;i<a.length;i++){ const f=factor(a[i]); mn=Math.min(mn, f.get(p)||0); }\n  res*=Math.pow(p,mn);\n}\nconsole.log(res);",
+    "statement_en": "## Problem\n\nYou are given an array of non-negative integers. Find the greatest common divisor of all its elements: the largest number that divides every element with no remainder.\n\nZero is divisible by every number, so a zero next to other values does not change the answer.\n\nFor example, the GCD of [12, 18, 24, 30] is 6.",
+    "input_format_en": "The first line contains n. The second line contains n integers.",
+    "output_format_en": "Print the greatest common divisor.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "0 ≤ ai ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   }
 ]

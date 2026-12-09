@@ -263,6 +263,9 @@
       },
       {
         "input": "25\n"
+      },
+      {
+        "input": "90\n"
       }
     ],
     "hints": [
@@ -283,7 +286,7 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nlet a=1n, b=2n;\nif(n===1) console.log('1');\nelse {\n  for(let i=3;i<=n;i++){ const t=a+b; a=b; b=t; }\n  console.log(String(b));\n}",
-    "brute": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nconst go=(rest)=>{ if(rest===0) return 1; if(rest<0) return 0; return go(rest-1)+go(rest-2); };\nconsole.log(String(go(n)));"
+    "brute": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nconst memo=new Map();\nconst go=(rest)=>{ if(rest===0) return 1n; if(rest<0) return 0n; if(memo.has(rest)) return memo.get(rest); const v=go(rest-1)+go(rest-2); memo.set(rest,v); return v; };\nconsole.log(String(go(n)));"
   },
   {
     "slug": "integer-sqrt-floor",
@@ -423,6 +426,6 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(BigInt);\nconst l=d[0], r=d[1];\nconst isqrt=(n)=>{ if(n<0n) return -1n; let lo=0n, hi=n, ans=0n; while(lo<=hi){ const mid=(lo+hi)/2n; if(mid*mid<=n){ ans=mid; lo=mid+1n; } else hi=mid-1n; } return ans; };\nconsole.log(String(isqrt(r)-isqrt(l-1n)));",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst l=d[0], r=d[1];\nlet c=0;\nfor(let x=l;x<=r;x++){ const s=Math.round(Math.sqrt(x)); if(s*s===x) c++; }\nconsole.log(c);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(BigInt);\nconst l=d[0], r=d[1];\nlet c=0n;\nfor(let x=l;x<=r;x++){ const s=BigInt(Math.round(Math.sqrt(Number(x)))); if(s*s===x) c++; }\nconsole.log(String(c));"
   }
 ]

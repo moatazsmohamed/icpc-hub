@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import { timeLimitMsFor } from './timelimit.mjs';
 import { bilingualIssues, hasAnyEnglish } from './bilingual.mjs';
+import { bigintIssues } from './bigint.mjs';
 /**
  * خط إنتاج بنك المسائل.
  *
@@ -21,6 +22,11 @@ import { readFileSync, writeFileSync, mkdtempSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+
+// قرارات حدود Number/BigInt — أي مسألة قيودها بتسمح بقيمة أو بجواب أكبر من
+// 2^53 لازم تكون مسجّلة هنا، وإلا الدفعة بتترفض قبل ما تتدخل البنك.
+const BOUNDARY_FILE = new URL('./bigint-boundary.json', import.meta.url);
+const bigintBoundary = JSON.parse(readFileSync(BOUNDARY_FILE, 'utf8'));
 
 const TOPICS = [
   'Math', 'Greedy', 'DP', 'Graphs', 'Strings', 'Data Structures',
@@ -75,6 +81,9 @@ function validate(p) {
   if (!p.solution || !p.brute) problems.push('ناقص الحل المرجعي أو الساذج');
   // الترجمة: نص-نص ممنوع دايمًا، والدفعة الجديدة لازم تكون بلغتين كاملة.
   problems.push(...bilingualIssues(p));
+  // حدود الأعداد: القيود اللي بتسمح بقيمة أكبر من 2^53 لازم تتحسب بـ BigInt
+  // ويكون لها حالة حدّية في guard — وإلا الجواب بيتقرّب من غير ما حد ياخد باله.
+  problems.push(...bigintIssues(p, bigintBoundary));
   if (!allowArabicOnly && !hasAnyEnglish(p)) problems.push('الترجمة الإنجليزية ناقصة');
   return problems;
 }

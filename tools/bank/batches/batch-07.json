@@ -524,6 +524,9 @@
       },
       {
         "input": "5 6\n5 1 1 1 1\n"
+      },
+      {
+        "input": "5 999999999999999999\n1000000000 1000000000 1000000000 1000000000 1000000000\n"
       }
     ],
     "hints": [
@@ -543,8 +546,8 @@
         "text": "في كل خطوة بعد التصغير، طول النافذة مرشح للجواب، وخد الأكبر."
       }
     ],
-    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1], a=d.slice(2,2+n);\nlet left=0, sum=0, best=0;\nfor(let right=0;right<n;right++){\n  sum+=a[right];\n  while(sum>k && left<=right){ sum-=a[left]; left++; }\n  if(right-left+1>best) best=right-left+1;\n}\nconsole.log(best);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1], a=d.slice(2,2+n);\nlet best=0;\nfor(let i=0;i<n;i++){\n  let sum=0;\n  for(let j=i;j<n;j++){\n    sum+=a[j];\n    if(sum>k) break;\n    if(j-i+1>best) best=j-i+1;\n  }\n}\nconsole.log(best);",
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/);\nconst n=Number(d[0]);\nconst k=BigInt(d[1]);\n// القيم ≤ 10^9 فـ Number مضبوط عليها؛ k بس هو اللي محتاج BigInt.\nconst a=[];\nfor(let i=0;i<n;i++) a.push(Number(d[2+i]));\nlet left=0, sum=0, best=0;\nfor(let right=0;right<n;right++){\n  sum+=a[right];\n  while(BigInt(sum)>k && left<=right){ sum-=a[left]; left++; }\n  if(right-left+1>best) best=right-left+1;\n}\nconsole.log(best);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/);\nconst n=Number(d[0]);\nconst k=BigInt(d[1]);\nconst a=[];\nfor(let i=0;i<n;i++) a.push(Number(d[2+i]));\nlet best=0;\nfor(let i=0;i<n;i++){\n  let sum=0;\n  for(let j=i;j<n;j++){\n    sum+=a[j];\n    if(BigInt(sum)>k) break;\n    if(j-i+1>best) best=j-i+1;\n  }\n}\nconsole.log(best);",
     "statement_en": "## Problem\n\nYou are given an array of positive integers and a maximum k. Find the length of the longest contiguous subarray whose elements add up to no more than k.\n\nEvery element is positive, so if no single element is at most k the answer is zero.\n\nFor example, for [1, 2, 3, 4, 5] and k = 7 the longest subarray with sum at most 7 is [1, 2, 3], with sum 6 and length 3.",
     "input_format_en": "The first line contains n and k, and the second line contains n positive integers.",
     "output_format_en": "Print the length of the longest subarray.",

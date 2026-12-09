@@ -1,0 +1,339 @@
+{
+  "note": "حدود Number مقابل BigInt في بنك المسائل. الحل المرجعي والـ brute بيتشغلوا بـ JS، و Number الآمن بيقف عند 2^53 − 1 = 9007199254740991. أي مسألة قيودها بتسمح بقيمة أو بجواب أكبر من كده لازم تتسجل هنا بقرار واضح: bigint-answer (الجواب نفسه ممكن يعدّي 2^53)، bigint-input (قيمة في المدخل ممكن تعدّي 2^53)، string (المدخل بيتقرا كنص أصلًا)، safe (الجواب مضمون تحت 2^53 بقيد مكتوب). الاختبار server/test/bank-bigint.test.mjs وخط الإنتاج tools/bank/pipeline.mjs الاتنين بيقروا الملف ده.",
+  "audited": {
+    "count-ways-stairs": {
+      "status": "bigint-answer",
+      "why": "n ≤ 90، وعدد الطرق عند n = 90 هو 4660046610375530309 > 2^53"
+    },
+    "binary-strings-no-adjacent": {
+      "status": "bigint-answer",
+      "why": "n ≤ 90، والعدد عند n = 90 هو 7540113804746346429 > 2^53"
+    },
+    "climbing-stairs-ways": {
+      "status": "bigint-answer",
+      "why": "نفس سلم الدرج، الجواب عند n = 90 أكبر من 2^53"
+    },
+    "lcm-of-two": {
+      "status": "bigint-answer",
+      "why": "a, b ≤ 10^9 والجواب لحد 10^18، فمضاعف عددين أوليين نسبيًا بيعدي 2^53"
+    },
+    "lcm-of-array": {
+      "status": "safe",
+      "why": "القيد بيقول الجواب ≤ 10^15 وهو أقل من 2^53"
+    },
+    "coin-change-ways": {
+      "status": "safe",
+      "why": "القيد بيقول الجواب أصغر من 10^15 وهو أقل من 2^53"
+    },
+    "is-palindrome-number": {
+      "status": "string",
+      "why": "المدخل بيتقرا كنص ومفيش تحويل لـ Number، فالأرقام فوق 2^53 مابتتأثرش"
+    },
+    "sum-of-even-digits": {
+      "status": "string",
+      "why": "المدخل بيتقرا كنص والأرقام بتتحسب حرف حرف"
+    },
+    "parse-integer-string": {
+      "status": "string",
+      "why": "طول النص لحد 18 رقم، فالقيمة نفسها بتطبع كنص من غير تحويل لـ Number"
+    },
+    "sum-of-digits-of-number": {
+      "status": "bigint-input",
+      "why": "المدخل لحد 10^18"
+    },
+    "sum-of-squares-of-digits": {
+      "status": "bigint-input",
+      "why": "المدخل لحد 10^18"
+    },
+    "is-armstrong-number": {
+      "status": "bigint-input",
+      "why": "المدخل لحد 10^18، والمجموع نفسه ممكن يعدّي 2^53"
+    },
+    "is-ugly-number": {
+      "status": "bigint-input",
+      "why": "المدخل لحد 10^18"
+    },
+    "is-power-of-two": {
+      "status": "bigint-input",
+      "why": "المدخل لحد 10^18"
+    },
+    "is-power-of-four": {
+      "status": "bigint-input",
+      "why": "المدخل لحد 10^18"
+    },
+    "is-perfect-cube": {
+      "status": "bigint-input",
+      "why": "المدخل لحد 10^18"
+    },
+    "number-complement": {
+      "status": "bigint-input",
+      "why": "المدخل لحد 10^18"
+    },
+    "hamming-distance": {
+      "status": "bigint-input",
+      "why": "المدخلات لحد 10^18"
+    },
+    "bitwise-and-range": {
+      "status": "bigint-input",
+      "why": "المدخلات لحد 10^18"
+    },
+    "binary-representation-palindrome": {
+      "status": "bigint-input",
+      "why": "المدخل لحد 10^18"
+    },
+    "count-trailing-zeros-binary": {
+      "status": "bigint-input",
+      "why": "المدخل لحد 10^18"
+    },
+    "xor-from-one-to-n": {
+      "status": "bigint-input",
+      "why": "المدخل لحد 10^18"
+    },
+    "count-numbers-divisible-by-three": {
+      "status": "bigint-input",
+      "why": "المدخلات لحد 10^18، والـ brute بيمشي على النطاق فمابيتشغّلش على الحد الأقصى"
+    },
+    "count-perfect-squares-in-range": {
+      "status": "bigint-input",
+      "why": "المدخلات لحد 10^18، والـ brute بيمشي على النطاق فمابيتشغّلش على الحد الأقصى"
+    },
+    "integer-sqrt-floor": {
+      "status": "bigint-input",
+      "why": "المدخل لحد 10^18"
+    },
+    "integer-sqrt-binary-search": {
+      "status": "bigint-input",
+      "why": "المدخل لحد 10^18"
+    },
+    "nth-fibonacci-mod": {
+      "status": "bigint-input",
+      "why": "n لحد 10^18"
+    },
+    "power-mod-fast": {
+      "status": "bigint-input",
+      "why": "الأس لحد 10^18"
+    },
+    "longest-subarray-sum-at-most": {
+      "status": "bigint-input",
+      "why": "k لحد 10^18"
+    },
+    "longest-subarray-sum-at-most-k": {
+      "status": "bigint-input",
+      "why": "k لحد 10^18"
+    },
+    "subarray-product-less-than-k": {
+      "status": "bigint-input",
+      "why": "k لحد 10^18"
+    },
+    "sum-of-even-fibonacci": {
+      "status": "bigint-input",
+      "why": "n لحد 10^18، والمجموع نفسه بيعدّي 2^53"
+    }
+  },
+  "cases": [
+    {
+      "slug": "count-ways-stairs",
+      "input": "77\n",
+      "expected": "8944394323791464",
+      "why": "آخر جواب لسه مضبوط بـ Number"
+    },
+    {
+      "slug": "count-ways-stairs",
+      "input": "78\n",
+      "expected": "14472334024676221",
+      "why": "أول جواب بيعدي 2^53 — Number هنا بيغلط"
+    },
+    {
+      "slug": "count-ways-stairs",
+      "input": "90\n",
+      "expected": "4660046610375530309",
+      "why": "أقصى قيمة في القيود"
+    },
+    {
+      "slug": "binary-strings-no-adjacent",
+      "input": "78\n",
+      "expected": "23416728348467685",
+      "why": "أول جواب بيعدي 2^53"
+    },
+    {
+      "slug": "binary-strings-no-adjacent",
+      "input": "90\n",
+      "expected": "7540113804746346429",
+      "why": "أقصى قيمة في القيود"
+    },
+    {
+      "slug": "climbing-stairs-ways",
+      "input": "90\n",
+      "expected": "4660046610375530309",
+      "why": "نفس سلم الدرج عند أقصى n"
+    },
+    {
+      "slug": "lcm-of-two",
+      "input": "999999937 1000000000\n",
+      "expected": "999999937000000000",
+      "why": "مضاعف عددين أوليين نسبيًا قريب من 10^18"
+    },
+    {
+      "slug": "longest-subarray-sum-at-most",
+      "input": "5 999999999999999999\n1000000000 1000000000 1000000000 1000000000 1000000000\n",
+      "expected": "5",
+      "why": "k قريب من 10^18 لازم يتقارن بدقة"
+    },
+    {
+      "slug": "parse-integer-string",
+      "input": "999999999999999999\n",
+      "expected": "999999999999999999",
+      "why": "18 رقم — Number بيقرّب القيمة دي"
+    },
+    {
+      "slug": "sum-of-digits-of-number",
+      "input": "999999999999999999\n",
+      "expected": "162",
+      "why": "18 رقم"
+    },
+    {
+      "slug": "sum-of-squares-of-digits",
+      "input": "999999999999999999\n",
+      "expected": "1458",
+      "why": "18 رقم"
+    },
+    {
+      "slug": "sum-of-even-digits",
+      "input": "888888888888888888\n",
+      "expected": "144",
+      "why": "18 رقم"
+    },
+    {
+      "slug": "is-armstrong-number",
+      "input": "999999999999999999\n",
+      "expected": "NO",
+      "why": "18 رقم، والمجموع نفسه أكبر من 2^53"
+    },
+    {
+      "slug": "is-ugly-number",
+      "input": "999999999999999999\n",
+      "expected": "NO",
+      "why": "18 رقم مش من عوامل 2 و3 و5"
+    },
+    {
+      "slug": "is-power-of-two",
+      "input": "1000000000000000000\n",
+      "expected": "NO",
+      "why": "10^18 = 2^18 × 5^18"
+    },
+    {
+      "slug": "is-power-of-four",
+      "input": "1000000000000000000\n",
+      "expected": "NO",
+      "why": "10^18 مش قوة للـ4"
+    },
+    {
+      "slug": "is-perfect-cube",
+      "input": "1000000000000000000\n",
+      "expected": "YES",
+      "why": "10^18 = (10^6)^3"
+    },
+    {
+      "slug": "number-complement",
+      "input": "1000000000000000000\n",
+      "expected": "152921504606846975",
+      "why": "عكس بتات 10^18 بعدد بتاته"
+    },
+    {
+      "slug": "binary-representation-palindrome",
+      "input": "1000000000000000000\n",
+      "expected": "NO",
+      "why": "تمثيل 10^18 الثنائي 60 بت ومش متناظر"
+    },
+    {
+      "slug": "xor-from-one-to-n",
+      "input": "1000000000000000000\n",
+      "expected": "1000000000000000000",
+      "why": "n % 4 = 0 فالناتج n نفسه — الحل بس اللي بيتشغّل هنا، الـ brute بيمشي على كل الأعداد لحد n، فمستحيل يتشغّل على 10^18",
+      "brute": false
+    },
+    {
+      "slug": "count-trailing-zeros-binary",
+      "input": "1000000000000000000\n",
+      "expected": "18",
+      "why": "10^18 = 2^18 × 5^18"
+    },
+    {
+      "slug": "integer-sqrt-floor",
+      "input": "999999999999999999\n",
+      "expected": "999999999",
+      "why": "999999999² = 999999998000000001 — الحل بس اللي بيتشغّل هنا، الـ brute بيمشي على كل الأعداد لحد الجذر",
+      "brute": false
+    },
+    {
+      "slug": "integer-sqrt-binary-search",
+      "input": "999999999999999999\n",
+      "expected": "999999999",
+      "why": "نفس الجذر المقطوع — الحل بس اللي بيتشغّل هنا، الـ brute بيمشي على كل الأعداد لحد الجذر",
+      "brute": false
+    },
+    {
+      "slug": "hamming-distance",
+      "input": "1000000000000000000 999999999999999999\n",
+      "expected": "19",
+      "why": "الفرق بين عددين متتاليين بيتحول لـ19 بت مختلف"
+    },
+    {
+      "slug": "bitwise-and-range",
+      "input": "999999999999999999 1000000000000000000\n",
+      "expected": "999999999999737856",
+      "why": "AND لكل الأعداد في النطاق"
+    },
+    {
+      "slug": "count-numbers-divisible-by-three",
+      "input": "1 1000000000000000000\n",
+      "expected": "333333333333333333",
+      "why": "عدد مضاعفات 3 لحد 10^18",
+      "brute": false
+    },
+    {
+      "slug": "count-perfect-squares-in-range",
+      "input": "1 1000000000000000000\n",
+      "expected": "1000000000",
+      "why": "عدد المربعات الكاملة لحد 10^18",
+      "brute": false
+    },
+    {
+      "slug": "power-mod-fast",
+      "input": "1000000000 1000000000000000000 999999937\n",
+      "expected": "306034211",
+      "why": "أس 10^18 لازم يتقرا BigInt — الحل بس اللي بيتشغّل هنا، الـ brute بيضرب a في نفسها b مرة",
+      "brute": false
+    },
+    {
+      "slug": "sum-of-even-fibonacci",
+      "input": "1000000000000000000\n",
+      "expected": "889989708002357094",
+      "why": "المجموع نفسه بيعدّي 2^53 بكتير"
+    },
+    {
+      "slug": "nth-fibonacci-mod",
+      "input": "1000000000000000000\n",
+      "expected": "209783453",
+      "why": "n لحد 10^18"
+    },
+    {
+      "slug": "longest-subarray-sum-at-most-k",
+      "input": "3 1000000000000000000\n1000000000 1000000000 1000000000\n",
+      "expected": "3",
+      "why": "k لحد 10^18"
+    },
+    {
+      "slug": "subarray-product-less-than-k",
+      "input": "3 1000000000000000000\n1 1 1\n",
+      "expected": "6",
+      "why": "k لحد 10^18، وكل الأجزاء مناسبة"
+    },
+    {
+      "slug": "is-palindrome-number",
+      "input": "1000000000000000001\n",
+      "expected": "YES",
+      "why": "متناظر بـ 19 رقم"
+    }
+  ]
+}

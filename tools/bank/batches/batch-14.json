@@ -349,6 +349,7 @@
     "output_format": "اطبع عدد النصوص المقبولة.",
     "constraints": [
       "1 ≤ n ≤ 90",
+      "الجواب ممكن يوصل 7.5 × 10^18، فاستخدم عدد صحيح 64-بت",
       "الزمن المتاح: 1 ثانية"
     ],
     "points": 100,
@@ -382,6 +383,12 @@
       },
       {
         "input": "10\n"
+      },
+      {
+        "input": "78\n"
+      },
+      {
+        "input": "90\n"
       }
     ],
     "hints": [
@@ -401,8 +408,8 @@
         "text": "zero[i] = zero[i−1] + one[i−1]، و one[i] = zero[i−1]، والجواب مجموعهم."
       }
     ],
-    "solution": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nlet zero=1, one=1;\nfor(let i=2;i<=n;i++){ const nz=zero+one; const no=zero; zero=nz; one=no; }\nconsole.log(zero+one);",
-    "brute": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nlet c=0;\nfor(let mask=0; mask<(1<<n); mask++){\n  if((mask & (mask<<1))===0) c++;\n}\nconsole.log(c);"
+    "solution": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nlet zero=1n, one=1n;\nfor(let i=2;i<=n;i++){ const nz=zero+one; const no=zero; zero=nz; one=no; }\nconsole.log(String(zero+one));",
+    "brute": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nconst memo=new Map();\nfunction count(len,last){\n  if(len===0) return 1n;\n  const key=len+'|'+last;\n  if(memo.has(key)) return memo.get(key);\n  let total=count(len-1,0);\n  if(last===0) total+=count(len-1,1);\n  memo.set(key,total);\n  return total;\n}\nconsole.log(String(count(n,0)));"
   },
   {
     "slug": "complete-graph-edges",

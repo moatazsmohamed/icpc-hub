@@ -587,8 +587,8 @@
       {
         "input": "007\n",
         "output": "INVALID\n",
-        "explanation_ar": "الأصفار البادئة ممنوعة إلا لو العدد نفسه صفر، فـ 007 غير صالح.",
-        "explanation_en": "Leading zeros are not allowed unless the number itself is zero, so 007 is invalid."
+        "explanation_ar": "النص فيه أصفار بادئة قبل 7، والصفر المسموح هو \"0\" لوحده بس لما العدد نفسه صفر، فالنص ده غير صالح.",
+        "explanation_en": "The string puts leading zeros in front of the 7. The only zero allowed is a lone \"0\", when the number itself is zero, so this string is invalid."
       }
     ],
     "tests": [
@@ -614,6 +614,12 @@
       },
       {
         "input": "999999999\n"
+      },
+      {
+        "input": "999999999999999999\n"
+      },
+      {
+        "input": "-99999999999999999\n"
       }
     ],
     "hints": [
@@ -633,8 +639,8 @@
         "text": "لو الإشارة سالبة وحدها أو النص فاضي أو فيه حرف غير رقم، اطبع INVALID."
       }
     ],
-    "solution": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nlet body=s, neg=false;\nif(body[0]==='-'){ neg=true; body=body.slice(1); }\nlet ok=body.length>0;\nfor(const ch of body) if(ch<'0'||ch>'9') ok=false;\nif(ok && body.length>1 && body[0]==='0') ok=false;\nif(!ok){ console.log('INVALID'); process.exit(0); }\nconst v=Number(body);\nconsole.log(neg&&v!==0?'-'+v:String(v));",
-    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nif(!/^-?(0|[1-9][0-9]*)$/.test(s)){ console.log('INVALID'); process.exit(0); }\nconst v=Number(s);\nconsole.log(String(v));",
+    "solution": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\n// الطول لحد 18 رقم، فالقيمة نفسها بتطبع كنص من غير أي تحويل لـ Number.\nif(!/^-?(0|[1-9][0-9]*)$/.test(s)){ console.log('INVALID'); process.exit(0); }\nconst neg=s[0]==='-';\nconst body=neg?s.slice(1):s;\nif(body==='0'){ console.log('0'); process.exit(0); }\nconsole.log(neg?'-'+body:body);",
+    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nlet i=0, neg=false;\nif(s[i]==='-'){ neg=true; i++; }\nconst digits=s.slice(i);\nlet ok=digits.length>0;\nfor(const ch of digits) if(ch<'0'||ch>'9') ok=false;\nif(ok && digits.length>1 && digits[0]==='0') ok=false;\nif(!ok){ console.log('INVALID'); process.exit(0); }\nconst bare=digits.replace(/^0+/,'')||'0';\nconsole.log(neg && bare!=='0' ? '-'+bare : bare);",
     "statement_en": "## Problem\n\nYou are given a string, and you have to turn it into an integer after checking its form.\n\nThe string is accepted only if it holds digits only, possibly with a single leading minus sign, and no leading zeros unless the number itself is zero. Anything else is invalid.\n\nFor example, \"123\" is valid and worth 123, while \"007\" is invalid because of the leading zeros.",
     "input_format_en": "One line with the string.",
     "output_format_en": "Print the number if the string is valid, otherwise print INVALID.",

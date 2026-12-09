@@ -64,7 +64,7 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst [l,r]=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(BigInt);\nconsole.log(String(r/3n - (l-1n)/3n));",
-    "brute": "const fs=require('fs');\nconst [l,r]=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet c=0;\nfor(let x=l;x<=r;x++) if(x%3===0) c++;\nconsole.log(c);"
+    "brute": "const fs=require('fs');\nconst [l,r]=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(BigInt);\nlet c=0n;\nfor(let x=l;x<=r;x++) if(x%3n===0n) c++;\nconsole.log(String(c));"
   },
   {
     "slug": "min-moves-to-equal-array-elements",

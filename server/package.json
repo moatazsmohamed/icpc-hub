@@ -14,7 +14,8 @@
     "similarity:report": "node scripts/similarity-report.mjs",
     "import:problems": "node scripts/import-problem-bank.mjs",
     "content:merge": "node scripts/merge-problem-bank.mjs",
-    "pentest": "node scripts/pentest.mjs"
+    "pentest": "node scripts/pentest.mjs",
+    "judge:live-check": "node --env-file=test/env.test scripts/judge-live-check.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.47.10",

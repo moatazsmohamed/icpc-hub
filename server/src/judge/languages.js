@@ -9,21 +9,22 @@ export const LANGUAGES = Object.freeze({
     fileName: 'main.cpp',
     piston: { language: 'c++', fallbackVersion: '10.2.0' },
     // Judge0: الاسم بيتقرا من /languages وقت التشغيل، وأحدث نسخة هي اللي بتتختار.
-    judge0: { namePattern: /^C\+\+ \(GCC/ },
+    // pin = النسخة اللي بنحكم بيها. لو اتشالت من الخدمة العامة، بنرجع لأحدث نسخة.
+    judge0: { namePattern: /^C\+\+ \(GCC/, pin: 'C++ (GCC 14.1.0)' },
   },
   python: {
     label: 'Python 3',
     dockerImage: 'icpc-judge-python:latest',
     fileName: 'main.py',
     piston: { language: 'python', fallbackVersion: '3.10.0' },
-    judge0: { namePattern: /^Python \(3/ },
+    judge0: { namePattern: /^Python \(3/, pin: 'Python (3.13.2)' },
   },
   java: {
     label: 'Java 17',
     dockerImage: 'icpc-judge-java:latest',
     fileName: 'Main.java',
     piston: { language: 'java', fallbackVersion: '15.0.2' },
-    judge0: { namePattern: /^Java \((OpenJDK|JDK)/ },
+    judge0: { namePattern: /^Java \((OpenJDK|JDK)/, pin: 'Java (JDK 17.0.6)' },
   },
 });
 

@@ -14,6 +14,7 @@ import { supabaseAdmin } from '../lib/supabase.js';
 import { log, securityEvent } from '../lib/logger.js';
 import { judgeSubmission, judgeBackendStatus, pistonBudgetStatus, judge0BudgetStatus } from './index.js';
 import { aggregateVerdict, publicTestSummary } from './verdict.js';
+import { effectiveLimits } from './limits.js';
 import { applyHintPenalty } from '../lib/scoring.js';
 import { config } from '../config.js';
 import { remainingBudget } from '../lib/runtime.js';
@@ -106,6 +107,14 @@ export async function processSubmission(submissionId) {
       return;
     }
 
+    // حدود اللغة بتتطبق هنا مرة واحدة قبل أي محرك: نفس الأرقام بتروح لـJudge0
+    // وللـjudge service بتاعنا، فالحل الواحد ياخد نفس الحكم على الاتنين.
+    const limits = effectiveLimits({
+      language: submission.language,
+      time_limit_ms: problem.time_limit_ms,
+      memory_limit_mb: problem.memory_limit_mb,
+    });
+
     const result = await judgeSubmission({
       language: submission.language,
       code: submission.code,
@@ -114,8 +123,8 @@ export async function processSubmission(submissionId) {
         expected_output: t.expected_output,
         is_sample: t.is_sample,
       })),
-      time_limit_ms: problem.time_limit_ms,
-      memory_limit_mb: problem.memory_limit_mb,
+      time_limit_ms: limits.time_limit_ms,
+      memory_limit_mb: limits.memory_limit_mb,
     });
 
     const aggregated = aggregateVerdict(result, pointsAfterHints);
@@ -132,6 +141,9 @@ export async function processSubmission(submissionId) {
       tests: `${aggregated.tests_passed}/${aggregated.tests_total}`,
       hint_level: submission.hint_level,
       hint_penalty_pct: penaltyPct,
+      time_limit_ms: limits.time_limit_ms,
+      memory_limit_mb: limits.memory_limit_mb,
+      time_multiplier: limits.applied.time_multiplier,
       duration_ms: Date.now() - started,
     });
 

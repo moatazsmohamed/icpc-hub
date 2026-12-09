@@ -200,7 +200,14 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nconst dp=new Array(n+1).fill(0n);\ndp[0]=1n;\nfor(let i=1;i<=n;i++) for(let j=0;j<i;j++) dp[i]+=dp[j]*dp[i-1-j];\nconsole.log(String(dp[n]));",
-    "brute": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nfunction cat(k){\n  if(k<=1) return 1n;\n  let s=0n;\n  for(let i=0;i<k;i++) s+=cat(i)*cat(k-1-i);\n  return s;\n}\nconsole.log(String(cat(n)));"
+    "brute": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nfunction cat(k){\n  if(k<=1) return 1n;\n  let s=0n;\n  for(let i=0;i<k;i++) s+=cat(i)*cat(k-1-i);\n  return s;\n}\nconsole.log(String(cat(n)));",
+    "statement_en": "## Problem\n\nYou are given n nodes numbered from 1 to n. Count the different shapes of binary search tree that can be built from these nodes while keeping the search tree ordering.\n\nFor example, n = 1 gives one shape, n = 2 gives two, n = 3 gives 5 and n = 4 gives 14. These are the Catalan numbers.\n\nThe count grows very fast, so watch the size of the numbers in your arithmetic.",
+    "input_format_en": "A single line with the number n.",
+    "output_format_en": "Print the number of search tree shapes.",
+    "constraints_en": [
+      "1 ≤ n ≤ 500",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "n-queens-count",

@@ -416,7 +416,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nlet zero=1n, one=1n;\nfor(let i=2;i<=n;i++){ const nz=zero+one; const no=zero; zero=nz; one=no; }\nconsole.log(String(zero+one));",
-    "brute": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nconst memo=new Map();\nfunction count(len,last){\n  if(len===0) return 1n;\n  const key=len+'|'+last;\n  if(memo.has(key)) return memo.get(key);\n  let total=count(len-1,0);\n  if(last===0) total+=count(len-1,1);\n  memo.set(key,total);\n  return total;\n}\nconsole.log(String(count(n,0)));"
+    "brute": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nconst memo=new Map();\nfunction count(len,last){\n  if(len===0) return 1n;\n  const key=len+'|'+last;\n  if(memo.has(key)) return memo.get(key);\n  let total=count(len-1,0);\n  if(last===0) total+=count(len-1,1);\n  memo.set(key,total);\n  return total;\n}\nconsole.log(String(count(n,0)));",
+    "statement_en": "## Problem\n\nCount the binary strings of length n that contain no two 1 bits next to each other.\n\nA string is made of 0 and 1 only, and any string with 11 anywhere in it is rejected. The empty string does not count, because the length is fixed.\n\nFor example, for n = 3 the valid strings are 000, 001, 010, 100 and 101, so the answer is 5.",
+    "input_format_en": "A single line with n.",
+    "output_format_en": "Print the number of valid strings.",
+    "constraints_en": [
+      "1 ≤ n ≤ 90",
+      "The answer can reach 7.5 × 10^18, so use a 64-bit integer",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "complete-graph-edges",
@@ -689,7 +697,14 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nlet s=0;\nfor(let i=1;i<n;i++) if(i%3===0||i%5===0) s+=i;\nconsole.log(s);",
-    "brute": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nlet s3=0, s5=0, s15=0;\nfor(let i=3;i<n;i+=3) s3+=i;\nfor(let i=5;i<n;i+=5) s5+=i;\nfor(let i=15;i<n;i+=15) s15+=i;\nconsole.log(s3+s5-s15);"
+    "brute": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nlet s3=0, s5=0, s15=0;\nfor(let i=3;i<n;i+=3) s3+=i;\nfor(let i=5;i<n;i+=5) s5+=i;\nfor(let i=15;i<n;i+=15) s15+=i;\nconsole.log(s3+s5-s15);",
+    "statement_en": "## Problem\n\nYou are given an integer n. Find the sum of every positive integer below n that is divisible by 3 or by 5.\n\nA number divisible by both is still counted once.\n\nFor example, for n = 10 the numbers are 3, 5, 6 and 9, and their sum is 23.",
+    "input_format_en": "A single line with n.",
+    "output_format_en": "Print the sum.",
+    "constraints_en": [
+      "1 ≤ n ≤ 10^6",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "is-prime-check",

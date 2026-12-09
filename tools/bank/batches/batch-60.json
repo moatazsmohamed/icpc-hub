@@ -150,7 +150,16 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').replace(/\\n$/,'').split('\\n');\nconst s=(lines[0]||'').trim();\nconst t=(lines[1]||'').trim();\nlet i=0;\nfor(let j=0;j<t.length && i<s.length;j++) if(t[j]===s[i]) i++;\nconsole.log(i===s.length?'YES':'NO');",
-    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').replace(/\\n$/,'').split('\\n');\nconst s=(lines[0]||'').trim();\nconst t=(lines[1]||'').trim();\nconst memo=new Map();\nconst go=(i,j)=>{\n  if(i===s.length) return true;\n  if(j===t.length) return false;\n  const key=i+','+j;\n  if(memo.has(key)) return memo.get(key);\n  let res=go(i,j+1);\n  if(!res && s[i]===t[j]) res=go(i+1,j+1);\n  memo.set(key,res);\n  return res;\n};\nconsole.log(go(0,0)?'YES':'NO');"
+    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').replace(/\\n$/,'').split('\\n');\nconst s=(lines[0]||'').trim();\nconst t=(lines[1]||'').trim();\nconst memo=new Map();\nconst go=(i,j)=>{\n  if(i===s.length) return true;\n  if(j===t.length) return false;\n  const key=i+','+j;\n  if(memo.has(key)) return memo.get(key);\n  let res=go(i,j+1);\n  if(!res && s[i]===t[j]) res=go(i+1,j+1);\n  memo.set(key,res);\n  return res;\n};\nconsole.log(go(0,0)?'YES':'NO');",
+    "statement_en": "## Problem\n\nYou are given two strings s and t. Decide whether s is a subsequence of t, meaning all characters of s appear in t in the same order, without changing the order of any character, though not necessarily next to each other.\n\nPrint YES if s is a subsequence of t and NO otherwise.\n\nFor example, s = \"abc\" and t = \"ahbgdc\" give YES, since a comes first, then b, then c; s = \"axc\" and t = \"ahbgdc\" give NO because there is no x; and an empty s with t = \"abc\" gives YES, since the empty string is a subsequence of anything.",
+    "input_format_en": "The first line has s. The second line has t.",
+    "output_format_en": "Print YES or NO.",
+    "constraints_en": [
+      "0 ≤ length of s ≤ 100000",
+      "0 ≤ length of t ≤ 100000",
+      "Lowercase English letters",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "search-in-2d-matrix",

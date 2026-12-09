@@ -70,7 +70,14 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nif(n<2){ console.log(0); process.exit(0); }\nconst comp=new Uint8Array(n+1);\nlet c=0;\nfor(let i=2;i<=n;i++){\n  if(!comp[i]){ c++; for(let j=i*i;j<=n;j+=i) comp[j]=1; }\n}\nconsole.log(c);",
-    "brute": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nlet c=0;\nfor(let x=2;x<=n;x++){ let p=true; for(let d=2;d*d<=x;d++) if(x%d===0){ p=false; break; } if(p) c++; }\nconsole.log(c);"
+    "brute": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nlet c=0;\nfor(let x=2;x<=n;x++){ let p=true; for(let d=2;d*d<=x;d++) if(x%d===0){ p=false; break; } if(p) c++; }\nconsole.log(c);",
+    "statement_en": "## Problem\n\nYou are given an integer n. Count how many primes are less than or equal to n. A prime is divisible only by itself and by 1, and 1 is not prime.\n\nTrying to divide every number by all the smaller ones takes far too long for a large n. There is an older, faster way: start at 2, and whenever you meet a number that has not been marked yet, mark all of its multiples as composite.\n\nFor example, the primes up to 10 are 2, 3, 5 and 7, so the answer is 4, while n = 1 gives 0.",
+    "input_format_en": "A single line with the integer n.",
+    "output_format_en": "Print a single integer: the number of primes from 2 to n.",
+    "constraints_en": [
+      "0 ≤ n ≤ 10^7",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "count-connected-components",
@@ -445,6 +452,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').split('\\n');\nconst n=Number(lines[0].trim());\nconst strs=lines.slice(1,1+n).map((s)=>s.replace(/\\r$/,''));\nconst first=strs[0]||'';\nlet len=0;\nfor(let i=0;i<first.length;i++){\n  let ok=true;\n  for(const s of strs) if(i>=s.length || s[i]!==first[i]){ ok=false; break; }\n  if(!ok) break;\n  len++;\n}\nconsole.log(len);",
-    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').split('\\n');\nconst n=Number(lines[0].trim());\nconst strs=lines.slice(1,1+n).map((s)=>s.replace(/\\r$/,''));\nlet len=0;\nwhile(true){\n  const ch=(strs[0]||'')[len];\n  if(ch===undefined) break;\n  if(strs.some((s)=>s[len]!==ch)) break;\n  len++;\n}\nconsole.log(len);"
+    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').split('\\n');\nconst n=Number(lines[0].trim());\nconst strs=lines.slice(1,1+n).map((s)=>s.replace(/\\r$/,''));\nlet len=0;\nwhile(true){\n  const ch=(strs[0]||'')[len];\n  if(ch===undefined) break;\n  if(strs.some((s)=>s[len]!==ch)) break;\n  len++;\n}\nconsole.log(len);",
+    "statement_en": "## Problem\n\nYou are given n strings. Find the length of the longest prefix shared by all of them. A prefix is the first k characters of a string, and if the strings do not even share their first character the answer is 0.\n\nFor example, [\"flower\", \"flow\", \"flight\"] shares the prefix \"fl\", so the answer is 2, while [\"dog\", \"racecar\", \"car\"] shares nothing, so the answer is 0.\n\nAll strings are lowercase English letters, so there are no spaces or punctuation to trip over.",
+    "input_format_en": "The first line has n. Each of the next n lines has one string.",
+    "output_format_en": "Print the length of the longest common prefix.",
+    "constraints_en": [
+      "1 ≤ n ≤ 1000",
+      "1 ≤ length of a string ≤ 1000",
+      "Characters are a-z only",
+      "Time limit: 1 second"
+    ]
   }
 ]

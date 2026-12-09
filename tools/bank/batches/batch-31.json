@@ -273,7 +273,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst raw=fs.readFileSync(0,'utf8').split('\\n');\nconst a=(raw[0]??'').replace(/\\r/g,'').trim();\nconst b=(raw[1]??'').replace(/\\r/g,'').trim();\nconsole.log(a.length===b.length && (a+a).includes(b) ? 'YES' : 'NO');",
-    "brute": "const fs=require('fs');\nconst raw=fs.readFileSync(0,'utf8').split('\\n');\nconst a=(raw[0]??'').replace(/\\r/g,'').trim();\nconst b=(raw[1]??'').replace(/\\r/g,'').trim();\nif(a.length!==b.length){ console.log('NO'); }\nelse {\n  let ok=false;\n  for(let k=0;k<a.length;k++){\n    const rot=a.slice(k)+a.slice(0,k);\n    if(rot===b){ ok=true; break; }\n  }\n  console.log(ok?'YES':'NO');\n}"
+    "brute": "const fs=require('fs');\nconst raw=fs.readFileSync(0,'utf8').split('\\n');\nconst a=(raw[0]??'').replace(/\\r/g,'').trim();\nconst b=(raw[1]??'').replace(/\\r/g,'').trim();\nif(a.length!==b.length){ console.log('NO'); }\nelse {\n  let ok=false;\n  for(let k=0;k<a.length;k++){\n    const rot=a.slice(k)+a.slice(0,k);\n    if(rot===b){ ok=true; break; }\n  }\n  console.log(ok?'YES':'NO');\n}",
+    "statement_en": "## Problem\n\nYou are given two strings a and b. The string b is a rotation of a if you can reach it by taking a suffix of a and moving it to the front, that is, by turning the string.\n\nFor example, with a = \"abcde\" and b = \"cdeab\" the answer is YES, while a = \"abc\" with b = \"acb\" gives NO. If the lengths differ the answer is NO at once.\n\nThere is a neat trick: b is a rotation of a exactly when b appears inside a + a. You do not need to try every rotation of a one by one.",
+    "input_format_en": "The first line has the string a. The second line has the string b.",
+    "output_format_en": "Print YES or NO.",
+    "constraints_en": [
+      "1 ≤ length of either string ≤ 100000",
+      "Characters are a-z only",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "min-difference-pair",

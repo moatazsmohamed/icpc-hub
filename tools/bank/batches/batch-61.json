@@ -270,7 +270,16 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst [na,nb,k]=lines[0].trim().split(/\\s+/).map(Number);\nconst a=lines[1].trim().split(/\\s+/).map(Number);\nconst b=lines[2].trim().split(/\\s+/).map(Number);\nconst heap=[[a[0]+b[0],0,0]];\nconst push=(item)=>{\n  heap.push(item);\n  let i=heap.length-1;\n  while(i>0){\n    const par=Math.floor((i-1)/2);\n    if(heap[par][0]>heap[i][0] || (heap[par][0]===heap[i][0] && (heap[par][1]>heap[i][1] || (heap[par][1]===heap[i][1] && heap[par][2]>heap[i][2])))){\n      const t=heap[par]; heap[par]=heap[i]; heap[i]=t; i=par;\n    } else break;\n  }\n};\nconst pop=()=>{\n  const top=heap[0];\n  const last=heap.pop();\n  if(heap.length){\n    heap[0]=last;\n    let i=0;\n    for(;;){\n      const l=2*i+1, r=2*i+2;\n      let best=i;\n      const less=(x,y)=>heap[x][0]<heap[y][0] || (heap[x][0]===heap[y][0] && (heap[x][1]<heap[y][1] || (heap[x][1]===heap[y][1] && heap[x][2]<heap[y][2])));\n      if(l<heap.length && less(l,best)) best=l;\n      if(r<heap.length && less(r,best)) best=r;\n      if(best===i) break;\n      const t=heap[best]; heap[best]=heap[i]; heap[i]=t; i=best;\n    }\n  }\n  return top;\n};\nconst seen=new Set(['0,0']);\nconst out=[];\nfor(let t=0;t<k && heap.length;t++){\n  const [s,i,j]=pop();\n  out.push(a[i]+' '+b[j]);\n  if(i+1<na && !seen.has((i+1)+','+j)){ seen.add((i+1)+','+j); push([a[i+1]+b[j],i+1,j]); }\n  if(j+1<nb && !seen.has(i+','+(j+1))){ seen.add(i+','+(j+1)); push([a[i]+b[j+1],i,j+1]); }\n}\nconsole.log(out.join('\\n'));",
-    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst [na,nb,k]=lines[0].trim().split(/\\s+/).map(Number);\nconst a=lines[1].trim().split(/\\s+/).map(Number);\nconst b=lines[2].trim().split(/\\s+/).map(Number);\nconst all=[];\nfor(let i=0;i<na;i++) for(let j=0;j<nb;j++) all.push([a[i]+b[j],a[i],b[j],i,j]);\nall.sort((x,y)=> x[0]-y[0] || x[1]-y[1] || x[3]-y[3] || x[4]-y[4]);\nconsole.log(all.slice(0,k).map(p=>p[1]+' '+p[2]).join('\\n'));"
+    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst [na,nb,k]=lines[0].trim().split(/\\s+/).map(Number);\nconst a=lines[1].trim().split(/\\s+/).map(Number);\nconst b=lines[2].trim().split(/\\s+/).map(Number);\nconst all=[];\nfor(let i=0;i<na;i++) for(let j=0;j<nb;j++) all.push([a[i]+b[j],a[i],b[j],i,j]);\nall.sort((x,y)=> x[0]-y[0] || x[1]-y[1] || x[3]-y[3] || x[4]-y[4]);\nconsole.log(all.slice(0,k).map(p=>p[1]+' '+p[2]).join('\\n'));",
+    "statement_en": "## Problem\n\nYou are given two arrays sorted in increasing order. A pair is one element of the first array together with one element of the second. Find the k pairs with the smallest sums, listed from the smallest sum up, and with the smaller first element first when two sums are equal.\n\nFor example, with the arrays [1, 7, 11] and [2, 4, 6] and k = 3 the pairs are (1,2), (1,4) and (1,6). With k = 4 the pair (7,2) is added.",
+    "input_format_en": "The first line has the lengths of the two arrays and k. The second line has the elements of the first array. The third line has the elements of the second array.",
+    "output_format_en": "Print k lines, each with the two elements of one pair separated by a space.",
+    "constraints_en": [
+      "1 ≤ length of each array ≤ 1000",
+      "1 ≤ k ≤ 1000",
+      "Both arrays are sorted in increasing order",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "cherry-pickup-max",

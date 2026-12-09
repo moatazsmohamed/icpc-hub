@@ -517,7 +517,16 @@
       }
     ],
     "solution": "const s = require('fs').readFileSync(0, 'utf8').trim();\nlet lo = 0, hi = 0;\nfor (const ch of s) {\n  if (ch === '(') { lo += 1; hi += 1; }\n  else if (ch === ')') { lo -= 1; hi -= 1; }\n  else { lo -= 1; hi += 1; }\n  if (hi < 0) { console.log('NO'); process.exit(0); }\n  if (lo < 0) lo = 0;\n}\nconsole.log(lo === 0 ? 'YES' : 'NO');",
-    "brute": "const s = require('fs').readFileSync(0, 'utf8').trim();\nlet states = new Set([0]);\nfor (const ch of s) {\n  const next = new Set();\n  for (const depth of states) {\n    if (ch === '(') next.add(depth + 1);\n    else if (ch === ')') { if (depth > 0) next.add(depth - 1); }\n    else { next.add(depth); next.add(depth + 1); if (depth > 0) next.add(depth - 1); }\n  }\n  states = next;\n  if (states.size === 0) break;\n}\nconsole.log(states.has(0) ? 'YES' : 'NO');"
+    "brute": "const s = require('fs').readFileSync(0, 'utf8').trim();\nlet states = new Set([0]);\nfor (const ch of s) {\n  const next = new Set();\n  for (const depth of states) {\n    if (ch === '(') next.add(depth + 1);\n    else if (ch === ')') { if (depth > 0) next.add(depth - 1); }\n    else { next.add(depth); next.add(depth + 1); if (depth > 0) next.add(depth - 1); }\n  }\n  states = next;\n  if (states.size === 0) break;\n}\nconsole.log(states.has(0) ? 'YES' : 'NO');",
+    "statement_en": "## Problem\n\nYou are given a string made of three kinds of characters: (, ) and *.\n\nThe character * may stand for an opening parenthesis, a closing parenthesis, or nothing at all, and you choose which. Decide whether some choice makes the whole string a balanced sequence of parentheses.\n\nPrint YES if it is possible and NO if it is not.\n\nFor example, (*) can become (), so the answer is YES; ((* cannot be balanced, so NO; and a single * can become nothing, so YES.",
+    "input_format_en": "A single line with the string.",
+    "output_format_en": "Print YES or NO.",
+    "constraints_en": [
+      "1 ≤ length of the string ≤ 2000",
+      "The string contains only (, ) and *",
+      "Time limit: 1 second",
+      "Memory limit: 256 megabytes"
+    ]
   },
   {
     "slug": "count-numbers-with-four-divisors",

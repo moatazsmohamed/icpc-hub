@@ -65,7 +65,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nlet v=0;\nfor(const ch of s) if('aeiou'.includes(ch)) v++;\nconsole.log(s.length-v);",
-    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nlet out='';\nfor(const ch of s) if('aeiou'.indexOf(ch)===-1) out+=ch;\nconsole.log(out.length);"
+    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nlet out='';\nfor(const ch of s) if('aeiou'.indexOf(ch)===-1) out+=ch;\nconsole.log(out.length);",
+    "statement_en": "## Problem\n\nYou are given a string of lowercase English letters. Remove every vowel (a, e, i, o, u) and print the length of what is left.\n\nFor example, \"hello\" keeps h, l and l, so the answer is 3; \"aeiou\" gives 0; and \"xyz\" gives 3.\n\nWalk over the characters and count the ones that are not vowels.",
+    "input_format_en": "A single line with the string.",
+    "output_format_en": "Print the length.",
+    "constraints_en": [
+      "1 ≤ length ≤ 200000",
+      "Lowercase English letters",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "hamming-distance",

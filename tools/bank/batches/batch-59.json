@@ -138,7 +138,16 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst s=lines[0].trim();\nconst r=Number(lines[1]);\nif(r===1){ console.log(s); process.exit(0); }\nconst rows=Array.from({length:r},()=>'');\nlet row=0, dir=1;\nfor(const ch of s){\n  rows[row]+=ch;\n  if(row===0) dir=1;\n  else if(row===r-1) dir=-1;\n  row+=dir;\n}\nconsole.log(rows.join(''));",
-    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst s=lines[0].trim();\nconst r=Number(lines[1]);\nif(r===1){ console.log(s); process.exit(0); }\nconst grid=[];\nconst rows=Array.from({length:r},()=>[]);\nlet row=0, down=true;\nfor(let i=0;i<s.length;i++){\n  rows[row].push(s[i]);\n  if(down){\n    if(row===r-1){ down=false; row--; }\n    else row++;\n  } else {\n    if(row===0){ down=true; row++; }\n    else row--;\n  }\n}\nconsole.log(rows.map(x=>x.join('')).join(''));"
+    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst s=lines[0].trim();\nconst r=Number(lines[1]);\nif(r===1){ console.log(s); process.exit(0); }\nconst grid=[];\nconst rows=Array.from({length:r},()=>[]);\nlet row=0, down=true;\nfor(let i=0;i<s.length;i++){\n  rows[row].push(s[i]);\n  if(down){\n    if(row===r-1){ down=false; row--; }\n    else row++;\n  } else {\n    if(row===0){ down=true; row++; }\n    else row--;\n  }\n}\nconsole.log(rows.map(x=>x.join('')).join(''));",
+    "statement_en": "## Problem\n\nYou are given a string s and a number of rows r. Write the characters of s in a zigzag over r rows: the first character goes in the first row, then you move down row by row to the last one, then back up row by row to the first, and so on.\n\nWhen every character has been placed, read the rows one after another from the first to the last and join them into one string.\n\nFor example, \"PAYPALISHIRING\" with r = 3 gives the rows \"PAHN\", \"APLSIIG\" and \"YIR\", so the result is \"PAHNAPLSIIGYIR\". The same string with r = 4 gives \"PINALSIGYAHRPI\", and with r = 1 the result is the string itself.",
+    "input_format_en": "The first line has the string s. The second line has r.",
+    "output_format_en": "Print the converted string.",
+    "constraints_en": [
+      "1 ≤ length of the string ≤ 1000",
+      "1 ≤ r ≤ 20",
+      "Capital English letters",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "remove-k-digits-min",

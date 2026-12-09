@@ -489,7 +489,16 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], m=d[1];\nconst adj=Array.from({length:n+1},()=>[]);\nlet p=2;\nfor(let i=0;i<m;i++){ const u=d[p++], v=d[p++]; adj[u].push(v); adj[v].push(u); }\nconst s=d[p], t=d[p+1];\nconst seen=new Array(n+1).fill(false);\nconst q=[s]; seen[s]=true;\nfor(let h=0;h<q.length;h++){\n  const u=q[h];\n  for(const v of adj[u]) if(!seen[v]){ seen[v]=true; q.push(v); }\n}\nconsole.log(seen[t]?'YES':'NO');",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], m=d[1];\nconst adj=Array.from({length:n+1},()=>[]);\nlet p=2;\nfor(let i=0;i<m;i++){ const u=d[p++], v=d[p++]; adj[u].push(v); adj[v].push(u); }\nconst s=d[p], t=d[p+1];\nconst seen=new Array(n+1).fill(false);\nconst st=[s]; seen[s]=true;\nwhile(st.length){\n  const u=st.pop();\n  for(const v of adj[u]) if(!seen[v]){ seen[v]=true; st.push(v); }\n}\nconsole.log(seen[t]?'YES':'NO');"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], m=d[1];\nconst adj=Array.from({length:n+1},()=>[]);\nlet p=2;\nfor(let i=0;i<m;i++){ const u=d[p++], v=d[p++]; adj[u].push(v); adj[v].push(u); }\nconst s=d[p], t=d[p+1];\nconst seen=new Array(n+1).fill(false);\nconst st=[s]; seen[s]=true;\nwhile(st.length){\n  const u=st.pop();\n  for(const v of adj[u]) if(!seen[v]){ seen[v]=true; st.push(v); }\n}\nconsole.log(seen[t]?'YES':'NO');",
+    "statement_en": "## Problem\n\nYou are given an undirected graph with n vertices and m edges, plus two vertices u and v.\n\nDecide whether a path exists between them, meaning you can walk along the edges from u until you reach v. Print YES if such a path exists and NO if it does not.\n\nFor example, in a graph with the edges 1-2 and 3-4 there is no path between 1 and 3, so the answer is NO.",
+    "input_format_en": "The first line has n and m. Each of the next m lines has the endpoints of one edge. The last line has the two vertices to check.",
+    "output_format_en": "Print YES or NO.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "0 ≤ m ≤ 200000",
+      "1 ≤ u, v ≤ n",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "single-number-three",

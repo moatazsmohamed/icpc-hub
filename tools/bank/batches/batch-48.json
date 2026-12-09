@@ -338,7 +338,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconst last=new Map();\nlet left=0, total=0;\nfor(let right=0;right<s.length;right++){\n  const ch=s[right];\n  if(last.has(ch) && last.get(ch)>=left) left=last.get(ch)+1;\n  last.set(ch,right);\n  total+=right-left+1;\n}\nconsole.log(total);",
-    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nlet c=0;\nfor(let i=0;i<s.length;i++){\n  const seen=new Set();\n  for(let j=i;j<s.length;j++){\n    if(seen.has(s[j])) break;\n    seen.add(s[j]);\n    c++;\n  }\n}\nconsole.log(c);"
+    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nlet c=0;\nfor(let i=0;i<s.length;i++){\n  const seen=new Set();\n  for(let j=i;j<s.length;j++){\n    if(seen.has(s[j])) break;\n    seen.add(s[j]);\n    c++;\n  }\n}\nconsole.log(c);",
+    "statement_en": "## Problem\n\nYou are given a string of lowercase English letters. Count the contiguous substrings in which all characters are different, that is, no character repeats inside the substring.\n\nFor example, in \"abc\" every substring qualifies, so the answer is 6. In \"aba\" the substrings a, b, a, ab and ba qualify while aba does not, so the answer is 5. In \"aa\" the substrings a, a and aa give 2, because aa is rejected.\n\nA sliding window does it: at every step the number of valid substrings ending at the current position is the length of the current window.",
+    "input_format_en": "A single line with the string.",
+    "output_format_en": "Print the number of substrings.",
+    "constraints_en": [
+      "1 ≤ length of the string ≤ 200000",
+      "Lowercase English letters",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "count-distinct-palindromic-substrings",

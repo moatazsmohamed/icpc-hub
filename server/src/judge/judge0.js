@@ -80,6 +80,31 @@ function newerVersion(a, b) {
 }
 
 /**
+ * اختيار نسخة اللغة من قايمة Judge0 — دالة نقية عشان تتختبر من غير شبكة.
+ *
+ * الأولوية: النسخة المثبتة في languages.js (pin) لو موجودة، وإلا أحدث نسخة
+ * بتطابق النمط. التثبيت مقصود: خدمة عامة بتضيف نسخ جديدة من غير إعلان،
+ * وإحنا عايزين نفس الحل ياخد نفس الحكم النهاردة وبعد شهر. لو النسخة المثبتة
+ * اتشالت من عندهم، بنرجع لأحدث نسخة بدل ما نوقف التصحيح.
+ */
+export function chooseLanguageId(list, meta) {
+  const pattern = meta?.judge0?.namePattern;
+  const matches = (Array.isArray(list) ? list : []).filter((entry) =>
+    pattern ? pattern.test(String(entry?.name ?? '')) : false,
+  );
+  if (!matches.length) return null;
+
+  const pin = meta?.judge0?.pin;
+  if (pin) {
+    const pinned = matches.find((entry) => String(entry?.name ?? '') === pin);
+    if (pinned) return pinned.id;
+  }
+
+  const sorted = [...matches].sort(newerVersion);
+  return sorted[sorted.length - 1].id;
+}
+
+/**
  * اختيار language_id من قايمة اللغات اللي النسخة المستضافة بتعلنها — مش من
  * رقم محفوظ في الكود، عشان النسخة اللي مش عندها Python 3.13 تفضل شغالة.
  */
@@ -103,14 +128,12 @@ export async function pickLanguageId(language) {
     languageCacheAt = now;
   }
 
-  const pattern = meta.judge0?.namePattern;
-  const matches = languageCache.filter((entry) => (pattern ? pattern.test(String(entry?.name ?? '')) : false));
-  if (!matches.length) {
+  const id = chooseLanguageId(languageCache, meta);
+  if (id === null) {
     // اللغة مش متسطّبة على النسخة دي: خطأ تصحيح واضح، مش "جواب غلط".
     throw judge0Error(`Judge0 مش بيدعم ${language}`, 'judge0_language_unavailable');
   }
-  matches.sort(newerVersion);
-  return matches[matches.length - 1].id;
+  return id;
 }
 
 function submissionFor(job, languageId, test) {

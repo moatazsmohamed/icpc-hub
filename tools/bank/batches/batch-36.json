@@ -64,7 +64,14 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nlet row=[1n];\nfor(let i=1;i<n;i++){\n  const next=[1n];\n  for(let j=1;j<row.length;j++) next.push(row[j-1]+row[j]);\n  next.push(1n);\n  row=next;\n}\nconsole.log(row.join(' '));",
-    "brute": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nfunction fact(k){ let r=1n; for(let i=2n;i<=BigInt(k);i++) r*=i; return r; }\nconst out=[];\nfor(let k=0;k<n;k++) out.push(fact(n-1)/(fact(k)*fact(n-1-k)));\nconsole.log(out.join(' '));"
+    "brute": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nfunction fact(k){ let r=1n; for(let i=2n;i<=BigInt(k);i++) r*=i; return r; }\nconst out=[];\nfor(let k=0;k<n;k++) out.push(fact(n-1)/(fact(k)*fact(n-1-k)));\nconsole.log(out.join(' '));",
+    "statement_en": "## Problem\n\nPascal's triangle starts with 1 in the first row, and every element is the sum of the two elements above it. Given a row number n, counting from 1, print the elements of that row.\n\nFor example, the first row is [1], the second [1, 1], the third [1, 2, 1] and the fourth [1, 3, 3, 1].\n\nYou can build the rows one after another, or compute each element directly with the binomial coefficient C(n-1, k). The numbers grow quickly, so watch their size for large rows.",
+    "input_format_en": "A single line with the row number n.",
+    "output_format_en": "Print the elements of the row separated by spaces.",
+    "constraints_en": [
+      "1 ≤ n ≤ 60",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "count-vowel-substrings",
@@ -73,7 +80,7 @@
     "title_en": "Substrings Starting and Ending With Vowel",
     "topic": "Strings",
     "difficulty": "Easy",
-    "statement_ar": "## المسألة\n\nعندك نص مكوّن من حروف إنجليزية صغيرة. المطلوب عدد الأجزاء المتصلة اللي أول حرف فيها حرف متحرك وآخر حرف فيها حرف متحرك (a, e, i, o, u).\n\nمثال: \"aba\" الجزء \"aba\" بس هو اللي بيبدأ وينتهي بحرف متحرك، فالجواب 1. و\"aeiou\" كل جزء فيه ينفع، فالجواب 15. و\"bcd\" الجواب 0.\n\nالحرف اللي في النص مش متحرك مش بيأثر، المهم الطرفين. لو عندك k حرف متحرك، فعدد أزواجهم بالترتيب k×(k+1)/2.",
+    "statement_ar": "## المسألة\n\nعندك نص مكوّن من حروف إنجليزية صغيرة. المطلوب عدد الأجزاء المتصلة اللي أول حرف فيها حرف متحرك وآخر حرف فيها حرف متحرك (a, e, i, o, u).\n\nمثال: \"aba\" الأجزاء اللي بتدأ وتنتهي بحرف متحرك هي a و aba و a، فالجواب 3. و\"aeiou\" كل جزء فيه ينفع، فالجواب 15. و\"bcd\" الجواب 0.\n\nالحرف اللي في النص مش متحرك مش بيأثر، المهم الطرفين. لو عندك k حرف متحرك، فعدد أزواجهم بالترتيب k×(k+1)/2.",
     "input_format": "سطر واحد فيه النص.",
     "output_format": "اطبع عدد الأجزاء.",
     "constraints": [
@@ -132,7 +139,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nlet k=0;\nfor(const ch of s) if('aeiou'.includes(ch)) k++;\nconsole.log(k*(k+1)/2);",
-    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconst v='aeiou';\nlet c=0;\nfor(let i=0;i<s.length;i++) for(let j=i;j<s.length;j++) if(v.includes(s[i])&&v.includes(s[j])) c++;\nconsole.log(c);"
+    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconst v='aeiou';\nlet c=0;\nfor(let i=0;i<s.length;i++) for(let j=i;j<s.length;j++) if(v.includes(s[i])&&v.includes(s[j])) c++;\nconsole.log(c);",
+    "statement_en": "## Problem\n\nYou are given a string of lowercase English letters. Count the contiguous substrings whose first and last characters are both vowels (a, e, i, o, u).\n\nFor example, in \"aba\" the three substrings a, aba and a qualify, so the answer is 3, while \"bcd\" has none, so 0.\n\nWhat matters is only the two ends, not the letters between them. With k vowels in the string there are k×(k+1)/2 such substrings.",
+    "input_format_en": "A single line with the string.",
+    "output_format_en": "Print the number of substrings.",
+    "constraints_en": [
+      "1 ≤ length of the string ≤ 200000",
+      "Lowercase English letters",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "set-matrix-zeroes",
@@ -200,7 +215,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst n=d[p++], m=d[p++];\nconst g=[];\nfor(let i=0;i<n;i++){ const row=[]; for(let j=0;j<m;j++) row.push(d[p++]); g.push(row); }\nconst zeroRow=new Array(n).fill(false), zeroCol=new Array(m).fill(false);\nfor(let i=0;i<n;i++) for(let j=0;j<m;j++) if(g[i][j]===0){ zeroRow[i]=true; zeroCol[j]=true; }\nfor(let i=0;i<n;i++) for(let j=0;j<m;j++) if(zeroRow[i]||zeroCol[j]) g[i][j]=0;\nconsole.log(g.map((r)=>r.join(' ')).join('\\n'));",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst n=d[p++], m=d[p++];\nconst g=[];\nfor(let i=0;i<n;i++){ const row=[]; for(let j=0;j<m;j++) row.push(d[p++]); g.push(row); }\nconst out=g.map((r)=>r.slice());\nfor(let i=0;i<n;i++) for(let j=0;j<m;j++) if(g[i][j]===0){\n  for(let c=0;c<m;c++) out[i][c]=0;\n  for(let r=0;r<n;r++) out[r][j]=0;\n}\nconsole.log(out.map((r)=>r.join(' ')).join('\\n'));"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst n=d[p++], m=d[p++];\nconst g=[];\nfor(let i=0;i<n;i++){ const row=[]; for(let j=0;j<m;j++) row.push(d[p++]); g.push(row); }\nconst out=g.map((r)=>r.slice());\nfor(let i=0;i<n;i++) for(let j=0;j<m;j++) if(g[i][j]===0){\n  for(let c=0;c<m;c++) out[i][c]=0;\n  for(let r=0;r<n;r++) out[r][j]=0;\n}\nconsole.log(out.map((r)=>r.join(' ')).join('\\n'));",
+    "statement_en": "## Problem\n\nYou are given a two-dimensional array of size n×m. If any element is zero, set every element of its row and of its column to zero, then print the final array.\n\nFor example, [[1, 1, 1], [1, 0, 1], [1, 1, 1]] becomes [[1, 0, 1], [0, 0, 0], [1, 0, 1]], with the second row and the second column all zero.\n\nMind that zeroing while you scan would make the new zeros wipe out rows and columns that should stay, so record the positions of the original zeros first.",
+    "input_format_en": "The first line has n and m. Each of the next n lines has m integers.",
+    "output_format_en": "Print n lines of m integers separated by spaces.",
+    "constraints_en": [
+      "1 ≤ n, m ≤ 500",
+      "-10^9 ≤ values ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "find-all-duplicates",
@@ -269,7 +292,16 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nconst res=[];\nfor(let i=0;i<n;i++){\n  const idx=Math.abs(a[i])-1;\n  if(a[idx]<0) res.push(Math.abs(a[i]));\n  else a[idx]=-a[idx];\n}\nres.sort((x,y)=>x-y);\nconsole.log(res.join(' '));",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nconst cnt=new Map();\nfor(const x of a) cnt.set(x,(cnt.get(x)??0)+1);\nconst res=[];\nfor(const [v,c] of cnt) if(c===2) res.push(v);\nres.sort((x,y)=>x-y);\nconsole.log(res.join(' '));"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nconst cnt=new Map();\nfor(const x of a) cnt.set(x,(cnt.get(x)??0)+1);\nconst res=[];\nfor(const [v,c] of cnt) if(c===2) res.push(v);\nres.sort((x,y)=>x-y);\nconsole.log(res.join(' '));",
+    "statement_en": "## Problem\n\nYou are given an array of n integers where every value lies between 1 and n and appears once or twice. Print the values that appear twice, in increasing order and separated by spaces.\n\nFor example, [4, 3, 2, 7, 8, 2, 3, 1] repeats 2 and 3, so the answer is \"2 3\".\n\nSince every value lies in 1..n, the positions of the array itself can serve as marks instead of an extra map: when you see a value, mark its position, and a position already marked belongs to a repeated value.",
+    "input_format_en": "The first line has n. The second line has n integers.",
+    "output_format_en": "Print the repeated values in increasing order separated by spaces.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "1 ≤ values ≤ n",
+      "Every value appears once or twice",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "min-swaps-to-group-ones",
@@ -337,7 +369,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nconst ones=a.reduce((s,x)=>s+x,0);\nif(ones===0||ones===1){ console.log(0); process.exit(0); }\nconst b=a.concat(a);\nlet zeros=0;\nfor(let i=0;i<ones;i++) if(b[i]===0) zeros++;\nlet best=zeros;\nfor(let i=ones;i<b.length&&i<2*n;i++){\n  if(b[i]===0) zeros++;\n  if(b[i-ones]===0) zeros--;\n  if(zeros<best) best=zeros;\n}\nconsole.log(best);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nconst ones=a.reduce((s,x)=>s+x,0);\nif(ones===0) { console.log(0); process.exit(0); }\nlet best=Infinity;\nfor(let s=0;s<n;s++){\n  let zeros=0;\n  for(let i=0;i<ones;i++) if(a[(s+i)%n]===0) zeros++;\n  if(zeros<best) best=zeros;\n}\nconsole.log(best);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nconst ones=a.reduce((s,x)=>s+x,0);\nif(ones===0) { console.log(0); process.exit(0); }\nlet best=Infinity;\nfor(let s=0;s<n;s++){\n  let zeros=0;\n  for(let i=0;i<ones;i++) if(a[(s+i)%n]===0) zeros++;\n  if(zeros<best) best=zeros;\n}\nconsole.log(best);",
+    "statement_en": "## Problem\n\nYou are given an array of zeros and ones. Find the smallest number of swaps, between any two elements, that puts all the ones next to each other in one contiguous block.\n\nFor example, [1, 0, 1, 0, 1] holds three ones and the first three positions hold two zeros, so two swaps are enough. [1, 1, 1] needs 0.\n\nIf there are k ones, you are looking for a window of length k that contains as few zeros as possible. Think sliding window.",
+    "input_format_en": "The first line has n. The second line has n values, each 0 or 1.",
+    "output_format_en": "Print the smallest number of swaps.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "Every value is 0 or 1",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "longest-valid-parentheses",
@@ -405,6 +445,14 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconst st=[-1];\nlet best=0;\nfor(let i=0;i<s.length;i++){\n  if(s[i]==='(') st.push(i);\n  else {\n    st.pop();\n    if(st.length===0) st.push(i);\n    else best=Math.max(best, i-st[st.length-1]);\n  }\n}\nconsole.log(best);",
-    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nlet best=0;\nfor(let i=0;i<s.length;i++){\n  let bal=0, ok=true;\n  for(let j=i;j<s.length;j++){\n    if(s[j]==='(') bal++; else bal--;\n    if(bal<0){ ok=false; break; }\n    if(bal===0) best=Math.max(best, j-i+1);\n  }\n}\nconsole.log(best);"
+    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nlet best=0;\nfor(let i=0;i<s.length;i++){\n  let bal=0, ok=true;\n  for(let j=i;j<s.length;j++){\n    if(s[j]==='(') bal++; else bal--;\n    if(bal<0){ ok=false; break; }\n    if(bal===0) best=Math.max(best, j-i+1);\n  }\n}\nconsole.log(best);",
+    "statement_en": "## Problem\n\nYou are given a string made of parentheses only, ( and ). Find the length of the longest contiguous substring that is a correctly balanced sequence of parentheses.\n\nFor example, in \"(()\" the longest valid part is \"()\" of length 2, and in \")()())\" it is \"()()\" of length 4. An empty string has answer 0, and \")(\" has answer 0 as well.\n\nA plain counter is not enough, because one extra closing parenthesis can cut a run in two. Think of a stack that stores the positions of opening parentheses, or of a dynamic program over the last position.",
+    "input_format_en": "A single line with the string, which may be empty.",
+    "output_format_en": "Print the length of the longest valid substring.",
+    "constraints_en": [
+      "0 ≤ length of the string ≤ 200000",
+      "Only the characters ( and ) appear",
+      "Time limit: 1 second"
+    ]
   }
 ]

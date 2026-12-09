@@ -68,7 +68,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').replace(/\\r/g,'').trim();\nlet best=0;\nconst expand=(l,r)=>{ while(l>=0 && r<s.length && s[l]===s[r]){ l--; r++; } return r-l-1; };\nfor(let i=0;i<s.length;i++){\n  best=Math.max(best, expand(i,i), expand(i,i+1));\n}\nconsole.log(best);",
-    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').replace(/\\r/g,'').trim();\nconst isPal=(a,b)=>{ while(a<b){ if(s[a]!==s[b]) return false; a++; b--; } return true; };\nlet best=0;\nfor(let i=0;i<s.length;i++) for(let j=i;j<s.length;j++) if(j-i+1>best && isPal(i,j)) best=j-i+1;\nconsole.log(best);"
+    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').replace(/\\r/g,'').trim();\nconst isPal=(a,b)=>{ while(a<b){ if(s[a]!==s[b]) return false; a++; b--; } return true; };\nlet best=0;\nfor(let i=0;i<s.length;i++) for(let j=i;j<s.length;j++) if(j-i+1>best && isPal(i,j)) best=j-i+1;\nconsole.log(best);",
+    "statement_en": "## Problem\n\nYou are given a string of lowercase English letters. A palindrome reads the same from left to right and from right to left. Find the length of the longest palindromic substring, which must be contiguous.\n\nFor example, \"babad\" has \"bab\" and \"aba\" of length 3, and \"cbbd\" has \"bb\" of length 2. A single character is always a palindrome, so the answer is at least 1.",
+    "input_format_en": "A single line with the string.",
+    "output_format_en": "Print the length of the longest palindromic substring.",
+    "constraints_en": [
+      "1 ≤ length of the string ≤ 2000",
+      "Characters are a-z only",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "shortest-path-unweighted-bfs",
@@ -140,7 +148,16 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], m=d[1];\nconst adj=Array.from({length:n+1},()=>[]);\nfor(let i=0;i<m;i++){ const a=d[2+2*i], b=d[3+2*i]; adj[a].push(b); adj[b].push(a); }\nconst dist=new Int32Array(n+1).fill(-1);\ndist[1]=0;\nconst q=[1];\nfor(let h=0;h<q.length;h++){\n  const v=q[h];\n  for(const w of adj[v]) if(dist[w]===-1){ dist[w]=dist[v]+1; q.push(w); }\n}\nconsole.log(dist[n]);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], m=d[1];\nconst adj=Array.from({length:n+1},()=>[]);\nfor(let i=0;i<m;i++){ const a=d[2+2*i], b=d[3+2*i]; adj[a].push(b); adj[b].push(a); }\n// DFS على كل المسارات البسيطة ونجيب الأقل\nlet best=Infinity;\nconst seen=new Uint8Array(n+1);\nconst go=(v, len)=>{\n  if(len>=best) return;\n  if(v===n){ best=len; return; }\n  for(const w of adj[v]) if(!seen[w]){ seen[w]=1; go(w,len+1); seen[w]=0; }\n};\nseen[1]=1;\ngo(1,0);\nconsole.log(best===Infinity?-1:best);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], m=d[1];\nconst adj=Array.from({length:n+1},()=>[]);\nfor(let i=0;i<m;i++){ const a=d[2+2*i], b=d[3+2*i]; adj[a].push(b); adj[b].push(a); }\n// DFS على كل المسارات البسيطة ونجيب الأقل\nlet best=Infinity;\nconst seen=new Uint8Array(n+1);\nconst go=(v, len)=>{\n  if(len>=best) return;\n  if(v===n){ best=len; return; }\n  for(const w of adj[v]) if(!seen[w]){ seen[w]=1; go(w,len+1); seen[w]=0; }\n};\nseen[1]=1;\ngo(1,0);\nconsole.log(best===Infinity?-1:best);",
+    "statement_en": "## Problem\n\nYou are given an undirected graph with n vertices numbered from 1 to n and m edges, with no weights. Find the shortest distance, counted in edges, from vertex 1 to vertex n.\n\nIf no path exists, print -1. If 1 = n the distance is zero.\n\nFor example, with 4 vertices and the edges (1-2), (2-4) and (1-3), the path from 1 to 4 through 2 uses two edges, so the answer is 2.",
+    "input_format_en": "The first line has n and m. Each of the next m lines has the two endpoints of one edge.",
+    "output_format_en": "Print the shortest distance from 1 to n, or -1 if no path exists.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "0 ≤ m ≤ 200000",
+      "No edge joins a vertex to itself",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "max-subarray-sum-kadane",
@@ -212,7 +229,16 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nlet cur=d[1], best=d[1];\nfor(let i=1;i<n;i++){\n  const x=d[1+i];\n  cur = Math.max(x, cur + x);\n  if(cur>best) best=cur;\n}\nconsole.log(best);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nlet best=-Infinity;\nfor(let i=0;i<n;i++){\n  let sum=0;\n  for(let j=i;j<n;j++){ sum+=d[1+j]; if(sum>best) best=sum; }\n}\nconsole.log(best);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nlet best=-Infinity;\nfor(let i=0;i<n;i++){\n  let sum=0;\n  for(let j=i;j<n;j++){ sum+=d[1+j]; if(sum>best) best=sum; }\n}\nconsole.log(best);",
+    "statement_en": "## Problem\n\nYou are given an array of n integers holding positives and negatives. Find the largest sum of a contiguous subarray holding at least one element.\n\nFor example, [-2, 1, -3, 4, -1, 2, 1, -5, 4] gives 6 from the subarray [4, -1, 2, 1], and an array that is entirely negative, such as [-5, -2, -9], gives -2 from the single element.",
+    "input_format_en": "The first line has n. The second line has n integers.",
+    "output_format_en": "Print the largest subarray sum.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ values ≤ 10^9",
+      "The subarray holds at least one element",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "search-insert-position",
@@ -284,7 +310,16 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], x=d[1];\nconst a=d.slice(2,2+n);\nlet lo=0, hi=n;\nwhile(lo<hi){ const mid=(lo+hi)>>1; if(a[mid]<x) lo=mid+1; else hi=mid; }\nconsole.log(lo+1);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], x=d[1];\nconst a=d.slice(2,2+n);\nlet pos=n+1;\nfor(let i=0;i<n;i++) if(a[i]>=x){ pos=i+1; break; }\nconsole.log(pos);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], x=d[1];\nconst a=d.slice(2,2+n);\nlet pos=n+1;\nfor(let i=0;i<n;i++) if(a[i]>=x){ pos=i+1; break; }\nconsole.log(pos);",
+    "statement_en": "## Problem\n\nYou are given an array of n distinct integers sorted in increasing order and a number x. If x is in the array, print its position counted from 1. If it is not, print the position where it would have to be inserted to keep the array sorted.\n\nFor example, for [1, 3, 5, 6]: the value 5 is at position 3, the value 2 belongs at position 2, the value 7 belongs at position 5 after the last element, and the value 0 at position 1.\n\nThe task wants you to use the sorted order instead of scanning from the front.",
+    "input_format_en": "The first line has n and x. The second line has n integers sorted in increasing order.",
+    "output_format_en": "Print the position, from 1 to n+1.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ values and x ≤ 10^9",
+      "The array is sorted and its values are distinct",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "min-stack-operations",
@@ -353,7 +388,16 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').split('\\n');\nconst n=Number(lines[0].trim());\nconst stack=[]; const mins=[];\nconst out=[];\nfor(let i=1;i<=n;i++){\n  const line=(lines[i]??'').replace(/\\r$/,'').trim();\n  if(!line) continue;\n  if(line.startsWith('push')){\n    const x=Number(line.split(/\\s+/)[1]);\n    stack.push(x);\n    mins.push(mins.length ? Math.min(x, mins[mins.length-1]) : x);\n  } else if(line==='pop'){\n    stack.pop(); mins.pop();\n  } else if(line==='min'){\n    out.push(mins[mins.length-1]);\n  }\n}\nconsole.log(out.join('\\n'));",
-    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').split('\\n');\nconst n=Number(lines[0].trim());\nconst stack=[];\nconst out=[];\nfor(let i=1;i<=n;i++){\n  const line=(lines[i]??'').replace(/\\r$/,'').trim();\n  if(!line) continue;\n  if(line.startsWith('push')) stack.push(Number(line.split(/\\s+/)[1]));\n  else if(line==='pop') stack.pop();\n  else if(line==='min') out.push(Math.min(...stack));\n}\nconsole.log(out.join('\\n'));"
+    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').split('\\n');\nconst n=Number(lines[0].trim());\nconst stack=[];\nconst out=[];\nfor(let i=1;i<=n;i++){\n  const line=(lines[i]??'').replace(/\\r$/,'').trim();\n  if(!line) continue;\n  if(line.startsWith('push')) stack.push(Number(line.split(/\\s+/)[1]));\n  else if(line==='pop') stack.pop();\n  else if(line==='min') out.push(Math.min(...stack));\n}\nconsole.log(out.join('\\n'));",
+    "statement_en": "## Problem\n\nYou are given a series of operations on a stack, one per line:\n\n- push x: put x on top of the stack\n- pop: remove the top of the stack, which is guaranteed not to be empty\n- min: print the smallest value currently in the stack\n\nPrint a line for every min operation.\n\nFor example, push 5, push 2, min gives 2, then pop, min gives 5.\n\nThe min operation must be fast, not a walk over every element each time. Think about what extra information to store with each element as it goes in.",
+    "input_format_en": "The first line has the number of operations n. Each of the next n lines has one operation: push x, pop or min.",
+    "output_format_en": "Print a line for every min operation with the smallest value in the stack at that moment.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ x ≤ 10^9",
+      "pop never comes on an empty stack",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "fibonacci-modulo",
@@ -424,6 +468,14 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nconst MOD=1000000007n;\nlet a=0n, b=1n;\nfor(let i=0;i<n;i++){ const t=(a+b)%MOD; a=b; b=t; }\nconsole.log(String(a%MOD));",
-    "brute": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nconst MOD=1000000007n;\nconst f=[0n,1n];\nfor(let i=2;i<=n;i++) f.push(f[i-1]+f[i-2]);\nconsole.log(String((f[n]??0n)%MOD));"
+    "brute": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nconst MOD=1000000007n;\nconst f=[0n,1n];\nfor(let i=2;i<=n;i++) f.push(f[i-1]+f[i-2]);\nconsole.log(String((f[n]??0n)%MOD));",
+    "statement_en": "## Problem\n\nThe Fibonacci numbers start F(0) = 0 and F(1) = 1, and every later number is the sum of the two before it.\n\nFind F(n) modulo 1,000,000,007.\n\nFor example, F(10) = 55, so the answer is 55, and F(0) = 0.\n\nThe numbers grow extremely fast, so computing F(n) as an ordinary number overflows any data type for large n. Take the remainder at every step to keep the values small.",
+    "input_format_en": "A single line with the number n.",
+    "output_format_en": "Print F(n) modulo 1,000,000,007.",
+    "constraints_en": [
+      "0 ≤ n ≤ 10^6",
+      "Results are modulo 1,000,000,007",
+      "Time limit: 1 second"
+    ]
   }
 ]

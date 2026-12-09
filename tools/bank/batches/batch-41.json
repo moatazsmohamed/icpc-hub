@@ -65,7 +65,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst t=fs.readFileSync(0,'utf8').trim().split('\\n').map((x)=>x.trim());\nlet a=t[0], b=t[1];\nlet i=a.length-1, j=b.length-1, carry=0;\nconst out=[];\nwhile(i>=0||j>=0||carry){\n  const x=i>=0?Number(a[i]):0;\n  const y=j>=0?Number(b[j]):0;\n  const s=x+y+carry;\n  out.push(String(s%2));\n  carry=s>=2?1:0;\n  i--; j--;\n}\nlet res=out.reverse().join('').replace(/^0+(?=\\d)/,'');\nconsole.log(res.length?res:'0');",
-    "brute": "const fs=require('fs');\nconst t=fs.readFileSync(0,'utf8').trim().split('\\n').map((x)=>x.trim());\nconst sum=BigInt('0b'+t[0])+BigInt('0b'+t[1]);\nconsole.log(sum.toString(2));"
+    "brute": "const fs=require('fs');\nconst t=fs.readFileSync(0,'utf8').trim().split('\\n').map((x)=>x.trim());\nconst sum=BigInt('0b'+t[0])+BigInt('0b'+t[1]);\nconsole.log(sum.toString(2));",
+    "statement_en": "## Problem\n\nYou are given two strings holding binary numbers. Add them and print the result as a binary string with no leading zeros.\n\nFor example, \"1011\" + \"1101\" = \"11000\", \"0\" + \"0\" = \"0\", and \"1\" + \"11\" = \"100\".\n\nYou can convert them to numbers and add, or add digit by digit from the right the way you would by hand, carrying as you go.",
+    "input_format_en": "The first line has the first binary string. The second line has the second binary string.",
+    "output_format_en": "Print the result as a binary string.",
+    "constraints_en": [
+      "1 ≤ length of either string ≤ 100000",
+      "The strings hold only 0 and 1",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "number-to-roman",
@@ -132,7 +140,14 @@
       }
     ],
     "solution": "const fs=require('fs');\nlet n=Number(fs.readFileSync(0,'utf8').trim());\nconst table=[[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']];\nlet out='';\nfor(const [v,sym] of table){ while(n>=v){ out+=sym; n-=v; } }\nconsole.log(out);",
-    "brute": "const fs=require('fs');\nlet n=Number(fs.readFileSync(0,'utf8').trim());\nconst digits=[['','I','II','III','IV','V','VI','VII','VIII','IX'],['','X','XX','XXX','XL','L','LX','LXX','LXXX','XC'],['','C','CC','CCC','CD','D','DC','DCC','DCCC','CM'],['','M','MM','MMM']];\nlet out='';\nout+=digits[3][Math.floor(n/1000)%10];\nout+=digits[2][Math.floor(n/100)%10];\nout+=digits[1][Math.floor(n/10)%10];\nout+=digits[0][n%10];\nconsole.log(out);"
+    "brute": "const fs=require('fs');\nlet n=Number(fs.readFileSync(0,'utf8').trim());\nconst digits=[['','I','II','III','IV','V','VI','VII','VIII','IX'],['','X','XX','XXX','XL','L','LX','LXX','LXXX','XC'],['','C','CC','CCC','CD','D','DC','DCC','DCCC','CM'],['','M','MM','MMM']];\nlet out='';\nout+=digits[3][Math.floor(n/1000)%10];\nout+=digits[2][Math.floor(n/100)%10];\nout+=digits[1][Math.floor(n/10)%10];\nout+=digits[0][n%10];\nconsole.log(out);",
+    "statement_en": "## Problem\n\nYou are given an integer from 1 to 3999. Convert it to Roman numerals.\n\nThe values are I = 1, V = 5, X = 10, L = 50, C = 100, D = 500 and M = 1000, with the subtractive forms IV = 4, IX = 9, XL = 40, XC = 90, CD = 400 and CM = 900.\n\nFor example, 1994 becomes MCMXCIV, 4 becomes IV, 9 becomes IX and 3999 becomes MMMCMXCIX.",
+    "input_format_en": "A single line with the number n.",
+    "output_format_en": "Print the Roman numeral.",
+    "constraints_en": [
+      "1 ≤ n ≤ 3999",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "roman-to-number",
@@ -200,7 +215,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconst val={I:1,V:5,X:10,L:50,C:100,D:500,M:1000};\nlet total=0;\nfor(let i=0;i<s.length;i++){\n  const cur=val[s[i]];\n  const next=i+1<s.length?val[s[i+1]]:0;\n  total += cur<next ? -cur : cur;\n}\nconsole.log(total);",
-    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconst val={I:1,V:5,X:10,L:50,C:100,D:500,M:1000};\nlet total=0;\nfor(let i=0;i<s.length;i++){\n  if(i+1<s.length && val[s[i]]<val[s[i+1]]){ total+=val[s[i+1]]-val[s[i]]; i++; }\n  else total+=val[s[i]];\n}\nconsole.log(total);"
+    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconst val={I:1,V:5,X:10,L:50,C:100,D:500,M:1000};\nlet total=0;\nfor(let i=0;i<s.length;i++){\n  if(i+1<s.length && val[s[i]]<val[s[i+1]]){ total+=val[s[i+1]]-val[s[i]]; i++; }\n  else total+=val[s[i]];\n}\nconsole.log(total);",
+    "statement_en": "## Problem\n\nYou are given a valid Roman numeral. Convert it to an integer.\n\nThe rule: a smaller symbol before a larger one is subtracted from it, as in IV = 4 and IX = 9, and otherwise the values are added.\n\nFor example, \"MCMXCIV\" = 1994, \"IV\" = 4, \"LVIII\" = 58 and \"MMMCMXCIX\" = 3999.\n\nRead each symbol together with the one after it: when the next is larger, subtract, and otherwise add.",
+    "input_format_en": "A single line with the Roman numeral.",
+    "output_format_en": "Print the integer.",
+    "constraints_en": [
+      "1 ≤ length ≤ 20",
+      "The symbols are I, V, X, L, C, D and M",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "product-except-self",
@@ -269,7 +292,16 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst raw=fs.readFileSync(0,'utf8').trim().split(/\\s+/);\nconst n=Number(raw[0]);\nconst a=raw.slice(1,1+n).map(BigInt);\nconst MOD=1000000007n;\nconst res=new Array(n).fill(1n);\nlet pre=1n;\nfor(let i=0;i<n;i++){ res[i]=pre; pre=(pre*(a[i]%MOD))%MOD; }\nlet suf=1n;\nfor(let i=n-1;i>=0;i--){ res[i]=(res[i]*suf)%MOD; suf=(suf*(a[i]%MOD))%MOD; }\nconsole.log(res.map(String).join(' '));",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nconst MOD=1000000007n;\nconst out=[];\nfor(let i=0;i<n;i++){\n  let p=1n;\n  for(let j=0;j<n;j++) if(j!==i) p=(p*BigInt(a[j]))%MOD;\n  out.push(String(p));\n}\nconsole.log(out.join(' '));"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nconst MOD=1000000007n;\nconst out=[];\nfor(let i=0;i<n;i++){\n  let p=1n;\n  for(let j=0;j<n;j++) if(j!==i) p=(p*BigInt(a[j]))%MOD;\n  out.push(String(p));\n}\nconsole.log(out.join(' '));",
+    "statement_en": "## Problem\n\nYou are given an array of n integers. For every element, report the product of all the other elements of the array, taken modulo 1,000,000,007.\n\nFor example, [1, 2, 3, 4] gives [24, 12, 8, 6], and [0, 1, 2] gives [2, 0, 0].\n\nDivision is not allowed, because the array can contain zeros and the products grow large. Think about the product of everything to the left and the product of everything to the right of each position.",
+    "input_format_en": "The first line has n. The second line has n integers.",
+    "output_format_en": "Print n numbers separated by spaces.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "0 ≤ values ≤ 10^9",
+      "Results are modulo 1,000,000,007",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "min-insertions-for-palindrome",
@@ -337,7 +369,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconst n=s.length;\nconst dp=Array.from({length:n},()=>new Array(n).fill(0));\nfor(let len=2;len<=n;len++){\n  for(let i=0;i+len-1<n;i++){\n    const j=i+len-1;\n    if(s[i]===s[j]) dp[i][j]=len===2?0:dp[i+1][j-1];\n    else dp[i][j]=1+Math.min(dp[i+1][j], dp[i][j-1]);\n  }\n}\nconsole.log(n?dp[0][n-1]:0);",
-    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nfunction go(i,j){\n  if(i>=j) return 0;\n  if(s[i]===s[j]) return go(i+1,j-1);\n  return 1+Math.min(go(i+1,j), go(i,j-1));\n}\nconsole.log(go(0,s.length-1));"
+    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nfunction go(i,j){\n  if(i>=j) return 0;\n  if(s[i]===s[j]) return go(i+1,j-1);\n  return 1+Math.min(go(i+1,j), go(i,j-1));\n}\nconsole.log(go(0,s.length-1));",
+    "statement_en": "## Problem\n\nYou are given a string of lowercase English letters. Find the smallest number of characters to insert anywhere so that the string becomes a palindrome, reading the same in both directions.\n\nFor example, \"ab\" needs one character (\"aba\" or \"bab\"), so 1; \"aa\" needs 0; and \"abcda\" needs 2.\n\nThe way: if the longest palindromic subsequence, not necessarily contiguous, has length L, the remaining n - L characters are the ones needing insertion.",
+    "input_format_en": "A single line with the string.",
+    "output_format_en": "Print the smallest number of characters needed.",
+    "constraints_en": [
+      "1 ≤ length of the string ≤ 2000",
+      "Lowercase English letters",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "count-smaller-after-self",
@@ -405,6 +445,14 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nconst sorted=[...new Set(a)].sort((x,y)=>x-y);\nconst rank=new Map();\nfor(let i=0;i<sorted.length;i++) rank.set(sorted[i],i+1);\nconst size=sorted.length;\nconst bit=new Array(size+1).fill(0);\nfunction update(i){ for(;i<=size;i+=i&-i) bit[i]++; }\nfunction query(i){ let s=0; for(;i>0;i-=i&-i) s+=bit[i]; return s; }\nconst res=new Array(n).fill(0);\nfor(let i=n-1;i>=0;i--){\n  const r=rank.get(a[i]);\n  res[i]=query(r-1);\n  update(r);\n}\nconsole.log(res.join(' '));",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nconst res=[];\nfor(let i=0;i<n;i++){\n  let c=0;\n  for(let j=i+1;j<n;j++) if(a[j]<a[i]) c++;\n  res.push(c);\n}\nconsole.log(res.join(' '));"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nconst res=[];\nfor(let i=0;i<n;i++){\n  let c=0;\n  for(let j=i+1;j<n;j++) if(a[j]<a[i]) c++;\n  res.push(c);\n}\nconsole.log(res.join(' '));",
+    "statement_en": "## Problem\n\nYou are given an array of n integers. For every element, count the elements to its right that are smaller than it.\n\nFor example, [5, 2, 6, 1] gives [2, 1, 1, 0], since 5 has 2 and 1 after it, 2 has 1, 6 has 1, and 1 has none.",
+    "input_format_en": "The first line has n. The second line has n integers.",
+    "output_format_en": "Print n numbers separated by spaces.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ values ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   }
 ]

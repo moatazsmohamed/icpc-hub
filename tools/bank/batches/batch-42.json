@@ -65,7 +65,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst [n,val]=lines[0].trim().split(/\\s+/).map(Number);\nconst a=lines[1].trim().split(/\\s+/).map(Number);\nconst out=[];\nfor(const x of a) if(x!==val) out.push(x);\nconsole.log(out.length);\nconsole.log(out.join(' '));",
-    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst [n,val]=lines[0].trim().split(/\\s+/).map(Number);\nconst a=lines[1].trim().split(/\\s+/).map(Number);\nlet k=0;\nfor(let i=0;i<n;i++) if(a[i]!==val) a[k++]=a[i];\nconsole.log(k);\nconsole.log(a.slice(0,k).join(' '));"
+    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst [n,val]=lines[0].trim().split(/\\s+/).map(Number);\nconst a=lines[1].trim().split(/\\s+/).map(Number);\nlet k=0;\nfor(let i=0;i<n;i++) if(a[i]!==val) a[k++]=a[i];\nconsole.log(k);\nconsole.log(a.slice(0,k).join(' '));",
+    "statement_en": "## Problem\n\nYou are given an array of n integers and a value val. Remove every element equal to val, then print how many elements are left and the remaining elements in their original order.\n\nFor example, [3, 2, 2, 3] with val = 3 leaves two elements, [2, 2], and [1, 2, 3, 4] with val = 5 keeps all four.\n\nThe relative order of the remaining elements must stay as it was.",
+    "input_format_en": "The first line has n and val. The second line has n integers.",
+    "output_format_en": "Print the number of remaining elements on the first line, and the remaining elements separated by spaces on the second line, which is empty when nothing remains.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ values ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "sort-by-parity",
@@ -134,7 +142,16 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst even=[], odd=[];\nfor(let i=0;i<n;i++){ const x=d[1+i]; if(((x%2)+2)%2===0) even.push(x); else odd.push(x); }\nconsole.log(even.concat(odd).join(' '));",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nconst out=[];\nfor(const x of a) if(Math.abs(x)%2===0) out.push(x);\nfor(const x of a) if(Math.abs(x)%2===1) out.push(x);\nconsole.log(out.join(' '));"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nconst out=[];\nfor(const x of a) if(Math.abs(x)%2===0) out.push(x);\nfor(const x of a) if(Math.abs(x)%2===1) out.push(x);\nconsole.log(out.join(' '));",
+    "statement_en": "## Problem\n\nYou are given an array of n integers. Rearrange it so that every even number comes first and every odd number after them, keeping the original order inside each group.\n\nFor example, [3, 1, 2, 4] becomes [2, 4, 3, 1], and [1, 2, 3, 4, 5] becomes [2, 4, 1, 3, 5].\n\nMind that zero is even, and negative numbers are classified by their remainder on division by 2.",
+    "input_format_en": "The first line has n. The second line has n integers.",
+    "output_format_en": "Print the rearranged array with spaces between the numbers.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ values ≤ 10^9",
+      "The relative order inside each group is kept",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "count-rotations-sorted",
@@ -203,7 +220,16 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nlet lo=0, hi=n-1;\nwhile(lo<hi){\n  const mid=(lo+hi)>>1;\n  if(a[mid]<a[hi]) hi=mid; else lo=mid+1;\n}\nconsole.log(lo);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nlet idx=0;\nfor(let i=1;i<n;i++) if(a[i]<a[idx]) idx=i;\nconsole.log(idx);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nlet idx=0;\nfor(let i=1;i<n;i++) if(a[i]<a[idx]) idx=i;\nconsole.log(idx);",
+    "statement_en": "## Problem\n\nYou are given an array sorted in increasing order that has been rotated some number of times, meaning it was cut at one position and the second part moved to the front. Find the number of rotations, which is the position of the smallest element.\n\nFor example, [4, 5, 6, 7, 0, 1, 2] has been rotated 4 times, because its smallest element 0 sits at position 4. [1, 2, 3] has not been rotated, so 0, and [2, 3, 1] has been rotated once.",
+    "input_format_en": "The first line has n. The second line has n integers.",
+    "output_format_en": "Print the number of rotations.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ values ≤ 10^9",
+      "All values are distinct",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "sum-of-all-odd-length-subarrays",
@@ -271,7 +297,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst raw=fs.readFileSync(0,'utf8').trim().split(/\\s+/);\nconst n=Number(raw[0]);\nconst MOD=1000000007n;\nlet total=0n;\nfor(let i=0;i<n;i++){\n  const cnt=Math.floor(((i+1)*(n-i)+1)/2);\n  total=(total+((BigInt(raw[1+i])%MOD)*(BigInt(cnt)%MOD)))%MOD;\n}\nconsole.log(String(total));",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nlet total=0n;\nfor(let i=0;i<n;i++){\n  let s=0n;\n  for(let j=i;j<n;j++){\n    s+=BigInt(a[j]);\n    if((j-i)%2===0) total+=s;\n  }\n}\nconsole.log(String(total%1000000007n));"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nlet total=0n;\nfor(let i=0;i<n;i++){\n  let s=0n;\n  for(let j=i;j<n;j++){\n    s+=BigInt(a[j]);\n    if((j-i)%2===0) total+=s;\n  }\n}\nconsole.log(String(total%1000000007n));",
+    "statement_en": "## Problem\n\nYou are given an array of n positive integers. Find the sum of every contiguous subarray whose length is odd, modulo 1,000,000,007.\n\nFor example, for [1, 4, 2] the odd length subarrays are [1], [4], [2] and [1,4,2], and they sum to 1 + 4 + 2 + 7 = 14.",
+    "input_format_en": "The first line has n. The second line has n integers.",
+    "output_format_en": "Print the sum modulo 1,000,000,007.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "1 ≤ values ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "valid-mountain-array",
@@ -339,7 +373,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nif(n<3){ console.log('NO'); process.exit(0); }\nlet i=0;\nwhile(i+1<n&&a[i]<a[i+1]) i++;\nif(i===0||i===n-1){ console.log('NO'); process.exit(0); }\nwhile(i+1<n&&a[i]>a[i+1]) i++;\nconsole.log(i===n-1?'YES':'NO');",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nif(n<3){ console.log('NO'); process.exit(0); }\nlet peak=0;\nfor(let i=1;i<n;i++) if(a[i]>a[peak]) peak=i;\nlet ok=peak>0&&peak<n-1;\nfor(let i=0;i<peak;i++) if(!(a[i]<a[i+1])) ok=false;\nfor(let i=peak;i<n-1;i++) if(!(a[i]>a[i+1])) ok=false;\nconsole.log(ok?'YES':'NO');"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nif(n<3){ console.log('NO'); process.exit(0); }\nlet peak=0;\nfor(let i=1;i<n;i++) if(a[i]>a[peak]) peak=i;\nlet ok=peak>0&&peak<n-1;\nfor(let i=0;i<peak;i++) if(!(a[i]<a[i+1])) ok=false;\nfor(let i=peak;i<n-1;i++) if(!(a[i]>a[i+1])) ok=false;\nconsole.log(ok?'YES':'NO');",
+    "statement_en": "## Problem\n\nAn array is called a mountain when it has at least three elements, increases strictly up to a single peak, and then decreases strictly. Given an array, decide whether it is a mountain.\n\nFor example, [1, 3, 5, 4, 2] is YES, [1, 2, 3] is NO because it never comes down, [3, 2, 1] is NO because it never goes up, and [1, 2, 2, 1] is NO because the climb and the descent must both be strict.\n\nPrint YES or NO in capital letters.",
+    "input_format_en": "The first line has n. The second line has n integers.",
+    "output_format_en": "Print YES or NO.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ values ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "longest-repeating-char-replacement",
@@ -408,6 +450,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst s=lines[0].trim();\nconst k=Number(lines[1].trim());\nconst cnt=new Array(26).fill(0);\nlet left=0, maxCount=0, best=0;\nfor(let right=0;right<s.length;right++){\n  const c=s.charCodeAt(right)-65;\n  cnt[c]++;\n  if(cnt[c]>maxCount) maxCount=cnt[c];\n  while(right-left+1-maxCount>k){\n    cnt[s.charCodeAt(left)-65]--;\n    left++;\n  }\n  if(right-left+1>best) best=right-left+1;\n}\nconsole.log(best);",
-    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst s=lines[0].trim();\nconst k=Number(lines[1].trim());\nlet best=0;\nfor(let i=0;i<s.length;i++){\n  const cnt=new Array(26).fill(0);\n  let mx=0;\n  for(let j=i;j<s.length;j++){\n    const c=s.charCodeAt(j)-65;\n    cnt[c]++;\n    if(cnt[c]>mx) mx=cnt[c];\n    const len=j-i+1;\n    if(len-mx<=k && len>best) best=len;\n  }\n}\nconsole.log(best);"
+    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst s=lines[0].trim();\nconst k=Number(lines[1].trim());\nlet best=0;\nfor(let i=0;i<s.length;i++){\n  const cnt=new Array(26).fill(0);\n  let mx=0;\n  for(let j=i;j<s.length;j++){\n    const c=s.charCodeAt(j)-65;\n    cnt[c]++;\n    if(cnt[c]>mx) mx=cnt[c];\n    const len=j-i+1;\n    if(len-mx<=k && len>best) best=len;\n  }\n}\nconsole.log(best);",
+    "statement_en": "## Problem\n\nYou are given a string of capital English letters and a number k. You may replace at most k characters with any other character, and you want the longest contiguous substring that can be made entirely of one letter.\n\nFor example, \"ABAB\" with k = 2 turns the whole string into AAAA or BBBB, so the answer is 4. \"AABABBA\" with k = 1 gives 4.",
+    "input_format_en": "The first line has the string. The second line has k.",
+    "output_format_en": "Print the length of the longest such substring.",
+    "constraints_en": [
+      "1 ≤ length of the string ≤ 200000",
+      "Capital English letters",
+      "0 ≤ k ≤ length of the string",
+      "Time limit: 1 second"
+    ]
   }
 ]

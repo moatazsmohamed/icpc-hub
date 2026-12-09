@@ -69,7 +69,16 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst len=Number(lines[0].trim());\nconst bed=lines[1].trim().split(/\\s+/).map(Number);\nlet need=Number(lines[2].trim());\nlet planted=0;\nfor(let i=0;i<len;i++){\n  if(bed[i]!==0) continue;\n  const leftOk = i===0 || bed[i-1]===0;\n  const rightOk = i===len-1 || bed[i+1]===0;\n  if(leftOk&&rightOk){ bed[i]=1; planted++; if(planted>=need) break; }\n}\nconsole.log(planted>=need?'YES':'NO');",
-    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst len=Number(lines[0].trim());\nconst bed=lines[1].trim().split(/\\s+/).map(Number);\nconst need=Number(lines[2].trim());\nlet best=0;\nconst go=(i,placed)=>{\n  if(i>=len){ if(placed>best) best=placed; return; }\n  go(i+1,placed);\n  if(bed[i]===0 && (i===0||bed[i-1]===0) && (i===len-1||bed[i+1]===0)){\n    bed[i]=1; go(i+1,placed+1); bed[i]=0;\n  }\n};\ngo(0,0);\nconsole.log(best>=need?'YES':'NO');"
+    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst len=Number(lines[0].trim());\nconst bed=lines[1].trim().split(/\\s+/).map(Number);\nconst need=Number(lines[2].trim());\nlet best=0;\nconst go=(i,placed)=>{\n  if(i>=len){ if(placed>best) best=placed; return; }\n  go(i+1,placed);\n  if(bed[i]===0 && (i===0||bed[i-1]===0) && (i===len-1||bed[i+1]===0)){\n    bed[i]=1; go(i+1,placed+1); bed[i]=0;\n  }\n};\ngo(0,0);\nconsole.log(best>=need?'YES':'NO');",
+    "statement_en": "## Problem\n\nA flowerbed is given as an array of 0 (empty) and 1 (already planted). Two flowers may not be planted next to each other. You have n flowers to plant.\n\nPrint YES if all of them fit in the bed and NO if that is impossible.\n\nFor example, [1, 0, 0, 0, 1] with n = 1 gives YES by planting in the middle. The same bed with n = 2 gives NO, because the two empty spots in the middle are adjacent. And [1, 0, 0, 0, 0, 1] with n = 2 gives YES.",
+    "input_format_en": "The first line has the length of the bed. The second line has the bed. The third line has the number of flowers to plant.",
+    "output_format_en": "Print YES or NO.",
+    "constraints_en": [
+      "1 ≤ length of the bed ≤ 20000",
+      "0 ≤ number of flowers ≤ length of the bed",
+      "The bed contains only 0 and 1",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "is-subsequence-check",
@@ -141,7 +150,16 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').replace(/\\n$/,'').split('\\n');\nconst s=(lines[0]||'').trim();\nconst t=(lines[1]||'').trim();\nlet i=0;\nfor(let j=0;j<t.length && i<s.length;j++) if(t[j]===s[i]) i++;\nconsole.log(i===s.length?'YES':'NO');",
-    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').replace(/\\n$/,'').split('\\n');\nconst s=(lines[0]||'').trim();\nconst t=(lines[1]||'').trim();\nconst memo=new Map();\nconst go=(i,j)=>{\n  if(i===s.length) return true;\n  if(j===t.length) return false;\n  const key=i+','+j;\n  if(memo.has(key)) return memo.get(key);\n  let res=go(i,j+1);\n  if(!res && s[i]===t[j]) res=go(i+1,j+1);\n  memo.set(key,res);\n  return res;\n};\nconsole.log(go(0,0)?'YES':'NO');"
+    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').replace(/\\n$/,'').split('\\n');\nconst s=(lines[0]||'').trim();\nconst t=(lines[1]||'').trim();\nconst memo=new Map();\nconst go=(i,j)=>{\n  if(i===s.length) return true;\n  if(j===t.length) return false;\n  const key=i+','+j;\n  if(memo.has(key)) return memo.get(key);\n  let res=go(i,j+1);\n  if(!res && s[i]===t[j]) res=go(i+1,j+1);\n  memo.set(key,res);\n  return res;\n};\nconsole.log(go(0,0)?'YES':'NO');",
+    "statement_en": "## Problem\n\nYou are given two strings s and t. Decide whether s is a subsequence of t, meaning all characters of s appear in t in the same order, without changing the order of any character, though not necessarily next to each other.\n\nPrint YES if s is a subsequence of t and NO otherwise.\n\nFor example, s = \"abc\" and t = \"ahbgdc\" give YES, since a comes first, then b, then c; s = \"axc\" and t = \"ahbgdc\" give NO because there is no x; and an empty s with t = \"abc\" gives YES, since the empty string is a subsequence of anything.",
+    "input_format_en": "The first line has s. The second line has t.",
+    "output_format_en": "Print YES or NO.",
+    "constraints_en": [
+      "0 ≤ length of s ≤ 100000",
+      "0 ≤ length of t ≤ 100000",
+      "Lowercase English letters",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "search-in-2d-matrix",
@@ -210,7 +228,16 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst r=d[p++], c=d[p++];\nconst g=[];\nfor(let i=0;i<r;i++){ g.push(d.slice(p,p+c)); p+=c; }\nconst target=d[p++];\nlet lo=0, hi=r*c-1, found=false;\nwhile(lo<=hi){\n  const mid=Math.floor((lo+hi)/2);\n  const v=g[Math.floor(mid/c)][mid%c];\n  if(v===target){ found=true; break; }\n  if(v<target) lo=mid+1; else hi=mid-1;\n}\nconsole.log(found?'YES':'NO');",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst r=d[p++], c=d[p++];\nconst g=[];\nfor(let i=0;i<r;i++){ g.push(d.slice(p,p+c)); p+=c; }\nconst target=d[p++];\nlet found=false;\nfor(let i=0;i<r;i++) for(let j=0;j<c;j++) if(g[i][j]===target) found=true;\nconsole.log(found?'YES':'NO');"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst r=d[p++], c=d[p++];\nconst g=[];\nfor(let i=0;i<r;i++){ g.push(d.slice(p,p+c)); p+=c; }\nconst target=d[p++];\nlet found=false;\nfor(let i=0;i<r;i++) for(let j=0;j<c;j++) if(g[i][j]===target) found=true;\nconsole.log(found?'YES':'NO');",
+    "statement_en": "## Problem\n\nYou are given a matrix with r rows and c columns where every row is sorted in increasing order and the first element of each row is larger than the last element of the row before it. Reading the whole matrix row after row therefore gives an increasing sequence. Given a target value, decide whether it appears in the matrix, printing YES or NO.\n\nFor example, in [[1,3,5,7],[10,11,16,20],[23,30,34,60]] the target 3 gives YES and the target 13 gives NO.",
+    "input_format_en": "The first line has r and c. Each of the next r lines has c numbers. The last line has the target.",
+    "output_format_en": "Print YES or NO.",
+    "constraints_en": [
+      "1 ≤ r, c ≤ 1000",
+      "-10^9 ≤ values ≤ 10^9",
+      "The matrix is sorted as described",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "h-index",
@@ -278,7 +305,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n).sort((x,y)=>y-x);\nlet h=0;\nfor(let i=0;i<n;i++){\n  if(a[i]>=i+1) h=i+1;\n  else break;\n}\nconsole.log(h);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nlet best=0;\nfor(let h=0;h<=n;h++){\n  let c=0;\n  for(const x of a) if(x>=h) c++;\n  if(c>=h && h>best) best=h;\n}\nconsole.log(best);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nlet best=0;\nfor(let h=0;h<=n;h++){\n  let c=0;\n  for(const x of a) if(x>=h) c++;\n  if(c>=h && h>best) best=h;\n}\nconsole.log(best);",
+    "statement_en": "## Problem\n\nA researcher has a list of papers, each with a number of citations. The h-index means that h papers have each been cited at least h times and the rest are cited no more than h times. Find the largest possible h.\n\nFor example, [3, 0, 6, 1, 5] gives 3, because three papers have 3 or more citations, namely 6, 5 and 3, and the rest have 1 and 0. [1, 2, 3] gives 2, and [0] gives 0.",
+    "input_format_en": "The first line has n. The second line has n citation counts.",
+    "output_format_en": "Print the h-index.",
+    "constraints_en": [
+      "1 ≤ n ≤ 100000",
+      "0 ≤ citation count ≤ 10^6",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "longest-arithmetic-subsequence",
@@ -346,7 +381,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nif(n<=1){ console.log(n); process.exit(0); }\nconst dp=Array.from({length:n},()=>new Map());\nlet best=1;\nfor(let i=0;i<n;i++){\n  for(let j=0;j<i;j++){\n    const diff=a[i]-a[j];\n    const prev=dp[j].get(diff)||1;\n    const val=prev+1;\n    if(val>(dp[i].get(diff)||0)) dp[i].set(diff,val);\n    if(val>best) best=val;\n  }\n}\nconsole.log(best);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nlet best=1;\nfor(let mask=1;mask<(1<<n);mask++){\n  const idx=[];\n  for(let i=0;i<n;i++) if(mask&(1<<i)) idx.push(i);\n  if(idx.length<=best) continue;\n  let ok=true;\n  if(idx.length>=3){\n    const diff=a[idx[1]]-a[idx[0]];\n    for(let t=2;t<idx.length;t++) if(a[idx[t]]-a[idx[t-1]]!==diff){ ok=false; break; }\n  }\n  if(ok) best=idx.length;\n}\nconsole.log(best);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nlet best=1;\nfor(let mask=1;mask<(1<<n);mask++){\n  const idx=[];\n  for(let i=0;i<n;i++) if(mask&(1<<i)) idx.push(i);\n  if(idx.length<=best) continue;\n  let ok=true;\n  if(idx.length>=3){\n    const diff=a[idx[1]]-a[idx[0]];\n    for(let t=2;t<idx.length;t++) if(a[idx[t]]-a[idx[t-1]]!==diff){ ok=false; break; }\n  }\n  if(ok) best=idx.length;\n}\nconsole.log(best);",
+    "statement_en": "## Problem\n\nYou are given an array of integers. An arithmetic subsequence is a subsequence, not necessarily contiguous, in which the difference between every two neighbouring elements is the same. Find the length of the longest arithmetic subsequence.\n\nFor example, [3, 6, 9, 12] works as a whole with difference 3, so 4; [9, 4, 7, 2, 10] has 4, 7 and 10 with difference 3, so 3; and [20, 1, 15, 3, 10, 5, 8] gives 4.",
+    "input_format_en": "The first line has n. The second line has n numbers.",
+    "output_format_en": "Print the length of the longest arithmetic subsequence.",
+    "constraints_en": [
+      "1 ≤ n ≤ 10",
+      "-1000 ≤ values ≤ 1000",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "chinese-remainder-solve",
@@ -416,6 +459,16 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nlet x=0, mod=1;\nlet p=1;\nfor(let i=0;i<n;i++){\n  const a=d[p++], m=d[p++];\n  while(x%m!==a%m) x+=mod;\n  mod*=m;\n}\nconsole.log(x);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst eq=[];\nlet p=1, M=1;\nfor(let i=0;i<n;i++){ const a=d[p++], m=d[p++]; eq.push([a,m]); M*=m; }\nlet ans=0;\nfor(let x=0;x<M;x++){\n  let ok=true;\n  for(const [a,m] of eq) if(x%m!==a%m){ ok=false; break; }\n  if(ok){ ans=x; break; }\n}\nconsole.log(ans);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst eq=[];\nlet p=1, M=1;\nfor(let i=0;i<n;i++){ const a=d[p++], m=d[p++]; eq.push([a,m]); M*=m; }\nlet ans=0;\nfor(let x=0;x<M;x++){\n  let ok=true;\n  for(const [a,m] of eq) if(x%m!==a%m){ ok=false; break; }\n  if(ok){ ans=x; break; }\n}\nconsole.log(ans);",
+    "statement_en": "## Problem\n\nYou are given a system of n congruences:\n\nx ≡ a[i] (mod m[i])\n\nwhere the moduli m[i] are pairwise coprime, meaning the gcd of any two of them is 1. Find the smallest non-negative integer x that satisfies all of them.\n\nFor example, x ≡ 2 (mod 3), x ≡ 3 (mod 5) and x ≡ 2 (mod 7) give 23, since 23 mod 3 = 2, 23 mod 5 = 3 and 23 mod 7 = 2. And x ≡ 1 (mod 2) with x ≡ 2 (mod 3) gives 5.",
+    "input_format_en": "The first line has n. Each of the next n lines has a and m.",
+    "output_format_en": "Print the smallest non-negative x.",
+    "constraints_en": [
+      "1 ≤ n ≤ 3",
+      "2 ≤ m[i] ≤ 100",
+      "0 ≤ a[i] < m[i]",
+      "Every m[i] is coprime with every other",
+      "Time limit: 1 second"
+    ]
   }
 ]

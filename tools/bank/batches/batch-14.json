@@ -65,7 +65,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nlet c=0;\nfor(const x of a) if(Math.abs(x)%2===1) c++;\nconsole.log(c);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nlet e=0;\nfor(const x of a) if(Math.abs(x)%2===0) e++;\nconsole.log(n-e);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nlet e=0;\nfor(const x of a) if(Math.abs(x)%2===0) e++;\nconsole.log(n-e);",
+    "statement_en": "## Problem\n\nYou are given an array of integers. Count the odd elements in it.\n\nA number is odd when it is not divisible by 2 with no remainder. Negative odd numbers such as -3 count as odd, and zero is even.\n\nFor example, [1, 2, 3, 4, 5] holds three odd numbers, while [2, 4, 6] holds none.",
+    "input_format_en": "The first line has n. The second line has n integers.",
+    "output_format_en": "Print the number of odd numbers.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ ai ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "product-mod",
@@ -133,7 +141,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nconst MOD=1000000007;\nlet p=1;\nfor(const x of a) p=(p*(x%MOD))%MOD;\nconsole.log(p);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nlet p=1n;\nfor(const x of a) p=(p*BigInt(x))%1000000007n;\nconsole.log(p.toString());"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nlet p=1n;\nfor(const x of a) p=(p*BigInt(x))%1000000007n;\nconsole.log(p.toString());",
+    "statement_en": "## Problem\n\nYou are given an array of non-negative integers. Find the product of all its elements modulo 1,000,000,007.\n\nTake the remainder after every multiplication so the numbers never grow larger than necessary.\n\nFor example, [2, 3, 4] multiplies to 24, so the answer is 24.",
+    "input_format_en": "The first line has n. The second line has n integers.",
+    "output_format_en": "Print the product modulo 1,000,000,007.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "0 ≤ ai ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "first-nonrepeating-char",
@@ -200,7 +216,14 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconst c=new Array(26).fill(0);\nfor(const ch of s) c[ch.charCodeAt(0)-97]++;\nlet ans='-1';\nfor(const ch of s) if(c[ch.charCodeAt(0)-97]===1){ ans=ch; break; }\nconsole.log(ans);",
-    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nlet ans='-1';\nfor(let i=0;i<s.length;i++){\n  let cnt=0;\n  for(let j=0;j<s.length;j++) if(s[j]===s[i]) cnt++;\n  if(cnt===1){ ans=s[i]; break; }\n}\nconsole.log(ans);"
+    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nlet ans='-1';\nfor(let i=0;i<s.length;i++){\n  let cnt=0;\n  for(let j=0;j<s.length;j++) if(s[j]===s[i]) cnt++;\n  if(cnt===1){ ans=s[i]; break; }\n}\nconsole.log(ans);",
+    "statement_en": "## Problem\n\nYou are given a string of lowercase English letters. Find the first character that appears exactly once in the whole string.\n\nIf every character repeats, print -1.\n\nFor example, in \"aabbccd\" the first character appearing once is d, while \"aabb\" has no such character, so the answer is -1.",
+    "input_format_en": "A single line with the string.",
+    "output_format_en": "Print the first non-repeating character, or -1.",
+    "constraints_en": [
+      "1 ≤ length of the string ≤ 100000",
+      "The string contains only lowercase English letters"
+    ]
   },
   {
     "slug": "reverse-each-word",
@@ -267,7 +290,14 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconst words=s.split(/\\s+/).filter(Boolean);\nconsole.log(words.map(w=>w.split('').reverse().join('')).join(' '));",
-    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconst words=s.split(/\\s+/).filter(Boolean);\nconst out=[];\nfor(const w of words){\n  let r='';\n  for(let i=w.length-1;i>=0;i--) r+=w[i];\n  out.push(r);\n}\nconsole.log(out.join(' '));"
+    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconst words=s.split(/\\s+/).filter(Boolean);\nconst out=[];\nfor(const w of words){\n  let r='';\n  for(let i=w.length-1;i>=0;i--) r+=w[i];\n  out.push(r);\n}\nconsole.log(out.join(' '));",
+    "statement_en": "## Problem\n\nYou are given a sentence of words separated by spaces. Reverse the letters of each word on its own, keeping the order of the words as it is.\n\nThe spaces between the words stay single spaces.\n\nFor example, \"hello world\" becomes \"olleh dlrow\", with the words in the same order.",
+    "input_format_en": "A single line with the sentence.",
+    "output_format_en": "Print the sentence after reversing each word.",
+    "constraints_en": [
+      "1 ≤ length of the sentence ≤ 100000",
+      "The sentence holds only lowercase English letters and spaces"
+    ]
   },
   {
     "slug": "min-cost-climbing-stairs",
@@ -335,7 +365,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], c=d.slice(1,1+n);\nlet a=c[0], b=c[1];\nfor(let i=2;i<n;i++){ const t=Math.min(a,b)+c[i]; a=b; b=t; }\nconsole.log(Math.min(a,b));",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], c=d.slice(1,1+n);\nconst memo=new Map();\nfunction go(i){\n  if(i>=n) return 0;\n  if(memo.has(i)) return memo.get(i);\n  const v=c[i]+Math.min(go(i+1), go(i+2));\n  memo.set(i,v);\n  return v;\n}\nconsole.log(Math.min(go(0), go(1)));"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], c=d.slice(1,1+n);\nconst memo=new Map();\nfunction go(i){\n  if(i>=n) return 0;\n  if(memo.has(i)) return memo.get(i);\n  const v=c[i]+Math.min(go(i+1), go(i+2));\n  memo.set(i,v);\n  return v;\n}\nconsole.log(Math.min(go(0), go(1)));",
+    "statement_en": "## Problem\n\nYou are given a staircase where every step has a cost, paid when you stand on it. You may start at the first or the second step, and every move takes you up one step or two.\n\nFind the smallest cost with which you can reach the top, meaning past the last step.\n\nFor example, the costs [10, 15, 20] give 15 by starting at 15 and climbing two steps to the top.",
+    "input_format_en": "The first line has n. The second line has n costs.",
+    "output_format_en": "Print the smallest cost.",
+    "constraints_en": [
+      "2 ≤ n ≤ 200000",
+      "0 ≤ cost ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "binary-strings-no-adjacent",
@@ -409,7 +447,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nlet zero=1n, one=1n;\nfor(let i=2;i<=n;i++){ const nz=zero+one; const no=zero; zero=nz; one=no; }\nconsole.log(String(zero+one));",
-    "brute": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nconst memo=new Map();\nfunction count(len,last){\n  if(len===0) return 1n;\n  const key=len+'|'+last;\n  if(memo.has(key)) return memo.get(key);\n  let total=count(len-1,0);\n  if(last===0) total+=count(len-1,1);\n  memo.set(key,total);\n  return total;\n}\nconsole.log(String(count(n,0)));"
+    "brute": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nconst memo=new Map();\nfunction count(len,last){\n  if(len===0) return 1n;\n  const key=len+'|'+last;\n  if(memo.has(key)) return memo.get(key);\n  let total=count(len-1,0);\n  if(last===0) total+=count(len-1,1);\n  memo.set(key,total);\n  return total;\n}\nconsole.log(String(count(n,0)));",
+    "statement_en": "## Problem\n\nCount the binary strings of length n that contain no two 1 bits next to each other.\n\nA string is made of 0 and 1 only, and any string with 11 anywhere in it is rejected. The empty string does not count, because the length is fixed.\n\nFor example, for n = 3 the valid strings are 000, 001, 010, 100 and 101, so the answer is 5.",
+    "input_format_en": "A single line with n.",
+    "output_format_en": "Print the number of valid strings.",
+    "constraints_en": [
+      "1 ≤ n ≤ 90",
+      "The answer can reach 7.5 × 10^18, so use a 64-bit integer",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "complete-graph-edges",
@@ -477,7 +523,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], m=d[1];\nconsole.log(n*(n-1)/2-m);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], m=d[1];\nlet total=0;\nfor(let i=1;i<=n;i++) for(let j=i+1;j<=n;j++) total++;\nconsole.log(total-m);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], m=d[1];\nlet total=0;\nfor(let i=1;i<=n;i++) for(let j=i+1;j<=n;j++) total++;\nconsole.log(total-m);",
+    "statement_en": "## Problem\n\nA complete graph holds an edge between every pair of nodes. You are given a graph with n nodes and m edges.\n\nFind how many edges are missing to complete the graph, that is how many pairs still have no edge.\n\nFor example, a graph with 4 nodes and 3 edges needs 6 edges to be complete, so 3 are missing.",
+    "input_format_en": "A single line with n and m.",
+    "output_format_en": "Print the number of missing edges.",
+    "constraints_en": [
+      "1 ≤ n ≤ 10^9",
+      "0 ≤ m ≤ n(n−1)/2",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "xor-of-array",
@@ -545,7 +599,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nlet x=0;\nfor(const v of a) x^=v;\nconsole.log(x);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nconst cnt=new Map();\nfor(const v of a) cnt.set(v,(cnt.get(v)||0)+1);\nlet x=0;\nfor(const [k,c] of cnt) if(c%2===1) x^=k;\nconsole.log(x);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nconst cnt=new Map();\nfor(const v of a) cnt.set(v,(cnt.get(v)||0)+1);\nlet x=0;\nfor(const [k,c] of cnt) if(c%2===1) x^=k;\nconsole.log(x);",
+    "statement_en": "## Problem\n\nYou are given an array of non-negative integers. Find the XOR of all its elements together.\n\nXOR gives a 1 bit where the bits differ and a 0 where they are the same, so a value that appears twice cancels itself out.\n\nFor example, [1, 2, 4, 8] XORs to 15, and [5, 5, 5] XORs to 5.",
+    "input_format_en": "The first line has n. The second line has n integers.",
+    "output_format_en": "Print the XOR of the array.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "0 ≤ ai < 2^30",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "count-in-range-queries",
@@ -615,7 +677,17 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], q=d[1], a=d.slice(2,2+n);\nfunction lb(t){ let lo=0, hi=n; while(lo<hi){ const mid=(lo+hi)>>1; if(a[mid]<t) lo=mid+1; else hi=mid; } return lo; }\nlet idx=2+n; const out=[];\nfor(let t=0;t<q;t++){ const lo=d[idx++], hi=d[idx++]; out.push(lb(hi+1)-lb(lo)); }\nconsole.log(out.join('\\n'));",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], q=d[1], a=d.slice(2,2+n);\nlet idx=2+n; const out=[];\nfor(let t=0;t<q;t++){\n  const lo=d[idx++], hi=d[idx++];\n  let c=0;\n  for(const v of a) if(v>=lo && v<=hi) c++;\n  out.push(c);\n}\nconsole.log(out.join('\\n'));"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], q=d[1], a=d.slice(2,2+n);\nlet idx=2+n; const out=[];\nfor(let t=0;t<q;t++){\n  const lo=d[idx++], hi=d[idx++];\n  let c=0;\n  for(const v of a) if(v>=lo && v<=hi) c++;\n  out.push(c);\n}\nconsole.log(out.join('\\n'));",
+    "statement_en": "## Problem\n\nYou are given an array sorted in increasing order and a set of queries. Each query gives lo and hi, and you must count the elements whose value lies between them, endpoints included.\n\nFor example, in [1, 3, 5, 7, 9] the query (3, 7) holds three elements, 3, 5 and 7.",
+    "input_format_en": "The first line has n and q. The second line has n sorted integers. Each of the next q lines has lo and hi.",
+    "output_format_en": "For every query print the count on its own line.",
+    "constraints_en": [
+      "1 ≤ n, q ≤ 200000",
+      "-10^9 ≤ ai, lo, hi ≤ 10^9",
+      "lo ≤ hi",
+      "The array is sorted in increasing order",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "sum-multiples-3-5",
@@ -682,7 +754,14 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nlet s=0;\nfor(let i=1;i<n;i++) if(i%3===0||i%5===0) s+=i;\nconsole.log(s);",
-    "brute": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nlet s3=0, s5=0, s15=0;\nfor(let i=3;i<n;i+=3) s3+=i;\nfor(let i=5;i<n;i+=5) s5+=i;\nfor(let i=15;i<n;i+=15) s15+=i;\nconsole.log(s3+s5-s15);"
+    "brute": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nlet s3=0, s5=0, s15=0;\nfor(let i=3;i<n;i+=3) s3+=i;\nfor(let i=5;i<n;i+=5) s5+=i;\nfor(let i=15;i<n;i+=15) s15+=i;\nconsole.log(s3+s5-s15);",
+    "statement_en": "## Problem\n\nYou are given an integer n. Find the sum of every positive integer below n that is divisible by 3 or by 5.\n\nA number divisible by both is still counted once.\n\nFor example, for n = 10 the numbers are 3, 5, 6 and 9, and their sum is 23.",
+    "input_format_en": "A single line with n.",
+    "output_format_en": "Print the sum.",
+    "constraints_en": [
+      "1 ≤ n ≤ 10^6",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "is-prime-check",
@@ -749,7 +828,14 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nif(n<2){ console.log('NO'); process.exit(0); }\nlet prime=true;\nfor(let d=2; d*d<=n; d++) if(n%d===0){ prime=false; break; }\nconsole.log(prime?'YES':'NO');",
-    "brute": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nlet c=0;\nfor(let d=1;d<=n;d++) if(n%d===0) c++;\nconsole.log(c===2?'YES':'NO');"
+    "brute": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nlet c=0;\nfor(let d=1;d<=n;d++) if(n%d===0) c++;\nconsole.log(c===2?'YES':'NO');",
+    "statement_en": "## Problem\n\nA prime number is an integer greater than one divisible only by itself and by 1.\n\nYou are given a positive integer n. Decide whether it is prime.\n\nFor example, 97 is prime, so YES; 1 is not prime, so NO; and 91 = 7 × 13 is not prime either.",
+    "input_format_en": "A single line with n.",
+    "output_format_en": "Print YES when it is prime and NO otherwise.",
+    "constraints_en": [
+      "1 ≤ n ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "frequency-queries",
@@ -817,6 +903,14 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], q=d[1], a=d.slice(2,2+n);\nconst cnt=new Map();\nfor(const v of a) cnt.set(v,(cnt.get(v)||0)+1);\nlet idx=2+n; const out=[];\nfor(let t=0;t<q;t++){ const v=d[idx++]; out.push(cnt.get(v)||0); }\nconsole.log(out.join('\\n'));",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], q=d[1], a=d.slice(2,2+n);\nlet idx=2+n; const out=[];\nfor(let t=0;t<q;t++){\n  const v=d[idx++];\n  let c=0; for(const x of a) if(x===v) c++;\n  out.push(c);\n}\nconsole.log(out.join('\\n'));"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], q=d[1], a=d.slice(2,2+n);\nlet idx=2+n; const out=[];\nfor(let t=0;t<q;t++){\n  const v=d[idx++];\n  let c=0; for(const x of a) if(x===v) c++;\n  out.push(c);\n}\nconsole.log(out.join('\\n'));",
+    "statement_en": "## Problem\n\nYou are given an array of integers and a set of queries, each holding one value, and for every query you must report how many times that value appears in the array.\n\nIf the value does not appear the answer is zero.\n\nFor example, in the array [1, 2, 1, 3, 1] the query for 1 gives 3 and the query for 2 gives 1.",
+    "input_format_en": "The first line has n and q. The second line has n integers. Each of the next q lines has one value.",
+    "output_format_en": "For every query print the number of occurrences on its own line.",
+    "constraints_en": [
+      "1 ≤ n, q ≤ 200000",
+      "-10^9 ≤ ai and the queried value ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   }
 ]

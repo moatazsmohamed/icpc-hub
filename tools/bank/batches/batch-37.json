@@ -66,7 +66,16 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nif(n===1){ console.log(0); process.exit(0); }\nlet jumps=0, curEnd=0, farthest=0;\nfor(let i=0;i<n-1;i++){\n  farthest=Math.max(farthest, i+a[i]);\n  if(i===curEnd){ jumps++; curEnd=farthest; }\n}\nconsole.log(jumps);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nconst INF=1e9;\nconst dp=new Array(n).fill(INF);\ndp[0]=0;\nfor(let i=0;i<n;i++){\n  for(let j=1;j<=a[i]&&i+j<n;j++) dp[i+j]=Math.min(dp[i+j], dp[i]+1);\n}\nconsole.log(dp[n-1]);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nconst INF=1e9;\nconst dp=new Array(n).fill(INF);\ndp[0]=0;\nfor(let i=0;i<n;i++){\n  for(let j=1;j<=a[i]&&i+j<n;j++) dp[i+j]=Math.min(dp[i+j], dp[i]+1);\n}\nconsole.log(dp[n-1]);",
+    "statement_en": "## Problem\n\nYou are given an array of n non-negative integers. Each value is the largest number of steps you may jump forward from that position. You start at the first element and must reach the last one using the smallest number of jumps. It is guaranteed that the last element is reachable.\n\nFor example, for [2, 3, 1, 1, 4] the best is a jump from 0 to 1 and then from 1 to 4, which takes 2 jumps.",
+    "input_format_en": "The first line has n. The second line has n non-negative integers.",
+    "output_format_en": "Print the smallest number of jumps.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "0 ≤ values ≤ 10^5",
+      "Reaching the last element is guaranteed",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "count-triplets-sum-zero",
@@ -135,7 +144,16 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n).sort((x,y)=>x-y);\nlet count=0;\nfor(let i=0;i<n-2;i++){\n  let l=i+1, r=n-1;\n  while(l<r){\n    const s=a[i]+a[l]+a[r];\n    if(s===0){\n      if(a[l]===a[r]){\n        const m=r-l+1;\n        count+=m*(m-1)/2;\n        break;\n      }\n      let cl=1, cr=1;\n      while(l+cl<r&&a[l+cl]===a[l]) cl++;\n      while(r-cr>l&&a[r-cr]===a[r]) cr++;\n      count+=cl*cr;\n      l+=cl; r-=cr;\n    } else if(s<0) l++;\n    else r--;\n  }\n}\nconsole.log(count);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nlet c=0;\nfor(let i=0;i<n;i++) for(let j=i+1;j<n;j++) for(let k=j+1;k<n;k++) if(a[i]+a[j]+a[k]===0) c++;\nconsole.log(c);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nlet c=0;\nfor(let i=0;i<n;i++) for(let j=i+1;j<n;j++) for(let k=j+1;k<n;k++) if(a[i]+a[j]+a[k]===0) c++;\nconsole.log(c);",
+    "statement_en": "## Problem\n\nYou are given an array of n integers. Count the triplets (i < j < k) whose elements sum to zero.\n\nFor example, for [-1, 0, 1, 2, -1] the triplets are (-1, 0, 1) twice and (-1, -1, 2) once, so the answer is 3. For [1, 2, 3] the answer is 0.",
+    "input_format_en": "The first line has n. The second line has n integers.",
+    "output_format_en": "Print the number of triplets.",
+    "constraints_en": [
+      "1 ≤ n ≤ 2000",
+      "-10^9 ≤ values ≤ 10^9",
+      "Triplets are counted by position, so repeated values count separately",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "merge-k-sorted-arrays",
@@ -204,7 +222,16 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst k=d[p++];\nconst arrs=[];\nfor(let i=0;i<k;i++){ const len=d[p++]; arrs.push(d.slice(p,p+len)); p+=len; }\nconst heap=[];\nfunction push(x){ heap.push(x); let i=heap.length-1; while(i>0){ const par=(i-1)>>1; if(heap[par][0]<=heap[i][0]) break; [heap[par],heap[i]]=[heap[i],heap[par]]; i=par; } }\nfunction pop(){ const top=heap[0]; const last=heap.pop(); if(heap.length){ heap[0]=last; let i=0; for(;;){ const l=2*i+1, r=l+1; let m=i; if(l<heap.length&&heap[l][0]<heap[m][0]) m=l; if(r<heap.length&&heap[r][0]<heap[m][0]) m=r; if(m===i) break; [heap[m],heap[i]]=[heap[i],heap[m]]; i=m; } } return top; }\nfor(let i=0;i<k;i++) if(arrs[i].length) push([arrs[i][0], i, 0]);\nconst out=[];\nwhile(heap.length){\n  const [val, ai, idx]=pop();\n  out.push(val);\n  if(idx+1<arrs[ai].length) push([arrs[ai][idx+1], ai, idx+1]);\n}\nconsole.log(out.join(' '));",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst k=d[p++];\nconst all=[];\nfor(let i=0;i<k;i++){ const len=d[p++]; for(let j=0;j<len;j++) all.push(d[p++]); }\nall.sort((x,y)=>x-y);\nconsole.log(all.join(' '));"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst k=d[p++];\nconst all=[];\nfor(let i=0;i<k;i++){ const len=d[p++]; for(let j=0;j<len;j++) all.push(d[p++]); }\nall.sort((x,y)=>x-y);\nconsole.log(all.join(' '));",
+    "statement_en": "## Problem\n\nYou are given k arrays, each sorted in increasing order. Merge them all into one sorted array.\n\nFor example, [1, 4, 7], [2, 5] and [3, 6, 8] merge into [1, 2, 3, 4, 5, 6, 7, 8].\n\nValues may repeat across the arrays, and the arrays may have different lengths.",
+    "input_format_en": "The first line has k. Each of the next k lines starts with the number of elements of one array, followed by those elements.",
+    "output_format_en": "Print the merged array separated by spaces.",
+    "constraints_en": [
+      "1 ≤ k ≤ 1000",
+      "The total number of elements is at most 200000",
+      "-10^9 ≤ values ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "count-substrings-with-all-vowels",
@@ -272,7 +299,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconst vowels='aeiou';\nlet total=0;\nfor(let mask=0;mask<32;mask++){\n  let count=0;\n  for(let i=0;i<s.length;i++){\n    const ch=s[i];\n    const vi=vowels.indexOf(ch);\n    if(vi!==-1 && (mask>>vi)&1) continue;\n    let j=i;\n    while(j<s.length){\n      const vj=vowels.indexOf(s[j]);\n      if(vj!==-1 && (mask>>vj)&1) break;\n      j++;\n    }\n    const len=j-i;\n    count += len*(len+1)/2;\n    i=j;\n  }\n  let bits=0;\n  for(let b=0;b<5;b++) if((mask>>b)&1) bits++;\n  total += (bits%2===0?1:-1)*count;\n}\nconsole.log(total);",
-    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nlet c=0;\nfor(let i=0;i<s.length;i++){\n  const seen=new Set();\n  for(let j=i;j<s.length;j++){\n    if('aeiou'.includes(s[j])) seen.add(s[j]);\n    if(seen.size===5) c++;\n  }\n}\nconsole.log(c);"
+    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nlet c=0;\nfor(let i=0;i<s.length;i++){\n  const seen=new Set();\n  for(let j=i;j<s.length;j++){\n    if('aeiou'.includes(s[j])) seen.add(s[j]);\n    if(seen.size===5) c++;\n  }\n}\nconsole.log(c);",
+    "statement_en": "## Problem\n\nYou are given a string of lowercase English letters. Count the contiguous substrings that hold all five vowels (a, e, i, o, u) at least once each.\n\nFor example, \"aeiou\" has exactly one such substring, the whole string, so the answer is 1; \"aaeeiioouu\" also gives 1, since no shorter substring holds all five; and \"abc\" gives 0.\n\nCounting the substrings one by one is too slow. Think of counting all substrings and subtracting those that miss at least one vowel.",
+    "input_format_en": "A single line with the string.",
+    "output_format_en": "Print the number of substrings.",
+    "constraints_en": [
+      "1 ≤ length of the string ≤ 200000",
+      "Lowercase English letters",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "gas-station-circuit",
@@ -340,7 +375,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst n=d[p++];\nconst gas=d.slice(p,p+n); p+=n;\nconst cost=d.slice(p,p+n);\nlet totalGas=0, totalCost=0;\nfor(let i=0;i<n;i++){ totalGas+=gas[i]; totalCost+=cost[i]; }\nif(totalGas<totalCost){ console.log(-1); process.exit(0); }\nlet start=0, tank=0;\nfor(let i=0;i<n;i++){\n  tank += gas[i]-cost[i];\n  if(tank<0){ start=i+1; tank=0; }\n}\nconsole.log(start+1);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst n=d[p++];\nconst gas=d.slice(p,p+n); p+=n;\nconst cost=d.slice(p,p+n);\nlet answer=-1;\nfor(let s=0;s<n;s++){\n  let tank=0, ok=true;\n  for(let k=0;k<n;k++){\n    const i=(s+k)%n;\n    tank += gas[i]-cost[i];\n    if(tank<0){ ok=false; break; }\n  }\n  if(ok){ answer=s+1; break; }\n}\nconsole.log(answer);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst n=d[p++];\nconst gas=d.slice(p,p+n); p+=n;\nconst cost=d.slice(p,p+n);\nlet answer=-1;\nfor(let s=0;s<n;s++){\n  let tank=0, ok=true;\n  for(let k=0;k<n;k++){\n    const i=(s+k)%n;\n    tank += gas[i]-cost[i];\n    if(tank<0){ ok=false; break; }\n  }\n  if(ok){ answer=s+1; break; }\n}\nconsole.log(answer);",
+    "statement_en": "## Problem\n\nThere are n stations on a circle. Each station holds some petrol, and the distance to the next station consumes a known amount. You start with an empty tank at one station and must complete the whole circle. Find the number of the station to start from, or print -1 if it is impossible. A unique answer is guaranteed when one exists.\n\nFor example, with petrol [1, 2, 3, 4, 5] and cost [3, 4, 5, 1, 2] the start is station 4, counting from 1, because the total petrol is larger than the total cost.",
+    "input_format_en": "The first line has n. The second line has n numbers, the petrol. The third line has n numbers, the cost.",
+    "output_format_en": "Print the station number, counting from 1, or -1.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "0 ≤ values ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "count-occurrences-of-anagram",
@@ -408,6 +451,14 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst t=fs.readFileSync(0,'utf8').trim().split('\\n').map((x)=>x.trim());\nconst s=t[0], pat=t[1];\nconst m=pat.length, n=s.length;\nif(m>n){ console.log(0); process.exit(0); }\nconst need=new Array(26).fill(0), have=new Array(26).fill(0);\nfor(const ch of pat) need[ch.charCodeAt(0)-97]++;\nlet count=0, matches=0;\nfor(let i=0;i<26;i++) if(need[i]===have[i]) matches++;\nfor(let i=0;i<n;i++){\n  const inIdx=s.charCodeAt(i)-97;\n  if(have[inIdx]===need[inIdx]) matches--;\n  have[inIdx]++;\n  if(have[inIdx]===need[inIdx]) matches++;\n  if(i>=m){\n    const outIdx=s.charCodeAt(i-m)-97;\n    if(have[outIdx]===need[outIdx]) matches--;\n    have[outIdx]--;\n    if(have[outIdx]===need[outIdx]) matches++;\n  }\n  if(matches===26) count++;\n}\nconsole.log(count);",
-    "brute": "const fs=require('fs');\nconst t=fs.readFileSync(0,'utf8').trim().split('\\n').map((x)=>x.trim());\nconst s=t[0], pat=t[1];\nconst key=(x)=>x.split('').sort().join('');\nconst target=key(pat);\nlet c=0;\nfor(let i=0;i+pat.length<=s.length;i++) if(key(s.slice(i,i+pat.length))===target) c++;\nconsole.log(c);"
+    "brute": "const fs=require('fs');\nconst t=fs.readFileSync(0,'utf8').trim().split('\\n').map((x)=>x.trim());\nconst s=t[0], pat=t[1];\nconst key=(x)=>x.split('').sort().join('');\nconst target=key(pat);\nlet c=0;\nfor(let i=0;i+pat.length<=s.length;i++) if(key(s.slice(i,i+pat.length))===target) c++;\nconsole.log(c);",
+    "statement_en": "## Problem\n\nYou are given a long text and a shorter string, the pattern. Count the positions of the text where a substring of the pattern's length uses exactly the same letters with the same multiplicities, in any order.\n\nFor example, in \"abab\" with the pattern \"ab\" the windows are \"ab\" at 0, \"ba\" at 1 and \"ab\" at 2, so the answer is 3. For \"abc\" with the pattern \"d\" the answer is 0.\n\nThe order of the letters inside a window does not matter, so the right comparison is a count of letters. Slide a window the size of the pattern and compare the counts.",
+    "input_format_en": "The first line has the text. The second line has the pattern.",
+    "output_format_en": "Print the number of positions.",
+    "constraints_en": [
+      "1 ≤ length of the pattern ≤ length of the text ≤ 200000",
+      "Lowercase English letters",
+      "Time limit: 1 second"
+    ]
   }
 ]

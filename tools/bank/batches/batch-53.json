@@ -72,7 +72,16 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst s=d[0].trim(), t=d[1].trim();\nif(s.length!==t.length){ console.log('NO'); process.exit(0); }\nconst m1=new Map(), m2=new Map();\nfor(let i=0;i<s.length;i++){\n  const a=s[i], b=t[i];\n  if(m1.has(a)){ if(m1.get(a)!==b){ console.log('NO'); process.exit(0); } } else m1.set(a,b);\n  if(m2.has(b)){ if(m2.get(b)!==a){ console.log('NO'); process.exit(0); } } else m2.set(b,a);\n}\nconsole.log('YES');",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst s=d[0].trim(), t=d[1].trim();\nif(s.length!==t.length){ console.log('NO'); process.exit(0); }\nlet ok=true;\nfor(let i=0;i<s.length&&ok;i++) for(let j=i+1;j<s.length;j++){\n  if((s[i]===s[j])!==(t[i]===t[j])){ ok=false; break; }\n}\nconsole.log(ok?'YES':'NO');"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst s=d[0].trim(), t=d[1].trim();\nif(s.length!==t.length){ console.log('NO'); process.exit(0); }\nlet ok=true;\nfor(let i=0;i<s.length&&ok;i++) for(let j=i+1;j<s.length;j++){\n  if((s[i]===s[j])!==(t[i]===t[j])){ ok=false; break; }\n}\nconsole.log(ok?'YES':'NO');",
+    "statement_en": "## Problem\n\nYou are given two strings s and t of lowercase English letters and the same length. They are isomorphic when you can map each character of s to one character of t consistently: the same character in s must map to the same character in t, and two different characters of s may not map to the same character of t.\n\nFor example, \"egg\" and \"add\" are isomorphic through e→a and g→d, while \"foo\" and \"bar\" are not, since f→b and o→a but then o would have to map to r as well. \"paper\" and \"title\" are isomorphic.\n\nPrint YES if they are isomorphic and NO if they are not.",
+    "input_format_en": "The first line has s. The second line has t.",
+    "output_format_en": "Print YES or NO.",
+    "constraints_en": [
+      "1 ≤ length of the strings ≤ 200000",
+      "Both strings have the same length",
+      "Lowercase English letters",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "aggressive-cows-spacing",
@@ -144,7 +153,16 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1];\nconst x=d.slice(2,2+n).sort((a,b)=>a-b);\nfunction can(g){\n  let c=1, last=x[0];\n  for(let i=1;i<n;i++){ if(x[i]-last>=g){ c++; last=x[i]; if(c>=k) return true; } }\n  return c>=k;\n}\nlet lo=0, hi=x[n-1]-x[0], ans=0;\nwhile(lo<=hi){ const mid=Math.floor((lo+hi)/2); if(can(mid)){ ans=mid; lo=mid+1; } else hi=mid-1; }\nconsole.log(ans);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1];\nconst x=d.slice(2,2+n);\nlet best=0;\nconst chosen=[];\nconst comb=(start)=>{\n  if(chosen.length===k){\n    const s=chosen.slice().sort((a,b)=>a-b);\n    let mn=Infinity;\n    for(let i=1;i<s.length;i++) mn=Math.min(mn,s[i]-s[i-1]);\n    if(mn>best) best=mn;\n    return;\n  }\n  for(let i=start;i<n;i++){ chosen.push(x[i]); comb(i+1); chosen.pop(); }\n};\ncomb(0);\nconsole.log(best);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1];\nconst x=d.slice(2,2+n);\nlet best=0;\nconst chosen=[];\nconst comb=(start)=>{\n  if(chosen.length===k){\n    const s=chosen.slice().sort((a,b)=>a-b);\n    let mn=Infinity;\n    for(let i=1;i<s.length;i++) mn=Math.min(mn,s[i]-s[i-1]);\n    if(mn>best) best=mn;\n    return;\n  }\n  for(let i=start;i<n;i++){ chosen.push(x[i]); comb(i+1); chosen.pop(); }\n};\ncomb(0);\nconsole.log(best);",
+    "statement_en": "## Problem\n\nYou have n stalls at distinct positions on a line and k cows to place in k of them, one cow per stall. You want the smallest distance between any two cows to be as large as possible.\n\nFor example, with the positions 1, 2, 4, 8, 9 and k = 3, placing the cows at 1, 4 and 8 gives a smallest distance of 3, and no arrangement reaches 4, so the answer is 3. With k = 2 on the same positions the answer is 8, from 1 and 9.",
+    "input_format_en": "The first line has n and k. The second line has n positions.",
+    "output_format_en": "Print the largest possible smallest distance.",
+    "constraints_en": [
+      "2 ≤ k ≤ n ≤ 200000",
+      "0 ≤ position ≤ 10^9",
+      "The positions are distinct",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "rotting-oranges-minutes",
@@ -215,7 +233,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst r=d[p++], c=d[p++];\nconst g=[];\nfor(let i=0;i<r;i++){ g.push(d.slice(p,p+c)); p+=c; }\nlet q=[], fresh=0;\nfor(let i=0;i<r;i++) for(let j=0;j<c;j++){\n  if(g[i][j]===2) q.push([i,j]);\n  else if(g[i][j]===1) fresh++;\n}\nconst dirs=[[1,0],[-1,0],[0,1],[0,-1]];\nlet mins=0;\nwhile(q.length && fresh>0){\n  const nq=[];\n  for(const [i,j] of q){\n    for(const [di,dj] of dirs){\n      const ni=i+di, nj=j+dj;\n      if(ni>=0&&ni<r&&nj>=0&&nj<c&&g[ni][nj]===1){ g[ni][nj]=2; fresh--; nq.push([ni,nj]); }\n    }\n  }\n  q=nq;\n  mins++;\n}\nconsole.log(fresh>0?-1:mins);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst r=d[p++], c=d[p++];\nconst g=[];\nfor(let i=0;i<r;i++){ g.push(d.slice(p,p+c)); p+=c; }\nlet mins=0;\nfor(;;){\n  let cnt=0;\n  for(let i=0;i<r;i++) for(let j=0;j<c;j++) if(g[i][j]===1) cnt++;\n  if(cnt===0) break;\n  const marks=[];\n  for(let i=0;i<r;i++) for(let j=0;j<c;j++) if(g[i][j]===1){\n    const nb=[[1,0],[-1,0],[0,1],[0,-1]];\n    let rot=false;\n    for(const [di,dj] of nb){\n      const ni=i+di, nj=j+dj;\n      if(ni>=0&&ni<r&&nj>=0&&nj<c&&g[ni][nj]===2) rot=true;\n    }\n    if(rot) marks.push([i,j]);\n  }\n  if(marks.length===0){ mins=-1; break; }\n  for(const [i,j] of marks) g[i][j]=2;\n  mins++;\n}\nconsole.log(mins);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst r=d[p++], c=d[p++];\nconst g=[];\nfor(let i=0;i<r;i++){ g.push(d.slice(p,p+c)); p+=c; }\nlet mins=0;\nfor(;;){\n  let cnt=0;\n  for(let i=0;i<r;i++) for(let j=0;j<c;j++) if(g[i][j]===1) cnt++;\n  if(cnt===0) break;\n  const marks=[];\n  for(let i=0;i<r;i++) for(let j=0;j<c;j++) if(g[i][j]===1){\n    const nb=[[1,0],[-1,0],[0,1],[0,-1]];\n    let rot=false;\n    for(const [di,dj] of nb){\n      const ni=i+di, nj=j+dj;\n      if(ni>=0&&ni<r&&nj>=0&&nj<c&&g[ni][nj]===2) rot=true;\n    }\n    if(rot) marks.push([i,j]);\n  }\n  if(marks.length===0){ mins=-1; break; }\n  for(const [i,j] of marks) g[i][j]=2;\n  mins++;\n}\nconsole.log(mins);",
+    "statement_en": "## Problem\n\nYou are given a grid with r rows and c columns where every cell holds:\n\n- 0 for an empty cell\n- 1 for a fresh orange\n- 2 for a rotten orange\n\nEvery minute, any fresh orange next to a rotten one, above, below, left or right, turns rotten. Find how many minutes pass until no fresh orange is left, or print -1 if that can never happen.\n\nFor example, the grid [[2,1,1],[1,1,0],[0,1,1]] gives 4, the grid [[2,1,1],[0,1,1],[1,0,1]] gives -1 because the orange at the bottom left is cut off, and [[0,2]] gives 0 because there is no fresh orange at all.",
+    "input_format_en": "The first line has r and c. Each of the next r lines has c numbers.",
+    "output_format_en": "Print the number of minutes, or -1.",
+    "constraints_en": [
+      "1 ≤ r, c ≤ 200",
+      "Every cell is 0, 1 or 2",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "modular-inverse-mod-prime",
@@ -287,7 +313,16 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(BigInt);\nconst a=d[0], p=d[1];\nif(a % p === 0n){ console.log('-1'); process.exit(0); }\nlet e=p-2n, b=a%p, res=1n;\nwhile(e>0n){\n  if(e & 1n) res=res*b%p;\n  b=b*b%p;\n  e>>=1n;\n}\nconsole.log(res.toString());",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst a=d[0], p=d[1];\nif(a%p===0){ console.log('-1'); process.exit(0); }\nfor(let x=1;x<p;x++){ if((a*x)%p===1){ console.log(x); break; } }"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst a=d[0], p=d[1];\nif(a%p===0){ console.log('-1'); process.exit(0); }\nfor(let x=1;x<p;x++){ if((a*x)%p===1){ console.log(x); break; } }",
+    "statement_en": "## Problem\n\nYou are given two numbers a and p where p is prime and a is not a multiple of p. Find the smallest integer x between 1 and p-1 with (a × x) mod p = 1. If a is a multiple of p, print -1.\n\nFor example, a = 3 with p = 7 gives x = 5, since 3 × 5 = 15 and 15 mod 7 = 1; a = 2 with p = 5 gives 3; and a = 10 with p = 17 gives 12, since 10 × 12 = 120 and 120 mod 17 = 1.\n\nWatch the size of the numbers in the multiplication, which can grow far past the modulus before the remainder is taken.",
+    "input_format_en": "A single line with a and p.",
+    "output_format_en": "Print x, or -1.",
+    "constraints_en": [
+      "1 ≤ a ≤ 10^9",
+      "2 ≤ p ≤ 10^9 + 7",
+      "p is prime",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "minimum-cost-merge-stones",
@@ -359,7 +394,16 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1];\nconst a=d.slice(2,2+n);\nif((n-1)%(k-1)!==0){ console.log('-1'); process.exit(0); }\nconst pre=[0];\nfor(let i=0;i<n;i++) pre.push(pre[i]+a[i]);\nconst sum=(l,r)=>pre[r+1]-pre[l];\nconst INF=Infinity;\nconst dp=Array.from({length:n},()=>new Array(n).fill(INF));\nfor(let i=0;i<n;i++) dp[i][i]=0;\nfor(let len=2;len<=n;len++){\n  for(let l=0;l+len-1<n;l++){\n    const r=l+len-1;\n    let best=INF;\n    for(let m=l;m<r;m+=(k-1)){\n      const v=dp[l][m]+dp[m+1][r];\n      if(v<best) best=v;\n    }\n    if(best!==INF && (r-l)%(k-1)===0) best+=sum(l,r);\n    dp[l][r]=best;\n  }\n}\nconst ans=dp[0][n-1];\nconsole.log(ans===INF?-1:ans);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1];\nconst a=d.slice(2,2+n);\nconst pre=[0];\nfor(let i=0;i<n;i++) pre.push(pre[i]+a[i]);\nconst sum=(l,r)=>pre[r+1]-pre[l];\nconst memo=new Map();\nfunction go(l,r,parts){\n  const key=l+','+r+','+parts;\n  if(memo.has(key)) return memo.get(key);\n  let res;\n  if(l===r){\n    res = parts===1?0:Infinity;\n  } else if(parts===1){\n    if((r-l)%(k-1)!==0) res=Infinity;\n    else {\n      const inner=go(l,r,k);\n      res=inner===Infinity?Infinity:inner+sum(l,r);\n    }\n  } else {\n    let best=Infinity;\n    for(let m=l;m<r;m++){\n      const v=go(l,m,1)+go(m+1,r,parts-1);\n      if(v<best) best=v;\n    }\n    res=best;\n  }\n  memo.set(key,res);\n  return res;\n}\nconst ans=go(0,n-1,1);\nconsole.log(ans===Infinity?-1:ans);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1];\nconst a=d.slice(2,2+n);\nconst pre=[0];\nfor(let i=0;i<n;i++) pre.push(pre[i]+a[i]);\nconst sum=(l,r)=>pre[r+1]-pre[l];\nconst memo=new Map();\nfunction go(l,r,parts){\n  const key=l+','+r+','+parts;\n  if(memo.has(key)) return memo.get(key);\n  let res;\n  if(l===r){\n    res = parts===1?0:Infinity;\n  } else if(parts===1){\n    if((r-l)%(k-1)!==0) res=Infinity;\n    else {\n      const inner=go(l,r,k);\n      res=inner===Infinity?Infinity:inner+sum(l,r);\n    }\n  } else {\n    let best=Infinity;\n    for(let m=l;m<r;m++){\n      const v=go(l,m,1)+go(m+1,r,parts-1);\n      if(v<best) best=v;\n    }\n    res=best;\n  }\n  memo.set(key,res);\n  return res;\n}\nconst ans=go(0,n-1,1);\nconsole.log(ans===Infinity?-1:ans);",
+    "statement_en": "## Problem\n\nYou have n piles of stones in a row, pile i holding a[i] stones. In one move you pick k consecutive piles and merge them into one pile, and the move costs the total number of stones in those piles. Find the smallest total cost of merging all the stones into a single pile, or print -1 if that is impossible.\n\nIt is impossible when (n - 1) is not a multiple of (k - 1), because every move reduces the number of piles by k-1.\n\nFor example, [3, 2, 4, 1] with k = 2 merges 3 and 2 for 5, then 4 and 1 for 5, then 5 and 5 for 10, for a total of 20. [3, 5, 1, 2, 6] with k = 3 merges 5, 1 and 2 for 8 and then 3, 8 and 6 for 17, for a total of 25.",
+    "input_format_en": "The first line has n and k. The second line has n numbers.",
+    "output_format_en": "Print the smallest total cost, or -1.",
+    "constraints_en": [
+      "1 ≤ n ≤ 100",
+      "2 ≤ k ≤ n",
+      "1 ≤ a[i] ≤ 1000",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "negative-cycle-detect",
@@ -432,6 +476,16 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst n=d[p++], m=d[p++];\nconst E=[];\nfor(let i=0;i<m;i++){\n  const u=d[p++]-1, v=d[p++]-1, w=d[p++];\n  E.push([u,v,w]);\n}\nconst INF=Infinity;\nconst dist=new Array(n).fill(INF);\ndist[0]=0;\nfor(let it=0;it<n-1;it++){\n  let changed=false;\n  for(const [u,v,w] of E){\n    if(dist[u]!==INF && dist[u]+w<dist[v]){ dist[v]=dist[u]+w; changed=true; }\n  }\n  if(!changed) break;\n}\nlet neg=false;\nfor(const [u,v,w] of E){\n  if(dist[u]!==INF && dist[u]+w<dist[v]){ neg=true; break; }\n}\nconsole.log(neg?'YES':'NO');",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst n=d[p++], m=d[p++];\nconst adj=Array.from({length:n},()=>[]);\nfor(let i=0;i<m;i++){\n  const u=d[p++]-1, v=d[p++]-1, w=d[p++];\n  adj[u].push([v,w]);\n}\nconst reach=new Array(n).fill(false);\nconst st=[0];\nreach[0]=true;\nwhile(st.length){\n  const u=st.pop();\n  for(const [v] of adj[u]) if(!reach[v]){ reach[v]=true; st.push(v); }\n}\nlet found=false;\nfor(let s=0;s<n&&!found;s++){\n  if(!reach[s]) continue;\n  const path=[s];\n  const dfs=(u,sum,depth)=>{\n    if(found) return;\n    for(const [v,w] of adj[u]){\n      if(v===s && sum+w<0){ found=true; return; }\n      if(depth<n && !path.includes(v)){ path.push(v); dfs(v,sum+w,depth+1); path.pop(); }\n    }\n  };\n  dfs(s,0,1);\n}\nconsole.log(found?'YES':'NO');"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst n=d[p++], m=d[p++];\nconst adj=Array.from({length:n},()=>[]);\nfor(let i=0;i<m;i++){\n  const u=d[p++]-1, v=d[p++]-1, w=d[p++];\n  adj[u].push([v,w]);\n}\nconst reach=new Array(n).fill(false);\nconst st=[0];\nreach[0]=true;\nwhile(st.length){\n  const u=st.pop();\n  for(const [v] of adj[u]) if(!reach[v]){ reach[v]=true; st.push(v); }\n}\nlet found=false;\nfor(let s=0;s<n&&!found;s++){\n  if(!reach[s]) continue;\n  const path=[s];\n  const dfs=(u,sum,depth)=>{\n    if(found) return;\n    for(const [v,w] of adj[u]){\n      if(v===s && sum+w<0){ found=true; return; }\n      if(depth<n && !path.includes(v)){ path.push(v); dfs(v,sum+w,depth+1); path.pop(); }\n    }\n  };\n  dfs(s,0,1);\n}\nconsole.log(found?'YES':'NO');",
+    "statement_en": "## Problem\n\nYou are given a directed graph with n nodes and m edges, each edge going from u to v with a weight w that may be negative. Decide whether the graph holds a cycle, a path that starts and ends at the same node, whose weights sum to a negative number, and that is reachable from node 1.\n\nPrint YES when such a negative cycle is reachable from 1 and NO otherwise.\n\nFor example, with n = 3 and the edges 1→2 of weight 1, 2→3 of weight -3 and 3→1 of weight 1 the cycle sums to 1 + (-3) + 1 = -1, so YES. And with 1→2 of weight 2, 2→3 of weight 3 and 1→3 of weight 10 there is no cycle at all, so NO.",
+    "input_format_en": "The first line has n and m. Each of the next m lines has u, v and w.",
+    "output_format_en": "Print YES or NO.",
+    "constraints_en": [
+      "2 ≤ n ≤ 2000",
+      "1 ≤ m ≤ 5000",
+      "-10^4 ≤ w ≤ 10^4",
+      "Nodes are numbered from 1 to n",
+      "Time limit: 1 second"
+    ]
   }
 ]

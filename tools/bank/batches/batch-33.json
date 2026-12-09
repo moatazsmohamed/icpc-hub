@@ -64,7 +64,14 @@
       }
     ],
     "solution": "const s=require('fs').readFileSync(0,'utf8').trim();\nlet sum=0n;\nfor(const ch of s) sum += BigInt(ch)*BigInt(ch);\nconsole.log(String(sum));",
-    "brute": "const s=require('fs').readFileSync(0,'utf8').trim();\nlet sum=0;\nfor(const ch of s) sum += Number(ch)**2;\nconsole.log(sum);"
+    "brute": "const s=require('fs').readFileSync(0,'utf8').trim();\nlet sum=0;\nfor(const ch of s) sum += Number(ch)**2;\nconsole.log(sum);",
+    "statement_en": "## Problem\n\nYou are given an integer n. Find the sum of the squares of its digits: square every digit and add the squares together.\n\nFor example, 123 gives 1² + 2² + 3² = 1 + 4 + 9 = 14, 4 gives 16, 1000 gives 1 + 0 + 0 + 0 = 1, and 0 gives 0.\n\nThe number can be very large, up to 10^18, so it does not fit comfortably in ordinary arithmetic: treat it as text or digit by digit.",
+    "input_format_en": "A single line with the number n.",
+    "output_format_en": "Print the sum of the squares of the digits of n.",
+    "constraints_en": [
+      "0 ≤ n ≤ 10^18",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "count-vowels-in-string",
@@ -132,7 +139,15 @@
       }
     ],
     "solution": "const s=require('fs').readFileSync(0,'utf8').trim();\nlet c=0;\nfor(const ch of s) if('aeiou'.includes(ch)) c++;\nconsole.log(c);",
-    "brute": "const s=require('fs').readFileSync(0,'utf8').trim();\nconst v=['a','e','i','o','u'];\nlet c=0;\nfor(let i=0;i<s.length;i++) if(v.indexOf(s[i])!==-1) c++;\nconsole.log(c);"
+    "brute": "const s=require('fs').readFileSync(0,'utf8').trim();\nconst v=['a','e','i','o','u'];\nlet c=0;\nfor(let i=0;i<s.length;i++) if(v.indexOf(s[i])!==-1) c++;\nconsole.log(c);",
+    "statement_en": "## Problem\n\nYou are given a word of lowercase English letters. Count the vowels in it (a, e, i, o, u).\n\nFor example, \"banana\" holds three a, so the answer is 3, while \"sky\" holds none, so 0.\n\nWalk over the letters and check whether each one is one of the five.",
+    "input_format_en": "A single line with the word, lowercase English letters and no spaces.",
+    "output_format_en": "Print the number of vowels.",
+    "constraints_en": [
+      "1 ≤ length of the word ≤ 200000",
+      "Only lowercase letters",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "second-largest-distinct",
@@ -200,7 +215,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nlet first=-Infinity, second=-Infinity;\nfor(let i=0;i<n;i++){\n  const x=d[1+i];\n  if(x>first){ second=first; first=x; }\n  else if(x<first && x>second){ second=x; }\n}\nconsole.log(second===-Infinity?-1:second);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst s=[...new Set(d.slice(1,1+n))].sort((a,b)=>b-a);\nconsole.log(s.length<2?-1:s[1]);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst s=[...new Set(d.slice(1,1+n))].sort((a,b)=>b-a);\nconsole.log(s.length<2?-1:s[1]);",
+    "statement_en": "## Problem\n\nYou are given an array of n integers. Find the second largest distinct value in it. If the array holds fewer than two distinct values, print -1.\n\nFor example, [5, 1, 5, 4] has 5 as its largest and 4 as the second largest distinct value, so the answer is 4, while [3, 3, 3] has only one distinct value, so -1.\n\nMind the repeats: 5 and 5 are not two distinct values.",
+    "input_format_en": "The first line has n. The second line has n integers.",
+    "output_format_en": "Print the second largest distinct value, or -1 when it does not exist.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ values ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "count-words-starting-with-vowel",
@@ -268,7 +291,15 @@
       }
     ],
     "solution": "const s=require('fs').readFileSync(0,'utf8').trim();\nconst words=s.split(' ');\nlet c=0;\nfor(const w of words) if(w.length && 'aeiou'.includes(w[0])) c++;\nconsole.log(c);",
-    "brute": "const s=require('fs').readFileSync(0,'utf8').trim();\nconst v=['a','e','i','o','u'];\nconst words=s.split(' ');\nlet c=0;\nfor(let i=0;i<words.length;i++){ const w=words[i]; if(w.length>0 && v.indexOf(w.charAt(0))!==-1) c++; }\nconsole.log(c);"
+    "brute": "const s=require('fs').readFileSync(0,'utf8').trim();\nconst v=['a','e','i','o','u'];\nconst words=s.split(' ');\nlet c=0;\nfor(let i=0;i<words.length;i++){ const w=words[i]; if(w.length>0 && v.indexOf(w.charAt(0))!==-1) c++; }\nconsole.log(c);",
+    "statement_en": "## Problem\n\nYou are given a sentence of lowercase English words separated by single spaces. Count the words that start with a vowel (a, e, i, o, u).\n\nFor example, in \"apple is a fruit\" the words apple, is and a start with a vowel, so the answer is 3.\n\nOnly the first letter of a word matters, not the ones in the middle.",
+    "input_format_en": "A single line with the sentence.",
+    "output_format_en": "Print the number of words starting with a vowel.",
+    "constraints_en": [
+      "1 ≤ number of words ≤ 100000",
+      "Only lowercase letters and single spaces",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "longest-subarray-sum-at-most-k",
@@ -337,7 +368,16 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst raw=fs.readFileSync(0,'utf8').trim().split(/\\s+/);\nconst n=Number(raw[0]);\nconst limit=BigInt(raw[1]);\nconst a=raw.slice(2,2+n).map(BigInt);\nlet left=0, best=0;\nlet sum=0n;\nfor(let right=0;right<n;right++){\n  sum+=a[right];\n  while(sum>limit){ sum-=a[left]; left++; }\n  if(right-left+1>best) best=right-left+1;\n}\nconsole.log(best);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/);\nconst n=Number(d[0]);\nconst limit=BigInt(d[1]);\nconst a=[];\nfor(let i=0;i<n;i++) a.push(BigInt(d[2+i]));\nlet best=0;\nfor(let i=0;i<n;i++){ let s=0n; for(let j=i;j<n;j++){ s+=a[j]; if(s<=limit){ if(j-i+1>best) best=j-i+1; } else break; } }\nconsole.log(best);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/);\nconst n=Number(d[0]);\nconst limit=BigInt(d[1]);\nconst a=[];\nfor(let i=0;i<n;i++) a.push(BigInt(d[2+i]));\nlet best=0;\nfor(let i=0;i<n;i++){ let s=0n; for(let j=i;j<n;j++){ s+=a[j]; if(s<=limit){ if(j-i+1>best) best=j-i+1; } else break; } }\nconsole.log(best);",
+    "statement_en": "## Problem\n\nYou are given an array of n positive integers and a number k. Find the length of the longest contiguous subarray whose sum is at most k.\n\nFor example, for [1, 2, 1, 1, 3] with k = 4 the longest such subarray is [1, 2, 1], of length 3.\n\nIf no subarray has a sum of at most k, which happens when even the smallest single element is larger than k, print 0.",
+    "input_format_en": "The first line has n and k. The second line has n positive integers.",
+    "output_format_en": "Print the length of the longest subarray with sum at most k, or 0 if none exists.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "1 ≤ values ≤ 10^9",
+      "1 ≤ k ≤ 10^18",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "dijkstra-shortest-path",
@@ -407,6 +447,16 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet k=0;\nconst n=d[k++], m=d[k++], s=d[k++];\nconst adj=Array.from({length:n+1},()=>[]);\nfor(let i=0;i<m;i++){ const u=d[k++], v=d[k++], w=d[k++]; adj[u].push([v,w]); adj[v].push([u,w]); }\nconst INF=Infinity;\nconst dist=new Array(n+1).fill(INF);\nconst done=new Array(n+1).fill(false);\ndist[s]=0;\nfor(let it=0;it<n;it++){\n  let u=-1, best=INF;\n  for(let i=1;i<=n;i++) if(!done[i]&&dist[i]<best){ best=dist[i]; u=i; }\n  if(u===-1) break;\n  done[u]=true;\n  for(const [v,w] of adj[u]) if(dist[u]+w<dist[v]) dist[v]=dist[u]+w;\n}\nconst out=[];\nfor(let i=1;i<=n;i++) out.push(dist[i]===INF?-1:dist[i]);\nconsole.log(out.join(' '));",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet k=0;\nconst n=d[k++], m=d[k++], s=d[k++];\nconst edges=[];\nfor(let i=0;i<m;i++){ const u=d[k++], v=d[k++], w=d[k++]; edges.push([u,v,w]); }\nconst INF=Number.MAX_SAFE_INTEGER;\nconst dist=new Array(n+1).fill(INF);\ndist[s]=0;\nfor(let it=0;it<n-1;it++) for(const [u,v,w] of edges){ if(dist[u]<INF&&dist[u]+w<dist[v]) dist[v]=dist[u]+w; if(dist[v]<INF&&dist[v]+w<dist[u]) dist[u]=dist[v]+w; }\nconst out=[];\nfor(let i=1;i<=n;i++) out.push(dist[i]===INF?-1:dist[i]);\nconsole.log(out.join(' '));"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet k=0;\nconst n=d[k++], m=d[k++], s=d[k++];\nconst edges=[];\nfor(let i=0;i<m;i++){ const u=d[k++], v=d[k++], w=d[k++]; edges.push([u,v,w]); }\nconst INF=Number.MAX_SAFE_INTEGER;\nconst dist=new Array(n+1).fill(INF);\ndist[s]=0;\nfor(let it=0;it<n-1;it++) for(const [u,v,w] of edges){ if(dist[u]<INF&&dist[u]+w<dist[v]) dist[v]=dist[u]+w; if(dist[v]<INF&&dist[v]+w<dist[u]) dist[u]=dist[v]+w; }\nconst out=[];\nfor(let i=1;i<=n;i++) out.push(dist[i]===INF?-1:dist[i]);\nconsole.log(out.join(' '));",
+    "statement_en": "## Problem\n\nYou are given an undirected graph with n nodes numbered from 1 to n and m edges, each with a positive weight, plus a starting node s. Find the shortest distance from s to every node.\n\nFor example, with 4 nodes and the edges 1-2 of weight 1, 2-3 of weight 2, 1-3 of weight 5 and 3-4 of weight 1, starting at 1, the distances are 0, 1, 3 and 4. Note that the route to 3 is not the direct edge of weight 5 but 1→2→3, which costs 3.\n\nPrint -1 in place of the distance of a node that is not reachable from s.",
+    "input_format_en": "The first line has n, m and s. Each of the next m lines has u, v and w, an edge between u and v of weight w.",
+    "output_format_en": "Print n numbers separated by spaces: the distance of node 1, then node 2, and so on, with -1 for unreachable nodes.",
+    "constraints_en": [
+      "1 ≤ n ≤ 2000",
+      "0 ≤ m ≤ 20000",
+      "1 ≤ w ≤ 10^9",
+      "The graph is undirected and its weights are positive",
+      "Time limit: 1 second"
+    ]
   }
 ]

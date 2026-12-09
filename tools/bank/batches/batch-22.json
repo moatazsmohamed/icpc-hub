@@ -66,7 +66,16 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet k=0;\nconst n=d[k++], q=d[k++];\nconst a=d.slice(k,k+n); k+=n;\nconst out=[];\nfor(let i=0;i<q;i++){\n  const x=d[k++];\n  let lo=0, hi=n;\n  while(lo<hi){ const mid=(lo+hi)>>1; if(a[mid]>=x) hi=mid; else lo=mid+1; }\n  out.push(lo<n && a[lo]===x ? lo+1 : -1);\n}\nconsole.log(out.join('\\n'));",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet k=0;\nconst n=d[k++], q=d[k++];\nconst a=d.slice(k,k+n); k+=n;\nconst out=[];\nfor(let i=0;i<q;i++){\n  const x=d[k++];\n  let pos=-1;\n  for(let j=0;j<n;j++) if(a[j]===x){ pos=j+1; break; }\n  out.push(pos);\n}\nconsole.log(out.join('\\n'));"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet k=0;\nconst n=d[k++], q=d[k++];\nconst a=d.slice(k,k+n); k+=n;\nconst out=[];\nfor(let i=0;i<q;i++){\n  const x=d[k++];\n  let pos=-1;\n  for(let j=0;j<n;j++) if(a[j]===x){ pos=j+1; break; }\n  out.push(pos);\n}\nconsole.log(out.join('\\n'));",
+    "statement_en": "## Problem\n\nYou are given an array of n integers sorted in increasing order that may contain repeated values, and q queries. Each query gives a number x, and you must report the first position of x, counting from 1, or -1 if x does not appear.\n\nFor example, for [1, 3, 3, 3, 7] the query 3 gives 2 and the query 5 gives -1.",
+    "input_format_en": "The first line has n and q. The second line has n integers sorted in increasing order. Each of the next q lines has one number x.",
+    "output_format_en": "Print q lines, each with the first position of x or -1.",
+    "constraints_en": [
+      "1 ≤ n, q ≤ 200000",
+      "-10^9 ≤ values ≤ 10^9",
+      "The array is sorted in increasing order",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "count-divisors-of-number",
@@ -139,7 +148,14 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst n=BigInt(fs.readFileSync(0,'utf8').trim());\nlet count=0;\nfor(let d=1n; d*d<=n; d++){\n  if(n%d===0n){ count += (d*d===n) ? 1 : 2; }\n}\nconsole.log(count);",
-    "brute": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nlet count=0;\nfor(let d=1; d<=n; d++) if(n%d===0) count++;\nconsole.log(count);"
+    "brute": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nlet count=0;\nfor(let d=1; d<=n; d++) if(n%d===0) count++;\nconsole.log(count);",
+    "statement_en": "## Problem\n\nYou are given a positive integer n. Count its positive divisors: the positive integers that divide n with no remainder.\n\nFor example, the divisors of 12 are 1, 2, 3, 4, 6 and 12, so 6; the divisors of 7 are 1 and 7, so 2; and 1 has a single divisor.\n\nWalking every number from 1 to n works for small numbers, but n can be very large here. Note that divisors come in pairs: when d divides n so does n/d, and one of the pair is always at most the square root.",
+    "input_format_en": "A single line with the integer n.",
+    "output_format_en": "Print a single integer: the number of positive divisors of n.",
+    "constraints_en": [
+      "1 ≤ n ≤ 10^12",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "grid-min-path-sum",
@@ -211,7 +227,16 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet k=0;\nconst n=d[k++], m=d[k++];\nconst g=[];\nfor(let i=0;i<n;i++){ g.push(d.slice(k,k+m)); k+=m; }\nconst INF=Number.MAX_SAFE_INTEGER;\nconst dp=Array.from({length:n},()=>new Array(m).fill(0));\nfor(let i=0;i<n;i++) for(let j=0;j<m;j++){\n  const up = i>0 ? dp[i-1][j] : INF;\n  const left = j>0 ? dp[i][j-1] : INF;\n  dp[i][j] = g[i][j] + (i===0 && j===0 ? 0 : Math.min(up,left));\n}\nconsole.log(dp[n-1][m-1]);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet k=0;\nconst n=d[k++], m=d[k++];\nconst g=[];\nfor(let i=0;i<n;i++){ g.push(d.slice(k,k+m)); k+=m; }\nlet best=Infinity;\nconst go=(i,j,sum)=>{\n  if(i===n-1 && j===m-1){ if(sum+g[i][j]<best) best=sum+g[i][j]; return; }\n  if(sum+g[i][j]>=best) return;\n  if(i+1<n) go(i+1,j,sum+g[i][j]);\n  if(j+1<m) go(i,j+1,sum+g[i][j]);\n};\ngo(0,0,0);\nconsole.log(best);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet k=0;\nconst n=d[k++], m=d[k++];\nconst g=[];\nfor(let i=0;i<n;i++){ g.push(d.slice(k,k+m)); k+=m; }\nlet best=Infinity;\nconst go=(i,j,sum)=>{\n  if(i===n-1 && j===m-1){ if(sum+g[i][j]<best) best=sum+g[i][j]; return; }\n  if(sum+g[i][j]>=best) return;\n  if(i+1<n) go(i+1,j,sum+g[i][j]);\n  if(j+1<m) go(i,j+1,sum+g[i][j]);\n};\ngo(0,0,0);\nconsole.log(best);",
+    "statement_en": "## Problem\n\nYou are given a grid with n rows and m columns, each cell holding a non-negative integer. You start at the top left cell and finish at the bottom right one, and every step moves either down or right.\n\nFind the smallest sum of numbers along a path from the start to the finish, counting both ends.\n\nFor example, the grid [[1,3,1],[1,5,1],[4,2,1]] gives 7 along the path 1 → 3 → 1 → 1 → 1.\n\nThe number of paths grows very fast, so trying them all will not do. Think of the smallest sum with which you can reach each cell.",
+    "input_format_en": "The first line has n and m. Each of the next n lines has m integers.",
+    "output_format_en": "Print the smallest path sum from the first cell to the last.",
+    "constraints_en": [
+      "1 ≤ n, m ≤ 200",
+      "0 ≤ cell value ≤ 1000",
+      "Every step goes down or right",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "count-pairs-with-sum",
@@ -283,7 +308,16 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], T=d[1];\nconst seen=new Map();\nlet pairs=0;\nfor(let i=0;i<n;i++){\n  const x=d[2+i];\n  pairs += seen.get(T-x) ?? 0;\n  seen.set(x,(seen.get(x)??0)+1);\n}\nconsole.log(pairs);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], T=d[1];\nlet pairs=0;\nfor(let i=0;i<n;i++) for(let j=i+1;j<n;j++) if(d[2+i]+d[2+j]===T) pairs++;\nconsole.log(pairs);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], T=d[1];\nlet pairs=0;\nfor(let i=0;i<n;i++) for(let j=i+1;j<n;j++) if(d[2+i]+d[2+j]===T) pairs++;\nconsole.log(pairs);",
+    "statement_en": "## Problem\n\nYou are given an array of n integers, which may hold negatives, zeros and repeats, and a target T. Count the pairs (i, j) with i < j and a[i] + a[j] = T.\n\nFor example, in [1, 5, 3, 3, 3] with T = 6 the pair (1,5) sums to 6 once and the pairs (3,3) sum to 6 three times, so the answer is 4.",
+    "input_format_en": "The first line has n and T. The second line has n integers.",
+    "output_format_en": "Print a single integer: the number of pairs summing to T.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ values and T ≤ 10^9",
+      "The answer can reach n×(n-1)/2",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "median-of-two-sorted-arrays",
@@ -356,7 +390,17 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst raw=fs.readFileSync(0,'utf8').split('\\n');\nconst [n,m]=raw[0].trim().split(/\\s+/).map(Number);\nconst A=raw[1]&&raw[1].trim()?raw[1].trim().split(/\\s+/).map(Number).slice(0,n):[];\nconst B=raw[2]&&raw[2].trim()?raw[2].trim().split(/\\s+/).map(Number).slice(0,m):[];\nconst total=n+m;\nconst need=Math.floor(total/2); // عدد العناصر المطلوب تكون أصغر من الوسيط أو تساويه - 1\nconst countLE=(arr,v)=>{ let lo=0,hi=arr.length; while(lo<hi){ const mid=(lo+hi)>>1; if(arr[mid]<=v) lo=mid+1; else hi=mid; } return lo; };\nlet lo=-1000000000, hi=1000000000;\nwhile(lo<hi){\n  const mid=Math.floor((lo+hi)/2);\n  if(countLE(A,mid)+countLE(B,mid) > need) hi=mid; else lo=mid+1;\n}\nconsole.log(lo);",
-    "brute": "const fs=require('fs');\nconst raw=fs.readFileSync(0,'utf8').split('\\n');\nconst [n,m]=raw[0].trim().split(/\\s+/).map(Number);\nconst A=raw[1]&&raw[1].trim()?raw[1].trim().split(/\\s+/).map(Number).slice(0,n):[];\nconst B=raw[2]&&raw[2].trim()?raw[2].trim().split(/\\s+/).map(Number).slice(0,m):[];\nconst all=[...A,...B].sort((x,y)=>x-y);\nconsole.log(all[Math.floor((n+m)/2)]);"
+    "brute": "const fs=require('fs');\nconst raw=fs.readFileSync(0,'utf8').split('\\n');\nconst [n,m]=raw[0].trim().split(/\\s+/).map(Number);\nconst A=raw[1]&&raw[1].trim()?raw[1].trim().split(/\\s+/).map(Number).slice(0,n):[];\nconst B=raw[2]&&raw[2].trim()?raw[2].trim().split(/\\s+/).map(Number).slice(0,m):[];\nconst all=[...A,...B].sort((x,y)=>x-y);\nconsole.log(all[Math.floor((n+m)/2)]);",
+    "statement_en": "## Problem\n\nYou are given two arrays sorted in increasing order, of lengths n and m. Find the middle element of the single sorted array you get by merging them, the median.\n\nWhen the total length is odd the median is the exact middle element. When it is even the median is the element at position (length/2) of the sorted merge, that is the smaller of the two middle elements. The total length is always at least 1.\n\nFor example, [1, 3] with [2] merges to [1, 2, 3] and the median is 2, and [1, 2] with [3, 4] merges to [1, 2, 3, 4] where the element at position 2 is 2.",
+    "input_format_en": "The first line has n and m. The second line has n integers. The third line has m integers, which may be empty when m = 0.",
+    "output_format_en": "Print the middle element.",
+    "constraints_en": [
+      "0 ≤ n, m ≤ 100000",
+      "1 ≤ n + m",
+      "-10^9 ≤ values ≤ 10^9",
+      "Both arrays are sorted in increasing order",
+      "Time limit: 2 seconds"
+    ]
   },
   {
     "slug": "most-frequent-word",
@@ -428,6 +472,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').split('\\n');\nconst n=Number(lines[0].trim());\nconst cnt=new Map();\nfor(let i=1;i<=n;i++){\n  const w=(lines[i]??'').replace(/\\r$/,'').trim();\n  if(!w) continue;\n  cnt.set(w,(cnt.get(w)??0)+1);\n}\nlet best=null, bestC=-1;\nfor(const [w,c] of cnt){\n  if(c>bestC || (c===bestC && w<best)){ best=w; bestC=c; }\n}\nconsole.log(best);",
-    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').split('\\n');\nconst n=Number(lines[0].trim());\nconst words=[];\nfor(let i=1;i<=n;i++){ const w=(lines[i]??'').replace(/\\r$/,'').trim(); if(w) words.push(w); }\nwords.sort();\nlet best=null,bestC=-1,i=0;\nwhile(i<words.length){\n  let j=i; while(j<words.length && words[j]===words[i]) j++;\n  const c=j-i;\n  if(c>bestC){ bestC=c; best=words[i]; }\n  i=j;\n}\nconsole.log(best);"
+    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').split('\\n');\nconst n=Number(lines[0].trim());\nconst words=[];\nfor(let i=1;i<=n;i++){ const w=(lines[i]??'').replace(/\\r$/,'').trim(); if(w) words.push(w); }\nwords.sort();\nlet best=null,bestC=-1,i=0;\nwhile(i<words.length){\n  let j=i; while(j<words.length && words[j]===words[i]) j++;\n  const c=j-i;\n  if(c>bestC){ bestC=c; best=words[i]; }\n  i=j;\n}\nconsole.log(best);",
+    "statement_en": "## Problem\n\nYou are given n words, one per line, all of lowercase English letters. Find the word that repeats most often.\n\nIf several words tie on the count, print the smallest one in alphabetical order.\n\nFor example, for apple, banana, apple, cherry, banana, apple the word apple appears 3 times and banana twice, so the answer is apple. For b, a, b, a both words appear twice and the answer is a, because it comes first alphabetically.",
+    "input_format_en": "The first line has n. Each of the next n lines has one word.",
+    "output_format_en": "Print the most frequent word, the alphabetically smallest one when counts tie.",
+    "constraints_en": [
+      "1 ≤ n ≤ 100000",
+      "1 ≤ length of a word ≤ 50",
+      "Characters are a-z only",
+      "Time limit: 1 second"
+    ]
   }
 ]

@@ -65,7 +65,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nlet s=0;\nfor(let i=0;i<n;i+=2) s+=a[i];\nconsole.log(s);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nlet s=0;\nfor(let i=0;i<n;i++) if(i%2===0) s+=a[i];\nconsole.log(s);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nlet s=0;\nfor(let i=0;i<n;i++) if(i%2===0) s+=a[i];\nconsole.log(s);",
+    "statement_en": "## Problem\n\nYou are given an array of integers with positions counted from zero. Find the sum of the elements at even positions, that is positions 0, 2, 4 and so on.\n\nMind that a position is not a value: the first element of the array sits at position zero, which is even.\n\nFor example, [1, 2, 3, 4] gives 1 + 3 = 4.",
+    "input_format_en": "The first line has n. The second line has n integers.",
+    "output_format_en": "Print the sum.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ ai ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "min-of-array",
@@ -133,7 +141,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nlet mn=a[0];\nfor(const x of a) if(x<mn) mn=x;\nconsole.log(mn);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nconsole.log(a.slice().sort((x,y)=>x-y)[0]);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nconsole.log(a.slice().sort((x,y)=>x-y)[0]);",
+    "statement_en": "## Problem\n\nYou are given an array of integers. Find the smallest value in it.\n\nThe values may be negative, so do not start the comparison from zero, which would give a wrong answer when every value is negative.\n\nFor example, [3, 1, 4, 1, 5] has 1 as its smallest value, and [-5, -1, -9] has -9.",
+    "input_format_en": "The first line has n. The second line has n integers.",
+    "output_format_en": "Print the smallest value.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ ai ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "count-digits-in-text",
@@ -200,7 +216,14 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').replace(/\\n$/,'');\nlet c=0;\nfor(const ch of s) if(ch>='0'&&ch<='9') c++;\nconsole.log(c);",
-    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').replace(/\\n$/,'');\nlet c=0;\nfor(const ch of s) if(!isNaN(Number(ch))&&ch!==' ') c++;\nconsole.log(c);"
+    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').replace(/\\n$/,'');\nlet c=0;\nfor(const ch of s) if(!isNaN(Number(ch))&&ch!==' ') c++;\nconsole.log(c);",
+    "statement_en": "## Problem\n\nYou are given a string holding letters, digits and spaces. Count the digits in the string.\n\nLetters and spaces are not counted, and digits standing next to each other each count separately.\n\nFor example, \"abc123def45\" holds 5 digits, while \"hello\" holds none, so the answer is 0.",
+    "input_format_en": "A single line with the string.",
+    "output_format_en": "Print the number of digits.",
+    "constraints_en": [
+      "1 ≤ length of the string ≤ 100000",
+      "The string holds only English letters, digits and spaces"
+    ]
   },
   {
     "slug": "remove-duplicates-keep-order",
@@ -267,7 +290,14 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconst seen=new Set();\nlet out='';\nfor(const ch of s) if(!seen.has(ch)){ seen.add(ch); out+=ch; }\nconsole.log(out);",
-    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nlet out='';\nfor(let i=0;i<s.length;i++){\n  let first=true;\n  for(let j=0;j<i;j++) if(s[j]===s[i]){ first=false; break; }\n  if(first) out+=s[i];\n}\nconsole.log(out);"
+    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nlet out='';\nfor(let i=0;i<s.length;i++){\n  let first=true;\n  for(let j=0;j<i;j++) if(s[j]===s[i]){ first=false; break; }\n  if(first) out+=s[i];\n}\nconsole.log(out);",
+    "statement_en": "## Problem\n\nYou are given a string. Remove the repeated characters so that only the first occurrence of each character remains, keeping the original order of those first appearances.\n\nIn other words, a character that appears several times stays at its first position and its later copies are removed.\n\nFor example, in \"banana\" the first appearances are b, then a, then n, so the result is \"ban\".",
+    "input_format_en": "A single line with the string.",
+    "output_format_en": "Print the string with duplicates removed.",
+    "constraints_en": [
+      "1 ≤ length of the string ≤ 100000",
+      "The string contains only lowercase English letters"
+    ]
   },
   {
     "slug": "ways-to-decode-digits",
@@ -338,7 +368,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconst n=s.length;\nconst dp=new Array(n+1).fill(0);\ndp[0]=1;\nfor(let i=1;i<=n;i++){\n  const one=Number(s[i-1]);\n  if(one>=1) dp[i]+=dp[i-1];\n  if(i>=2){\n    const two=Number(s.slice(i-2,i));\n    if(two>=10 && two<=26) dp[i]+=dp[i-2];\n  }\n}\nconsole.log(dp[n]);",
-    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconst memo=new Map();\nfunction go(pos){\n  if(pos===s.length) return 1;\n  if(memo.has(pos)) return memo.get(pos);\n  let total=0;\n  const one=Number(s[pos]);\n  if(one>=1) total+=go(pos+1);\n  if(pos+1<s.length){\n    const two=Number(s.slice(pos,pos+2));\n    if(two>=10 && two<=26) total+=go(pos+2);\n  }\n  memo.set(pos,total);\n  return total;\n}\nconsole.log(go(0));"
+    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconst memo=new Map();\nfunction go(pos){\n  if(pos===s.length) return 1;\n  if(memo.has(pos)) return memo.get(pos);\n  let total=0;\n  const one=Number(s[pos]);\n  if(one>=1) total+=go(pos+1);\n  if(pos+1<s.length){\n    const two=Number(s.slice(pos,pos+2));\n    if(two>=10 && two<=26) total+=go(pos+2);\n  }\n  memo.set(pos,total);\n  return total;\n}\nconsole.log(go(0));",
+    "statement_en": "## Problem\n\nA message is encoded with digits, one letter per number: A = 1, B = 2, and so on up to Z = 26. You are given a string of digits and must count the different ways it can be decoded back into letters. A zero on its own is not a valid letter.\n\nFor example, \"12\" decodes in two ways, A then B, or L, and \"226\" decodes in 3 ways.",
+    "input_format_en": "A single line with the string of digits.",
+    "output_format_en": "Print the number of ways.",
+    "constraints_en": [
+      "1 ≤ length of the string ≤ 5000",
+      "The string contains only the digits 0 to 9",
+      "The answer is smaller than 2^31"
+    ]
   },
   {
     "slug": "tiling-dominoes",
@@ -405,7 +443,14 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nlet a=1, b=2;\nif(n===1){ console.log(1); process.exit(0); }\nfor(let i=3;i<=n;i++){ const c=a+b; a=b; b=c; }\nconsole.log(b);",
-    "brute": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nconst memo=new Map();\nfunction go(w){\n  if(w===0) return 1;\n  if(w<0) return 0;\n  if(memo.has(w)) return memo.get(w);\n  const v=go(w-1)+go(w-2);\n  memo.set(w,v);\n  return v;\n}\nconsole.log(go(n));"
+    "brute": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nconst memo=new Map();\nfunction go(w){\n  if(w===0) return 1;\n  if(w<0) return 0;\n  if(memo.has(w)) return memo.get(w);\n  const v=go(w-1)+go(w-2);\n  memo.set(w,v);\n  return v;\n}\nconsole.log(go(n));",
+    "statement_en": "## Problem\n\nYou have a board 2 wide and n long. You also have dominoes, each covering two cells, which may be placed lengthwise or across.\n\nCount the different ways to cover the whole board with no overlaps and nothing sticking out.\n\nFor example, a 2×1 board has one tiling and a 2×3 board has three.",
+    "input_format_en": "A single line with n.",
+    "output_format_en": "Print the number of tilings.",
+    "constraints_en": [
+      "1 ≤ n ≤ 60",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "is-tree",
@@ -475,7 +520,17 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], m=d[1];\nif(m!==n-1){ console.log('NO'); process.exit(0); }\nconst adj=Array.from({length:n+1},()=>[]);\nlet p=2;\nfor(let i=0;i<m;i++){ const u=d[p++], v=d[p++]; adj[u].push(v); adj[v].push(u); }\nconst seen=new Array(n+1).fill(false);\nconst st=[1]; seen[1]=true;\nlet cnt=1;\nwhile(st.length){\n  const u=st.pop();\n  for(const v of adj[u]) if(!seen[v]){ seen[v]=true; cnt++; st.push(v); }\n}\nconsole.log(cnt===n?'YES':'NO');",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], m=d[1];\nconst parent=new Array(n+1).fill(0).map((_,i)=>i);\nfunction find(x){ while(parent[x]!==x){ parent[x]=parent[parent[x]]; x=parent[x]; } return x; }\nlet p=2, cyc=false;\nfor(let i=0;i<m;i++){\n  const u=d[p++], v=d[p++];\n  const a=find(u), b=find(v);\n  if(a===b) cyc=true; else parent[a]=b;\n}\nconst roots=new Set();\nfor(let i=1;i<=n;i++) roots.add(find(i));\nconsole.log((!cyc && roots.size===1)?'YES':'NO');"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], m=d[1];\nconst parent=new Array(n+1).fill(0).map((_,i)=>i);\nfunction find(x){ while(parent[x]!==x){ parent[x]=parent[parent[x]]; x=parent[x]; } return x; }\nlet p=2, cyc=false;\nfor(let i=0;i<m;i++){\n  const u=d[p++], v=d[p++];\n  const a=find(u), b=find(v);\n  if(a===b) cyc=true; else parent[a]=b;\n}\nconst roots=new Set();\nfor(let i=1;i<=n;i++) roots.add(find(i));\nconsole.log((!cyc && roots.size===1)?'YES':'NO');",
+    "statement_en": "## Problem\n\nA tree is an undirected graph that is connected and holds no cycle. You are given a graph with n nodes and m edges, with no repeated edges.\n\nDecide whether it is a tree, printing YES when it is and NO when it is not.\n\nFor example, 3 nodes with the edges 1-2 and 2-3 form a tree, while 3 nodes with only the edge 1-2 are disconnected and therefore not a tree.",
+    "input_format_en": "The first line has n and m. Each of the next m lines has u and v.",
+    "output_format_en": "Print YES or NO.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "0 ≤ m ≤ 200000",
+      "1 ≤ u, v ≤ n",
+      "No repeated edges and no edge from a node to itself",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "sum-of-cubes",
@@ -542,7 +597,14 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nconst s=n*(n+1)/2;\nconsole.log(s*s);",
-    "brute": "const fs=require('fs');\nconst n=BigInt(fs.readFileSync(0,'utf8').trim());\nlet s=0n;\nfor(let i=1n;i<=n;i++) s+=i*i*i;\nconsole.log(s.toString());"
+    "brute": "const fs=require('fs');\nconst n=BigInt(fs.readFileSync(0,'utf8').trim());\nlet s=0n;\nfor(let i=1n;i<=n;i++) s+=i*i*i;\nconsole.log(s.toString());",
+    "statement_en": "## Problem\n\nYou are given an integer n. Find the sum of the cubes of every integer from 1 to n, that is, 1³ + 2³ + 3³ + ... + n³.\n\nFor example, for n = 3 the sum is 1 + 8 + 27 = 36, and for n = 2 it is 1 + 8 = 9.\n\nThe result grows quickly with n, so watch its size.",
+    "input_format_en": "A single line with n.",
+    "output_format_en": "Print the sum of the cubes.",
+    "constraints_en": [
+      "1 ≤ n ≤ 10^5",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "min-index-in-rotated",
@@ -611,7 +673,16 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nlet lo=0, hi=n-1;\nwhile(lo<hi){\n  const mid=(lo+hi)>>1;\n  if(a[mid]>a[hi]) lo=mid+1; else hi=mid;\n}\nconsole.log(lo);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nlet idx=0;\nfor(let i=1;i<n;i++) if(a[i]<a[idx]) idx=i;\nconsole.log(idx);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nlet idx=0;\nfor(let i=1;i<n;i++) if(a[i]<a[idx]) idx=i;\nconsole.log(idx);",
+    "statement_en": "## Problem\n\nYou are given an array sorted in increasing order that has been rotated to the left some number of times, with all values distinct.\n\nFind the position of the smallest value after the rotation, counting from zero.\n\nFor example, [3, 4, 5, 1, 2] has its smallest value 1 at position 3, so the answer is 3, while an array that was not rotated, such as [1, 2, 3], gives 0.",
+    "input_format_en": "The first line has n. The second line has n integers.",
+    "output_format_en": "Print the position of the smallest value.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ ai ≤ 10^9",
+      "All values are distinct",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "lcm-of-two",
@@ -682,7 +753,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/);\nconst a=BigInt(d[0]), b=BigInt(d[1]);\nfunction gcd(x,y){ while(y){ const t=x%y; x=y; y=t; } return x; }\nconsole.log(String(a/gcd(a,b)*b));",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/);\nconst a=BigInt(d[0]), b=BigInt(d[1]);\nfunction factor(x){ const f=new Map(); let p=2n; while(p*p<=x){ while(x%p===0n){ f.set(p,(f.get(p)||0n)+1n); x/=p; } p++; } if(x>1n) f.set(x,1n); return f; }\nconst fa=factor(a), fb=factor(b);\nconst all=new Set([...fa.keys(),...fb.keys()]);\nlet l=1n;\nfor(const q of all){ const e=fa.get(q)||0n, g=fb.get(q)||0n; l*= q**((e>g)?e:g); }\nconsole.log(String(l));"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/);\nconst a=BigInt(d[0]), b=BigInt(d[1]);\nfunction factor(x){ const f=new Map(); let p=2n; while(p*p<=x){ while(x%p===0n){ f.set(p,(f.get(p)||0n)+1n); x/=p; } p++; } if(x>1n) f.set(x,1n); return f; }\nconst fa=factor(a), fb=factor(b);\nconst all=new Set([...fa.keys(),...fb.keys()]);\nlet l=1n;\nfor(const q of all){ const e=fa.get(q)||0n, g=fb.get(q)||0n; l*= q**((e>g)?e:g); }\nconsole.log(String(l));",
+    "statement_en": "## Problem\n\nYou are given two positive integers. Find their least common multiple, the smallest positive number divisible by both of them with no remainder.\n\nThe easiest route goes through their greatest common divisor.\n\nFor example, the least common multiple of 4 and 6 is 12, and for 7 and 13 it is 91 because they are coprime.",
+    "input_format_en": "A single line with two numbers separated by a space.",
+    "output_format_en": "Print the least common multiple.",
+    "constraints_en": [
+      "1 ≤ a, b ≤ 10^9",
+      "The answer is at most 10^18",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "longest-common-suffix",
@@ -750,7 +829,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst a=lines[0].trim(), b=lines[1].trim();\nlet i=a.length-1, j=b.length-1, len=0;\nwhile(i>=0 && j>=0 && a[i]===b[j]){ i--; j--; len++; }\nconsole.log(len?a.slice(a.length-len):'-');",
-    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst a=lines[0].trim(), b=lines[1].trim();\nlet best='';\nfor(let k=1;k<=Math.min(a.length,b.length);k++){\n  const sa=a.slice(a.length-k), sb=b.slice(b.length-k);\n  if(sa===sb) best=sa; else break;\n}\nconsole.log(best===''?'-':best);"
+    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst a=lines[0].trim(), b=lines[1].trim();\nlet best='';\nfor(let k=1;k<=Math.min(a.length,b.length);k++){\n  const sa=a.slice(a.length-k), sb=b.slice(b.length-k);\n  if(sa===sb) best=sa; else break;\n}\nconsole.log(best===''?'-':best);",
+    "statement_en": "## Problem\n\nYou are given two strings. Find the longest common suffix, the longest part at the end that both strings share.\n\nIf they share no suffix at all, print a single dash, -.\n\nFor example, \"flower\" and \"power\" share the suffix \"ower\", because from the end they agree on r, e, w and o and then differ.",
+    "input_format_en": "The first line has the first string. The second line has the second string.",
+    "output_format_en": "Print the longest common suffix, or -.",
+    "constraints_en": [
+      "1 ≤ length of either string ≤ 100000",
+      "Both strings hold only lowercase English letters",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "house-robber-circular",
@@ -818,6 +905,14 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], m=d.slice(1,1+n);\nif(n===1){ console.log(m[0]); process.exit(0); }\nfunction rob(lo,hi){\n  let a=0, b=0;\n  for(let i=lo;i<=hi;i++){ const t=Math.max(b, a+m[i]); a=b; b=t; }\n  return b;\n}\nconsole.log(Math.max(rob(0,n-2), rob(1,n-1)));",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], m=d.slice(1,1+n);\nif(n===1){ console.log(m[0]); process.exit(0); }\nlet best=0;\nfor(let mask=0; mask<(1<<n); mask++){\n  let ok=true, sum=0;\n  for(let i=0;i<n;i++){\n    if(!(mask&(1<<i))) continue;\n    const prev=(i-1+n)%n, next=(i+1)%n;\n    if(mask&(1<<prev)){ ok=false; break; }\n    if(mask&(1<<next)){ ok=false; break; }\n    sum+=m[i];\n  }\n  if(ok && sum>best) best=sum;\n}\nconsole.log(best);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], m=d.slice(1,1+n);\nif(n===1){ console.log(m[0]); process.exit(0); }\nlet best=0;\nfor(let mask=0; mask<(1<<n); mask++){\n  let ok=true, sum=0;\n  for(let i=0;i<n;i++){\n    if(!(mask&(1<<i))) continue;\n    const prev=(i-1+n)%n, next=(i+1)%n;\n    if(mask&(1<<prev)){ ok=false; break; }\n    if(mask&(1<<next)){ ok=false; break; }\n    sum+=m[i];\n  }\n  if(ok && sum>best) best=sum;\n}\nconsole.log(best);",
+    "statement_en": "## Problem\n\nYou have houses arranged in a circle, each holding some money. You may not enter two neighbouring houses on the same night, and the first and last houses count as neighbours because of the circle.\n\nFind the largest amount you can take.\n\nFor example, for [2, 3, 2] the first and last houses are neighbours so they cannot both be taken, and the best choice is 3.",
+    "input_format_en": "The first line has n. The second line has n amounts.",
+    "output_format_en": "Print the largest amount.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "0 ≤ money ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   }
 ]

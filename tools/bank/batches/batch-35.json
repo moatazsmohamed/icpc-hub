@@ -66,7 +66,16 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1]%n;\nconst a=d.slice(2,2+n);\nconst out=k===0?a.slice():a.slice(n-k).concat(a.slice(0,n-k));\nconsole.log(out.join(' '));",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nlet k=d[1];\nconst a=d.slice(2,2+n);\nfor(let t=0;t<k;t++){\n  const last=a[n-1];\n  for(let i=n-1;i>0;i--) a[i]=a[i-1];\n  a[0]=last;\n}\nconsole.log(a.join(' '));"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nlet k=d[1];\nconst a=d.slice(2,2+n);\nfor(let t=0;t<k;t++){\n  const last=a[n-1];\n  for(let i=n-1;i>0;i--) a[i]=a[i-1];\n  a[0]=last;\n}\nconsole.log(a.join(' '));",
+    "statement_en": "## Problem\n\nYou are given an array of n integers and a number k. Rotate the array k steps to the right: every element moves k places right, and whatever leaves the end comes back at the front.\n\nFor example, [1, 2, 3, 4, 5] with k = 2 becomes [4, 5, 1, 2, 3], and k = 7 with the same array gives the same result as k = 2, since 7 % 5 = 2.\n\nMind that k can be larger than n, so take the remainder first.",
+    "input_format_en": "The first line has n and k. The second line has n integers.",
+    "output_format_en": "Print the rotated array with spaces between the numbers.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "0 ≤ k ≤ 10^9",
+      "-10^9 ≤ values ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "is-armstrong-number",
@@ -133,7 +142,14 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconst n=BigInt(s);\nconst len=BigInt(s.length);\nlet sum=0n;\nfor(const ch of s) sum += BigInt(ch)**len;\nconsole.log(sum===n?'YES':'NO');",
-    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconst n=BigInt(s);\nconst len=BigInt(s.length);\nlet sum=0n;\nfor(const ch of s) sum += BigInt(ch)**len;\nconsole.log(sum===n?'YES':'NO');"
+    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconst n=BigInt(s);\nconst len=BigInt(s.length);\nlet sum=0n;\nfor(const ch of s) sum += BigInt(ch)**len;\nconsole.log(sum===n?'YES':'NO');",
+    "statement_en": "## Problem\n\nAn Armstrong number equals the sum of its digits, each raised to the power of the number of digits. You are given a positive integer n. Decide whether it is an Armstrong number.\n\nFor example, 153 has three digits and 1³ + 5³ + 3³ = 1 + 125 + 27 = 153, so YES; 9474 has four digits and 9⁴ + 4⁴ + 7⁴ + 4⁴ = 9474, so YES; and 100 sums to 1, so NO.\n\nPrint YES or NO in capital letters.",
+    "input_format_en": "A single line with the number n.",
+    "output_format_en": "Print YES when the number is an Armstrong number and NO otherwise.",
+    "constraints_en": [
+      "1 ≤ n ≤ 10^18",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "subarray-product-less-than-k",
@@ -202,7 +218,16 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst raw=fs.readFileSync(0,'utf8').trim().split(/\\s+/);\nconst n=Number(raw[0]);\nconst k=BigInt(raw[1]);\nconst a=raw.slice(2,2+n).map(BigInt);\nlet left=0, count=0, prod=1n;\nfor(let right=0;right<n;right++){\n  prod*=a[right];\n  while(prod>=k && left<=right){ prod/=a[left]; left++; }\n  if(prod<k) count += right-left+1;\n}\nconsole.log(count);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/);\nconst n=Number(d[0]);\nconst k=BigInt(d[1]);\nconst a=[];\nfor(let i=0;i<n;i++) a.push(BigInt(d[2+i]));\nlet count=0;\nfor(let i=0;i<n;i++){ let p=1n; for(let j=i;j<n;j++){ p*=a[j]; if(p<k) count++; else break; } }\nconsole.log(count);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/);\nconst n=Number(d[0]);\nconst k=BigInt(d[1]);\nconst a=[];\nfor(let i=0;i<n;i++) a.push(BigInt(d[2+i]));\nlet count=0;\nfor(let i=0;i<n;i++){ let p=1n; for(let j=i;j<n;j++){ p*=a[j]; if(p<k) count++; else break; } }\nconsole.log(count);",
+    "statement_en": "## Problem\n\nYou are given an array of n positive integers and a number k. Count the contiguous subarrays whose product is smaller than k.\n\nFor example, [10, 5, 2, 6] with k = 100 gives [10], [5], [2], [6], [10,5], [5,2], [5,2,6] and [2,6], so 8, while [1, 2, 3] with k = 0 gives 0, since every product is positive.",
+    "input_format_en": "The first line has n and k. The second line has n positive integers.",
+    "output_format_en": "Print the number of subarrays with a product smaller than k.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "0 ≤ k ≤ 10^18",
+      "1 ≤ values ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "max-sum-circular-subarray",
@@ -211,7 +236,7 @@
     "title_en": "Maximum Circular Subarray Sum",
     "topic": "DP",
     "difficulty": "Medium",
-    "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح. المطلوب أكبر مجموع لجزء متصل، مع السماح بالالتفاف: يعني تقدر تاخد عناصر من آخر المصفوفة وتكمل من أولها.\n\nمثال: [5, -3, 5] أكبر جزء هو 5 + (-3) + 5 = 7 (الكل). و[1, -2, 3, -2] أكبر جزء 3. و[-3, -3] أكبر جزء -3.\n\nفيه حالتين: الجزء مش بيلف (كادين عادي)، أو بيلف (يبقى المجموع الكلي ناقص أصغر جزء في النص). خد أكبر الحالتين.",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح. المطلوب أكبر مجموع لجزء متصل، مع السماح بالالتفاف: يعني تقدر تاخد عناصر من آخر المصفوفة وتكمل من أولها.\n\nمثال: [5, -3, 5] أكبر جزء هو 5 + 5 = 10 بالالتفاف (آخر عنصر مع أول عنصر). و[1, -2, 3, -2] أكبر جزء 3. و[-3, -3] أكبر جزء -3.\n\nفيه حالتين: الجزء مش بيلف (كادين عادي)، أو بيلف (يبقى المجموع الكلي ناقص أصغر جزء في النص). خد أكبر الحالتين.",
     "input_format": "السطر الأول فيه n. السطر التاني فيه n عدد صحيح.",
     "output_format": "اطبع أكبر مجموع جزء دائري غير فارغ.",
     "constraints": [
@@ -271,7 +296,16 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nlet total=0;\nfor(const x of a) total+=x;\nlet best=a[0], cur=a[0], worst=a[0], curMin=a[0];\nfor(let i=1;i<n;i++){\n  cur=Math.max(a[i],cur+a[i]);\n  if(cur>best) best=cur;\n  curMin=Math.min(a[i],curMin+a[i]);\n  if(curMin<worst) worst=curMin;\n}\nconst wrap=total-worst;\nconsole.log(best<0?best:Math.max(best, wrap));",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nlet best=-Infinity;\nfor(let i=0;i<n;i++){\n  let s=0;\n  for(let len=1;len<=n;len++){\n    s+=a[(i+len-1)%n];\n    if(s>best) best=s;\n  }\n}\nconsole.log(best);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nlet best=-Infinity;\nfor(let i=0;i<n;i++){\n  let s=0;\n  for(let len=1;len<=n;len++){\n    s+=a[(i+len-1)%n];\n    if(s>best) best=s;\n  }\n}\nconsole.log(best);",
+    "statement_en": "## Problem\n\nYou are given an array of n integers. Find the largest sum of a contiguous subarray, allowing wrapping: you may take elements from the end of the array and continue from its start.\n\nFor example, [5, -3, 5] gives 10 by taking the 5 at the end together with the 5 at the start, [1, -2, 3, -2] gives 3, and [-3, -3] gives -3.\n\nThere are two cases: the subarray does not wrap, which is the usual Kadane answer, or it wraps, in which case its sum is the total minus the smallest subarray in the middle. Take the larger of the two.",
+    "input_format_en": "The first line has n. The second line has n integers.",
+    "output_format_en": "Print the largest sum of a non-empty circular subarray.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "-10^4 ≤ values ≤ 10^4",
+      "The subarray must be non-empty",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "rod-cutting-dp",
@@ -339,7 +373,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst price=d.slice(1,1+n);\nconst dp=new Array(n+1).fill(0);\nfor(let len=1;len<=n;len++){\n  let best=0;\n  for(let cut=1;cut<=len;cut++) best=Math.max(best, price[cut-1]+dp[len-cut]);\n  dp[len]=best;\n}\nconsole.log(dp[n]);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst price=d.slice(1,1+n);\nfunction go(len){\n  if(len===0) return 0;\n  let best=-Infinity;\n  for(let cut=1;cut<=len;cut++) best=Math.max(best, price[cut-1]+go(len-cut));\n  return best;\n}\nconsole.log(go(n));"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst price=d.slice(1,1+n);\nfunction go(len){\n  if(len===0) return 0;\n  let best=-Infinity;\n  for(let cut=1;cut<=len;cut++) best=Math.max(best, price[cut-1]+go(len-cut));\n  return best;\n}\nconsole.log(go(n));",
+    "statement_en": "## Problem\n\nYou have a rod of length n and a price for every length from 1 to n. Find the largest profit from cutting the rod into pieces of integer length and selling every piece at its price.\n\nFor example, for n = 4 and the prices 1, 5, 8, 9 the best is 2 + 2 for 5 + 5 = 10, which beats selling the whole rod for 9.",
+    "input_format_en": "The first line has n. The second line has n integers: the price of length 1, then 2, and so on.",
+    "output_format_en": "Print the largest profit.",
+    "constraints_en": [
+      "1 ≤ n ≤ 2000",
+      "1 ≤ price ≤ 10^6",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "count-palindromic-substrings",
@@ -407,6 +449,14 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nlet count=0;\nfunction expand(l,r){\n  while(l>=0 && r<s.length && s[l]===s[r]){ count++; l--; r++; }\n}\nfor(let i=0;i<s.length;i++){ expand(i,i); expand(i,i+1); }\nconsole.log(count);",
-    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nlet count=0;\nfor(let i=0;i<s.length;i++){\n  for(let j=i;j<s.length;j++){\n    let ok=true;\n    for(let a=i,b=j;a<b;a++,b--) if(s[a]!==s[b]){ ok=false; break; }\n    if(ok) count++;\n  }\n}\nconsole.log(count);"
+    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nlet count=0;\nfor(let i=0;i<s.length;i++){\n  for(let j=i;j<s.length;j++){\n    let ok=true;\n    for(let a=i,b=j;a<b;a++,b--) if(s[a]!==s[b]){ ok=false; break; }\n    if(ok) count++;\n  }\n}\nconsole.log(count);",
+    "statement_en": "## Problem\n\nYou are given a string of lowercase English letters. Count the contiguous substrings that read the same in both directions, the palindromes. Substrings count by position, so the same text appearing twice counts twice.\n\nFor example, \"aaa\" has a, a, a, aa, aa and aaa, so 6, and \"abc\" gives 3, the single letters.\n\nEvery palindrome has a centre, either one character for an odd length or between two characters for an even length, so you can try each centre and expand.",
+    "input_format_en": "A single line with the string.",
+    "output_format_en": "Print the number of palindromic substrings.",
+    "constraints_en": [
+      "1 ≤ length of the string ≤ 5000",
+      "Lowercase English letters",
+      "Time limit: 1 second"
+    ]
   }
 ]

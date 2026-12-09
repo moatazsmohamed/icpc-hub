@@ -62,7 +62,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet k=0;\nconst n=d[k++], q=d[k++];\nconst cnt=new Map();\nfor(let i=0;i<n;i++){ const x=d[k++]; cnt.set(x,(cnt.get(x)??0)+1); }\nconst out=[];\nfor(let i=0;i<q;i++){ const x=d[k++]; out.push(cnt.get(x)??0); }\nconsole.log(out.join('\\n'));",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet k=0;\nconst n=d[k++], q=d[k++];\nconst a=d.slice(k,k+n); k+=n;\nconst out=[];\nfor(let i=0;i<q;i++){ const x=d[k++]; let c=0; for(const v of a) if(v===x) c++; out.push(c); }\nconsole.log(out.join('\\n'));"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet k=0;\nconst n=d[k++], q=d[k++];\nconst a=d.slice(k,k+n); k+=n;\nconst out=[];\nfor(let i=0;i<q;i++){ const x=d[k++]; let c=0; for(const v of a) if(v===x) c++; out.push(c); }\nconsole.log(out.join('\\n'));",
+    "statement_en": "## Problem\n\nYou are given an array of n integers and q queries, each holding a value x, and for every query you must report how many times x appears in the array.\n\nFor example, in the array [1, 2, 2, 3, 2] the query 2 gives 3 and the query 5 gives 0.\n\nWalking the array for every query is too slow with large q. Think about preparing all the answers once before the queries start.",
+    "input_format_en": "The first line has n and q. The second line has n integers. Each of the next q lines has one value x.",
+    "output_format_en": "Print q lines, one per query, each with the number of occurrences of x.",
+    "constraints_en": [
+      "1 ≤ n, q ≤ 200000",
+      "-10^9 ≤ values ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "reverse-array-in-place",
@@ -130,7 +138,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nlet i=0, j=n-1;\nwhile(i<j){ const t=a[i]; a[i]=a[j]; a[j]=t; i++; j--; }\nconsole.log(a.join(' '));",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst out=[];\nfor(let i=n-1;i>=0;i--) out.push(d[1+i]);\nconsole.log(out.join(' '));"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst out=[];\nfor(let i=n-1;i>=0;i--) out.push(d[1+i]);\nconsole.log(out.join(' '));",
+    "statement_en": "## Problem\n\nYou are given an array of n integers. Reverse the order of its elements and print the result.\n\nFor example, [1, 2, 3, 4] becomes [4, 3, 2, 1], [5] stays [5], and [1, 2] becomes [2, 1].\n\nYou can build a new array and fill it backwards, or swap elements from the two ends towards the middle.",
+    "input_format_en": "The first line has n. The second line has n integers.",
+    "output_format_en": "Print the reversed array with spaces between the numbers.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ values ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "count-common-elements-two-arrays",
@@ -199,7 +215,16 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet k=0;\nconst n=d[k++], m=d[k++];\nconst A=new Set();\nfor(let i=0;i<n;i++) A.add(d[k++]);\nconst common=new Set();\nfor(let i=0;i<m;i++){ const x=d[k++]; if(A.has(x)) common.add(x); }\nconsole.log(common.size);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet k=0;\nconst n=d[k++], m=d[k++];\nconst A=d.slice(k,k+n); k+=n;\nconst B=d.slice(k,k+m);\nlet c=0;\nconst seen=new Set();\nfor(const x of A) for(const y of B) if(x===y && !seen.has(x)){ seen.add(x); c++; }\nconsole.log(c);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet k=0;\nconst n=d[k++], m=d[k++];\nconst A=d.slice(k,k+n); k+=n;\nconst B=d.slice(k,k+m);\nlet c=0;\nconst seen=new Set();\nfor(const x of A) for(const y of B) if(x===y && !seen.has(x)){ seen.add(x); c++; }\nconsole.log(c);",
+    "statement_en": "## Problem\n\nYou are given two arrays. Count how many distinct values appear in both of them. A value that appears several times in either array is still counted once.\n\nFor example, [1, 2, 3, 3] and [3, 4, 2] share the values 2 and 3, so the answer is 2, while [1, 2] and [3, 4] share nothing, so the answer is 0.\n\nTrying every pair is too slow. Think about storing one array's values so the other can be searched quickly.",
+    "input_format_en": "The first line has n and m. The second line has n integers. The third line has m integers.",
+    "output_format_en": "Print the number of distinct shared values.",
+    "constraints_en": [
+      "1 ≤ n, m ≤ 200000",
+      "-10^9 ≤ values ≤ 10^9",
+      "A shared value is counted once",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "product-of-array-elements",
@@ -268,7 +293,16 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst raw=fs.readFileSync(0,'utf8').trim().split(/\\s+/);\nconst n=Number(raw[0]);\nconst MOD=1000000007n;\nlet prod=1n;\nfor(let i=0;i<n;i++) prod=(prod*(BigInt(raw[1+i])%MOD))%MOD;\nconsole.log(String(prod));",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nlet prod=1n;\nfor(let i=0;i<n;i++) prod*=BigInt(d[1+i]);\nconsole.log(String(prod%1000000007n));"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nlet prod=1n;\nfor(let i=0;i<n;i++) prod*=BigInt(d[1+i]);\nconsole.log(String(prod%1000000007n));",
+    "statement_en": "## Problem\n\nYou are given an array of n integers. Find the product of all its elements modulo 1,000,000,007.\n\nFor example, [2, 3, 4] multiplies to 24, so the answer is 24, and [1, 1, 1] gives 1.\n\nThe product grows extremely fast for large n, so take the remainder at every step to keep the numbers small.",
+    "input_format_en": "The first line has n. The second line has n integers.",
+    "output_format_en": "Print the product modulo 1,000,000,007.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "0 ≤ values ≤ 10^9",
+      "Results are modulo 1,000,000,007",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "longest-increasing-subarray-len",
@@ -337,7 +371,16 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nlet best=1, cur=1;\nfor(let i=1;i<n;i++){\n  if(d[1+i]>d[i]) cur++; else cur=1;\n  if(cur>best) best=cur;\n}\nconsole.log(best);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nlet best=0;\nfor(let i=0;i<n;i++){\n  let len=1;\n  for(let j=i+1;j<n;j++){ if(d[1+j]>d[j]) len++; else break; }\n  if(len>best) best=len;\n}\nconsole.log(best);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nlet best=0;\nfor(let i=0;i<n;i++){\n  let len=1;\n  for(let j=i+1;j<n;j++){ if(d[1+j]>d[j]) len++; else break; }\n  if(len>best) best=len;\n}\nconsole.log(best);",
+    "statement_en": "## Problem\n\nYou are given an array of n integers. Find the length of the longest contiguous subarray in which every element is larger than the one before it, a strictly increasing run.\n\nFor example, [1, 2, 3, 1, 2] has the longest increasing run [1, 2, 3] of length 3, [5, 4, 3] has 1, and [2, 2, 2] also has 1 because the increase must be strict.\n\nOne pass is enough: extend the current run as long as the element is larger than the one before.",
+    "input_format_en": "The first line has n. The second line has n integers.",
+    "output_format_en": "Print the length of the longest increasing subarray.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ values ≤ 10^9",
+      "The increase is strict",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "count-subarrays-with-odd-sum",
@@ -405,6 +448,14 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nlet even=1, odd=0, sum=0, res=0;\nfor(let i=0;i<n;i++){\n  sum += d[1+i];\n  if(sum%2===0){ res+=odd; even++; } else { res+=even; odd++; }\n}\nconsole.log(res);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nlet res=0;\nfor(let i=0;i<n;i++){ let s=0; for(let j=i;j<n;j++){ s+=d[1+j]; if(s%2===1) res++; } }\nconsole.log(res);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nlet res=0;\nfor(let i=0;i<n;i++){ let s=0; for(let j=i;j<n;j++){ s+=d[1+j]; if(s%2===1) res++; } }\nconsole.log(res);",
+    "statement_en": "## Problem\n\nYou are given an array of n positive integers. Count the contiguous subarrays whose sum is an odd number.\n\nFor example, for [1, 2, 3] the subarrays with an odd sum are [1], [1,2], [2,3] and [3], so the answer is 4.\n\nA subarray sums to an odd number when its two ends have different remainders modulo 2, so count the even and odd prefixes instead of trying every subarray.",
+    "input_format_en": "The first line has n. The second line has n positive integers.",
+    "output_format_en": "Print the number of subarrays with an odd sum.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "1 ≤ values ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   }
 ]

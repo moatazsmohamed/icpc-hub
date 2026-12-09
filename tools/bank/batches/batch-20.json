@@ -70,7 +70,14 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nlet c=0;\nfor(let p=5;p<=n;p*=5) c+=Math.floor(n/p);\nconsole.log(c);",
-    "brute": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nlet f=1n;\nfor(let i=2n;i<=BigInt(n);i++) f*=i;\nconst s=f.toString();\nlet c=0;\nfor(let i=s.length-1;i>=0 && s[i]==='0';i--) c++;\nconsole.log(c);"
+    "brute": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nlet f=1n;\nfor(let i=2n;i<=BigInt(n);i++) f*=i;\nconst s=f.toString();\nlet c=0;\nfor(let i=s.length-1;i>=0 && s[i]==='0';i--) c++;\nconsole.log(c);",
+    "statement_en": "## Problem\n\nYou are given an integer n. Find how many zeros stand at the end of n!, the factorial of n, without computing the factorial itself.\n\nThe factorial grows incredibly fast, so computing it in ordinary integers is impossible for any large n. Think about where the zeros come from: every trailing zero comes from multiplying a 2 by a 5, and the factorial always holds more factors of 2 than of 5, so the real question is how often 5 divides into n!.\n\nFor example, 10! = 3628800 ends in two zeros, because the only multiples of 5 among the numbers from 1 to 10 are 5 and 10.",
+    "input_format_en": "A single line with the integer n.",
+    "output_format_en": "Print a single integer: the number of trailing zeros of n!.",
+    "constraints_en": [
+      "0 ≤ n ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "longest-balanced-prefix",
@@ -147,7 +154,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nlet bal=0, best=0;\nfor(let i=0;i<s.length;i++){\n  bal += s[i]==='(' ? 1 : -1;\n  if(bal<0) break;\n  if(bal===0) best=i+1;\n}\nconsole.log(best);",
-    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nlet best=0;\nfor(let len=2;len<=s.length;len+=2){\n  let bal=0, ok=true;\n  for(let i=0;i<len;i++){ bal += s[i]==='('?1:-1; if(bal<0){ ok=false; break; } }\n  if(ok && bal===0) best=len;\n}\nconsole.log(best);"
+    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nlet best=0;\nfor(let len=2;len<=s.length;len+=2){\n  let bal=0, ok=true;\n  for(let i=0;i<len;i++){ bal += s[i]==='('?1:-1; if(bal<0){ ok=false; break; } }\n  if(ok && bal===0) best=len;\n}\nconsole.log(best);",
+    "statement_en": "## Problem\n\nYou are given a string made only of the parentheses ( and ). A prefix is the first k characters of the string.\n\nA prefix is balanced when it holds as many opening as closing parentheses and, at every point inside it, the closing parentheses never outnumber the opening ones.\n\nFor example, in \"(()))(\" the prefix \"(()))\" is not balanced because it holds more closings, while the first four characters are balanced: two openings, two closings, and the closings never got ahead.\n\nFind the length of the longest balanced prefix, or 0 when none exists.",
+    "input_format_en": "A single line with the string, between 1 and 10^6 characters long, holding only parentheses.",
+    "output_format_en": "Print a single integer: the length of the longest balanced prefix, or 0 when none exists.",
+    "constraints_en": [
+      "1 ≤ length of the string ≤ 10^6",
+      "Only the characters ( and ) appear",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "min-coins-to-amount",
@@ -222,7 +237,16 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], T=d[1], coins=d.slice(2,2+n);\nconst INF=1e9;\nconst dp=new Array(T+1).fill(INF); dp[0]=0;\nfor(let x=1;x<=T;x++) for(const c of coins) if(c<=x && dp[x-c]+1<dp[x]) dp[x]=dp[x-c]+1;\nconsole.log(dp[T]>=INF?-1:dp[T]);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], T=d[1], coins=d.slice(2,2+n);\n// BFS على المبالغ: كل مستوى = عدد عملات زيادة\nlet frontier=[0], seen=new Set([0]), steps=0;\nwhile(frontier.length){\n  if(frontier.includes(T)){ console.log(steps); process.exit(0); }\n  const next=[];\n  for(const x of frontier) for(const c of coins){ const y=x+c; if(y<=T && !seen.has(y)){ seen.add(y); next.push(y); } }\n  frontier=next; steps++;\n}\nconsole.log(T===0?0:-1);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], T=d[1], coins=d.slice(2,2+n);\n// BFS على المبالغ: كل مستوى = عدد عملات زيادة\nlet frontier=[0], seen=new Set([0]), steps=0;\nwhile(frontier.length){\n  if(frontier.includes(T)){ console.log(steps); process.exit(0); }\n  const next=[];\n  for(const x of frontier) for(const c of coins){ const y=x+c; if(y<=T && !seen.has(y)){ seen.add(y); next.push(y); } }\n  frontier=next; steps++;\n}\nconsole.log(T===0?0:-1);",
+    "statement_en": "## Problem\n\nYou are given coin values, each available in unlimited supply, and a target amount T. Find the smallest number of coins that adds up to exactly T.\n\nIf the amount cannot be made with any combination, print -1.\n\nThe naive approach of trying every combination explodes quickly, so the intended solution builds the answer step by step for every amount from 0 up to T.\n\nFor example, with the coins [1, 3, 4] and the amount 6 the answer is 2, from 3+3, not 4+1+1 which takes three coins.",
+    "input_format_en": "The first line has n and T. The second line has n integers: the coin values.",
+    "output_format_en": "Print the smallest number of coins, or -1 if the amount is impossible.",
+    "constraints_en": [
+      "1 ≤ n ≤ 100",
+      "0 ≤ T ≤ 10000",
+      "1 ≤ coin value ≤ 10000",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "smallest-missing-positive",
@@ -296,7 +320,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nfor(let i=0;i<n;i++){\n  while(a[i]>0 && a[i]<=n && a[a[i]-1]!==a[i]){\n    const j=a[i]-1; const t=a[i]; a[i]=a[j]; a[j]=t;\n  }\n}\nlet ans=n+1;\nfor(let i=0;i<n;i++) if(a[i]!==i+1){ ans=i+1; break; }\nconsole.log(ans);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nconst set=new Set(a);\nlet x=1;\nwhile(set.has(x)) x++;\nconsole.log(x);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nconst set=new Set(a);\nlet x=1;\nwhile(set.has(x)) x++;\nconsole.log(x);",
+    "statement_en": "## Problem\n\nYou are given an array of n integers holding negatives, zeros and repeated values. Find the smallest positive integer that does not appear in the array.\n\nFor example, [3, 4, -1, 1] holds the positives 1, 3 and 4, so the smallest missing positive is 2, and [1, 2, 3] gives 4.\n\nKeep in mind that the answer always lies between 1 and n+1, which is what makes a linear-time solution with constant extra space possible if you use the array itself for marking.",
+    "input_format_en": "The first line has n. The second line has n integers.",
+    "output_format_en": "Print a single integer: the smallest positive integer missing from the array.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ ai ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "kth-smallest-sorted-matrix",
@@ -369,7 +401,17 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet k=0;\nconst n=d[k++], kk=d[k++];\nconst m=[];\nfor(let i=0;i<n;i++){ m.push(d.slice(k,k+n)); k+=n; }\nlet lo=m[0][0], hi=m[n-1][n-1];\nconst countLE=(v)=>{ let c=0; for(let i=0;i<n;i++){ let a=0,b=n; while(a<b){ const mid=(a+b)>>1; if(m[i][mid]<=v) a=mid+1; else b=mid; } c+=a; } return c; };\nwhile(lo<hi){ const mid=Math.floor((lo+hi)/2); if(countLE(mid)>=kk) hi=mid; else lo=mid+1; }\nconsole.log(lo);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet k=0;\nconst n=d[k++], kk=d[k++];\nconst all=d.slice(k,k+n*n).sort((a,b)=>a-b);\nconsole.log(all[kk-1]);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet k=0;\nconst n=d[k++], kk=d[k++];\nconst all=d.slice(k,k+n*n).sort((a,b)=>a-b);\nconsole.log(all[kk-1]);",
+    "statement_en": "## Problem\n\nYou are given an n×n matrix in which every row is sorted in increasing order and every column is sorted in increasing order as well. Find the k-th smallest element when all n² elements are sorted in increasing order, counting k from 1.\n\nFor example, for the matrix [[1,5,9],[10,11,13],[12,13,15]] the 8th smallest element is 13.",
+    "input_format_en": "The first line has n and k. Each of the next n lines has n integers sorted in increasing order.",
+    "output_format_en": "Print the k-th smallest element.",
+    "constraints_en": [
+      "1 ≤ n ≤ 500",
+      "1 ≤ k ≤ n²",
+      "-10^9 ≤ every element ≤ 10^9",
+      "Every row and every column is sorted in increasing order",
+      "Time limit: 2 seconds"
+    ]
   },
   {
     "slug": "max-non-overlapping-intervals",
@@ -440,6 +482,14 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst iv=[];\nfor(let i=0;i<n;i++) iv.push([d[1+2*i], d[2+2*i]]);\niv.sort((a,b)=>a[1]-b[1] || a[0]-b[0]);\nlet count=0, lastEnd=-Infinity;\nfor(const [s,e] of iv){ if(s>=lastEnd){ count++; lastEnd=e; } }\nconsole.log(count);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst iv=[];\nfor(let i=0;i<n;i++) iv.push([d[1+2*i], d[2+2*i]]);\niv.sort((a,b)=>a[0]-b[0] || a[1]-b[1]);\n// dp[i] = أقصى عدد لو بدأنا من الفترة i (بعد ترتيب البدايات)\nconst memo=new Array(n).fill(-1);\nconst go=(i)=>{\n  if(i>=n) return 0;\n  if(memo[i]>=0) return memo[i];\n  let best=go(i+1);\n  let j=i+1;\n  while(j<n && iv[j][0] < iv[i][1]) j++;\n  best=Math.max(best, 1+go(j));\n  memo[i]=best; return best;\n};\nconsole.log(go(0));"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst iv=[];\nfor(let i=0;i<n;i++) iv.push([d[1+2*i], d[2+2*i]]);\niv.sort((a,b)=>a[0]-b[0] || a[1]-b[1]);\n// dp[i] = أقصى عدد لو بدأنا من الفترة i (بعد ترتيب البدايات)\nconst memo=new Array(n).fill(-1);\nconst go=(i)=>{\n  if(i>=n) return 0;\n  if(memo[i]>=0) return memo[i];\n  let best=go(i+1);\n  let j=i+1;\n  while(j<n && iv[j][0] < iv[i][1]) j++;\n  best=Math.max(best, 1+go(j));\n  memo[i]=best; return best;\n};\nconsole.log(go(0));",
+    "statement_en": "## Problem\n\nYou are given n intervals, each with a start and an end. Two intervals overlap when they share a moment, and an interval that ends exactly when another begins does not overlap it.\n\nFind the largest number of intervals you can choose so that no two of them overlap.\n\nFor example, from [1,3], [3,5] and [2,4] you take [1,3] and [3,5], so the answer is 2, and you cannot take all three because [2,4] overlaps both.\n\nThink about the best order in which to examine the intervals so that one decision per step is enough.",
+    "input_format_en": "The first line has n. Each of the next n lines has the start and the end of one interval.",
+    "output_format_en": "Print the largest number of non-overlapping intervals.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "0 ≤ start ≤ end ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   }
 ]

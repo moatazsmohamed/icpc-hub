@@ -1,654 +1,739 @@
 [
- {
-  "slug": "count-paths-in-dag",
-  "code": "A",
-  "title": "عدد المسارات في رسم موجه بلا دورات",
-  "title_en": "Count Paths in a DAG",
-  "topic": "Graphs",
-  "difficulty": "Medium",
-  "statement_ar": "## المسألة\n\nعندك رسم موجه فيه n عقدة مرقمة من 1 لـ n، ومضمون إنه مفيش أي دورة فيه (DAG).\n\nالمطلوب عدد المسارات المختلفة من العقدة 1 للعقدة n، والباقي على 1,000,000,007. المسار ممكن يمر بأي عدد من العقد، والمسارات اللي فيها نفس العقد بترتيب مختلف تعتبر مسارات مختلفة.\n\nمثال: 4 عقد وأضلاع 1→2 و 2→4 و 1→3 و 3→4 → فيه مسارين: 1-2-4 و 1-3-4.",
-  "input_format": "السطر الأول فيه n و m. بعدهم m سطر، كل سطر فيه u و v بمعنى ضلع من u لـ v.",
-  "output_format": "اطبع عدد صحيح واحد: عدد المسارات modulo 1,000,000,007.",
-  "constraints": [
-   "1 ≤ n ≤ 100",
-   "0 ≤ m ≤ 500",
-   "مفيش ضلع مكرر",
-   "الرسم مضمون إنه بدون دورات",
-   "الزمن المتاح: 1 ثانية",
-   "الذاكرة المتاحة: 256 ميجابايت"
-  ],
-  "points": 100,
-  "samples": [
-   {
-    "input": "4 4\n1 2\n2 4\n1 3\n3 4\n",
-    "output": "2\n"
-   },
-   {
-    "input": "2 1\n1 2\n",
-    "output": "1\n"
-   }
-  ],
-  "tests": [
-   {
-    "input": "4 4\n1 2\n2 4\n1 3\n3 4\n",
-    "is_sample": true
-   },
-   {
-    "input": "2 1\n1 2\n",
-    "is_sample": true
-   },
-   {
-    "input": "1 0\n"
-   },
-   {
-    "input": "3 1\n1 2\n"
-   },
-   {
-    "input": "5 6\n1 2\n1 3\n2 4\n3 4\n4 5\n2 5\n"
-   },
-   {
-    "input": "6 7\n1 2\n2 3\n3 6\n1 4\n4 6\n1 5\n5 6\n"
-   },
-   {
-    "input": "7 8\n1 2\n2 3\n3 4\n4 7\n1 5\n5 6\n6 7\n2 6\n"
-   }
-  ],
-  "hints": [
-   {
-    "level": 1,
-    "title": "توجيه عام",
-    "text": "عدد المسارات من عقدة لمجموع المسارات اللي بتوصلها من اللي قبلها."
-   },
-   {
-    "level": 2,
-    "title": "أقرب للحل",
-    "text": "بما إن مفيش دورات، تقدر ترتب العقد بحيث كل ضلع يمشي من الأول للآخر، وبعدها تجمع."
-   },
-   {
-    "level": 3,
-    "title": "شبه الحل",
-    "text": "خلي ways[1] = 1، وامشي على العقد بالترتيب الطوبولوجي، ولكل ضلع u→v زوّد ways[v] += ways[u] بالباقي، وفي الآخر اطبع ways[n]."
-   }
-  ],
-  "solution": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0], m = src[1];\nconst MOD = 1000000007;\nconst adj = Array.from({ length: n + 1 }, () => []);\nconst indeg = new Array(n + 1).fill(0);\nlet p = 2;\nfor (let i = 0; i < m; i += 1) {\n  const u = src[p++], v = src[p++];\n  adj[u].push(v); indeg[v] += 1;\n}\nconst queue = [];\nfor (let i = 1; i <= n; i += 1) if (indeg[i] === 0) queue.push(i);\nconst ways = new Array(n + 1).fill(0);\nways[1] = 1;\nfor (let qi = 0; qi < queue.length; qi += 1) {\n  const u = queue[qi];\n  for (const v of adj[u]) {\n    ways[v] = (ways[v] + ways[u]) % MOD;\n    indeg[v] -= 1;\n    if (indeg[v] === 0) queue.push(v);\n  }\n}\nconsole.log(ways[n] % MOD);",
-  "brute": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0], m = src[1];\nconst adj = Array.from({ length: n + 1 }, () => []);\nlet p = 2;\nfor (let i = 0; i < m; i += 1) { adj[src[p]].push(src[p + 1]); p += 2; }\nlet total = 0;\nconst walk = (u) => {\n  if (u === n) { total += 1; return; }\n  for (const v of adj[u]) walk(v);\n};\nwalk(1);\nconsole.log(total);"
- },
- {
-  "slug": "zero-one-shortest-path",
-  "code": "B",
-  "title": "أقصر طريق بأوزان صفر وواحد",
-  "title_en": "Shortest Path With 0-1 Weights",
-  "topic": "Graphs",
-  "difficulty": "Medium",
-  "statement_ar": "## المسألة\n\nعندك رسم غير موجه، كل ضلع فيه وزن 0 أو 1 بس. المطلوب أقصر مسافة من العقدة 1 للعقدة n، يعني أقل مجموع أوزان على أي مسار.\n\nلو مفيش أي مسار بينهم اطبع -1. المسافة من العقدة لنفسها 0.\n\nمثال: 4 عقد وأضلاع 1-2 وزن 0 و 2-4 وزن 1 و 1-3 وزن 1 و 3-4 وزن 0 → المسار 1-2-4 مجموعه 1، والمسار 1-3-4 مجموعه 1، فالجواب 1.",
-  "input_format": "السطر الأول فيه n و m. بعدهم m سطر، كل سطر فيه u و v و w (w إما 0 أو 1).",
-  "output_format": "اطبع عدد صحيح واحد: أقصر مسافة، أو -1 لو مفيش مسار.",
-  "constraints": [
-   "2 ≤ n ≤ 1000",
-   "0 ≤ m ≤ 5000",
-   "الوزن 0 أو 1",
-   "الزمن المتاح: 1 ثانية",
-   "الذاكرة المتاحة: 256 ميجابايت"
-  ],
-  "points": 100,
-  "samples": [
-   {
-    "input": "4 4\n1 2 0\n2 4 1\n1 3 1\n3 4 0\n",
-    "output": "1\n"
-   },
-   {
-    "input": "3 1\n1 2 0\n",
-    "output": "-1\n"
-   }
-  ],
-  "tests": [
-   {
-    "input": "4 4\n1 2 0\n2 4 1\n1 3 1\n3 4 0\n",
-    "is_sample": true
-   },
-   {
-    "input": "3 1\n1 2 0\n",
-    "is_sample": true
-   },
-   {
-    "input": "2 1\n1 2 0\n"
-   },
-   {
-    "input": "2 1\n1 2 1\n"
-   },
-   {
-    "input": "5 5\n1 2 0\n2 3 0\n3 5 0\n1 4 1\n4 5 1\n"
-   },
-   {
-    "input": "6 7\n1 2 1\n2 3 0\n3 4 1\n4 5 0\n5 6 1\n1 3 1\n2 5 1\n"
-   },
-   {
-    "input": "4 4\n1 2 1\n2 3 1\n3 4 1\n1 4 1\n"
-   }
-  ],
-  "hints": [
-   {
-    "level": 1,
-    "title": "توجيه عام",
-    "text": "الأوزان صفر وواحد بس، فالأقصر مش محتاج حساب أرقام كبيرة، محتاج ترتيب الزيارة الصح."
-   },
-   {
-    "level": 2,
-    "title": "أقرب للحل",
-    "text": "لو مشيت على الأضلاع اللي وزنها 0 الأول، هتوصل لعقد بمسافة صفر قبل أي عقدة بمسافة أكبر."
-   },
-   {
-    "level": 3,
-    "title": "شبه الحل",
-    "text": "استخدم طابور ثنائي الطرف (deque): الضلع اللي وزنه 0 بيتحط في الأول، واللي وزنه 1 بيتحط في الآخر، وكل عقدة بتتزار مرة واحدة."
-   }
-  ],
-  "solution": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0], m = src[1];\nconst adj = Array.from({ length: n + 1 }, () => []);\nlet p = 2;\nfor (let i = 0; i < m; i += 1) {\n  const u = src[p++], v = src[p++], w = src[p++];\n  adj[u].push([v, w]); adj[v].push([u, w]);\n}\nconst INF = Infinity;\nconst dist = new Array(n + 1).fill(INF);\ndist[1] = 0;\nclass Deque {\n  constructor() { this.front = []; this.back = []; }\n  get size() { return this.front.length + this.back.length; }\n  pushBack(v) { this.back.push(v); }\n  pushFront(v) { this.front.push(v); }\n  popFront() {\n    if (this.front.length === 0) {\n      const moved = this.back.reverse();\n      this.back = [];\n      this.front = moved;\n    }\n    return this.front.pop();\n  }\n}\nconst deque = new Deque();\ndeque.pushBack(1);\nwhile (deque.size) {\n  const u = deque.popFront();\n  for (const [v, w] of adj[u]) {\n    if (dist[u] + w < dist[v]) {\n      dist[v] = dist[u] + w;\n      if (w === 0) deque.pushFront(v); else deque.pushBack(v);\n    }\n  }\n}\nconsole.log(dist[n] === INF ? -1 : dist[n]);",
-  "brute": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0], m = src[1];\nconst adj = Array.from({ length: n + 1 }, () => []);\nlet p = 2;\nfor (let i = 0; i < m; i += 1) {\n  const u = src[p++], v = src[p++], w = src[p++];\n  adj[u].push([v, w]); adj[v].push([u, w]);\n}\nconst INF = Infinity;\nconst dist = new Array(n + 1).fill(INF);\nconst done = new Array(n + 1).fill(false);\ndist[1] = 0;\nfor (let step = 0; step < n; step += 1) {\n  let best = -1;\n  for (let v = 1; v <= n; v += 1) if (!done[v] && dist[v] < INF && (best === -1 || dist[v] < dist[best])) best = v;\n  if (best === -1) break;\n  done[best] = true;\n  for (const [v, w] of adj[best]) if (dist[best] + w < dist[v]) dist[v] = dist[best] + w;\n}\nconsole.log(dist[n] === INF ? -1 : dist[n]);"
- },
- {
-  "slug": "subset-sum-count-ways",
-  "code": "C",
-  "title": "عدد المجموعات اللي مجموعها S",
-  "title_en": "Count Subsets With Target Sum",
-  "topic": "DP",
-  "difficulty": "Medium",
-  "statement_ar": "## المسألة\n\nعندك n عدد صحيح موجب، وعندك مجموع مطلوب S. المطلوب عدد المجموعات الجزئية اللي مجموع عناصرها S بالظبط.\n\nكل عنصر بتاخده أو تسيبه، والترتيب مش مهم، والمجموعة الفاضية مسموحة بس مجموعها صفر.\n\nمثال: الأعداد [1, 2, 3, 4] و S = 5 → فيه مجموعتين: {1,4} و {2,3}. ومثال تاني: [2, 2] و S = 4 → مجموعة واحدة (العنصرين مع بعض).",
-  "input_format": "السطر الأول فيه n و S. السطر التاني فيه n عدد صحيح.",
-  "output_format": "اطبع عدد صحيح واحد: عدد المجموعات modulo 1,000,000,007.",
-  "constraints": [
-   "1 ≤ n ≤ 18",
-   "0 ≤ S ≤ 10^5",
-   "1 ≤ a[i] ≤ 10^5",
-   "الزمن المتاح: 1 ثانية",
-   "الذاكرة المتاحة: 256 ميجابايت"
-  ],
-  "points": 100,
-  "samples": [
-   {
-    "input": "4 5\n1 2 3 4\n",
-    "output": "2\n"
-   },
-   {
-    "input": "2 4\n2 2\n",
-    "output": "1\n"
-   }
-  ],
-  "tests": [
-   {
-    "input": "4 5\n1 2 3 4\n",
-    "is_sample": true
-   },
-   {
-    "input": "2 4\n2 2\n",
-    "is_sample": true
-   },
-   {
-    "input": "1 0\n5\n"
-   },
-   {
-    "input": "1 5\n5\n"
-   },
-   {
-    "input": "3 6\n1 2 3\n"
-   },
-   {
-    "input": "5 10\n2 3 5 7 11\n"
-   },
-   {
-    "input": "6 7\n1 1 2 3 4 5\n"
-   }
-  ],
-  "hints": [
-   {
-    "level": 1,
-    "title": "توجيه عام",
-    "text": "عدد المجموعات 2^n و n صغير، فتوليد كل المجموعات والجمع ممكن."
-   },
-   {
-    "level": 2,
-    "title": "أقرب للحل",
-    "text": "بدل ما تخزن المجموعات، خزّن عدد الطرق لكل مجموع من 0 لـ S."
-   },
-   {
-    "level": 3,
-    "title": "شبه الحل",
-    "text": "dp[0] = 1، ولكل عنصر x امشي على المجاميع من S لـ x (بالعكس) وزوّد dp[s] += dp[s − x]، واطبع dp[S]."
-   }
-  ],
-  "solution": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0], S = src[1];\nconst a = src.slice(2, 2 + n);\nconst MOD = 1000000007;\nconst dp = new Array(S + 1).fill(0);\ndp[0] = 1;\nfor (const x of a) {\n  for (let s = S; s >= x; s -= 1) {\n    dp[s] = (dp[s] + dp[s - x]) % MOD;\n  }\n}\nconsole.log(dp[S]);",
-  "brute": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0], S = src[1];\nconst a = src.slice(2, 2 + n);\nlet total = 0;\nfor (let mask = 0; mask < (1 << n); mask += 1) {\n  let sum = 0;\n  for (let i = 0; i < n; i += 1) if (mask & (1 << i)) sum += a[i];\n  if (sum === S) total += 1;\n}\nconsole.log(total % 1000000007);"
- },
- {
-  "slug": "equal-character-substrings",
-  "code": "D",
-  "title": "عدد المقاطع المتساوية الحروف",
-  "title_en": "Substrings of Equal Characters",
-  "topic": "Strings",
-  "difficulty": "Easy",
-  "statement_ar": "## المسألة\n\nعندك نص مكوّن من حروف إنجليزي صغيرة. المطلوب عدد المقاطع (substrings) اللي كل حروفها نفس الحرف.\n\nالمقطع لازم يكون متصل وغير فارغ. أي حرف لوحده بيعتبر مقطع صحيح.\n\nمثال: النص aabba فيه المقاطع: a و a و a (ثلاثة) و aa (واحد) و b و b (اتنين) و bb (واحد) → المجموع 7. والنص aaaa فيه 4 + 3 + 2 + 1 = 10.",
-  "input_format": "سطر واحد فيه النص s.",
-  "output_format": "اطبع عدد صحيح واحد: عدد المقاطع.",
-  "constraints": [
-   "1 ≤ طول s ≤ 500",
-   "الحروف من a إلى z",
-   "الزمن المتاح: 1 ثانية",
-   "الذاكرة المتاحة: 256 ميجابايت"
-  ],
-  "points": 100,
-  "samples": [
-   {
-    "input": "aabba\n",
-    "output": "7\n"
-   },
-   {
-    "input": "aaaa\n",
-    "output": "10\n"
-   }
-  ],
-  "tests": [
-   {
-    "input": "aabba\n",
-    "is_sample": true
-   },
-   {
-    "input": "aaaa\n",
-    "is_sample": true
-   },
-   {
-    "input": "a\n"
-   },
-   {
-    "input": "ab\n"
-   },
-   {
-    "input": "abcabc\n"
-   },
-   {
-    "input": "aabbbcc\n"
-   },
-   {
-    "input": "zzzzzzzzzz\n"
-   }
-  ],
-  "hints": [
-   {
-    "level": 1,
-    "title": "توجيه عام",
-    "text": "أي مقطع من حروف متساوية لازم يكون جوه سلسلة متصلة من نفس الحرف."
-   },
-   {
-    "level": 2,
-    "title": "أقرب للحل",
-    "text": "لو سلسلة طولها L من نفس الحرف، عدد مقاطعها هو L × (L + 1) / 2."
-   },
-   {
-    "level": 3,
-    "title": "شبه الحل",
-    "text": "امشي على النص واحسب طول كل سلسلة متصلة، واجمع طول × (طول + 1) / 2 لكل سلسلة."
-   }
-  ],
-  "solution": "const s = require('fs').readFileSync(0, 'utf8').trim();\nlet total = 0, run = 1;\nfor (let i = 1; i <= s.length; i += 1) {\n  if (i < s.length && s[i] === s[i - 1]) run += 1;\n  else { total += run * (run + 1) / 2; run = 1; }\n}\nconsole.log(total);",
-  "brute": "const s = require('fs').readFileSync(0, 'utf8').trim();\nlet total = 0;\nfor (let i = 0; i < s.length; i += 1) {\n  for (let j = i; j < s.length; j += 1) {\n    let same = true;\n    for (let k = i + 1; k <= j; k += 1) if (s[k] !== s[i]) { same = false; break; }\n    if (same) total += 1;\n  }\n}\nconsole.log(total);"
- },
- {
-  "slug": "trailing-zeros-in-base",
-  "code": "E",
-  "title": "أصفار نهاية المضروب في أساس b",
-  "title_en": "Trailing Zeros of Factorial in Base B",
-  "topic": "Math",
-  "difficulty": "Medium",
-  "statement_ar": "## المسألة\n\nعندك عدد n وأساس b. المطلوب عدد الأصفار في آخر تمثيل n! (مضروب n) في النظام العددي بالأساس b.\n\nالفكرة إن الصفر في النهاية معناه قسمة على b مرة زيادة، فالسؤال بيتحول لعوامل b الأولية.\n\nمثال: n = 10 و b = 2 → 10! = 3628800، اللي في النظام الثنائي بيتقسم على 2 ثماني مرات قبل ما يبقى فردي، فالجواب 8. ومثال تاني: n = 5 و b = 10 → 5! = 120، فيه صفر واحد، فالجواب 1.",
-  "input_format": "سطر واحد فيه n و b.",
-  "output_format": "اطبع عدد صحيح واحد: عدد الأصفار.",
-  "constraints": [
-   "1 ≤ n ≤ 1000",
-   "2 ≤ b ≤ 1000",
-   "الزمن المتاح: 1 ثانية",
-   "الذاكرة المتاحة: 256 ميجابايت"
-  ],
-  "points": 100,
-  "samples": [
-   {
-    "input": "10 2\n",
-    "output": "8\n"
-   },
-   {
-    "input": "5 10\n",
-    "output": "1\n"
-   }
-  ],
-  "tests": [
-   {
-    "input": "10 2\n",
-    "is_sample": true
-   },
-   {
-    "input": "5 10\n",
-    "is_sample": true
-   },
-   {
-    "input": "1 7\n"
-   },
-   {
-    "input": "100 10\n"
-   },
-   {
-    "input": "50 12\n"
-   },
-   {
-    "input": "1000 2\n"
-   },
-   {
-    "input": "997 997\n"
-   }
-  ],
-  "hints": [
-   {
-    "level": 1,
-    "title": "توجيه عام",
-    "text": "العدد يقبل القسمة على b كام مرة، ده عدد الأصفار في الآخر."
-   },
-   {
-    "level": 2,
-    "title": "أقرب للحل",
-    "text": "حلل b لعوامل أولية، ولكل عامل احسب كم مرة بيدخل في n! بقسمة n على قواه."
-   },
-   {
-    "level": 3,
-    "title": "شبه الحل",
-    "text": "لكل عامل أولي p بأس e في b، احسب count = n/p + n/p² + ...، والجواب أصغر count/e على كل العوامل."
-   }
-  ],
-  "solution": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0], b = src[1];\nlet best = Infinity;\nlet rest = b;\nfor (let p = 2; p * p <= rest; p += 1) {\n  if (rest % p !== 0) continue;\n  let e = 0;\n  while (rest % p === 0) { rest /= p; e += 1; }\n  let count = 0;\n  for (let power = p; power <= n; power *= p) count += Math.floor(n / power);\n  best = Math.min(best, Math.floor(count / e));\n}\nif (rest > 1) {\n  let count = 0;\n  for (let power = rest; power <= n; power *= rest) count += Math.floor(n / power);\n  best = Math.min(best, count);\n}\nconsole.log(best === Infinity ? 0 : best);",
-  "brute": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0], b = BigInt(src[1]);\nlet fact = 1n;\nfor (let i = 2; i <= n; i += 1) fact *= BigInt(i);\nlet zeros = 0;\nwhile (fact % b === 0n) { fact /= b; zeros += 1; }\nconsole.log(zeros);"
- },
- {
-  "slug": "sliding-window-minimum",
-  "code": "F",
-  "title": "أصغر قيمة في كل نافذة",
-  "title_en": "Sliding Window Minimum",
-  "topic": "Data Structures",
-  "difficulty": "Medium",
-  "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح، وعندك حجم نافذة k. النافذة بتبدأ من أول المصفوفة وبتتحرك خطوة واحدة كل مرة لحد ما توصل لآخرها.\n\nالمطلوب أصغر قيمة في كل نافذة، بترتيب النوافذ من الأول للآخر. عدد النوافذ n − k + 1.\n\nمثال: المصفوفة [4, 2, 7, 1, 5] و k = 3 → النوافذ [4,2,7] و [2,7,1] و [7,1,5]، وأصغر قيمة في كل واحدة 2 و 1 و 1.",
-  "input_format": "السطر الأول فيه n و k. السطر التاني فيه n عدد صحيح.",
-  "output_format": "اطبع أصغر قيمة لكل نافذة مفصولة بمسافات.",
-  "constraints": [
-   "1 ≤ k ≤ n ≤ 2000",
-   "−10^9 ≤ a[i] ≤ 10^9",
-   "الزمن المتاح: 1 ثانية",
-   "الذاكرة المتاحة: 256 ميجابايت"
-  ],
-  "points": 100,
-  "samples": [
-   {
-    "input": "5 3\n4 2 7 1 5\n",
-    "output": "2 1 1\n"
-   },
-   {
-    "input": "3 1\n5 4 6\n",
-    "output": "5 4 6\n"
-   }
-  ],
-  "tests": [
-   {
-    "input": "5 3\n4 2 7 1 5\n",
-    "is_sample": true
-   },
-   {
-    "input": "3 1\n5 4 6\n",
-    "is_sample": true
-   },
-   {
-    "input": "1 1\n7\n"
-   },
-   {
-    "input": "4 4\n3 1 2 4\n"
-   },
-   {
-    "input": "6 2\n1 3 2 5 4 6\n"
-   },
-   {
-    "input": "7 3\n9 8 7 6 5 4 3\n"
-   },
-   {
-    "input": "5 2\n-1 -5 3 0 -2\n"
-   }
-  ],
-  "hints": [
-   {
-    "level": 1,
-    "title": "توجيه عام",
-    "text": "لو حسبت أصغر قيمة لكل نافذة من الأول، هتكرر شغل كتير لأن النوافذ بتتشابه."
-   },
-   {
-    "level": 2,
-    "title": "أقرب للحل",
-    "text": "خلي فهرس كل عنصر في النافذة، وشيل العناصر اللي طلعت من النافذة أو بقت أسوأ من العنصر الجديد."
-   },
-   {
-    "level": 3,
-    "title": "شبه الحل",
-    "text": "استخدم deque فيه الفهارس: من الأول شيل اللي خرج من النافذة، ومن الآخر شيل اللي قيمته أكبر من أو تساوي الجديدة، وأول الـ deque هو الأصغر."
-   }
-  ],
-  "solution": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0], k = src[1];\nconst a = src.slice(2, 2 + n);\nconst dq = [];\nlet head = 0;\nconst out = [];\nfor (let i = 0; i < n; i += 1) {\n  while (dq.length > head && dq[head] <= i - k) head += 1;\n  while (dq.length > head && a[dq[dq.length - 1]] >= a[i]) dq.pop();\n  dq.push(i);\n  if (i >= k - 1) out.push(a[dq[head]]);\n}\nconsole.log(out.join(' '));",
-  "brute": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0], k = src[1];\nconst a = src.slice(2, 2 + n);\nconst out = [];\nfor (let i = 0; i + k <= n; i += 1) {\n  let best = a[i];\n  for (let j = i; j < i + k; j += 1) if (a[j] < best) best = a[j];\n  out.push(best);\n}\nconsole.log(out.join(' '));"
- },
- {
-  "slug": "xor-sum-of-all-pairs",
-  "code": "G",
-  "title": "مجموع XOR لكل الأزواج",
-  "title_en": "Sum of XOR of All Pairs",
-  "topic": "Bitmask",
-  "difficulty": "Medium",
-  "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح غير سالب. المطلوب مجموع a[i] XOR a[j] لكل الأزواج اللي i < j.\n\nمثال: المصفوفة [1, 2, 3] → الأزواج: 1 XOR 2 = 3، 1 XOR 3 = 2، 2 XOR 3 = 1، فالمجموع 6.\n\nالمصفوفة ممكن تكون كبيرة، فالحل المباشر اللي بيجرب كل زوج مش هينفع؛ فكر في كل بت لوحده.",
-  "input_format": "السطر الأول فيه n. السطر التاني فيه n عدد صحيح.",
-  "output_format": "اطبع عدد صحيح واحد: مجموع كل قيم XOR.",
-  "constraints": [
-   "1 ≤ n ≤ 2000",
-   "0 ≤ a[i] < 2^30",
-   "الزمن المتاح: 1 ثانية",
-   "الذاكرة المتاحة: 256 ميجابايت"
-  ],
-  "points": 100,
-  "samples": [
-   {
-    "input": "3\n1 2 3\n",
-    "output": "6\n"
-   },
-   {
-    "input": "1\n5\n",
-    "output": "0\n"
-   }
-  ],
-  "tests": [
-   {
-    "input": "3\n1 2 3\n",
-    "is_sample": true
-   },
-   {
-    "input": "1\n5\n",
-    "is_sample": true
-   },
-   {
-    "input": "2\n0 0\n"
-   },
-   {
-    "input": "2\n7 8\n"
-   },
-   {
-    "input": "4\n1 1 1 1\n"
-   },
-   {
-    "input": "5\n0 1 2 3 4\n"
-   },
-   {
-    "input": "6\n1000000 1 999999 524288 7 12\n"
-   }
-  ],
-  "hints": [
-   {
-    "level": 1,
-    "title": "توجيه عام",
-    "text": "قيمة XOR بتتحسب بت لكل بت، فالمجموع الكلي ممكن يتحسب بت لكل بت كمان."
-   },
-   {
-    "level": 2,
-    "title": "أقرب للحل",
-    "text": "البِت بيساهم في الناتج بعدد الأزواج اللي واحدة فيهم فيها البت والتانية لأ."
-   },
-   {
-    "level": 3,
-    "title": "شبه الحل",
-    "text": "لكل بت عدّ كام عنصر فيه 1 (اسمه ones)، والمساهمة = ones × (n − ones) × 2^bit، واجمعهم."
-   }
-  ],
-  "solution": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0];\nconst a = src.slice(1, 1 + n);\nlet total = 0;\nfor (let bit = 0; bit < 30; bit += 1) {\n  let ones = 0;\n  for (const x of a) if ((x >> bit) & 1) ones += 1;\n  total += ones * (n - ones) * Math.pow(2, bit);\n}\nconsole.log(total);",
-  "brute": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0];\nconst a = src.slice(1, 1 + n);\nlet total = 0;\nfor (let i = 0; i < n; i += 1) for (let j = i + 1; j < n; j += 1) total += a[i] ^ a[j];\nconsole.log(total);"
- },
- {
-  "slug": "minimum-taps-to-water-garden",
-  "code": "H",
-  "title": "أقل عدد صنابير لسقي الحديقة",
-  "title_en": "Minimum Taps to Water a Garden",
-  "topic": "Greedy",
-  "difficulty": "Medium",
-  "statement_ar": "## المسألة\n\nعندك حديقة على خط طوله n من 0 لـ n، وفيها n + 1 نقطة ممكن تحط فيها صنبور. الصنبور اللي في النقطة i بيروي كل نقطة من i − r لـ i + r.\n\nالمطلوب أقل عدد صنابير تغطي الحديقة كلها من 0 لـ n، أو -1 لو مش ممكن.\n\nمثال: n = 5 و r = 1 والصنابير في النقاط 0 و1 و2 و3 و4 و5 (كلهم شغالين) → الجواب 2، لأن صنبور عند 1 بيغطي 0 و1 و2، وصنبور عند 4 بيغطي 3 و4 و5.",
-  "input_format": "السطر الأول فيه n و r. السطر التاني فيه n + 1 قيمة (0 أو 1) لكل نقطة، 1 معناها صنبور شغال.",
-  "output_format": "اطبع عدد صحيح واحد: أقل عدد صنابير، أو -1.",
-  "constraints": [
-   "1 ≤ n ≤ 10000",
-   "0 ≤ r ≤ n",
-   "قيم المصفوفة 0 أو 1",
-   "الزمن المتاح: 1 ثانية",
-   "الذاكرة المتاحة: 256 ميجابايت"
-  ],
-  "points": 100,
-  "samples": [
-   {
-    "input": "5 1\n1 1 1 1 1 1\n",
-    "output": "2\n"
-   },
-   {
-    "input": "3 1\n0 0 0 0\n",
-    "output": "-1\n"
-   }
-  ],
-  "tests": [
-   {
-    "input": "5 1\n1 1 1 1 1 1\n",
-    "is_sample": true
-   },
-   {
-    "input": "3 1\n0 0 0 0\n",
-    "is_sample": true
-   },
-   {
-    "input": "1 1\n0 1\n"
-   },
-   {
-    "input": "3 2\n0 0 1 0\n"
-   },
-   {
-    "input": "5 2\n0 0 0 0 1 0\n"
-   },
-   {
-    "input": "10 3\n0 0 0 1 0 0 0 0 0 1 0\n"
-   },
-   {
-    "input": "7 0\n1 1 1 1 1 1 1 1\n"
-   }
-  ],
-  "hints": [
-   {
-    "level": 1,
-    "title": "توجيه عام",
-    "text": "ابدأ من أول نقطة مش مغطاة، ولازم صنبور يغطيها."
-   },
-   {
-    "level": 2,
-    "title": "أقرب للحل",
-    "text": "من بين الصنابير اللي بتغطي النقطة دي، اختار اللي بيوصل لأبعد نقطة على اليمين."
-   },
-   {
-    "level": 3,
-    "title": "شبه الحل",
-    "text": "امشي على النقاط؛ عند أول نقطة غير مغطاة، دوّر على أقرب صنبور شغال في نطاق i − r لـ i + r، وزوّد العداد وخلي التغطية توصل لآخر مداه، ولو مفيش صنبور اطبع -1."
-   }
-  ],
-  "solution": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0], r = src[1];\nconst taps = src.slice(2, 3 + n);\nlet covered = -1, count = 0, i = 0;\nwhile (i <= n) {\n  if (covered >= i) { i = covered + 1; continue; }\n  let best = -1;\n  for (let t = Math.min(n, i + r); t >= Math.max(0, i - r); t -= 1) {\n    if (taps[t] === 1) { best = t; break; }\n  }\n  if (best === -1) { console.log(-1); process.exit(0); }\n  count += 1;\n  covered = best + r;\n  i = covered + 1;\n}\nconsole.log(count);",
-  "brute": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0], r = src[1];\nconst taps = src.slice(2, 3 + n);\nconst INF = Infinity;\nconst best = new Array(n + 2).fill(INF);\nbest[0] = 0;\nfor (let pos = 0; pos <= n; pos += 1) {\n  if (best[pos] === INF) continue;\n  for (let t = 0; t <= n; t += 1) {\n    if (taps[t] !== 1) continue;\n    if (t - r > pos) continue;\n    if (t + r < pos) continue;\n    const reach = Math.min(n + 1, t + r + 1);\n    if (best[pos] + 1 < best[reach]) best[reach] = best[pos] + 1;\n  }\n}\nconsole.log(best[n + 1] === INF ? -1 : best[n + 1]);"
- },
- {
-  "slug": "lcm-of-range-mod",
-  "code": "I",
-  "title": "مضاعف مشترك أصغر لحد n",
-  "title_en": "LCM of Range Modulo",
-  "topic": "Number Theory",
-  "difficulty": "Medium",
-  "statement_ar": "## المسألة\n\nعندك عدد n. المطلوب المضاعف المشترك الأصغر لكل الأعداد من 1 لـ n، بس مطبوع بعد باقي القسمة على 1,000,000,007.\n\nالمضاعف المشترك الأصغر لعددين هو أصغر عدد يقبل القسمة عليهم الاتنين.\n\nمثال: n = 4 → الأعداد 1 و2 و3 و4، والمضاعف المشترك الأصغر 12، فالجواب 12. و n = 10 الجواب 2520. و n = 1 الجواب 1.",
-  "input_format": "سطر واحد فيه العدد n.",
-  "output_format": "اطبع عدد صحيح واحد: المضاعف المشترك الأصغر modulo 1,000,000,007.",
-  "constraints": [
-   "1 ≤ n ≤ 500",
-   "الزمن المتاح: 1 ثانية",
-   "الذاكرة المتاحة: 256 ميجابايت"
-  ],
-  "points": 100,
-  "samples": [
-   {
-    "input": "4\n",
-    "output": "12\n"
-   },
-   {
-    "input": "10\n",
-    "output": "2520\n"
-   }
-  ],
-  "tests": [
-   {
-    "input": "4\n",
-    "is_sample": true
-   },
-   {
-    "input": "10\n",
-    "is_sample": true
-   },
-   {
-    "input": "1\n"
-   },
-   {
-    "input": "2\n"
-   },
-   {
-    "input": "20\n"
-   },
-   {
-    "input": "100\n"
-   },
-   {
-    "input": "500\n"
-   }
-  ],
-  "hints": [
-   {
-    "level": 1,
-    "title": "توجيه عام",
-    "text": "المضاعف المشترك الأصغر لعددين هو حاصل ضربهم مقسوم على القاسم المشترك الأكبر بينهم."
-   },
-   {
-    "level": 2,
-    "title": "أقرب للحل",
-    "text": "المضاعف المشترك الأصغر لكل الأعداد من 1 لـ n بيبقى حاصل ضرب أكبر قوة من كل عدد أولي لا تزيد عن n."
-   },
-   {
-    "level": 3,
-    "title": "شبه الحل",
-    "text": "لكل عدد أولي p ≤ n، اضرب في أكبر قوة p^k ≤ n، وكل الضرب بالباقي modulo 1,000,000,007."
-   }
-  ],
-  "solution": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nconst MOD = 1000000007;\nconst isPrime = new Array(n + 1).fill(true);\nif (n >= 0) isPrime[0] = false;\nif (n >= 1) isPrime[1] = false;\nfor (let i = 2; i * i <= n; i += 1) if (isPrime[i]) for (let j = i * i; j <= n; j += i) isPrime[j] = false;\nlet result = 1;\nfor (let p = 2; p <= n; p += 1) {\n  if (!isPrime[p]) continue;\n  let power = p;\n  while (power * p <= n) power *= p;\n  result = (result * power) % MOD;\n}\nconsole.log(result);",
-  "brute": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nconst gcd = (a, b) => (b === 0n ? a : gcd(b, a % b));\nlet lcm = 1n;\nfor (let i = 2n; i <= BigInt(n); i += 1n) lcm = lcm / gcd(lcm, i) * i;\nconsole.log((lcm % 1000000007n).toString());"
- }
+  {
+    "slug": "count-paths-in-dag",
+    "code": "A",
+    "title": "عدد المسارات في رسم موجه بلا دورات",
+    "title_en": "Count Paths in a DAG",
+    "topic": "Graphs",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك رسم موجه فيه n عقدة مرقمة من 1 لـ n، ومضمون إنه مفيش أي دورة فيه (DAG).\n\nالمطلوب عدد المسارات المختلفة من العقدة 1 للعقدة n، والباقي على 1,000,000,007. المسار ممكن يمر بأي عدد من العقد، والمسارات اللي فيها نفس العقد بترتيب مختلف تعتبر مسارات مختلفة.\n\nمثال: 4 عقد وأضلاع 1→2 و 2→4 و 1→3 و 3→4 → فيه مسارين: 1-2-4 و 1-3-4.",
+    "input_format": "السطر الأول فيه n و m. بعدهم m سطر، كل سطر فيه u و v بمعنى ضلع من u لـ v.",
+    "output_format": "اطبع عدد صحيح واحد: عدد المسارات modulo 1,000,000,007.",
+    "constraints": [
+      "1 ≤ n ≤ 100",
+      "0 ≤ m ≤ 500",
+      "مفيش ضلع مكرر",
+      "الرسم مضمون إنه بدون دورات",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "4 4\n1 2\n2 4\n1 3\n3 4\n",
+        "output": "2\n"
+      },
+      {
+        "input": "2 1\n1 2\n",
+        "output": "1\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "4 4\n1 2\n2 4\n1 3\n3 4\n",
+        "is_sample": true
+      },
+      {
+        "input": "2 1\n1 2\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 0\n"
+      },
+      {
+        "input": "3 1\n1 2\n"
+      },
+      {
+        "input": "5 6\n1 2\n1 3\n2 4\n3 4\n4 5\n2 5\n"
+      },
+      {
+        "input": "6 7\n1 2\n2 3\n3 6\n1 4\n4 6\n1 5\n5 6\n"
+      },
+      {
+        "input": "7 8\n1 2\n2 3\n3 4\n4 7\n1 5\n5 6\n6 7\n2 6\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 1,
+        "title": "توجيه عام",
+        "text": "عدد المسارات من عقدة لمجموع المسارات اللي بتوصلها من اللي قبلها."
+      },
+      {
+        "level": 2,
+        "title": "أقرب للحل",
+        "text": "بما إن مفيش دورات، تقدر ترتب العقد بحيث كل ضلع يمشي من الأول للآخر، وبعدها تجمع."
+      },
+      {
+        "level": 3,
+        "title": "شبه الحل",
+        "text": "خلي ways[1] = 1، وامشي على العقد بالترتيب الطوبولوجي، ولكل ضلع u→v زوّد ways[v] += ways[u] بالباقي، وفي الآخر اطبع ways[n]."
+      }
+    ],
+    "solution": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0], m = src[1];\nconst MOD = 1000000007;\nconst adj = Array.from({ length: n + 1 }, () => []);\nconst indeg = new Array(n + 1).fill(0);\nlet p = 2;\nfor (let i = 0; i < m; i += 1) {\n  const u = src[p++], v = src[p++];\n  adj[u].push(v); indeg[v] += 1;\n}\nconst queue = [];\nfor (let i = 1; i <= n; i += 1) if (indeg[i] === 0) queue.push(i);\nconst ways = new Array(n + 1).fill(0);\nways[1] = 1;\nfor (let qi = 0; qi < queue.length; qi += 1) {\n  const u = queue[qi];\n  for (const v of adj[u]) {\n    ways[v] = (ways[v] + ways[u]) % MOD;\n    indeg[v] -= 1;\n    if (indeg[v] === 0) queue.push(v);\n  }\n}\nconsole.log(ways[n] % MOD);",
+    "brute": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0], m = src[1];\nconst adj = Array.from({ length: n + 1 }, () => []);\nlet p = 2;\nfor (let i = 0; i < m; i += 1) { adj[src[p]].push(src[p + 1]); p += 2; }\nlet total = 0;\nconst walk = (u) => {\n  if (u === n) { total += 1; return; }\n  for (const v of adj[u]) walk(v);\n};\nwalk(1);\nconsole.log(total);",
+    "statement_en": "## Problem\n\nYou are given a directed graph with n nodes numbered from 1 to n that is guaranteed to contain no cycle, a DAG.\n\nCount the different paths from node 1 to node n, modulo 1,000,000,007. A path may pass through any number of nodes, and paths that visit the same nodes in a different order count as different paths.\n\nFor example, with 4 nodes and the edges 1→2, 2→4, 1→3 and 3→4 there are two paths, 1-2-4 and 1-3-4.",
+    "input_format_en": "The first line has n and m. Each of the next m lines has u and v, an edge from u to v.",
+    "output_format_en": "Print a single integer: the number of paths modulo 1,000,000,007.",
+    "constraints_en": [
+      "1 ≤ n ≤ 100",
+      "0 ≤ m ≤ 500",
+      "No edge is repeated",
+      "The graph is guaranteed to have no cycle",
+      "Time limit: 1 second",
+      "Memory limit: 256 megabytes"
+    ]
+  },
+  {
+    "slug": "zero-one-shortest-path",
+    "code": "B",
+    "title": "أقصر طريق بأوزان صفر وواحد",
+    "title_en": "Shortest Path With 0-1 Weights",
+    "topic": "Graphs",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك رسم غير موجه، كل ضلع فيه وزن 0 أو 1 بس. المطلوب أقصر مسافة من العقدة 1 للعقدة n، يعني أقل مجموع أوزان على أي مسار.\n\nلو مفيش أي مسار بينهم اطبع -1. المسافة من العقدة لنفسها 0.\n\nمثال: 4 عقد وأضلاع 1-2 وزن 0 و 2-4 وزن 1 و 1-3 وزن 1 و 3-4 وزن 0 → المسار 1-2-4 مجموعه 1، والمسار 1-3-4 مجموعه 1، فالجواب 1.",
+    "input_format": "السطر الأول فيه n و m. بعدهم m سطر، كل سطر فيه u و v و w (w إما 0 أو 1).",
+    "output_format": "اطبع عدد صحيح واحد: أقصر مسافة، أو -1 لو مفيش مسار.",
+    "constraints": [
+      "2 ≤ n ≤ 1000",
+      "0 ≤ m ≤ 5000",
+      "الوزن 0 أو 1",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "4 4\n1 2 0\n2 4 1\n1 3 1\n3 4 0\n",
+        "output": "1\n"
+      },
+      {
+        "input": "3 1\n1 2 0\n",
+        "output": "-1\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "4 4\n1 2 0\n2 4 1\n1 3 1\n3 4 0\n",
+        "is_sample": true
+      },
+      {
+        "input": "3 1\n1 2 0\n",
+        "is_sample": true
+      },
+      {
+        "input": "2 1\n1 2 0\n"
+      },
+      {
+        "input": "2 1\n1 2 1\n"
+      },
+      {
+        "input": "5 5\n1 2 0\n2 3 0\n3 5 0\n1 4 1\n4 5 1\n"
+      },
+      {
+        "input": "6 7\n1 2 1\n2 3 0\n3 4 1\n4 5 0\n5 6 1\n1 3 1\n2 5 1\n"
+      },
+      {
+        "input": "4 4\n1 2 1\n2 3 1\n3 4 1\n1 4 1\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 1,
+        "title": "توجيه عام",
+        "text": "الأوزان صفر وواحد بس، فالأقصر مش محتاج حساب أرقام كبيرة، محتاج ترتيب الزيارة الصح."
+      },
+      {
+        "level": 2,
+        "title": "أقرب للحل",
+        "text": "لو مشيت على الأضلاع اللي وزنها 0 الأول، هتوصل لعقد بمسافة صفر قبل أي عقدة بمسافة أكبر."
+      },
+      {
+        "level": 3,
+        "title": "شبه الحل",
+        "text": "استخدم طابور ثنائي الطرف (deque): الضلع اللي وزنه 0 بيتحط في الأول، واللي وزنه 1 بيتحط في الآخر، وكل عقدة بتتزار مرة واحدة."
+      }
+    ],
+    "solution": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0], m = src[1];\nconst adj = Array.from({ length: n + 1 }, () => []);\nlet p = 2;\nfor (let i = 0; i < m; i += 1) {\n  const u = src[p++], v = src[p++], w = src[p++];\n  adj[u].push([v, w]); adj[v].push([u, w]);\n}\nconst INF = Infinity;\nconst dist = new Array(n + 1).fill(INF);\ndist[1] = 0;\nclass Deque {\n  constructor() { this.front = []; this.back = []; }\n  get size() { return this.front.length + this.back.length; }\n  pushBack(v) { this.back.push(v); }\n  pushFront(v) { this.front.push(v); }\n  popFront() {\n    if (this.front.length === 0) {\n      const moved = this.back.reverse();\n      this.back = [];\n      this.front = moved;\n    }\n    return this.front.pop();\n  }\n}\nconst deque = new Deque();\ndeque.pushBack(1);\nwhile (deque.size) {\n  const u = deque.popFront();\n  for (const [v, w] of adj[u]) {\n    if (dist[u] + w < dist[v]) {\n      dist[v] = dist[u] + w;\n      if (w === 0) deque.pushFront(v); else deque.pushBack(v);\n    }\n  }\n}\nconsole.log(dist[n] === INF ? -1 : dist[n]);",
+    "brute": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0], m = src[1];\nconst adj = Array.from({ length: n + 1 }, () => []);\nlet p = 2;\nfor (let i = 0; i < m; i += 1) {\n  const u = src[p++], v = src[p++], w = src[p++];\n  adj[u].push([v, w]); adj[v].push([u, w]);\n}\nconst INF = Infinity;\nconst dist = new Array(n + 1).fill(INF);\nconst done = new Array(n + 1).fill(false);\ndist[1] = 0;\nfor (let step = 0; step < n; step += 1) {\n  let best = -1;\n  for (let v = 1; v <= n; v += 1) if (!done[v] && dist[v] < INF && (best === -1 || dist[v] < dist[best])) best = v;\n  if (best === -1) break;\n  done[best] = true;\n  for (const [v, w] of adj[best]) if (dist[best] + w < dist[v]) dist[v] = dist[best] + w;\n}\nconsole.log(dist[n] === INF ? -1 : dist[n]);",
+    "statement_en": "## Problem\n\nYou are given an undirected graph where every edge has weight 0 or 1. Find the shortest distance from vertex 1 to vertex n, that is, the smallest total edge weight along any path between them.\n\nIf no path exists, print -1. The distance from a vertex to itself is 0.\n\nFor example, with 4 vertices and the edges 1-2 (weight 0), 2-4 (weight 1), 1-3 (weight 1) and 3-4 (weight 0), both 1-2-4 and 1-3-4 cost 1, so the answer is 1.",
+    "input_format_en": "The first line has n and m. Each of the next m lines has u, v and w, where w is 0 or 1.",
+    "output_format_en": "Print a single integer: the shortest distance, or -1 if no path exists.",
+    "constraints_en": [
+      "2 ≤ n ≤ 1000",
+      "0 ≤ m ≤ 5000",
+      "Every weight is 0 or 1",
+      "Time limit: 1 second",
+      "Memory limit: 256 megabytes"
+    ]
+  },
+  {
+    "slug": "subset-sum-count-ways",
+    "code": "C",
+    "title": "عدد المجموعات اللي مجموعها S",
+    "title_en": "Count Subsets With Target Sum",
+    "topic": "DP",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك n عدد صحيح موجب، وعندك مجموع مطلوب S. المطلوب عدد المجموعات الجزئية اللي مجموع عناصرها S بالظبط.\n\nكل عنصر بتاخده أو تسيبه، والترتيب مش مهم، والمجموعة الفاضية مسموحة بس مجموعها صفر.\n\nمثال: الأعداد [1, 2, 3, 4] و S = 5 → فيه مجموعتين: {1,4} و {2,3}. ومثال تاني: [2, 2] و S = 4 → مجموعة واحدة (العنصرين مع بعض).",
+    "input_format": "السطر الأول فيه n و S. السطر التاني فيه n عدد صحيح.",
+    "output_format": "اطبع عدد صحيح واحد: عدد المجموعات modulo 1,000,000,007.",
+    "constraints": [
+      "1 ≤ n ≤ 18",
+      "0 ≤ S ≤ 10^5",
+      "1 ≤ a[i] ≤ 10^5",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "4 5\n1 2 3 4\n",
+        "output": "2\n"
+      },
+      {
+        "input": "2 4\n2 2\n",
+        "output": "1\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "4 5\n1 2 3 4\n",
+        "is_sample": true
+      },
+      {
+        "input": "2 4\n2 2\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 0\n5\n"
+      },
+      {
+        "input": "1 5\n5\n"
+      },
+      {
+        "input": "3 6\n1 2 3\n"
+      },
+      {
+        "input": "5 10\n2 3 5 7 11\n"
+      },
+      {
+        "input": "6 7\n1 1 2 3 4 5\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 1,
+        "title": "توجيه عام",
+        "text": "عدد المجموعات 2^n و n صغير، فتوليد كل المجموعات والجمع ممكن."
+      },
+      {
+        "level": 2,
+        "title": "أقرب للحل",
+        "text": "بدل ما تخزن المجموعات، خزّن عدد الطرق لكل مجموع من 0 لـ S."
+      },
+      {
+        "level": 3,
+        "title": "شبه الحل",
+        "text": "dp[0] = 1، ولكل عنصر x امشي على المجاميع من S لـ x (بالعكس) وزوّد dp[s] += dp[s − x]، واطبع dp[S]."
+      }
+    ],
+    "solution": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0], S = src[1];\nconst a = src.slice(2, 2 + n);\nconst MOD = 1000000007;\nconst dp = new Array(S + 1).fill(0);\ndp[0] = 1;\nfor (const x of a) {\n  for (let s = S; s >= x; s -= 1) {\n    dp[s] = (dp[s] + dp[s - x]) % MOD;\n  }\n}\nconsole.log(dp[S]);",
+    "brute": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0], S = src[1];\nconst a = src.slice(2, 2 + n);\nlet total = 0;\nfor (let mask = 0; mask < (1 << n); mask += 1) {\n  let sum = 0;\n  for (let i = 0; i < n; i += 1) if (mask & (1 << i)) sum += a[i];\n  if (sum === S) total += 1;\n}\nconsole.log(total % 1000000007);",
+    "statement_en": "## Problem\n\nYou are given n positive integers and a target sum S. Count the subsets whose elements add up to exactly S.\n\nEvery element is either taken or left out, the order does not matter, and the empty subset is allowed although its sum is zero.\n\nFor example, for [1, 2, 3, 4] with S = 5 there are two subsets, {1,4} and {2,3}, and for [2, 2] with S = 4 there is one, both elements together.",
+    "input_format_en": "The first line has n and S. The second line has n integers.",
+    "output_format_en": "Print a single integer: the number of subsets modulo 1,000,000,007.",
+    "constraints_en": [
+      "1 ≤ n ≤ 18",
+      "0 ≤ S ≤ 10^5",
+      "1 ≤ a[i] ≤ 10^5",
+      "Time limit: 1 second",
+      "Memory limit: 256 megabytes"
+    ]
+  },
+  {
+    "slug": "equal-character-substrings",
+    "code": "D",
+    "title": "عدد المقاطع المتساوية الحروف",
+    "title_en": "Substrings of Equal Characters",
+    "topic": "Strings",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك نص مكوّن من حروف إنجليزي صغيرة. المطلوب عدد المقاطع (substrings) اللي كل حروفها نفس الحرف.\n\nالمقطع لازم يكون متصل وغير فارغ. أي حرف لوحده بيعتبر مقطع صحيح.\n\nمثال: النص aabba فيه المقاطع: a و a و a (ثلاثة) و aa (واحد) و b و b (اتنين) و bb (واحد) → المجموع 7. والنص aaaa فيه 4 + 3 + 2 + 1 = 10.",
+    "input_format": "سطر واحد فيه النص s.",
+    "output_format": "اطبع عدد صحيح واحد: عدد المقاطع.",
+    "constraints": [
+      "1 ≤ طول s ≤ 500",
+      "الحروف من a إلى z",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "aabba\n",
+        "output": "7\n"
+      },
+      {
+        "input": "aaaa\n",
+        "output": "10\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "aabba\n",
+        "is_sample": true
+      },
+      {
+        "input": "aaaa\n",
+        "is_sample": true
+      },
+      {
+        "input": "a\n"
+      },
+      {
+        "input": "ab\n"
+      },
+      {
+        "input": "abcabc\n"
+      },
+      {
+        "input": "aabbbcc\n"
+      },
+      {
+        "input": "zzzzzzzzzz\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 1,
+        "title": "توجيه عام",
+        "text": "أي مقطع من حروف متساوية لازم يكون جوه سلسلة متصلة من نفس الحرف."
+      },
+      {
+        "level": 2,
+        "title": "أقرب للحل",
+        "text": "لو سلسلة طولها L من نفس الحرف، عدد مقاطعها هو L × (L + 1) / 2."
+      },
+      {
+        "level": 3,
+        "title": "شبه الحل",
+        "text": "امشي على النص واحسب طول كل سلسلة متصلة، واجمع طول × (طول + 1) / 2 لكل سلسلة."
+      }
+    ],
+    "solution": "const s = require('fs').readFileSync(0, 'utf8').trim();\nlet total = 0, run = 1;\nfor (let i = 1; i <= s.length; i += 1) {\n  if (i < s.length && s[i] === s[i - 1]) run += 1;\n  else { total += run * (run + 1) / 2; run = 1; }\n}\nconsole.log(total);",
+    "brute": "const s = require('fs').readFileSync(0, 'utf8').trim();\nlet total = 0;\nfor (let i = 0; i < s.length; i += 1) {\n  for (let j = i; j < s.length; j += 1) {\n    let same = true;\n    for (let k = i + 1; k <= j; k += 1) if (s[k] !== s[i]) { same = false; break; }\n    if (same) total += 1;\n  }\n}\nconsole.log(total);",
+    "statement_en": "## Problem\n\nYou are given a string of lowercase English letters. Count the substrings in which every character is the same letter.\n\nA substring must be contiguous and non-empty, and any single character counts as a valid substring.\n\nFor example, in \"aabba\" the substrings are a, a and a (three), aa (one), b and b (two) and bb (one), for 7 in total, while \"aaaa\" has 4 + 3 + 2 + 1 = 10.",
+    "input_format_en": "A single line with the string s.",
+    "output_format_en": "Print a single integer: the number of substrings.",
+    "constraints_en": [
+      "1 ≤ length of s ≤ 500",
+      "Characters are a to z",
+      "Time limit: 1 second",
+      "Memory limit: 256 megabytes"
+    ]
+  },
+  {
+    "slug": "trailing-zeros-in-base",
+    "code": "E",
+    "title": "أصفار نهاية المضروب في أساس b",
+    "title_en": "Trailing Zeros of Factorial in Base B",
+    "topic": "Math",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك عدد n وأساس b. المطلوب عدد الأصفار في آخر تمثيل n! (مضروب n) في النظام العددي بالأساس b.\n\nالفكرة إن الصفر في النهاية معناه قسمة على b مرة زيادة، فالسؤال بيتحول لعوامل b الأولية.\n\nمثال: n = 10 و b = 2 → 10! = 3628800، اللي في النظام الثنائي بيتقسم على 2 ثماني مرات قبل ما يبقى فردي، فالجواب 8. ومثال تاني: n = 5 و b = 10 → 5! = 120، فيه صفر واحد، فالجواب 1.",
+    "input_format": "سطر واحد فيه n و b.",
+    "output_format": "اطبع عدد صحيح واحد: عدد الأصفار.",
+    "constraints": [
+      "1 ≤ n ≤ 1000",
+      "2 ≤ b ≤ 1000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "10 2\n",
+        "output": "8\n"
+      },
+      {
+        "input": "5 10\n",
+        "output": "1\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "10 2\n",
+        "is_sample": true
+      },
+      {
+        "input": "5 10\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 7\n"
+      },
+      {
+        "input": "100 10\n"
+      },
+      {
+        "input": "50 12\n"
+      },
+      {
+        "input": "1000 2\n"
+      },
+      {
+        "input": "997 997\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 1,
+        "title": "توجيه عام",
+        "text": "العدد يقبل القسمة على b كام مرة، ده عدد الأصفار في الآخر."
+      },
+      {
+        "level": 2,
+        "title": "أقرب للحل",
+        "text": "حلل b لعوامل أولية، ولكل عامل احسب كم مرة بيدخل في n! بقسمة n على قواه."
+      },
+      {
+        "level": 3,
+        "title": "شبه الحل",
+        "text": "لكل عامل أولي p بأس e في b، احسب count = n/p + n/p² + ...، والجواب أصغر count/e على كل العوامل."
+      }
+    ],
+    "solution": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0], b = src[1];\nlet best = Infinity;\nlet rest = b;\nfor (let p = 2; p * p <= rest; p += 1) {\n  if (rest % p !== 0) continue;\n  let e = 0;\n  while (rest % p === 0) { rest /= p; e += 1; }\n  let count = 0;\n  for (let power = p; power <= n; power *= p) count += Math.floor(n / power);\n  best = Math.min(best, Math.floor(count / e));\n}\nif (rest > 1) {\n  let count = 0;\n  for (let power = rest; power <= n; power *= rest) count += Math.floor(n / power);\n  best = Math.min(best, count);\n}\nconsole.log(best === Infinity ? 0 : best);",
+    "brute": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0], b = BigInt(src[1]);\nlet fact = 1n;\nfor (let i = 2; i <= n; i += 1) fact *= BigInt(i);\nlet zeros = 0;\nwhile (fact % b === 0n) { fact /= b; zeros += 1; }\nconsole.log(zeros);",
+    "statement_en": "## Problem\n\nYou are given a number n and a base b. Count the zeros at the end of n! (n factorial) when it is written in base b.\n\nFor example, n = 10 with b = 2 gives 8, because 10! = 3628800 is divisible by 2 eight times before it becomes odd. And n = 5 with b = 10 gives 1, because 5! = 120 ends in one zero.",
+    "input_format_en": "A single line with n and b.",
+    "output_format_en": "Print a single integer: the number of zeros.",
+    "constraints_en": [
+      "1 ≤ n ≤ 1000",
+      "2 ≤ b ≤ 1000",
+      "Time limit: 1 second",
+      "Memory limit: 256 megabytes"
+    ]
+  },
+  {
+    "slug": "sliding-window-minimum",
+    "code": "F",
+    "title": "أصغر قيمة في كل نافذة",
+    "title_en": "Sliding Window Minimum",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح، وعندك حجم نافذة k. النافذة بتبدأ من أول المصفوفة وبتتحرك خطوة واحدة كل مرة لحد ما توصل لآخرها.\n\nالمطلوب أصغر قيمة في كل نافذة، بترتيب النوافذ من الأول للآخر. عدد النوافذ n − k + 1.\n\nمثال: المصفوفة [4, 2, 7, 1, 5] و k = 3 → النوافذ [4,2,7] و [2,7,1] و [7,1,5]، وأصغر قيمة في كل واحدة 2 و 1 و 1.",
+    "input_format": "السطر الأول فيه n و k. السطر التاني فيه n عدد صحيح.",
+    "output_format": "اطبع أصغر قيمة لكل نافذة مفصولة بمسافات.",
+    "constraints": [
+      "1 ≤ k ≤ n ≤ 2000",
+      "−10^9 ≤ a[i] ≤ 10^9",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "5 3\n4 2 7 1 5\n",
+        "output": "2 1 1\n"
+      },
+      {
+        "input": "3 1\n5 4 6\n",
+        "output": "5 4 6\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "5 3\n4 2 7 1 5\n",
+        "is_sample": true
+      },
+      {
+        "input": "3 1\n5 4 6\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 1\n7\n"
+      },
+      {
+        "input": "4 4\n3 1 2 4\n"
+      },
+      {
+        "input": "6 2\n1 3 2 5 4 6\n"
+      },
+      {
+        "input": "7 3\n9 8 7 6 5 4 3\n"
+      },
+      {
+        "input": "5 2\n-1 -5 3 0 -2\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 1,
+        "title": "توجيه عام",
+        "text": "لو حسبت أصغر قيمة لكل نافذة من الأول، هتكرر شغل كتير لأن النوافذ بتتشابه."
+      },
+      {
+        "level": 2,
+        "title": "أقرب للحل",
+        "text": "خلي فهرس كل عنصر في النافذة، وشيل العناصر اللي طلعت من النافذة أو بقت أسوأ من العنصر الجديد."
+      },
+      {
+        "level": 3,
+        "title": "شبه الحل",
+        "text": "استخدم deque فيه الفهارس: من الأول شيل اللي خرج من النافذة، ومن الآخر شيل اللي قيمته أكبر من أو تساوي الجديدة، وأول الـ deque هو الأصغر."
+      }
+    ],
+    "solution": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0], k = src[1];\nconst a = src.slice(2, 2 + n);\nconst dq = [];\nlet head = 0;\nconst out = [];\nfor (let i = 0; i < n; i += 1) {\n  while (dq.length > head && dq[head] <= i - k) head += 1;\n  while (dq.length > head && a[dq[dq.length - 1]] >= a[i]) dq.pop();\n  dq.push(i);\n  if (i >= k - 1) out.push(a[dq[head]]);\n}\nconsole.log(out.join(' '));",
+    "brute": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0], k = src[1];\nconst a = src.slice(2, 2 + n);\nconst out = [];\nfor (let i = 0; i + k <= n; i += 1) {\n  let best = a[i];\n  for (let j = i; j < i + k; j += 1) if (a[j] < best) best = a[j];\n  out.push(best);\n}\nconsole.log(out.join(' '));",
+    "statement_en": "## Problem\n\nYou are given an array of n integers and a window size k. The window starts at the beginning of the array and moves one position at a time until it reaches the end.\n\nReport the smallest value in every window, in the order the windows appear. There are n − k + 1 windows.\n\nFor example, for [4, 2, 7, 1, 5] with k = 3 the windows are [4,2,7], [2,7,1] and [7,1,5], and their minimums are 2, 1 and 1.",
+    "input_format_en": "The first line has n and k. The second line has n integers.",
+    "output_format_en": "Print the minimum of each window separated by spaces.",
+    "constraints_en": [
+      "1 ≤ k ≤ n ≤ 2000",
+      "−10^9 ≤ a[i] ≤ 10^9",
+      "Time limit: 1 second",
+      "Memory limit: 256 megabytes"
+    ]
+  },
+  {
+    "slug": "xor-sum-of-all-pairs",
+    "code": "G",
+    "title": "مجموع XOR لكل الأزواج",
+    "title_en": "Sum of XOR of All Pairs",
+    "topic": "Bitmask",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح غير سالب. المطلوب مجموع a[i] XOR a[j] لكل الأزواج اللي i < j.\n\nمثال: المصفوفة [1, 2, 3] → الأزواج: 1 XOR 2 = 3، 1 XOR 3 = 2، 2 XOR 3 = 1، فالمجموع 6.\n\nالمصفوفة ممكن تكون كبيرة، فالحل المباشر اللي بيجرب كل زوج مش هينفع؛ فكر في كل بت لوحده.",
+    "input_format": "السطر الأول فيه n. السطر التاني فيه n عدد صحيح.",
+    "output_format": "اطبع عدد صحيح واحد: مجموع كل قيم XOR.",
+    "constraints": [
+      "1 ≤ n ≤ 2000",
+      "0 ≤ a[i] < 2^30",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "3\n1 2 3\n",
+        "output": "6\n"
+      },
+      {
+        "input": "1\n5\n",
+        "output": "0\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "3\n1 2 3\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n5\n",
+        "is_sample": true
+      },
+      {
+        "input": "2\n0 0\n"
+      },
+      {
+        "input": "2\n7 8\n"
+      },
+      {
+        "input": "4\n1 1 1 1\n"
+      },
+      {
+        "input": "5\n0 1 2 3 4\n"
+      },
+      {
+        "input": "6\n1000000 1 999999 524288 7 12\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 1,
+        "title": "توجيه عام",
+        "text": "قيمة XOR بتتحسب بت لكل بت، فالمجموع الكلي ممكن يتحسب بت لكل بت كمان."
+      },
+      {
+        "level": 2,
+        "title": "أقرب للحل",
+        "text": "البِت بيساهم في الناتج بعدد الأزواج اللي واحدة فيهم فيها البت والتانية لأ."
+      },
+      {
+        "level": 3,
+        "title": "شبه الحل",
+        "text": "لكل بت عدّ كام عنصر فيه 1 (اسمه ones)، والمساهمة = ones × (n − ones) × 2^bit، واجمعهم."
+      }
+    ],
+    "solution": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0];\nconst a = src.slice(1, 1 + n);\nlet total = 0;\nfor (let bit = 0; bit < 30; bit += 1) {\n  let ones = 0;\n  for (const x of a) if ((x >> bit) & 1) ones += 1;\n  total += ones * (n - ones) * Math.pow(2, bit);\n}\nconsole.log(total);",
+    "brute": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0];\nconst a = src.slice(1, 1 + n);\nlet total = 0;\nfor (let i = 0; i < n; i += 1) for (let j = i + 1; j < n; j += 1) total += a[i] ^ a[j];\nconsole.log(total);",
+    "statement_en": "## Problem\n\nYou are given an array of n non-negative integers. Find the sum of a[i] XOR a[j] over every pair with i < j.\n\nFor example, for [1, 2, 3] the pairs give 1 XOR 2 = 3, 1 XOR 3 = 2 and 2 XOR 3 = 1, so the sum is 6.\n\nThe total can be very large, so watch the size of the numbers.",
+    "input_format_en": "The first line has n. The second line has n integers.",
+    "output_format_en": "Print a single integer: the sum of all the XOR values.",
+    "constraints_en": [
+      "1 ≤ n ≤ 2000",
+      "0 ≤ a[i] < 2^30",
+      "Time limit: 1 second",
+      "Memory limit: 256 megabytes"
+    ]
+  },
+  {
+    "slug": "minimum-taps-to-water-garden",
+    "code": "H",
+    "title": "أقل عدد صنابير لسقي الحديقة",
+    "title_en": "Minimum Taps to Water a Garden",
+    "topic": "Greedy",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك حديقة على خط طوله n من 0 لـ n، وفيها n + 1 نقطة ممكن تحط فيها صنبور. الصنبور اللي في النقطة i بيروي كل نقطة من i − r لـ i + r.\n\nالمطلوب أقل عدد صنابير تغطي الحديقة كلها من 0 لـ n، أو -1 لو مش ممكن.\n\nمثال: n = 5 و r = 1 والصنابير في النقاط 0 و1 و2 و3 و4 و5 (كلهم شغالين) → الجواب 2، لأن صنبور عند 1 بيغطي 0 و1 و2، وصنبور عند 4 بيغطي 3 و4 و5.",
+    "input_format": "السطر الأول فيه n و r. السطر التاني فيه n + 1 قيمة (0 أو 1) لكل نقطة، 1 معناها صنبور شغال.",
+    "output_format": "اطبع عدد صحيح واحد: أقل عدد صنابير، أو -1.",
+    "constraints": [
+      "1 ≤ n ≤ 10000",
+      "0 ≤ r ≤ n",
+      "قيم المصفوفة 0 أو 1",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "5 1\n1 1 1 1 1 1\n",
+        "output": "2\n"
+      },
+      {
+        "input": "3 1\n0 0 0 0\n",
+        "output": "-1\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "5 1\n1 1 1 1 1 1\n",
+        "is_sample": true
+      },
+      {
+        "input": "3 1\n0 0 0 0\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 1\n0 1\n"
+      },
+      {
+        "input": "3 2\n0 0 1 0\n"
+      },
+      {
+        "input": "5 2\n0 0 0 0 1 0\n"
+      },
+      {
+        "input": "10 3\n0 0 0 1 0 0 0 0 0 1 0\n"
+      },
+      {
+        "input": "7 0\n1 1 1 1 1 1 1 1\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 1,
+        "title": "توجيه عام",
+        "text": "ابدأ من أول نقطة مش مغطاة، ولازم صنبور يغطيها."
+      },
+      {
+        "level": 2,
+        "title": "أقرب للحل",
+        "text": "من بين الصنابير اللي بتغطي النقطة دي، اختار اللي بيوصل لأبعد نقطة على اليمين."
+      },
+      {
+        "level": 3,
+        "title": "شبه الحل",
+        "text": "امشي على النقاط؛ عند أول نقطة غير مغطاة، دوّر على أقرب صنبور شغال في نطاق i − r لـ i + r، وزوّد العداد وخلي التغطية توصل لآخر مداه، ولو مفيش صنبور اطبع -1."
+      }
+    ],
+    "solution": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0], r = src[1];\nconst taps = src.slice(2, 3 + n);\nlet covered = -1, count = 0, i = 0;\nwhile (i <= n) {\n  if (covered >= i) { i = covered + 1; continue; }\n  let best = -1;\n  for (let t = Math.min(n, i + r); t >= Math.max(0, i - r); t -= 1) {\n    if (taps[t] === 1) { best = t; break; }\n  }\n  if (best === -1) { console.log(-1); process.exit(0); }\n  count += 1;\n  covered = best + r;\n  i = covered + 1;\n}\nconsole.log(count);",
+    "brute": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0], r = src[1];\nconst taps = src.slice(2, 3 + n);\nconst INF = Infinity;\nconst best = new Array(n + 2).fill(INF);\nbest[0] = 0;\nfor (let pos = 0; pos <= n; pos += 1) {\n  if (best[pos] === INF) continue;\n  for (let t = 0; t <= n; t += 1) {\n    if (taps[t] !== 1) continue;\n    if (t - r > pos) continue;\n    if (t + r < pos) continue;\n    const reach = Math.min(n + 1, t + r + 1);\n    if (best[pos] + 1 < best[reach]) best[reach] = best[pos] + 1;\n  }\n}\nconsole.log(best[n + 1] === INF ? -1 : best[n + 1]);",
+    "statement_en": "## Problem\n\nYou have a garden on a line of length n running from 0 to n, with n + 1 points where a tap can stand. A tap at point i waters every point from i − r to i + r.\n\nFind the smallest number of taps that water the whole garden from 0 to n, or -1 when that is impossible.\n\nFor example, n = 5 with r = 1 and every point from 0 to 5 holding a working tap gives 2, since a tap at 1 covers 0, 1 and 2, and a tap at 4 covers 3, 4 and 5.",
+    "input_format_en": "The first line has n and r. The second line has n + 1 values, 0 or 1, for the points, where 1 means a working tap.",
+    "output_format_en": "Print a single integer: the smallest number of taps, or -1.",
+    "constraints_en": [
+      "1 ≤ n ≤ 10000",
+      "0 ≤ r ≤ n",
+      "The array holds only 0 and 1",
+      "Time limit: 1 second",
+      "Memory limit: 256 megabytes"
+    ]
+  },
+  {
+    "slug": "lcm-of-range-mod",
+    "code": "I",
+    "title": "مضاعف مشترك أصغر لحد n",
+    "title_en": "LCM of Range Modulo",
+    "topic": "Number Theory",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك عدد n. المطلوب المضاعف المشترك الأصغر لكل الأعداد من 1 لـ n، بس مطبوع بعد باقي القسمة على 1,000,000,007.\n\nالمضاعف المشترك الأصغر لعددين هو أصغر عدد يقبل القسمة عليهم الاتنين.\n\nمثال: n = 4 → الأعداد 1 و2 و3 و4، والمضاعف المشترك الأصغر 12، فالجواب 12. و n = 10 الجواب 2520. و n = 1 الجواب 1.",
+    "input_format": "سطر واحد فيه العدد n.",
+    "output_format": "اطبع عدد صحيح واحد: المضاعف المشترك الأصغر modulo 1,000,000,007.",
+    "constraints": [
+      "1 ≤ n ≤ 500",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "4\n",
+        "output": "12\n"
+      },
+      {
+        "input": "10\n",
+        "output": "2520\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "4\n",
+        "is_sample": true
+      },
+      {
+        "input": "10\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n"
+      },
+      {
+        "input": "2\n"
+      },
+      {
+        "input": "20\n"
+      },
+      {
+        "input": "100\n"
+      },
+      {
+        "input": "500\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 1,
+        "title": "توجيه عام",
+        "text": "المضاعف المشترك الأصغر لعددين هو حاصل ضربهم مقسوم على القاسم المشترك الأكبر بينهم."
+      },
+      {
+        "level": 2,
+        "title": "أقرب للحل",
+        "text": "المضاعف المشترك الأصغر لكل الأعداد من 1 لـ n بيبقى حاصل ضرب أكبر قوة من كل عدد أولي لا تزيد عن n."
+      },
+      {
+        "level": 3,
+        "title": "شبه الحل",
+        "text": "لكل عدد أولي p ≤ n، اضرب في أكبر قوة p^k ≤ n، وكل الضرب بالباقي modulo 1,000,000,007."
+      }
+    ],
+    "solution": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nconst MOD = 1000000007;\nconst isPrime = new Array(n + 1).fill(true);\nif (n >= 0) isPrime[0] = false;\nif (n >= 1) isPrime[1] = false;\nfor (let i = 2; i * i <= n; i += 1) if (isPrime[i]) for (let j = i * i; j <= n; j += i) isPrime[j] = false;\nlet result = 1;\nfor (let p = 2; p <= n; p += 1) {\n  if (!isPrime[p]) continue;\n  let power = p;\n  while (power * p <= n) power *= p;\n  result = (result * power) % MOD;\n}\nconsole.log(result);",
+    "brute": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nconst gcd = (a, b) => (b === 0n ? a : gcd(b, a % b));\nlet lcm = 1n;\nfor (let i = 2n; i <= BigInt(n); i += 1n) lcm = lcm / gcd(lcm, i) * i;\nconsole.log((lcm % 1000000007n).toString());",
+    "statement_en": "## Problem\n\nYou are given a number n. Find the least common multiple of all the integers from 1 to n, printed modulo 1,000,000,007.\n\nThe least common multiple of two numbers is the smallest number divisible by both of them.\n\nFor example, for n = 4 the numbers are 1, 2, 3 and 4 and their least common multiple is 12; for n = 10 the answer is 2520; for n = 1 it is 1.",
+    "input_format_en": "A single line with the number n.",
+    "output_format_en": "Print a single integer: the least common multiple modulo 1,000,000,007.",
+    "constraints_en": [
+      "1 ≤ n ≤ 500",
+      "Time limit: 1 second",
+      "Memory limit: 256 megabytes"
+    ]
+  }
 ]

@@ -1,413 +1,464 @@
 [
- {
-  "slug": "sum-of-range-queries",
-  "code": "A",
-  "title": "مجموع النطاق",
-  "title_en": "Range Sum Queries",
-  "topic": "Data Structures",
-  "difficulty": "Easy",
-  "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح، وعندك q استعلام. كل استعلام بيديك مدى [l, r] بالمفاتيح من 1 لـ n، والمطلوب مجموع العناصر من l لـ r شامل الطرفين.\n\nالاستعلامات كتير، فالحل اللي بيعيد الجمع من الأول في كل مرة هيكون بطيء. فكّر إنك تجهّز حاجة مرة واحدة قبل ما تجاوب على الاستعلامات كلها.\n\nمثال: المصفوفة [1, 2, 3, 4, 5] والاستعلام [2, 4] جوابه 2 + 3 + 4 = 9.",
-  "input_format": "السطر الأول فيه n و q. السطر التاني فيه n عدد صحيح. بعدهم q سطر، كل سطر فيه l و r.",
-  "output_format": "اطبع q سطر، كل سطر فيه مجموع المدى المطلوب.",
-  "constraints": [
-   "1 ≤ n, q ≤ 200000",
-   "-10^9 ≤ ai ≤ 10^9",
-   "1 ≤ l ≤ r ≤ n",
-   "الزمن المتاح: 1 ثانية"
-  ],
-  "points": 100,
-  "samples": [
-   {
-    "input": "5 3\n1 2 3 4 5\n1 3\n2 5\n4 4\n",
-    "output": "6\n14\n4\n"
-   },
-   {
-    "input": "1 1\n-7\n1 1\n",
-    "output": "-7\n"
-   }
-  ],
-  "tests": [
-   {
-    "input": "5 3\n1 2 3 4 5\n1 3\n2 5\n4 4\n",
-    "is_sample": true
-   },
-   {
-    "input": "1 1\n-7\n1 1\n",
-    "is_sample": true
-   },
-   {
-    "input": "3 2\n10 20 30\n1 1\n1 3\n"
-   },
-   {
-    "input": "4 2\n-1 -2 -3 -4\n1 4\n2 3\n"
-   },
-   {
-    "input": "6 3\n1000000000 1000000000 1000000000 1000000000 1000000000 1000000000\n1 6\n1 1\n3 5\n"
-   },
-   {
-    "input": "2 1\n0 0\n1 2\n"
-   }
-  ],
-  "hints": [
-   {
-    "level": 0,
-    "title": "توجيه عام",
-    "text": "الجمع المتكرر لكل استعلام بيكلّفك O(n) لكل استعلام، وده كتير مع q كبير."
-   },
-   {
-    "level": 10,
-    "title": "أقرب للحل",
-    "text": "جهّز مصفوفة فيها مجموع كل البادئة مرة واحدة، وبعدها أي مدى يبقى طرحين."
-   },
-   {
-    "level": 20,
-    "title": "الحل",
-    "text": "pref[i] = pref[i-1] + a[i]، وجواب [l, r] هو pref[r] - pref[l-1]."
-   }
-  ],
-  "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet k=0;\nconst n=d[k++], q=d[k++];\nconst a=d.slice(k,k+n); k+=n;\nconst pref=new Array(n+1).fill(0);\nfor(let i=0;i<n;i++) pref[i+1]=pref[i]+a[i];\nconst out=[];\nfor(let i=0;i<q;i++){const l=d[k++], r=d[k++]; out.push(pref[r]-pref[l-1]);}\nconsole.log(out.join('\\n'));",
-  "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet k=0;\nconst n=d[k++], q=d[k++];\nconst a=d.slice(k,k+n); k+=n;\nconst out=[];\nfor(let i=0;i<q;i++){const l=d[k++], r=d[k++]; let s=0; for(let j=l-1;j<r;j++) s+=a[j]; out.push(s);}\nconsole.log(out.join('\\n'));"
- },
- {
-  "slug": "pairs-with-given-sum",
-  "code": "B",
-  "title": "عدد الأزواج بمجموع معين",
-  "title_en": "Count Pairs With Sum",
-  "topic": "Data Structures",
-  "difficulty": "Medium",
-  "statement_ar": "## المسألة\n\nعندك مصفوفة مرتّبة تصاعديًا فيها n عدد صحيح، وعندك قيمة s. المطلوب عدد الأزواج (i, j) اللي i < j والـ a[i] + a[j] = s بالظبط.\n\nالمصفوفة مرتّبة، وده معناه إنك تقدر تستغل الترتيب بدل ما تجرب كل زوجين. جرّب تبدأ من الطرفين وتقرّب.\n\nمثال: [1, 2, 3, 4, 5] و s = 5: الأزواج هي (1,4) و (2,3)، فالجواب 2.",
-  "input_format": "السطر الأول فيه n و s. السطر التاني فيه n عدد صحيح مرتّب تصاعديًا.",
-  "output_format": "اطبع عدد الأزواج.",
-  "constraints": [
-   "2 ≤ n ≤ 200000",
-   "-10^9 ≤ ai, s ≤ 10^9",
-   "المصفوفة مرتّبة تصاعديًا",
-   "الزمن المتاح: 1 ثانية"
-  ],
-  "points": 100,
-  "samples": [
-   {
-    "input": "5 5\n1 2 3 4 5\n",
-    "output": "2\n"
-   },
-   {
-    "input": "4 10\n1 2 3 4\n",
-    "output": "0\n"
-   }
-  ],
-  "tests": [
-   {
-    "input": "5 5\n1 2 3 4 5\n",
-    "is_sample": true
-   },
-   {
-    "input": "4 10\n1 2 3 4\n",
-    "is_sample": true
-   },
-   {
-    "input": "3 4\n2 2 2\n"
-   },
-   {
-    "input": "6 0\n-3 -2 -1 1 2 3\n"
-   },
-   {
-    "input": "5 6\n1 2 2 4 4\n"
-   },
-   {
-    "input": "2 0\n0 0\n"
-   }
-  ],
-  "hints": [
-   {
-    "level": 0,
-    "title": "توجيه عام",
-    "text": "تجربة كل الأزواج O(n^2) وده كبير جدًا على n = 200000."
-   },
-   {
-    "level": 10,
-    "title": "أقرب للحل",
-    "text": "ابدأ بمؤشر على أول المصفوفة ومؤشر على آخرها، وحرّك واحد منهم حسب مجموعهم مقارنة بـ s."
-   },
-   {
-    "level": 20,
-    "title": "الحل",
-    "text": "لو المجموع أصغر من s حرّك المؤشر الأيسر لقدام، ولو أكبر حرّك الأيمن لورا، ولو متساوي عدّ الزوج وكمّل — وخد بالك من التكرار."
-   }
-  ],
-  "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], s=d[1];\nconst a=d.slice(2,2+n);\nlet i=0, j=n-1, c=0;\nwhile(i<j){\n  const sum=a[i]+a[j];\n  if(sum<s) i++;\n  else if(sum>s) j--;\n  else {\n    if(a[i]===a[j]){ const cnt=j-i+1; c+=cnt*(cnt-1)/2; break; }\n    let li=1, lj=1;\n    while(i+1<j && a[i]===a[i+1]){ i++; li++; }\n    while(j-1>i && a[j]===a[j-1]){ j--; lj++; }\n    c+=li*lj; i++; j--;\n  }\n}\nconsole.log(c);",
-  "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], s=d[1];\nconst a=d.slice(2,2+n);\nlet c=0;\nfor(let i=0;i<n;i++) for(let j=i+1;j<n;j++) if(a[i]+a[j]===s) c++;\nconsole.log(c);"
- },
- {
-  "slug": "min-ship-capacity-days",
-  "code": "C",
-  "title": "أقل سعة للنقل",
-  "title_en": "Ship Within D Days",
-  "topic": "Binary Search",
-  "difficulty": "Medium",
-  "statement_ar": "## المسألة\n\nعندك n صندوق، الصندوق رقم i وزنه w[i]. لازم تشحن الصناديق دي في d يوم بالترتيب اللي هي فيه، وماينفعش تغيّر ترتيبها.\n\nكل يوم بتحمّل صناديق متتالية على شحنة واحدة، وسعة الشحنة رقم ثابت لازم تختاره إنت. المطلوب أقل سعة تخلّيك تخلص كل الصناديق في d يوم أو أقل.\n\nمثال: [1, 2, 3, 4, 5] و d = 3: بسعة 6 تشحن [1,2,3] ثم [4] ثم [5]، فالجواب 6.",
-  "input_format": "السطر الأول فيه n و d. السطر التاني فيه n عدد صحيح.",
-  "output_format": "اطبع أقل سعة ممكنة.",
-  "constraints": [
-   "1 ≤ n ≤ 200000",
-   "1 ≤ d ≤ n",
-   "1 ≤ w[i] ≤ 10^9",
-   "الزمن المتاح: 1 ثانية"
-  ],
-  "points": 100,
-  "samples": [
-   {
-    "input": "5 3\n1 2 3 4 5\n",
-    "output": "6\n"
-   },
-   {
-    "input": "3 2\n3 2 1\n",
-    "output": "3\n"
-   }
-  ],
-  "tests": [
-   {
-    "input": "5 3\n1 2 3 4 5\n",
-    "is_sample": true
-   },
-   {
-    "input": "3 2\n3 2 1\n",
-    "is_sample": true
-   },
-   {
-    "input": "1 1\n7\n"
-   },
-   {
-    "input": "4 4\n1 1 1 1\n"
-   },
-   {
-    "input": "5 1\n9 8 7 6 5\n"
-   },
-   {
-    "input": "6 3\n10 5 5 10 5 5\n"
-   }
-  ],
-  "hints": [
-   {
-    "level": 0,
-    "title": "توجيه عام",
-    "text": "أقل سعة ممكنة هي أكبر وزن، وأكبر سعة محتاجة هي مجموع الأوزان كلها."
-   },
-   {
-    "level": 10,
-    "title": "أقرب للحل",
-    "text": "لو سعة معينة كفاية، أي سعة أكبر منها كفاية كمان — وده معناه بحث ثنائي على الجواب."
-   },
-   {
-    "level": 20,
-    "title": "الحل",
-    "text": "اكتب دالة بتعدّ الأيام المطلوبة لسعة معينة، وابحث ثنائيًا بين أكبر وزن والمجموع."
-   }
-  ],
-  "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], days=d[1];\nconst w=d.slice(2,2+n);\nfunction need(cap){let c=1, cur=0; for(const x of w){ if(cur+x>cap){c++; cur=x;} else cur+=x; } return c;}\nlet lo=Math.max(...w), hi=w.reduce((a,b)=>a+b,0);\nwhile(lo<hi){const mid=Math.floor((lo+hi)/2); if(need(mid)<=days) hi=mid; else lo=mid+1;}\nconsole.log(lo);",
-  "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], days=d[1];\nconst w=d.slice(2,2+n);\nfunction need(cap){let c=1, cur=0; for(const x of w){ if(cur+x>cap){c++; cur=x;} else cur+=x; } return c;}\nconst total=w.reduce((a,b)=>a+b,0);\nfor(let cap=Math.max(...w); cap<=total; cap++) if(need(cap)<=days){ console.log(cap); break; }"
- },
- {
-  "slug": "fewest-notes-greedy",
-  "code": "D",
-  "title": "أقل عدد أوراق",
-  "title_en": "Fewest Notes",
-  "topic": "Greedy",
-  "difficulty": "Easy",
-  "statement_ar": "## المسألة\n\nعندك مبلغ m جنيه، والفئات المتاحة هي 1 و 5 و 10 و 50 و 100. المطلوب أقل عدد أوراق تقدر تكوّن بيهم المبلغ بالظبط.\n\nكل فئة متاحة بكمية غير محدودة، والمطلوب العدد الأقل من الأوراق مش أي تقسيمة.\n\nمثال: 288 جنيه: 100 + 100 + 50 + 10 + 10 + 10 + 5 + 1 + 1 + 1 = 10 أوراق.",
-  "input_format": "سطر واحد فيه m.",
-  "output_format": "اطبع أقل عدد أوراق.",
-  "constraints": [
-   "1 ≤ m ≤ 100000",
-   "الفئات: 1، 5، 10، 50، 100",
-   "الزمن المتاح: 1 ثانية"
-  ],
-  "points": 100,
-  "samples": [
-   {
-    "input": "288\n",
-    "output": "10\n"
-   },
-   {
-    "input": "3\n",
-    "output": "3\n"
-   }
-  ],
-  "tests": [
-   {
-    "input": "288\n",
-    "is_sample": true
-   },
-   {
-    "input": "3\n",
-    "is_sample": true
-   },
-   {
-    "input": "100\n"
-   },
-   {
-    "input": "99\n"
-   },
-   {
-    "input": "54321\n"
-   },
-   {
-    "input": "7\n"
-   }
-  ],
-  "hints": [
-   {
-    "level": 0,
-    "title": "توجيه عام",
-    "text": "ابدأ من أكبر فئة واستخدمها لأقصى درجة ممكنة."
-   },
-   {
-    "level": 10,
-    "title": "أقرب للحل",
-    "text": "الفئات دي بتخلي الطمع صحيح: أخد أكبر ورقة ممكنة عمره ما يزوّد العدد."
-   },
-   {
-    "level": 20,
-    "title": "الحل",
-    "text": "امشي على الفئات من 100 لـ 1، وخد m / الفئة، وكمّل بالباقي."
-   }
-  ],
-  "solution": "const fs=require('fs');\nlet m=Number(fs.readFileSync(0,'utf8').trim());\nconst coins=[100,50,10,5,1];\nlet c=0;\nfor(const v of coins){ c+=Math.floor(m/v); m%=v; }\nconsole.log(c);",
-  "brute": "const fs=require('fs');\nconst m=Number(fs.readFileSync(0,'utf8').trim());\nconst coins=[1,5,10,50,100];\nconst dp=new Array(m+1).fill(Infinity);\ndp[0]=0;\nfor(let x=1;x<=m;x++) for(const v of coins) if(x>=v) dp[x]=Math.min(dp[x], dp[x-v]+1);\nconsole.log(dp[m]);"
- },
- {
-  "slug": "first-non-repeating-letter",
-  "code": "E",
-  "title": "أول حرف مش متكرر",
-  "title_en": "First Unique Character",
-  "topic": "Strings",
-  "difficulty": "Easy",
-  "statement_ar": "## المسألة\n\nعندك نص مكوّن من حروف إنجليزي صغيرة. المطلوب موضع أول حرف بيظهر مرة واحدة بس في النص، والمواضع بتبدأ من 1.\n\nلو كل الحروف بتتكرر، اطبع -1.\n\nمثال: aabbcdd — الحرف c بيظهر مرة واحدة وهو أول واحد كده، فالجواب 5.",
-  "input_format": "سطر واحد فيه النص.",
-  "output_format": "اطبع الموضع (من 1) أو -1.",
-  "constraints": [
-   "1 ≤ طول النص ≤ 200000",
-   "الحروف إنجليزي صغيرة a-z",
-   "الزمن المتاح: 1 ثانية"
-  ],
-  "points": 100,
-  "samples": [
-   {
-    "input": "aabbcdd\n",
-    "output": "5\n"
-   },
-   {
-    "input": "aabb\n",
-    "output": "-1\n"
-   }
-  ],
-  "tests": [
-   {
-    "input": "aabbcdd\n",
-    "is_sample": true
-   },
-   {
-    "input": "aabb\n",
-    "is_sample": true
-   },
-   {
-    "input": "z\n"
-   },
-   {
-    "input": "aabbccd\n"
-   },
-   {
-    "input": "leetcode\n"
-   },
-   {
-    "input": "aaa\n"
-   }
-  ],
-  "hints": [
-   {
-    "level": 0,
-    "title": "توجيه عام",
-    "text": "محتاج تعرف لكل حرف ظهر كام مرة قبل ما تقرر."
-   },
-   {
-    "level": 10,
-    "title": "أقرب للحل",
-    "text": "عدّ ظهور كل حرف في مصفوفة 26، وبعدها امشي على النص تاني بالترتيب."
-   },
-   {
-    "level": 20,
-    "title": "الحل",
-    "text": "أول حرف عدّاده 1 في المرور التاني هو الجواب، ولو مفيش اطبع -1."
-   }
-  ],
-  "solution": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconst cnt=new Array(26).fill(0);\nfor(const ch of s) cnt[ch.charCodeAt(0)-97]++;\nlet ans=-1;\nfor(let i=0;i<s.length;i++){ if(cnt[s.charCodeAt(i)-97]===1){ ans=i+1; break; } }\nconsole.log(ans);",
-  "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nlet ans=-1;\nfor(let i=0;i<s.length;i++){\n  let c=0;\n  for(let j=0;j<s.length;j++) if(s[j]===s[i]) c++;\n  if(c===1){ ans=i+1; break; }\n}\nconsole.log(ans);"
- },
- {
-  "slug": "array-gcd",
-  "code": "F",
-  "title": "القاسم المشترك الأكبر للمصفوفة",
-  "title_en": "GCD Of Array",
-  "topic": "Math",
-  "difficulty": "Easy",
-  "statement_ar": "## المسألة\n\nعندك n عدد صحيح موجب. المطلوب أكبر عدد صحيح يقسم كل الأعداد دي من غير باقي.\n\nده القاسم المشترك الأكبر للمصفوفة كلها، وبيتحسب بخطوات: قاسم أول عددين، وبعدها قاسم الناتج مع العدد اللي بعده، وهكذا.\n\nمثال: 12 و 18 و 24: قاسم 12 و 18 هو 6، وقاسم 6 و 24 هو 6، فالجواب 6.",
-  "input_format": "السطر الأول فيه n، والسطر التاني فيه n عدد صحيح.",
-  "output_format": "اطبع القاسم المشترك الأكبر.",
-  "constraints": [
-   "1 ≤ n ≤ 200000",
-   "1 ≤ ai ≤ 10^9",
-   "الزمن المتاح: 1 ثانية"
-  ],
-  "points": 100,
-  "samples": [
-   {
-    "input": "3\n12 18 24\n",
-    "output": "6\n"
-   },
-   {
-    "input": "4\n7 7 7 7\n",
-    "output": "7\n"
-   }
-  ],
-  "tests": [
-   {
-    "input": "3\n12 18 24\n",
-    "is_sample": true
-   },
-   {
-    "input": "4\n7 7 7 7\n",
-    "is_sample": true
-   },
-   {
-    "input": "1\n1000000000\n"
-   },
-   {
-    "input": "2\n1 999999937\n"
-   },
-   {
-    "input": "5\n36 60 84 108 24\n"
-   },
-   {
-    "input": "3\n17 19 23\n"
-   }
-  ],
-  "hints": [
-   {
-    "level": 0,
-    "title": "توجيه عام",
-    "text": "القاسم المشترك لأكتر من عددين بيتحسب بالتدريج، مش مرة واحدة."
-   },
-   {
-    "level": 10,
-    "title": "أقرب للحل",
-    "text": "استخدم خوارزمية إقليدس: gcd(a, b) = gcd(b, a % b) لحد ما b تبقى صفر."
-   },
-   {
-    "level": 20,
-    "title": "الحل",
-    "text": "ابدأ بالعدد الأول، وكل مرة خد gcd مع العدد اللي بعده."
-   }
-  ],
-  "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nfunction gcd(x,y){ while(y){ const t=x%y; x=y; y=t; } return x; }\nlet g=a[0];\nfor(let i=1;i<n;i++) g=gcd(g,a[i]);\nconsole.log(g);",
-  "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nconst mn=Math.min(...a);\nlet best=1;\nfor(let k=1;k<=mn;k++){ let ok=true; for(const x of a) if(x%k!==0){ ok=false; break; } if(ok) best=k; }\nconsole.log(best);"
- }
+  {
+    "slug": "sum-of-range-queries",
+    "code": "A",
+    "title": "مجموع النطاق",
+    "title_en": "Range Sum Queries",
+    "topic": "Data Structures",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح، وعندك q استعلام. كل استعلام بيديك مدى [l, r] بالمفاتيح من 1 لـ n، والمطلوب مجموع العناصر من l لـ r شامل الطرفين.\n\nالاستعلامات كتير، فالحل اللي بيعيد الجمع من الأول في كل مرة هيكون بطيء. فكّر إنك تجهّز حاجة مرة واحدة قبل ما تجاوب على الاستعلامات كلها.\n\nمثال: المصفوفة [1, 2, 3, 4, 5] والاستعلام [2, 4] جوابه 2 + 3 + 4 = 9.",
+    "input_format": "السطر الأول فيه n و q. السطر التاني فيه n عدد صحيح. بعدهم q سطر، كل سطر فيه l و r.",
+    "output_format": "اطبع q سطر، كل سطر فيه مجموع المدى المطلوب.",
+    "constraints": [
+      "1 ≤ n, q ≤ 200000",
+      "-10^9 ≤ ai ≤ 10^9",
+      "1 ≤ l ≤ r ≤ n",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "5 3\n1 2 3 4 5\n1 3\n2 5\n4 4\n",
+        "output": "6\n14\n4\n"
+      },
+      {
+        "input": "1 1\n-7\n1 1\n",
+        "output": "-7\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "5 3\n1 2 3 4 5\n1 3\n2 5\n4 4\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 1\n-7\n1 1\n",
+        "is_sample": true
+      },
+      {
+        "input": "3 2\n10 20 30\n1 1\n1 3\n"
+      },
+      {
+        "input": "4 2\n-1 -2 -3 -4\n1 4\n2 3\n"
+      },
+      {
+        "input": "6 3\n1000000000 1000000000 1000000000 1000000000 1000000000 1000000000\n1 6\n1 1\n3 5\n"
+      },
+      {
+        "input": "2 1\n0 0\n1 2\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "الجمع المتكرر لكل استعلام بيكلّفك O(n) لكل استعلام، وده كتير مع q كبير."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "جهّز مصفوفة فيها مجموع كل البادئة مرة واحدة، وبعدها أي مدى يبقى طرحين."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "pref[i] = pref[i-1] + a[i]، وجواب [l, r] هو pref[r] - pref[l-1]."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet k=0;\nconst n=d[k++], q=d[k++];\nconst a=d.slice(k,k+n); k+=n;\nconst pref=new Array(n+1).fill(0);\nfor(let i=0;i<n;i++) pref[i+1]=pref[i]+a[i];\nconst out=[];\nfor(let i=0;i<q;i++){const l=d[k++], r=d[k++]; out.push(pref[r]-pref[l-1]);}\nconsole.log(out.join('\\n'));",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet k=0;\nconst n=d[k++], q=d[k++];\nconst a=d.slice(k,k+n); k+=n;\nconst out=[];\nfor(let i=0;i<q;i++){const l=d[k++], r=d[k++]; let s=0; for(let j=l-1;j<r;j++) s+=a[j]; out.push(s);}\nconsole.log(out.join('\\n'));",
+    "statement_en": "## Problem\n\nYou are given an array of n integers and q queries. Each query gives a range [l, r] with 1-based positions, and you must report the sum of the elements from l to r, endpoints included.\n\nThere are many queries, so re-adding the range from scratch each time will be too slow. Think about preparing something once before answering them all.\n\nFor example, for the array [1, 2, 3, 4, 5] the query [2, 4] gives 2 + 3 + 4 = 9.",
+    "input_format_en": "The first line has n and q. The second line has n integers. Each of the next q lines has l and r.",
+    "output_format_en": "Print q lines, one per query, each with the sum of that range.",
+    "constraints_en": [
+      "1 ≤ n, q ≤ 200000",
+      "-10^9 ≤ ai ≤ 10^9",
+      "1 ≤ l ≤ r ≤ n",
+      "Time limit: 1 second"
+    ]
+  },
+  {
+    "slug": "pairs-with-given-sum",
+    "code": "B",
+    "title": "عدد الأزواج بمجموع معين",
+    "title_en": "Count Pairs With Sum",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة مرتّبة تصاعديًا فيها n عدد صحيح، وعندك قيمة s. المطلوب عدد الأزواج (i, j) اللي i < j والـ a[i] + a[j] = s بالظبط.\n\nالمصفوفة مرتّبة، وده معناه إنك تقدر تستغل الترتيب بدل ما تجرب كل زوجين. جرّب تبدأ من الطرفين وتقرّب.\n\nمثال: [1, 2, 3, 4, 5] و s = 5: الأزواج هي (1,4) و (2,3)، فالجواب 2.",
+    "input_format": "السطر الأول فيه n و s. السطر التاني فيه n عدد صحيح مرتّب تصاعديًا.",
+    "output_format": "اطبع عدد الأزواج.",
+    "constraints": [
+      "2 ≤ n ≤ 200000",
+      "-10^9 ≤ ai, s ≤ 10^9",
+      "المصفوفة مرتّبة تصاعديًا",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "5 5\n1 2 3 4 5\n",
+        "output": "2\n"
+      },
+      {
+        "input": "4 10\n1 2 3 4\n",
+        "output": "0\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "5 5\n1 2 3 4 5\n",
+        "is_sample": true
+      },
+      {
+        "input": "4 10\n1 2 3 4\n",
+        "is_sample": true
+      },
+      {
+        "input": "3 4\n2 2 2\n"
+      },
+      {
+        "input": "6 0\n-3 -2 -1 1 2 3\n"
+      },
+      {
+        "input": "5 6\n1 2 2 4 4\n"
+      },
+      {
+        "input": "2 0\n0 0\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "تجربة كل الأزواج O(n^2) وده كبير جدًا على n = 200000."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "ابدأ بمؤشر على أول المصفوفة ومؤشر على آخرها، وحرّك واحد منهم حسب مجموعهم مقارنة بـ s."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "لو المجموع أصغر من s حرّك المؤشر الأيسر لقدام، ولو أكبر حرّك الأيمن لورا، ولو متساوي عدّ الزوج وكمّل — وخد بالك من التكرار."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], s=d[1];\nconst a=d.slice(2,2+n);\nlet i=0, j=n-1, c=0;\nwhile(i<j){\n  const sum=a[i]+a[j];\n  if(sum<s) i++;\n  else if(sum>s) j--;\n  else {\n    if(a[i]===a[j]){ const cnt=j-i+1; c+=cnt*(cnt-1)/2; break; }\n    let li=1, lj=1;\n    while(i+1<j && a[i]===a[i+1]){ i++; li++; }\n    while(j-1>i && a[j]===a[j-1]){ j--; lj++; }\n    c+=li*lj; i++; j--;\n  }\n}\nconsole.log(c);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], s=d[1];\nconst a=d.slice(2,2+n);\nlet c=0;\nfor(let i=0;i<n;i++) for(let j=i+1;j<n;j++) if(a[i]+a[j]===s) c++;\nconsole.log(c);",
+    "statement_en": "## Problem\n\nYou are given an array of n integers sorted in increasing order and a value s. Count the pairs (i, j) with i < j and a[i] + a[j] = s exactly.\n\nBecause the array is sorted you can use that order instead of trying every pair: start from the two ends and close in.\n\nFor example, for [1, 2, 3, 4, 5] with s = 5 the pairs are (1,4) and (2,3), so the answer is 2.",
+    "input_format_en": "The first line has n and s. The second line has n integers sorted in increasing order.",
+    "output_format_en": "Print the number of pairs.",
+    "constraints_en": [
+      "2 ≤ n ≤ 200000",
+      "-10^9 ≤ ai and s ≤ 10^9",
+      "The array is sorted in increasing order",
+      "Time limit: 1 second"
+    ]
+  },
+  {
+    "slug": "min-ship-capacity-days",
+    "code": "C",
+    "title": "أقل سعة للنقل",
+    "title_en": "Ship Within D Days",
+    "topic": "Binary Search",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك n صندوق، الصندوق رقم i وزنه w[i]. لازم تشحن الصناديق دي في d يوم بالترتيب اللي هي فيه، وماينفعش تغيّر ترتيبها.\n\nكل يوم بتحمّل صناديق متتالية على شحنة واحدة، وسعة الشحنة رقم ثابت لازم تختاره إنت. المطلوب أقل سعة تخلّيك تخلص كل الصناديق في d يوم أو أقل.\n\nمثال: [1, 2, 3, 4, 5] و d = 3: بسعة 6 تشحن [1,2,3] ثم [4] ثم [5]، فالجواب 6.",
+    "input_format": "السطر الأول فيه n و d. السطر التاني فيه n عدد صحيح.",
+    "output_format": "اطبع أقل سعة ممكنة.",
+    "constraints": [
+      "1 ≤ n ≤ 200000",
+      "1 ≤ d ≤ n",
+      "1 ≤ w[i] ≤ 10^9",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "5 3\n1 2 3 4 5\n",
+        "output": "6\n"
+      },
+      {
+        "input": "3 2\n3 2 1\n",
+        "output": "3\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "5 3\n1 2 3 4 5\n",
+        "is_sample": true
+      },
+      {
+        "input": "3 2\n3 2 1\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 1\n7\n"
+      },
+      {
+        "input": "4 4\n1 1 1 1\n"
+      },
+      {
+        "input": "5 1\n9 8 7 6 5\n"
+      },
+      {
+        "input": "6 3\n10 5 5 10 5 5\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "أقل سعة ممكنة هي أكبر وزن، وأكبر سعة محتاجة هي مجموع الأوزان كلها."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "لو سعة معينة كفاية، أي سعة أكبر منها كفاية كمان — وده معناه بحث ثنائي على الجواب."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "اكتب دالة بتعدّ الأيام المطلوبة لسعة معينة، وابحث ثنائيًا بين أكبر وزن والمجموع."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], days=d[1];\nconst w=d.slice(2,2+n);\nfunction need(cap){let c=1, cur=0; for(const x of w){ if(cur+x>cap){c++; cur=x;} else cur+=x; } return c;}\nlet lo=Math.max(...w), hi=w.reduce((a,b)=>a+b,0);\nwhile(lo<hi){const mid=Math.floor((lo+hi)/2); if(need(mid)<=days) hi=mid; else lo=mid+1;}\nconsole.log(lo);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], days=d[1];\nconst w=d.slice(2,2+n);\nfunction need(cap){let c=1, cur=0; for(const x of w){ if(cur+x>cap){c++; cur=x;} else cur+=x; } return c;}\nconst total=w.reduce((a,b)=>a+b,0);\nfor(let cap=Math.max(...w); cap<=total; cap++) if(need(cap)<=days){ console.log(cap); break; }",
+    "statement_en": "## Problem\n\nYou have n boxes, where box i weighs w[i]. The boxes must be shipped in d days in the order they are given, and that order cannot change.\n\nEach day you load a run of consecutive boxes onto one ship, and the ship's capacity is a fixed number you choose. Find the smallest capacity that lets you ship every box within d days.\n\nFor example, for [1, 2, 3, 4, 5] with d = 3 a capacity of 6 ships [1,2,3], then [4], then [5], so the answer is 6.",
+    "input_format_en": "The first line has n and d. The second line has n integers.",
+    "output_format_en": "Print the smallest possible capacity.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "1 ≤ d ≤ n",
+      "1 ≤ w[i] ≤ 10^9",
+      "Time limit: 1 second"
+    ]
+  },
+  {
+    "slug": "fewest-notes-greedy",
+    "code": "D",
+    "title": "أقل عدد أوراق",
+    "title_en": "Fewest Notes",
+    "topic": "Greedy",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك مبلغ m جنيه، والفئات المتاحة هي 1 و 5 و 10 و 50 و 100. المطلوب أقل عدد أوراق تقدر تكوّن بيهم المبلغ بالظبط.\n\nكل فئة متاحة بكمية غير محدودة، والمطلوب العدد الأقل من الأوراق مش أي تقسيمة.\n\nمثال: 288 جنيه: 100 + 100 + 50 + 10 + 10 + 10 + 5 + 1 + 1 + 1 = 10 أوراق.",
+    "input_format": "سطر واحد فيه m.",
+    "output_format": "اطبع أقل عدد أوراق.",
+    "constraints": [
+      "1 ≤ m ≤ 100000",
+      "الفئات: 1، 5، 10، 50، 100",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "288\n",
+        "output": "10\n"
+      },
+      {
+        "input": "3\n",
+        "output": "3\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "288\n",
+        "is_sample": true
+      },
+      {
+        "input": "3\n",
+        "is_sample": true
+      },
+      {
+        "input": "100\n"
+      },
+      {
+        "input": "99\n"
+      },
+      {
+        "input": "54321\n"
+      },
+      {
+        "input": "7\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "ابدأ من أكبر فئة واستخدمها لأقصى درجة ممكنة."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "الفئات دي بتخلي الطمع صحيح: أخد أكبر ورقة ممكنة عمره ما يزوّد العدد."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "امشي على الفئات من 100 لـ 1، وخد m / الفئة، وكمّل بالباقي."
+      }
+    ],
+    "solution": "const fs=require('fs');\nlet m=Number(fs.readFileSync(0,'utf8').trim());\nconst coins=[100,50,10,5,1];\nlet c=0;\nfor(const v of coins){ c+=Math.floor(m/v); m%=v; }\nconsole.log(c);",
+    "brute": "const fs=require('fs');\nconst m=Number(fs.readFileSync(0,'utf8').trim());\nconst coins=[1,5,10,50,100];\nconst dp=new Array(m+1).fill(Infinity);\ndp[0]=0;\nfor(let x=1;x<=m;x++) for(const v of coins) if(x>=v) dp[x]=Math.min(dp[x], dp[x-v]+1);\nconsole.log(dp[m]);",
+    "statement_en": "## Problem\n\nYou need to pay a total of m pounds using notes of the denominations 1, 5, 10, 50 and 100. Find the smallest number of notes that adds up to exactly m.\n\nEvery denomination is available in unlimited supply, and what matters is the fewest notes, not just any split.\n\nFor example, 288 pounds takes 100 + 100 + 50 + 10 + 10 + 10 + 5 + 1 + 1 + 1, which is 10 notes.",
+    "input_format_en": "A single line with m.",
+    "output_format_en": "Print the smallest number of notes.",
+    "constraints_en": [
+      "1 ≤ m ≤ 100000",
+      "Denominations: 1, 5, 10, 50, 100",
+      "Time limit: 1 second"
+    ]
+  },
+  {
+    "slug": "first-non-repeating-letter",
+    "code": "E",
+    "title": "أول حرف مش متكرر",
+    "title_en": "First Unique Character",
+    "topic": "Strings",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك نص مكوّن من حروف إنجليزي صغيرة. المطلوب موضع أول حرف بيظهر مرة واحدة بس في النص، والمواضع بتبدأ من 1.\n\nلو كل الحروف بتتكرر، اطبع -1.\n\nمثال: aabbcdd — الحرف c بيظهر مرة واحدة وهو أول واحد كده، فالجواب 5.",
+    "input_format": "سطر واحد فيه النص.",
+    "output_format": "اطبع الموضع (من 1) أو -1.",
+    "constraints": [
+      "1 ≤ طول النص ≤ 200000",
+      "الحروف إنجليزي صغيرة a-z",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "aabbcdd\n",
+        "output": "5\n"
+      },
+      {
+        "input": "aabb\n",
+        "output": "-1\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "aabbcdd\n",
+        "is_sample": true
+      },
+      {
+        "input": "aabb\n",
+        "is_sample": true
+      },
+      {
+        "input": "z\n"
+      },
+      {
+        "input": "aabbccd\n"
+      },
+      {
+        "input": "leetcode\n"
+      },
+      {
+        "input": "aaa\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "محتاج تعرف لكل حرف ظهر كام مرة قبل ما تقرر."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "عدّ ظهور كل حرف في مصفوفة 26، وبعدها امشي على النص تاني بالترتيب."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "أول حرف عدّاده 1 في المرور التاني هو الجواب، ولو مفيش اطبع -1."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconst cnt=new Array(26).fill(0);\nfor(const ch of s) cnt[ch.charCodeAt(0)-97]++;\nlet ans=-1;\nfor(let i=0;i<s.length;i++){ if(cnt[s.charCodeAt(i)-97]===1){ ans=i+1; break; } }\nconsole.log(ans);",
+    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nlet ans=-1;\nfor(let i=0;i<s.length;i++){\n  let c=0;\n  for(let j=0;j<s.length;j++) if(s[j]===s[i]) c++;\n  if(c===1){ ans=i+1; break; }\n}\nconsole.log(ans);",
+    "statement_en": "## Problem\n\nYou are given a string of lowercase English letters. Find the position of the first character that appears exactly once in the string, with positions counted from 1.\n\nIf every character repeats, print -1.\n\nFor example, in aabbcdd the character c appears once and is the first such character, so the answer is 5.",
+    "input_format_en": "A single line with the string.",
+    "output_format_en": "Print the 1-based position, or -1.",
+    "constraints_en": [
+      "1 ≤ length of the string ≤ 200000",
+      "Letters are lowercase English a-z",
+      "Time limit: 1 second"
+    ]
+  },
+  {
+    "slug": "array-gcd",
+    "code": "F",
+    "title": "القاسم المشترك الأكبر للمصفوفة",
+    "title_en": "GCD Of Array",
+    "topic": "Math",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك n عدد صحيح موجب. المطلوب أكبر عدد صحيح يقسم كل الأعداد دي من غير باقي.\n\nده القاسم المشترك الأكبر للمصفوفة كلها، وبيتحسب بخطوات: قاسم أول عددين، وبعدها قاسم الناتج مع العدد اللي بعده، وهكذا.\n\nمثال: 12 و 18 و 24: قاسم 12 و 18 هو 6، وقاسم 6 و 24 هو 6، فالجواب 6.",
+    "input_format": "السطر الأول فيه n، والسطر التاني فيه n عدد صحيح.",
+    "output_format": "اطبع القاسم المشترك الأكبر.",
+    "constraints": [
+      "1 ≤ n ≤ 200000",
+      "1 ≤ ai ≤ 10^9",
+      "الزمن المتاح: 1 ثانية"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "3\n12 18 24\n",
+        "output": "6\n"
+      },
+      {
+        "input": "4\n7 7 7 7\n",
+        "output": "7\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "3\n12 18 24\n",
+        "is_sample": true
+      },
+      {
+        "input": "4\n7 7 7 7\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n1000000000\n"
+      },
+      {
+        "input": "2\n1 999999937\n"
+      },
+      {
+        "input": "5\n36 60 84 108 24\n"
+      },
+      {
+        "input": "3\n17 19 23\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "توجيه عام",
+        "text": "القاسم المشترك لأكتر من عددين بيتحسب بالتدريج، مش مرة واحدة."
+      },
+      {
+        "level": 10,
+        "title": "أقرب للحل",
+        "text": "استخدم خوارزمية إقليدس: gcd(a, b) = gcd(b, a % b) لحد ما b تبقى صفر."
+      },
+      {
+        "level": 20,
+        "title": "الحل",
+        "text": "ابدأ بالعدد الأول، وكل مرة خد gcd مع العدد اللي بعده."
+      }
+    ],
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nfunction gcd(x,y){ while(y){ const t=x%y; x=y; y=t; } return x; }\nlet g=a[0];\nfor(let i=1;i<n;i++) g=gcd(g,a[i]);\nconsole.log(g);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nconst mn=Math.min(...a);\nlet best=1;\nfor(let k=1;k<=mn;k++){ let ok=true; for(const x of a) if(x%k!==0){ ok=false; break; } if(ok) best=k; }\nconsole.log(best);",
+    "statement_en": "## Problem\n\nYou are given n positive integers. Find the largest integer that divides all of them with no remainder.\n\nThat is the greatest common divisor of the whole array, and it can be built step by step: the gcd of the first two numbers, then the gcd of that result with the next number, and so on.\n\nFor example, for 12, 18 and 24 the gcd of 12 and 18 is 6 and the gcd of 6 and 24 is 6, so the answer is 6.",
+    "input_format_en": "The first line has n. The second line has n integers.",
+    "output_format_en": "Print the greatest common divisor.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "1 ≤ ai ≤ 10^9",
+      "Time limit: 1 second"
+    ]
+  }
 ]

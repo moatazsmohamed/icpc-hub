@@ -64,7 +64,14 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst [a,b,c]=d;\nfunction gcd(x,y){ while(y){ const t=x%y; x=y; y=t; } return x; }\nfunction lcm(x,y){ return x/gcd(x,y)*y; }\nconsole.log(lcm(lcm(a,b),c));",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst [a,b,c]=d;\nconst limit=a*b*c;\nlet ans=limit;\nfor(let x=1;x<=limit;x++){\n  if(x%a===0 && x%b===0 && x%c===0){ ans=x; break; }\n}\nconsole.log(ans);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst [a,b,c]=d;\nconst limit=a*b*c;\nlet ans=limit;\nfor(let x=1;x<=limit;x++){\n  if(x%a===0 && x%b===0 && x%c===0){ ans=x; break; }\n}\nconsole.log(ans);",
+    "statement_en": "## Problem\n\nYou are given three positive integers. Find their least common multiple, the smallest positive number divisible by all three.\n\nFor example, 4, 6 and 8 give 24; 3, 5 and 7 give 105; and 2, 4 and 8 give 8.\n\nThe result may be much larger than the biggest of the three.",
+    "input_format_en": "A single line with three numbers.",
+    "output_format_en": "Print the least common multiple.",
+    "constraints_en": [
+      "1 ≤ every number ≤ 10^4",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "koko-eating-bananas",
@@ -133,7 +140,16 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], h=d[1];\nconst piles=d.slice(2,2+n);\nlet lo=1, hi=Math.max(...piles), ans=hi;\nconst can=(k)=>{\n  let hours=0;\n  for(const p of piles){ hours+=Math.ceil(p/k); if(hours>h) return false; }\n  return hours<=h;\n};\nwhile(lo<=hi){\n  const mid=Math.floor((lo+hi)/2);\n  if(can(mid)){ ans=mid; hi=mid-1; } else lo=mid+1;\n}\nconsole.log(ans);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], h=d[1];\nconst piles=d.slice(2,2+n);\nconst mx=Math.max(...piles);\nlet ans=mx;\nfor(let k=1;k<=mx;k++){\n  let hours=0;\n  for(const p of piles) hours+=Math.ceil(p/k);\n  if(hours<=h){ ans=k; break; }\n}\nconsole.log(ans);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], h=d[1];\nconst piles=d.slice(2,2+n);\nconst mx=Math.max(...piles);\nlet ans=mx;\nfor(let k=1;k<=mx;k++){\n  let hours=0;\n  for(const p of piles) hours+=Math.ceil(p/k);\n  if(hours<=h){ ans=k; break; }\n}\nconsole.log(ans);",
+    "statement_en": "## Problem\n\nYou have n piles of bananas, pile i holding piles[i] bananas, and h hours to finish them. Every hour you choose one pile and eat k bananas from it at a constant speed; if the pile holds fewer than k, you finish it and wait out the rest of the hour. Find the smallest speed k that clears every pile within h hours.\n\nFor example, [3, 6, 7, 11] with h = 8 works at speed 4, taking 1+2+2+3 = 8 hours. For [30, 11, 23, 4, 20] with h = 5 the answer is 30, and with h = 6 it is 23.",
+    "input_format_en": "The first line has n and h. The second line has n numbers.",
+    "output_format_en": "Print the smallest speed.",
+    "constraints_en": [
+      "1 ≤ n ≤ 10000",
+      "n ≤ h ≤ 10^9",
+      "1 ≤ piles[i] ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "number-of-provinces",
@@ -201,7 +217,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst n=d[p++];\nconst g=[];\nfor(let i=0;i<n;i++){ g.push(d.slice(p,p+n)); p+=n; }\nconst seen=new Array(n).fill(false);\nlet count=0;\nfor(let i=0;i<n;i++){\n  if(seen[i]) continue;\n  count++;\n  const st=[i];\n  seen[i]=true;\n  while(st.length){\n    const u=st.pop();\n    for(let v=0;v<n;v++) if(g[u][v]===1 && !seen[v]){ seen[v]=true; st.push(v); }\n  }\n}\nconsole.log(count);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst n=d[p++];\nconst g=[];\nfor(let i=0;i<n;i++){ g.push(d.slice(p,p+n)); p+=n; }\nconst reach=g.map(row=>row.slice());\nfor(let k=0;k<n;k++) for(let i=0;i<n;i++) for(let j=0;j<n;j++){\n  if(reach[i][k]===1 && reach[k][j]===1) reach[i][j]=1;\n}\nconst groups=new Set();\nfor(let i=0;i<n;i++){\n  let key='';\n  for(let j=0;j<n;j++) key+=reach[i][j];\n  groups.add(key);\n}\nconsole.log(groups.size);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst n=d[p++];\nconst g=[];\nfor(let i=0;i<n;i++){ g.push(d.slice(p,p+n)); p+=n; }\nconst reach=g.map(row=>row.slice());\nfor(let k=0;k<n;k++) for(let i=0;i<n;i++) for(let j=0;j<n;j++){\n  if(reach[i][k]===1 && reach[k][j]===1) reach[i][j]=1;\n}\nconst groups=new Set();\nfor(let i=0;i<n;i++){\n  let key='';\n  for(let j=0;j<n;j++) key+=reach[i][j];\n  groups.add(key);\n}\nconsole.log(groups.size);",
+    "statement_en": "## Problem\n\nYou have n cities and an n×n matrix saying whether city i is connected to city j, with 1 for connected and 0 for not. Connection carries over: if i is connected to j and j to k, then i and k belong to the same group. A province is a group of cities all connected to one another.\n\nCount the provinces.\n\nFor example, [[1,1,0],[1,1,0],[0,0,1]] gives 2, one province holding cities 1 and 2 and another holding city 3, and [[1,0,0],[0,1,0],[0,0,1]] gives 3.",
+    "input_format_en": "The first line has n. Each of the next n lines has n numbers, 0 or 1.",
+    "output_format_en": "Print the number of provinces.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200",
+      "The matrix is symmetric and its diagonal is all 1",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "find-k-pairs-smallest-sums",
@@ -270,7 +294,16 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst [na,nb,k]=lines[0].trim().split(/\\s+/).map(Number);\nconst a=lines[1].trim().split(/\\s+/).map(Number);\nconst b=lines[2].trim().split(/\\s+/).map(Number);\nconst heap=[[a[0]+b[0],0,0]];\nconst push=(item)=>{\n  heap.push(item);\n  let i=heap.length-1;\n  while(i>0){\n    const par=Math.floor((i-1)/2);\n    if(heap[par][0]>heap[i][0] || (heap[par][0]===heap[i][0] && (heap[par][1]>heap[i][1] || (heap[par][1]===heap[i][1] && heap[par][2]>heap[i][2])))){\n      const t=heap[par]; heap[par]=heap[i]; heap[i]=t; i=par;\n    } else break;\n  }\n};\nconst pop=()=>{\n  const top=heap[0];\n  const last=heap.pop();\n  if(heap.length){\n    heap[0]=last;\n    let i=0;\n    for(;;){\n      const l=2*i+1, r=2*i+2;\n      let best=i;\n      const less=(x,y)=>heap[x][0]<heap[y][0] || (heap[x][0]===heap[y][0] && (heap[x][1]<heap[y][1] || (heap[x][1]===heap[y][1] && heap[x][2]<heap[y][2])));\n      if(l<heap.length && less(l,best)) best=l;\n      if(r<heap.length && less(r,best)) best=r;\n      if(best===i) break;\n      const t=heap[best]; heap[best]=heap[i]; heap[i]=t; i=best;\n    }\n  }\n  return top;\n};\nconst seen=new Set(['0,0']);\nconst out=[];\nfor(let t=0;t<k && heap.length;t++){\n  const [s,i,j]=pop();\n  out.push(a[i]+' '+b[j]);\n  if(i+1<na && !seen.has((i+1)+','+j)){ seen.add((i+1)+','+j); push([a[i+1]+b[j],i+1,j]); }\n  if(j+1<nb && !seen.has(i+','+(j+1))){ seen.add(i+','+(j+1)); push([a[i]+b[j+1],i,j+1]); }\n}\nconsole.log(out.join('\\n'));",
-    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst [na,nb,k]=lines[0].trim().split(/\\s+/).map(Number);\nconst a=lines[1].trim().split(/\\s+/).map(Number);\nconst b=lines[2].trim().split(/\\s+/).map(Number);\nconst all=[];\nfor(let i=0;i<na;i++) for(let j=0;j<nb;j++) all.push([a[i]+b[j],a[i],b[j],i,j]);\nall.sort((x,y)=> x[0]-y[0] || x[1]-y[1] || x[3]-y[3] || x[4]-y[4]);\nconsole.log(all.slice(0,k).map(p=>p[1]+' '+p[2]).join('\\n'));"
+    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst [na,nb,k]=lines[0].trim().split(/\\s+/).map(Number);\nconst a=lines[1].trim().split(/\\s+/).map(Number);\nconst b=lines[2].trim().split(/\\s+/).map(Number);\nconst all=[];\nfor(let i=0;i<na;i++) for(let j=0;j<nb;j++) all.push([a[i]+b[j],a[i],b[j],i,j]);\nall.sort((x,y)=> x[0]-y[0] || x[1]-y[1] || x[3]-y[3] || x[4]-y[4]);\nconsole.log(all.slice(0,k).map(p=>p[1]+' '+p[2]).join('\\n'));",
+    "statement_en": "## Problem\n\nYou are given two arrays sorted in increasing order. A pair is one element of the first array together with one element of the second. Find the k pairs with the smallest sums, listed from the smallest sum up, and with the smaller first element first when two sums are equal.\n\nFor example, with the arrays [1, 7, 11] and [2, 4, 6] and k = 3 the pairs are (1,2), (1,4) and (1,6). With k = 4 the pair (7,2) is added.",
+    "input_format_en": "The first line has the lengths of the two arrays and k. The second line has the elements of the first array. The third line has the elements of the second array.",
+    "output_format_en": "Print k lines, each with the two elements of one pair separated by a space.",
+    "constraints_en": [
+      "1 ≤ length of each array ≤ 1000",
+      "1 ≤ k ≤ 1000",
+      "Both arrays are sorted in increasing order",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "cherry-pickup-max",
@@ -339,7 +372,16 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst r=d[p++], c=d[p++];\nconst g=[];\nfor(let i=0;i<r;i++){ g.push(d.slice(p,p+c)); p+=c; }\nif(g[0][0]===-1 || g[r-1][c-1]===-1){ console.log(0); process.exit(0); }\nconst NEG=-Infinity;\nlet dp=Array.from({length:r},()=>new Array(r).fill(NEG));\ndp[0][0]=g[0][0];\nfor(let s=1;s<=r+c-2;s++){\n  const nd=Array.from({length:r},()=>new Array(r).fill(NEG));\n  for(let i1=0;i1<r;i1++){\n    const j1=s-i1;\n    if(j1<0||j1>=c) continue;\n    if(g[i1][j1]===-1) continue;\n    for(let i2=0;i2<r;i2++){\n      const j2=s-i2;\n      if(j2<0||j2>=c) continue;\n      if(g[i2][j2]===-1) continue;\n      let best=NEG;\n      for(const d1 of [0,1]) for(const d2 of [0,1]){\n        const pi1=i1-d1, pi2=i2-d2;\n        if(pi1<0||pi2<0) continue;\n        const pj1=s-1-pi1, pj2=s-1-pi2;\n        if(pj1<0||pj1>=c||pj2<0||pj2>=c) continue;\n        const v=dp[pi1][pi2];\n        if(v>best) best=v;\n      }\n      if(best===NEG) continue;\n      const add=(i1===i2&&j1===j2)? g[i1][j1] : g[i1][j1]+g[i2][j2];\n      nd[i1][i2]=Math.max(nd[i1][i2], best+add);\n    }\n  }\n  dp=nd;\n}\nconst ans=dp[r-1][r-1];\nconsole.log(ans===NEG?0:ans);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst r=d[p++], c=d[p++];\nconst g=[];\nfor(let i=0;i<r;i++){ g.push(d.slice(p,p+c)); p+=c; }\nconst paths=[];\nconst walk=(i,j,acc)=>{\n  if(i>=r||j>=c||g[i][j]===-1) return;\n  const cur=acc.concat(i*c+j);\n  if(i===r-1&&j===c-1){ paths.push(cur); return; }\n  walk(i+1,j,cur);\n  walk(i,j+1,cur);\n};\nwalk(0,0,[]);\nlet best=0;\nfor(const a of paths){\n  for(const b of paths){\n    const set=new Set(a.concat(b));\n    let sum=0;\n    for(const cell of set) sum+=g[Math.floor(cell/c)][cell%c];\n    if(sum>best) best=sum;\n  }\n}\nconsole.log(best);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst r=d[p++], c=d[p++];\nconst g=[];\nfor(let i=0;i<r;i++){ g.push(d.slice(p,p+c)); p+=c; }\nconst paths=[];\nconst walk=(i,j,acc)=>{\n  if(i>=r||j>=c||g[i][j]===-1) return;\n  const cur=acc.concat(i*c+j);\n  if(i===r-1&&j===c-1){ paths.push(cur); return; }\n  walk(i+1,j,cur);\n  walk(i,j+1,cur);\n};\nwalk(0,0,[]);\nlet best=0;\nfor(const a of paths){\n  for(const b of paths){\n    const set=new Set(a.concat(b));\n    let sum=0;\n    for(const cell of set) sum+=g[Math.floor(cell/c)][cell%c];\n    if(sum>best) best=sum;\n  }\n}\nconsole.log(best);",
+    "statement_en": "## Problem\n\nYou are given a grid with r rows and c columns where every cell holds:\n\n- 0 for an empty cell\n- 1 for a cherry\n- -1 for a thorn, which you may not cross\n\nYou walk from (0,0) to (r-1,c-1) moving only right or down, and then back from (r-1,c-1) to (0,0) moving only left or up. A cherry you pick up on the way out is gone, so you cannot pick it again on the way back. Find the largest number of cherries you can collect across both directions, or 0 if no route exists.\n\nFor example, [[0,1,-1],[1,0,-1],[1,1,1]] gives 5, and [[1,1,-1],[1,-1,1],[-1,1,1]] gives 0.",
+    "input_format_en": "The first line has r and c. Each of the next r lines has c numbers.",
+    "output_format_en": "Print the largest number of cherries, or 0.",
+    "constraints_en": [
+      "1 ≤ r, c ≤ 4",
+      "Every cell is 0, 1 or -1",
+      "The start and the end must both be empty",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "stock-buy-sell-k-transactions",
@@ -408,6 +450,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1];\nconst pr=d.slice(2,2+n);\nconst NEG=-Infinity;\nconst buy=Array.from({length:k+1},()=>new Array(n).fill(NEG));\nconst sell=Array.from({length:k+1},()=>new Array(n).fill(0));\nfor(let t=1;t<=k;t++){\n  for(let i=0;i<n;i++){\n    const prevSell = i>0 ? sell[t-1][i-1] : 0;\n    const prevBuy = i>0 ? buy[t][i-1] : NEG;\n    buy[t][i] = Math.max(prevBuy, prevSell - pr[i]);\n    const prevSellSame = i>0 ? sell[t][i-1] : 0;\n    sell[t][i] = Math.max(prevSellSame, buy[t][i] + pr[i]);\n  }\n}\nconsole.log(sell[k][n-1]);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1];\nconst pr=d.slice(2,2+n);\nconst memo=new Map();\nconst go=(day, holding, bought, used)=>{\n  if(day>=n) return 0;\n  const key=day+','+holding+','+bought+','+used;\n  if(memo.has(key)) return memo.get(key);\n  let best=go(day+1, holding, bought, used);\n  if(holding){\n    const v=(pr[day]-bought)+go(day+1,false,0,used);\n    if(v>best) best=v;\n  } else if(used<k){\n    const v=go(day+1,true,pr[day],used+1);\n    if(v>best) best=v;\n  }\n  memo.set(key,best);\n  return best;\n};\nconsole.log(go(0,false,0,0));"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1];\nconst pr=d.slice(2,2+n);\nconst memo=new Map();\nconst go=(day, holding, bought, used)=>{\n  if(day>=n) return 0;\n  const key=day+','+holding+','+bought+','+used;\n  if(memo.has(key)) return memo.get(key);\n  let best=go(day+1, holding, bought, used);\n  if(holding){\n    const v=(pr[day]-bought)+go(day+1,false,0,used);\n    if(v>best) best=v;\n  } else if(used<k){\n    const v=go(day+1,true,pr[day],used+1);\n    if(v>best) best=v;\n  }\n  memo.set(key,best);\n  return best;\n};\nconsole.log(go(0,false,0,0));",
+    "statement_en": "## Problem\n\nYou are given the price of a stock for every day and a maximum number of transactions k. One transaction is a buy on some day and a sell on a later day. You may not be in two transactions at once, so you must sell before buying again. Find the largest total profit using at most k transactions.\n\nFor example, [2, 4, 1] with k = 2 gives a profit of 2 by buying at 2 and selling at 4. And [3, 2, 6, 5, 0, 3] with k = 2 gives 4 from buying at 2 and selling at 6, plus 3 from buying at 0 and selling at 3, for 7.",
+    "input_format_en": "The first line has n and k. The second line has n prices.",
+    "output_format_en": "Print the largest profit.",
+    "constraints_en": [
+      "1 ≤ n ≤ 10",
+      "1 ≤ k ≤ 5",
+      "0 ≤ price ≤ 1000",
+      "Time limit: 1 second"
+    ]
   }
 ]

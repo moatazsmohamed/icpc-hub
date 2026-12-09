@@ -68,7 +68,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nconst cnt=new Map();\nfor(const x of a) cnt.set(x,(cnt.get(x)||0)+1);\nlet best=0;\nfor(const [x,c] of cnt){\n  const c2=cnt.get(x+1);\n  if(c2) best=Math.max(best,c+c2);\n}\nconsole.log(best);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nlet best=0;\nfor(let i=0;i<n;i++){\n  for(let j=i;j<n;j++){\n    const x=a[i], y=a[j];\n    if(Math.abs(x-y)!==1) continue;\n    const lo=Math.min(x,y), hi=Math.max(x,y);\n    let c=0;\n    for(let t=0;t<n;t++) if(a[t]===lo||a[t]===hi) c++;\n    if(c>best) best=c;\n  }\n}\nconsole.log(best);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nlet best=0;\nfor(let i=0;i<n;i++){\n  for(let j=i;j<n;j++){\n    const x=a[i], y=a[j];\n    if(Math.abs(x-y)!==1) continue;\n    const lo=Math.min(x,y), hi=Math.max(x,y);\n    let c=0;\n    for(let t=0;t<n;t++) if(a[t]===lo||a[t]===hi) c++;\n    if(c>best) best=c;\n  }\n}\nconsole.log(best);",
+    "statement_en": "## Problem\n\nYou are given an array of integers. A harmonious subsequence is one, not necessarily contiguous, in which the largest value minus the smallest value is exactly 1. Find the length of the longest harmonious subsequence, or 0 if none exists.\n\nFor example, [1, 3, 2, 2, 5, 2, 3, 7] has [3, 2, 2, 2, 3] of length 5. [1, 2, 3, 4] has no such run longer than two values differing by 1, so the answer is 2, and [1, 1, 1] gives 0 because all its values are equal.",
+    "input_format_en": "The first line has n. The second line has n integers.",
+    "output_format_en": "Print the length of the longest harmonious subsequence.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ values ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "kth-missing-positive-number",
@@ -141,7 +149,17 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1];\nconst a=d.slice(2,2+n);\nlet lo=0, hi=n;\nwhile(lo<hi){\n  const mid=Math.floor((lo+hi)/2);\n  if(a[mid]-mid-1 < k) lo=mid+1;\n  else hi=mid;\n}\nconsole.log(lo+k);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1];\nconst a=d.slice(2,2+n);\nconst set=new Set(a);\nlet c=0;\nfor(let x=1;;x++){\n  if(!set.has(x)){ c++; if(c===k){ console.log(x); break; } }\n}"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1];\nconst a=d.slice(2,2+n);\nconst set=new Set(a);\nlet c=0;\nfor(let x=1;;x++){\n  if(!set.has(x)){ c++; if(c===k){ console.log(x); break; } }\n}",
+    "statement_en": "## Problem\n\nYou are given an array of distinct positive integers sorted in increasing order and a number k. Find the k-th positive integer that is missing from the array, counting the positive integers from 1.\n\nFor example, for [2, 3, 4, 7, 11] with k = 5 the missing numbers are 1, 5, 6, 8 and 9, so the fifth is 9. For [1, 2, 3, 4] with k = 2 the missing numbers start 5, 6, so the answer is 6.",
+    "input_format_en": "The first line has n and k. The second line has n numbers sorted in increasing order.",
+    "output_format_en": "Print the k-th missing number.",
+    "constraints_en": [
+      "1 ≤ n ≤ 100000",
+      "1 ≤ k ≤ 10^9",
+      "1 ≤ a[i] ≤ 10^9",
+      "The array is sorted with no duplicates",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "stone-game-winner",
@@ -213,7 +231,16 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nconst dp=Array.from({length:n},()=>new Array(n).fill(0));\nfor(let i=0;i<n;i++) dp[i][i]=a[i];\nfor(let len=2;len<=n;len++){\n  for(let l=0;l+len-1<n;l++){\n    const r=l+len-1;\n    dp[l][r]=Math.max(a[l]-dp[l+1][r], a[r]-dp[l][r-1]);\n  }\n}\nconsole.log(dp[0][n-1]>0?'YES':'NO');",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nconst memo=new Map();\nfunction best(l,r){\n  if(l>r) return 0;\n  const key=l+','+r;\n  if(memo.has(key)) return memo.get(key);\n  const v=Math.max(a[l]-best(l+1,r), a[r]-best(l,r-1));\n  memo.set(key,v);\n  return v;\n}\nconsole.log(best(0,n-1)>0?'YES':'NO');"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nconst memo=new Map();\nfunction best(l,r){\n  if(l>r) return 0;\n  const key=l+','+r;\n  if(memo.has(key)) return memo.get(key);\n  const v=Math.max(a[l]-best(l+1,r), a[r]-best(l,r-1));\n  memo.set(key,v);\n  return v;\n}\nconsole.log(best(0,n-1)>0?'YES':'NO');",
+    "statement_en": "## Problem\n\nYou have a row of stone piles, each holding some stones. Two players take turns: on a turn a player takes the pile at the front or the pile at the back of the row and adds it to their total. The game ends when no piles are left, and the first player starts.\n\nBoth players play as well as possible. Decide whether the first player wins, meaning their total is larger than the second player's.\n\nFor example, [1, 5, 233, 7] is a win for the first player, [1, 1] is a draw so the first player does not win, and [1, 2] is a win because the first player takes 2 and the second takes 1.",
+    "input_format_en": "The first line has n. The second line has n numbers.",
+    "output_format_en": "Print YES if the first player wins and NO otherwise.",
+    "constraints_en": [
+      "2 ≤ n ≤ 100",
+      "1 ≤ every pile ≤ 1000",
+      "The first player starts",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "min-arrows-burst-balloons",
@@ -284,7 +311,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst n=d[p++];\nconst pts=[];\nfor(let i=0;i<n;i++){ const s=d[p++], e=d[p++]; pts.push([s,e]); }\npts.sort((a,b)=>a[1]-b[1]);\nlet arrows=0, last=-Infinity;\nfor(const [s,e] of pts){\n  if(s>last){ arrows++; last=e; }\n}\nconsole.log(arrows);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst n=d[p++];\nconst pts=[];\nfor(let i=0;i<n;i++){ const s=d[p++], e=d[p++]; pts.push([s,e]); }\nconst cand=[...new Set(pts.flat())];\nlet best=n;\nconst m=cand.length;\nfor(let mask=1;mask<(1<<m);mask++){\n  let bits=0;\n  for(let i=0;i<m;i++) if(mask&(1<<i)) bits++;\n  if(bits>=best) continue;\n  let all=true;\n  for(const [s,e] of pts){\n    let hit=false;\n    for(let i=0;i<m;i++) if(mask&(1<<i)){ const x=cand[i]; if(x>=s&&x<=e){ hit=true; break; } }\n    if(!hit){ all=false; break; }\n  }\n  if(all) best=bits;\n}\nconsole.log(best);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst n=d[p++];\nconst pts=[];\nfor(let i=0;i<n;i++){ const s=d[p++], e=d[p++]; pts.push([s,e]); }\nconst cand=[...new Set(pts.flat())];\nlet best=n;\nconst m=cand.length;\nfor(let mask=1;mask<(1<<m);mask++){\n  let bits=0;\n  for(let i=0;i<m;i++) if(mask&(1<<i)) bits++;\n  if(bits>=best) continue;\n  let all=true;\n  for(const [s,e] of pts){\n    let hit=false;\n    for(let i=0;i<m;i++) if(mask&(1<<i)){ const x=cand[i]; if(x>=s&&x<=e){ hit=true; break; } }\n    if(!hit){ all=false; break; }\n  }\n  if(all) best=bits;\n}\nconsole.log(best);",
+    "statement_en": "## Problem\n\nThere are balloons on a line, each described by a horizontal span [start, end]. An arrow is shot straight up at some coordinate x, and it bursts every balloon whose span contains x, endpoints included. Find the smallest number of arrows that bursts every balloon.\n\nFor example, the balloons [[10,16],[2,8],[1,6],[7,12]] need two arrows, one at 6 for [1,6] and [2,8] and one at 11 for [7,12] and [10,16]. The balloons [[1,2],[3,4],[5,6],[7,8]] need four arrows because no two overlap, and [[1,2],[2,3],[3,4],[4,5]] need two, at 2 and at 4.",
+    "input_format_en": "The first line has n. Each of the next n lines has start and end.",
+    "output_format_en": "Print the smallest number of arrows.",
+    "constraints_en": [
+      "1 ≤ n ≤ 10000",
+      "-10^4 ≤ start ≤ end ≤ 10^4",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "max-points-on-a-line",
@@ -356,7 +391,16 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst n=d[p++];\nconst pts=[];\nfor(let i=0;i<n;i++){ const x=d[p++], y=d[p++]; pts.push([x,y]); }\nif(n<=2){ console.log(n); process.exit(0); }\nfunction gcd(a,b){ a=Math.abs(a); b=Math.abs(b); while(b){ const t=a%b; a=b; b=t; } return a; }\nlet best=1;\nfor(let i=0;i<n;i++){\n  const m=new Map();\n  let dup=0, local=1;\n  for(let j=0;j<n;j++){\n    if(i===j) continue;\n    let dx=pts[j][0]-pts[i][0], dy=pts[j][1]-pts[i][1];\n    if(dx===0&&dy===0){ dup++; continue; }\n    const g=gcd(dx,dy);\n    dx/=g; dy/=g;\n    if(dx<0||(dx===0&&dy<0)){ dx=-dx; dy=-dy; }\n    const key=dx+','+dy;\n    const c=(m.get(key)||0)+1;\n    m.set(key,c);\n    if(c+1>local) local=c+1;\n  }\n  if(local+dup>best) best=local+dup;\n}\nconsole.log(best);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst n=d[p++];\nconst pts=[];\nfor(let i=0;i<n;i++){ const x=d[p++], y=d[p++]; pts.push([x,y]); }\nlet best=1;\nfor(let i=0;i<n;i++){\n  for(let j=i+1;j<n;j++){\n    let c=0;\n    const dx=pts[j][0]-pts[i][0], dy=pts[j][1]-pts[i][1];\n    for(let t=0;t<n;t++){\n      const cx=pts[t][0]-pts[i][0], cy=pts[t][1]-pts[i][1];\n      if(dx*cy-dy*cx===0) c++;\n    }\n    if(c>best) best=c;\n  }\n}\nconsole.log(best);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst n=d[p++];\nconst pts=[];\nfor(let i=0;i<n;i++){ const x=d[p++], y=d[p++]; pts.push([x,y]); }\nlet best=1;\nfor(let i=0;i<n;i++){\n  for(let j=i+1;j<n;j++){\n    let c=0;\n    const dx=pts[j][0]-pts[i][0], dy=pts[j][1]-pts[i][1];\n    for(let t=0;t<n;t++){\n      const cx=pts[t][0]-pts[i][0], cy=pts[t][1]-pts[i][1];\n      if(dx*cy-dy*cx===0) c++;\n    }\n    if(c>best) best=c;\n  }\n}\nconsole.log(best);",
+    "statement_en": "## Problem\n\nYou are given n distinct points in the plane with integer coordinates. Find the largest number of points that lie on one straight line.\n\nFor example, the points (1,1), (2,2) and (3,3) are all on one line, so the answer is 3. For the points (1,1), (3,2), (5,3), (4,1), (2,3) and (1,4) the answer is 4: (4,1), (3,2), (2,3) and (1,4) are collinear, while (1,1), (3,2) and (5,3) are also collinear but there are only three of them.",
+    "input_format_en": "The first line has n. Each of the next n lines has x and y.",
+    "output_format_en": "Print the largest number of points on one line.",
+    "constraints_en": [
+      "1 ≤ n ≤ 300",
+      "-10^4 ≤ x, y ≤ 10^4",
+      "All points are distinct",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "wildcard-pattern-match",
@@ -431,6 +475,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').replace(/\\n$/,'').split('\\n');\nconst s=lines[0].trim(), p=(lines[1]||'').trim();\nconst n=s.length, m=p.length;\nconst dp=Array.from({length:n+1},()=>new Array(m+1).fill(false));\ndp[0][0]=true;\nfor(let j=1;j<=m;j++) if(p[j-1]==='*') dp[0][j]=dp[0][j-1];\nfor(let i=1;i<=n;i++){\n  for(let j=1;j<=m;j++){\n    const pc=p[j-1];\n    if(pc==='*') dp[i][j]=dp[i-1][j]||dp[i][j-1];\n    else if(pc==='?'||pc===s[i-1]) dp[i][j]=dp[i-1][j-1];\n  }\n}\nconsole.log(dp[n][m]?'YES':'NO');",
-    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').replace(/\\n$/,'').split('\\n');\nconst s=lines[0].trim(), p=(lines[1]||'').trim();\nfunction match(i,j){\n  if(j===p.length) return i===s.length;\n  const pc=p[j];\n  if(pc==='*'){\n    if(match(i,j+1)) return true;\n    if(i<s.length && match(i+1,j)) return true;\n    return false;\n  }\n  if(i<s.length && (pc==='?'||pc===s[i])) return match(i+1,j+1);\n  return false;\n}\nconsole.log(match(0,0)?'YES':'NO');"
+    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').replace(/\\n$/,'').split('\\n');\nconst s=lines[0].trim(), p=(lines[1]||'').trim();\nfunction match(i,j){\n  if(j===p.length) return i===s.length;\n  const pc=p[j];\n  if(pc==='*'){\n    if(match(i,j+1)) return true;\n    if(i<s.length && match(i+1,j)) return true;\n    return false;\n  }\n  if(i<s.length && (pc==='?'||pc===s[i])) return match(i+1,j+1);\n  return false;\n}\nconsole.log(match(0,0)?'YES':'NO');",
+    "statement_en": "## Problem\n\nYou are given a string s and a pattern p. In the pattern:\n\n- a normal character must match the same character in s\n- '?' matches any single character\n- '*' matches any sequence of characters, including the empty sequence\n\nDecide whether the pattern matches the whole of s from start to end. Print YES if it does and NO otherwise.\n\nFor example, s = \"adceb\" with p = \"*a*b\" gives YES, since the first star takes nothing and the second takes \"dce\"; s = \"acdcb\" with p = \"a*c?b\" gives NO; and s = \"cb\" with p = \"?a\" gives NO.",
+    "input_format_en": "The first line has s. The second line has p.",
+    "output_format_en": "Print YES or NO.",
+    "constraints_en": [
+      "0 ≤ length of s ≤ 2000",
+      "0 ≤ length of p ≤ 2000",
+      "Only lowercase letters, ? and *",
+      "Time limit: 1 second"
+    ]
   }
 ]

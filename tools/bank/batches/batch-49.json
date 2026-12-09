@@ -64,7 +64,14 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst [l,r]=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(BigInt);\nconsole.log(String(r/3n - (l-1n)/3n));",
-    "brute": "const fs=require('fs');\nconst [l,r]=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(BigInt);\nlet c=0n;\nfor(let x=l;x<=r;x++) if(x%3n===0n) c++;\nconsole.log(String(c));"
+    "brute": "const fs=require('fs');\nconst [l,r]=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(BigInt);\nlet c=0n;\nfor(let x=l;x<=r;x++) if(x%3n===0n) c++;\nconsole.log(String(c));",
+    "statement_en": "## Problem\n\nYou are given two numbers l and r. Count the integers in the range from l to r, endpoints included, that are divisible by 3.\n\nFor example, l = 1 and r = 10 gives 3, 6 and 9, so 3; l = 3 and r = 3 gives 1; and l = 4 and r = 5 gives 0.\n\nWalking every number can be slow when the range is huge, but you can count the multiples up to r and subtract those below l.",
+    "input_format_en": "A single line with l and r.",
+    "output_format_en": "Print the number of such integers.",
+    "constraints_en": [
+      "1 ≤ l ≤ r ≤ 10^18",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "min-moves-to-equal-array-elements",
@@ -132,7 +139,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst raw=fs.readFileSync(0,'utf8').trim().split(/\\s+/);\nconst n=Number(raw[0]);\nconst a=raw.slice(1,1+n).map(BigInt);\nlet mn=a[0];\nfor(const x of a) if(x<mn) mn=x;\nlet sum=0n;\nfor(const x of a) sum+=x-mn;\nconsole.log(String(sum));",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nlet moves=0;\nwhile(true){\n  let mn=Infinity, mx=-Infinity, mxIdx=-1;\n  for(let i=0;i<n;i++){ if(a[i]<mn) mn=a[i]; if(a[i]>mx){ mx=a[i]; mxIdx=i; } }\n  if(mn===mx) break;\n  a[mxIdx]--;\n  moves++;\n}\nconsole.log(moves);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nlet moves=0;\nwhile(true){\n  let mn=Infinity, mx=-Infinity, mxIdx=-1;\n  for(let i=0;i<n;i++){ if(a[i]<mn) mn=a[i]; if(a[i]>mx){ mx=a[i]; mxIdx=i; } }\n  if(mn===mx) break;\n  a[mxIdx]--;\n  moves++;\n}\nconsole.log(moves);",
+    "statement_en": "## Problem\n\nYou are given an array of n integers. In one move you increase every element by 1 except one element of your choice. Find the smallest number of moves that makes all elements equal.\n\nFor example, [1, 2, 3] takes a move on the first and second elements, giving 2 3 3, and then a move on the first, giving 3 3 3: 3 moves. [1, 1, 1] takes 0.",
+    "input_format_en": "The first line has n. The second line has n integers.",
+    "output_format_en": "Print the smallest number of moves.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ values ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "count-palindromic-numbers-in-range",
@@ -199,7 +214,14 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst [l,r]=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet c=0;\nfor(let x=l;x<=r;x++){\n  const s=String(x);\n  if(s===s.split('').reverse().join('')) c++;\n}\nconsole.log(c);",
-    "brute": "const fs=require('fs');\nconst [l,r]=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet c=0;\nfor(let x=l;x<=r;x++){\n  const digits=String(x).split('');\n  let ok=true;\n  for(let i=0,j=digits.length-1;i<j;i++,j--) if(digits[i]!==digits[j]) ok=false;\n  if(ok) c++;\n}\nconsole.log(c);"
+    "brute": "const fs=require('fs');\nconst [l,r]=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet c=0;\nfor(let x=l;x<=r;x++){\n  const digits=String(x).split('');\n  let ok=true;\n  for(let i=0,j=digits.length-1;i<j;i++,j--) if(digits[i]!==digits[j]) ok=false;\n  if(ok) c++;\n}\nconsole.log(c);",
+    "statement_en": "## Problem\n\nYou are given two numbers l and r. Count the integers from l to r, endpoints included, whose decimal representation is a palindrome.\n\nFor example, from 1 to 10 the numbers 1 to 9 are all single digits and therefore palindromes, so 9; from 10 to 20 only 11 counts, so 1; and from 100 to 105 only 101 counts, so 1.\n\nEvery number of the range has to be checked, and the check compares its digits from the two ends.",
+    "input_format_en": "A single line with l and r.",
+    "output_format_en": "Print the number of palindromic numbers.",
+    "constraints_en": [
+      "1 ≤ l ≤ r ≤ 10^7",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "sum-of-numbers-in-string",
@@ -267,7 +289,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nlet cur=0n, sum=0n;\nfor(const ch of s){\n  if(ch>='0'&&ch<='9') cur=cur*10n+BigInt(ch);\n  else { sum+=cur; cur=0n; }\n}\nsum+=cur;\nconsole.log(String(sum));",
-    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconst parts=s.split(/[^0-9]+/).filter((x)=>x.length>0);\nlet sum=0;\nfor(const p of parts) sum+=Number(p);\nconsole.log(sum);"
+    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconst parts=s.split(/[^0-9]+/).filter((x)=>x.length>0);\nlet sum=0;\nfor(const p of parts) sum+=Number(p);\nconsole.log(sum);",
+    "statement_en": "## Problem\n\nYou are given a string holding lowercase English letters and digits. Find the sum of every number that appears in it, where a run of consecutive digits counts as one number.\n\nFor example, \"a12b3\" gives 12 + 3 = 15, \"abc\" gives 0, and \"7a0b5\" gives 7 + 0 + 5 = 12.\n\nDigits that stand together form one number rather than several, and the numbers may be large.",
+    "input_format_en": "A single line with the string.",
+    "output_format_en": "Print the sum of the numbers.",
+    "constraints_en": [
+      "1 ≤ length ≤ 200000",
+      "Lowercase English letters and digits",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "max-consecutive-ones-with-k-flips",
@@ -336,7 +366,16 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1];\nconst a=d.slice(2,2+n);\nlet left=0, zeros=0, best=0;\nfor(let right=0;right<n;right++){\n  if(a[right]===0) zeros++;\n  while(zeros>k){ if(a[left]===0) zeros--; left++; }\n  if(right-left+1>best) best=right-left+1;\n}\nconsole.log(best);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1];\nconst a=d.slice(2,2+n);\nlet best=0;\nfor(let i=0;i<n;i++){\n  let zeros=0;\n  for(let j=i;j<n;j++){\n    if(a[j]===0) zeros++;\n    if(zeros>k) break;\n    if(j-i+1>best) best=j-i+1;\n  }\n}\nconsole.log(best);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1];\nconst a=d.slice(2,2+n);\nlet best=0;\nfor(let i=0;i<n;i++){\n  let zeros=0;\n  for(let j=i;j<n;j++){\n    if(a[j]===0) zeros++;\n    if(zeros>k) break;\n    if(j-i+1>best) best=j-i+1;\n  }\n}\nconsole.log(best);",
+    "statement_en": "## Problem\n\nYou are given an array of zeros and ones and a number k. You may turn at most k zeros into ones, and you want the longest contiguous run of ones you can reach.\n\nFor example, [1, 1, 0, 0, 1, 1, 1] with k = 1 gives 4, from positions 0 to 3 or 2 to 5. [0, 0, 0] with k = 2 gives 2, and [1, 1, 1] with k = 0 gives 3.\n\nA sliding window does it: the window length minus the number of ones inside is the number of flips needed, and that must stay at most k.",
+    "input_format_en": "The first line has n and k. The second line has n values, each 0 or 1.",
+    "output_format_en": "Print the longest length.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "0 ≤ k ≤ n",
+      "Every value is 0 or 1",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "word-ladder-length",
@@ -405,6 +444,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n').map((x)=>x.trim());\nconst begin=lines[0], end=lines[1];\nconst m=Number(lines[2]);\nconst words=lines.slice(3,3+m).filter((w)=>w.length>0);\nfunction diff1(a,b){ let d=0; for(let i=0;i<a.length;i++) if(a[i]!==b[i]){ d++; if(d>1) return false; } return d===1; }\nif(begin===end){ console.log(1); process.exit(0); }\nconst queue=[[begin,1]];\nconst seen=new Set([begin]);\nlet head=0;\nwhile(head<queue.length){\n  const [word, dist]=queue[head++];\n  for(const w of words){\n    if(seen.has(w)) continue;\n    if(diff1(word,w)){\n      if(w===end){ console.log(dist+1); process.exit(0); }\n      seen.add(w);\n      queue.push([w, dist+1]);\n    }\n  }\n}\nconsole.log(0);",
-    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n').map((x)=>x.trim());\nconst begin=lines[0], end=lines[1];\nconst m=Number(lines[2]);\nconst words=lines.slice(3,3+m).filter((w)=>w.length>0);\nfunction diff1(a,b){ let d=0; for(let i=0;i<a.length;i++) if(a[i]!==b[i]) d++; return d===1; }\nlet best=Infinity;\nfunction dfs(word, depth, used){\n  if(word===end){ best=Math.min(best, depth); return; }\n  if(depth>=best) return;\n  for(const w of words){\n    if(used.has(w)) continue;\n    if(diff1(word,w)){ used.add(w); dfs(w, depth+1, used); used.delete(w); }\n  }\n}\ndfs(begin, 1, new Set([begin]));\nconsole.log(best===Infinity?0:best);"
+    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n').map((x)=>x.trim());\nconst begin=lines[0], end=lines[1];\nconst m=Number(lines[2]);\nconst words=lines.slice(3,3+m).filter((w)=>w.length>0);\nfunction diff1(a,b){ let d=0; for(let i=0;i<a.length;i++) if(a[i]!==b[i]) d++; return d===1; }\nlet best=Infinity;\nfunction dfs(word, depth, used){\n  if(word===end){ best=Math.min(best, depth); return; }\n  if(depth>=best) return;\n  for(const w of words){\n    if(used.has(w)) continue;\n    if(diff1(word,w)){ used.add(w); dfs(w, depth+1, used); used.delete(w); }\n  }\n}\ndfs(begin, 1, new Set([begin]));\nconsole.log(best===Infinity?0:best);",
+    "statement_en": "## Problem\n\nYou are given a start word, an end word and a list of words, all of the same length. In one step you may change a single letter of the current word, provided the new word appears in the list. Find the number of words in the shortest chain from the start to the end, counting both ends, or 0 when no chain exists.\n\nFor example, from \"hit\" to \"cog\" with the list [\"hot\",\"dot\",\"dog\",\"lot\",\"log\",\"cog\"] the chain is hit → hot → dot → dog → cog, so the answer is 5.",
+    "input_format_en": "The first line has the start word. The second line has the end word. The third line has the number of words m. Each of the next m lines has one word.",
+    "output_format_en": "Print the number of words in the chain, or 0.",
+    "constraints_en": [
+      "Every word has the same length",
+      "1 ≤ length ≤ 10",
+      "0 ≤ m ≤ 500",
+      "Time limit: 1 second"
+    ]
   }
 ]

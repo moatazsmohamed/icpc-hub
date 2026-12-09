@@ -64,7 +64,14 @@
       }
     ],
     "solution": "const s=require('fs').readFileSync(0,'utf8').trim();\nlet sum=0n;\nfor(const ch of s) sum += BigInt(ch)*BigInt(ch);\nconsole.log(String(sum));",
-    "brute": "const s=require('fs').readFileSync(0,'utf8').trim();\nlet sum=0;\nfor(const ch of s) sum += Number(ch)**2;\nconsole.log(sum);"
+    "brute": "const s=require('fs').readFileSync(0,'utf8').trim();\nlet sum=0;\nfor(const ch of s) sum += Number(ch)**2;\nconsole.log(sum);",
+    "statement_en": "## Problem\n\nYou are given an integer n. Find the sum of the squares of its digits: square every digit and add the squares together.\n\nFor example, 123 gives 1² + 2² + 3² = 1 + 4 + 9 = 14, 4 gives 16, 1000 gives 1 + 0 + 0 + 0 = 1, and 0 gives 0.\n\nThe number can be very large, up to 10^18, so it does not fit comfortably in ordinary arithmetic: treat it as text or digit by digit.",
+    "input_format_en": "A single line with the number n.",
+    "output_format_en": "Print the sum of the squares of the digits of n.",
+    "constraints_en": [
+      "0 ≤ n ≤ 10^18",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "dijkstra-shortest-path",
@@ -134,6 +141,16 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet k=0;\nconst n=d[k++], m=d[k++], s=d[k++];\nconst adj=Array.from({length:n+1},()=>[]);\nfor(let i=0;i<m;i++){ const u=d[k++], v=d[k++], w=d[k++]; adj[u].push([v,w]); adj[v].push([u,w]); }\nconst INF=Infinity;\nconst dist=new Array(n+1).fill(INF);\nconst done=new Array(n+1).fill(false);\ndist[s]=0;\nfor(let it=0;it<n;it++){\n  let u=-1, best=INF;\n  for(let i=1;i<=n;i++) if(!done[i]&&dist[i]<best){ best=dist[i]; u=i; }\n  if(u===-1) break;\n  done[u]=true;\n  for(const [v,w] of adj[u]) if(dist[u]+w<dist[v]) dist[v]=dist[u]+w;\n}\nconst out=[];\nfor(let i=1;i<=n;i++) out.push(dist[i]===INF?-1:dist[i]);\nconsole.log(out.join(' '));",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet k=0;\nconst n=d[k++], m=d[k++], s=d[k++];\nconst edges=[];\nfor(let i=0;i<m;i++){ const u=d[k++], v=d[k++], w=d[k++]; edges.push([u,v,w]); }\nconst INF=Number.MAX_SAFE_INTEGER;\nconst dist=new Array(n+1).fill(INF);\ndist[s]=0;\nfor(let it=0;it<n-1;it++) for(const [u,v,w] of edges){ if(dist[u]<INF&&dist[u]+w<dist[v]) dist[v]=dist[u]+w; if(dist[v]<INF&&dist[v]+w<dist[u]) dist[u]=dist[v]+w; }\nconst out=[];\nfor(let i=1;i<=n;i++) out.push(dist[i]===INF?-1:dist[i]);\nconsole.log(out.join(' '));"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet k=0;\nconst n=d[k++], m=d[k++], s=d[k++];\nconst edges=[];\nfor(let i=0;i<m;i++){ const u=d[k++], v=d[k++], w=d[k++]; edges.push([u,v,w]); }\nconst INF=Number.MAX_SAFE_INTEGER;\nconst dist=new Array(n+1).fill(INF);\ndist[s]=0;\nfor(let it=0;it<n-1;it++) for(const [u,v,w] of edges){ if(dist[u]<INF&&dist[u]+w<dist[v]) dist[v]=dist[u]+w; if(dist[v]<INF&&dist[v]+w<dist[u]) dist[u]=dist[v]+w; }\nconst out=[];\nfor(let i=1;i<=n;i++) out.push(dist[i]===INF?-1:dist[i]);\nconsole.log(out.join(' '));",
+    "statement_en": "## Problem\n\nYou are given an undirected graph with n nodes numbered from 1 to n and m edges, each with a positive weight, plus a starting node s. Find the shortest distance from s to every node.\n\nFor example, with 4 nodes and the edges 1-2 of weight 1, 2-3 of weight 2, 1-3 of weight 5 and 3-4 of weight 1, starting at 1, the distances are 0, 1, 3 and 4. Note that the route to 3 is not the direct edge of weight 5 but 1→2→3, which costs 3.\n\nPrint -1 in place of the distance of a node that is not reachable from s.",
+    "input_format_en": "The first line has n, m and s. Each of the next m lines has u, v and w, an edge between u and v of weight w.",
+    "output_format_en": "Print n numbers separated by spaces: the distance of node 1, then node 2, and so on, with -1 for unreachable nodes.",
+    "constraints_en": [
+      "1 ≤ n ≤ 2000",
+      "0 ≤ m ≤ 20000",
+      "1 ≤ w ≤ 10^9",
+      "The graph is undirected and its weights are positive",
+      "Time limit: 1 second"
+    ]
   }
 ]

@@ -72,7 +72,16 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nlet lo=0, hi=n-1;\nwhile(lo<hi){\n  const mid=(lo+hi)>>1;\n  if(a[mid]<a[mid+1]) lo=mid+1; else hi=mid;\n}\nconsole.log(lo+1);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nfor(let i=0;i<n;i++){\n  const leftOk = i===0 || a[i]>a[i-1];\n  const rightOk = i===n-1 || a[i]>a[i+1];\n  if(leftOk && rightOk){ console.log(i+1); break; }\n}"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nfor(let i=0;i<n;i++){\n  const leftOk = i===0 || a[i]>a[i-1];\n  const rightOk = i===n-1 || a[i]>a[i+1];\n  if(leftOk && rightOk){ console.log(i+1); break; }\n}",
+    "statement_en": "## Problem\n\nYou are given an array of n distinct integers. A peak element is larger than its neighbours: in the middle it must be larger than both the element before and the element after it, at the start it only needs to be larger than the element after it, and at the end only larger than the element before it.\n\nThe array has exactly one peak. Find its position, counting from 1.\n\nFor example, [1, 3, 2] has its peak at position 2 with the value 3, and so does [1, 5, 2].\n\nA single pass works, but the task wants you to use the fact that any peak will do, so you can halve the search along the direction of the slope.",
+    "input_format_en": "The first line has n. The second line has n distinct integers.",
+    "output_format_en": "Print the position of the peak element.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ values ≤ 10^9",
+      "Values are distinct and there is exactly one peak",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "bubble-sort-swap-count",
@@ -144,7 +153,16 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nlet swaps=0;\nconst sort=(arr)=>{\n  if(arr.length<2) return arr;\n  const mid=arr.length>>1;\n  const L=sort(arr.slice(0,mid)), R=sort(arr.slice(mid));\n  const out=[]; let i=0,j=0;\n  while(i<L.length && j<R.length){\n    if(L[i]<=R[j]) out.push(L[i++]);\n    else { swaps += L.length-i; out.push(R[j++]); }\n  }\n  while(i<L.length) out.push(L[i++]);\n  while(j<R.length) out.push(R[j++]);\n  return out;\n};\nsort(a);\nconsole.log(swaps);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nlet swaps=0;\nfor(let i=0;i<n;i++) for(let j=0;j+1<n-i;j++) if(a[j]>a[j+1]){ const t=a[j]; a[j]=a[j+1]; a[j+1]=t; swaps++; }\nconsole.log(swaps);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nlet swaps=0;\nfor(let i=0;i<n;i++) for(let j=0;j+1<n-i;j++) if(a[j]>a[j+1]){ const t=a[j]; a[j]=a[j+1]; a[j+1]=t; swaps++; }\nconsole.log(swaps);",
+    "statement_en": "## Problem\n\nBubble sort walks the array comparing every element with the one after it and swaps them when they are out of order. Count how many swaps it performs to sort the array in increasing order.\n\nFor example, [3, 1, 2] swaps (3,1) and then (3,2), so 2 swaps, while [1, 2, 3] needs none.",
+    "input_format_en": "The first line has n. The second line has n integers.",
+    "output_format_en": "Print the number of swaps.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ values ≤ 10^9",
+      "The answer may be large",
+      "Time limit: 2 seconds"
+    ]
   },
   {
     "slug": "move-zeroes-end",
@@ -216,7 +234,16 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nlet w=0;\nfor(let i=0;i<n;i++) if(a[i]!==0){ const t=a[w]; a[w]=a[i]; a[i]=t; w++; }\nconsole.log(a.join(' '));",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nconst out=a.filter((x)=>x!==0);\nwhile(out.length<n) out.push(0);\nconsole.log(out.join(' '));"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nconst out=a.filter((x)=>x!==0);\nwhile(out.length<n) out.push(0);\nconsole.log(out.join(' '));",
+    "statement_en": "## Problem\n\nYou are given an array of n integers. Move every zero to the end of the array while keeping the order of the other numbers as it was.\n\nFor example, [0, 1, 0, 3, 12] becomes [1, 3, 12, 0, 0], [1, 2, 3] stays as it is, and [0, 0, 0] stays as it is too.",
+    "input_format_en": "The first line has n. The second line has n integers.",
+    "output_format_en": "Print the array after the move, with spaces between the numbers.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ values ≤ 10^9",
+      "The relative order of the other numbers must stay",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "count-vowels-consonants",
@@ -287,7 +314,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').replace(/\\r/g,'').trim();\nconst vowels=new Set(['a','e','i','o','u']);\nlet v=0, c=0;\nfor(const ch of s){ if(vowels.has(ch)) v++; else c++; }\nconsole.log(v+' '+c);",
-    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').replace(/\\r/g,'').trim();\nconst v=(s.match(/[aeiou]/g) ?? []).length;\nconsole.log(v+' '+(s.length-v));"
+    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').replace(/\\r/g,'').trim();\nconst v=(s.match(/[aeiou]/g) ?? []).length;\nconsole.log(v+' '+(s.length-v));",
+    "statement_en": "## Problem\n\nYou are given a string of lowercase English letters. The vowels are a, e, i, o and u, and every other letter is a consonant.\n\nCount the vowels and the consonants in the string.\n\nFor example, \"hello\" holds the vowels e and o and the consonants h, l and l, so the answer is \"2 3\", while \"aeiou\" gives \"5 0\".\n\nPrint the two counts on one line, the vowels first.",
+    "input_format_en": "A single line with the string.",
+    "output_format_en": "Print two numbers separated by a space: the vowels, then the consonants.",
+    "constraints_en": [
+      "1 ≤ length of the string ≤ 100000",
+      "Characters are a-z only",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "count-odd-even-numbers",
@@ -358,7 +393,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nlet even=0, odd=0;\nfor(let i=0;i<n;i++){\n  const x=d[1+i];\n  if(Math.abs(x)%2===0) even++; else odd++;\n}\nconsole.log(even+' '+odd);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nlet even=0, odd=0;\nfor(let i=0;i<n;i++){\n  const x=d[1+i];\n  let r=x;\n  while(r<0) r+=2;\n  while(r>=2) r-=2;\n  if(r===0) even++; else odd++;\n}\nconsole.log(even+' '+odd);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nlet even=0, odd=0;\nfor(let i=0;i<n;i++){\n  const x=d[1+i];\n  let r=x;\n  while(r<0) r+=2;\n  while(r>=2) r-=2;\n  if(r===0) even++; else odd++;\n}\nconsole.log(even+' '+odd);",
+    "statement_en": "## Problem\n\nYou are given an array of n integers. Count how many of them are even and how many are odd.\n\nA number is even when it is divisible by 2 with no remainder, and odd otherwise. Zero counts as even. Negative numbers follow the same rule: -4 is even and -3 is odd.\n\nPrint the two counts on one line, evens first.\n\nFor example, [1, 2, 3, 4] gives \"2 2\", and [-3, 0, 7] gives \"1 2\".",
+    "input_format_en": "The first line has n. The second line has n integers.",
+    "output_format_en": "Print two numbers separated by a space: the count of evens, then the count of odds.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ values ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "longest-consecutive-sequence-len",
@@ -430,6 +473,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst set=new Set(d.slice(1,1+n));\nlet best=0;\nfor(const x of set){\n  if(set.has(x-1)) continue;\n  let len=1, y=x;\n  while(set.has(y+1)){ y++; len++; }\n  if(len>best) best=len;\n}\nconsole.log(best);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=[...new Set(d.slice(1,1+n))].sort((x,y)=>x-y);\nlet best=0, run=0;\nfor(let i=0;i<a.length;i++){\n  if(i>0 && a[i]===a[i-1]+1) run++; else run=1;\n  if(run>best) best=run;\n}\nconsole.log(best);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=[...new Set(d.slice(1,1+n))].sort((x,y)=>x-y);\nlet best=0, run=0;\nfor(let i=0;i<a.length;i++){\n  if(i>0 && a[i]===a[i-1]+1) run++; else run=1;\n  if(run>best) best=run;\n}\nconsole.log(best);",
+    "statement_en": "## Problem\n\nYou are given an array of n integers in no particular order. Find the length of the longest run of consecutive numbers, such as x, x+1, x+2, that appears in the array, whatever their positions.\n\nFor example, [100, 4, 200, 1, 3, 2] has the run 1, 2, 3, 4 of length 4, and [10, 5, 12, 3] has no run longer than 1.",
+    "input_format_en": "The first line has n. The second line has n integers.",
+    "output_format_en": "Print the length of the longest consecutive run.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ values ≤ 10^9",
+      "Values may repeat",
+      "Time limit: 1 second"
+    ]
   }
 ]

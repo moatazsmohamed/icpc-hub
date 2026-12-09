@@ -65,7 +65,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nconst first=new Map();\nlet best=Infinity, val=-1;\nfor(let i=0;i<n;i++){\n  const x=a[i];\n  if(first.has(x)){\n    const dist=i-first.get(x);\n    if(dist<best || (dist===best && first.get(x)<first.get(val))){ best=dist; val=x; }\n  } else first.set(x,i);\n}\nconsole.log(val);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nlet best=Infinity, val=-1;\nfor(let i=0;i<n;i++){\n  for(let j=i+1;j<n;j++){\n    if(a[i]===a[j]){\n      if(j-i<best || (j-i===best && i<firstIdx(a,a[i]))){ best=j-i; val=a[i]; }\n      break;\n    }\n  }\n}\nfunction firstIdx(arr,x){ for(let k=0;k<arr.length;k++) if(arr[k]===x) return k; return -1; }\nconsole.log(val);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nlet best=Infinity, val=-1;\nfor(let i=0;i<n;i++){\n  for(let j=i+1;j<n;j++){\n    if(a[i]===a[j]){\n      if(j-i<best || (j-i===best && i<firstIdx(a,a[i]))){ best=j-i; val=a[i]; }\n      break;\n    }\n  }\n}\nfunction firstIdx(arr,x){ for(let k=0;k<arr.length;k++) if(arr[k]===x) return k; return -1; }\nconsole.log(val);",
+    "statement_en": "## Problem\n\nYou are given an array of n integers. Find the value whose first repeat happens earliest, meaning the value whose second appearance comes before the second appearance of any other repeated value. If no value repeats, print -1.\n\nFor example, in [2, 1, 3, 1, 2] the value 1 appears at positions 2 and 3, while 2 appears at 0 and 4, so 1 repeats first and the answer is 1. And [1, 2, 3] gives -1.\n\nWhat is wanted is not the first value met twice in a scan, but the one whose repeat happens soonest.",
+    "input_format_en": "The first line has n. The second line has n integers.",
+    "output_format_en": "Print the first repeating value, or -1.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ values ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "reverse-vowels-only",
@@ -133,7 +141,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim().split('');\nconst isV=(c)=>'aeiou'.includes(c);\nlet i=0, j=s.length-1;\nwhile(i<j){\n  while(i<j&&!isV(s[i])) i++;\n  while(i<j&&!isV(s[j])) j--;\n  if(i<j){ const t=s[i]; s[i]=s[j]; s[j]=t; i++; j--; }\n}\nconsole.log(s.join(''));",
-    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconst vowels=[];\nfor(const c of s) if('aeiou'.includes(c)) vowels.push(c);\nvowels.reverse();\nlet out='', k=0;\nfor(const c of s){ if('aeiou'.includes(c)) out+=vowels[k++]; else out+=c; }\nconsole.log(out);"
+    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconst vowels=[];\nfor(const c of s) if('aeiou'.includes(c)) vowels.push(c);\nvowels.reverse();\nlet out='', k=0;\nfor(const c of s){ if('aeiou'.includes(c)) out+=vowels[k++]; else out+=c; }\nconsole.log(out);",
+    "statement_en": "## Problem\n\nYou are given a string of lowercase English letters. Reverse the order of the vowels (a, e, i, o, u) only and leave every other character where it is.\n\nFor example, \"hello\" holds the vowels e and o, which swap to give \"holle\"; \"leetcode\" becomes \"leotcede\"; and \"xyz\" has no vowels, so it stays as it is.\n\nYou can collect the vowels and put them back in reverse, or use two pointers from the ends and swap whenever both sides hold a vowel.",
+    "input_format_en": "A single line with the string.",
+    "output_format_en": "Print the string with its vowels reversed.",
+    "constraints_en": [
+      "1 ≤ length of the string ≤ 200000",
+      "Lowercase English letters",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "count-pairs-divisible-by-k",
@@ -202,7 +218,16 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1];\nconst cnt=new Map();\nfor(let i=0;i<n;i++){\n  let r=((d[2+i]%k)+k)%k;\n  cnt.set(r,(cnt.get(r)??0)+1);\n}\nlet res=0;\nfor(const [r,c] of cnt){\n  if(r===0) res += c*(c-1)/2;\n  else {\n    const o=k-r;\n    if(o>r) res += c*(cnt.get(o)??0);\n    else if(o===r) res += c*(c-1)/2;\n  }\n}\nconsole.log(res);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1];\nconst a=d.slice(2,2+n);\nlet c=0;\nfor(let i=0;i<n;i++) for(let j=i+1;j<n;j++) if((a[i]+a[j])%k===0) c++;\nconsole.log(c);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1];\nconst a=d.slice(2,2+n);\nlet c=0;\nfor(let i=0;i<n;i++) for(let j=i+1;j<n;j++) if((a[i]+a[j])%k===0) c++;\nconsole.log(c);",
+    "statement_en": "## Problem\n\nYou are given an array of n integers and a number k. Count the pairs (i < j) whose sum is divisible by k.\n\nFor example, [1, 2, 3, 4, 5] with k = 5 has only the pairs (1,4) and (2,3), so 2.\n\nEvery pair counts once, and the order does not matter.",
+    "input_format_en": "The first line has n and k. The second line has n integers.",
+    "output_format_en": "Print the number of pairs.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "1 ≤ k ≤ 10^9",
+      "-10^9 ≤ values ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "bitwise-and-range",
@@ -269,7 +294,14 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(BigInt);\nlet l=d[0], r=d[1];\nlet shift=0n;\nwhile(l<r){ l>>=1n; r>>=1n; shift++; }\nconsole.log(String(l<<shift));",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(BigInt);\nlet l=d[0], r=d[1];\nlet res=l;\nfor(let x=l;x<=r;x++) res&=x;\nconsole.log(String(res));"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(BigInt);\nlet l=d[0], r=d[1];\nlet res=l;\nfor(let x=l;x<=r;x++) res&=x;\nconsole.log(String(res));",
+    "statement_en": "## Problem\n\nYou are given two numbers l and r. Find the bitwise AND of every integer from l to r.\n\nFor example, l = 5 and r = 7 give 5 AND 6 AND 7, which is 101 AND 110 AND 111 = 100 = 4. l = 0 and r = 0 give 0, and l = 1 and r = 4 give 0.\n\nWalking over every number can be far too slow for a wide range. Notice that AND clears every bit that differs between l and r, so you can shrink the range by shifting right.",
+    "input_format_en": "A single line with l and r.",
+    "output_format_en": "Print the AND of the range.",
+    "constraints_en": [
+      "0 ≤ l ≤ r ≤ 10^18",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "count-pairs-with-sum-less-than-k",
@@ -337,7 +369,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1];\nconst a=d.slice(2,2+n).sort((x,y)=>x-y);\nlet l=0, r=n-1, res=0;\nwhile(l<r){\n  if(a[l]+a[r]<k){ res+=r-l; l++; }\n  else r--;\n}\nconsole.log(res);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1];\nconst a=d.slice(2,2+n);\nlet c=0;\nfor(let i=0;i<n;i++) for(let j=i+1;j<n;j++) if(a[i]+a[j]<k) c++;\nconsole.log(c);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1];\nconst a=d.slice(2,2+n);\nlet c=0;\nfor(let i=0;i<n;i++) for(let j=i+1;j<n;j++) if(a[i]+a[j]<k) c++;\nconsole.log(c);",
+    "statement_en": "## Problem\n\nYou are given an array of n integers and a number k. Count the pairs (i < j) whose sum is smaller than k.\n\nFor example, [1, 2, 3, 4, 5] with k = 7 gives (1,2), (1,3), (1,4), (1,5), (2,3) and (2,4), so the answer is 6.\n\nEvery pair counts once and the order does not matter.",
+    "input_format_en": "The first line has n and k. The second line has n integers.",
+    "output_format_en": "Print the number of pairs.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ values and k ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "longest-arithmetic-subarray",
@@ -405,6 +445,14 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nif(n<2){ console.log(n); process.exit(0); }\nlet best=2, cur=2;\nfor(let i=2;i<n;i++){\n  if(a[i]-a[i-1]===a[i-1]-a[i-2]) cur++;\n  else cur=2;\n  if(cur>best) best=cur;\n}\nconsole.log(best);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nlet best=Math.min(n,2);\nfor(let i=0;i<n;i++){\n  for(let j=i+1;j<n;j++){\n    const diff=a[j]-a[j-1];\n    let k=j+1;\n    while(k<n && a[k]-a[k-1]===diff) k++;\n    best=Math.max(best, k-i);\n    break;\n  }\n}\nconsole.log(best);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nlet best=Math.min(n,2);\nfor(let i=0;i<n;i++){\n  for(let j=i+1;j<n;j++){\n    const diff=a[j]-a[j-1];\n    let k=j+1;\n    while(k<n && a[k]-a[k-1]===diff) k++;\n    best=Math.max(best, k-i);\n    break;\n  }\n}\nconsole.log(best);",
+    "statement_en": "## Problem\n\nYou are given an array of n integers. Find the length of the longest contiguous subarray in which the difference between every two neighbouring elements is the same.\n\nFor example, [3, 6, 9, 12] always differs by 3, so the answer is 4. In [9, 4, 7, 2, 10] the longest such run is [4, 7, 10] with difference 3, so the answer is 3. In [1, 2, 4] the longest is 2.\n\nAny two neighbouring elements already form a run, so start at length 2 and keep extending while the difference stays the same.",
+    "input_format_en": "The first line has n. The second line has n integers.",
+    "output_format_en": "Print the length of the longest arithmetic subarray.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ values ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   }
 ]

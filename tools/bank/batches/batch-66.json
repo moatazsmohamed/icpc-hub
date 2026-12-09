@@ -1,646 +1,726 @@
 [
- {
-  "slug": "maximum-product-of-three",
-  "code": "A",
-  "title": "أكبر حاصل ضرب لثلاثة أعداد",
-  "title_en": "Maximum Product of Three Numbers",
-  "topic": "Math",
-  "difficulty": "Easy",
-  "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح، فيهم موجب وسالب وصفر. المطلوب أكبر حاصل ضرب ممكن من ضرب أي ثلاثة أعداد مختلفة المواضع.\n\nخلي بالك إن ضرب عددين سالبين بيدي موجب، فممكن الأكبر يطلع من الضلعين السالبين مع أكبر عدد موجب.\n\nمثال: [1, 2, 3, 4] أكبر حاصل ضرب 2 × 3 × 4 = 24. ومثال تاني: [−10, −10, 1, 3, 2] الأفضل (−10) × (−10) × 3 = 300.",
-  "input_format": "السطر الأول فيه n. السطر التاني فيه n عدد صحيح.",
-  "output_format": "اطبع عدد صحيح واحد: أكبر حاصل ضرب.",
-  "constraints": [
-   "3 ≤ n ≤ 1000",
-   "−1000 ≤ a[i] ≤ 1000",
-   "الزمن المتاح: 1 ثانية",
-   "الذاكرة المتاحة: 256 ميجابايت"
-  ],
-  "points": 100,
-  "samples": [
-   {
-    "input": "4\n1 2 3 4\n",
-    "output": "24\n"
-   },
-   {
-    "input": "5\n-10 -10 1 3 2\n",
-    "output": "300\n"
-   }
-  ],
-  "tests": [
-   {
-    "input": "4\n1 2 3 4\n",
-    "is_sample": true
-   },
-   {
-    "input": "5\n-10 -10 1 3 2\n",
-    "is_sample": true
-   },
-   {
-    "input": "3\n-1 -2 -3\n"
-   },
-   {
-    "input": "3\n0 0 0\n"
-   },
-   {
-    "input": "4\n-5 2 3 4\n"
-   },
-   {
-    "input": "5\n-1000 -999 1000 999 0\n"
-   },
-   {
-    "input": "6\n-1 2 -3 4 -5 6\n"
-   }
-  ],
-  "hints": [
-   {
-    "level": 1,
-    "title": "توجيه عام",
-    "text": "المرشحين المحتملين قليلين: أكبر ثلاثة أعداد، أو أصغر عددين مع أكبر عدد."
-   },
-   {
-    "level": 2,
-    "title": "أقرب للحل",
-    "text": "رتب المصفوفة، وبعدها قارن حاصل ضرب آخر ثلاثة مع حاصل ضرب أول اتنين مع الأخير."
-   },
-   {
-    "level": 3,
-    "title": "شبه الحل",
-    "text": "بعد الترتيب: max(a[n−1]×a[n−2]×a[n−3], a[0]×a[1]×a[n−1]) واطبعه."
-   }
-  ],
-  "solution": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0];\nconst a = src.slice(1, 1 + n).sort((x, y) => x - y);\nconst top = a[n - 1] * a[n - 2] * a[n - 3];\nconst low = a[0] * a[1] * a[n - 1];\nconsole.log(Math.max(top, low));",
-  "brute": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0];\nconst a = src.slice(1, 1 + n);\nlet best = -Infinity;\nfor (let i = 0; i < n; i += 1) for (let j = i + 1; j < n; j += 1) for (let k = j + 1; k < n; k += 1) {\n  const p = a[i] * a[j] * a[k];\n  if (p > best) best = p;\n}\nconsole.log(best);"
- },
- {
-  "slug": "longest-bitonic-subsequence",
-  "code": "B",
-  "title": "أطول متتالية صاعدة ثم هابطة",
-  "title_en": "Longest Bitonic Subsequence",
-  "topic": "DP",
-  "difficulty": "Medium",
-  "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح. المطلوب طول أطول متتالية جزئية (مش لازم تكون متصلة) بتزيد بشكل صارم لحد قمة وبعدها تقل بشكل صارم.\n\nمسموح إن المتتالية تكون صاعدة بس أو هابطة بس، والقمة بتتحسب مرة واحدة.\n\nمثال: [1, 11, 2, 10, 4, 5, 2, 1] أطول متتالية هي 1 11 10 5 2 1 بطول 6، ومثال تاني: [1, 2, 3] أطول واحدة صاعدة بطول 3.",
-  "input_format": "السطر الأول فيه n. السطر التاني فيه n عدد صحيح.",
-  "output_format": "اطبع عدد صحيح واحد: طول أطول متتالية.",
-  "constraints": [
-   "1 ≤ n ≤ 1000",
-   "−10^9 ≤ a[i] ≤ 10^9",
-   "الزمن المتاح: 1 ثانية",
-   "الذاكرة المتاحة: 256 ميجابايت"
-  ],
-  "points": 100,
-  "samples": [
-   {
-    "input": "8\n1 11 2 10 4 5 2 1\n",
-    "output": "6\n"
-   },
-   {
-    "input": "3\n1 2 3\n",
-    "output": "3\n"
-   }
-  ],
-  "tests": [
-   {
-    "input": "8\n1 11 2 10 4 5 2 1\n",
-    "is_sample": true
-   },
-   {
-    "input": "3\n1 2 3\n",
-    "is_sample": true
-   },
-   {
-    "input": "1\n5\n"
-   },
-   {
-    "input": "4\n4 3 2 1\n"
-   },
-   {
-    "input": "5\n1 3 5 4 2\n"
-   },
-   {
-    "input": "6\n2 1 3 2 4 3\n"
-   },
-   {
-    "input": "7\n10 22 9 33 21 50 41\n"
-   }
-  ],
-  "hints": [
-   {
-    "level": 1,
-    "title": "توجيه عام",
-    "text": "أي متتالية زي دي ليها قمة، فجرب كل عنصر يبقى القمة."
-   },
-   {
-    "level": 2,
-    "title": "أقرب للحل",
-    "text": "لو عرفت أطول متتالية صاعدة بتنتهي عند كل عنصر، وأطول هابطة بتبدأ منه، تقدر تحسب الطول."
-   },
-   {
-    "level": 3,
-    "title": "شبه الحل",
-    "text": "احسب inc من الشمال و dec من اليمين، والجواب أكبر قيمة inc[i] + dec[i] − 1."
-   }
-  ],
-  "solution": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0];\nconst a = src.slice(1, 1 + n);\nconst inc = new Array(n).fill(1);\nfor (let i = 0; i < n; i += 1) {\n  let best = 0;\n  for (let j = 0; j < i; j += 1) if (a[j] < a[i] && inc[j] > best) best = inc[j];\n  inc[i] = best + 1;\n}\nconst dec = new Array(n).fill(1);\nfor (let i = n - 1; i >= 0; i -= 1) {\n  let best = 0;\n  for (let j = n - 1; j > i; j -= 1) if (a[j] < a[i] && dec[j] > best) best = dec[j];\n  dec[i] = best + 1;\n}\nlet answer = 0;\nfor (let i = 0; i < n; i += 1) answer = Math.max(answer, inc[i] + dec[i] - 1);\nconsole.log(answer);",
-  "brute": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0];\nconst a = src.slice(1, 1 + n);\nconst tails = [];\nconst lenLeft = new Array(n).fill(1);\nfor (let i = 0; i < n; i += 1) {\n  let lo = 0, hi = tails.length;\n  while (lo < hi) { const mid = (lo + hi) >> 1; if (tails[mid] < a[i]) lo = mid + 1; else hi = mid; }\n  tails[lo] = a[i];\n  lenLeft[i] = lo + 1;\n}\nconst tails2 = [];\nconst lenRight = new Array(n).fill(1);\nfor (let i = n - 1; i >= 0; i -= 1) {\n  let lo = 0, hi = tails2.length;\n  while (lo < hi) { const mid = (lo + hi) >> 1; if (tails2[mid] < a[i]) lo = mid + 1; else hi = mid; }\n  tails2[lo] = a[i];\n  lenRight[i] = lo + 1;\n}\nlet best = 0;\nfor (let i = 0; i < n; i += 1) best = Math.max(best, lenLeft[i] + lenRight[i] - 1);\nconsole.log(best);"
- },
- {
-  "slug": "min-additions-to-balance",
-  "code": "C",
-  "title": "أقل إضافات لموازنة الأقواس",
-  "title_en": "Minimum Additions to Balance Brackets",
-  "topic": "Strings",
-  "difficulty": "Easy",
-  "statement_ar": "## المسألة\n\nعندك نص فيه قوسين بس: ( و ). المطلوب أقل عدد أقواس تضيفه في أي مكان عشان النص يبقى متوازن.\n\nالنص المتوازن معناه كل قوس فاتح ليه قوس قافل بعده، ومفيش قوس قافل من غير فاتح قبله.\n\nمثال: ())( → محتاج قوس فاتح في الأول وقوس قافل في الآخر، فالجواب 2. والنص (( )) متوازن من الأول فالجواب 0.",
-  "input_format": "سطر واحد فيه النص.",
-  "output_format": "اطبع عدد صحيح واحد: أقل عدد إضافات.",
-  "constraints": [
-   "1 ≤ طول النص ≤ 2000",
-   "النص فيه ( و ) بس",
-   "الزمن المتاح: 1 ثانية",
-   "الذاكرة المتاحة: 256 ميجابايت"
-  ],
-  "points": 100,
-  "samples": [
-   {
-    "input": "())(\n",
-    "output": "2\n"
-   },
-   {
-    "input": "(())\n",
-    "output": "0\n"
-   }
-  ],
-  "tests": [
-   {
-    "input": "())(\n",
-    "is_sample": true
-   },
-   {
-    "input": "(())\n",
-    "is_sample": true
-   },
-   {
-    "input": "(\n"
-   },
-   {
-    "input": ")\n"
-   },
-   {
-    "input": "))))\n"
-   },
-   {
-    "input": "()()()\n"
-   },
-   {
-    "input": ")(())(\n"
-   }
-  ],
-  "hints": [
-   {
-    "level": 1,
-    "title": "توجيه عام",
-    "text": "امشي على النص وقيس كل مرة بكام قوس فاتح لسه مفتوح."
-   },
-   {
-    "level": 2,
-    "title": "أقرب للحل",
-    "text": "أي قوس قافل بيوصل وانت مش فاتح حاجة لازم يتضاف قبله قوس فاتح."
-   },
-   {
-    "level": 3,
-    "title": "شبه الحل",
-    "text": "عدّاد balance يزيد مع ( ويقل مع )؛ لو قل عن صفر زوّد الإضافات وارجعه صفر، وفي الآخر ضيف الـ balance الباقي."
-   }
-  ],
-  "solution": "const s = require('fs').readFileSync(0, 'utf8').trim();\nlet balance = 0, added = 0;\nfor (const ch of s) {\n  if (ch === '(') balance += 1;\n  else {\n    if (balance === 0) added += 1;\n    else balance -= 1;\n  }\n}\nconsole.log(added + balance);",
-  "brute": "const s = require('fs').readFileSync(0, 'utf8').trim();\nconst n = s.length;\nconst INF = Infinity;\nconst dp = Array.from({ length: n + 1 }, () => new Array(n + 2).fill(INF));\ndp[0][0] = 0;\nfor (let i = 0; i < n; i += 1) {\n  for (let depth = 0; depth <= n; depth += 1) {\n    if (dp[i][depth] === INF) continue;\n    if (s[i] === '(') {\n      dp[i + 1][depth + 1] = Math.min(dp[i + 1][depth + 1], dp[i][depth]);\n      if (depth > 0) dp[i + 1][depth - 1] = Math.min(dp[i + 1][depth - 1], dp[i][depth] + 1);\n    } else {\n      if (depth > 0) dp[i + 1][depth - 1] = Math.min(dp[i + 1][depth - 1], dp[i][depth]);\n      dp[i + 1][depth] = Math.min(dp[i + 1][depth], dp[i][depth] + 1);\n    }\n  }\n}\nlet best = INF;\nfor (let depth = 0; depth <= n; depth += 1) best = Math.min(best, dp[n][depth] + depth);\nconsole.log(best);"
- },
- {
-  "slug": "sort-by-frequency",
-  "code": "D",
-  "title": "ترتيب حسب التكرار",
-  "title_en": "Sort By Frequency",
-  "topic": "Data Structures",
-  "difficulty": "Medium",
-  "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح. المطلوب ترتيبها بحيث القيم اللي بتتكرر أكتر تيجي الأول، ولو قيمتين ليهم نفس عدد التكرار، الأصغر قيمة تيجي الأول.\n\nاطبع المصفوفة بعد الترتيب مفصولة بمسافات.\n\nمثال: [4, 5, 6, 5, 4, 3] → 4 و5 كل واحد اتكرر مرتين، و6 و3 مرة، فالترتيب 4 4 5 5 3 6 (لأن 4 أصغر من 5، و3 أصغر من 6).",
-  "input_format": "السطر الأول فيه n. السطر التاني فيه n عدد صحيح.",
-  "output_format": "اطبع القيم بعد الترتيب مفصولة بمسافات.",
-  "constraints": [
-   "1 ≤ n ≤ 200000",
-   "−10^9 ≤ a[i] ≤ 10^9",
-   "الزمن المتاح: 1 ثانية",
-   "الذاكرة المتاحة: 256 ميجابايت"
-  ],
-  "points": 100,
-  "samples": [
-   {
-    "input": "6\n4 5 6 5 4 3\n",
-    "output": "4 4 5 5 3 6\n"
-   },
-   {
-    "input": "3\n7 7 7\n",
-    "output": "7 7 7\n"
-   }
-  ],
-  "tests": [
-   {
-    "input": "6\n4 5 6 5 4 3\n",
-    "is_sample": true
-   },
-   {
-    "input": "3\n7 7 7\n",
-    "is_sample": true
-   },
-   {
-    "input": "1\n0\n"
-   },
-   {
-    "input": "4\n2 2 1 1\n"
-   },
-   {
-    "input": "5\n-1 0 -1 0 5\n"
-   },
-   {
-    "input": "7\n3 1 2 3 1 2 3\n"
-   },
-   {
-    "input": "6\n9 8 8 7 7 7\n"
-   }
-  ],
-  "hints": [
-   {
-    "level": 1,
-    "title": "توجيه عام",
-    "text": "محتاج تعرف عدد تكرار كل قيمة الأول، وبعدها ترتب بالقاعدة."
-   },
-   {
-    "level": 2,
-    "title": "أقرب للحل",
-    "text": "استخدم خريطة للعد، وبعدها رتب القيم بمقارنة: التكرار الأكبر الأول، ولو اتساوى الأصغر قيمة الأول."
-   },
-   {
-    "level": 3,
-    "title": "شبه الحل",
-    "text": "اعمل Map للعد، رتب مفاتيحها بـ (count[b] − count[a]) أو (a − b) لو التكرار متساوي، وبعدها كرر كل قيمة بعدد تكرارها."
-   }
-  ],
-  "solution": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0];\nconst a = src.slice(1, 1 + n);\nconst count = new Map();\nfor (const x of a) count.set(x, (count.get(x) || 0) + 1);\nconst keys = [...count.keys()].sort((x, y) => {\n  const d = count.get(y) - count.get(x);\n  return d !== 0 ? d : x - y;\n});\nconst out = [];\nfor (const k of keys) for (let i = 0; i < count.get(k); i += 1) out.push(k);\nconsole.log(out.join(' '));",
-  "brute": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0];\nconst a = src.slice(1, 1 + n);\nconst counts = [];\nfor (let i = 0; i < n; i += 1) {\n  let c = 0;\n  for (let j = 0; j < n; j += 1) if (a[j] === a[i]) c += 1;\n  counts.push(c);\n}\nconst idx = a.map((_, i) => i);\nfor (let i = 1; i < n; i += 1) {\n  const cur = idx[i];\n  let j = i - 1;\n  while (j >= 0 && (counts[idx[j]] < counts[cur] || (counts[idx[j]] === counts[cur] && a[idx[j]] > a[cur]))) {\n    idx[j + 1] = idx[j];\n    j -= 1;\n  }\n  idx[j + 1] = cur;\n}\nconsole.log(idx.map((i) => a[i]).join(' '));"
- },
- {
-  "slug": "prefix-xor-queries",
-  "code": "E",
-  "title": "استعلامات XOR على المقاطع",
-  "title_en": "Range XOR Queries",
-  "topic": "Data Structures",
-  "difficulty": "Easy",
-  "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح غير سالب، وعندك q استعلام، كل استعلام فيه l و r.\n\nالمطلوب لكل استعلام قيمة XOR لكل عناصر المصفوفة من الموضع l للموضع r (المواضع بتبدأ من 1).\n\nمثال: المصفوفة [1, 3, 5, 7] والاستعلام 2 4 → 3 XOR 5 XOR 7 = 1. والاستعلام 1 1 → 1.",
-  "input_format": "السطر الأول فيه n و q. السطر التاني فيه n عدد صحيح. بعدهم q سطر، كل سطر فيه l و r.",
-  "output_format": "اطبع q سطر، كل سطر فيه قيمة XOR للمقطع.",
-  "constraints": [
-   "1 ≤ n, q ≤ 2000",
-   "0 ≤ a[i] < 2^30",
-   "1 ≤ l ≤ r ≤ n",
-   "الزمن المتاح: 1 ثانية",
-   "الذاكرة المتاحة: 256 ميجابايت"
-  ],
-  "points": 100,
-  "samples": [
-   {
-    "input": "4 2\n1 3 5 7\n2 4\n1 1\n",
-    "output": "1\n1\n"
-   },
-   {
-    "input": "3 1\n0 0 0\n1 3\n",
-    "output": "0\n"
-   }
-  ],
-  "tests": [
-   {
-    "input": "4 2\n1 3 5 7\n2 4\n1 1\n",
-    "is_sample": true
-   },
-   {
-    "input": "3 1\n0 0 0\n1 3\n",
-    "is_sample": true
-   },
-   {
-    "input": "1 1\n5\n1 1\n"
-   },
-   {
-    "input": "5 2\n1 2 4 8 16\n1 5\n3 3\n"
-   },
-   {
-    "input": "4 3\n7 7 7 7\n1 4\n2 3\n1 2\n"
-   },
-   {
-    "input": "6 2\n1 1 2 2 3 3\n1 6\n2 5\n"
-   },
-   {
-    "input": "5 3\n1000000 524288 7 0 1\n2 4\n1 5\n4 5\n"
-   }
-  ],
-  "hints": [
-   {
-    "level": 1,
-    "title": "توجيه عام",
-    "text": "لو حسبت XOR لكل استعلام من الأول، هتكرر شغل كتير لما q تكبر."
-   },
-   {
-    "level": 2,
-    "title": "أقرب للحل",
-    "text": "خزّن XOR كل العناصر من البداية لحد كل موضع."
-   },
-   {
-    "level": 3,
-    "title": "شبه الحل",
-    "text": "خلي px[i] = a[1] XOR ... XOR a[i]، وقيمة المقطع l..r هي px[r] XOR px[l−1]."
-   }
-  ],
-  "solution": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0], q = src[1];\nconst a = src.slice(2, 2 + n);\nconst px = new Array(n + 1).fill(0);\nfor (let i = 1; i <= n; i += 1) px[i] = px[i - 1] ^ a[i - 1];\nconst out = [];\nlet p = 2 + n;\nfor (let i = 0; i < q; i += 1) {\n  const l = src[p++], r = src[p++];\n  out.push(px[r] ^ px[l - 1]);\n}\nconsole.log(out.join('\\n'));",
-  "brute": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0], q = src[1];\nconst a = src.slice(2, 2 + n);\nconst out = [];\nlet p = 2 + n;\nfor (let i = 0; i < q; i += 1) {\n  const l = src[p++], r = src[p++];\n  let value = 0;\n  for (let j = l - 1; j < r; j += 1) value ^= a[j];\n  out.push(value);\n}\nconsole.log(out.join('\\n'));"
- },
- {
-  "slug": "count-ways-to-score",
-  "code": "F",
-  "title": "عدد طرق تكوين النقاط",
-  "title_en": "Ways to Reach a Score",
-  "topic": "DP",
-  "difficulty": "Medium",
-  "statement_ar": "## المسألة\n\nفي لعبة، المتسابق بياخد نقاط على شكل 3 أو 5 أو 10 في كل خطوة، والترتيب مهم (يعني 3 بعدها 5 مختلف عن 5 بعدها 3).\n\nالمطلوب عدد الطرق المختلفة اللي تقدر توصل بيها لمجموع نقاط n بالظبط، والباقي على 1,000,000,007.\n\nمثال: n = 8 فيه طريقتين: 3+5 و 5+3. و n = 3 فيه طريقة واحدة. و n = 1 مفيش أي طريقة فالجواب 0.",
-  "input_format": "سطر واحد فيه العدد n.",
-  "output_format": "اطبع عدد صحيح واحد: عدد الطرق modulo 1,000,000,007.",
-  "constraints": [
-   "0 ≤ n ≤ 30",
-   "الزمن المتاح: 1 ثانية",
-   "الذاكرة المتاحة: 256 ميجابايت"
-  ],
-  "points": 100,
-  "samples": [
-   {
-    "input": "8\n",
-    "output": "2\n"
-   },
-   {
-    "input": "3\n",
-    "output": "1\n"
-   }
-  ],
-  "tests": [
-   {
-    "input": "8\n",
-    "is_sample": true
-   },
-   {
-    "input": "3\n",
-    "is_sample": true
-   },
-   {
-    "input": "0\n"
-   },
-   {
-    "input": "1\n"
-   },
-   {
-    "input": "10\n"
-   },
-   {
-    "input": "30\n"
-   }
-  ],
-  "hints": [
-   {
-    "level": 1,
-    "title": "توجيه عام",
-    "text": "الخطوة الأخيرة كانت 3 أو 5 أو 10، فعدد طرق الوصول لـ n مبني على اللي قبله."
-   },
-   {
-    "level": 2,
-    "title": "أقرب للحل",
-    "text": "خلي ways[i] عدد طرق الوصول للمجموع i، وابدأ من ways[0] = 1."
-   },
-   {
-    "level": 3,
-    "title": "شبه الحل",
-    "text": "لكل i من 1 لـ n: ways[i] = ways[i−3] + ways[i−5] + ways[i−10] (مع تجاهل السالب)، وكل الجمع بالباقي."
-   }
-  ],
-  "solution": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nconst MOD = 1000000007;\nconst ways = new Array(n + 1).fill(0);\nways[0] = 1;\nfor (let i = 1; i <= n; i += 1) {\n  for (const step of [3, 5, 10]) if (i - step >= 0) ways[i] = (ways[i] + ways[i - step]) % MOD;\n}\nconsole.log(ways[n]);",
-  "brute": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nconst go = (left) => {\n  if (left === 0) return 1;\n  if (left < 0) return 0;\n  return go(left - 3) + go(left - 5) + go(left - 10);\n};\nconsole.log(go(n) % 1000000007);"
- },
- {
-  "slug": "wildcard-parenthesis-check",
-  "code": "G",
-  "title": "أقواس فيها حرف بديل",
-  "title_en": "Valid Parenthesis With Wildcards",
-  "topic": "Strings",
-  "difficulty": "Hard",
-  "statement_ar": "## المسألة\n\nعندك نص فيه تلات أنواع من الحروف: ( و ) و *.\n\nالحرف * ممكن يبقى قوس فاتح أو قوس قافل أو يتحول لحرف فاضي، وانت تختار. المطلوب تعرف لو فيه أي اختيار بيخلي النص متوازن.\n\nاطبع YES لو ممكن و NO لو مستحيل.\n\nمثال: (*) ممكن تبقى () فالجواب YES. والنص ((* مستحيل فالجواب NO. والنص * لوحده ممكن يبقى فاضي فالجواب YES.",
-  "input_format": "سطر واحد فيه النص.",
-  "output_format": "اطبع YES أو NO.",
-  "constraints": [
-   "1 ≤ طول النص ≤ 2000",
-   "النص فيه ( و ) و * بس",
-   "الزمن المتاح: 1 ثانية",
-   "الذاكرة المتاحة: 256 ميجابايت"
-  ],
-  "points": 100,
-  "samples": [
-   {
-    "input": "(*)\n",
-    "output": "YES\n"
-   },
-   {
-    "input": "((*\n",
-    "output": "NO\n"
-   }
-  ],
-  "tests": [
-   {
-    "input": "(*)\n",
-    "is_sample": true
-   },
-   {
-    "input": "((*\n",
-    "is_sample": true
-   },
-   {
-    "input": "*\n"
-   },
-   {
-    "input": "()\n"
-   },
-   {
-    "input": ")*(\n"
-   },
-   {
-    "input": "***\n"
-   },
-   {
-    "input": "(((*\n"
-   }
-  ],
-  "hints": [
-   {
-    "level": 1,
-    "title": "توجيه عام",
-    "text": "مش محتاج تجرب كل اختيارات الـ *، محتاج تعرف مدى العمق الممكن في كل خطوة."
-   },
-   {
-    "level": 2,
-    "title": "أقرب للحل",
-    "text": "امشي على النص وحافظ على أقل عمق وأكبر عمق ممكنين بعد كل حرف، ولو أكبر عمق بقى سالب يبقى مستحيل."
-   },
-   {
-    "level": 3,
-    "title": "شبه الحل",
-    "text": "lo و hi بيزيدوا مع ( وينقصوا مع )، والـ * بيوسّع المدى؛ صحّح lo لصفر لو بقى سالب، وفي الآخر اطبع YES لو lo = 0."
-   }
-  ],
-  "solution": "const s = require('fs').readFileSync(0, 'utf8').trim();\nlet lo = 0, hi = 0;\nfor (const ch of s) {\n  if (ch === '(') { lo += 1; hi += 1; }\n  else if (ch === ')') { lo -= 1; hi -= 1; }\n  else { lo -= 1; hi += 1; }\n  if (hi < 0) { console.log('NO'); process.exit(0); }\n  if (lo < 0) lo = 0;\n}\nconsole.log(lo === 0 ? 'YES' : 'NO');",
-  "brute": "const s = require('fs').readFileSync(0, 'utf8').trim();\nlet states = new Set([0]);\nfor (const ch of s) {\n  const next = new Set();\n  for (const depth of states) {\n    if (ch === '(') next.add(depth + 1);\n    else if (ch === ')') { if (depth > 0) next.add(depth - 1); }\n    else { next.add(depth); next.add(depth + 1); if (depth > 0) next.add(depth - 1); }\n  }\n  states = next;\n  if (states.size === 0) break;\n}\nconsole.log(states.has(0) ? 'YES' : 'NO');"
- },
- {
-  "slug": "count-numbers-with-four-divisors",
-  "code": "H",
-  "title": "أعداد ليها أربع قواسم",
-  "title_en": "Numbers With Exactly Four Divisors",
-  "topic": "Number Theory",
-  "difficulty": "Medium",
-  "statement_ar": "## المسألة\n\nعندك عدد n. المطلوب عدد الأعداد الصحيحة من 1 لـ n اللي عدد قواسمها الموجبة أربعة بالظبط.\n\nمثال: 6 قواسمه 1 و2 و3 و6، فأربعة بالظبط. و8 قواسمه 1 و2 و4 و8، فأربعة. لكن 4 قواسمه 1 و2 و4، فتلاتة بس. فلو n = 8 الجواب 2 (6 و8).",
-  "input_format": "سطر واحد فيه العدد n.",
-  "output_format": "اطبع عدد صحيح واحد: عدد الأعداد اللي قواسمها أربعة.",
-  "constraints": [
-   "1 ≤ n ≤ 5000",
-   "الزمن المتاح: 1 ثانية",
-   "الذاكرة المتاحة: 256 ميجابايت"
-  ],
-  "points": 100,
-  "samples": [
-   {
-    "input": "8\n",
-    "output": "2\n"
-   },
-   {
-    "input": "1\n",
-    "output": "0\n"
-   }
-  ],
-  "tests": [
-   {
-    "input": "8\n",
-    "is_sample": true
-   },
-   {
-    "input": "1\n",
-    "is_sample": true
-   },
-   {
-    "input": "6\n"
-   },
-   {
-    "input": "10\n"
-   },
-   {
-    "input": "100\n"
-   },
-   {
-    "input": "1000\n"
-   },
-   {
-    "input": "5000\n"
-   }
-  ],
-  "hints": [
-   {
-    "level": 1,
-    "title": "توجيه عام",
-    "text": "لو عدّيت قواسم كل عدد لوحده، هتكرر شغل كتير."
-   },
-   {
-    "level": 2,
-    "title": "أقرب للحل",
-    "text": "في طريقة أسرع: أي عدد له أربع قواسم لازم يكون إما مكعب عدد أولي، أو حاصل ضرب عددين أوليين مختلفين."
-   },
-   {
-    "level": 3,
-    "title": "شبه الحل",
-    "text": "اعمل غربال للأعداد الأولية لحد n، وعدّ الأعداد من شكل p³ اللي ≤ n، وعدّ أزواج الأعداد الأولية p<q اللي p×q ≤ n."
-   }
-  ],
-  "solution": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nconst isPrime = new Array(n + 1).fill(true);\nif (n >= 0) isPrime[0] = false;\nif (n >= 1) isPrime[1] = false;\nfor (let i = 2; i * i <= n; i += 1) if (isPrime[i]) for (let j = i * i; j <= n; j += i) isPrime[j] = false;\nconst primes = [];\nfor (let i = 2; i <= n; i += 1) if (isPrime[i]) primes.push(i);\nlet total = 0;\nfor (const p of primes) if (p * p * p <= n) total += 1;\nfor (let i = 0; i < primes.length; i += 1) {\n  for (let j = i + 1; j < primes.length; j += 1) {\n    if (primes[i] * primes[j] > n) break;\n    total += 1;\n  }\n}\nconsole.log(total);",
-  "brute": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nlet total = 0;\nfor (let x = 1; x <= n; x += 1) {\n  let divisors = 0;\n  for (let d = 1; d * d <= x; d += 1) {\n    if (x % d !== 0) continue;\n    divisors += d * d === x ? 1 : 2;\n  }\n  if (divisors === 4) total += 1;\n}\nconsole.log(total);"
- },
- {
-  "slug": "minimum-swaps-to-sort",
-  "code": "I",
-  "title": "أقل عدد تبديلات للترتيب",
-  "title_en": "Minimum Swaps to Sort",
-  "topic": "Data Structures",
-  "difficulty": "Medium",
-  "statement_ar": "## المسألة\n\nعندك تبديل (permutation) للأعداد من 1 لـ n، يعني كل عدد من 1 لـ n ظاهر مرة واحدة بالظبط.\n\nالمطلوب أقل عدد تبديلات بين أي عنصرين عشان ترتب المصفوفة تصاعديًا.\n\nمثال: [2, 1, 3] محتاج تبديلة واحدة (2 و1). و[3, 1, 2] محتاج تبديلتين. و[1, 2, 3] مرتب من الأول فالجواب 0.",
-  "input_format": "السطر الأول فيه n. السطر التاني فيه n عدد صحيح.",
-  "output_format": "اطبع عدد صحيح واحد: أقل عدد تبديلات.",
-  "constraints": [
-   "1 ≤ n ≤ 2000",
-   "المصفوفة تبديل للأعداد من 1 لـ n",
-   "الزمن المتاح: 1 ثانية",
-   "الذاكرة المتاحة: 256 ميجابايت"
-  ],
-  "points": 100,
-  "samples": [
-   {
-    "input": "3\n2 1 3\n",
-    "output": "1\n"
-   },
-   {
-    "input": "3\n3 1 2\n",
-    "output": "2\n"
-   }
-  ],
-  "tests": [
-   {
-    "input": "3\n2 1 3\n",
-    "is_sample": true
-   },
-   {
-    "input": "3\n3 1 2\n",
-    "is_sample": true
-   },
-   {
-    "input": "1\n1\n"
-   },
-   {
-    "input": "4\n1 2 3 4\n"
-   },
-   {
-    "input": "4\n4 3 2 1\n"
-   },
-   {
-    "input": "5\n2 3 4 5 1\n"
-   },
-   {
-    "input": "6\n3 4 1 2 6 5\n"
-   }
-  ],
-  "hints": [
-   {
-    "level": 1,
-    "title": "توجيه عام",
-    "text": "أي تبديل بيتحلل لدورات، وكل دورة طولها L محتاجة L − 1 تبديلة."
-   },
-   {
-    "level": 2,
-    "title": "أقرب للحل",
-    "text": "امشي على المواضع، ولو الموضع فيه قيمة مش مكانها، ابدأ دورة وامشي ورا القيم لحد ما ترجع لنقطة البداية."
-   },
-   {
-    "level": 3,
-    "title": "شبه الحل",
-    "text": "لكل دورة طولها L زوّد L − 1 على العداد، ومجموع كل الدورات هو الجواب."
-   }
-  ],
-  "solution": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0];\nconst a = src.slice(1, 1 + n);\nconst seen = new Array(n).fill(false);\nlet swaps = 0;\nfor (let i = 0; i < n; i += 1) {\n  if (seen[i]) continue;\n  let length = 0;\n  let j = i;\n  while (!seen[j]) { seen[j] = true; j = a[j] - 1; length += 1; }\n  swaps += length - 1;\n}\nconsole.log(swaps);",
-  "brute": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0];\nconst a = src.slice(1, 1 + n);\nlet swaps = 0;\nfor (let i = 0; i < n; i += 1) {\n  while (a[i] !== i + 1) {\n    const target = a[i] - 1;\n    const tmp = a[target];\n    a[target] = a[i];\n    a[i] = tmp;\n    swaps += 1;\n  }\n}\nconsole.log(swaps);"
- }
+  {
+    "slug": "maximum-product-of-three",
+    "code": "A",
+    "title": "أكبر حاصل ضرب لثلاثة أعداد",
+    "title_en": "Maximum Product of Three Numbers",
+    "topic": "Math",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح، فيهم موجب وسالب وصفر. المطلوب أكبر حاصل ضرب ممكن من ضرب أي ثلاثة أعداد مختلفة المواضع.\n\nخلي بالك إن ضرب عددين سالبين بيدي موجب، فممكن الأكبر يطلع من الضلعين السالبين مع أكبر عدد موجب.\n\nمثال: [1, 2, 3, 4] أكبر حاصل ضرب 2 × 3 × 4 = 24. ومثال تاني: [−10, −10, 1, 3, 2] الأفضل (−10) × (−10) × 3 = 300.",
+    "input_format": "السطر الأول فيه n. السطر التاني فيه n عدد صحيح.",
+    "output_format": "اطبع عدد صحيح واحد: أكبر حاصل ضرب.",
+    "constraints": [
+      "3 ≤ n ≤ 1000",
+      "−1000 ≤ a[i] ≤ 1000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "4\n1 2 3 4\n",
+        "output": "24\n"
+      },
+      {
+        "input": "5\n-10 -10 1 3 2\n",
+        "output": "300\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "4\n1 2 3 4\n",
+        "is_sample": true
+      },
+      {
+        "input": "5\n-10 -10 1 3 2\n",
+        "is_sample": true
+      },
+      {
+        "input": "3\n-1 -2 -3\n"
+      },
+      {
+        "input": "3\n0 0 0\n"
+      },
+      {
+        "input": "4\n-5 2 3 4\n"
+      },
+      {
+        "input": "5\n-1000 -999 1000 999 0\n"
+      },
+      {
+        "input": "6\n-1 2 -3 4 -5 6\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 1,
+        "title": "توجيه عام",
+        "text": "المرشحين المحتملين قليلين: أكبر ثلاثة أعداد، أو أصغر عددين مع أكبر عدد."
+      },
+      {
+        "level": 2,
+        "title": "أقرب للحل",
+        "text": "رتب المصفوفة، وبعدها قارن حاصل ضرب آخر ثلاثة مع حاصل ضرب أول اتنين مع الأخير."
+      },
+      {
+        "level": 3,
+        "title": "شبه الحل",
+        "text": "بعد الترتيب: max(a[n−1]×a[n−2]×a[n−3], a[0]×a[1]×a[n−1]) واطبعه."
+      }
+    ],
+    "solution": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0];\nconst a = src.slice(1, 1 + n).sort((x, y) => x - y);\nconst top = a[n - 1] * a[n - 2] * a[n - 3];\nconst low = a[0] * a[1] * a[n - 1];\nconsole.log(Math.max(top, low));",
+    "brute": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0];\nconst a = src.slice(1, 1 + n);\nlet best = -Infinity;\nfor (let i = 0; i < n; i += 1) for (let j = i + 1; j < n; j += 1) for (let k = j + 1; k < n; k += 1) {\n  const p = a[i] * a[j] * a[k];\n  if (p > best) best = p;\n}\nconsole.log(best);",
+    "statement_en": "## Problem\n\nYou are given an array of n integers holding positives, negatives and zeros. Find the largest product of any three elements at different positions.\n\nKeep in mind that two negatives multiply to a positive, so the largest product may come from the two smallest numbers together with the largest positive.\n\nFor example, [1, 2, 3, 4] gives 2 × 3 × 4 = 24, and [-10, -10, 1, 3, 2] gives (-10) × (-10) × 3 = 300.",
+    "input_format_en": "The first line has n. The second line has n integers.",
+    "output_format_en": "Print a single integer: the largest product.",
+    "constraints_en": [
+      "3 ≤ n ≤ 1000",
+      "−1000 ≤ a[i] ≤ 1000",
+      "Time limit: 1 second",
+      "Memory limit: 256 megabytes"
+    ]
+  },
+  {
+    "slug": "longest-bitonic-subsequence",
+    "code": "B",
+    "title": "أطول متتالية صاعدة ثم هابطة",
+    "title_en": "Longest Bitonic Subsequence",
+    "topic": "DP",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح. المطلوب طول أطول متتالية جزئية (مش لازم تكون متصلة) بتزيد بشكل صارم لحد قمة وبعدها تقل بشكل صارم.\n\nمسموح إن المتتالية تكون صاعدة بس أو هابطة بس، والقمة بتتحسب مرة واحدة.\n\nمثال: [1, 11, 2, 10, 4, 5, 2, 1] أطول متتالية هي 1 11 10 5 2 1 بطول 6، ومثال تاني: [1, 2, 3] أطول واحدة صاعدة بطول 3.",
+    "input_format": "السطر الأول فيه n. السطر التاني فيه n عدد صحيح.",
+    "output_format": "اطبع عدد صحيح واحد: طول أطول متتالية.",
+    "constraints": [
+      "1 ≤ n ≤ 1000",
+      "−10^9 ≤ a[i] ≤ 10^9",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "8\n1 11 2 10 4 5 2 1\n",
+        "output": "6\n"
+      },
+      {
+        "input": "3\n1 2 3\n",
+        "output": "3\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "8\n1 11 2 10 4 5 2 1\n",
+        "is_sample": true
+      },
+      {
+        "input": "3\n1 2 3\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n5\n"
+      },
+      {
+        "input": "4\n4 3 2 1\n"
+      },
+      {
+        "input": "5\n1 3 5 4 2\n"
+      },
+      {
+        "input": "6\n2 1 3 2 4 3\n"
+      },
+      {
+        "input": "7\n10 22 9 33 21 50 41\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 1,
+        "title": "توجيه عام",
+        "text": "أي متتالية زي دي ليها قمة، فجرب كل عنصر يبقى القمة."
+      },
+      {
+        "level": 2,
+        "title": "أقرب للحل",
+        "text": "لو عرفت أطول متتالية صاعدة بتنتهي عند كل عنصر، وأطول هابطة بتبدأ منه، تقدر تحسب الطول."
+      },
+      {
+        "level": 3,
+        "title": "شبه الحل",
+        "text": "احسب inc من الشمال و dec من اليمين، والجواب أكبر قيمة inc[i] + dec[i] − 1."
+      }
+    ],
+    "solution": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0];\nconst a = src.slice(1, 1 + n);\nconst inc = new Array(n).fill(1);\nfor (let i = 0; i < n; i += 1) {\n  let best = 0;\n  for (let j = 0; j < i; j += 1) if (a[j] < a[i] && inc[j] > best) best = inc[j];\n  inc[i] = best + 1;\n}\nconst dec = new Array(n).fill(1);\nfor (let i = n - 1; i >= 0; i -= 1) {\n  let best = 0;\n  for (let j = n - 1; j > i; j -= 1) if (a[j] < a[i] && dec[j] > best) best = dec[j];\n  dec[i] = best + 1;\n}\nlet answer = 0;\nfor (let i = 0; i < n; i += 1) answer = Math.max(answer, inc[i] + dec[i] - 1);\nconsole.log(answer);",
+    "brute": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0];\nconst a = src.slice(1, 1 + n);\nconst tails = [];\nconst lenLeft = new Array(n).fill(1);\nfor (let i = 0; i < n; i += 1) {\n  let lo = 0, hi = tails.length;\n  while (lo < hi) { const mid = (lo + hi) >> 1; if (tails[mid] < a[i]) lo = mid + 1; else hi = mid; }\n  tails[lo] = a[i];\n  lenLeft[i] = lo + 1;\n}\nconst tails2 = [];\nconst lenRight = new Array(n).fill(1);\nfor (let i = n - 1; i >= 0; i -= 1) {\n  let lo = 0, hi = tails2.length;\n  while (lo < hi) { const mid = (lo + hi) >> 1; if (tails2[mid] < a[i]) lo = mid + 1; else hi = mid; }\n  tails2[lo] = a[i];\n  lenRight[i] = lo + 1;\n}\nlet best = 0;\nfor (let i = 0; i < n; i += 1) best = Math.max(best, lenLeft[i] + lenRight[i] - 1);\nconsole.log(best);",
+    "statement_en": "## Problem\n\nYou are given an array of n integers. Find the length of the longest subsequence, not necessarily contiguous, that increases strictly up to a peak and then decreases strictly.\n\nThe subsequence may only increase or only decrease, and the peak counts once.\n\nFor example, [1, 11, 2, 10, 4, 5, 2, 1] has the longest bitonic subsequence 1 11 10 5 2 1 of length 6, and [1, 2, 3] has 3 by increasing only.",
+    "input_format_en": "The first line has n. The second line has n integers.",
+    "output_format_en": "Print a single integer: the length of the longest subsequence.",
+    "constraints_en": [
+      "1 ≤ n ≤ 1000",
+      "−10^9 ≤ a[i] ≤ 10^9",
+      "Time limit: 1 second",
+      "Memory limit: 256 megabytes"
+    ]
+  },
+  {
+    "slug": "min-additions-to-balance",
+    "code": "C",
+    "title": "أقل إضافات لموازنة الأقواس",
+    "title_en": "Minimum Additions to Balance Brackets",
+    "topic": "Strings",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك نص فيه قوسين بس: ( و ). المطلوب أقل عدد أقواس تضيفه في أي مكان عشان النص يبقى متوازن.\n\nالنص المتوازن معناه كل قوس فاتح ليه قوس قافل بعده، ومفيش قوس قافل من غير فاتح قبله.\n\nمثال: ())( → محتاج قوس فاتح في الأول وقوس قافل في الآخر، فالجواب 2. والنص (( )) متوازن من الأول فالجواب 0.",
+    "input_format": "سطر واحد فيه النص.",
+    "output_format": "اطبع عدد صحيح واحد: أقل عدد إضافات.",
+    "constraints": [
+      "1 ≤ طول النص ≤ 2000",
+      "النص فيه ( و ) بس",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "())(\n",
+        "output": "2\n"
+      },
+      {
+        "input": "(())\n",
+        "output": "0\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "())(\n",
+        "is_sample": true
+      },
+      {
+        "input": "(())\n",
+        "is_sample": true
+      },
+      {
+        "input": "(\n"
+      },
+      {
+        "input": ")\n"
+      },
+      {
+        "input": "))))\n"
+      },
+      {
+        "input": "()()()\n"
+      },
+      {
+        "input": ")(())(\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 1,
+        "title": "توجيه عام",
+        "text": "امشي على النص وقيس كل مرة بكام قوس فاتح لسه مفتوح."
+      },
+      {
+        "level": 2,
+        "title": "أقرب للحل",
+        "text": "أي قوس قافل بيوصل وانت مش فاتح حاجة لازم يتضاف قبله قوس فاتح."
+      },
+      {
+        "level": 3,
+        "title": "شبه الحل",
+        "text": "عدّاد balance يزيد مع ( ويقل مع )؛ لو قل عن صفر زوّد الإضافات وارجعه صفر، وفي الآخر ضيف الـ balance الباقي."
+      }
+    ],
+    "solution": "const s = require('fs').readFileSync(0, 'utf8').trim();\nlet balance = 0, added = 0;\nfor (const ch of s) {\n  if (ch === '(') balance += 1;\n  else {\n    if (balance === 0) added += 1;\n    else balance -= 1;\n  }\n}\nconsole.log(added + balance);",
+    "brute": "const s = require('fs').readFileSync(0, 'utf8').trim();\nconst n = s.length;\nconst INF = Infinity;\nconst dp = Array.from({ length: n + 1 }, () => new Array(n + 2).fill(INF));\ndp[0][0] = 0;\nfor (let i = 0; i < n; i += 1) {\n  for (let depth = 0; depth <= n; depth += 1) {\n    if (dp[i][depth] === INF) continue;\n    if (s[i] === '(') {\n      dp[i + 1][depth + 1] = Math.min(dp[i + 1][depth + 1], dp[i][depth]);\n      if (depth > 0) dp[i + 1][depth - 1] = Math.min(dp[i + 1][depth - 1], dp[i][depth] + 1);\n    } else {\n      if (depth > 0) dp[i + 1][depth - 1] = Math.min(dp[i + 1][depth - 1], dp[i][depth]);\n      dp[i + 1][depth] = Math.min(dp[i + 1][depth], dp[i][depth] + 1);\n    }\n  }\n}\nlet best = INF;\nfor (let depth = 0; depth <= n; depth += 1) best = Math.min(best, dp[n][depth] + depth);\nconsole.log(best);",
+    "statement_en": "## Problem\n\nYou are given a string holding only the brackets ( and ). Find the smallest number of brackets to insert anywhere so that the string becomes balanced.\n\nA balanced string is one where every opening bracket has a closing bracket after it, and no closing bracket comes without an opening one before it.\n\nFor example, ())( needs an opening bracket at the start and a closing one at the end, so 2, while (()) is already balanced, so 0.",
+    "input_format_en": "A single line with the string.",
+    "output_format_en": "Print a single integer: the smallest number of insertions.",
+    "constraints_en": [
+      "1 ≤ length of the string ≤ 2000",
+      "The string holds only ( and )",
+      "Time limit: 1 second",
+      "Memory limit: 256 megabytes"
+    ]
+  },
+  {
+    "slug": "sort-by-frequency",
+    "code": "D",
+    "title": "ترتيب حسب التكرار",
+    "title_en": "Sort By Frequency",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح. المطلوب ترتيبها بحيث القيم اللي بتتكرر أكتر تيجي الأول، ولو قيمتين ليهم نفس عدد التكرار، الأصغر قيمة تيجي الأول.\n\nاطبع المصفوفة بعد الترتيب مفصولة بمسافات.\n\nمثال: [4, 5, 6, 5, 4, 3] → 4 و5 كل واحد اتكرر مرتين، و6 و3 مرة، فالترتيب 4 4 5 5 3 6 (لأن 4 أصغر من 5، و3 أصغر من 6).",
+    "input_format": "السطر الأول فيه n. السطر التاني فيه n عدد صحيح.",
+    "output_format": "اطبع القيم بعد الترتيب مفصولة بمسافات.",
+    "constraints": [
+      "1 ≤ n ≤ 200000",
+      "−10^9 ≤ a[i] ≤ 10^9",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "6\n4 5 6 5 4 3\n",
+        "output": "4 4 5 5 3 6\n"
+      },
+      {
+        "input": "3\n7 7 7\n",
+        "output": "7 7 7\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "6\n4 5 6 5 4 3\n",
+        "is_sample": true
+      },
+      {
+        "input": "3\n7 7 7\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n0\n"
+      },
+      {
+        "input": "4\n2 2 1 1\n"
+      },
+      {
+        "input": "5\n-1 0 -1 0 5\n"
+      },
+      {
+        "input": "7\n3 1 2 3 1 2 3\n"
+      },
+      {
+        "input": "6\n9 8 8 7 7 7\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 1,
+        "title": "توجيه عام",
+        "text": "محتاج تعرف عدد تكرار كل قيمة الأول، وبعدها ترتب بالقاعدة."
+      },
+      {
+        "level": 2,
+        "title": "أقرب للحل",
+        "text": "استخدم خريطة للعد، وبعدها رتب القيم بمقارنة: التكرار الأكبر الأول، ولو اتساوى الأصغر قيمة الأول."
+      },
+      {
+        "level": 3,
+        "title": "شبه الحل",
+        "text": "اعمل Map للعد، رتب مفاتيحها بـ (count[b] − count[a]) أو (a − b) لو التكرار متساوي، وبعدها كرر كل قيمة بعدد تكرارها."
+      }
+    ],
+    "solution": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0];\nconst a = src.slice(1, 1 + n);\nconst count = new Map();\nfor (const x of a) count.set(x, (count.get(x) || 0) + 1);\nconst keys = [...count.keys()].sort((x, y) => {\n  const d = count.get(y) - count.get(x);\n  return d !== 0 ? d : x - y;\n});\nconst out = [];\nfor (const k of keys) for (let i = 0; i < count.get(k); i += 1) out.push(k);\nconsole.log(out.join(' '));",
+    "brute": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0];\nconst a = src.slice(1, 1 + n);\nconst counts = [];\nfor (let i = 0; i < n; i += 1) {\n  let c = 0;\n  for (let j = 0; j < n; j += 1) if (a[j] === a[i]) c += 1;\n  counts.push(c);\n}\nconst idx = a.map((_, i) => i);\nfor (let i = 1; i < n; i += 1) {\n  const cur = idx[i];\n  let j = i - 1;\n  while (j >= 0 && (counts[idx[j]] < counts[cur] || (counts[idx[j]] === counts[cur] && a[idx[j]] > a[cur]))) {\n    idx[j + 1] = idx[j];\n    j -= 1;\n  }\n  idx[j + 1] = cur;\n}\nconsole.log(idx.map((i) => a[i]).join(' '));",
+    "statement_en": "## Problem\n\nYou are given an array of n integers. Sort it so that values that occur more often come first, and among values with the same count the smaller value comes first.\n\nPrint the sorted array separated by spaces.\n\nFor example, [4, 5, 6, 5, 4, 3] gives 4 4 5 5 3 6: 4 and 5 both appear twice and 6 and 3 once, with 4 before 5 and 3 before 6 because it is smaller.",
+    "input_format_en": "The first line has n. The second line has n integers.",
+    "output_format_en": "Print the values in that order, separated by spaces.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "−10^9 ≤ a[i] ≤ 10^9",
+      "Time limit: 1 second",
+      "Memory limit: 256 megabytes"
+    ]
+  },
+  {
+    "slug": "prefix-xor-queries",
+    "code": "E",
+    "title": "استعلامات XOR على المقاطع",
+    "title_en": "Range XOR Queries",
+    "topic": "Data Structures",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح غير سالب، وعندك q استعلام، كل استعلام فيه l و r.\n\nالمطلوب لكل استعلام قيمة XOR لكل عناصر المصفوفة من الموضع l للموضع r (المواضع بتبدأ من 1).\n\nمثال: المصفوفة [1, 3, 5, 7] والاستعلام 2 4 → 3 XOR 5 XOR 7 = 1. والاستعلام 1 1 → 1.",
+    "input_format": "السطر الأول فيه n و q. السطر التاني فيه n عدد صحيح. بعدهم q سطر، كل سطر فيه l و r.",
+    "output_format": "اطبع q سطر، كل سطر فيه قيمة XOR للمقطع.",
+    "constraints": [
+      "1 ≤ n, q ≤ 2000",
+      "0 ≤ a[i] < 2^30",
+      "1 ≤ l ≤ r ≤ n",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "4 2\n1 3 5 7\n2 4\n1 1\n",
+        "output": "1\n1\n"
+      },
+      {
+        "input": "3 1\n0 0 0\n1 3\n",
+        "output": "0\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "4 2\n1 3 5 7\n2 4\n1 1\n",
+        "is_sample": true
+      },
+      {
+        "input": "3 1\n0 0 0\n1 3\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 1\n5\n1 1\n"
+      },
+      {
+        "input": "5 2\n1 2 4 8 16\n1 5\n3 3\n"
+      },
+      {
+        "input": "4 3\n7 7 7 7\n1 4\n2 3\n1 2\n"
+      },
+      {
+        "input": "6 2\n1 1 2 2 3 3\n1 6\n2 5\n"
+      },
+      {
+        "input": "5 3\n1000000 524288 7 0 1\n2 4\n1 5\n4 5\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 1,
+        "title": "توجيه عام",
+        "text": "لو حسبت XOR لكل استعلام من الأول، هتكرر شغل كتير لما q تكبر."
+      },
+      {
+        "level": 2,
+        "title": "أقرب للحل",
+        "text": "خزّن XOR كل العناصر من البداية لحد كل موضع."
+      },
+      {
+        "level": 3,
+        "title": "شبه الحل",
+        "text": "خلي px[i] = a[1] XOR ... XOR a[i]، وقيمة المقطع l..r هي px[r] XOR px[l−1]."
+      }
+    ],
+    "solution": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0], q = src[1];\nconst a = src.slice(2, 2 + n);\nconst px = new Array(n + 1).fill(0);\nfor (let i = 1; i <= n; i += 1) px[i] = px[i - 1] ^ a[i - 1];\nconst out = [];\nlet p = 2 + n;\nfor (let i = 0; i < q; i += 1) {\n  const l = src[p++], r = src[p++];\n  out.push(px[r] ^ px[l - 1]);\n}\nconsole.log(out.join('\\n'));",
+    "brute": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0], q = src[1];\nconst a = src.slice(2, 2 + n);\nconst out = [];\nlet p = 2 + n;\nfor (let i = 0; i < q; i += 1) {\n  const l = src[p++], r = src[p++];\n  let value = 0;\n  for (let j = l - 1; j < r; j += 1) value ^= a[j];\n  out.push(value);\n}\nconsole.log(out.join('\\n'));",
+    "statement_en": "## Problem\n\nYou are given an array of n non-negative integers and q queries, each with a pair l and r. For every query, report the XOR of all elements from position l to position r, with positions counted from 1.\n\nFor example, for [1, 3, 5, 7] the query 2 4 gives 3 XOR 5 XOR 7 = 1, and the query 1 1 gives 1.",
+    "input_format_en": "The first line has n and q. The second line has n integers. Each of the next q lines has l and r.",
+    "output_format_en": "Print q lines, one per query, each with the XOR of that range.",
+    "constraints_en": [
+      "1 ≤ n, q ≤ 2000",
+      "0 ≤ a[i] < 2^30",
+      "1 ≤ l ≤ r ≤ n",
+      "Time limit: 1 second",
+      "Memory limit: 256 megabytes"
+    ]
+  },
+  {
+    "slug": "count-ways-to-score",
+    "code": "F",
+    "title": "عدد طرق تكوين النقاط",
+    "title_en": "Ways to Reach a Score",
+    "topic": "DP",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nفي لعبة، المتسابق بياخد نقاط على شكل 3 أو 5 أو 10 في كل خطوة، والترتيب مهم (يعني 3 بعدها 5 مختلف عن 5 بعدها 3).\n\nالمطلوب عدد الطرق المختلفة اللي تقدر توصل بيها لمجموع نقاط n بالظبط، والباقي على 1,000,000,007.\n\nمثال: n = 8 فيه طريقتين: 3+5 و 5+3. و n = 3 فيه طريقة واحدة. و n = 1 مفيش أي طريقة فالجواب 0.",
+    "input_format": "سطر واحد فيه العدد n.",
+    "output_format": "اطبع عدد صحيح واحد: عدد الطرق modulo 1,000,000,007.",
+    "constraints": [
+      "0 ≤ n ≤ 30",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "8\n",
+        "output": "2\n"
+      },
+      {
+        "input": "3\n",
+        "output": "1\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "8\n",
+        "is_sample": true
+      },
+      {
+        "input": "3\n",
+        "is_sample": true
+      },
+      {
+        "input": "0\n"
+      },
+      {
+        "input": "1\n"
+      },
+      {
+        "input": "10\n"
+      },
+      {
+        "input": "30\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 1,
+        "title": "توجيه عام",
+        "text": "الخطوة الأخيرة كانت 3 أو 5 أو 10، فعدد طرق الوصول لـ n مبني على اللي قبله."
+      },
+      {
+        "level": 2,
+        "title": "أقرب للحل",
+        "text": "خلي ways[i] عدد طرق الوصول للمجموع i، وابدأ من ways[0] = 1."
+      },
+      {
+        "level": 3,
+        "title": "شبه الحل",
+        "text": "لكل i من 1 لـ n: ways[i] = ways[i−3] + ways[i−5] + ways[i−10] (مع تجاهل السالب)، وكل الجمع بالباقي."
+      }
+    ],
+    "solution": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nconst MOD = 1000000007;\nconst ways = new Array(n + 1).fill(0);\nways[0] = 1;\nfor (let i = 1; i <= n; i += 1) {\n  for (const step of [3, 5, 10]) if (i - step >= 0) ways[i] = (ways[i] + ways[i - step]) % MOD;\n}\nconsole.log(ways[n]);",
+    "brute": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nconst go = (left) => {\n  if (left === 0) return 1;\n  if (left < 0) return 0;\n  return go(left - 3) + go(left - 5) + go(left - 10);\n};\nconsole.log(go(n) % 1000000007);",
+    "statement_en": "## Problem\n\nIn a game a player scores 3, 5 or 10 points per move, and the order of the moves matters, so 3 then 5 is different from 5 then 3.\n\nCount the different ways to reach a total of exactly n points, modulo 1,000,000,007.\n\nFor example, n = 8 has the two ways 3+5 and 5+3, n = 3 has one way, and n = 1 has none, so 0.",
+    "input_format_en": "A single line with the number n.",
+    "output_format_en": "Print a single integer: the number of ways modulo 1,000,000,007.",
+    "constraints_en": [
+      "0 ≤ n ≤ 30",
+      "Time limit: 1 second",
+      "Memory limit: 256 megabytes"
+    ]
+  },
+  {
+    "slug": "wildcard-parenthesis-check",
+    "code": "G",
+    "title": "أقواس فيها حرف بديل",
+    "title_en": "Valid Parenthesis With Wildcards",
+    "topic": "Strings",
+    "difficulty": "Hard",
+    "statement_ar": "## المسألة\n\nعندك نص فيه تلات أنواع من الحروف: ( و ) و *.\n\nالحرف * ممكن يبقى قوس فاتح أو قوس قافل أو يتحول لحرف فاضي، وانت تختار. المطلوب تعرف لو فيه أي اختيار بيخلي النص متوازن.\n\nاطبع YES لو ممكن و NO لو مستحيل.\n\nمثال: (*) ممكن تبقى () فالجواب YES. والنص ((* مستحيل فالجواب NO. والنص * لوحده ممكن يبقى فاضي فالجواب YES.",
+    "input_format": "سطر واحد فيه النص.",
+    "output_format": "اطبع YES أو NO.",
+    "constraints": [
+      "1 ≤ طول النص ≤ 2000",
+      "النص فيه ( و ) و * بس",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "(*)\n",
+        "output": "YES\n"
+      },
+      {
+        "input": "((*\n",
+        "output": "NO\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "(*)\n",
+        "is_sample": true
+      },
+      {
+        "input": "((*\n",
+        "is_sample": true
+      },
+      {
+        "input": "*\n"
+      },
+      {
+        "input": "()\n"
+      },
+      {
+        "input": ")*(\n"
+      },
+      {
+        "input": "***\n"
+      },
+      {
+        "input": "(((*\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 1,
+        "title": "توجيه عام",
+        "text": "مش محتاج تجرب كل اختيارات الـ *، محتاج تعرف مدى العمق الممكن في كل خطوة."
+      },
+      {
+        "level": 2,
+        "title": "أقرب للحل",
+        "text": "امشي على النص وحافظ على أقل عمق وأكبر عمق ممكنين بعد كل حرف، ولو أكبر عمق بقى سالب يبقى مستحيل."
+      },
+      {
+        "level": 3,
+        "title": "شبه الحل",
+        "text": "lo و hi بيزيدوا مع ( وينقصوا مع )، والـ * بيوسّع المدى؛ صحّح lo لصفر لو بقى سالب، وفي الآخر اطبع YES لو lo = 0."
+      }
+    ],
+    "solution": "const s = require('fs').readFileSync(0, 'utf8').trim();\nlet lo = 0, hi = 0;\nfor (const ch of s) {\n  if (ch === '(') { lo += 1; hi += 1; }\n  else if (ch === ')') { lo -= 1; hi -= 1; }\n  else { lo -= 1; hi += 1; }\n  if (hi < 0) { console.log('NO'); process.exit(0); }\n  if (lo < 0) lo = 0;\n}\nconsole.log(lo === 0 ? 'YES' : 'NO');",
+    "brute": "const s = require('fs').readFileSync(0, 'utf8').trim();\nlet states = new Set([0]);\nfor (const ch of s) {\n  const next = new Set();\n  for (const depth of states) {\n    if (ch === '(') next.add(depth + 1);\n    else if (ch === ')') { if (depth > 0) next.add(depth - 1); }\n    else { next.add(depth); next.add(depth + 1); if (depth > 0) next.add(depth - 1); }\n  }\n  states = next;\n  if (states.size === 0) break;\n}\nconsole.log(states.has(0) ? 'YES' : 'NO');",
+    "statement_en": "## Problem\n\nYou are given a string made of three kinds of characters: (, ) and *.\n\nThe character * may stand for an opening parenthesis, a closing parenthesis, or nothing at all, and you choose which. Decide whether some choice makes the whole string a balanced sequence of parentheses.\n\nPrint YES if it is possible and NO if it is not.\n\nFor example, (*) can become (), so the answer is YES; ((* cannot be balanced, so NO; and a single * can become nothing, so YES.",
+    "input_format_en": "A single line with the string.",
+    "output_format_en": "Print YES or NO.",
+    "constraints_en": [
+      "1 ≤ length of the string ≤ 2000",
+      "The string contains only (, ) and *",
+      "Time limit: 1 second",
+      "Memory limit: 256 megabytes"
+    ]
+  },
+  {
+    "slug": "count-numbers-with-four-divisors",
+    "code": "H",
+    "title": "أعداد ليها أربع قواسم",
+    "title_en": "Numbers With Exactly Four Divisors",
+    "topic": "Number Theory",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك عدد n. المطلوب عدد الأعداد الصحيحة من 1 لـ n اللي عدد قواسمها الموجبة أربعة بالظبط.\n\nمثال: 6 قواسمه 1 و2 و3 و6، فأربعة بالظبط. و8 قواسمه 1 و2 و4 و8، فأربعة. لكن 4 قواسمه 1 و2 و4، فتلاتة بس. فلو n = 8 الجواب 2 (6 و8).",
+    "input_format": "سطر واحد فيه العدد n.",
+    "output_format": "اطبع عدد صحيح واحد: عدد الأعداد اللي قواسمها أربعة.",
+    "constraints": [
+      "1 ≤ n ≤ 5000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "8\n",
+        "output": "2\n"
+      },
+      {
+        "input": "1\n",
+        "output": "0\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "8\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n",
+        "is_sample": true
+      },
+      {
+        "input": "6\n"
+      },
+      {
+        "input": "10\n"
+      },
+      {
+        "input": "100\n"
+      },
+      {
+        "input": "1000\n"
+      },
+      {
+        "input": "5000\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 1,
+        "title": "توجيه عام",
+        "text": "لو عدّيت قواسم كل عدد لوحده، هتكرر شغل كتير."
+      },
+      {
+        "level": 2,
+        "title": "أقرب للحل",
+        "text": "في طريقة أسرع: أي عدد له أربع قواسم لازم يكون إما مكعب عدد أولي، أو حاصل ضرب عددين أوليين مختلفين."
+      },
+      {
+        "level": 3,
+        "title": "شبه الحل",
+        "text": "اعمل غربال للأعداد الأولية لحد n، وعدّ الأعداد من شكل p³ اللي ≤ n، وعدّ أزواج الأعداد الأولية p<q اللي p×q ≤ n."
+      }
+    ],
+    "solution": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nconst isPrime = new Array(n + 1).fill(true);\nif (n >= 0) isPrime[0] = false;\nif (n >= 1) isPrime[1] = false;\nfor (let i = 2; i * i <= n; i += 1) if (isPrime[i]) for (let j = i * i; j <= n; j += i) isPrime[j] = false;\nconst primes = [];\nfor (let i = 2; i <= n; i += 1) if (isPrime[i]) primes.push(i);\nlet total = 0;\nfor (const p of primes) if (p * p * p <= n) total += 1;\nfor (let i = 0; i < primes.length; i += 1) {\n  for (let j = i + 1; j < primes.length; j += 1) {\n    if (primes[i] * primes[j] > n) break;\n    total += 1;\n  }\n}\nconsole.log(total);",
+    "brute": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nlet total = 0;\nfor (let x = 1; x <= n; x += 1) {\n  let divisors = 0;\n  for (let d = 1; d * d <= x; d += 1) {\n    if (x % d !== 0) continue;\n    divisors += d * d === x ? 1 : 2;\n  }\n  if (divisors === 4) total += 1;\n}\nconsole.log(total);",
+    "statement_en": "## Problem\n\nYou are given a number n. Count the integers from 1 to n that have exactly four positive divisors.\n\nFor example, 6 has the divisors 1, 2, 3 and 6, so exactly four; 8 has 1, 2, 4 and 8, also four; but 4 has only 1, 2 and 4, which is three. So for n = 8 the answer is 2 (6 and 8).",
+    "input_format_en": "A single line with the number n.",
+    "output_format_en": "Print a single integer: how many numbers have exactly four divisors.",
+    "constraints_en": [
+      "1 ≤ n ≤ 5000",
+      "Time limit: 1 second",
+      "Memory limit: 256 megabytes"
+    ]
+  },
+  {
+    "slug": "minimum-swaps-to-sort",
+    "code": "I",
+    "title": "أقل عدد تبديلات للترتيب",
+    "title_en": "Minimum Swaps to Sort",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك تبديل (permutation) للأعداد من 1 لـ n، يعني كل عدد من 1 لـ n ظاهر مرة واحدة بالظبط.\n\nالمطلوب أقل عدد تبديلات بين أي عنصرين عشان ترتب المصفوفة تصاعديًا.\n\nمثال: [2, 1, 3] محتاج تبديلة واحدة (2 و1). و[3, 1, 2] محتاج تبديلتين. و[1, 2, 3] مرتب من الأول فالجواب 0.",
+    "input_format": "السطر الأول فيه n. السطر التاني فيه n عدد صحيح.",
+    "output_format": "اطبع عدد صحيح واحد: أقل عدد تبديلات.",
+    "constraints": [
+      "1 ≤ n ≤ 2000",
+      "المصفوفة تبديل للأعداد من 1 لـ n",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "3\n2 1 3\n",
+        "output": "1\n"
+      },
+      {
+        "input": "3\n3 1 2\n",
+        "output": "2\n"
+      }
+    ],
+    "tests": [
+      {
+        "input": "3\n2 1 3\n",
+        "is_sample": true
+      },
+      {
+        "input": "3\n3 1 2\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n1\n"
+      },
+      {
+        "input": "4\n1 2 3 4\n"
+      },
+      {
+        "input": "4\n4 3 2 1\n"
+      },
+      {
+        "input": "5\n2 3 4 5 1\n"
+      },
+      {
+        "input": "6\n3 4 1 2 6 5\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 1,
+        "title": "توجيه عام",
+        "text": "أي تبديل بيتحلل لدورات، وكل دورة طولها L محتاجة L − 1 تبديلة."
+      },
+      {
+        "level": 2,
+        "title": "أقرب للحل",
+        "text": "امشي على المواضع، ولو الموضع فيه قيمة مش مكانها، ابدأ دورة وامشي ورا القيم لحد ما ترجع لنقطة البداية."
+      },
+      {
+        "level": 3,
+        "title": "شبه الحل",
+        "text": "لكل دورة طولها L زوّد L − 1 على العداد، ومجموع كل الدورات هو الجواب."
+      }
+    ],
+    "solution": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0];\nconst a = src.slice(1, 1 + n);\nconst seen = new Array(n).fill(false);\nlet swaps = 0;\nfor (let i = 0; i < n; i += 1) {\n  if (seen[i]) continue;\n  let length = 0;\n  let j = i;\n  while (!seen[j]) { seen[j] = true; j = a[j] - 1; length += 1; }\n  swaps += length - 1;\n}\nconsole.log(swaps);",
+    "brute": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0];\nconst a = src.slice(1, 1 + n);\nlet swaps = 0;\nfor (let i = 0; i < n; i += 1) {\n  while (a[i] !== i + 1) {\n    const target = a[i] - 1;\n    const tmp = a[target];\n    a[target] = a[i];\n    a[i] = tmp;\n    swaps += 1;\n  }\n}\nconsole.log(swaps);",
+    "statement_en": "## Problem\n\nYou are given a permutation of the numbers from 1 to n, so every number from 1 to n appears exactly once.\n\nFind the smallest number of swaps of any two elements needed to sort the array in increasing order.\n\nFor example, [2, 1, 3] needs one swap, of 2 and 1; [3, 1, 2] needs two; and [1, 2, 3] is already sorted, so 0.",
+    "input_format_en": "The first line has n. The second line has n integers.",
+    "output_format_en": "Print a single integer: the smallest number of swaps.",
+    "constraints_en": [
+      "1 ≤ n ≤ 2000",
+      "The array is a permutation of the numbers from 1 to n",
+      "Time limit: 1 second",
+      "Memory limit: 256 megabytes"
+    ]
+  }
 ]

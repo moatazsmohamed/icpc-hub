@@ -65,7 +65,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nlet s=0;\nfor(const x of a) s+=x;\nconsole.log(s);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nconsole.log(a.reduce((x,y)=>x+y,0));"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nconsole.log(a.reduce((x,y)=>x+y,0));",
+    "statement_en": "## Problem\n\nYou are given an array of integers. Find the sum of all its elements.\n\nThe elements may be negative or zero, and the total may be negative as well. Keep in mind that the sum of a large array can be larger than what fits comfortably in a small variable.\n\nFor example, [1, 2, 3, 4, 5] sums to 15, and [-1, -2, -3] sums to -6.",
+    "input_format_en": "The first line has n. The second line has n integers.",
+    "output_format_en": "Print the sum of the elements.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ ai ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "max-of-three",
@@ -132,7 +140,14 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconsole.log(Math.max(d[0],d[1],d[2]));",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet best=d[0];\nfor(let i=1;i<3;i++) if(d[i]>best) best=d[i];\nconsole.log(best);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet best=d[0];\nfor(let i=1;i<3;i++) if(d[i]>best) best=d[i];\nconsole.log(best);",
+    "statement_en": "## Problem\n\nYou are given three integers. Print the largest of them.\n\nThe numbers may be negative, and several of them may share the largest value; the answer is the value itself, not its position.\n\nFor example, of 3, 7 and 5 the largest is 7, and of 10, 2 and 8 it is 10.",
+    "input_format_en": "A single line with three integers separated by spaces.",
+    "output_format_en": "Print the largest number.",
+    "constraints_en": [
+      "-10^9 ≤ a, b, c ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "count-negatives",
@@ -200,7 +215,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nlet c=0;\nfor(const x of a) if(x<0) c++;\nconsole.log(c);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nconsole.log(a.filter(x=>x<0).length);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nconsole.log(a.filter(x=>x<0).length);",
+    "statement_en": "## Problem\n\nYou are given an array of integers. Count the elements whose value is below zero.\n\nZero is not negative and does not count, and positive numbers do not count either.\n\nFor example, [-1, 2, -3, 4, -5] holds three negatives, while [1, 2, 3] holds none.",
+    "input_format_en": "The first line has n. The second line has n integers.",
+    "output_format_en": "Print the number of negative numbers.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ ai ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "distinct-in-windows",
@@ -268,7 +291,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1], a=d.slice(2,2+n);\nconst cnt=new Map();\nconst out=[];\nfor(let i=0;i<n;i++){\n  cnt.set(a[i],(cnt.get(a[i])||0)+1);\n  if(i>=k){\n    const old=a[i-k];\n    const c=cnt.get(old)-1;\n    if(c===0) cnt.delete(old); else cnt.set(old,c);\n  }\n  if(i>=k-1) out.push(cnt.size);\n}\nconsole.log(out.join(' '));",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1], a=d.slice(2,2+n);\nconst out=[];\nfor(let i=0;i+k<=n;i++){\n  const s=new Set();\n  for(let j=i;j<i+k;j++) s.add(a[j]);\n  out.push(s.size);\n}\nconsole.log(out.join(' '));"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1], a=d.slice(2,2+n);\nconst out=[];\nfor(let i=0;i+k<=n;i++){\n  const s=new Set();\n  for(let j=i;j<i+k;j++) s.add(a[j]);\n  out.push(s.size);\n}\nconsole.log(out.join(' '));",
+    "statement_en": "## Problem\n\nYou are given an array of integers and a number k. For every contiguous window of length k, count how many distinct values it holds.\n\nThere are n − k + 1 windows, and the answers are printed in order from the start of the array.\n\nFor example, for [1, 2, 1, 3, 2] with k = 3 the windows are [1,2,1] with two distinct values, [2,1,3] with three and [1,3,2] with three.",
+    "input_format_en": "The first line has n and k. The second line has n integers.",
+    "output_format_en": "Print the distinct count of every window separated by spaces.",
+    "constraints_en": [
+      "1 ≤ k ≤ n ≤ 200000",
+      "-10^9 ≤ ai ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "min-abs-diff-sorted",
@@ -336,7 +367,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n).sort((x,y)=>x-y);\nlet best=Infinity;\nfor(let i=1;i<n;i++){ const df=a[i]-a[i-1]; if(df<best) best=df; }\nconsole.log(best);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nlet best=Infinity;\nfor(let i=0;i<n;i++) for(let j=i+1;j<n;j++){ const df=Math.abs(a[i]-a[j]); if(df<best) best=df; }\nconsole.log(best);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nlet best=Infinity;\nfor(let i=0;i<n;i++) for(let j=i+1;j<n;j++){ const df=Math.abs(a[i]-a[j]); if(df<best) best=df; }\nconsole.log(best);",
+    "statement_en": "## Problem\n\nYou are given an array of integers. Find the smallest absolute difference between any two numbers at different positions, that is, the smallest |a[i] − a[j]| with i ≠ j.\n\nIf the array holds repeated values the difference is zero, which is the smallest possible.\n\nFor example, for [1, 5, 9, 13] every pair differs by 4 or more, so the smallest difference is 4.",
+    "input_format_en": "The first line has n. The second line has n integers.",
+    "output_format_en": "Print the smallest absolute difference.",
+    "constraints_en": [
+      "2 ≤ n ≤ 200000",
+      "-10^9 ≤ ai ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "max-square-of-ones",
@@ -405,7 +444,16 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst rc=lines[0].trim().split(/\\s+/).map(Number);\nconst r=rc[0], c=rc[1];\nconst g=lines.slice(1,1+r).map(s=>s.trim());\nlet prev=new Array(c+1).fill(0);\nlet best=0;\nfor(let i=1;i<=r;i++){\n  const cur=new Array(c+1).fill(0);\n  for(let j=1;j<=c;j++){\n    if(g[i-1][j-1]==='1'){\n      cur[j]=1+Math.min(prev[j], cur[j-1], prev[j-1]);\n      if(cur[j]>best) best=cur[j];\n    }\n  }\n  prev=cur;\n}\nconsole.log(best*best);",
-    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst rc=lines[0].trim().split(/\\s+/).map(Number);\nconst r=rc[0], c=rc[1];\nconst g=lines.slice(1,1+r).map(s=>s.trim());\nlet best=0;\nfor(let i=0;i<r;i++) for(let j=0;j<c;j++){\n  for(let s=1; i+s<=r && j+s<=c; s++){\n    let ok=true;\n    for(let x=i;x<i+s && ok;x++) for(let y=j;y<j+s;y++) if(g[x][y]!=='1'){ ok=false; break; }\n    if(!ok) break;\n    if(s>best) best=s;\n  }\n}\nconsole.log(best*best);"
+    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst rc=lines[0].trim().split(/\\s+/).map(Number);\nconst r=rc[0], c=rc[1];\nconst g=lines.slice(1,1+r).map(s=>s.trim());\nlet best=0;\nfor(let i=0;i<r;i++) for(let j=0;j<c;j++){\n  for(let s=1; i+s<=r && j+s<=c; s++){\n    let ok=true;\n    for(let x=i;x<i+s && ok;x++) for(let y=j;y<j+s;y++) if(g[x][y]!=='1'){ ok=false; break; }\n    if(!ok) break;\n    if(s>best) best=s;\n  }\n}\nconsole.log(best*best);",
+    "statement_en": "## Problem\n\nYou are given a grid of zeros and ones. Find the area of the largest square whose cells are all ones, that is, the largest possible side length multiplied by itself.\n\nThe square must be filled and aligned with the rows and columns, not rotated.\n\nFor example, in a 3×4 grid that is all ones except the last column, the largest square has side 3, so the area is 9.",
+    "input_format_en": "The first line has the number of rows r and columns c, followed by r lines each holding c characters, 0 or 1.",
+    "output_format_en": "Print the area of the largest square.",
+    "constraints_en": [
+      "1 ≤ r, c ≤ 1000",
+      "r × c ≤ 10^6",
+      "Every cell is 0 or 1",
+      "Time limit: 2 seconds"
+    ]
   },
   {
     "slug": "bfs-distances",
@@ -474,7 +522,16 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], m=d[1];\nconst adj=Array.from({length:n+1},()=>[]);\nlet p=2;\nfor(let i=0;i<m;i++){ const u=d[p++], v=d[p++]; adj[u].push(v); adj[v].push(u); }\nconst dist=new Array(n+1).fill(-1);\ndist[1]=0;\nconst q=[1];\nfor(let h=0;h<q.length;h++){\n  const u=q[h];\n  for(const v of adj[u]) if(dist[v]===-1){ dist[v]=dist[u]+1; q.push(v); }\n}\nconst out=[];\nfor(let i=1;i<=n;i++) out.push(dist[i]);\nconsole.log(out.join(' '));",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], m=d[1];\nconst adj=Array.from({length:n+1},()=>[]);\nlet p=2;\nfor(let i=0;i<m;i++){ const u=d[p++], v=d[p++]; adj[u].push(v); adj[v].push(u); }\nconst INF=Infinity;\nconst dist=new Array(n+1).fill(INF);\ndist[1]=0;\nfor(let step=0; step<n; step++){\n  for(let u=1;u<=n;u++){\n    if(dist[u]===INF) continue;\n    for(const v of adj[u]) if(dist[u]+1<dist[v]) dist[v]=dist[u]+1;\n  }\n}\nconst out=[];\nfor(let i=1;i<=n;i++) out.push(dist[i]===INF?-1:dist[i]);\nconsole.log(out.join(' '));"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], m=d[1];\nconst adj=Array.from({length:n+1},()=>[]);\nlet p=2;\nfor(let i=0;i<m;i++){ const u=d[p++], v=d[p++]; adj[u].push(v); adj[v].push(u); }\nconst INF=Infinity;\nconst dist=new Array(n+1).fill(INF);\ndist[1]=0;\nfor(let step=0; step<n; step++){\n  for(let u=1;u<=n;u++){\n    if(dist[u]===INF) continue;\n    for(const v of adj[u]) if(dist[u]+1<dist[v]) dist[v]=dist[u]+1;\n  }\n}\nconst out=[];\nfor(let i=1;i<=n;i++) out.push(dist[i]===INF?-1:dist[i]);\nconsole.log(out.join(' '));",
+    "statement_en": "## Problem\n\nYou are given an undirected graph with n nodes numbered from 1 to n and m edges, where every edge costs a single step.\n\nFind the distance from node 1 to every node, the smallest number of edges needed to reach it. If a node cannot be reached from node 1, print -1 for it.\n\nFor example, with the edges 1-2, 2-3 and 1-4 the distances from node 1 are 0, 1, 2 and 1.",
+    "input_format_en": "The first line has n and m. Each of the next m lines has u and v.",
+    "output_format_en": "Print n distances in order from node 1 to node n, separated by spaces.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "0 ≤ m ≤ 200000",
+      "1 ≤ u, v ≤ n",
+      "Time limit: 2 seconds"
+    ]
   },
   {
     "slug": "max-and-pair",
@@ -542,7 +599,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nlet ans=0;\nfor(let b=29;b>=0;b--){\n  const cand=ans|(1<<b);\n  let cnt=0;\n  for(const x of a) if((x&cand)===cand) cnt++;\n  if(cnt>=2) ans=cand;\n}\nconsole.log(ans);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nlet best=0;\nfor(let i=0;i<n;i++) for(let j=i+1;j<n;j++){ const v=a[i]&a[j]; if(v>best) best=v; }\nconsole.log(best);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nlet best=0;\nfor(let i=0;i<n;i++) for(let j=i+1;j<n;j++){ const v=a[i]&a[j]; if(v>best) best=v; }\nconsole.log(best);",
+    "statement_en": "## Problem\n\nYou are given an array of non-negative integers. Find the largest possible AND of two elements at different positions.\n\nIf the array holds a single element the answer is zero, because there is no pair.\n\nFor example, for [3, 5, 6] the choices are 3 AND 5 = 1, 3 AND 6 = 2 and 5 AND 6 = 4, so the largest is 4.",
+    "input_format_en": "The first line has n. The second line has n integers.",
+    "output_format_en": "Print the largest AND.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "0 ≤ ai < 2^30",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "first-true-index",
@@ -611,7 +676,16 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nlet lo=0, hi=n;\nwhile(lo<hi){ const mid=(lo+hi)>>1; if(a[mid]>=1) hi=mid; else lo=mid+1; }\nconsole.log(lo<n?a[lo]===1?lo:-1:-1);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nlet ans=-1;\nfor(let i=0;i<n;i++) if(a[i]===1){ ans=i; break; }\nconsole.log(ans);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nlet ans=-1;\nfor(let i=0;i<n;i++) if(a[i]===1){ ans=i; break; }\nconsole.log(ans);",
+    "statement_en": "## Problem\n\nYou are given an array made of zeros at the front followed by ones to the end, so it looks like 0 0 0 1 1 1. The array is in fact sorted, because every zero comes before every one.\n\nFind the first position holding a one, counting from zero. If the array is all zeros, print -1.\n\nFor example, in [0, 0, 0, 1, 1, 1] the first one is at position 3.",
+    "input_format_en": "The first line has n. The second line has n values, each 0 or 1.",
+    "output_format_en": "Print the first position holding a one, or -1.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "Every element is 0 or 1",
+      "The array holds zeros followed by ones",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "count-substring-occurrences",
@@ -680,7 +754,16 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst s=lines[0].trim(), p=lines[1].trim();\nlet c=0, i=0;\nwhile(true){\n  const at=s.indexOf(p,i);\n  if(at===-1) break;\n  c++; i=at+1;\n}\nconsole.log(c);",
-    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst s=lines[0].trim(), p=lines[1].trim();\nlet c=0;\nfor(let i=0;i+p.length<=s.length;i++){\n  let ok=true;\n  for(let j=0;j<p.length;j++) if(s[i+j]!==p[j]){ ok=false; break; }\n  if(ok) c++;\n}\nconsole.log(c);"
+    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst s=lines[0].trim(), p=lines[1].trim();\nlet c=0;\nfor(let i=0;i+p.length<=s.length;i++){\n  let ok=true;\n  for(let j=0;j<p.length;j++) if(s[i+j]!==p[j]){ ok=false; break; }\n  if(ok) c++;\n}\nconsole.log(c);",
+    "statement_en": "## Problem\n\nYou are given a long text and a pattern. Count how many times the pattern occurs inside the text, where occurrences may overlap.\n\nFor example, in \"aaaa\" the pattern \"aa\" occurs at positions 0, 1 and 2, so the answer is 3. If the pattern is longer than the text, the answer is zero.",
+    "input_format_en": "The first line has the text. The second line has the pattern.",
+    "output_format_en": "Print the number of occurrences.",
+    "constraints_en": [
+      "1 ≤ length of the text ≤ 200000",
+      "1 ≤ length of the pattern ≤ 200000",
+      "Both strings contain only lowercase English letters",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "divisor-count-queries",
@@ -748,7 +831,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst q=d[0];\nconst vals=d.slice(1,1+q);\nconst mx=Math.max(...vals);\nconst cnt=new Array(mx+1).fill(0);\nfor(let i=1;i<=mx;i++) for(let j=i;j<=mx;j+=i) cnt[j]++;\nconst out=[];\nfor(const v of vals) out.push(cnt[v]);\nconsole.log(out.join('\\n'));",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst q=d[0];\nconst vals=d.slice(1,1+q);\nconst out=[];\nfor(const v of vals){\n  let c=0;\n  for(let i=1;i*i<=v;i++) if(v%i===0){ c++; if(i!==v/i) c++; }\n  out.push(c);\n}\nconsole.log(out.join('\\n'));"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst q=d[0];\nconst vals=d.slice(1,1+q);\nconst out=[];\nfor(const v of vals){\n  let c=0;\n  for(let i=1;i*i<=v;i++) if(v%i===0){ c++; if(i!==v/i) c++; }\n  out.push(c);\n}\nconsole.log(out.join('\\n'));",
+    "statement_en": "## Problem\n\nYou are given a set of queries, each holding a positive integer, and for every query you must report how many divisors the number has.\n\nThe divisors are all the numbers that divide it with no remainder, the number 1 and the number itself included. The number 1 has exactly one divisor.\n\nFor example, 6 has the divisors 1, 2, 3 and 6, so 4, and 997 is prime, so 2.",
+    "input_format_en": "The first line has q, followed by q lines each holding one integer.",
+    "output_format_en": "For every query print the number of divisors on its own line.",
+    "constraints_en": [
+      "1 ≤ q ≤ 200000",
+      "1 ≤ value ≤ 10^6",
+      "Time limit: 2 seconds"
+    ]
   },
   {
     "slug": "perfect-number-check",
@@ -815,6 +906,13 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nif(n===1){ console.log('NO'); process.exit(0); }\nlet sum=1;\nfor(let d=2; d*d<=n; d++){\n  if(n%d===0){ sum+=d; if(d!==n/d) sum+=n/d; }\n}\nconsole.log(sum===n?'YES':'NO');",
-    "brute": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nlet sum=0;\nfor(let d=1; d<n; d++) if(n%d===0) sum+=d;\nconsole.log(sum===n?'YES':'NO');"
+    "brute": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nlet sum=0;\nfor(let d=1; d<n; d++) if(n%d===0) sum+=d;\nconsole.log(sum===n?'YES':'NO');",
+    "statement_en": "## Problem\n\nA perfect number equals the sum of its proper divisors, the divisors that divide it with no remainder other than itself.\n\nYou are given a positive integer n. Decide whether it is perfect.\n\nFor example, the proper divisors of 6 are 1, 2 and 3, which sum to 6, so YES, while the proper divisors of 8 are 1, 2 and 4, which sum to 7, so NO.",
+    "input_format_en": "A single line with n.",
+    "output_format_en": "Print YES when the number is perfect and NO otherwise.",
+    "constraints_en": [
+      "1 ≤ n ≤ 10^8",
+      "Time limit: 1 second"
+    ]
   }
 ]

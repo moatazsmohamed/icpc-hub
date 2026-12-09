@@ -64,7 +64,14 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nlet ok=true;\nfor(let i=0,j=s.length-1;i<j;i++,j--) if(s[i]!==s[j]){ ok=false; break; }\nconsole.log(ok?'YES':'NO');",
-    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconst rev=s.split('').reverse().join('');\nconsole.log(rev===s?'YES':'NO');"
+    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconst rev=s.split('').reverse().join('');\nconsole.log(rev===s?'YES':'NO');",
+    "statement_en": "## Problem\n\nYou are given a non-negative integer n. Decide whether its digits read the same from left to right and from right to left.\n\nFor example, 121 is YES, 123 is NO, 7 is YES because it is a single digit, and 1000 is NO because it reads 0001 backwards.\n\nThe easy way is to turn the number into a string and compare from both ends, or to reverse the digits and compare with the original number.",
+    "input_format_en": "A single line with the number n.",
+    "output_format_en": "Print YES if it is a palindrome and NO otherwise.",
+    "constraints_en": [
+      "0 ≤ n ≤ 10^18",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "binary-representation-palindrome",
@@ -131,7 +138,14 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst n=BigInt(fs.readFileSync(0,'utf8').trim());\nconst s=n.toString(2);\nlet ok=true;\nfor(let i=0,j=s.length-1;i<j;i++,j--) if(s[i]!==s[j]){ ok=false; break; }\nconsole.log(ok?'YES':'NO');",
-    "brute": "const fs=require('fs');\nconst n=BigInt(fs.readFileSync(0,'utf8').trim());\nconst s=n.toString(2);\nconsole.log(s.split('').reverse().join('')===s?'YES':'NO');"
+    "brute": "const fs=require('fs');\nconst n=BigInt(fs.readFileSync(0,'utf8').trim());\nconst s=n.toString(2);\nconsole.log(s.split('').reverse().join('')===s?'YES':'NO');",
+    "statement_en": "## Problem\n\nYou are given a positive integer n. Decide whether its binary representation, with no leading zeros, reads the same in both directions.\n\nFor example, n = 9 is 1001 in binary, so YES; n = 5 is 101, so YES; and n = 6 is 110, so NO.",
+    "input_format_en": "A single line with the number n.",
+    "output_format_en": "Print YES when the binary representation is a palindrome and NO when it is not.",
+    "constraints_en": [
+      "1 ≤ n ≤ 10^18",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "remove-adjacent-duplicates-length",
@@ -199,7 +213,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconst st=[];\nfor(const ch of s){\n  if(st.length && st[st.length-1]===ch) st.pop();\n  else st.push(ch);\n}\nconsole.log(st.length);",
-    "brute": "const fs=require('fs');\nlet s=fs.readFileSync(0,'utf8').trim();\nlet changed=true;\nwhile(changed){\n  changed=false;\n  let out='';\n  for(let i=0;i<s.length;i++){\n    if(i+1<s.length && s[i]===s[i+1]){ i++; changed=true; }\n    else out+=s[i];\n  }\n  s=out;\n}\nconsole.log(s.length);"
+    "brute": "const fs=require('fs');\nlet s=fs.readFileSync(0,'utf8').trim();\nlet changed=true;\nwhile(changed){\n  changed=false;\n  let out='';\n  for(let i=0;i<s.length;i++){\n    if(i+1<s.length && s[i]===s[i+1]){ i++; changed=true; }\n    else out+=s[i];\n  }\n  s=out;\n}\nconsole.log(s.length);",
+    "statement_en": "## Problem\n\nYou are given a string of lowercase English letters. Whenever two equal characters stand next to each other, remove both, and keep doing that until no two neighbours are equal. Report the length of what remains.\n\nFor example, \"abbaca\" loses \"bb\" to give \"aaca\", then loses \"aa\" to give \"ca\", so the length is 2. \"aab\" becomes \"b\" with length 1, and \"abba\" becomes empty with length 0.\n\nA removal can make new neighbours equal, so you have to resume from the right place instead of starting over.",
+    "input_format_en": "A single line with the string.",
+    "output_format_en": "Print the length of the final string.",
+    "constraints_en": [
+      "1 ≤ length of the string ≤ 200000",
+      "Lowercase English letters",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "count-subarrays-with-equal-zeros-ones",
@@ -267,7 +289,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nconst cnt=new Map();\ncnt.set(0,1);\nlet sum=0, res=0;\nfor(let i=0;i<n;i++){\n  sum += a[i]===0?-1:1;\n  const c=cnt.get(sum)??0;\n  res+=c;\n  cnt.set(sum,c+1);\n}\nconsole.log(res);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nlet res=0;\nfor(let i=0;i<n;i++){\n  let zeros=0, ones=0;\n  for(let j=i;j<n;j++){ if(a[j]===0) zeros++; else ones++; if(zeros===ones) res++; }\n}\nconsole.log(res);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nlet res=0;\nfor(let i=0;i<n;i++){\n  let zeros=0, ones=0;\n  for(let j=i;j<n;j++){ if(a[j]===0) zeros++; else ones++; if(zeros===ones) res++; }\n}\nconsole.log(res);",
+    "statement_en": "## Problem\n\nYou are given an array holding only zeros and ones. Count the contiguous subarrays in which the number of zeros equals the number of ones.\n\nFor example, [0, 1, 1, 0, 0, 1] has the qualifying subarrays [0,1] at the start, [1,0], [1,1,0,0], [0,1,1,0], [1,0,0,1], [0,1] at the end and the whole array [0,1,1,0,0,1], so 7.\n\nOne trick: treat zero as -1, and the running sum repeats at every two positions that bound a qualifying subarray, so count the prefixes that share a sum.",
+    "input_format_en": "The first line has n. The second line has n values, each 0 or 1.",
+    "output_format_en": "Print the number of subarrays.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "Values are 0 or 1",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "sum-of-first-n-primes",
@@ -334,7 +364,14 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nconst LIMIT=300000;\nconst isPrime=new Uint8Array(LIMIT+1).fill(1);\nisPrime[0]=0; isPrime[1]=0;\nfor(let i=2;i*i<=LIMIT;i++) if(isPrime[i]) for(let j=i*i;j<=LIMIT;j+=i) isPrime[j]=0;\nlet count=0, sum=0;\nfor(let i=2;i<=LIMIT&&count<n;i++) if(isPrime[i]){ sum+=i; count++; }\nconsole.log(sum);",
-    "brute": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nfunction isP(x){ if(x<2) return false; for(let d=2;d*d<=x;d++) if(x%d===0) return false; return true; }\nlet count=0, sum=0, x=2;\nwhile(count<n){ if(isP(x)){ sum+=x; count++; } x++; }\nconsole.log(sum);"
+    "brute": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nfunction isP(x){ if(x<2) return false; for(let d=2;d*d<=x;d++) if(x%d===0) return false; return true; }\nlet count=0, sum=0, x=2;\nwhile(count<n){ if(isP(x)){ sum+=x; count++; } x++; }\nconsole.log(sum);",
+    "statement_en": "## Problem\n\nYou are given an integer n. Find the sum of the first n prime numbers, where the primes start 2, 3, 5, 7, 11, and so on.\n\nFor example, n = 3 gives 2 + 3 + 5 = 10, n = 1 gives 2, and n = 5 gives 2 + 3 + 5 + 7 + 11 = 28.\n\nDividing every number by all the smaller ones is too slow. A sieve marks the composite numbers once and gives you the primes in order.",
+    "input_format_en": "A single line with n.",
+    "output_format_en": "Print the sum of the first n primes.",
+    "constraints_en": [
+      "1 ≤ n ≤ 20000",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "count-subarrays-with-k-distinct",
@@ -403,6 +440,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1];\nconst a=d.slice(2,2+n);\nfunction atMost(limit){\n  if(limit<=0) return 0;\n  const cnt=new Map();\n  let left=0, total=0;\n  for(let right=0;right<n;right++){\n    cnt.set(a[right],(cnt.get(a[right])??0)+1);\n    while(cnt.size>limit){\n      const v=a[left];\n      const c=cnt.get(v)-1;\n      if(c===0) cnt.delete(v); else cnt.set(v,c);\n      left++;\n    }\n    total += right-left+1;\n  }\n  return total;\n}\nconsole.log(atMost(k)-atMost(k-1));",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1];\nconst a=d.slice(2,2+n);\nlet res=0;\nfor(let i=0;i<n;i++){\n  const s=new Set();\n  for(let j=i;j<n;j++){ s.add(a[j]); if(s.size===k) res++; if(s.size>k) break; }\n}\nconsole.log(res);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], k=d[1];\nconst a=d.slice(2,2+n);\nlet res=0;\nfor(let i=0;i<n;i++){\n  const s=new Set();\n  for(let j=i;j<n;j++){ s.add(a[j]); if(s.size===k) res++; if(s.size>k) break; }\n}\nconsole.log(res);",
+    "statement_en": "## Problem\n\nYou are given an array of n integers and a number k. Count the contiguous subarrays holding exactly k distinct values.\n\nFor example, [1, 2, 1, 2, 3] with k = 2 gives [1,2], [2,1], [1,2], [2,1,2], [1,2,1], [1,2,1,2] and [2,3], so 7.\n\nCounting exactly k directly is hard, while at most k is easy: the answer is the number of subarrays with at most k distinct values minus the number with at most k-1, each from a sliding window.",
+    "input_format_en": "The first line has n and k. The second line has n integers.",
+    "output_format_en": "Print the number of subarrays.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "1 ≤ k ≤ n",
+      "-10^9 ≤ values ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   }
 ]

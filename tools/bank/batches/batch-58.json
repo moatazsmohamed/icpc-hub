@@ -67,7 +67,14 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nlet cur='1';\nfor(let step=1;step<n;step++){\n  let out='';\n  let i=0;\n  while(i<cur.length){\n    let j=i;\n    while(j<cur.length && cur[j]===cur[i]) j++;\n    out += String(j-i) + cur[i];\n    i=j;\n  }\n  cur=out;\n}\nconsole.log(cur);",
-    "brute": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nlet cur='1';\nfor(let step=1;step<n;step++){\n  const runs=cur.match(/(\\d)\\1*/g) || [];\n  cur=runs.map(r=>String(r.length)+r[0]).join('');\n}\nconsole.log(cur);"
+    "brute": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nlet cur='1';\nfor(let step=1;step<n;step++){\n  const runs=cur.match(/(\\d)\\1*/g) || [];\n  cur=runs.map(r=>String(r.length)+r[0]).join('');\n}\nconsole.log(cur);",
+    "statement_en": "## Problem\n\nThe count-and-say sequence starts with \"1\", and every later term describes the term before it: read the runs of repeated digits and say how many there are and which digit they are.\n\nFor example, the first term is \"1\". The second is \"11\", one 1. The third is \"21\", two 1s. The fourth is \"1211\", one 2 then one 1. The fifth is \"111221\".\n\nGiven n, print the n-th term of the sequence.",
+    "input_format_en": "A single line with n.",
+    "output_format_en": "Print the n-th term.",
+    "constraints_en": [
+      "1 ≤ n ≤ 20",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "evaluate-rpn-expression",
@@ -142,7 +149,16 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst tokens=fs.readFileSync(0,'utf8').trim().split(/\\s+/);\nconst st=[];\nfor(const tk of tokens){\n  if(tk==='+'||tk==='-'||tk==='*'||tk==='/'){\n    const b=st.pop(), a=st.pop();\n    let v=0;\n    if(tk==='+') v=a+b;\n    else if(tk==='-') v=a-b;\n    else if(tk==='*') v=a*b;\n    else v=Math.trunc(a/b);\n    st.push(v);\n  } else st.push(Number(tk));\n}\nconsole.log(st[st.length-1]);",
-    "brute": "const fs=require('fs');\nconst tokens=fs.readFileSync(0,'utf8').trim().split(/\\s+/);\nlet pos=tokens.length-1;\nconst parse=()=>{\n  const tk=tokens[pos--];\n  if(tk==='+'||tk==='-'||tk==='*'||tk==='/'){\n    const b=parse();\n    const a=parse();\n    if(tk==='+') return a+b;\n    if(tk==='-') return a-b;\n    if(tk==='*') return a*b;\n    return Math.trunc(a/b);\n  }\n  return Number(tk);\n};\nconsole.log(parse());"
+    "brute": "const fs=require('fs');\nconst tokens=fs.readFileSync(0,'utf8').trim().split(/\\s+/);\nlet pos=tokens.length-1;\nconst parse=()=>{\n  const tk=tokens[pos--];\n  if(tk==='+'||tk==='-'||tk==='*'||tk==='/'){\n    const b=parse();\n    const a=parse();\n    if(tk==='+') return a+b;\n    if(tk==='-') return a-b;\n    if(tk==='*') return a*b;\n    return Math.trunc(a/b);\n  }\n  return Number(tk);\n};\nconsole.log(parse());",
+    "statement_en": "## Problem\n\nYou are given an arithmetic expression written in reverse Polish notation, also called postfix: the numbers come first and an operator follows the operands it applies to. The only operators are +, -, * and /, and division truncates towards zero instead of rounding.\n\nFind the value of the whole expression as an integer.\n\nFor example, \"2 1 + 3 *\" is (2 + 1) × 3 = 9, \"4 13 5 / +\" is 13 / 5 = 2 and then 4 + 2 = 6, \"3 -4 +\" is -1, \"7 2 /\" is 3 and \"-7 2 /\" is -3.",
+    "input_format_en": "A single line with the expression, its tokens separated by spaces.",
+    "output_format_en": "Print the value of the expression.",
+    "constraints_en": [
+      "1 ≤ number of tokens ≤ 1000",
+      "-1000 ≤ numbers ≤ 1000",
+      "The expression is always valid",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "sum-of-pair-gcd",
@@ -210,7 +226,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nlet maxv=0;\nfor(const x of a) if(x>maxv) maxv=x;\nconst freq=new Array(maxv+1).fill(0);\nfor(const x of a) freq[x]++;\nconst mult=new Array(maxv+1).fill(0);\nfor(let g=1;g<=maxv;g++){\n  let c=0;\n  for(let m=g;m<=maxv;m+=g) c+=freq[m];\n  mult[g]=c;\n}\nconst exact=new Array(maxv+1).fill(0);\nlet total=0;\nfor(let g=maxv;g>=1;g--){\n  let pairs=mult[g]*(mult[g]-1)/2;\n  for(let m=2*g;m<=maxv;m+=g) pairs-=exact[m];\n  exact[g]=pairs;\n  total+=g*pairs;\n}\nconsole.log(total);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nfunction gcd(x,y){ while(y){ const t=x%y; x=y; y=t; } return x; }\nlet total=0;\nfor(let i=0;i<n;i++) for(let j=i+1;j<n;j++) total+=gcd(a[i],a[j]);\nconsole.log(total);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nfunction gcd(x,y){ while(y){ const t=x%y; x=y; y=t; } return x; }\nlet total=0;\nfor(let i=0;i<n;i++) for(let j=i+1;j<n;j++) total+=gcd(a[i],a[j]);\nconsole.log(total);",
+    "statement_en": "## Problem\n\nYou are given an array of positive integers. Find the sum of the greatest common divisor of every pair of elements, where the pair (i, j) is counted once and only for i < j.\n\nFor example, for [2, 4, 6] the three pairs give gcd(2,4) = 2, gcd(2,6) = 2 and gcd(4,6) = 2, so the sum is 6. For [3, 3] the sum is 3, and for [5, 7] it is 1.",
+    "input_format_en": "The first line has n. The second line has n numbers.",
+    "output_format_en": "Print the sum.",
+    "constraints_en": [
+      "2 ≤ n ≤ 2000",
+      "1 ≤ values ≤ 100000",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "insert-interval-merge",
@@ -282,7 +306,16 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst n=d[p++];\nconst iv=[];\nfor(let i=0;i<n;i++){ const s=d[p++], e=d[p++]; iv.push([s,e]); }\nlet ns=d[p++], ne=d[p++];\nconst out=[];\nlet i=0;\nwhile(i<n && iv[i][1]<ns){ out.push(iv[i]); i++; }\nwhile(i<n && iv[i][0]<=ne){\n  ns=Math.min(ns, iv[i][0]);\n  ne=Math.max(ne, iv[i][1]);\n  i++;\n}\nout.push([ns,ne]);\nwhile(i<n){ out.push(iv[i]); i++; }\nconsole.log(out.length);\nconsole.log(out.map(x=>x[0]+' '+x[1]).join('\\n'));",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst n=d[p++];\nconst iv=[];\nfor(let i=0;i<n;i++){ const s=d[p++], e=d[p++]; iv.push([s,e]); }\niv.push([d[p++], d[p++]]);\niv.sort((a,b)=>a[0]-b[0]);\nconst out=[];\nfor(const cur of iv){\n  if(out.length && cur[0]<=out[out.length-1][1]) out[out.length-1][1]=Math.max(out[out.length-1][1], cur[1]);\n  else out.push([cur[0],cur[1]]);\n}\nconsole.log(out.length);\nconsole.log(out.map(x=>x[0]+' '+x[1]).join('\\n'));"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst n=d[p++];\nconst iv=[];\nfor(let i=0;i<n;i++){ const s=d[p++], e=d[p++]; iv.push([s,e]); }\niv.push([d[p++], d[p++]]);\niv.sort((a,b)=>a[0]-b[0]);\nconst out=[];\nfor(const cur of iv){\n  if(out.length && cur[0]<=out[out.length-1][1]) out[out.length-1][1]=Math.max(out[out.length-1][1], cur[1]);\n  else out.push([cur[0],cur[1]]);\n}\nconsole.log(out.length);\nconsole.log(out.map(x=>x[0]+' '+x[1]).join('\\n'));",
+    "statement_en": "## Problem\n\nYou are given a list of intervals sorted in increasing order and non-overlapping, each written as [start, end], plus one new interval. Put the new interval in its proper place and merge every interval it overlaps, so the final list is again sorted and non-overlapping.\n\nFor example, [[1,3],[6,9]] with the new interval [2,5] gives [[1,5],[6,9]]. And [[1,2],[3,5],[6,7],[8,10],[12,16]] with [4,8] gives [[1,2],[3,10],[12,16]], because [4,8] overlaps [3,5], [6,7] and [8,10] and they all become one interval.\n\nIf the new interval touches nothing, it is simply added in its place.",
+    "input_format_en": "The first line has n. Each of the next n lines has start and end. The last line has the start and end of the new interval.",
+    "output_format_en": "The first line has the number of intervals in the result. Each of the next lines has the start and end of one interval.",
+    "constraints_en": [
+      "0 ≤ n ≤ 100",
+      "0 ≤ start ≤ end ≤ 10^4",
+      "The intervals are sorted and non-overlapping",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "min-cost-to-connect-points",
@@ -353,7 +386,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst n=d[p++];\nconst pts=[];\nfor(let i=0;i<n;i++){ const x=d[p++], y=d[p++]; pts.push([x,y]); }\nif(n<=1){ console.log(0); process.exit(0); }\nconst INF=Infinity;\nconst best=new Array(n).fill(INF);\nconst used=new Array(n).fill(false);\nbest[0]=0;\nlet total=0;\nfor(let it=0;it<n;it++){\n  let v=-1;\n  for(let i=0;i<n;i++) if(!used[i] && (v===-1 || best[i]<best[v])) v=i;\n  used[v]=true;\n  total+=best[v];\n  for(let j=0;j<n;j++){\n    if(used[j]) continue;\n    const dist=Math.abs(pts[v][0]-pts[j][0])+Math.abs(pts[v][1]-pts[j][1]);\n    if(dist<best[j]) best[j]=dist;\n  }\n}\nconsole.log(total);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst n=d[p++];\nconst pts=[];\nfor(let i=0;i<n;i++){ const x=d[p++], y=d[p++]; pts.push([x,y]); }\nif(n<=1){ console.log(0); process.exit(0); }\nconst edges=[];\nfor(let i=0;i<n;i++) for(let j=i+1;j<n;j++){\n  edges.push([i,j,Math.abs(pts[i][0]-pts[j][0])+Math.abs(pts[i][1]-pts[j][1])]);\n}\nlet best=Infinity;\nconst m=edges.length;\nfor(let mask=0;mask<(1<<m);mask++){\n  let bits=0, cost=0;\n  for(let i=0;i<m;i++) if(mask&(1<<i)){ bits++; cost+=edges[i][2]; }\n  if(bits!==n-1 || cost>=best) continue;\n  const par=Array.from({length:n},(_,i)=>i);\n  const find=(x)=>{ while(par[x]!==x) x=par[x]; return x; };\n  let ok=true;\n  for(let i=0;i<m;i++){\n    if(!(mask&(1<<i))) continue;\n    const a=find(edges[i][0]), b=find(edges[i][1]);\n    if(a===b){ ok=false; break; }\n    par[a]=b;\n  }\n  if(!ok) continue;\n  const root=find(0);\n  for(let i=1;i<n;i++) if(find(i)!==root){ ok=false; break; }\n  if(ok) best=cost;\n}\nconsole.log(best);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst n=d[p++];\nconst pts=[];\nfor(let i=0;i<n;i++){ const x=d[p++], y=d[p++]; pts.push([x,y]); }\nif(n<=1){ console.log(0); process.exit(0); }\nconst edges=[];\nfor(let i=0;i<n;i++) for(let j=i+1;j<n;j++){\n  edges.push([i,j,Math.abs(pts[i][0]-pts[j][0])+Math.abs(pts[i][1]-pts[j][1])]);\n}\nlet best=Infinity;\nconst m=edges.length;\nfor(let mask=0;mask<(1<<m);mask++){\n  let bits=0, cost=0;\n  for(let i=0;i<m;i++) if(mask&(1<<i)){ bits++; cost+=edges[i][2]; }\n  if(bits!==n-1 || cost>=best) continue;\n  const par=Array.from({length:n},(_,i)=>i);\n  const find=(x)=>{ while(par[x]!==x) x=par[x]; return x; };\n  let ok=true;\n  for(let i=0;i<m;i++){\n    if(!(mask&(1<<i))) continue;\n    const a=find(edges[i][0]), b=find(edges[i][1]);\n    if(a===b){ ok=false; break; }\n    par[a]=b;\n  }\n  if(!ok) continue;\n  const root=find(0);\n  for(let i=1;i<n;i++) if(find(i)!==root){ ok=false; break; }\n  if(ok) best=cost;\n}\nconsole.log(best);",
+    "statement_en": "## Problem\n\nYou are given n points in the plane with integer coordinates. You may join any two points with a wire, and the wire costs the Manhattan distance between them, |x1-x2| + |y1-y2|. You want every point connected to every other through wires, at the smallest total cost.\n\nFor example, for the points [[0,0],[2,2],[3,10],[5,2],[7,0]] the smallest total cost is 20, and for [[3,12],[-2,5],[-4,1]] it is 18.",
+    "input_format_en": "The first line has n. Each of the next n lines has x and y.",
+    "output_format_en": "Print the smallest total cost.",
+    "constraints_en": [
+      "1 ≤ n ≤ 1000",
+      "-10^6 ≤ x, y ≤ 10^6",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "minimum-window-subsequence",
@@ -425,6 +466,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst s=lines[0].trim(), t=lines[1].trim();\nlet best=Infinity;\nfor(let i=0;i<s.length;i++){\n  if(s[i]!==t[0]) continue;\n  let k=0;\n  for(let j=i;j<s.length;j++){\n    if(s[j]===t[k]) k++;\n    if(k===t.length){ if(j-i+1<best) best=j-i+1; break; }\n  }\n}\nconsole.log(best===Infinity?-1:best);",
-    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst s=lines[0].trim(), t=lines[1].trim();\nconst isSub=(sub)=>{\n  let k=0;\n  for(const ch of sub){ if(k<t.length && ch===t[k]) k++; }\n  return k===t.length;\n};\nlet best=-1;\nfor(let i=0;i<s.length;i++){\n  for(let j=i;j<s.length;j++){\n    const sub=s.slice(i,j+1);\n    if(isSub(sub)){\n      const len=j-i+1;\n      if(best===-1 || len<best) best=len;\n    }\n  }\n}\nconsole.log(best);"
+    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst s=lines[0].trim(), t=lines[1].trim();\nconst isSub=(sub)=>{\n  let k=0;\n  for(const ch of sub){ if(k<t.length && ch===t[k]) k++; }\n  return k===t.length;\n};\nlet best=-1;\nfor(let i=0;i<s.length;i++){\n  for(let j=i;j<s.length;j++){\n    const sub=s.slice(i,j+1);\n    if(isSub(sub)){\n      const len=j-i+1;\n      if(best===-1 || len<best) best=len;\n    }\n  }\n}\nconsole.log(best);",
+    "statement_en": "## Problem\n\nYou are given two strings s and t. Find the shortest contiguous part of s that contains t as a subsequence, meaning the characters of t appear in it in the same order though not necessarily next to each other. Print the length of the shortest such part, or -1 if none exists.\n\nFor example, s = \"abcdebdde\" with t = \"bde\" has \"bcde\" of length 4, holding b, then d, then e. s = \"abc\" with t = \"d\" gives -1, and s = \"ab\" with t = \"ab\" gives 2.\n\nKeep in mind that the part must be contiguous, so not every subsequence will do.",
+    "input_format_en": "The first line has s. The second line has t.",
+    "output_format_en": "Print the length of the shortest window, or -1.",
+    "constraints_en": [
+      "1 ≤ length of s ≤ 20",
+      "1 ≤ length of t ≤ 20",
+      "Lowercase English letters",
+      "Time limit: 1 second"
+    ]
   }
 ]

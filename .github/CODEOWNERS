@@ -1,0 +1,11 @@
+# الملفات دي هي قلب المنصة: أي PR بيلمسها بيطلب مراجعة من صاحب الريبو
+# قبل الدمج، عشان شغل الواجهة مايكسرش بنك المسائل ولا الداتابيز ولا الـ API.
+
+/data/problems/        @moatazsmohamed
+/tools/bank/           @moatazsmohamed
+/supabase/             @moatazsmohamed
+/server/src/           @moatazsmohamed
+/server/scripts/       @moatazsmohamed
+/judge/                @moatazsmohamed
+/src/lib/endpoints.js  @moatazsmohamed
+/.github/              @moatazsmohamed

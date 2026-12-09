@@ -1,0 +1,88 @@
+name: CI
+
+# كل PR وكل دفعة على main و dev/frontend: تركيب، اختبارات، وبناء. أي فشل بيبان
+# قبل الدمج، مش بعد النشر. النشر على Vercel ماشي زي ما هو ومش متغير هنا.
+
+on:
+  push:
+    branches: [main, dev/frontend]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  web:
+    name: Web — tests + build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Unit tests
+        run: npm test
+      - name: Production build
+        run: npm run build
+
+  api:
+    name: API — tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: server
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: server/package-lock.json
+      - run: npm ci
+      - name: Tests
+        run: npm test
+
+  bank:
+    name: Bank guards
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # حراس البنك: حدود Number/BigInt، حدود الوقت والذاكرة، وسقف تغطية الترجمة.
+      # مش محتاجين npm ci — الاختبارات دي بتقرا ملفات البنك بس.
+      - name: BigInt + time limits + bilingual coverage
+        run: >-
+          node --test
+          server/test/bank-bigint.test.mjs
+          server/test/bank-timelimit.test.mjs
+          server/test/bilingual-bank.test.mjs
+
+  rls:
+    name: Database — RLS tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: supabase/tests
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: supabase/tests/package-lock.json
+      - run: npm ci
+      - name: Row-level security tests on an embedded Postgres
+        run: npm test

@@ -22,3 +22,6 @@ dist-ssr/
 
 # ملفات محتوى مولّدة (merge-problem-bank) — مش جزء من الكود
 content/
+
+# Supabase CLI
+supabase/.temp/

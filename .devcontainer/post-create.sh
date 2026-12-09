@@ -45,8 +45,6 @@ fi
 if [ ! -f server/.env ]; then
   cp server/.env.example server/.env
   sed -i "s|^ALLOWED_ORIGINS=.*|ALLOWED_ORIGINS=${web_origin}|" server/.env
-  # من غير VPS: مفيش تصحيح، والباقي شغال. (JUDGE_BACKEND=docker محتاج Docker على الجهاز.)
-  sed -i "s|^JUDGE_BACKEND=.*|JUDGE_BACKEND=none|" server/.env
   # Codespaces ورا proxy واحد.
   sed -i "s|^TRUST_PROXY=.*|TRUST_PROXY=1|" server/.env
 fi

@@ -442,6 +442,14 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nconst MOD=1000000007n;\nlet a=0n, b=1n;\nfor(let i=0;i<n;i++){ const t=(a+b)%MOD; a=b; b=t; }\nconsole.log(String(a%MOD));",
-    "brute": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nconst MOD=1000000007n;\nconst f=[0n,1n];\nfor(let i=2;i<=n;i++) f.push(f[i-1]+f[i-2]);\nconsole.log(String((f[n]??0n)%MOD));"
+    "brute": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nconst MOD=1000000007n;\nconst f=[0n,1n];\nfor(let i=2;i<=n;i++) f.push(f[i-1]+f[i-2]);\nconsole.log(String((f[n]??0n)%MOD));",
+    "statement_en": "## Problem\n\nThe Fibonacci numbers start F(0) = 0 and F(1) = 1, and every later number is the sum of the two before it.\n\nFind F(n) modulo 1,000,000,007.\n\nFor example, F(10) = 55, so the answer is 55, and F(0) = 0.\n\nThe numbers grow extremely fast, so computing F(n) as an ordinary number overflows any data type for large n. Take the remainder at every step to keep the values small.",
+    "input_format_en": "A single line with the number n.",
+    "output_format_en": "Print F(n) modulo 1,000,000,007.",
+    "constraints_en": [
+      "0 ≤ n ≤ 10^6",
+      "Results are modulo 1,000,000,007",
+      "Time limit: 1 second"
+    ]
   }
 ]

@@ -206,7 +206,16 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').replace(/\\r/g,'').trim();\nlet total=0, i=0;\nwhile(i<s.length){\n  let j=i;\n  while(j<s.length && s[j]===s[i]) j++;\n  total += 1 + String(j-i).length;\n  i=j;\n}\nconsole.log(total);",
-    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').replace(/\\r/g,'').trim();\nconst runs=s.match(/(.)\\1*/g) ?? [];\nlet out='';\nfor(const run of runs) out += run[0] + String(run.length);\nconsole.log(out.length);"
+    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').replace(/\\r/g,'').trim();\nconst runs=s.match(/(.)\\1*/g) ?? [];\nlet out='';\nfor(const run of runs) out += run[0] + String(run.length);\nconsole.log(out.length);",
+    "statement_en": "## Problem\n\nYou are given a string of lowercase English letters. Compression turns every run of equal letters into the letter followed by its count: \"aaabbc\" becomes \"a3b2c1\".\n\nReport the length of the compressed string, not the string itself.\n\nFor example, \"aaabbc\" compresses to \"a3b2c1\" with length 6, \"abc\" becomes \"a1b1c1\" with length 6, and \"aaaa\" becomes \"a4\" with length 2.\n\nThe count is written in ordinary decimal digits, so a run of 12 takes two characters.",
+    "input_format_en": "A single line with the string.",
+    "output_format_en": "Print the length after compression.",
+    "constraints_en": [
+      "1 ≤ length of the string ≤ 200000",
+      "Characters are a-z only",
+      "Counts are written in ordinary decimal digits",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "two-sum-indices",
@@ -349,7 +358,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nlet sum=0;\nfor(let i=0;i<n;i++) sum+=d[1+i];\nconst total=(n+1)*(n+2)/2;\nconsole.log(total-sum);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst set=new Set(d.slice(1,1+n));\nfor(let x=1;x<=n+1;x++) if(!set.has(x)){ console.log(x); break; }"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst set=new Set(d.slice(1,1+n));\nfor(let x=1;x<=n+1;x++) if(!set.has(x)){ console.log(x); break; }",
+    "statement_en": "## Problem\n\nYou are given n distinct integers, all of them between 1 and n+1, and exactly one number of that range is missing. Find the missing number.\n\nFor example, [1, 2, 4, 5] covers the range 1 to 5 and misses 3, and [2, 3] covers 1 to 3 and misses 1.\n\nYou can put the numbers in a set and look for the gap, but there is a much faster way: the sum of the numbers from 1 to n+1 has a closed form, and the difference between it and the sum you were given is the missing number.",
+    "input_format_en": "The first line has n. The second line has n distinct integers.",
+    "output_format_en": "Print the missing number.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "The numbers lie between 1 and n+1 and are distinct",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "min-window-substring-len",

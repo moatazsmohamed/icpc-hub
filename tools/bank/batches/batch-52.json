@@ -140,7 +140,14 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst [x,y]=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(BigInt);\nlet n=x^y, c=0;\nwhile(n>0n){ n&=n-1n; c++; }\nconsole.log(c);",
-    "brute": "const fs=require('fs');\nconst [x,y]=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(BigInt);\nconst a=x.toString(2).padStart(64,'0');\nconst b=y.toString(2).padStart(64,'0');\nlet c=0;\nfor(let i=0;i<64;i++) if(a[i]!==b[i]) c++;\nconsole.log(c);"
+    "brute": "const fs=require('fs');\nconst [x,y]=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(BigInt);\nconst a=x.toString(2).padStart(64,'0');\nconst b=y.toString(2).padStart(64,'0');\nlet c=0;\nfor(let i=0;i<64;i++) if(a[i]!==b[i]) c++;\nconsole.log(c);",
+    "statement_en": "## Problem\n\nYou are given two non-negative integers x and y. The Hamming distance between them is the number of bit positions where their binary representations differ.\n\nFor example, 1 is 001 and 4 is 100, so they differ in two bits and the answer is 2. The numbers 3 and 1 are 11 and 01, so they differ in one bit. And 5 with 5 differ in none, so 0.\n\nTake the XOR of the two numbers; every bit set to 1 in the result is one difference.",
+    "input_format_en": "A single line with x and y.",
+    "output_format_en": "Print the Hamming distance.",
+    "constraints_en": [
+      "0 ≤ x, y ≤ 10^18",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "reverse-bits",
@@ -276,7 +283,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nlet [a,b]=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nwhile(b!==0){\n  const carry=(a&b)<<1;\n  a=a^b;\n  b=carry;\n}\nconsole.log(a);",
-    "brute": "const fs=require('fs');\nconst [a,b]=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconsole.log(a+b);"
+    "brute": "const fs=require('fs');\nconst [a,b]=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconsole.log(a+b);",
+    "statement_en": "## Problem\n\nYou are given two non-negative integers a and b. Print their sum without using the addition sign anywhere in your code.\n\nFor example, 3 and 5 give 8, 0 and 0 give 0, and 1000000000 and 1 give 1000000001.\n\nNeither + nor any ready-made addition such as sum or += may be used.",
+    "input_format_en": "A single line with a and b.",
+    "output_format_en": "Print the sum.",
+    "constraints_en": [
+      "0 ≤ a, b ≤ 10^9",
+      "Using + is forbidden",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "longest-palindromic-prefix",
@@ -344,7 +359,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nlet best=1;\nfor(let len=s.length;len>=1;len--){\n  let ok=true;\n  for(let i=0,j=len-1;i<j;i++,j--) if(s[i]!==s[j]){ ok=false; break; }\n  if(ok){ best=len; break; }\n}\nconsole.log(best);",
-    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nlet best=0;\nfor(let len=1;len<=s.length;len++){\n  const sub=s.slice(0,len);\n  if(sub===sub.split('').reverse().join('')) best=len;\n}\nconsole.log(best);"
+    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nlet best=0;\nfor(let len=1;len<=s.length;len++){\n  const sub=s.slice(0,len);\n  if(sub===sub.split('').reverse().join('')) best=len;\n}\nconsole.log(best);",
+    "statement_en": "## Problem\n\nYou are given a string of lowercase English letters. Find the length of the longest prefix of it, a part starting at the first character, that is a palindrome.\n\nFor example, \"abacaba\" is a palindrome as a whole, so 7; \"abcba\" is one as a whole, so 5; for \"aab\" the longest palindromic prefix is \"aa\", so 2; and for \"abcd\" it is 1.\n\nTry the prefixes from the longest down, or check them with two pointers from the two ends.",
+    "input_format_en": "A single line with the string.",
+    "output_format_en": "Print the length of the longest palindromic prefix.",
+    "constraints_en": [
+      "1 ≤ length ≤ 200000",
+      "Lowercase English letters",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "max-xor-subarray",

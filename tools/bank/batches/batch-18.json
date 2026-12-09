@@ -428,7 +428,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nconst dp=a.slice();\nlet best=0;\nfor(let i=0;i<n;i++){\n  for(let j=0;j<i;j++) if(a[j]<a[i] && dp[j]+a[i]>dp[i]) dp[i]=dp[j]+a[i];\n  if(dp[i]>best) best=dp[i];\n}\nconsole.log(best);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nlet best=0;\nfor(let mask=0; mask<(1<<n); mask++){\n  const seq=[];\n  for(let i=0;i<n;i++) if(mask&(1<<i)) seq.push(a[i]);\n  let ok=true;\n  for(let i=1;i<seq.length;i++) if(seq[i]<=seq[i-1]){ ok=false; break; }\n  if(ok){ const s=seq.reduce((x,y)=>x+y,0); if(s>best) best=s; }\n}\nconsole.log(best);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nlet best=0;\nfor(let mask=0; mask<(1<<n); mask++){\n  const seq=[];\n  for(let i=0;i<n;i++) if(mask&(1<<i)) seq.push(a[i]);\n  let ok=true;\n  for(let i=1;i<seq.length;i++) if(seq[i]<=seq[i-1]){ ok=false; break; }\n  if(ok){ const s=seq.reduce((x,y)=>x+y,0); if(s>best) best=s; }\n}\nconsole.log(best);",
+    "statement_en": "## Problem\n\nA subsequence is a set of elements kept in their original order, not necessarily next to each other.\n\nYou are given an array of positive integers. Find the largest possible sum of a strictly increasing subsequence.\n\nFor example, for [1, 101, 2, 3, 100] the best subsequence is 1, then 2, then 3, then 100, summing to 106, which beats 101 on its own.",
+    "input_format_en": "The first line has n. The second line has n integers.",
+    "output_format_en": "Print the largest sum.",
+    "constraints_en": [
+      "1 ≤ n ≤ 2000",
+      "1 ≤ ai ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "highest-degree-node",
@@ -497,7 +505,16 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], m=d[1];\nconst deg=new Array(n+1).fill(0);\nlet p=2;\nfor(let i=0;i<m;i++){ const u=d[p++], v=d[p++]; deg[u]++; deg[v]++; }\nlet best=1;\nfor(let i=2;i<=n;i++) if(deg[i]>deg[best]) best=i;\nconsole.log(best);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], m=d[1];\nconst edges=[];\nlet p=2;\nfor(let i=0;i<m;i++) edges.push([d[p++],d[p++]]);\nlet bestNode=1, bestDeg=-1;\nfor(let u=1;u<=n;u++){\n  let c=0;\n  for(const [a,b] of edges) if(a===u||b===u) c++;\n  if(c>bestDeg){ bestDeg=c; bestNode=u; }\n}\nconsole.log(bestNode);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], m=d[1];\nconst edges=[];\nlet p=2;\nfor(let i=0;i<m;i++) edges.push([d[p++],d[p++]]);\nlet bestNode=1, bestDeg=-1;\nfor(let u=1;u<=n;u++){\n  let c=0;\n  for(const [a,b] of edges) if(a===u||b===u) c++;\n  if(c>bestDeg){ bestDeg=c; bestNode=u; }\n}\nconsole.log(bestNode);",
+    "statement_en": "## Problem\n\nYou are given an undirected graph with n vertices and m edges. The degree of a vertex is the number of edges touching it.\n\nPrint the number of the vertex with the largest degree. If several vertices share it, print the smallest of their numbers.\n\nFor example, in a graph with the edges 1-2, 2-3 and 2-4 vertex 2 has degree 3, the largest, so the answer is 2.",
+    "input_format_en": "The first line has n and m. Each of the next m lines has u and v.",
+    "output_format_en": "Print the number of the vertex with the largest degree.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "0 ≤ m ≤ 200000",
+      "1 ≤ u, v ≤ n",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "sum-popcounts",
@@ -710,7 +727,14 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconsole.log(Math.max(d[0],d[1]));",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst a=d[0], b=d[1];\nconsole.log(a>b?a:b);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst a=d[0], b=d[1];\nconsole.log(a>b?a:b);",
+    "statement_en": "## Problem\n\nYou are given two integers. Print the larger of them.\n\nIf they are equal the answer is that value, and the numbers may be negative.\n\nFor example, of 3 and 7 the larger is 7, of 5 and 5 it is 5, and of -2 and -9 it is -2.",
+    "input_format_en": "A single line with two numbers separated by a space.",
+    "output_format_en": "Print the larger number.",
+    "constraints_en": [
+      "-10^9 ≤ a, b ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "count-squares-in-range",

@@ -64,7 +64,14 @@
       }
     ],
     "solution": "const fs=require('fs');\nlet n=BigInt(fs.readFileSync(0,'utf8').trim());\nlet c=0;\nwhile(n>0n && (n & 1n)===0n){ c++; n>>=1n; }\nconsole.log(c);",
-    "brute": "const fs=require('fs');\nconst n=BigInt(fs.readFileSync(0,'utf8').trim());\nconst bits=n.toString(2);\nlet c=0;\nfor(let i=bits.length-1;i>=0;i--){ if(bits[i]==='0') c++; else break; }\nconsole.log(c);"
+    "brute": "const fs=require('fs');\nconst n=BigInt(fs.readFileSync(0,'utf8').trim());\nconst bits=n.toString(2);\nlet c=0;\nfor(let i=bits.length-1;i>=0;i--){ if(bits[i]==='0') c++; else break; }\nconsole.log(c);",
+    "statement_en": "## Problem\n\nYou are given a positive integer n. Count the zeros at the end of its binary representation, which is the number of times it can be divided by 2 with no remainder.\n\nFor example, 8 is 1000 in binary, so 3 trailing zeros; 12 is 1100, so 2; and 7 is 111, so 0.",
+    "input_format_en": "A single line with n.",
+    "output_format_en": "Print the number of zeros.",
+    "constraints_en": [
+      "1 ≤ n ≤ 10^18",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "minimum-deletions-unique-frequency",

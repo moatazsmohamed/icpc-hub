@@ -203,7 +203,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst raw=fs.readFileSync(0,'utf8').trim().split(/\\s+/);\nconst n=Number(raw[0]);\nconst a=raw.slice(1,1+n).map(BigInt).sort((x,y)=>(x<y?-1:x>y?1:0));\nlet pre=0n, res=0n;\nfor(let i=0;i<n;i++){\n  res += a[i]*BigInt(i) - pre;\n  pre += a[i];\n}\nconsole.log(String(res));",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nlet s=0n;\nfor(let i=0;i<n;i++) for(let j=i+1;j<n;j++) s+=BigInt(Math.abs(a[i]-a[j]));\nconsole.log(String(s));"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nlet s=0n;\nfor(let i=0;i<n;i++) for(let j=i+1;j<n;j++) s+=BigInt(Math.abs(a[i]-a[j]));\nconsole.log(String(s));",
+    "statement_en": "## Problem\n\nYou are given an array of n integers. Find the sum of |a[i] - a[j]| over every pair with i < j.\n\nFor example, for [1, 3, 5] the pairs give |1-3| + |1-5| + |3-5| = 2 + 4 + 2 = 8, and [2, 2] gives 0.\n\nThe difference is absolute, so the total is never negative.",
+    "input_format_en": "The first line has n. The second line has n integers.",
+    "output_format_en": "Print the sum of the differences.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ values ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "count-triplets-with-sum-less-than",

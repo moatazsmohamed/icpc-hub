@@ -227,7 +227,17 @@
       }
     ],
     "solution": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0], S = src[1];\nconst a = src.slice(2, 2 + n);\nconst MOD = 1000000007;\nconst dp = new Array(S + 1).fill(0);\ndp[0] = 1;\nfor (const x of a) {\n  for (let s = S; s >= x; s -= 1) {\n    dp[s] = (dp[s] + dp[s - x]) % MOD;\n  }\n}\nconsole.log(dp[S]);",
-    "brute": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0], S = src[1];\nconst a = src.slice(2, 2 + n);\nlet total = 0;\nfor (let mask = 0; mask < (1 << n); mask += 1) {\n  let sum = 0;\n  for (let i = 0; i < n; i += 1) if (mask & (1 << i)) sum += a[i];\n  if (sum === S) total += 1;\n}\nconsole.log(total % 1000000007);"
+    "brute": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0], S = src[1];\nconst a = src.slice(2, 2 + n);\nlet total = 0;\nfor (let mask = 0; mask < (1 << n); mask += 1) {\n  let sum = 0;\n  for (let i = 0; i < n; i += 1) if (mask & (1 << i)) sum += a[i];\n  if (sum === S) total += 1;\n}\nconsole.log(total % 1000000007);",
+    "statement_en": "## Problem\n\nYou are given n positive integers and a target sum S. Count the subsets whose elements add up to exactly S.\n\nEvery element is either taken or left out, the order does not matter, and the empty subset is allowed although its sum is zero.\n\nFor example, for [1, 2, 3, 4] with S = 5 there are two subsets, {1,4} and {2,3}, and for [2, 2] with S = 4 there is one, both elements together.",
+    "input_format_en": "The first line has n and S. The second line has n integers.",
+    "output_format_en": "Print a single integer: the number of subsets modulo 1,000,000,007.",
+    "constraints_en": [
+      "1 ≤ n ≤ 18",
+      "0 ≤ S ≤ 10^5",
+      "1 ≤ a[i] ≤ 10^5",
+      "Time limit: 1 second",
+      "Memory limit: 256 megabytes"
+    ]
   },
   {
     "slug": "equal-character-substrings",

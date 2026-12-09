@@ -434,6 +434,16 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nlet x=0, mod=1;\nlet p=1;\nfor(let i=0;i<n;i++){\n  const a=d[p++], m=d[p++];\n  while(x%m!==a%m) x+=mod;\n  mod*=m;\n}\nconsole.log(x);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst eq=[];\nlet p=1, M=1;\nfor(let i=0;i<n;i++){ const a=d[p++], m=d[p++]; eq.push([a,m]); M*=m; }\nlet ans=0;\nfor(let x=0;x<M;x++){\n  let ok=true;\n  for(const [a,m] of eq) if(x%m!==a%m){ ok=false; break; }\n  if(ok){ ans=x; break; }\n}\nconsole.log(ans);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst eq=[];\nlet p=1, M=1;\nfor(let i=0;i<n;i++){ const a=d[p++], m=d[p++]; eq.push([a,m]); M*=m; }\nlet ans=0;\nfor(let x=0;x<M;x++){\n  let ok=true;\n  for(const [a,m] of eq) if(x%m!==a%m){ ok=false; break; }\n  if(ok){ ans=x; break; }\n}\nconsole.log(ans);",
+    "statement_en": "## Problem\n\nYou are given a system of n congruences:\n\nx ≡ a[i] (mod m[i])\n\nwhere the moduli m[i] are pairwise coprime, meaning the gcd of any two of them is 1. Find the smallest non-negative integer x that satisfies all of them.\n\nFor example, x ≡ 2 (mod 3), x ≡ 3 (mod 5) and x ≡ 2 (mod 7) give 23, since 23 mod 3 = 2, 23 mod 5 = 3 and 23 mod 7 = 2. And x ≡ 1 (mod 2) with x ≡ 2 (mod 3) gives 5.",
+    "input_format_en": "The first line has n. Each of the next n lines has a and m.",
+    "output_format_en": "Print the smallest non-negative x.",
+    "constraints_en": [
+      "1 ≤ n ≤ 3",
+      "2 ≤ m[i] ≤ 100",
+      "0 ≤ a[i] < m[i]",
+      "Every m[i] is coprime with every other",
+      "Time limit: 1 second"
+    ]
   }
 ]

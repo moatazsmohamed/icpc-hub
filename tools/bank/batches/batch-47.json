@@ -354,7 +354,14 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nconst mult=[9,9,8,7,6,5,4,3,2];\nlet total=0, cur=1;\nfor(let k=1;k<=n;k++){ cur*=mult[k-1]; total+=cur; }\nconsole.log(total);",
-    "brute": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nlet limit=1;\nfor(let i=0;i<n;i++) limit*=10;\nlet c=0;\nfor(let x=1;x<limit;x++){\n  const s=String(x);\n  if(new Set(s).size===s.length) c++;\n}\nconsole.log(c);"
+    "brute": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nlet limit=1;\nfor(let i=0;i<n;i++) limit*=10;\nlet c=0;\nfor(let x=1;x<limit;x++){\n  const s=String(x);\n  if(new Set(s).size===s.length) c++;\n}\nconsole.log(c);",
+    "statement_en": "## Problem\n\nYou are given a number n. Count the positive integers whose number of digits is between 1 and n and in which every digit differs from all the others, with no leading zero.\n\nFor example, n = 1 gives the numbers 1 to 9, so 9; n = 2 gives 9 + 81 = 90; and n = 3 gives 9 + 81 + 648 = 738.\n\nFor a number with k digits the first digit has 9 choices (1 to 9) and every following digit has one choice fewer, so the count is 9×9×8×... .",
+    "input_format_en": "A single line with n.",
+    "output_format_en": "Print the total count.",
+    "constraints_en": [
+      "1 ≤ n ≤ 9",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "max-sum-two-non-overlapping",

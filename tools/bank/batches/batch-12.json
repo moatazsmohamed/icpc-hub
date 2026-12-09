@@ -141,7 +141,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], x=d[1], a=d.slice(2,2+n);\nlet ans=-1;\nfor(let i=0;i<n;i++) if(a[i]===x){ ans=i; break; }\nconsole.log(ans);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], x=d[1], a=d.slice(2,2+n);\nconsole.log(a.indexOf(x));"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], x=d[1], a=d.slice(2,2+n);\nconsole.log(a.indexOf(x));",
+    "statement_en": "## Problem\n\nYou are given an array of integers and a value x. Find the first position holding x, counting from zero.\n\nIf the value does not appear in the array, print -1.\n\nFor example, in [1, 2, 3, 4, 5] the value 3 first appears at position 2, while the value 9 does not appear, so the answer is -1.",
+    "input_format_en": "The first line has n and x. The second line has n integers.",
+    "output_format_en": "Print the first position, or -1.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ ai and x ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "length-without-spaces",

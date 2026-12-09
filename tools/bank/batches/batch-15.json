@@ -564,7 +564,14 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst n=Number(fs.readFileSync(0,'utf8').trim());\nconst s=n*(n+1)/2;\nconsole.log(s*s);",
-    "brute": "const fs=require('fs');\nconst n=BigInt(fs.readFileSync(0,'utf8').trim());\nlet s=0n;\nfor(let i=1n;i<=n;i++) s+=i*i*i;\nconsole.log(s.toString());"
+    "brute": "const fs=require('fs');\nconst n=BigInt(fs.readFileSync(0,'utf8').trim());\nlet s=0n;\nfor(let i=1n;i<=n;i++) s+=i*i*i;\nconsole.log(s.toString());",
+    "statement_en": "## Problem\n\nYou are given an integer n. Find the sum of the cubes of every integer from 1 to n, that is, 1³ + 2³ + 3³ + ... + n³.\n\nFor example, for n = 3 the sum is 1 + 8 + 27 = 36, and for n = 2 it is 1 + 8 = 9.\n\nThe result grows quickly with n, so watch its size.",
+    "input_format_en": "A single line with n.",
+    "output_format_en": "Print the sum of the cubes.",
+    "constraints_en": [
+      "1 ≤ n ≤ 10^5",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "min-index-in-rotated",

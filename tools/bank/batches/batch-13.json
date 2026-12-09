@@ -208,7 +208,14 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconst words=s.split(/\\s+/).filter(Boolean);\nconsole.log(words.map(w=>w[0].toUpperCase()+w.slice(1)).join(' '));",
-    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconst words=s.split(/\\s+/).filter(Boolean);\nconst out=[];\nfor(const w of words){\n  const code=w.charCodeAt(0)-32;\n  out.push(String.fromCharCode(code)+w.slice(1));\n}\nconsole.log(out.join(' '));"
+    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconst words=s.split(/\\s+/).filter(Boolean);\nconst out=[];\nfor(const w of words){\n  const code=w.charCodeAt(0)-32;\n  out.push(String.fromCharCode(code)+w.slice(1));\n}\nconsole.log(out.join(' '));",
+    "statement_en": "## Problem\n\nYou are given a sentence of lowercase English words separated by spaces.\n\nCapitalize the first letter of every word and print the sentence again. The remaining letters stay lowercase and the gaps between the words stay a single space.\n\nFor example, \"hello world\" becomes \"Hello World\".",
+    "input_format_en": "A single line with the sentence.",
+    "output_format_en": "Print the changed sentence.",
+    "constraints_en": [
+      "1 ≤ length of the sentence ≤ 100000",
+      "The sentence holds only lowercase English letters and spaces"
+    ]
   },
   {
     "slug": "remove-char",

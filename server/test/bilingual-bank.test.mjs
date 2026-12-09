@@ -220,3 +220,54 @@ test('كل مسألة فيها مودولاس كمدخل: الحل والـ brut
 
   assert.deepEqual(failures, []);
 });
+
+/**
+ * حالات حدّية اتفق عليها المراجع: فئات عملات متكررة، وأوزان على حد القارب
+ * بالظبط. الجواب محسوب بالإيد، والحل والـ brute الاتنين لازم يطلعوه.
+ */
+const FIXED_CASES = {
+  'coin-change-ways': [
+    ['2 2\n2 2\n', '1'],
+    ['3 3\n1 1 2\n', '2'],
+  ],
+  'boats-to-save-people': [
+    ['2 5\n5 5\n', '2'],
+    ['2 5\n4 4\n', '2'],
+  ],
+};
+
+test('حالات حدّية: فئات متكررة وأوزان على حد القارب', () => {
+  const bySlug = new Map(everyProblem.map(({ problem }) => [problem.slug, problem]));
+  const failures = [];
+  for (const [slug, cases] of Object.entries(FIXED_CASES)) {
+    const problem = bySlug.get(slug);
+    if (!problem) {
+      failures.push(`${slug}: مش موجود في الدفعات`);
+      continue;
+    }
+    for (const [input, want] of cases) {
+      for (const field of ['solution', 'brute']) {
+        const got = runSolution(problem[field], input);
+        if (got !== want) failures.push(`${slug} (${field}) على ${JSON.stringify(input)}: ${got} بدل ${want}`);
+      }
+    }
+  }
+  assert.deepEqual(failures, []);
+});
+
+test('مفيش حالة اختبار بتخالف قيود المسألة — وزن القارب مش أكبر من الحد', () => {
+  const bad = [];
+  for (const { file, problem } of everyProblem) {
+    if (problem.slug !== 'boats-to-save-people') continue;
+    for (const [index, test] of (problem.tests ?? []).entries()) {
+      const nums = String(test.input).trim().split(/\s+/).map(Number);
+      const n = nums[0];
+      const limit = nums[1];
+      for (let i = 0; i < n; i += 1) {
+        const w = nums[2 + i];
+        if (w > limit) bad.push(`${file}:${problem.slug} حالة ${index + 1}: وزن ${w} أكبر من الحد ${limit}`);
+      }
+    }
+  }
+  assert.deepEqual(bad, []);
+});

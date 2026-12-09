@@ -494,7 +494,7 @@
     "title_en": "Number of Ways to Make an Amount",
     "topic": "DP",
     "difficulty": "Medium",
-    "statement_ar": "## المسألة\n\nعندك مجموعة من فئات العملات ومبلغ مطلوب. المطلوب عدد الطرق المختلفة لتكوين المبلغ بالظبط باستخدام أي عدد من العملات، والترتيب مش مهم يعني (1 ثم 2) زي (2 ثم 1).\n\nلو المبلغ صفر ففيه طريقة واحدة بس: إنك تاخد مفيش عملات.\n\nمثال: الفئات [1, 2, 5] والمبلغ 5، الطرق هي 5، و 2+2+1، و 2+1+1+1، و 1+1+1+1+1 فالمجموع 4 طرق.",
+    "statement_ar": "## المسألة\n\nعندك مجموعة من فئات العملات ومبلغ مطلوب. المطلوب عدد الطرق المختلفة لتكوين المبلغ بالظبط باستخدام أي عدد من العملات، والترتيب مش مهم يعني (1 ثم 2) زي (2 ثم 1). لو الفئة اتكررت في المدخل بتتحسب فئة واحدة، لأنها نفس العملة.\n\nلو المبلغ صفر ففيه طريقة واحدة بس: إنك تاخد مفيش عملات.\n\nمثال: الفئات [1, 2, 5] والمبلغ 5، الطرق هي 5، و 2+2+1، و 2+1+1+1، و 1+1+1+1+1 فالمجموع 4 طرق.",
     "input_format": "السطر الأول فيه n و amount، والسطر التاني فيه n فئة.",
     "output_format": "اطبع عدد الطرق.",
     "constraints": [
@@ -558,9 +558,9 @@
         "text": "dp[0] = 1، ولكل عملة امشي على المبالغ من قيمتها لحد amount و dp[x] += dp[x − coin]."
       }
     ],
-    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], amount=d[1], coins=d.slice(2,2+n);\nconst dp=new Array(amount+1).fill(0);\ndp[0]=1;\nfor(const c of coins){\n  for(let x=c;x<=amount;x++) dp[x]+=dp[x-c];\n}\nconsole.log(dp[amount]);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], amount=d[1], coins=d.slice(2,2+n);\nfunction go(i, rem){\n  if(rem===0) return 1;\n  if(i===n) return 0;\n  let total=0;\n  for(let k=0; k*coins[i]<=rem; k++) total+=go(i+1, rem-k*coins[i]);\n  return total;\n}\nconsole.log(go(0, amount));",
-    "statement_en": "## Problem\n\nYou are given a set of coin denominations and a target amount. Count the different ways to make exactly that amount using any number of coins, where the order does not matter: 1 then 2 is the same as 2 then 1.\n\nFor amount zero there is exactly one way: take no coins.\n\nFor example, with the coins [1, 2, 5] and amount 5 the ways are 5, 2+2+1, 2+1+1+1 and 1+1+1+1+1, so there are 4.",
+    "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], amount=d[1];\nconst coins=[...new Set(d.slice(2,2+n))];\nconst dp=new Array(amount+1).fill(0);\ndp[0]=1;\nfor(const c of coins){\n  for(let x=c;x<=amount;x++) dp[x]+=dp[x-c];\n}\nconsole.log(dp[amount]);",
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], amount=d[1];\nconst coins=[...new Set(d.slice(2,2+n))];\nconst realN=coins.length;\nfunction go(i, rem){\n  if(rem===0) return 1;\n  if(i===realN) return 0;\n  let total=0;\n  for(let k=0; k*coins[i]<=rem; k++) total+=go(i+1, rem-k*coins[i]);\n  return total;\n}\nconsole.log(go(0, amount));",
+    "statement_en": "## Problem\n\nYou are given a set of coin denominations and a target amount. Count the different ways to make exactly that amount using any number of coins, where the order does not matter: 1 then 2 is the same as 2 then 1. A denomination that appears more than once is still one coin type, because it is the same coin.\n\nFor amount zero there is exactly one way: take no coins.\n\nFor example, with the coins [1, 2, 5] and amount 5 the ways are 5, 2+2+1, 2+1+1+1 and 1+1+1+1+1, so there are 4.",
     "input_format_en": "The first line contains n and amount, and the second line contains n denominations.",
     "output_format_en": "Print the number of ways.",
     "constraints_en": [
@@ -592,8 +592,8 @@
       {
         "input": "3 4\n1100\n1100\n0011\n",
         "output": "4\n",
-        "explanation_ar": "المربع 2×2 على الشمال أكبر منطقة، وخلية اليمين مش متصلة بيه.",
-        "explanation_en": "The 2×2 square on the left is the largest region; the cell on the right is not connected to it."
+        "explanation_ar": "المربع 2×2 على الشمال أكبر منطقة، والخليتين اللي على اليمين مش متصلين بيه.",
+        "explanation_en": "The 2×2 square on the left is the largest region; the two cells on the right are not connected to it."
       },
       {
         "input": "2 2\n00\n00\n",
@@ -660,7 +660,7 @@
     "title_en": "Number of Anagram Groups",
     "topic": "Strings",
     "difficulty": "Medium",
-    "statement_ar": "## المسألة\n\nكلمتين بيبقوا جناس لو كل واحدة فيهم فيها نفس الحروف بنفس التكرار بس بترتيب مختلف، زي \"eat\" و \"tea\".\n\nعندك قائمة كلمات، والمطلوب عدد المجموعات المختلفة بحيث كل مجموعة فيها كلمات جناس لبعضها. الكلمة بتنتمي لمجموعة واحدة بس.\n\nمثال: \"eat tea tan ate nat\" بتدي مجموعتين: {eat, tea, ate} و {tan, nat}.",
+    "statement_ar": "## المسألة\n\nكلمتين بيبقوا جناس لو كل واحدة فيهم فيها نفس الحروف بنفس التكرار، وممكن يكونوا بترتيب مختلف زي \"eat\" و \"tea\"، أو حتى نفس الكلمة زي \"abc\" و \"abc\".\n\nعندك قائمة كلمات، والمطلوب عدد المجموعات المختلفة بحيث كل مجموعة فيها كلمات جناس لبعضها. الكلمة بتنتمي لمجموعة واحدة بس.\n\nمثال: \"eat tea tan ate nat\" بتدي مجموعتين: {eat, tea, ate} و {tan, nat}.",
     "input_format": "السطر الأول فيه n، والسطر التاني فيه n كلمة بينهم مسافة.",
     "output_format": "اطبع عدد المجموعات.",
     "constraints": [
@@ -725,7 +725,7 @@
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/);\nconst n=Number(d[0]);\nconst words=d.slice(1,1+n);\nconst keys=new Set();\nfor(const w of words) keys.add(w.split('').sort().join(''));\nconsole.log(keys.size);",
     "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/);\nconst n=Number(d[0]);\nconst words=d.slice(1,1+n);\nfunction sig(w){ const c=new Array(26).fill(0); for(const ch of w) c[ch.charCodeAt(0)-97]++; return c.join(','); }\nconst groups=[];\nfor(const w of words){\n  const s=sig(w);\n  if(!groups.some(g=>g===s)) groups.push(s);\n}\nconsole.log(groups.length);",
-    "statement_en": "## Problem\n\nTwo words are anagrams when they contain the same letters with the same counts in a different order, like \"eat\" and \"tea\".\n\nYou are given a list of words. Count the distinct groups such that every word in a group is an anagram of the others. Each word belongs to exactly one group.\n\nFor example, \"eat tea tan ate nat\" gives two groups: {eat, tea, ate} and {tan, nat}.",
+    "statement_en": "## Problem\n\nTwo words are anagrams when they contain the same letters with the same counts, possibly in a different order like \"eat\" and \"tea\", or even the same word like \"abc\" and \"abc\".\n\nYou are given a list of words. Count the distinct groups such that every word in a group is an anagram of the others. Each word belongs to exactly one group.\n\nFor example, \"eat tea tan ate nat\" gives two groups: {eat, tea, ate} and {tan, nat}.",
     "input_format_en": "The first line contains n, and the second line contains n words separated by spaces.",
     "output_format_en": "Print the number of groups.",
     "constraints_en": [
@@ -938,7 +938,7 @@
         "input": "1 5\n3\n"
       },
       {
-        "input": "2 3\n4 4\n"
+        "input": "2 5\n4 4\n"
       },
       {
         "input": "5 6\n1 1 1 1 1\n"

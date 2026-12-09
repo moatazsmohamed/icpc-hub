@@ -200,7 +200,14 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').replace(/\\n$/,'');\nlet c=0;\nfor(const ch of s) if(ch!==' ') c++;\nconsole.log(c);",
-    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').replace(/\\n$/,'');\nconsole.log(s.split(' ').join('').length);"
+    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').replace(/\\n$/,'');\nconsole.log(s.split(' ').join('').length);",
+    "statement_en": "## Problem\n\nYou are given a string of letters and spaces. Find the length of the string once every space is removed.\n\nSpaces may appear at the start, in the middle or at the end, and all of them are removed. The letters themselves do not change.\n\nFor example, \"hello world\" has length 10 without its space, and \"  a b  \" has length 2.",
+    "input_format_en": "A single line with the string.",
+    "output_format_en": "Print the length without spaces.",
+    "constraints_en": [
+      "1 ≤ length of the string ≤ 100000",
+      "The string contains only letters and spaces"
+    ]
   },
   {
     "slug": "max-frequency-digit",

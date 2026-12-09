@@ -336,7 +336,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n).sort((x,y)=>x-y);\nlet best=Infinity;\nfor(let i=1;i<n;i++){ const df=a[i]-a[i-1]; if(df<best) best=df; }\nconsole.log(best);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nlet best=Infinity;\nfor(let i=0;i<n;i++) for(let j=i+1;j<n;j++){ const df=Math.abs(a[i]-a[j]); if(df<best) best=df; }\nconsole.log(best);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], a=d.slice(1,1+n);\nlet best=Infinity;\nfor(let i=0;i<n;i++) for(let j=i+1;j<n;j++){ const df=Math.abs(a[i]-a[j]); if(df<best) best=df; }\nconsole.log(best);",
+    "statement_en": "## Problem\n\nYou are given an array of integers. Find the smallest absolute difference between any two numbers at different positions, that is, the smallest |a[i] − a[j]| with i ≠ j.\n\nIf the array holds repeated values the difference is zero, which is the smallest possible.\n\nFor example, for [1, 5, 9, 13] every pair differs by 4 or more, so the smallest difference is 4.",
+    "input_format_en": "The first line has n. The second line has n integers.",
+    "output_format_en": "Print the smallest absolute difference.",
+    "constraints_en": [
+      "2 ≤ n ≤ 200000",
+      "-10^9 ≤ ai ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "max-square-of-ones",

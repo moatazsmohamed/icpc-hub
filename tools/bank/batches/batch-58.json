@@ -290,7 +290,16 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst n=d[p++];\nconst iv=[];\nfor(let i=0;i<n;i++){ const s=d[p++], e=d[p++]; iv.push([s,e]); }\nlet ns=d[p++], ne=d[p++];\nconst out=[];\nlet i=0;\nwhile(i<n && iv[i][1]<ns){ out.push(iv[i]); i++; }\nwhile(i<n && iv[i][0]<=ne){\n  ns=Math.min(ns, iv[i][0]);\n  ne=Math.max(ne, iv[i][1]);\n  i++;\n}\nout.push([ns,ne]);\nwhile(i<n){ out.push(iv[i]); i++; }\nconsole.log(out.length);\nconsole.log(out.map(x=>x[0]+' '+x[1]).join('\\n'));",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst n=d[p++];\nconst iv=[];\nfor(let i=0;i<n;i++){ const s=d[p++], e=d[p++]; iv.push([s,e]); }\niv.push([d[p++], d[p++]]);\niv.sort((a,b)=>a[0]-b[0]);\nconst out=[];\nfor(const cur of iv){\n  if(out.length && cur[0]<=out[out.length-1][1]) out[out.length-1][1]=Math.max(out[out.length-1][1], cur[1]);\n  else out.push([cur[0],cur[1]]);\n}\nconsole.log(out.length);\nconsole.log(out.map(x=>x[0]+' '+x[1]).join('\\n'));"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst n=d[p++];\nconst iv=[];\nfor(let i=0;i<n;i++){ const s=d[p++], e=d[p++]; iv.push([s,e]); }\niv.push([d[p++], d[p++]]);\niv.sort((a,b)=>a[0]-b[0]);\nconst out=[];\nfor(const cur of iv){\n  if(out.length && cur[0]<=out[out.length-1][1]) out[out.length-1][1]=Math.max(out[out.length-1][1], cur[1]);\n  else out.push([cur[0],cur[1]]);\n}\nconsole.log(out.length);\nconsole.log(out.map(x=>x[0]+' '+x[1]).join('\\n'));",
+    "statement_en": "## Problem\n\nYou are given a list of intervals sorted in increasing order and non-overlapping, each written as [start, end], plus one new interval. Put the new interval in its proper place and merge every interval it overlaps, so the final list is again sorted and non-overlapping.\n\nFor example, [[1,3],[6,9]] with the new interval [2,5] gives [[1,5],[6,9]]. And [[1,2],[3,5],[6,7],[8,10],[12,16]] with [4,8] gives [[1,2],[3,10],[12,16]], because [4,8] overlaps [3,5], [6,7] and [8,10] and they all become one interval.\n\nIf the new interval touches nothing, it is simply added in its place.",
+    "input_format_en": "The first line has n. Each of the next n lines has start and end. The last line has the start and end of the new interval.",
+    "output_format_en": "The first line has the number of intervals in the result. Each of the next lines has the start and end of one interval.",
+    "constraints_en": [
+      "0 ≤ n ≤ 100",
+      "0 ≤ start ≤ end ≤ 10^4",
+      "The intervals are sorted and non-overlapping",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "min-cost-to-connect-points",

@@ -285,7 +285,16 @@
       }
     ],
     "solution": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0];\nconst a = src.slice(1, 1 + n);\nconst count = new Map();\nfor (const x of a) count.set(x, (count.get(x) || 0) + 1);\nconst keys = [...count.keys()].sort((x, y) => {\n  const d = count.get(y) - count.get(x);\n  return d !== 0 ? d : x - y;\n});\nconst out = [];\nfor (const k of keys) for (let i = 0; i < count.get(k); i += 1) out.push(k);\nconsole.log(out.join(' '));",
-    "brute": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0];\nconst a = src.slice(1, 1 + n);\nconst counts = [];\nfor (let i = 0; i < n; i += 1) {\n  let c = 0;\n  for (let j = 0; j < n; j += 1) if (a[j] === a[i]) c += 1;\n  counts.push(c);\n}\nconst idx = a.map((_, i) => i);\nfor (let i = 1; i < n; i += 1) {\n  const cur = idx[i];\n  let j = i - 1;\n  while (j >= 0 && (counts[idx[j]] < counts[cur] || (counts[idx[j]] === counts[cur] && a[idx[j]] > a[cur]))) {\n    idx[j + 1] = idx[j];\n    j -= 1;\n  }\n  idx[j + 1] = cur;\n}\nconsole.log(idx.map((i) => a[i]).join(' '));"
+    "brute": "const src = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = src[0];\nconst a = src.slice(1, 1 + n);\nconst counts = [];\nfor (let i = 0; i < n; i += 1) {\n  let c = 0;\n  for (let j = 0; j < n; j += 1) if (a[j] === a[i]) c += 1;\n  counts.push(c);\n}\nconst idx = a.map((_, i) => i);\nfor (let i = 1; i < n; i += 1) {\n  const cur = idx[i];\n  let j = i - 1;\n  while (j >= 0 && (counts[idx[j]] < counts[cur] || (counts[idx[j]] === counts[cur] && a[idx[j]] > a[cur]))) {\n    idx[j + 1] = idx[j];\n    j -= 1;\n  }\n  idx[j + 1] = cur;\n}\nconsole.log(idx.map((i) => a[i]).join(' '));",
+    "statement_en": "## Problem\n\nYou are given an array of n integers. Sort it so that values that occur more often come first, and among values with the same count the smaller value comes first.\n\nPrint the sorted array separated by spaces.\n\nFor example, [4, 5, 6, 5, 4, 3] gives 4 4 5 5 3 6: 4 and 5 both appear twice and 6 and 3 once, with 4 before 5 and 3 before 6 because it is smaller.",
+    "input_format_en": "The first line has n. The second line has n integers.",
+    "output_format_en": "Print the values in that order, separated by spaces.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "−10^9 ≤ a[i] ≤ 10^9",
+      "Time limit: 1 second",
+      "Memory limit: 256 megabytes"
+    ]
   },
   {
     "slug": "prefix-xor-queries",

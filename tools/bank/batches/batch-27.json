@@ -66,7 +66,16 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet k=0;\nconst n=d[k++], m=d[k++];\nconst g=[];\nfor(let i=0;i<n;i++){ g.push(d.slice(k,k+m)); k+=m; }\nconst seen=Array.from({length:n},()=>new Uint8Array(m));\nlet count=0;\nfor(let i=0;i<n;i++) for(let j=0;j<m;j++){\n  if(g[i][j]===1 && !seen[i][j]){\n    count++;\n    const st=[[i,j]]; seen[i][j]=1;\n    while(st.length){\n      const [x,y]=st.pop();\n      for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){\n        const nx=x+dx, ny=y+dy;\n        if(nx>=0 && nx<n && ny>=0 && ny<m && g[nx][ny]===1 && !seen[nx][ny]){ seen[nx][ny]=1; st.push([nx,ny]); }\n      }\n    }\n  }\n}\nconsole.log(count);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet k=0;\nconst n=d[k++], m=d[k++];\nconst g=[];\nfor(let i=0;i<n;i++){ g.push(d.slice(k,k+m)); k+=m; }\n// union-find على الخانات\nconst par=Array.from({length:n*m},(_,i)=>i);\nconst find=(x)=>{ while(par[x]!==x){ par[x]=par[par[x]]; x=par[x]; } return x; };\nconst union=(a,b)=>{ const ra=find(a), rb=find(b); if(ra!==rb) par[ra]=rb; };\nlet cells=0;\nfor(let i=0;i<n;i++) for(let j=0;j<m;j++) if(g[i][j]===1){\n  cells++;\n  if(i>0 && g[i-1][j]===1) union(i*m+j,(i-1)*m+j);\n  if(j>0 && g[i][j-1]===1) union(i*m+j,i*m+j-1);\n}\nconst roots=new Set();\nfor(let i=0;i<n;i++) for(let j=0;j<m;j++) if(g[i][j]===1) roots.add(find(i*m+j));\nconsole.log(roots.size);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet k=0;\nconst n=d[k++], m=d[k++];\nconst g=[];\nfor(let i=0;i<n;i++){ g.push(d.slice(k,k+m)); k+=m; }\n// union-find على الخانات\nconst par=Array.from({length:n*m},(_,i)=>i);\nconst find=(x)=>{ while(par[x]!==x){ par[x]=par[par[x]]; x=par[x]; } return x; };\nconst union=(a,b)=>{ const ra=find(a), rb=find(b); if(ra!==rb) par[ra]=rb; };\nlet cells=0;\nfor(let i=0;i<n;i++) for(let j=0;j<m;j++) if(g[i][j]===1){\n  cells++;\n  if(i>0 && g[i-1][j]===1) union(i*m+j,(i-1)*m+j);\n  if(j>0 && g[i][j-1]===1) union(i*m+j,i*m+j-1);\n}\nconst roots=new Set();\nfor(let i=0;i<n;i++) for(let j=0;j<m;j++) if(g[i][j]===1) roots.add(find(i*m+j));\nconsole.log(roots.size);",
+    "statement_en": "## Problem\n\nYou are given a grid with n rows and m columns where each cell holds 1 (land) or 0 (water). An island is a group of land cells connected horizontally or vertically, never diagonally.\n\nCount the islands in the grid.\n\nFor example, the grid\n1 1 0 0\n1 0 0 1\n0 0 1 1\nholds two islands, one at the top left and one at the bottom right.\n\nEach island counts once, so when you find land you have not visited yet, walk all the land connected to it and record one island.",
+    "input_format_en": "The first line has n and m. Each of the next n lines has m numbers, 0 or 1, separated by spaces.",
+    "output_format_en": "Print the number of islands.",
+    "constraints_en": [
+      "1 ≤ n, m ≤ 500",
+      "Cells hold only 0 or 1",
+      "Only horizontal and vertical connections count",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "longest-substring-without-repeat",

@@ -130,7 +130,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nlet i=0, j=n-1;\nwhile(i<j){ const t=a[i]; a[i]=a[j]; a[j]=t; i++; j--; }\nconsole.log(a.join(' '));",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst out=[];\nfor(let i=n-1;i>=0;i--) out.push(d[1+i]);\nconsole.log(out.join(' '));"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst out=[];\nfor(let i=n-1;i>=0;i--) out.push(d[1+i]);\nconsole.log(out.join(' '));",
+    "statement_en": "## Problem\n\nYou are given an array of n integers. Reverse the order of its elements and print the result.\n\nFor example, [1, 2, 3, 4] becomes [4, 3, 2, 1], [5] stays [5], and [1, 2] becomes [2, 1].\n\nYou can build a new array and fill it backwards, or swap elements from the two ends towards the middle.",
+    "input_format_en": "The first line has n. The second line has n integers.",
+    "output_format_en": "Print the reversed array with spaces between the numbers.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ values ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "count-common-elements-two-arrays",

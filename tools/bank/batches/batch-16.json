@@ -412,7 +412,14 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst r=d[0], c=d[1];\nconst dp=new Array(c).fill(1);\nfor(let i=1;i<r;i++) for(let j=1;j<c;j++) dp[j]+=dp[j-1];\nconsole.log(dp[c-1]);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst r=d[0], c=d[1];\nfunction go(i,j){\n  if(i===r-1&&j===c-1) return 1;\n  let t=0;\n  if(i+1<r) t+=go(i+1,j);\n  if(j+1<c) t+=go(i,j+1);\n  return t;\n}\nconsole.log(go(0,0));"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst r=d[0], c=d[1];\nfunction go(i,j){\n  if(i===r-1&&j===c-1) return 1;\n  let t=0;\n  if(i+1<r) t+=go(i+1,j);\n  if(j+1<c) t+=go(i,j+1);\n  return t;\n}\nconsole.log(go(0,0));",
+    "statement_en": "## Problem\n\nYou are given a grid with r rows and c columns. You start at the top-left cell and want to reach the bottom-right cell.\n\nYou may only move right or down. Count the different paths you can take.\n\nFor example, a 3×3 grid has 6 different paths, and a 1×1 grid has exactly one path.",
+    "input_format_en": "A single line with r and c.",
+    "output_format_en": "Print the number of paths.",
+    "constraints_en": [
+      "1 ≤ r, c ≤ 15",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "neighbors-of-node",

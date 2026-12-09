@@ -286,7 +286,16 @@
       }
     ],
     "solution": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst n = Number(lines[0]);\nconst mice = lines[1].trim().split(/\\s+/).map(Number).slice(0, n).sort((a, b) => a - b);\nconst holes = lines[2].trim().split(/\\s+/).map(Number).slice(0, n).sort((a, b) => a - b);\nlet total = 0;\nfor (let i = 0; i < n; i += 1) total += Math.abs(mice[i] - holes[i]);\nconsole.log(total);",
-    "brute": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst n = Number(lines[0]);\nconst mice = lines[1].trim().split(/\\s+/).map(Number).slice(0, n);\nconst holes = lines[2].trim().split(/\\s+/).map(Number).slice(0, n);\nconst used = new Array(n).fill(false);\nlet best = Infinity;\nconst walk = (i, cost) => {\n  if (i === n) { if (cost < best) best = cost; return; }\n  for (let j = 0; j < n; j += 1) {\n    if (used[j]) continue;\n    used[j] = true;\n    walk(i + 1, cost + Math.abs(mice[i] - holes[j]));\n    used[j] = false;\n  }\n};\nwalk(0, 0);\nconsole.log(best);"
+    "brute": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst n = Number(lines[0]);\nconst mice = lines[1].trim().split(/\\s+/).map(Number).slice(0, n);\nconst holes = lines[2].trim().split(/\\s+/).map(Number).slice(0, n);\nconst used = new Array(n).fill(false);\nlet best = Infinity;\nconst walk = (i, cost) => {\n  if (i === n) { if (cost < best) best = cost; return; }\n  for (let j = 0; j < n; j += 1) {\n    if (used[j]) continue;\n    used[j] = true;\n    walk(i + 1, cost + Math.abs(mice[i] - holes[j]));\n    used[j] = false;\n  }\n};\nwalk(0, 0);\nconsole.log(best);",
+    "statement_en": "## Problem\n\nThere are n mice at positions on a line and n holes at other positions. Each mouse enters one hole and each hole takes one mouse.\n\nThe cost of sending a mouse to a hole is the distance between them. Find the smallest possible total cost.\n\nFor example, with mice at 1, 4 and 7 and holes at 2, 5 and 9, the best assignment is 1→2, 4→5 and 7→9, costing 1 + 1 + 2 = 4.",
+    "input_format_en": "The first line has n. The second line has the n mouse positions. The third line has the n hole positions.",
+    "output_format_en": "Print a single integer: the smallest total cost.",
+    "constraints_en": [
+      "1 ≤ n ≤ 7",
+      "0 ≤ position ≤ 10^6",
+      "Time limit: 1 second",
+      "Memory limit: 256 megabytes"
+    ]
   },
   {
     "slug": "totient-sum-prefix",

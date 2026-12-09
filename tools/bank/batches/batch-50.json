@@ -65,7 +65,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst n=d[p++], m=d[p++];\nconst A=d.slice(p,p+n); p+=n;\nconst B=d.slice(p,p+m);\nif(n!==m){ console.log('NO'); process.exit(0); }\nconst ca=new Map(), cb=new Map();\nfor(const x of A) ca.set(x,(ca.get(x)??0)+1);\nfor(const x of B) cb.set(x,(cb.get(x)??0)+1);\nlet ok=ca.size===cb.size;\nfor(const [k,v] of ca) if(cb.get(k)!==v) ok=false;\nconsole.log(ok?'YES':'NO');",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst n=d[p++], m=d[p++];\nconst A=d.slice(p,p+n).sort((x,y)=>x-y); p+=n;\nconst B=d.slice(p,p+m).sort((x,y)=>x-y);\nconsole.log(A.length===B.length && A.every((x,i)=>x===B[i])?'YES':'NO');"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst n=d[p++], m=d[p++];\nconst A=d.slice(p,p+n).sort((x,y)=>x-y); p+=n;\nconst B=d.slice(p,p+m).sort((x,y)=>x-y);\nconsole.log(A.length===B.length && A.every((x,i)=>x===B[i])?'YES':'NO');",
+    "statement_en": "## Problem\n\nYou are given two arrays. Decide whether they hold the same multiset of values: order does not matter, but multiplicities do.\n\nFor example, [1, 2, 3] and [3, 1, 2] give YES, while [1, 1, 2] and [1, 2, 2] give NO, and [1, 2] and [1, 2, 3] give NO.\n\nCount how often each value appears in both arrays and compare the counts.",
+    "input_format_en": "The first line has n and m. The second line has n numbers. The third line has m numbers.",
+    "output_format_en": "Print YES or NO.",
+    "constraints_en": [
+      "1 ≤ n, m ≤ 200000",
+      "-10^9 ≤ values ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "is-perfect-cube",

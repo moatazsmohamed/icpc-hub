@@ -144,7 +144,16 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n).sort((x,y)=>x-y);\nlet count=0;\nfor(let i=0;i<n-2;i++){\n  let l=i+1, r=n-1;\n  while(l<r){\n    const s=a[i]+a[l]+a[r];\n    if(s===0){\n      if(a[l]===a[r]){\n        const m=r-l+1;\n        count+=m*(m-1)/2;\n        break;\n      }\n      let cl=1, cr=1;\n      while(l+cl<r&&a[l+cl]===a[l]) cl++;\n      while(r-cr>l&&a[r-cr]===a[r]) cr++;\n      count+=cl*cr;\n      l+=cl; r-=cr;\n    } else if(s<0) l++;\n    else r--;\n  }\n}\nconsole.log(count);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nlet c=0;\nfor(let i=0;i<n;i++) for(let j=i+1;j<n;j++) for(let k=j+1;k<n;k++) if(a[i]+a[j]+a[k]===0) c++;\nconsole.log(c);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nlet c=0;\nfor(let i=0;i<n;i++) for(let j=i+1;j<n;j++) for(let k=j+1;k<n;k++) if(a[i]+a[j]+a[k]===0) c++;\nconsole.log(c);",
+    "statement_en": "## Problem\n\nYou are given an array of n integers. Count the triplets (i < j < k) whose elements sum to zero.\n\nFor example, for [-1, 0, 1, 2, -1] the triplets are (-1, 0, 1) twice and (-1, -1, 2) once, so the answer is 3. For [1, 2, 3] the answer is 0.",
+    "input_format_en": "The first line has n. The second line has n integers.",
+    "output_format_en": "Print the number of triplets.",
+    "constraints_en": [
+      "1 ≤ n ≤ 2000",
+      "-10^9 ≤ values ≤ 10^9",
+      "Triplets are counted by position, so repeated values count separately",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "merge-k-sorted-arrays",
@@ -417,6 +426,14 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst t=fs.readFileSync(0,'utf8').trim().split('\\n').map((x)=>x.trim());\nconst s=t[0], pat=t[1];\nconst m=pat.length, n=s.length;\nif(m>n){ console.log(0); process.exit(0); }\nconst need=new Array(26).fill(0), have=new Array(26).fill(0);\nfor(const ch of pat) need[ch.charCodeAt(0)-97]++;\nlet count=0, matches=0;\nfor(let i=0;i<26;i++) if(need[i]===have[i]) matches++;\nfor(let i=0;i<n;i++){\n  const inIdx=s.charCodeAt(i)-97;\n  if(have[inIdx]===need[inIdx]) matches--;\n  have[inIdx]++;\n  if(have[inIdx]===need[inIdx]) matches++;\n  if(i>=m){\n    const outIdx=s.charCodeAt(i-m)-97;\n    if(have[outIdx]===need[outIdx]) matches--;\n    have[outIdx]--;\n    if(have[outIdx]===need[outIdx]) matches++;\n  }\n  if(matches===26) count++;\n}\nconsole.log(count);",
-    "brute": "const fs=require('fs');\nconst t=fs.readFileSync(0,'utf8').trim().split('\\n').map((x)=>x.trim());\nconst s=t[0], pat=t[1];\nconst key=(x)=>x.split('').sort().join('');\nconst target=key(pat);\nlet c=0;\nfor(let i=0;i+pat.length<=s.length;i++) if(key(s.slice(i,i+pat.length))===target) c++;\nconsole.log(c);"
+    "brute": "const fs=require('fs');\nconst t=fs.readFileSync(0,'utf8').trim().split('\\n').map((x)=>x.trim());\nconst s=t[0], pat=t[1];\nconst key=(x)=>x.split('').sort().join('');\nconst target=key(pat);\nlet c=0;\nfor(let i=0;i+pat.length<=s.length;i++) if(key(s.slice(i,i+pat.length))===target) c++;\nconsole.log(c);",
+    "statement_en": "## Problem\n\nYou are given a long text and a shorter string, the pattern. Count the positions of the text where a substring of the pattern's length uses exactly the same letters with the same multiplicities, in any order.\n\nFor example, in \"abab\" with the pattern \"ab\" the windows are \"ab\" at 0, \"ba\" at 1 and \"ab\" at 2, so the answer is 3. For \"abc\" with the pattern \"d\" the answer is 0.\n\nThe order of the letters inside a window does not matter, so the right comparison is a count of letters. Slide a window the size of the pattern and compare the counts.",
+    "input_format_en": "The first line has the text. The second line has the pattern.",
+    "output_format_en": "Print the number of positions.",
+    "constraints_en": [
+      "1 ≤ length of the pattern ≤ length of the text ≤ 200000",
+      "Lowercase English letters",
+      "Time limit: 1 second"
+    ]
   }
 ]

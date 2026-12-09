@@ -208,7 +208,16 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst tasks=lines[0].trim();\nconst n=Number(lines[1]);\nconst cnt=new Map();\nfor(const ch of tasks) cnt.set(ch,(cnt.get(ch)||0)+1);\nlet maxc=0;\nfor(const v of cnt.values()) if(v>maxc) maxc=v;\nlet howMany=0;\nfor(const v of cnt.values()) if(v===maxc) howMany++;\nconst formula=(maxc-1)*(n+1)+howMany;\nconsole.log(Math.max(tasks.length, formula));",
-    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst tasks=lines[0].trim();\nconst n=Number(lines[1]);\nconst rem=new Map();\nfor(const ch of tasks) rem.set(ch,(rem.get(ch)||0)+1);\nconst readyAt=new Map();\nlet time=0, done=0;\nconst total=tasks.length;\nwhile(done<total){\n  let pick=null, bestC=0;\n  for(const [ch,c] of rem){\n    if(c<=0) continue;\n    const r=readyAt.get(ch)||0;\n    if(time<r) continue;\n    if(c>bestC || (c===bestC && pick!==null && ch<pick)){ bestC=c; pick=ch; }\n  }\n  if(pick===null){ time++; continue; }\n  rem.set(pick, rem.get(pick)-1);\n  readyAt.set(pick, time+n+1);\n  done++;\n  time++;\n}\nconsole.log(time);"
+    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst tasks=lines[0].trim();\nconst n=Number(lines[1]);\nconst rem=new Map();\nfor(const ch of tasks) rem.set(ch,(rem.get(ch)||0)+1);\nconst readyAt=new Map();\nlet time=0, done=0;\nconst total=tasks.length;\nwhile(done<total){\n  let pick=null, bestC=0;\n  for(const [ch,c] of rem){\n    if(c<=0) continue;\n    const r=readyAt.get(ch)||0;\n    if(time<r) continue;\n    if(c>bestC || (c===bestC && pick!==null && ch<pick)){ bestC=c; pick=ch; }\n  }\n  if(pick===null){ time++; continue; }\n  rem.set(pick, rem.get(pick)-1);\n  readyAt.set(pick, time+n+1);\n  done++;\n  time++;\n}\nconsole.log(time);",
+    "statement_en": "## Problem\n\nYou are given a list of tasks, each written as a capital letter. The processor runs one task per unit of time. Between two tasks of the same kind there must be at least n units of time; idle units count towards that gap.\n\nFind the smallest number of time units needed to run every task.\n\nFor example, the tasks \"AAABBB\" with n = 2 run as A B idle A B idle A B, which is 8 units, while the same tasks with n = 0 take 6. The tasks \"AAABBC\" with n = 2 take 8.",
+    "input_format_en": "The first line has the tasks as a string of capital letters. The second line has n.",
+    "output_format_en": "Print the smallest number of time units.",
+    "constraints_en": [
+      "1 ≤ number of tasks ≤ 20",
+      "0 ≤ n ≤ 5",
+      "Tasks are capital English letters",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "top-k-frequent-elements",

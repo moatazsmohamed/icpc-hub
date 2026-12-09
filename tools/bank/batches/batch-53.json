@@ -215,7 +215,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst r=d[p++], c=d[p++];\nconst g=[];\nfor(let i=0;i<r;i++){ g.push(d.slice(p,p+c)); p+=c; }\nlet q=[], fresh=0;\nfor(let i=0;i<r;i++) for(let j=0;j<c;j++){\n  if(g[i][j]===2) q.push([i,j]);\n  else if(g[i][j]===1) fresh++;\n}\nconst dirs=[[1,0],[-1,0],[0,1],[0,-1]];\nlet mins=0;\nwhile(q.length && fresh>0){\n  const nq=[];\n  for(const [i,j] of q){\n    for(const [di,dj] of dirs){\n      const ni=i+di, nj=j+dj;\n      if(ni>=0&&ni<r&&nj>=0&&nj<c&&g[ni][nj]===1){ g[ni][nj]=2; fresh--; nq.push([ni,nj]); }\n    }\n  }\n  q=nq;\n  mins++;\n}\nconsole.log(fresh>0?-1:mins);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst r=d[p++], c=d[p++];\nconst g=[];\nfor(let i=0;i<r;i++){ g.push(d.slice(p,p+c)); p+=c; }\nlet mins=0;\nfor(;;){\n  let cnt=0;\n  for(let i=0;i<r;i++) for(let j=0;j<c;j++) if(g[i][j]===1) cnt++;\n  if(cnt===0) break;\n  const marks=[];\n  for(let i=0;i<r;i++) for(let j=0;j<c;j++) if(g[i][j]===1){\n    const nb=[[1,0],[-1,0],[0,1],[0,-1]];\n    let rot=false;\n    for(const [di,dj] of nb){\n      const ni=i+di, nj=j+dj;\n      if(ni>=0&&ni<r&&nj>=0&&nj<c&&g[ni][nj]===2) rot=true;\n    }\n    if(rot) marks.push([i,j]);\n  }\n  if(marks.length===0){ mins=-1; break; }\n  for(const [i,j] of marks) g[i][j]=2;\n  mins++;\n}\nconsole.log(mins);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet p=0;\nconst r=d[p++], c=d[p++];\nconst g=[];\nfor(let i=0;i<r;i++){ g.push(d.slice(p,p+c)); p+=c; }\nlet mins=0;\nfor(;;){\n  let cnt=0;\n  for(let i=0;i<r;i++) for(let j=0;j<c;j++) if(g[i][j]===1) cnt++;\n  if(cnt===0) break;\n  const marks=[];\n  for(let i=0;i<r;i++) for(let j=0;j<c;j++) if(g[i][j]===1){\n    const nb=[[1,0],[-1,0],[0,1],[0,-1]];\n    let rot=false;\n    for(const [di,dj] of nb){\n      const ni=i+di, nj=j+dj;\n      if(ni>=0&&ni<r&&nj>=0&&nj<c&&g[ni][nj]===2) rot=true;\n    }\n    if(rot) marks.push([i,j]);\n  }\n  if(marks.length===0){ mins=-1; break; }\n  for(const [i,j] of marks) g[i][j]=2;\n  mins++;\n}\nconsole.log(mins);",
+    "statement_en": "## Problem\n\nYou are given a grid with r rows and c columns where every cell holds:\n\n- 0 for an empty cell\n- 1 for a fresh orange\n- 2 for a rotten orange\n\nEvery minute, any fresh orange next to a rotten one, above, below, left or right, turns rotten. Find how many minutes pass until no fresh orange is left, or print -1 if that can never happen.\n\nFor example, the grid [[2,1,1],[1,1,0],[0,1,1]] gives 4, the grid [[2,1,1],[0,1,1],[1,0,1]] gives -1 because the orange at the bottom left is cut off, and [[0,2]] gives 0 because there is no fresh orange at all.",
+    "input_format_en": "The first line has r and c. Each of the next r lines has c numbers.",
+    "output_format_en": "Print the number of minutes, or -1.",
+    "constraints_en": [
+      "1 ≤ r, c ≤ 200",
+      "Every cell is 0, 1 or 2",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "modular-inverse-mod-prime",

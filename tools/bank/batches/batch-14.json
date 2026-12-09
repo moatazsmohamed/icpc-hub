@@ -200,7 +200,14 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconst c=new Array(26).fill(0);\nfor(const ch of s) c[ch.charCodeAt(0)-97]++;\nlet ans='-1';\nfor(const ch of s) if(c[ch.charCodeAt(0)-97]===1){ ans=ch; break; }\nconsole.log(ans);",
-    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nlet ans='-1';\nfor(let i=0;i<s.length;i++){\n  let cnt=0;\n  for(let j=0;j<s.length;j++) if(s[j]===s[i]) cnt++;\n  if(cnt===1){ ans=s[i]; break; }\n}\nconsole.log(ans);"
+    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nlet ans='-1';\nfor(let i=0;i<s.length;i++){\n  let cnt=0;\n  for(let j=0;j<s.length;j++) if(s[j]===s[i]) cnt++;\n  if(cnt===1){ ans=s[i]; break; }\n}\nconsole.log(ans);",
+    "statement_en": "## Problem\n\nYou are given a string of lowercase English letters. Find the first character that appears exactly once in the whole string.\n\nIf every character repeats, print -1.\n\nFor example, in \"aabbccd\" the first character appearing once is d, while \"aabb\" has no such character, so the answer is -1.",
+    "input_format_en": "A single line with the string.",
+    "output_format_en": "Print the first non-repeating character, or -1.",
+    "constraints_en": [
+      "1 ≤ length of the string ≤ 100000",
+      "The string contains only lowercase English letters"
+    ]
   },
   {
     "slug": "reverse-each-word",

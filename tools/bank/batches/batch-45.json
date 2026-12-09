@@ -338,7 +338,14 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst [n,m]=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst g=Array.from({length:n},()=>new Array(m).fill(0));\nlet top=0, bottom=n-1, left=0, right=m-1, val=1;\nwhile(top<=bottom&&left<=right){\n  for(let j=left;j<=right;j++) g[top][j]=val++;\n  top++;\n  for(let i=top;i<=bottom;i++) g[i][right]=val++;\n  right--;\n  if(top<=bottom){ for(let j=right;j>=left;j--) g[bottom][j]=val++; bottom--; }\n  if(left<=right){ for(let i=bottom;i>=top;i--) g[i][left]=val++; left++; }\n}\nconsole.log(g.map((r)=>r.join(' ')).join('\\n'));",
-    "brute": "const fs=require('fs');\nconst [n,m]=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst g=Array.from({length:n},()=>new Array(m).fill(0));\nlet r=0, c=0, dr=0, dc=1, val=1;\nconst dirs=[[0,1],[1,0],[0,-1],[-1,0]];\nfor(let k=0;k<n*m;k++){\n  g[r][c]=val++;\n  const nr=r+dirs[dr][0], nc=c+dirs[dr][1];\n  if(nr<0||nr>=n||nc<0||nc>=m||g[nr][nc]!==0){ dr=(dr+1)%4; }\n  r+=dirs[dr][0]; c+=dirs[dr][1];\n}\nconsole.log(g.map((x)=>x.join(' ')).join('\\n'));"
+    "brute": "const fs=require('fs');\nconst [n,m]=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst g=Array.from({length:n},()=>new Array(m).fill(0));\nlet r=0, c=0, dr=0, dc=1, val=1;\nconst dirs=[[0,1],[1,0],[0,-1],[-1,0]];\nfor(let k=0;k<n*m;k++){\n  g[r][c]=val++;\n  const nr=r+dirs[dr][0], nc=c+dirs[dr][1];\n  if(nr<0||nr>=n||nc<0||nc>=m||g[nr][nc]!==0){ dr=(dr+1)%4; }\n  r+=dirs[dr][0]; c+=dirs[dr][1];\n}\nconsole.log(g.map((x)=>x.join(' ')).join('\\n'));",
+    "statement_en": "## Problem\n\nYou are given two numbers n and m. Build an n×m matrix and fill it with the numbers from 1 to n×m in spiral order: start at the top-left corner and go right, then down, then left, then up, and so on until the matrix is full.\n\nFor example, a 3×3 matrix has the first row 1 2 3, the second row 8 9 4 and the third row 7 6 5.",
+    "input_format_en": "A single line with n and m.",
+    "output_format_en": "Print n lines, each with m numbers separated by spaces.",
+    "constraints_en": [
+      "1 ≤ n, m ≤ 500",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "subarray-sum-closest-to-k",

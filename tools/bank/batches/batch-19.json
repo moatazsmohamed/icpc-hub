@@ -213,7 +213,16 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], days=d[1];\nconst w=d.slice(2,2+n);\nfunction need(cap){let c=1, cur=0; for(const x of w){ if(cur+x>cap){c++; cur=x;} else cur+=x; } return c;}\nlet lo=Math.max(...w), hi=w.reduce((a,b)=>a+b,0);\nwhile(lo<hi){const mid=Math.floor((lo+hi)/2); if(need(mid)<=days) hi=mid; else lo=mid+1;}\nconsole.log(lo);",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], days=d[1];\nconst w=d.slice(2,2+n);\nfunction need(cap){let c=1, cur=0; for(const x of w){ if(cur+x>cap){c++; cur=x;} else cur+=x; } return c;}\nconst total=w.reduce((a,b)=>a+b,0);\nfor(let cap=Math.max(...w); cap<=total; cap++) if(need(cap)<=days){ console.log(cap); break; }"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0], days=d[1];\nconst w=d.slice(2,2+n);\nfunction need(cap){let c=1, cur=0; for(const x of w){ if(cur+x>cap){c++; cur=x;} else cur+=x; } return c;}\nconst total=w.reduce((a,b)=>a+b,0);\nfor(let cap=Math.max(...w); cap<=total; cap++) if(need(cap)<=days){ console.log(cap); break; }",
+    "statement_en": "## Problem\n\nYou have n boxes, where box i weighs w[i]. The boxes must be shipped in d days in the order they are given, and that order cannot change.\n\nEach day you load a run of consecutive boxes onto one ship, and the ship's capacity is a fixed number you choose. Find the smallest capacity that lets you ship every box within d days.\n\nFor example, for [1, 2, 3, 4, 5] with d = 3 a capacity of 6 ships [1,2,3], then [4], then [5], so the answer is 6.",
+    "input_format_en": "The first line has n and d. The second line has n integers.",
+    "output_format_en": "Print the smallest possible capacity.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "1 ≤ d ≤ n",
+      "1 ≤ w[i] ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "fewest-notes-greedy",

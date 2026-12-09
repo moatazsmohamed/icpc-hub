@@ -132,7 +132,15 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst raw=fs.readFileSync(0,'utf8').trim().split(/\\s+/);\nconst n=Number(raw[0]);\nconst a=raw.slice(1,1+n).map(BigInt);\nlet mn=a[0];\nfor(const x of a) if(x<mn) mn=x;\nlet sum=0n;\nfor(const x of a) sum+=x-mn;\nconsole.log(String(sum));",
-    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nlet moves=0;\nwhile(true){\n  let mn=Infinity, mx=-Infinity, mxIdx=-1;\n  for(let i=0;i<n;i++){ if(a[i]<mn) mn=a[i]; if(a[i]>mx){ mx=a[i]; mxIdx=i; } }\n  if(mn===mx) break;\n  a[mxIdx]--;\n  moves++;\n}\nconsole.log(moves);"
+    "brute": "const fs=require('fs');\nconst d=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconst n=d[0];\nconst a=d.slice(1,1+n);\nlet moves=0;\nwhile(true){\n  let mn=Infinity, mx=-Infinity, mxIdx=-1;\n  for(let i=0;i<n;i++){ if(a[i]<mn) mn=a[i]; if(a[i]>mx){ mx=a[i]; mxIdx=i; } }\n  if(mn===mx) break;\n  a[mxIdx]--;\n  moves++;\n}\nconsole.log(moves);",
+    "statement_en": "## Problem\n\nYou are given an array of n integers. In one move you increase every element by 1 except one element of your choice. Find the smallest number of moves that makes all elements equal.\n\nFor example, [1, 2, 3] takes a move on the first and second elements, giving 2 3 3, and then a move on the first, giving 3 3 3: 3 moves. [1, 1, 1] takes 0.",
+    "input_format_en": "The first line has n. The second line has n integers.",
+    "output_format_en": "Print the smallest number of moves.",
+    "constraints_en": [
+      "1 ≤ n ≤ 200000",
+      "-10^9 ≤ values ≤ 10^9",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "count-palindromic-numbers-in-range",

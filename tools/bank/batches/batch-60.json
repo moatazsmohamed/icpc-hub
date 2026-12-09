@@ -69,7 +69,16 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst len=Number(lines[0].trim());\nconst bed=lines[1].trim().split(/\\s+/).map(Number);\nlet need=Number(lines[2].trim());\nlet planted=0;\nfor(let i=0;i<len;i++){\n  if(bed[i]!==0) continue;\n  const leftOk = i===0 || bed[i-1]===0;\n  const rightOk = i===len-1 || bed[i+1]===0;\n  if(leftOk&&rightOk){ bed[i]=1; planted++; if(planted>=need) break; }\n}\nconsole.log(planted>=need?'YES':'NO');",
-    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst len=Number(lines[0].trim());\nconst bed=lines[1].trim().split(/\\s+/).map(Number);\nconst need=Number(lines[2].trim());\nlet best=0;\nconst go=(i,placed)=>{\n  if(i>=len){ if(placed>best) best=placed; return; }\n  go(i+1,placed);\n  if(bed[i]===0 && (i===0||bed[i-1]===0) && (i===len-1||bed[i+1]===0)){\n    bed[i]=1; go(i+1,placed+1); bed[i]=0;\n  }\n};\ngo(0,0);\nconsole.log(best>=need?'YES':'NO');"
+    "brute": "const fs=require('fs');\nconst lines=fs.readFileSync(0,'utf8').trim().split('\\n');\nconst len=Number(lines[0].trim());\nconst bed=lines[1].trim().split(/\\s+/).map(Number);\nconst need=Number(lines[2].trim());\nlet best=0;\nconst go=(i,placed)=>{\n  if(i>=len){ if(placed>best) best=placed; return; }\n  go(i+1,placed);\n  if(bed[i]===0 && (i===0||bed[i-1]===0) && (i===len-1||bed[i+1]===0)){\n    bed[i]=1; go(i+1,placed+1); bed[i]=0;\n  }\n};\ngo(0,0);\nconsole.log(best>=need?'YES':'NO');",
+    "statement_en": "## Problem\n\nA flowerbed is given as an array of 0 (empty) and 1 (already planted). Two flowers may not be planted next to each other. You have n flowers to plant.\n\nPrint YES if all of them fit in the bed and NO if that is impossible.\n\nFor example, [1, 0, 0, 0, 1] with n = 1 gives YES by planting in the middle. The same bed with n = 2 gives NO, because the two empty spots in the middle are adjacent. And [1, 0, 0, 0, 0, 1] with n = 2 gives YES.",
+    "input_format_en": "The first line has the length of the bed. The second line has the bed. The third line has the number of flowers to plant.",
+    "output_format_en": "Print YES or NO.",
+    "constraints_en": [
+      "1 ≤ length of the bed ≤ 20000",
+      "0 ≤ number of flowers ≤ length of the bed",
+      "The bed contains only 0 and 1",
+      "Time limit: 1 second"
+    ]
   },
   {
     "slug": "is-subsequence-check",

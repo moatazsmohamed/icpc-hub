@@ -405,6 +405,14 @@
       }
     ],
     "solution": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nconst st=[-1];\nlet best=0;\nfor(let i=0;i<s.length;i++){\n  if(s[i]==='(') st.push(i);\n  else {\n    st.pop();\n    if(st.length===0) st.push(i);\n    else best=Math.max(best, i-st[st.length-1]);\n  }\n}\nconsole.log(best);",
-    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nlet best=0;\nfor(let i=0;i<s.length;i++){\n  let bal=0, ok=true;\n  for(let j=i;j<s.length;j++){\n    if(s[j]==='(') bal++; else bal--;\n    if(bal<0){ ok=false; break; }\n    if(bal===0) best=Math.max(best, j-i+1);\n  }\n}\nconsole.log(best);"
+    "brute": "const fs=require('fs');\nconst s=fs.readFileSync(0,'utf8').trim();\nlet best=0;\nfor(let i=0;i<s.length;i++){\n  let bal=0, ok=true;\n  for(let j=i;j<s.length;j++){\n    if(s[j]==='(') bal++; else bal--;\n    if(bal<0){ ok=false; break; }\n    if(bal===0) best=Math.max(best, j-i+1);\n  }\n}\nconsole.log(best);",
+    "statement_en": "## Problem\n\nYou are given a string made of parentheses only, ( and ). Find the length of the longest contiguous substring that is a correctly balanced sequence of parentheses.\n\nFor example, in \"(()\" the longest valid part is \"()\" of length 2, and in \")()())\" it is \"()()\" of length 4. An empty string has answer 0, and \")(\" has answer 0 as well.\n\nA plain counter is not enough, because one extra closing parenthesis can cut a run in two. Think of a stack that stores the positions of opening parentheses, or of a dynamic program over the last position.",
+    "input_format_en": "A single line with the string, which may be empty.",
+    "output_format_en": "Print the length of the longest valid substring.",
+    "constraints_en": [
+      "0 ≤ length of the string ≤ 200000",
+      "Only the characters ( and ) appear",
+      "Time limit: 1 second"
+    ]
   }
 ]

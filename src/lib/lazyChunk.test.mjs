@@ -23,3 +23,27 @@ test('lazyWithRetry returns a real React.lazy component, not a bare function', a
   // React.lazy بيحط علامة $$typeof على الكومبوننت؛ الدالة العادية مالهاش.
   assert.ok(Comp && typeof Comp === 'object' && Comp.$$typeof, 'expected a React.lazy component');
 });
+
+// حارس: أي ملف بيستخدم lazyWithRetry لازم يستوردها. نسيان الاستيراد مابيفشلش
+// الـbuild (rollup بيسيبها global) وبينفجر على المستخدم بـ
+// «ReferenceError: lazyWithRetry is not defined» جوه الصفحة.
+test('every source file that calls lazyWithRetry imports it', async () => {
+  const { readdir, readFile } = await import('node:fs/promises');
+  const { join } = await import('node:path');
+  const root = new URL('../', import.meta.url).pathname;
+  const offenders = [];
+  async function walk(dir) {
+    for (const entry of await readdir(dir, { withFileTypes: true })) {
+      const full = join(dir, entry.name);
+      if (entry.isDirectory()) await walk(full);
+      else if (/\.(js|jsx|mjs)$/.test(entry.name) && !entry.name.endsWith('.test.mjs')) {
+        const text = await readFile(full, 'utf8');
+        if (!/\blazyWithRetry\s*\(/.test(text)) continue;
+        if (/export (function|const) lazyWithRetry/.test(text)) continue;
+        if (!/import[^;\n]*lazyWithRetry/.test(text)) offenders.push(full.replace(root, ''));
+      }
+    }
+  }
+  await walk(root);
+  assert.deepEqual(offenders, []);
+});

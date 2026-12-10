@@ -1,4 +1,4 @@
-import { Suspense, lazy, useCallback, useEffect, useMemo, useState } from 'react';
+import { Suspense, useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import AppShell from '../components/AppShell';
 import NotFound from '../components/NotFound';
@@ -9,7 +9,7 @@ import { freshCodeBuffers } from '../lib/uiMaps.js';
 
 // المحرر (CodeMirror + لغات) بيتحمّل لما الصفحة تكون ظاهرة: البيان والعدادات
 // بيظهروا فورًا، والمحرر بيلحقه. قبل كده كان بيقعد في نفس الحزمة (650KB).
-const CodeEditor = lazy(() => import('../components/CodeEditor.jsx'));
+const CodeEditor = lazyWithRetry(() => import('../components/CodeEditor.jsx'));
 
 import {
   getProblem,

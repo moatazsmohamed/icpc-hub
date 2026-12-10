@@ -4,25 +4,26 @@ import Landing from './pages/Landing';
 import Login from './pages/Login';
 import AdminRoute from './components/AdminRoute';
 import { useT } from './i18n/index.js';
+import { lazyWithRetry } from './lib/lazyChunk.js';
 
 // الصفحة الرئيسية وتسجيل الدخول بيتحمّلوا مع أول تحميل، والباقي عند فتح صفحته
 // بس، عشان الحزمة الأولى تفضل صغيرة على الموبايل.
-const ProblemBank = lazy(() => import('./pages/ProblemBank'));
-const ProblemSolve = lazy(() => import('./pages/ProblemSolve'));
-const CoachDashboard = lazy(() => import('./pages/CoachDashboard'));
-const LiveContest = lazy(() => import('./pages/LiveContest'));
-const Profile = lazy(() => import('./pages/Profile'));
-const Leaderboard = lazy(() => import('./pages/Leaderboard'));
-const Start = lazy(() => import('./pages/Start'));
-const PublicProfile = lazy(() => import('./pages/PublicProfile'));
-const Community = lazy(() => import('./pages/Community'));
-const Submissions = lazy(() => import('./pages/Submissions'));
-const SubmissionReview = lazy(() => import('./pages/SubmissionReview'));
-const AdminDashboard = lazy(() => import('./pages/AdminDashboard'));
-const ForgotPassword = lazy(() => import('./pages/ForgotPassword'));
-const ResetPassword = lazy(() => import('./pages/ResetPassword'));
-const Terms = lazy(() => import('./pages/Terms'));
-const Privacy = lazy(() => import('./pages/Privacy'));
+const ProblemBank = lazyWithRetry(() => import('./pages/ProblemBank'));
+const ProblemSolve = lazyWithRetry(() => import('./pages/ProblemSolve'));
+const CoachDashboard = lazyWithRetry(() => import('./pages/CoachDashboard'));
+const LiveContest = lazyWithRetry(() => import('./pages/LiveContest'));
+const Profile = lazyWithRetry(() => import('./pages/Profile'));
+const Leaderboard = lazyWithRetry(() => import('./pages/Leaderboard'));
+const Start = lazyWithRetry(() => import('./pages/Start'));
+const PublicProfile = lazyWithRetry(() => import('./pages/PublicProfile'));
+const Community = lazyWithRetry(() => import('./pages/Community'));
+const Submissions = lazyWithRetry(() => import('./pages/Submissions'));
+const SubmissionReview = lazyWithRetry(() => import('./pages/SubmissionReview'));
+const AdminDashboard = lazyWithRetry(() => import('./pages/AdminDashboard'));
+const ForgotPassword = lazyWithRetry(() => import('./pages/ForgotPassword'));
+const ResetPassword = lazyWithRetry(() => import('./pages/ResetPassword'));
+const Terms = lazyWithRetry(() => import('./pages/Terms'));
+const Privacy = lazyWithRetry(() => import('./pages/Privacy'));
 
 /**
  * رابط الاستعادة ممكن يرجع على أي مسار حسب Site URL في Supabase، والتوكنات

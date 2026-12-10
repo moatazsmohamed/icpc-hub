@@ -1,3 +1,5 @@
+import { lazy } from 'react';
+
 /**
  * تحميل صفحة/مكوّن بـ dynamic import مع إنقاذ من «الـchunk القديم».
  *
@@ -36,8 +38,12 @@ function reloadOnce() {
  * مايعرضش شاشة الخطأ في اللحظة اللي الصفحة بتتبني من جديد.
  */
 export function lazyWithRetry(factory) {
-  return () => factory().catch((error) => {
-    if (reloadOnce()) return new Promise(() => {});
-    throw error;
-  });
+  // لازم lazy() حوالين الدالة: اللي بيرجع لازم يكون كومبوننت React، مش
+  // دالة عادية بترجع Promise (ده كان بيسيب الصفحة على «جاري التحميل…»).
+  return lazy(() =>
+    factory().catch((error) => {
+      if (reloadOnce()) return new Promise(() => {});
+      throw error;
+    }),
+  );
 }

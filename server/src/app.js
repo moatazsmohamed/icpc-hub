@@ -27,6 +27,14 @@ import { healthRouter } from './routes/health.js';
 import { adminRouter } from './routes/admin.js';
 import { internalRouter } from './routes/internal.js';
 
+/**
+ * الميثودز المسموحة في CORS. لازم تشمل كل ميثود بيستخدمها العميل فعلاً،
+ * وإلا المتصفح بيمنع الـ preflight وبيبان للمستخدم كأن الـ API مش موجود.
+ * PUT كان ناقص، وده اللي كان بيكسر «تعديل» المسابقة في لوحة الإدارة
+ * (PUT /api/admin/contests/:id/problems).
+ */
+export const CORS_METHODS = ['GET', 'POST', 'PATCH', 'PUT', 'DELETE', 'OPTIONS'];
+
 export function createApp() {
   const app = express();
   app.disable('x-powered-by');
@@ -93,7 +101,7 @@ export function createApp() {
         log.warn('cors.blocked', { origin });
         return callback(null, false);
       },
-      methods: ['GET', 'POST', 'PATCH', 'DELETE', 'OPTIONS'],
+      methods: CORS_METHODS,
       allowedHeaders: ['authorization', 'content-type'],
       credentials: false,
       maxAge: 600,

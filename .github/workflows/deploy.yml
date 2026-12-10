@@ -12,8 +12,7 @@ name: Deploy
 # الـ runner بس (مش في تاريخ الريبو) لمؤلف عضو التيم، وVercel بيقبل النشر.
 #
 # لازم قبل التشغيل: secret في الريبو اسمه VERCEL_TOKEN (Settings → Secrets and
-# variables → Actions). التوكن موجود في الخزنة باسم
-# "Vercel token account2 mtzm5552-9536 (tmp deploy)".
+# variables → Actions). Token comes from the repo secret VERCEL_TOKEN.
 # الـ ORG_ID و PROJECT_ID مش أسرار، فمكتوبين هنا.
 
 on:

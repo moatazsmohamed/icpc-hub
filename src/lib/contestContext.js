@@ -14,6 +14,15 @@ export function contestForProblem(detail, problemId) {
   return { id: contest.id, slug: contest.slug, name: contest.name };
 }
 
+/** A contest link must never submit as practice while its context is unresolved. */
+export function resolveSubmissionContest(contestSlug, detail, problemId) {
+  if (contestSlug === null) return { ready: true, contest: null };
+  const contest = detail?.contest?.slug === contestSlug && contestSlug
+    ? contestForProblem(detail, problemId)
+    : null;
+  return { ready: Boolean(contest), contest };
+}
+
 /** لينك مسألة جوه مسابقة — الفلتر بيتحقق منه في contestForProblem. */
 export function problemLinkInContest(problemSlug, contestSlug) {
   if (!problemSlug) return null;

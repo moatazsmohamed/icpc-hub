@@ -74,4 +74,5 @@ export default {
   'تقدر تقرا البيان وتتصفح المسائل من غير حساب — الحل والتسليم والتلميحات محتاجين تسجيل دخول.':
     'You can read the statement and browse problems without an account — solving, submitting, and hints require sign-in.',
   'مسابقة: {name}': 'Contest: {name}',
+  'مش قادر أتأكد من المسابقة. ارجع لصفحة المسابقة وافتح المسألة منها.': 'Could not verify the contest. Go back to the contest page and open the problem from there.',
 };

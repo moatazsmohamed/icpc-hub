@@ -46,33 +46,24 @@ jobs:
           node-version: 22
           cache: npm
 
-      # Vercel بيقارن مؤلف الكوميت بأعضاء التيم. على Hobby فيه عضو واحد، فبنكتب
-      # الكوميت هنا لمؤلفه. التعديل ده في الشيك أوت المؤقت بس؛ تاريخ الريبو
-      # على GitHub ما بيتلمسش.
+      # The newest deployment can be blocked or rolled back. Check the exact
+      # deployment serving the canonical alias, with the original GitHub SHA.
+      - name: Skip when the canonical site already serves this commit
+        id: guard
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          PRODUCTION_HOST: icpc-hub.vercel.app
+        run: |
+          bash .github/scripts/vercel-production-guard.sh
+
+      # Vercel checks whether the author belongs to the team. Only rewrite the
+      # temporary runner checkout, never the repository or the source SHA tag.
       - name: Set a Vercel-compatible git author
+        if: steps.guard.outputs.skip != 'true'
         run: |
           git config user.name "mtzm5552-9536"
           git config user.email "mtzm5552@gmail.com"
           git commit --amend --no-edit --reset-author
-
-      # الحماية من حرق حصة النشر: لو الإنتاج شايل نفس الكوميت خلاص، مفيش
-      # لازمة deployment جديد. الخطة فيها ١٠٠ deployment في اليوم لكل الحساب،
-      # وكل push على main بياكل واحد — فالتكرار بيمنع النشر الحقيقي بعدين.
-      - name: Skip when production already has this commit
-        id: guard
-        run: |
-          SHA=$(git rev-parse HEAD)
-          CURRENT=$(curl -s -H "Authorization: Bearer $VERCEL_TOKEN" \
-            "https://api.vercel.com/v6/deployments?projectId=$VERCEL_PROJECT_ID&teamId=$VERCEL_ORG_ID&target=production&limit=1" \
-            | jq -r '.deployments[0].meta.githubCommitSha // ""')
-          echo "production=$CURRENT head=$SHA"
-          if [ -n "$CURRENT" ] && [ "$CURRENT" = "$SHA" ]; then
-            echo "skip=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "skip=false" >> "$GITHUB_OUTPUT"
-          fi
-        env:
-          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
 
       - name: Install
         if: steps.guard.outputs.skip != 'true'
@@ -101,7 +92,7 @@ jobs:
         if: steps.guard.outputs.skip != 'true'
         run: |
           set +e
-          OUT=$(npx --yes vercel@latest deploy --prebuilt --prod --yes --token="$VERCEL_TOKEN" 2>&1)
+          OUT=$(npx --yes vercel@latest deploy --prebuilt --prod --yes --meta "icpcHubSourceSha=$GITHUB_SHA" --token="$VERCEL_TOKEN" 2>&1)
           STATUS=$?
           echo "$OUT"
           if [ $STATUS -ne 0 ] && echo "$OUT" | grep -q "api-deployments-free-per-day"; then

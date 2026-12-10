@@ -27,6 +27,8 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      - name: Deployment guard fixtures (no network)
+        run: bash .github/scripts/test-vercel-production-guard.sh
       - run: npm ci
       - name: Lint (undefined identifiers)
         run: npm run lint

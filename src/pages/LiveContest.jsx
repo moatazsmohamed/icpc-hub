@@ -5,6 +5,7 @@ import { listContests, getContest, getScoreboard, getContestFeed, myTeam } from 
 import { getSession } from '../lib/session.js';
 import { contestFromApi, minutesToClock } from '../lib/adapters.js';
 import { useResource } from '../lib/hooks.js';
+import { problemLinkInContest } from '../lib/contestContext.js';
 import { IconClock, IconUsers, IconTrophy, IconBolt } from '../components/Icons';
 import { useT } from '../i18n/index.js';
 
@@ -333,7 +334,7 @@ export default function LiveContest() {
                     key={p.code}
                     className="feed__row"
                     style={{ alignItems: 'flex-start' }}
-                    to={`/problem/${p.slug}?contest=${encodeURIComponent(contest.slug)}`}
+                    to={problemLinkInContest(p.slug, contest.slug)}
                   >
                     {body}
                   </Link>

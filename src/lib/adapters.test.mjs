@@ -137,10 +137,11 @@ test('contestFromApi بيبني صفوف اللوحة والتغذية من رد
     freeze_minutes: 60,
   };
 
+  const { slug, freeze_minutes, ...scoreboardContest } = contest;
   const data = contestFromApi({
     detail: { contest, problems: [{ code: 'A', title: 'أقصر مسار' }] },
     board: {
-      contest,
+      contest: scoreboardContest,
       frozen: false,
       columns: ['A', 'B'],
       rows: [

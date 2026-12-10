@@ -5,7 +5,7 @@ import NotFound from '../components/NotFound';
 import { languages } from '../lib/languages.js';
 import DifficultyBadge from '../components/DifficultyBadge';
 import ProblemDiscussion from '../components/ProblemDiscussion';
-import { starterCode } from '../lib/uiMaps.js';
+import { freshCodeBuffers } from '../lib/uiMaps.js';
 
 // المحرر (CodeMirror + لغات) بيتحمّل لما الصفحة تكون ظاهرة: البيان والعدادات
 // بيظهروا فورًا، والمحرر بيلحقه. قبل كده كان بيقعد في نفس الحزمة (650KB).
@@ -66,7 +66,7 @@ export default function ProblemSolve() {
   const { data: capabilities } = useResource(() => featuresApi());
 
   const [language, setLanguage] = useState('cpp');
-  const [codes, setCodes] = useState({ ...starterCode });
+  const [codes, setCodes] = useState(freshCodeBuffers);
   // التلميحات: السيرفر بيبعت المفتوح بس، وكل فتح بيتسجل عنده.
   const [openedHints, setOpenedHints] = useState([]);
   const [hintTotal, setHintTotal] = useState(0);
@@ -89,6 +89,8 @@ export default function ProblemSolve() {
   }, [language]);
 
   useEffect(() => {
+    // مسألة تانية = مسودة جديدة: كود المسألة اللي فاتت مايفضلش في المحرر.
+    setCodes(freshCodeBuffers());
     setVerdict(null);
     setSubmitError(null);
     setReview(null);

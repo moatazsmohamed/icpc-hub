@@ -78,3 +78,11 @@ export const verdictStyle = {
   Pending: { cls: 'badge--muted', label: 'جاري التصحيح' },
   'Internal Error': { cls: 'badge--hard', label: 'خطأ في المحرّك' },
 }
+
+/**
+ * مسودة كود جديدة لكل لغة. الصفحة بتستخدمها كقيمة ابتدائية، وكل ما تفتح
+ * مسألة مختلفة بترجّع المسودات لأصلها — من غير كده كود المسألة اللي فاتت
+ * بيفضل في المحرر ويتسلّم على المسألة الجديدة بالغلط.
+ */
+export const freshCodeBuffers = () => ({ ...starterCode });
+

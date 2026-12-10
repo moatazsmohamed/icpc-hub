@@ -4,11 +4,12 @@ import AppShell from '../components/AppShell';
 import Stat from '../components/Stat';
 import Sparkline from '../components/Sparkline';
 import { teamFromApi } from '../lib/adapters.js';
-import { myTeam } from '../lib/endpoints.js';
+import { createTeam, joinTeam, myTeam } from '../lib/endpoints.js';
+import { createTeamBody, inviteCodeError, normaliseInviteCode, teamNameError } from '../lib/teams.js';
 import { useResource } from '../lib/hooks.js';
 import { IconAlert, IconUsers, IconCheck, IconClock, IconTarget } from '../components/Icons';
 import { useT } from '../i18n/index.js';
-import { getSession } from '../lib/session.js';
+import { currentUser, getSession } from '../lib/session.js';
 import '../styles/coach-analytics.css';
 
 const statusBadge = {
@@ -35,9 +36,167 @@ async function loadTeam() {
   }
 }
 
+/**
+ * أول خطوة للمدرب/الطالب اللي لسه من غير فريق: إنشاء فريق أو الانضمام بكود.
+ *
+ * قبل كده الصفحة كانت بتقوله «إنت مش عضو في فريق» وتقف — مفيش واجهة تعمل
+ * فريق ولا تعرض كود الدعوة، مع إن الاتنين موجودين في الـ API.
+ */
+function TeamOnboarding({ loading, error, canCreate, onDone }) {
+  const t = useT();
+  const [name, setName] = useState('');
+  const [university, setUniversity] = useState('');
+  const [code, setCode] = useState('');
+  const [busy, setBusy] = useState(null);
+  const [failure, setFailure] = useState(null);
+
+  const create = async () => {
+    const nameProblem = teamNameError(name);
+    if (nameProblem) {
+      setFailure(new Error(t('اكتب اسم الفريق (حرفين على الأقل).')));
+      return;
+    }
+    setBusy('create');
+    setFailure(null);
+    try {
+      await createTeam(createTeamBody({ name, university }));
+      await onDone();
+    } catch (err) {
+      setFailure(err);
+    } finally {
+      setBusy(null);
+    }
+  };
+
+  const join = async () => {
+    if (inviteCodeError(code)) {
+      setFailure(new Error(t('اكتب كود الدعوة.')));
+      return;
+    }
+    setBusy('join');
+    setFailure(null);
+    try {
+      await joinTeam(normaliseInviteCode(code));
+      await onDone();
+    } catch (err) {
+      setFailure(err);
+    } finally {
+      setBusy(null);
+    }
+  };
+
+  return (
+    <div className="card empty" style={{ textAlign: 'start' }}>
+      <h2 style={{ margin: '0 0 6px', fontSize: 18 }}>{t('لسه مفيش فريق')}</h2>
+      <p style={{ margin: '0 0 18px', lineHeight: 1.8 }}>
+        {loading
+          ? t('جاري تحميل بيانات الفريق…')
+          : t('لو إنت مدرب ابدأ فريقك وابعت كود الدعوة لطلابك، ولو إنت طالب انضم بكود المدرب.')}
+      </p>
+
+      {error && !loading && (
+        <p className="sb-empty sb-empty--error" style={{ margin: '0 0 14px' }}>
+          {t('مش قادر أجيب بيانات الفريق')}: {t(error?.message)}
+        </p>
+      )}
+
+      {canCreate && (
+        <div style={{ marginBottom: 22 }}>
+          <h3 style={{ margin: '0 0 10px', fontSize: 15 }}>{t('ابدأ فريقك')}</h3>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, alignItems: 'flex-end' }}>
+            <label style={{ display: 'grid', gap: 6, minWidth: 220 }}>
+              <span className="muted" style={{ fontSize: 12.5 }}>{t('اسم الفريق')}</span>
+              <input
+                className="input"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder={t('فريق الجامعة — الفرع الأول')}
+                maxLength={80}
+              />
+            </label>
+            <label style={{ display: 'grid', gap: 6, minWidth: 200 }}>
+              <span className="muted" style={{ fontSize: 12.5 }}>{t('الجامعة')}</span>
+              <input
+                className="input"
+                value={university}
+                onChange={(e) => setUniversity(e.target.value)}
+                placeholder={t('اختياري')}
+                maxLength={120}
+              />
+            </label>
+            <button
+              className="btn btn--primary btn--sm"
+              type="button"
+              onClick={create}
+              disabled={busy !== null}
+            >
+              {busy === 'create' ? t('بينشئ…') : t('إنشاء الفريق')}
+            </button>
+          </div>
+        </div>
+      )}
+
+      <h3 style={{ margin: '0 0 10px', fontSize: 15 }}>{t('عندك كود دعوة؟')}</h3>
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, alignItems: 'flex-end' }}>
+        <label style={{ display: 'grid', gap: 6, minWidth: 240 }}>
+          <span className="muted" style={{ fontSize: 12.5 }}>{t('كود الدعوة')}</span>
+          <input
+            className="input"
+            value={code}
+            onChange={(e) => setCode(e.target.value)}
+            placeholder="ab12cd34ef"
+            dir="ltr"
+            maxLength={64}
+          />
+        </label>
+        <button className="btn btn--secondary btn--sm" type="button" onClick={join} disabled={busy !== null}>
+          {busy === 'join' ? t('بينضم…') : t('انضم للفريق')}
+        </button>
+      </div>
+
+      {!canCreate && (
+        <p className="muted" style={{ margin: '14px 0 0', fontSize: 12.5 }}>
+          {t('إنشاء الفريق للمدربين — لو إنت طالب، خد الكود من مدربك وانضم بيه.')}
+        </p>
+      )}
+
+      {failure && (
+        <p className="sb-empty sb-empty--error" style={{ margin: '14px 0 0' }}>
+          {t(failure?.message) ?? t('حصل خطأ، جرّب تاني.')}
+        </p>
+      )}
+    </div>
+  );
+}
+
+/** كود دعوة الفريق — المدرب بس بيشوفه، وبيتنسخ بضغطة. */
+function InviteCodeChip({ code }) {
+  const t = useT();
+  const [copied, setCopied] = useState(false);
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard?.writeText(code);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopied(false);
+    }
+  };
+
+  return (
+    <span className="badge badge--muted" title={t('كود دعوة الفريق')}>
+      {t('كود الدعوة')}: <b dir="ltr" style={{ marginInline: 4 }}>{code}</b>
+      <button className="btn btn--ghost btn--sm" type="button" onClick={copy} style={{ padding: '0 6px' }}>
+        {copied ? t('اتنسخ') : t('انسخ')}
+      </button>
+    </span>
+  );
+}
+
 export default function CoachDashboard() {
   const t = useT();
-  const { data, loading, error } = useResource(loadTeam);
+  const { data, loading, error, reload } = useResource(loadTeam);
 
   const [memberId, setMemberId] = useState(null);
   const signedIn = Boolean(getSession()?.user);
@@ -63,13 +222,12 @@ export default function CoachDashboard() {
   if (!data || data.empty) {
     return (
       <AppShell title={t('لوحة المدرب')} crumb="لوحة المدرب">
-        <div className="card empty">
-          {loading
-            ? t('جاري تحميل بيانات الفريق…')
-            : data?.empty
-              ? t('إنت مش عضو في فريق لسه. انضم بكود دعوة المدرب عشان اللوحة تعرض بيانات الفريق.')
-              : `${t('مش قادر أجيب بيانات الفريق')}: ${t(error?.message) ?? t('خطأ غير معروف')}`}
-        </div>
+        <TeamOnboarding
+          loading={loading}
+          error={data?.empty ? null : error}
+          canCreate={['coach', 'admin'].includes(currentUser()?.role)}
+          onDone={reload}
+        />
       </AppShell>
     );
   }
@@ -115,6 +273,7 @@ export default function CoachDashboard() {
           </p>
         </div>
         <div className="page-head__actions">
+          {team.inviteCode && <InviteCodeChip code={team.inviteCode} />}
           <span className="badge badge--muted">
             <IconClock width={13} height={13} />
             {t('آخر تحديث')}: {updatedLabel}

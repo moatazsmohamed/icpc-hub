@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { shouldReloadAfterChunkError } from './lazyChunk.js';
+import { markChunkReload, shouldReloadAfterChunkError } from './lazyChunk.js';
 
 test('first chunk failure reloads', () => {
   assert.equal(shouldReloadAfterChunkError(null), true);
@@ -15,6 +15,19 @@ test('a reload within ten seconds does not reload again', () => {
 test('a much older reload may retry once more', () => {
   const now = 1_000_000;
   assert.equal(shouldReloadAfterChunkError(now - 60000, now), true);
+});
+
+test('chunk recovery records one reload within the cooldown', () => {
+  const entries = new Map();
+  const browser = { sessionStorage: { getItem: (key) => entries.get(key), setItem: (key, value) => entries.set(key, value) } };
+  assert.equal(markChunkReload(browser, 100000), true);
+  assert.equal(markChunkReload(browser, 103000), false);
+  assert.equal(markChunkReload(browser, 111000), true);
+});
+
+test('chunk recovery does not reload when storage is blocked or discards writes', () => {
+  assert.equal(markChunkReload({ get sessionStorage() { throw new Error('blocked'); } }), false);
+  assert.equal(markChunkReload({ sessionStorage: { getItem: () => null, setItem: () => {} } }), false);
 });
 
 test('lazyWithRetry returns a real React.lazy component, not a bare function', async () => {

@@ -109,6 +109,21 @@ export function contestFormBody(form, { mode = 'create' } = {}) {
   return body;
 }
 
+/**
+ * خطة حفظ المسابقة: إنشاء ولا تعديل، ومعاها المسائل المختارة بترتيبها.
+ *
+ * اللي كان بيحصل: «مسابقة جديدة» كانت بتحفظ المسابقة بس، والمسائل المختارة
+ * بتتنسى — فبعد الحفظ بتظهر «مفيش مسائل مربوطة» رغم إن الأدمن اختارها.
+ * الخطة بتخلي الربط خطوة إجبارية في الحالتين، مش اختيارية في التعديل بس.
+ */
+export function contestSavePlan(draft) {
+  const payload = contestFormBody(draft?.form, { mode: draft?.mode });
+  const problemIds = Array.isArray(draft?.selected) ? [...draft.selected] : [];
+  if (draft?.mode === 'create') return { mode: 'create', payload, problemIds };
+  const { slug, ...patch } = payload;
+  return { mode: 'edit', id: draft?.id, patch, problemIds };
+}
+
 /** المسائل المختارة للمسابقة بترتيبها وحروفها (معاينة قبل الحفظ). */
 export function contestSelectionPreview(selectedIds) {
   return (Array.isArray(selectedIds) ? selectedIds : []).map((id, i) => ({ problem_id: id, code: problemCode(i) }));

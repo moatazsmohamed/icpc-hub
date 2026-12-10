@@ -9,6 +9,7 @@ import {
   contestFormBody,
   contestFormError,
   contestRowsFromApi,
+  contestSavePlan,
   contestSelectionPreview,
   fromDateTimeLocal,
   linkedProblemIds,
@@ -191,4 +192,48 @@ test('linkedProblemIds بتتعامل مع قايمة فاضية أو مسابق
   assert.equal(linkedProblemIds([]).size, 0);
   assert.equal(linkedProblemIds(null).size, 0);
   assert.equal(linkedProblemIds([{ id: 'c1' }, { id: 'c2', problems: [{}] }]).size, 0);
+});
+
+test('حفظ مسابقة جديدة بيربط المسائل المختارة كمان', () => {
+  const plan = contestSavePlan({
+    mode: 'create',
+    form: {
+      slug: 'round-1',
+      name: 'الجولة الأولى',
+      start_time: '2026-12-16T10:00',
+      end_time: '2026-12-16T13:00',
+      freeze_minutes: 30,
+      is_public: true,
+    },
+    selected: ['p1', 'p2'],
+  });
+  assert.equal(plan.mode, 'create');
+  assert.equal(plan.payload.slug, 'round-1');
+  // أهم حاجة: المسائل المختارة مابتضيعش عند الإنشاء
+  assert.deepEqual(plan.problemIds, ['p1', 'p2']);
+});
+
+test('حفظ تعديل مسابقة بيبعت المسائل من غير الـ slug', () => {
+  const plan = contestSavePlan({
+    mode: 'edit',
+    id: 'c1',
+    form: {
+      slug: 'round-1',
+      name: 'الجولة الأولى',
+      start_time: '2026-12-16T10:00',
+      end_time: '2026-12-16T13:00',
+      freeze_minutes: 30,
+      is_public: false,
+    },
+    selected: ['p3'],
+  });
+  assert.equal(plan.mode, 'edit');
+  assert.equal(plan.id, 'c1');
+  assert.equal('slug' in plan.patch, false);
+  assert.deepEqual(plan.problemIds, ['p3']);
+});
+
+test('مسابقة من غير اختيار مسائل بتتبعت بقائمة فاضية (مش undefined)', () => {
+  const plan = contestSavePlan({ mode: 'create', form: { name: 'x' } });
+  assert.deepEqual(plan.problemIds, []);
 });

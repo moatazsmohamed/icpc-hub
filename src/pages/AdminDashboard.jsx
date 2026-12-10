@@ -16,9 +16,9 @@ import {
 } from '../lib/endpoints.js';
 import { currentUser } from '../lib/session.js';
 import {
-  contestFormBody,
   contestFormError,
   contestRowsFromApi,
+  contestSavePlan,
   contestSelectionPreview,
   linkedProblemIds,
   problemPatchBody,
@@ -190,21 +190,16 @@ export default function AdminDashboard() {
 
   const saveContest = () =>
     run(async () => {
-      const payload = contestFormBody(contestDraft.form, { mode: contestDraft.mode });
-      if (contestDraft.mode === 'create') {
-        const created = await adminCreateContest(payload);
-        setContestDraft({
-          mode: 'edit',
-          id: created.contest.id,
-          form: { ...contestDraft.form },
-          selected: contestDraft.selected,
-        });
-      } else {
-        const { slug, ...patch } = payload;
-        await adminUpdateContest(contestDraft.id, patch);
-        await adminSetContestProblems(contestDraft.id, contestDraft.selected);
-        setContestDraft(null);
-      }
+      const plan = contestSavePlan(contestDraft);
+      // المسائل بتربط بعد الحفظ في الحالتين: الإنشاء ما بياخدش مسائل معاه،
+      // والتعديل بيحدّث بيانات المسابقة وبعدها قائمة المسائل.
+      const contestId =
+        plan.mode === 'create'
+          ? (await adminCreateContest(plan.payload)).contest.id
+          : plan.id;
+      if (plan.mode === 'edit') await adminUpdateContest(plan.id, plan.patch);
+      await adminSetContestProblems(contestId, plan.problemIds);
+      setContestDraft(null);
     }, t('المسابقة اتحفظت'));
 
   const contestError = contestDraft ? contestFormError(contestDraft.form) : null;

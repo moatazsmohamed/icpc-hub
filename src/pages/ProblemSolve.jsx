@@ -7,7 +7,7 @@ import DifficultyBadge from '../components/DifficultyBadge';
 import ProblemDiscussion from '../components/ProblemDiscussion';
 import { freshCodeBuffers } from '../lib/uiMaps.js';
 import { lazyWithRetry } from '../lib/lazyChunk.js';
-import { contestForProblem } from '../lib/contestContext.js';
+import { resolveSubmissionContest } from '../lib/contestContext.js';
 
 // المحرر (CodeMirror + لغات) بيتحمّل لما الصفحة تكون ظاهرة: البيان والعدادات
 // بيظهروا فورًا، والمحرر بيلحقه. قبل كده كان بيقعد في نفس الحزمة (650KB).
@@ -77,7 +77,10 @@ export default function ProblemSolve() {
   const { data: capabilities } = useResource(() => featuresApi());
   // السيرفر بيرفض مسألة مش ضمن المسابقة، فالعميل بيبعت contest_id للمسألة
   // اللي فعلاً في المسابقة دي بس.
-  const contestCtx = useMemo(() => contestForProblem(contestDetail, problem?.id), [contestDetail, problem?.id]);
+  const { ready: contestReady, contest: contestCtx } = useMemo(
+    () => resolveSubmissionContest(contestSlug, contestDetail, problem?.id),
+    [contestSlug, contestDetail, problem?.id],
+  );
 
   const [language, setLanguage] = useState('cpp');
   const [codes, setCodes] = useState(freshCodeBuffers);
@@ -154,6 +157,10 @@ export default function ProblemSolve() {
 
   const submit = async () => {
     if (!problem || judging) return;
+    if (!contestReady) {
+      setSubmitError(t('مش قادر أتأكد من المسابقة. ارجع لصفحة المسابقة وافتح المسألة منها.'));
+      return;
+    }
     if (!currentUser()) {
       setSubmitError(t('سجّل دخولك الأول عشان تسلّم'));
       return;

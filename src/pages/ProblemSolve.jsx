@@ -7,6 +7,7 @@ import DifficultyBadge from '../components/DifficultyBadge';
 import ProblemDiscussion from '../components/ProblemDiscussion';
 import { freshCodeBuffers } from '../lib/uiMaps.js';
 import { lazyWithRetry } from '../lib/lazyChunk.js';
+import { contestForProblem } from '../lib/contestContext.js';
 
 // المحرر (CodeMirror + لغات) بيتحمّل لما الصفحة تكون ظاهرة: البيان والعدادات
 // بيظهروا فورًا، والمحرر بيلحقه. قبل كده كان بيقعد في نفس الحزمة (650KB).

@@ -1,5 +1,5 @@
 import { Suspense, lazy, useCallback, useEffect, useMemo, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useParams, useSearchParams } from 'react-router-dom';
 import AppShell from '../components/AppShell';
 import NotFound from '../components/NotFound';
 import { languages } from '../lib/languages.js';
@@ -18,6 +18,7 @@ import {
   getSubmission,
   recheckSubmission,
   requestCodeReview,
+  getContest,
   features as featuresApi,
 } from '../lib/endpoints.js';
 import { problemFromApiDetail, verdictKey } from '../lib/adapters.js';
@@ -54,6 +55,14 @@ export default function ProblemSolve() {
   const t = useT();
   const lang = useLanguage();
   const { id } = useParams();
+  // المسألة اللي بتتفتح من صفحة مسابقة بتيجي بـ?contest=<slug>؛ بنحمّل
+  // المسابقة عشان التسليم يتسجل عليها وتظهر في ترتيبها.
+  const [searchParams] = useSearchParams();
+  const contestSlug = searchParams.get('contest');
+  const { data: contestDetail } = useResource(
+    () => (contestSlug ? getContest(contestSlug).catch(() => null) : Promise.resolve(null)),
+    { deps: [contestSlug] },
+  );
   const {
     data: loaded,
     loading,
@@ -64,6 +73,9 @@ export default function ProblemSolve() {
   // البيان بيتحوّل حسب لغة الواجهة: ترجمة موجودة → إنجليزي، مش موجودة → عربي.
   const problem = useMemo(() => (loaded ? problemFromApiDetail(loaded, lang) : null), [loaded, lang]);
   const { data: capabilities } = useResource(() => featuresApi());
+  // السيرفر بيرفض مسألة مش ضمن المسابقة، فالعميل بيبعت contest_id للمسألة
+  // اللي فعلاً في المسابقة دي بس.
+  const contestCtx = useMemo(() => contestForProblem(contestDetail, problem?.id), [contestDetail, problem?.id]);
 
   const [language, setLanguage] = useState('cpp');
   const [codes, setCodes] = useState(freshCodeBuffers);
@@ -155,6 +167,7 @@ export default function ProblemSolve() {
       // عنده، فأي رقم جاي من المتصفح ملوش لازمة (ومش مؤثر).
       const created = await submitSolution({
         problem_id: problem.id,
+        contest_id: contestCtx?.id,
         language,
         code,
       });
@@ -410,6 +423,11 @@ export default function ProblemSolve() {
                   </option>
                 ))}
               </select>
+              {contestCtx && (
+                <Link className="badge badge--warn" to="/contest" title={contestCtx.name}>
+                  {t('مسابقة: {name}', { name: contestCtx.name })}
+                </Link>
+              )}
               <span className="badge badge--muted">
                 <span className="dot" style={{ background: 'var(--accent)' }} />
                 {t('حفظ تلقائي')}

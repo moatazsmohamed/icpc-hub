@@ -404,6 +404,7 @@ export function teamFromApi(data) {
       name: data.team?.name ?? 'فريقك',
       university: data.team?.university ?? '',
       coach: data.team?.coach_name ?? '—',
+      inviteCode: data.team?.invite_code ?? null,
       members: members.length,
       rank: data.totals?.rank ?? null,
       rankTotal: data.totals?.rank_total ?? null,

@@ -172,6 +172,10 @@ export const getContestFeed = (slug) => api.get(`/api/contests/${encodeURICompon
 
 export const myTeam = () => api.get('/api/teams/mine');
 
+// إنشاء فريق (مدرب/أدمن) والانضمام بكود الدعوة (أي حساب مسجّل).
+export const createTeam = (payload) => api.post('/api/teams', payload);
+export const joinTeam = (inviteCode) => api.post('/api/teams/join', { invite_code: inviteCode });
+
 export const leaderboard = () => api.get('/api/leaderboard');
 
 /* الترتيب العام والبروفايل العام — من غير تسجيل دخول. */

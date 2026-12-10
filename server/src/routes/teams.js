@@ -9,6 +9,7 @@
  * الفعلية (lib/teamStats.js) + ترتيب الفريق (lib/ranking.js).
  * الأرقام كلها مجمّعة: مفيش أي كود أو بيانات مسألة مخفية.
  */
+import { teamSummary } from '../lib/teamView.js';
 import { Router } from 'express';
 import { supabaseAdmin } from '../lib/supabase.js';
 import { createTeamSchema, joinTeamSchema, parse } from '../lib/validate.js';
@@ -97,13 +98,7 @@ async function loadDashboard(team, viewer) {
 
   return {
     viewer_role: viewerRole,
-    team: {
-      id: team.id,
-      name: team.name,
-      university: team.university,
-      coach_name: coach?.name ?? null,
-      created_at: team.created_at,
-    },
+    team: teamSummary({ team, coachName: coach?.name ?? null, viewerRole }),
     ...dashboard,
     totals: { ...dashboard.totals, rank: rank.rank, rank_total: rank.rank_total, team_solved: rank.solved },
   };
@@ -117,7 +112,7 @@ teamsRouter.get('/mine', requireAuth, async (req, res, next) => {
     let team = null;
     const { data: owned } = await supabaseAdmin
       .from('teams')
-      .select('id, name, university, coach_id, created_at')
+      .select('id, name, university, coach_id, created_at, invite_code')
       .eq('coach_id', req.user.id)
       .limit(1)
       .maybeSingle();

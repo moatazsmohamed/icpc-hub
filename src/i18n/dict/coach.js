@@ -59,4 +59,26 @@ export default {
   'إنت عضو في الفريق': 'You are a team member',
   'الأرقام المعروضة هنا تسليماتك وإتقانك إنت بس — لوحة الفريق الكاملة بتظهر للمدرب.':
     'The numbers shown here are only your submissions and mastery — the full team dashboard is visible to the coach.',
+
+// لوحة المدرب: إنشاء فريق والانضمام بكود الدعوة.
+  'لسه مفيش فريق': 'No team yet',
+  'لو إنت مدرب ابدأ فريقك وابعت كود الدعوة لطلابك، ولو إنت طالب انضم بكود المدرب.': 'If you are a coach, start your team and send the invite code to your students. If you are a student, join with your coach’s code.',
+  'ابدأ فريقك': 'Start your team',
+  'اسم الفريق': 'Team name',
+  'فريق الجامعة — الفرع الأول': 'University team — first branch',
+  'الجامعة': 'University',
+  'اختياري': 'Optional',
+  'بينشئ…': 'Creating…',
+  'إنشاء الفريق': 'Create team',
+  'عندك كود دعوة؟': 'Have an invite code?',
+  'كود الدعوة': 'Invite code',
+  'بينضم…': 'Joining…',
+  'انضم للفريق': 'Join team',
+  'إنشاء الفريق للمدربين — لو إنت طالب، خد الكود من مدربك وانضم بيه.': 'Team creation is for coaches — if you are a student, get the code from your coach and join with it.',
+  'حصل خطأ، جرّب تاني.': 'Something went wrong, try again.',
+  'اكتب اسم الفريق (حرفين على الأقل).': 'Enter a team name (at least 2 characters).',
+  'اكتب كود الدعوة.': 'Enter the invite code.',
+  'كود دعوة الفريق': 'Team invite code',
+  'انسخ': 'Copy',
+  'اتنسخ': 'Copied',
 };

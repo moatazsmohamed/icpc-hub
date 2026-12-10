@@ -56,23 +56,59 @@ jobs:
           git config user.email "mtzm5552@gmail.com"
           git commit --amend --no-edit --reset-author
 
+      # الحماية من حرق حصة النشر: لو الإنتاج شايل نفس الكوميت خلاص، مفيش
+      # لازمة deployment جديد. الخطة فيها ١٠٠ deployment في اليوم لكل الحساب،
+      # وكل push على main بياكل واحد — فالتكرار بيمنع النشر الحقيقي بعدين.
+      - name: Skip when production already has this commit
+        id: guard
+        run: |
+          SHA=$(git rev-parse HEAD)
+          CURRENT=$(curl -s -H "Authorization: Bearer $VERCEL_TOKEN" \
+            "https://api.vercel.com/v6/deployments?projectId=$VERCEL_PROJECT_ID&teamId=$VERCEL_ORG_ID&target=production&limit=1" \
+            | jq -r '.deployments[0].meta.githubCommitSha // ""')
+          echo "production=$CURRENT head=$SHA"
+          if [ -n "$CURRENT" ] && [ "$CURRENT" = "$SHA" ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+
       - name: Install
+        if: steps.guard.outputs.skip != 'true'
         run: npm ci
 
       - name: Unit tests
+        if: steps.guard.outputs.skip != 'true'
         run: npm test
 
       - name: Pull Vercel project settings
+        if: steps.guard.outputs.skip != 'true'
         run: npx --yes vercel@latest pull --yes --environment=production --token="$VERCEL_TOKEN"
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
 
       - name: Build with Vercel
+        if: steps.guard.outputs.skip != 'true'
         run: npx --yes vercel@latest build --prod --token="$VERCEL_TOKEN"
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
 
+      # حصة الحساب (api-deployments-free-per-day) بتخلص قبل آخر اليوم أحيانًا.
+      # الرفض ده مش عيب في الكود، وبيتحل لوحده لما الحصة ترجع — فبنطلّع
+      # annotation واضح بدل ما نفشّل الـrun كله ونلبّس الـmain أحمر.
       - name: Deploy prebuilt output
-        run: npx --yes vercel@latest deploy --prebuilt --prod --yes --token="$VERCEL_TOKEN"
+        if: steps.guard.outputs.skip != 'true'
+        run: |
+          set +e
+          OUT=$(npx --yes vercel@latest deploy --prebuilt --prod --yes --token="$VERCEL_TOKEN" 2>&1)
+          STATUS=$?
+          echo "$OUT"
+          if [ $STATUS -ne 0 ] && echo "$OUT" | grep -q "api-deployments-free-per-day"; then
+            echo "::warning title=Vercel daily deployment limit::حصة النشر اليومية خلصت على حساب فيرسال؛ الإنتاج لسه على آخر نشرة ناجحة. أول push بعد رجوع الحصة هينشر."
+            exit 0
+          fi
+          exit $STATUS
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}

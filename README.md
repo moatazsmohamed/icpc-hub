@@ -20,6 +20,8 @@
 
 **العربية** · [English](#english)
 
+**[الموقع المباشر: icpc-hub.vercel.app](https://icpc-hub.vercel.app)**
+
 </div>
 
 ---

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import AppShell from '../components/AppShell';
 import { listContests, getContest, getScoreboard, getContestFeed, myTeam } from '../lib/endpoints.js';
 import { getSession } from '../lib/session.js';
@@ -306,25 +307,42 @@ export default function LiveContest() {
           </div>
           <div className="card__body">
             <div className="feed">
-              {contest.problemList.map((p) => (
-                <div className="feed__row" key={p.code} style={{ alignItems: 'flex-start' }}>
-                  <span className="cell cell--solved" style={{ minWidth: 28, width: 28, height: 24, fontSize: 11 }}>
-                    {p.code}
-                  </span>
-                  <div style={{ minWidth: 0 }}>
-                    <div className="feed__text" style={{ fontWeight: 600, color: 'var(--text)' }}>
-                      {p.title}
+              {contest.problemList.map((p) => {
+                const body = (
+                  <>
+                    <span className="cell cell--solved" style={{ minWidth: 28, width: 28, height: 24, fontSize: 11 }}>
+                      {p.code}
+                    </span>
+                    <div style={{ minWidth: 0 }}>
+                      <div className="feed__text" style={{ fontWeight: 600, color: 'var(--text)' }}>
+                        {p.title}
+                      </div>
+                      <div className="feed__text" style={{ fontSize: 11.5, color: 'var(--muted-2)' }}>
+                        {t('حلّها {a} من {b} فرق · أول حل {who}', {
+                          a: p.solvedBy,
+                          b: contest.teams,
+                          who: p.first ? t('{team} عند {time}', { team: p.first.team, time: p.first.time }) : t('لسه مفيش'),
+                        })}
+                      </div>
                     </div>
-                    <div className="feed__text" style={{ fontSize: 11.5, color: 'var(--muted-2)' }}>
-                      {t('حلّها {a} من {b} فرق · أول حل {who}', {
-                        a: p.solvedBy,
-                        b: contest.teams,
-                        who: p.first ? t('{team} عند {time}', { team: p.first.team, time: p.first.time }) : t('لسه مفيش'),
-                      })}
-                    </div>
+                  </>
+                );
+                // مسألة من غير slug (بيانات قديمة) تفضل نص زي ما هي.
+                return p.slug ? (
+                  <Link
+                    key={p.code}
+                    className="feed__row"
+                    style={{ alignItems: 'flex-start' }}
+                    to={`/problem/${p.slug}?contest=${encodeURIComponent(contest.slug)}`}
+                  >
+                    {body}
+                  </Link>
+                ) : (
+                  <div className="feed__row" key={p.code} style={{ alignItems: 'flex-start' }}>
+                    {body}
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
             <div className="hints__foot" style={{ paddingTop: 12 }}>
               <IconBolt width={13} height={13} />

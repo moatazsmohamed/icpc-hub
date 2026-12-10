@@ -290,6 +290,7 @@ export function contestFromApi({ detail, board, feed, myTeamId }) {
       .sort((a, b) => String(a.cells[code].time).localeCompare(String(b.cells[code].time)))[0];
     return {
       code,
+      slug: meta?.slug ?? null,
       title: meta?.title ?? `مسألة ${code}`,
       solvedBy: solvedBy.length,
       first: first ? { team: first.team, time: first.cells[code].time } : null,

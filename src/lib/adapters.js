@@ -255,7 +255,7 @@ function penaltyFromCost(cost) {
 /* ============ المحاكاة الحية ============ */
 
 export function contestFromApi({ detail, board, feed, myTeamId }) {
-  const contest = board?.contest ?? detail?.contest;
+  const contest = { ...detail?.contest, ...board?.contest };
   const apiProblems = detail?.problems ?? [];
   // لوحة النتائج بترجع 401 لغير المسجلين، ومسائل المسابقة نفسها بترجع في
   // التفاصيل — فالأعمدة بتتبني منها بدل ما الصفحة تقول "0 مسائل".

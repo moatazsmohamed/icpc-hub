@@ -19,15 +19,22 @@ export function shouldReloadAfterChunkError(lastReloadAt, now = Date.now()) {
   return now - Number(lastReloadAt) > RELOAD_GAP_MS;
 }
 
-function reloadOnce() {
+// Don't reload unless the browser records the attempt. If storage is blocked,
+// a new page would have no way to tell that it already tried to recover.
+export function markChunkReload(browser, now = Date.now()) {
   try {
-    const last = window.sessionStorage.getItem(CHUNK_RELOAD_KEY);
-    if (!shouldReloadAfterChunkError(last)) return false;
-    window.sessionStorage.setItem(CHUNK_RELOAD_KEY, String(Date.now()));
+    const storage = browser.sessionStorage;
+    if (!shouldReloadAfterChunkError(storage.getItem(CHUNK_RELOAD_KEY), now)) return false;
+    const marker = String(now);
+    storage.setItem(CHUNK_RELOAD_KEY, marker);
+    return storage.getItem(CHUNK_RELOAD_KEY) === marker;
   } catch {
-    // sessionStorage مقفول (وضع خاص مثلًا) — نعيد التحميل برضه، والأسوأ
-    // إن المستخدم يشوف الصفحة تاني بدل ما يقف على شاشة خطأ.
+    return false;
   }
+}
+
+function reloadOnce() {
+  if (typeof window === 'undefined' || !markChunkReload(window)) return false;
   window.location.reload();
   return true;
 }

@@ -1,4 +1,4 @@
-import { Suspense, lazy, useEffect, useMemo, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import AppShell from '../components/AppShell';
 import NotFound from '../components/NotFound';
@@ -81,6 +81,12 @@ export default function ProblemSolve() {
   const [reviewError, setReviewError] = useState(null);
 
   const code = codes[language] ?? '';
+
+  // لازم تكون ثابتة الهوية: المحرر بيعيد ضبط نفسه كل مرة تتغير فيها هوية
+  // الـonChange، وده كان بيخلي اللصق يتقطع أثناء الكتابة.
+  const handleCodeChange = useCallback((value) => {
+    setCodes((prev) => ({ ...prev, [language]: value }));
+  }, [language]);
 
   useEffect(() => {
     setVerdict(null);
@@ -439,9 +445,13 @@ export default function ProblemSolve() {
                 </div>
               }
             >
+              {/* key={language}: تغيير اللغة بيعمل mount لمحرر جديد بكود اللغة
+                  دي. من غير الـkey المحرر كان بيفضل شايل نص اللغة القديمة
+                  والـvalue بيتغيّر تحته، فالكود اللي بيتسلّم يطلع ملخبط. */}
               <CodeEditor
+                key={language}
                 value={code}
-                onChange={(value) => setCodes((prev) => ({ ...prev, [language]: value }))}
+                onChange={handleCodeChange}
                 language={language}
               />
             </Suspense>

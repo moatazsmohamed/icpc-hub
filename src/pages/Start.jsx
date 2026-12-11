@@ -146,6 +146,9 @@ export default function Start() {
           <Link to="/submissions" className="btn btn--secondary btn--sm">
             {t('سجل التسليمات')}
           </Link>
+          <Link to="/practice" className="btn btn--secondary btn--sm">
+            {t('ابدأ محاكاة تدريبية')}
+          </Link>
         </div>
       </section>
     </AppShell>

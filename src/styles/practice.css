@@ -1,0 +1,320 @@
+/* محاكاة تدريبية: إعداد الجولة، التايمر، جدول المسائل، والملخص. */
+
+.pr-h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0 0 12px;
+  color: var(--text);
+}
+
+.pr-setup {
+  margin-top: 22px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.pr-field {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.pr-field__label {
+  min-width: 96px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.pr-setup__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.pr-note {
+  margin: 10px 0 0;
+  font-size: 12.5px;
+  line-height: 1.8;
+  color: var(--muted);
+}
+
+.pr-error {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--danger);
+}
+
+.pr-run {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 18px;
+  padding: 16px 18px;
+  border: 1px solid var(--accent-line);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(180deg, var(--accent-soft), transparent);
+}
+
+.pr-run__timer {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pr-run__timer-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.pr-clock {
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+
+.pr-clock.is-low {
+  color: var(--danger);
+}
+
+.pr-run__stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 13px;
+  color: var(--text-dim);
+}
+
+.pr-table-wrap {
+  margin-top: 24px;
+}
+
+.pr-table {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.pr-row {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 2.2fr) 84px 110px 74px 92px 60px;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+
+.pr-row:last-child {
+  border-bottom: 0;
+}
+
+.pr-row--head {
+  background: var(--surface-2);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.pr-row__code {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.pr-row__title {
+  font-weight: 600;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pr-diff {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.pr-diff--Easy {
+  color: var(--easy);
+}
+
+.pr-diff--Medium {
+  color: var(--medium);
+}
+
+.pr-diff--Hard {
+  color: var(--hard);
+}
+
+.pr-status {
+  display: inline-flex;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  background: var(--surface-3);
+  color: var(--muted);
+}
+
+.pr-status--solved {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.pr-status--attempted {
+  background: rgba(232, 178, 74, 0.14);
+  color: var(--warn);
+}
+
+.pr-open {
+  color: var(--accent);
+  font-size: 12.5px;
+  text-decoration: none;
+}
+
+.pr-open:hover {
+  text-decoration: underline;
+}
+
+.pr-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 28px;
+  margin-top: 18px;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.pr-summary__stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.pr-summary__num {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.pr-summary__label {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.pr-summary__actions {
+  display: flex;
+  gap: 10px;
+  margin-inline-start: auto;
+}
+
+.pr-ticker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  padding: 9px 14px;
+  border: 1px solid var(--accent-line);
+  border-radius: 12px;
+  background: var(--accent-soft);
+  font-size: 13px;
+  color: var(--text-dim);
+}
+
+.pr-ticker.is-low {
+  border-color: rgba(242, 100, 90, 0.45);
+  background: rgba(242, 100, 90, 0.12);
+}
+
+.pr-ticker span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pr-ticker a {
+  flex: 0 0 auto;
+  margin-inline-start: auto;
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+@media (max-width: 720px) {
+  .pr-row {
+    grid-template-columns: 30px minmax(0, 1fr) auto;
+    row-gap: 6px;
+    padding: 10px 12px;
+  }
+
+  /* على الموبايل: الكود + عنوان المسألة + الحالة بس. المستوى والمحاولات
+     ووقت الحل وزرار الفتح بيظهروا على الشاشة الكبيرة. */
+  .pr-row > :nth-child(3),
+  .pr-row > :nth-child(5),
+  .pr-row > :nth-child(6),
+  .pr-row > :nth-child(7) {
+    display: none;
+  }
+
+  .pr-row__title {
+    white-space: normal;
+    line-height: 1.6;
+  }
+
+  .pr-clock {
+    font-size: 24px;
+  }
+
+  .pr-run {
+    padding: 14px;
+  }
+
+  .pr-summary {
+    gap: 18px;
+  }
+
+  .pr-summary__actions {
+    margin-inline-start: 0;
+    width: 100%;
+  }
+}
+
+.pr-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.pr-cta strong {
+  font-size: 14px;
+  color: var(--text);
+}

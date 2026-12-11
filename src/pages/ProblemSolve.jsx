@@ -5,6 +5,7 @@ import NotFound from '../components/NotFound';
 import { languages } from '../lib/languages.js';
 import DifficultyBadge from '../components/DifficultyBadge';
 import ProblemDiscussion from '../components/ProblemDiscussion';
+import PracticeTicker from '../components/PracticeTicker';
 import { freshCodeBuffers } from '../lib/uiMaps.js';
 import { lazyWithRetry } from '../lib/lazyChunk.js';
 import { resolveSubmissionContest } from '../lib/contestContext.js';
@@ -256,6 +257,7 @@ export default function ProblemSolve() {
 
   return (
     <AppShell title={problem.title} crumb={t("بنك المسائل / حل مسألة")}>
+      <PracticeTicker />
       <div className="page-head">
         <div className="page-head__text">
           <Link to="/problems" className="row" style={{ fontSize: 12.5, color: 'var(--muted-2)', marginBottom: 4 }}>

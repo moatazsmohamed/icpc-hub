@@ -171,6 +171,16 @@ export default function LiveContest() {
         </div>
       </div>
 
+      <div className="card pr-cta">
+        <div>
+          <strong>{t('عايز جولة بتايمر من غير ما تستنى مسابقة؟')}</strong>
+          <p className="pr-note">{t('محاكاة تدريبية على مسائل من البنك، بنفس ترتيب ICPC.')}</p>
+        </div>
+        <Link to="/practice" className="btn btn--secondary btn--sm">
+          {t('ابدأ محاكاة تدريبية')}
+        </Link>
+      </div>
+
       <div className="card">
         <div className="card__head">
           <div>

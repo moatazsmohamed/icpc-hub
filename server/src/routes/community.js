@@ -19,7 +19,7 @@ import { cleanText } from '../lib/sanitize.js';
 import { securityEvent } from '../lib/logger.js';
 import { postLimiter } from '../lib/rateLimit.js';
 import { loadSealedProblemIds, SEALED_MESSAGE } from '../lib/contestSeal.js';
-import { canAnnounce, canManagePost, postKindFor, publicPost, sealedForUser, threadFrom } from '../lib/community.js';
+import { canAnnounce, canManagePost, postKindFor, publicPost, recentQuestions, sealedForUser, threadFrom } from '../lib/community.js';
 
 export const communityRouter = Router();
 
@@ -73,6 +73,48 @@ communityRouter.post('/announcements', requireAuth, postLimiter, async (req, res
       .single();
     if (error) throw error;
     res.status(201).json(publicPost(data));
+  } catch (err) {
+    next(err);
+  }
+});
+
+/* ---------------- فيد أحدث النقاشات ---------------- */
+
+/**
+ * أحدث الأسئلة عبر كل المسائل — اللي بيتعرض في صفحة المجتمع.
+ *
+ * القراءة بتحترم نفس القواعد: مسجل دخول، مفيش محذوف، ومفيش مسألة مقفولة على
+ * المستخدم ده. بنقرا صفحة أوسع شوية من المطلوب عشان بعد ما نستبعد المقفول
+ * يفضل عندنا `limit`، والاستبعاد بيحصل قبل ما أي حاجة ترجع للعميل.
+ */
+communityRouter.get('/posts', requireAuth, async (req, res, next) => {
+  try {
+    const { limit, offset } = parse(paginationSchema, req.query);
+    const sealedIds = await loadSealedProblemIds(supabaseAdmin);
+    const fetchSize = Math.min(Math.max(limit * 3, limit), 200);
+
+    const { data, error } = await supabaseAdmin
+      .from('posts')
+      .select(SELECT)
+      .eq('kind', 'question')
+      .eq('is_deleted', false)
+      .order('created_at', { ascending: false })
+      .range(offset, offset + fetchSize - 1);
+    if (error) throw error;
+
+    const ids = [...new Set((data ?? []).map((row) => row.problem_id).filter(Boolean))];
+    let problems = [];
+    if (ids.length) {
+      const { data: problemRows, error: problemError } = await supabaseAdmin
+        .from('problems')
+        .select('id, slug, title')
+        .in('id', ids);
+      if (problemError) throw problemError;
+      problems = problemRows ?? [];
+    }
+
+    const items = recentQuestions({ rows: data ?? [], problems, sealedIds, user: req.user }).slice(0, limit);
+    res.json({ items, limit, offset });
   } catch (err) {
     next(err);
   }

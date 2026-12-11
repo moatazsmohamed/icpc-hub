@@ -425,3 +425,29 @@
   gap: 10px;
   margin-top: 4px;
 }
+
+/* فيد أحدث النقاشات في صفحة المجتمع */
+.cm-recent {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+.cm-recent__title {
+  margin: 0 0 4px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.cm-recent__link {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 12.5px;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.cm-recent__link:hover {
+  text-decoration: underline;
+}

@@ -16,8 +16,6 @@ name: Deploy
 # الـ ORG_ID و PROJECT_ID مش أسرار، فمكتوبين هنا.
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 concurrency:

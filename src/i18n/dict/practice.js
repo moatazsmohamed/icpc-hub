@@ -10,6 +10,8 @@ export default {
   '{n} دقيقة': '{n} min',
   'عدد المسائل': 'Problems in the round',
   'منوّع': 'Mixed',
+  'أي موضوع': 'Any topic',
+  'تدرّب': 'Practise',
   'ابدأ المحاكاة': 'Start the simulation',
   'جاري تجهيز المسائل…': 'Preparing the problems…',
   'مفيش مسائل كافية في البنك للمستوى ده.': 'Not enough problems in the bank for this level.',

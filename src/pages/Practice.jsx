@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import AppShell from '../components/AppShell';
 import { getSession } from '../lib/session.js';
 import { listAllProblems, mySubmissions } from '../lib/endpoints.js';
@@ -40,7 +40,13 @@ export default function Practice() {
 
   const [session, setSession] = useState(() => readPracticeSession(STORAGE));
   const [now, setNow] = useState(() => Date.now());
-  const [setup, setSetup] = useState({ duration: 90, count: 4, mix: 'mixed' });
+  const [params] = useSearchParams();
+  const [setup, setSetup] = useState({
+    duration: 90,
+    count: 4,
+    mix: 'mixed',
+    topic: params.get('topic') || 'all',
+  });
   const [starting, setStarting] = useState(false);
   const [startError, setStartError] = useState(null);
   const [stored, setStored] = useState(true);
@@ -81,6 +87,7 @@ export default function Practice() {
       const bank = await listAllProblems();
       const problems = pickPracticeProblems(bank?.items ?? [], {
         difficulty: setup.mix,
+        topic: setup.topic,
         count: setup.count,
         seed: Date.now(),
       });
@@ -206,6 +213,24 @@ export default function Practice() {
               ))}
             </div>
           </div>
+
+          {setup.topic !== 'all' && (
+            <div className="pr-field">
+              <span className="pr-field__label">{t('الموضوع')}</span>
+              <div className="chips">
+                <button type="button" className="chip chip--active">
+                  {setup.topic}
+                </button>
+                <button
+                  type="button"
+                  className="chip"
+                  onClick={() => setSetup((prev) => ({ ...prev, topic: 'all' }))}
+                >
+                  {t('أي موضوع')}
+                </button>
+              </div>
+            </div>
+          )}
 
           {startError && (
             <p className="pr-error" role="alert">

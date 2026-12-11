@@ -72,14 +72,19 @@ function slimProblem(problem) {
  * وبعدها بنكمّل من باقي البنك لو المستوى ده مسائله أقل من العدد المطلوب.
  * الاختيار مبني على seed ثابت، فنفس الجولة = نفس المسائل.
  */
-export function pickPracticeProblems(problems, { difficulty = 'mixed', count = 4, seed = 1 } = {}) {
+export function pickPracticeProblems(
+  problems,
+  { difficulty = 'mixed', topic = 'all', count = 4, seed = 1 } = {},
+) {
   const pool = (problems ?? []).filter((p) => p && (p.id !== undefined || p.slug));
   if (!pool.length) return [];
 
   const wanted = Math.max(1, Math.min(Number(count) || 1, 8));
-  const sameLevel = difficulty === 'mixed' ? pool : pool.filter((p) => p.difficulty === difficulty);
+  const sameTopic = topic && topic !== 'all' ? pool.filter((p) => p.topic === topic) : pool;
+  const sameLevel =
+    difficulty === 'mixed' ? sameTopic : sameTopic.filter((p) => p.difficulty === difficulty);
 
-  const rng = mulberry32(hashSeed(`${seed}:${difficulty}:${wanted}`));
+  const rng = mulberry32(hashSeed(`${seed}:${difficulty}:${topic}:${wanted}`));
   const picks = shuffle(sameLevel, rng).slice(0, wanted);
 
   if (picks.length < wanted) {

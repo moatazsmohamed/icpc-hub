@@ -287,20 +287,23 @@ export default function Profile() {
               {topicProgress.length === 0 && (
                 <div className="hint__text">{t('لسه مفيش تسليمات كفاية عشان نحسب تقدمك في المواضيع.')}</div>
               )}
-              {topicProgress.map((t) => (
-                <div className="topic-row" key={t.topic}>
-                  <span className="topic-row__name">{t.topic}</span>
+              {topicProgress.map((row) => (
+                <div className="topic-row" key={row.topic}>
+                  <span className="topic-row__name">{row.topic}</span>
                   <div className="bar">
                     <div
                       className={`bar__fill ${
-                        t.value < 40 ? 'bar__fill--hard' : t.value < 65 ? 'bar__fill--medium' : ''
+                        row.value < 40 ? 'bar__fill--hard' : row.value < 65 ? 'bar__fill--medium' : ''
                       }`}
-                      style={{ width: `${t.value}%` }}
+                      style={{ width: `${row.value}%` }}
                     />
                   </div>
                   <span className="topic-row__pct">
-                    {t.solved}/{t.total}
+                    {row.solved}/{row.total}
                   </span>
+                  <Link to={`/practice?topic=${encodeURIComponent(row.topic)}`} className="card__link">
+                    {t('تدرّب')}
+                  </Link>
                 </div>
               ))}
             </div>

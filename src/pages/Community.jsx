@@ -2,10 +2,17 @@ import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import AppShell from '../components/AppShell';
 import { IconSend, IconUsers, IconCheck, IconLock } from '../components/Icons';
-import { communityAnnouncements, postAnnouncement, updatePost, deletePost } from '../lib/endpoints.js';
+import {
+  communityAnnouncements,
+  communityRecentPosts,
+  postAnnouncement,
+  updatePost,
+  deletePost,
+} from '../lib/endpoints.js';
 import { canAnnounce, canManagePost, sortNewest, timeAgo, roleLabel } from '../lib/community.js';
 import { getSession } from '../lib/session.js';
 import { useT } from '../i18n/index.js';
+import { useResource } from '../lib/hooks.js';
 import '../styles/community.css';
 
 /**
@@ -17,12 +24,26 @@ import '../styles/community.css';
  */
 
 const PAGE = 20;
+const EXCERPT = 220;
+
+/** مقتطف قصير من نص السؤال — الفيد ملخص، مش نسخة من الصفحة. */
+function excerpt(text) {
+  const value = String(text ?? '');
+  return value.length > EXCERPT ? `${value.slice(0, EXCERPT).trimEnd()}…` : value;
+}
 
 export default function Community() {
   const t = useT();
   const user = getSession()?.user ?? null;
   const role = user?.role ?? null;
   const canPost = canAnnounce(role);
+
+  // فيد أحدث النقاشات: بيتقرا من الـAPI اللي بيحترم نفس قواعد القراءة (مفيش
+  // محذوف ولا مسألة مقفولة)، والفشل هنا مابيوقفش الإعلانات.
+  const { data: recent, loading: recentLoading } = useResource(
+    () => (user ? communityRecentPosts({ limit: 6 }).catch(() => ({ items: [] })) : Promise.resolve({ items: [] })),
+    { deps: [user?.id] },
+  );
 
   const [items, setItems] = useState([]);
   const [total, setTotal] = useState(0);
@@ -265,6 +286,46 @@ export default function Community() {
           <button className="btn btn--secondary btn--sm" type="button" onClick={() => load(items.length)}>
             {t('هات المزيد')}
           </button>
+        )}
+
+        {user && (
+          <section className="cm-recent" aria-labelledby="cm-recent-title">
+            <h2 className="cm-recent__title" id="cm-recent-title">
+              {t('أحدث النقاشات')}
+            </h2>
+            <p className="cm-hint">{t('آخر الأسئلة اللي الطلاب سألوها في صفحة المسائل.')}</p>
+
+            {recentLoading && !recent?.items?.length ? (
+              <p className="cm-empty">{t('بيحمّل…')}</p>
+            ) : recent?.items?.length ? (
+              <ul className="cm-list">
+                {recent.items.map((post) => (
+                  <li className="cm-item" key={post.id}>
+                    <div className="cm-item__head">
+                      <span className="cm-avatar" aria-hidden="true">
+                        {(post.author?.name ?? '؟').slice(0, 1)}
+                      </span>
+                      <span className="cm-item__who">
+                        <span className="cm-item__name">{post.author?.name ?? t('مستخدم')}</span>
+                        <span className="cm-item__role">{t(roleLabel(post.author?.role))}</span>
+                      </span>
+                      <time className="cm-item__time" dateTime={post.created_at}>
+                        {t(timeAgo(post.created_at))}
+                      </time>
+                    </div>
+                    <p className="cm-item__body">{excerpt(post.body)}</p>
+                    {post.problem?.slug && (
+                      <Link to={`/problem/${post.problem.slug}`} className="cm-recent__link">
+                        {t('في مسألة: {name}', { name: post.problem.title ?? post.problem.slug })}
+                      </Link>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="cm-empty">{t('مفيش نقاشات لسه. أول سؤال في صفحة أي مسألة بيظهر هنا.')}</p>
+            )}
+          </section>
         )}
       </div>
     </AppShell>

@@ -6,7 +6,7 @@
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { canAnnounce, canManagePost, postKindFor, sealedForUser, publicPost, threadFrom } from '../src/lib/community.js';
+import { canAnnounce, canManagePost, postKindFor, sealedForUser, publicPost, recentQuestions, threadFrom } from '../src/lib/community.js';
 import { postSchema, announcementSchema, postPatchSchema } from '../src/lib/validate.js';
 
 const PROB = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
@@ -104,4 +104,34 @@ test('announcementSchema: العنوان مطلوب ومحدود', () => {
 test('postPatchSchema: تعديل النص بس من غير حقول زيادة', () => {
   assert.equal(postPatchSchema.safeParse({ body: 'نص معدّل' }).success, true);
   assert.equal(postPatchSchema.safeParse({ body: 'نص', author_id: 'u2' }).success, false);
+});
+
+test('recentQuestions: بيرجّع الأسئلة الظاهرة بس ومعاها المسألة', () => {
+  const rows = [
+    { id: 'q1', kind: 'question', problem_id: 'p1', body: 'سؤال ١', created_at: '2026-12-11T10:00:00Z', author: { id: 'u1', name: 'سارة', handle: 'sara', role: 'student', email: 'x@y.z' } },
+    { id: 'r1', kind: 'reply', parent_id: 'q1', problem_id: 'p1', body: 'رد', created_at: '2026-12-11T10:05:00Z' },
+    { id: 'q2', kind: 'question', problem_id: 'p2', body: 'محذوف', is_deleted: true, created_at: '2026-12-11T09:00:00Z' },
+    { id: 'q3', kind: 'question', problem_id: 'p3', body: 'في مسابقة مقفولة', created_at: '2026-12-11T08:00:00Z' },
+    { id: 'q4', kind: 'announcement', body: 'إعلان', created_at: '2026-12-11T07:00:00Z' },
+  ];
+  const problems = [
+    { id: 'p1', slug: 'electricity-bill', title: 'فاتورة الكهرباء' },
+    { id: 'p3', slug: 'sealed-one', title: 'مسألة مقفولة' },
+  ];
+
+  const items = recentQuestions({ rows, problems, sealedIds: new Set(['p3']), user: student });
+  assert.deepEqual(items.map((i) => i.id), ['q1']);
+  assert.equal(items[0].problem.slug, 'electricity-bill');
+  assert.equal(items[0].author.email, undefined, 'الإيميل ما يتسرّبش');
+  assert.equal(items[0].body, 'سؤال ١');
+
+  const forAdmin = recentQuestions({ rows, problems, sealedIds: new Set(['p3']), user: admin });
+  assert.deepEqual(forAdmin.map((i) => i.id), ['q1', 'q3'], 'الأدمن بيشوف المقفول');
+});
+
+test('recentQuestions: مسألة اتشالت من البنك مابتوقعش الفيد', () => {
+  const rows = [{ id: 'q9', kind: 'question', problem_id: 'gone', body: 'سؤال', created_at: '2026-12-11T10:00:00Z' }];
+  const items = recentQuestions({ rows, problems: [], sealedIds: new Set(), user: student });
+  assert.equal(items.length, 1);
+  assert.equal(items[0].problem, null);
 });

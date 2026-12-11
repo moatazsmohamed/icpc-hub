@@ -219,6 +219,10 @@ export const communityAnnouncements = ({ limit = 20, offset = 0 } = {}) =>
 export const postAnnouncement = ({ title, body }) =>
   api.post('/api/community/announcements', { title, body });
 
+/** أحدث الأسئلة عبر كل المسائل — فيد صفحة المجتمع. */
+export const communityRecentPosts = ({ limit = 6, offset = 0 } = {}) =>
+  api.get(`/api/community/posts?limit=${limit}&offset=${offset}`);
+
 export const problemPosts = (problemId, { limit = 20, offset = 0 } = {}) =>
   api.get(`/api/community/problems/${encodeURIComponent(problemId)}/posts?limit=${limit}&offset=${offset}`);
 

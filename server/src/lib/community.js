@@ -66,6 +66,29 @@ export function publicPost(row) {
   };
 }
 
+/**
+ * فيد أحدث النقاشات: أسئلة ظاهرة بس، ومعاها المسألة اللي بتخصها.
+ *
+ * نفس قواعد القراءة العادية: مفيش منشور محذوف، ومفيش مسألة مقفولة على
+ * المستخدم ده (قفل المسابقة لسه مابدأتش)، والشكل بيرجع من publicPost —
+ * يعني من غير إيميلات ولا أعمدة داخلية.
+ */
+export function recentQuestions({ rows = [], problems = [], sealedIds, user } = {}) {
+  const byId = new Map((problems ?? []).map((problem) => [problem.id, problem]));
+  return (rows ?? [])
+    .filter((row) => row && row.kind === 'question' && !row.is_deleted)
+    .filter((row) => !sealedForUser({ problemId: row.problem_id, sealedIds, user }))
+    .map((row) => {
+      const problem = byId.get(row.problem_id) ?? null;
+      return {
+        ...publicPost(row),
+        problem: problem
+          ? { id: problem.id, slug: problem.slug ?? null, title: problem.title ?? null }
+          : null,
+      };
+    });
+}
+
 /** ترتيب الأسئلة وردودها: كل سؤال ومعاه ردوده مرتّبة بالزمن. */
 export function threadFrom(rows = []) {
   const questions = [];

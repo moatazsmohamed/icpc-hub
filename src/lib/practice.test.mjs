@@ -61,6 +61,12 @@ test('لو مستوى معين مسائله أقل من العدد، بنكمّ�
   assert.equal(new Set(picks.map((p) => p.id)).size, 3);
 });
 
+test('اختيار موضوع معين بيقصر الاختيار على مسائله', () => {
+  const picks = pickPracticeProblems(bank, { topic: 'DP', count: 2, seed: 5 });
+  assert.equal(picks.length, 2);
+  assert.ok(picks.every((p) => p.topic === 'DP'));
+});
+
 test('«منوّع» بياخد من أي مستوى، والبنك الفاضي بيرجّع قايمة فاضية', () => {
   const picks = pickPracticeProblems(bank, { difficulty: 'mixed', count: 4, seed: 11 });
   assert.equal(picks.length, 4);

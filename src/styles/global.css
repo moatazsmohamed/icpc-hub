@@ -3460,3 +3460,28 @@ button {
 [dir='ltr'] .icon-arrow {
   transform: scaleX(-1);
 }
+
+/* شرح الحكم تحت النتيجة في صفحة المسألة */
+.console__help {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: rgba(var(--tint), 0.03);
+}
+
+.console__help-line {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.9;
+  color: var(--text-dim);
+}
+
+.console__help-line + .console__help-line {
+  margin-top: 4px;
+}
+
+.console__help-line strong {
+  color: var(--text);
+  font-weight: 700;
+}

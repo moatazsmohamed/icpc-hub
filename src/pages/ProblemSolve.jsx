@@ -9,6 +9,7 @@ import PracticeTicker from '../components/PracticeTicker';
 import { freshCodeBuffers } from '../lib/uiMaps.js';
 import { lazyWithRetry } from '../lib/lazyChunk.js';
 import { resolveSubmissionContest } from '../lib/contestContext.js';
+import { verdictHelp } from '../lib/verdictHelp.js';
 
 // المحرر (CodeMirror + لغات) بيتحمّل لما الصفحة تكون ظاهرة: البيان والعدادات
 // بيظهروا فورًا، والمحرر بيلحقه. قبل كده كان بيقعد في نفس الحزمة (650KB).
@@ -531,6 +532,16 @@ export default function ProblemSolve() {
                     <p role="status" style={{ margin: '8px 0 0', fontSize: 13, lineHeight: 1.7, color: 'var(--muted)' }}>
                       {t('التصحيح لسه شغال. النتيجة هتظهر هنا وفي')} <Link to="/submissions">{t('سجل التسليمات')}</Link>.
                     </p>
+                  )}
+                  {verdict.status !== 'pending' && (
+                    <div className="console__help">
+                      <p className="console__help-line">
+                        <strong>{t('إيه اللي حصل:')}</strong> {t(verdictHelp(verdict.status).what)}
+                      </p>
+                      <p className="console__help-line">
+                        <strong>{t('اعمل إيه:')}</strong> {t(verdictHelp(verdict.status).next)}
+                      </p>
+                    </div>
                   )}
                   <div className="console__row">
                     <span>{t('زمن التنفيذ')}</span>

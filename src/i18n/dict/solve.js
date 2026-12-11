@@ -75,4 +75,29 @@ export default {
     'You can read the statement and browse problems without an account — solving, submitting, and hints require sign-in.',
   'مسابقة: {name}': 'Contest: {name}',
   'مش قادر أتأكد من المسابقة. ارجع لصفحة المسابقة وافتح المسألة منها.': 'Could not verify the contest. Go back to the contest page and open the problem from there.',
+  'إيه اللي حصل:': 'What happened:',
+  'اعمل إيه:': 'What to do:',
+  'حلك عدّى كل التستات، والتسليمة دي محفوظة في سجلك.': 'Your solution passed every test and this submission is saved in your history.',
+  'جرّب المسألة اللي بعدها، أو ارجع للبنك واختار موضوع تاني.': 'Try the next problem, or go back to the bank and pick another topic.',
+  'الحل بيدّي نتيجة غلط على واحد أو أكتر من التستات المخفية.': 'The solution gives a wrong answer on one or more hidden tests.',
+  'جرّب الحالات الحدّية: أصغر مدخل، أكبر مدخل، والقيم السالبة أو الصفر لو مسموحة. وابص على نوع البيانات (int ولا long long).':
+    'Try the edge cases: smallest input, largest input, and negative values or zero where allowed. Also check the data type (int vs long long).',
+  'الحل بياخد وقت أطول من حد المسألة.': 'The solution takes longer than the problem limit.',
+  'شوف لو فيه خطوة جوه حلقة بتتكرر من غير داعي، أو لو محتاج خوارزمية أسرع (بحث ثنائي، ترتيب مسبق، أو تقليل التعقيد).':
+    'Look for work repeated inside a loop, or a faster algorithm (binary search, pre-sorting, lower complexity).',
+  'الحل بيستخدم ذاكرة أكتر من حد المسألة.': 'The solution uses more memory than the problem limit.',
+  'قلل المصفوفات الكبيرة أو استخدم نوع بيانات أصغر، وتأكد إنك مش بتحتفظ بكل المدخلات في الذاكرة من غير داعي.':
+    'Shrink large arrays or use a smaller data type, and check you are not holding every input in memory.',
+  'البرنامج وقف أثناء التنفيذ (غالبًا قسمة على صفر أو خروج عن حدود مصفوفة).':
+    'The program crashed while running (usually division by zero or an out-of-bounds index).',
+  'راجع فهارس المصفوفات وشروط القسمة، وجرّب تشغّل الحل محليًا على أصغر مثال.':
+    'Check array indices and division guards, and run the solution locally on the smallest example.',
+  'الكود مفيش اترجم — يعني فيه خطأ في الكتابة نفسها، مش في الفكرة.':
+    'The code did not compile — the mistake is in the code itself, not the idea.',
+  'اقرا رسالة المترجم تحت: أول خطأ هو المهم، والباقي غالبًا ناتج عنه.':
+    'Read the compiler message below: the first error is the one that matters, the rest usually follow from it.',
+  'التصحيح نفسه مش متاح دلوقتي، والمشكلة مش في حلك.': 'The judge itself is unavailable right now; the problem is not your code.',
+  'التسليم محفوظ في سجلك — ابعت تاني بعد شوية.': 'The submission is saved in your history — send it again in a while.',
+  'الحكم مش معروف للواجهة.': 'The interface does not recognise this verdict.',
+  'افتح سجل التسليمات وشوف تفاصيل التسليمة.': 'Open the submission history and read the details.',
 };

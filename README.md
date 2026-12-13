@@ -102,7 +102,7 @@ cd judge                  # الخطوات الكاملة في judge/README.md
 ./build-images.sh         # 3 صور: icpc-judge-cpp · icpc-judge-python · icpc-judge-java
 ```
 
-من غير الـ judge، مفيش تصحيح: التسليم بيرجع `internal_error` واضح، ومفيش كود طالب بيطلع لخدمة برّه. النشرة العامة شغالة بـ `JUDGE_BACKEND=none`، وPiston مقفول افتراضيًا (`JUDGE_FALLBACK_TO_PISTON=0`) لأن التستات المخفية مش بتعدي لخدمة عامة.
+خدمة الـ judge على VPS هي الخيار الكامل (كود الطالب والتستات المخفية ما بتخرجش من عندك). النشرة العامة دلوقتي بتصحح فعليًا على **Judge0 CE العام** (`JUDGE_BACKEND=judge0` · `JUDGE0_URL=https://ce.judge0.com` · `JUDGE0_ALLOW_HIDDEN_TESTS=1` · ميزانية `JUDGE0_MAX_CALLS=600` في الساعة): كل تسليمة بتتبعت كدفعة واحدة، والكود بيتبعت للخدمة العامة، والـ`expected_output` ما بيتبعتش أبدًا. يعني **مدخلات التستات المخفية بتعدي على خدمة عامة** — مقبول للتقديم، ومش مناسب لو المسائل بقت ملك حد. Piston مقفول افتراضيًا (`JUDGE_FALLBACK_TO_PISTON=0`) وواجهته العامة بقت whitelist من 15 فبراير 2026.
 
 ### لما الـ API يقع
 
@@ -152,7 +152,8 @@ icpc-hub/
 ## حالة المشروع بصراحة
 
 - **جاهز ومنشور:** الواجهة (7 صفحات عربي RTL) والـ API على Vercel، ومشروع Supabase متصل فيه **500 مسألة منشورة** (3,635 تست · 1,634 تلميح)، منهم 48 مسألة ثنائية اللغة على 9 مواضيع، مع الـ RLS وكشف التشابه والمحاكاة الحية.
-- **مش جاهز:** التصحيح التلقائي مقفول على النشرة العامة (`JUDGE_BACKEND=none`) لحد ما خدمة judge تتوصل، مفيش فيديو ديمو، وشاشة المجتمع لسه «قريبًا». القائمة الكاملة في [`docs/submission-checklist.md`](docs/submission-checklist.md).
+- **التصحيح شغّال على النشرة العامة:** `JUDGE_BACKEND=judge0` على `ce.judge0.com`، والتسليم بيرجع حكم حقيقي (اتأكد 14 ديسمبر 2026: تسليمة C++17 على «فاتورة الكهرباء» رجعت `Accepted — 12/12` في 6ms).
+- **مش جاهز:** فيديو الديمو، شاشة المجتمع لسه «قريبًا»، وخدمة تصحيح خاصة على VPS بدل الخدمة العامة. القائمة الكاملة في [`docs/submission-checklist.md`](docs/submission-checklist.md).
 - **حدود معروفة:** طابور التصحيح وقفل الدخول في الذاكرة (مناسب لنسخة واحدة)، الـ scoreboard بيتحسب من التسليمات في كل طلب، ومراجعة الكود تحليل ساكن مش موديل لغوي.
 
 ---
@@ -184,7 +185,7 @@ One platform where a single submission feeds everything: practice stats, standin
 
 ### Stack
 
-React 18, Vite 5, React Router 6 and CodeMirror 6 on the front end. Node 20 with Express 4, zod, helmet and express-rate-limit behind it. Supabase provides Postgres, email/password auth and row level security on every table. Grading is meant to run in a separate Docker-sandboxed judge service (C++17, Python, Java); Piston is off by default and the public deployment runs with grading disabled (`JUDGE_BACKEND=none`). The front end deploys to Vercel (`vercel.json` adds SPA rewrites and security headers).
+React 18, Vite 5, React Router 6 and CodeMirror 6 on the front end. Node 20 with Express 4, zod, helmet and express-rate-limit behind it. Supabase provides Postgres, email/password auth and row level security on every table. Grading runs in a separate Docker-sandboxed judge service (C++17, Python, Java) on a VPS; the public deployment currently grades through the free public Judge0 CE instance (`JUDGE_BACKEND=judge0`), so student code and hidden test inputs leave the deployment, while Piston stays off by default. The front end deploys to Vercel (`vercel.json` adds SPA rewrites and security headers).
 
 ### Run it locally
 
@@ -215,7 +216,7 @@ cd judge && ./build-images.sh
 
 ### Status
 
-The front end and API are deployed on Vercel against a connected Supabase project holding 500 published problems (3,635 tests, 1,634 hints), 48 of them with a full English statement, input/output format, constraints and per-sample explanations that the solve page switches to with an ar/en toggle. Grading is disabled on the public deployment (`JUDGE_BACKEND=none`) until the judge service is wired, the demo video is not recorded yet, and the community screen is still a placeholder. See `docs/submission-checklist.md` for the full list.
+The front end and API are deployed on Vercel against a connected Supabase project holding 500 published problems (3,635 tests, 1,634 hints), 48 of them with a full English statement, input/output format, constraints and per-sample explanations that the solve page switches to with an ar/en toggle. Grading is live on the public deployment through the free Judge0 CE instance (`JUDGE_BACKEND=judge0`); the demo video is not recorded yet and the community screen is still a placeholder. See `docs/submission-checklist.md` for the full list.
 
 ### License
 

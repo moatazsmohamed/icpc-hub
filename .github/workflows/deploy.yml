@@ -16,6 +16,12 @@ name: Deploy
 # الـ ORG_ID و PROJECT_ID مش أسرار، فمكتوبين هنا.
 
 on:
+  # النشر بقى مربوط بالإصدارات: أي tag بالشكل v* بينشر نفس النسخة اللي في
+  # الـtag، فاللي على الإنتاج يبقى دايمًا إصدار له رقم وrelease notes، مش كوميت
+  # عشوائي على main. الـworkflow_dispatch سايبينه للحالات اليدوية الطارئة.
+  push:
+    tags:
+      - 'v*'
   workflow_dispatch:
 
 concurrency:

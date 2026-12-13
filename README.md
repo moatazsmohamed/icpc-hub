@@ -216,3 +216,11 @@ cd judge && ./build-images.sh
 ### Status
 
 The front end and API are deployed on Vercel against a connected Supabase project holding 545 published problems (3,625 tests, 1,634 hints), 48 of them with a full English statement, input/output format, constraints and per-sample explanations that the solve page switches to with an ar/en toggle. Grading is disabled on the public deployment (`JUDGE_BACKEND=none`) until the judge service is wired, the demo video is not recorded yet, and the community screen is still a placeholder. See `docs/submission-checklist.md` for the full list.
+
+### License
+
+MIT — see [LICENSE](LICENSE).
+
+### Changelog
+
+Every tagged release is recorded in [CHANGELOG.md](CHANGELOG.md). The current version is v0.1.0.

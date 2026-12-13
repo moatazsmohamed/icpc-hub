@@ -5,6 +5,7 @@ import NotFound from '../components/NotFound';
 import { languages } from '../lib/languages.js';
 import DifficultyBadge from '../components/DifficultyBadge';
 import ProblemDiscussion from '../components/ProblemDiscussion';
+import '../styles/community.css';
 import PracticeTicker from '../components/PracticeTicker';
 import { freshCodeBuffers } from '../lib/uiMaps.js';
 import { lazyWithRetry } from '../lib/lazyChunk.js';

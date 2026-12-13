@@ -445,6 +445,15 @@ button {
   display: flex;
   align-items: center;
   gap: 10px;
+  min-width: 0;
+  max-width: 100%;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 560px) {
+  .page-head__actions {
+    margin-inline-start: 0;
+  }
 }
 
 /* ============================================================
@@ -1511,9 +1520,16 @@ button {
   grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
   gap: 16px;
   align-items: start;
+  min-width: 0;
+}
+
+.two-col > .card {
+  min-width: 0;
 }
 
 .table-wrap {
+  min-width: 0;
+  max-width: 100%;
   overflow-x: auto;
 }
 

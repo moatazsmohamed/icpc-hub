@@ -140,7 +140,7 @@ ufw enable
 - **الـ judge على localhost** معناه إن الـ API لازم يبقى على نفس الجهاز؛ لو
   الـ API رجع Vercel يوم من الأيام، الـ judge محتاج نفق (WireGuard مش متاح
   من Vercel، فالبديل Cloudflare Tunnel + توكن).
-- **التصحيح مقفول** (`JUDGE_BACKEND=none`) هو وضع النشر الحالي على Vercel؛
+- **التصحيح شغّال على Judge0 CE العام** (`JUDGE_BACKEND=judge0`) هو وضع النشر الحالي على Vercel، والـ VPS هو الترقية اللي بتشيل الاعتماد على خدمة عامة؛
   لما الجهاز يوصل، التغيير هو سطر واحد في `api.env`:
   `JUDGE_BACKEND=docker` + `JUDGE_SERVICE_URL` + `JUDGE_SERVICE_TOKEN`.
 

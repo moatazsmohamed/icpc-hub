@@ -215,6 +215,10 @@ export const adminUpdateProblem = (id, patch) =>
 
 export const adminListContests = () => api.get('/api/admin/contests');
 
+/** تقرير نزاهة المسابقة (كشف الغش) — أدمن بس. */
+export const adminIntegrityReport = (contestId) =>
+  api.get(`/api/admin/integrity/contests/${contestId}`);
+
 export const adminCreateContest = (payload) => api.post('/api/admin/contests', payload);
 
 export const adminUpdateContest = (id, patch) =>

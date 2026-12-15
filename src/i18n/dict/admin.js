@@ -101,4 +101,50 @@ export default {
   'مينفعش تغيّر دور حسابك بنفسك': "You can't change your own role",
   'ده الأدمن الوحيد على المنصة — عيّن أدمن تاني الأول': 'This is the only admin on the platform — appoint another admin first',
   'المستخدم مش موجود': 'User not found',
+  'تقرير الغش':
+    'Cheat report',
+  'كل الحالات المشتبهة في مسابقة واحدة، مرتبة بالأعلى خطورة. مفيش أي عقوبة تلقائية — دي مراجعة بشرية.':
+    'Every suspicious case in one contest, sorted by severity. No automatic penalty: this is a human review.',
+  'رجوع للوحة الإدارة':
+    'Back to admin panel',
+  'المسابقة':
+    'Contest',
+  'اختار مسابقة':
+    'Pick a contest',
+  'فلتر المستوى':
+    'Filter by level',
+  'الكل':
+    'All',
+  'عالي':
+    'High',
+  'متوسط':
+    'Medium',
+  'منخفض':
+    'Low',
+  'حل مقبول اتفحص':
+    'Accepted solutions scanned',
+  'مفيش حالات في المستوى ده.':
+    'No cases at this level.',
+  'مؤيّد بإشارة سلوكية':
+    'Backed by a behavioral signal',
+  'تشابه نصي':
+    'Text similarity',
+  'تشابه بنيوي':
+    'Structure similarity',
+  'افتح التسليم':
+    'Open submission',
+  'اختار مسابقة عشان يطلع التقرير.':
+    'Pick a contest to load the report.',
+  'تشابه كود':
+    'Code similarity',
+  'نفس الحل بالحرف':
+    'Identical solution',
+  'نفس الـIP':
+    'Same IP',
+  'زمن حل غير طبيعي':
+    'Unusual solve time',
+  'معدل تسليم غير طبيعي':
+    'Unusual submission rate',
+  'إشارة':
+    'Signal',
 };

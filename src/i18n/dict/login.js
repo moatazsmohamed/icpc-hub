@@ -13,6 +13,15 @@ export default {
   'المدرب بيشوف أداء الفريق كله من مكان واحد، والبيانات جاية من نفس تدريب الطلبة.':
     'The coach sees the whole team\'s performance in one place, and the data comes from the same practice the students do.',
   'مش قادر أسجل دخول دلوقتي': "I can't sign in right now",
+  'لازم تأكد إيميلك الأول': 'Confirm your email first',
+  'لازم تأكد إيميلك الأول. افتح الرسالة اللي بعتناها على بريدك، أو اطلب واحدة جديدة.':
+    'Confirm your email first. Open the message we sent to your inbox, or ask for a new one.',
+  'لسه مستلمتش الرسالة؟': "Haven't received the message yet?",
+  'ابعتلي رسالة تأكيد تانية': 'Send me another confirmation message',
+  'بعتنالك رسالة تأكيد جديدة. بص على البريد (وكمان الـ spam).':
+    'We sent a new confirmation message. Check your inbox (and spam).',
+  'مش قادر أبعت الرسالة دلوقتي. جرّب تاني بعد شوية.':
+    "I can't send the message right now. Try again in a bit.",
   'ادخل على حسابك': 'Sign in to your account',
   'اعمل حساب جديد': 'Create a new account',
   'سجّل دخولك وكمّل من المكان اللي وقفت عنده.': 'Sign in and pick up where you left off.',

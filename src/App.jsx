@@ -16,6 +16,7 @@ const Practice = lazyWithRetry(() => import('./pages/Practice'));
 const Profile = lazyWithRetry(() => import('./pages/Profile'));
 const Leaderboard = lazyWithRetry(() => import('./pages/Leaderboard'));
 const Start = lazyWithRetry(() => import('./pages/Start'));
+const LearningPath = lazyWithRetry(() => import('./pages/LearningPath'));
 const PublicProfile = lazyWithRetry(() => import('./pages/PublicProfile'));
 const Community = lazyWithRetry(() => import('./pages/Community'));
 const Submissions = lazyWithRetry(() => import('./pages/Submissions'));
@@ -98,6 +99,7 @@ export default function App() {
       <Route path="/forgot-password" element={<ForgotPassword />} />
       <Route path="/reset-password" element={<ResetPassword />} />
       <Route path="/start" element={<Start />} />
+      <Route path="/path" element={<LearningPath />} />
       <Route path="/problems" element={<ProblemBank />} />
       <Route path="/problem/:id" element={<ProblemSolve />} />
       <Route path="/coach" element={<CoachDashboard />} />

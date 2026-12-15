@@ -6,6 +6,9 @@ export async function getGraphNext(slug) {
   return api.get(`/api/graph/next?problem=${encodeURIComponent(slug)}`, { auth: false });
 }
 
+/** مسار التعلّم: تقدّمك لكل موضوع + أضعف موضوع + اللي بعده. محتاج تسجيل دخول. */
+export const getLearningPath = () => api.get('/api/graph/path');
+
 /**
  * نداءات الـ API بالاسم — الصفحات بتستعمل الدوال دي بدل ما تتعامل مع fetch.
  * كل دالة بترجع شكل الـ API زي ما هو؛ التحويل لشكل الصفحة في adapters.js.

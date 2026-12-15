@@ -31,6 +31,7 @@ import {
 } from '../lib/admin.js';
 import { clientIp } from '../lib/sanitize.js';
 import { log } from '../lib/logger.js';
+import { buildIntegrityReport } from '../lib/integrity.js';
 
 export const adminRouter = Router();
 
@@ -389,6 +390,43 @@ adminRouter.put('/contests/:id/problems', async (req, res, next) => {
     await audit(req, 'admin.contest_problems_set', id);
     const items = await loadContestRows();
     res.json({ contest: items.find((c) => c.id === id) ?? null });
+  } catch (err) {
+    next(err);
+  }
+});
+
+// ---- تقرير نزاهة المسابقة (كشف الغش) --------------------------------------
+// بيرجّع كل الطبقات في تقرير واحد: تشابه الكود، نفس الحل عند أكتر من حساب،
+// إشارات سلوكية (زمن/تزامن/IP/معدل)، ودرجة خطورة لكل حالة مرتبة بالأعلى.
+// التقرير **مش** بيرجّع كود حد: بيدي معرّفات التسليمين بس، والأدمن يفتحهم من
+// صفحة التسليم نفسها. كده مفيش أي مسار بيوصّل كود طالب لحد تاني.
+adminRouter.get('/integrity/contests/:id', async (req, res, next) => {
+  try {
+    const id = String(req.params.id ?? '');
+    if (!UUID_RE.test(id)) throw badRequest('معرّف المسابقة مش صالح');
+
+    const { data: contest, error: contestError } = await supabaseAdmin
+      .from('contests')
+      .select('id, title, start_time, end_time')
+      .eq('id', id)
+      .maybeSingle();
+    if (contestError) throw contestError;
+    if (!contest) throw notFound('المسابقة مش موجودة');
+
+    const submissions = await selectAllRows(() =>
+      supabaseAdmin
+        .from('submissions')
+        .select('id, user_id, problem_id, language, code, verdict, created_at, judged_at, client_ip')
+        .eq('contest_id', id)
+        .order('created_at', { ascending: true }),
+    );
+
+    const report = buildIntegrityReport({ contest, submissions });
+    log.info(
+      { contest_id: id, pairs: report.pairs.length, counts: report.counts },
+      'integrity report built',
+    );
+    res.json(report);
   } catch (err) {
     next(err);
   }

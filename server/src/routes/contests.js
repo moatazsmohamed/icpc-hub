@@ -137,9 +137,26 @@ contestsRouter.get('/:slug/scoreboard', optionalAuth, async (req, res, next) => 
         isAdmin: viewerIsAdmin,
       });
 
+      // تسليمات على مسائل المسابقة اتعملت من بنك المسائل (contest_id فاضي)
+      // جوّه نافذة المسابقة. القرار: **مش** بتتحسب في الترتيب — بس بنقول
+      // للزائر إن فيه تسليمات كده، عشان محدش يفتكر اللوحة فيها باج.
+      const problemIds = (links ?? []).map((l) => l.problem_id);
+      let unattributed = 0;
+      if (problemIds.length) {
+        const { count } = await supabaseAdmin
+          .from('submissions')
+          .select('id', { head: true, count: 'exact' })
+          .in('problem_id', problemIds)
+          .is('contest_id', null)
+          .gte('created_at', contest.start_time)
+          .lte('created_at', contest.end_time);
+        unattributed = count ?? 0;
+      }
+
       return {
         contest: { id: contest.id, name: contest.name, start_time: contest.start_time, end_time: contest.end_time },
         columns: (links ?? []).map((l) => l.code),
+        unattributed,
         rows: rows.map((row) => {
           // الزائر ماياخدش team_id (معرّفات داخلية) — البيانات العامة للترتيب بس
           const { team_id, ...base } = row;

@@ -217,6 +217,13 @@ export default function LiveContest() {
               </tr>
             </thead>
             <tbody>
+              {contest.unattributed > 0 && (
+                <tr>
+                  <td colSpan={contest.problems.length + 4} className="scoreboard__note">
+                    {t('فيه {n} تسليم على مسائل المسابقة اتعمل من بنك المسائل ومش محسوب في الترتيب — الترتيب بيحسب التسليمات اللي جوه المسابقة بس.', { n: contest.unattributed })}
+                  </td>
+                </tr>
+              )}
               {contest.rows.length === 0 && (
                 <tr>
                   <td colSpan={contest.problems.length + 4} style={{ color: 'var(--muted)', textAlign: 'center' }}>

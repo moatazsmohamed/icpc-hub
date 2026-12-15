@@ -339,6 +339,8 @@ export function contestFromApi({ detail, board, feed, myTeamId }) {
     // الفلاجز دي بتفرّق بين "مفيش بيانات" و"مش مسجّل" في الحالة الفاضية.
     boardAvailable: Boolean(board),
     feedAvailable: Boolean(feed),
+    // تسليمات على مسائل المسابقة اتعملت من بنك المسائل ومش محسوبة في الترتيب.
+    unattributed: board?.unattributed ?? 0,
     teams: rows.length,
     problems: columns,
     problemList,

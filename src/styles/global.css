@@ -1778,6 +1778,15 @@ button {
   color: var(--accent);
 }
 
+.scoreboard__note {
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.8;
+  text-align: center;
+  padding: 10px 12px;
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+}
+
 .scoreboard__team {
   display: flex;
   align-items: center;

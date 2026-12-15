@@ -394,5 +394,77 @@
       "عدّ الزهور بدل البوكيهات"
     ],
     "status": "draft"
+  },
+  {
+    "slug": "count-greater-than",
+    "title": "عدد العناصر الأكبر من قيمة",
+    "topic": "Binary Search",
+    "difficulty": "Easy",
+    "idea": "في مصفوفة مرتبة، عدد العناصر الأكبر من x = n − (أول موضع قيمته > x)، فمحتاج upper_bound واحد.",
+    "solution": "بحث ثنائي على أول موضع a[mid] > x؛ اطبع n − pos.",
+    "complexity": {
+      "time": "O(log n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "استخدام lower_bound فيحسب المتساوي",
+      "عدّ الأصغر بالغلط",
+      "المرور الخطي"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "count-occurrences-sorted",
+    "title": "عدد مرات ظهور قيمة",
+    "topic": "Binary Search",
+    "difficulty": "Easy",
+    "idea": "في مصفوفة مرتبة كل تكرارات القيمة متجاورة، فعددها = upper_bound − lower_bound.",
+    "solution": "احسب lower_bound(x) وupper_bound(x) بالبحث الثنائي، واطبع الفرق (صفر لو مش موجودة).",
+    "complexity": {
+      "time": "O(log n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "عدّ الظهور بالمرور الخطي",
+      "نسيان إن الفرق ممكن يكون صفر",
+      "الخلط بين الحدين"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "b2-bs-closest-pair-sum",
+    "title": "أقرب مجموع زوج للهدف",
+    "topic": "Binary Search",
+    "difficulty": "Medium",
+    "idea": "بعد الترتيب، مجموع أي زوج بيكبر لو حرّكنا المؤشر الشمال وبيصغر لو حرّكنا اليمين — فمؤشرين بيغطوا كل الأزواج المهمة في O(n).",
+    "solution": "رتّب. i = 0 وj = n−1 وbest = أول مجموع. طول ما i < j: sum = a[i]+a[j]؛ حدّث best لو |sum − target| أصغر؛ لو sum < target زوّد i، وإلا قلّل j. اطبع best.",
+    "complexity": {
+      "time": "O(n log n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "مقارنة الفرق بدون قيمة مطلقة",
+      "استخدام نفس الموضع مرتين",
+      "توقف البحث بدري"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "b2-bs-eating-speed",
+    "title": "سرعة أكل الموز",
+    "topic": "Binary Search",
+    "difficulty": "Medium",
+    "idea": "لو سرعة k كافية، فأي سرعة أكبر كافية كمان — رتيبة، فبحث ثنائي على k مع حساب الساعات: مجموع ceil(pile/k).",
+    "solution": "lo = 1 وhi = max(pile). لكل mid: hours = مجموع (pile + mid − 1)/mid. لو hours ≤ h يبقى ans = mid وhi = mid−1، وإلا lo = mid+1. اطبع ans.",
+    "complexity": {
+      "time": "O(n log(maxPile))",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "استخدام القسمة العشرية بدل السقف",
+      "تجاوز int في مجموع الساعات",
+      "نسيان إن أقل سرعة ممكنة 1"
+    ],
+    "status": "draft"
   }
 ]

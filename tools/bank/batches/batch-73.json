@@ -2,13 +2,13 @@
  {
   "slug": "count-palindromic-subsequences",
   "code": "A",
-  "title": "عدد التسلسلات المتناظرة",
-  "title_en": "Palindromic Subsequences",
+  "title": "عدد القطع المتناظرة المختلفة",
+  "title_en": "Distinct Palindromic Substrings",
   "topic": "Strings",
-  "difficulty": "Hard",
-  "statement_ar": "## المسألة\n\nعندك نص مكوّن من حروف إنجليزي صغيرة، ومطلوب عدد التسلسلات المختلفة اللي بتتقري زي ما هي من الاتجاهين.\nالتسلسل بيطلع بحذف حروف مع الحفاظ على ترتيب الباقي، والتسلسل الفاضي مش بيتحسب.\nالتسلسلين اللي ليهم نفس الحروف بيتحسبوا مرة واحدة.",
+  "difficulty": "Medium",
+  "statement_ar": "## المسألة\n\nعندك نص مكوّن من حروف إنجليزي صغيرة. القطعة هي أي جزء متصل من النص (حروف ورا بعض من غير ما تسيب حاجة في النص)، والقطعة متناظرة لو بتتقري زي ما هي من الاتجاهين.\n\nالمطلوب عدد القطع المتناظرة المختلفة، يعني لو نفس النص طلع من أكتر من موضع بيتحسب مرة واحدة. القطعة الفاضية مش بتتحسب.\n\nمثال: النص \"aaa\" فيه \"a\" و\"aa\" و\"aaa\" فالجواب 3، والنص \"abc\" فيه \"a\" و\"b\" و\"c\" فالجواب 3.",
   "input_format": "سطر واحد فيه نص مكوّن من حروف إنجليزي صغيرة.",
-  "output_format": "اطبع عدد صحيح واحد: عدد التسلسلات المتناظرة المختلفة.",
+  "output_format": "اطبع عدد صحيح واحد: عدد القطع المتناظرة المختلفة.",
   "constraints": [
    "1 ≤ طول النص ≤ 200",
    "النص حروف إنجليزي صغيرة بس",
@@ -19,11 +19,15 @@
   "samples": [
    {
     "input": "aaa\n",
-    "output": "3\n"
+    "output": "3\n",
+    "explanation_ar": "القطع المتناظرة المختلفة في \"aaa\" هي \"a\" و\"aa\" و\"aaa\"، فالجواب 3.",
+    "explanation_en": "The distinct palindromic substrings of \"aaa\" are \"a\", \"aa\" and \"aaa\", so the answer is 3."
    },
    {
     "input": "abc\n",
-    "output": "3\n"
+    "output": "3\n",
+    "explanation_ar": "حروف \"abc\" كلها مختلفة، والقطع المتناظرة هي الحروف المفردة \"a\" و\"b\" و\"c\".",
+    "explanation_en": "All letters in \"abc\" differ, so the palindromic substrings are the single letters \"a\", \"b\" and \"c\"."
    }
   ],
   "tests": [
@@ -64,22 +68,22 @@
    {
     "level": 1,
     "title": "توجيه عام",
-    "text": "المشكلة في التكرار: نفس الحروف ممكن تطلع من مسارات مختلفة."
+    "text": "كل قطعة متناظرة بتتمدد من مركز: مركزها حرف واحد (زي \"aba\") أو بين حرفين متساويين (زي \"abba\")."
    },
    {
     "level": 2,
     "title": "أقرب للحل",
-    "text": "أسهل طريقة مضمونة للنص الصغير: ولّد كل التسلسلات المتصلة وحطها في set."
+    "text": "جرّب كل مركز (2n−1 مركز) ووسّع منه طول ما الحرفين على الطرفين متساويين، وكل نص شوفته حطه في set."
    },
    {
     "level": 3,
     "title": "شبه الحل",
-    "text": "بما إن الطول ≤ 200، استخدم set للتسلسلات المتناظرة المتصلة أو طريقة النقطتين مع set للنتايج."
+    "text": "الطول ≤ 200 فالتوسع من كل مركز O(n²) كفاية: لكل i وسّع حول i وحول (i, i+1)، وكل مرة الحرفين متساويين ضيف النص للـset، والجواب حجم الـset."
    }
   ],
   "solution": "const s = require('fs').readFileSync(0, 'utf8').trim();\nconst seen = new Set();\nfor (let i = 0; i < s.length; i += 1) {\n  for (const start of [i, i + 1]) {\n    let l = i, r = start;\n    while (l >= 0 && r < s.length && s[l] === s[r]) { seen.add(s.slice(l, r + 1)); l -= 1; r += 1; }\n  }\n}\nconsole.log(seen.size);\n",
   "brute": "const s = require('fs').readFileSync(0, 'utf8').trim();\nconst seen = new Set();\nfor (let i = 0; i < s.length; i += 1) for (let j = i; j < s.length; j += 1) {\n  const t = s.slice(i, j + 1);\n  if (t === t.split('').reverse().join('')) seen.add(t);\n}\nconsole.log(seen.size);\n",
-  "statement_en": "## Problem\n\nYou are given a string of lowercase English letters and need the number of distinct subsequences that read the same in both directions.\nA subsequence comes from deleting letters while keeping the rest in order, and the empty one does not count.\nTwo subsequences with the same text count once.",
+  "statement_en": "## Problem\n\nYou are given a string of lowercase English letters. A substring is any contiguous part of the string, and it is palindromic when it reads the same in both directions.\n\nCount the distinct palindromic substrings: the same text appearing at different positions counts once. The empty substring does not count.\n\nExample: \"aaa\" gives \"a\", \"aa\" and \"aaa\", so the answer is 3; \"abc\" gives \"a\", \"b\" and \"c\", so the answer is 3.",
   "input_format_en": "A single line holding a string of lowercase English letters.",
   "output_format_en": "Print a single integer: the number of distinct palindromic subsequences.",
   "constraints_en": [

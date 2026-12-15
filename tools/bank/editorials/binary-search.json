@@ -322,5 +322,77 @@
       "افتراض وجود حل واحد بس (المطلوب أي حل)"
     ],
     "status": "draft"
+  },
+  {
+    "slug": "binary-search-first-occurrence",
+    "title": "أول ظهور في مصفوفة مرتبة",
+    "topic": "Binary Search",
+    "difficulty": "Easy",
+    "idea": "أول موضع لقيمة في مصفوفة مرتبة هو lower_bound، والمرور على المصفوفة لكل استعلام بطيء مع q كبير.",
+    "solution": "لكل استعلام x: left = 0 وright = n؛ طول ما left < right: mid = (left+right)/2؛ لو a[mid] < x → left = mid+1 وإلا right = mid. لو left < n وa[left] == x اطبع left+1، وإلا -1.",
+    "complexity": {
+      "time": "O(q log n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "الطباعة بترقيم من 0",
+      "استخدام شرط ≤ فيقفز عن أول ظهور",
+      "المرور الخطي لكل استعلام"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "count-elements-greater-than-k",
+    "title": "عدد العناصر الأكبر من قيمة",
+    "topic": "Binary Search",
+    "difficulty": "Easy",
+    "idea": "عدد العناصر الأكبر من x = n − (أول موضع قيمته > x)، فالمطلوب upper_bound لكل استعلام.",
+    "solution": "لكل استعلام: بحث ثنائي على أول موضع a[mid] > x، ثم اطبع n − pos.",
+    "complexity": {
+      "time": "O(q log n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "استخدام lower_bound فيحسب المتساوي",
+      "عدّ العناصر الأصغر بالغلط",
+      "المرور الخطي"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "aggressive-cows-spacing",
+    "title": "أكبر مسافة صغرى بين الأبقار",
+    "topic": "Binary Search",
+    "difficulty": "Medium",
+    "idea": "لو مسافة d ممكنة، فأي مسافة أصغر منها ممكنة كمان — الخاصية رتيبة، فممكن بحث ثنائي على d مع فحص جشع (حط بقرة أول ما المسافة تسمح).",
+    "solution": "رتّب المواضع. lo = 0 وhi = max−min. لكل mid: عدّ الأبقار اللي تنفع تحطها بجشع (خذ الأول، وبعدها كل موضع ≥ آخر موضع + mid). لو العدد ≥ k يبقى lo = mid+1 وans = mid، وإلا hi = mid−1. اطبع ans.",
+    "complexity": {
+      "time": "O(n log n + n log(maxDist))",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "تجربة كل المسافات",
+      "شرط ≥ بدل > في العدّ",
+      "نسيان ترتيب المواضع"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "b2-bs-bouquet-days",
+    "title": "يوم تجميع البوكيهات",
+    "topic": "Binary Search",
+    "difficulty": "Medium",
+    "idea": "لو نقدر نجمّع m بوكيه في يوم d، فبنقدر في أي يوم أكبر — رتيبة، فبحث ثنائي على اليوم مع عدّ جشع للبوكيهات.",
+    "solution": "lo = 1 وhi = max(bloom). لكل mid: امشي على الزهور وعدّ المتتاليات المتجاورة اللي bloom[i] ≤ mid؛ كل k منهم بوكيه. لو العدد ≥ m يبقى hi = mid−1 وإلا lo = mid+1. لو مفيش يوم ينفع اطبع -1.",
+    "complexity": {
+      "time": "O(n log(maxDay))",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "إعادة تصفير العدّاد في المكان الغلط",
+      "نسيان حالة الاستحالة (-1)",
+      "عدّ الزهور بدل البوكيهات"
+    ],
+    "status": "draft"
   }
 ]

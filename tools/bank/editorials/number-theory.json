@@ -268,5 +268,77 @@
       "تجاوز int في i*i — استخدم i ≤ n/i"
     ],
     "status": "draft"
+  },
+  {
+    "slug": "count-primes-up-to-n",
+    "title": "عدد الأعداد الأولية لحد n",
+    "topic": "Number Theory",
+    "difficulty": "Easy",
+    "idea": "غربال إراتوستينس: أول ما نلاقي عدد غير متعلّم عليه فهو أولي، وبنعلّم كل مضاعفاته — كل عدد بيتعلّم مرة واحدة عمليًا.",
+    "solution": "isPrime[] = true. لكل i من 2 لـ √n: لو isPrime[i] علّم مضاعفات i من i·i خطوة i. عُدّ الباقي true من 2 لـ n واطبعه.",
+    "complexity": {
+      "time": "O(n log log n)",
+      "memory": "O(n)"
+    },
+    "pitfalls": [
+      "فحص كل عدد بالقسمة (بطيء مع 10^7)",
+      "البداية من 2·i بدل i·i (أبطأ بس صحيح)",
+      "عدّ 0 و1 كأوليين"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "gcd-and-lcm",
+    "title": "القاسم المشترك والمضاعف",
+    "topic": "Number Theory",
+    "difficulty": "Easy",
+    "idea": "إقليدس بيحسب الـGCD بخطوات قليلة، والـLCM مرتبط بيه: lcm = a/gcd·b — والقسمة الأول بتمنع التفييض.",
+    "solution": "g = gcd(a, b) بحلقة while (b) { t = a % b; a = b; b = t; }. اطبع g و(a / g · b).",
+    "complexity": {
+      "time": "O(log min(a,b))",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "حساب lcm = a·b/gcd فيفيض",
+      "نسيان إن gcd(a,0) = a",
+      "استخدام lcm مباشرة على أعداد كبيرة"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "b2-nt-count-coprime-pairs",
+    "title": "أزواج أولية نسبيًا",
+    "topic": "Number Theory",
+    "difficulty": "Medium",
+    "idea": "عدد الأعداد الأولية نسبيًا لـi وأصغر منه هو phi(i)، فعدد كل الأزواج (i, j) بـgcd = 1 هو مجموع phi(i) لـi من 2 لـn.",
+    "solution": "احسب phi لكل i بغربال: phi[i] = i، ولكل أولي p اقسم phi على p واضرب في p−1 لمضاعفاته. اجمع phi من 2 لـn واطبع.",
+    "complexity": {
+      "time": "O(n log log n)",
+      "memory": "O(n)"
+    },
+    "pitfalls": [
+      "عدّ الأزواج بمزدوجة O(n²)",
+      "نسيان إن phi(1) = 1 فمجموعها من 2",
+      "حساب phi بعدّ القواسم لكل عدد"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "b2-nt-count-primes-in-range",
+    "title": "عدد الأوليات في مدى",
+    "topic": "Number Theory",
+    "difficulty": "Medium",
+    "idea": "المدى لحد 10^6، فغربال واحد لـb مع مجموع تراكمي بيدّي إجابة كل استعلام في O(1).",
+    "solution": "غربال لـb. ابنِ prefix[i] = عدد الأوليات لحد i. اطبع prefix[b] − prefix[a−1].",
+    "complexity": {
+      "time": "O(b log log b)",
+      "memory": "O(b)"
+    },
+    "pitfalls": [
+      "عدّ 1 كأولي",
+      "نسيان الطرف a نفسه (prefix[a−1])",
+      "غربال لكل استعلام"
+    ],
+    "status": "draft"
   }
 ]

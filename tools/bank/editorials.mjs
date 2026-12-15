@@ -21,6 +21,17 @@ const BATCHES_DIR = join(here, 'batches');
 
 const REQUIRED = ['slug', 'title', 'topic', 'difficulty', 'idea', 'solution', 'complexity', 'pitfalls'];
 
+// مسائل موجودة في الداتابيز بس (مش جاية من ملف دفعة) — زي مسائل الجولة التجريبية.
+// الشرح ليها مقبول، لكن لازم يفضل مكتوب هنا عشان يبان إنها استثناء معروف.
+const DB_ONLY = new Set([
+  'electricity-bill',
+  'training-sessions',
+  'study-plan',
+  'attendance-record',
+  'palindrome-permutation',
+  'cable-network',
+]);
+
 function loadProblems() {
   const bySlug = new Map();
   for (const file of readdirSync(BATCHES_DIR).filter((f) => f.endsWith('.json'))) {
@@ -52,6 +63,7 @@ export function checkEditorials({ problems, editorials }) {
     if (seen.has(e.slug)) issues.push(`${where}: الشرح مكرر (موجود كمان في ${seen.get(e.slug)})`);
     else seen.set(e.slug, e._file);
     const problem = problems.get(e.slug);
+    if (!problem && DB_ONLY.has(e.slug)) continue;
     if (!problem) { issues.push(`${where}: المسألة مش موجودة في البنك`); continue; }
     if (problem.topic !== e.topic) issues.push(`${where}: الموضوع ${e.topic} مش مطابق للمسألة (${problem.topic})`);
     if (problem.difficulty !== e.difficulty) issues.push(`${where}: الصعوبة ${e.difficulty} مش مطابقة (${problem.difficulty})`);

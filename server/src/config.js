@@ -131,6 +131,14 @@ const schema = z
     // على السيرفر (مفيش أي API مدفوع ولا مفتاح).
     AI_REVIEW_ENABLED: bool(false),
 
+    // ---- المدرب الذكي بعد التسليم ----------------------------------------
+    // rules = قواعد حتمية دايمًا شغالة. gemini/groq لو فيه مفتاح، وأي فشل
+    // بيرجع للقواعد بهدوء. مفيش أي بيانات تستات بتتبعت للموديل.
+    COACH_PROVIDER: z.enum(['rules', 'gemini', 'groq']).default('rules'),
+    COACH_MODEL: z.string().optional().or(z.literal('')),
+    GEMINI_API_KEY: z.string().min(8).optional().or(z.literal('')),
+    GROQ_API_KEY: z.string().min(8).optional().or(z.literal('')),
+
     ALERT_WEBHOOK_URL: z.string().url().optional().or(z.literal('')),
 
     // ---- إيميلات المسابقات المجدولة ---------------------------------------

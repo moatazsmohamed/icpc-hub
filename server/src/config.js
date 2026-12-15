@@ -77,6 +77,8 @@ const schema = z
     // مفتاح اختياري: نسخ Judge0 اللي بتطلب X-Auth-Token (RapidAPI أو نسخة
     // مستضافة بنفسها). ce.judge0.com العام مش بيطلبه.
     JUDGE0_API_KEY: z.string().optional().or(z.literal('')),
+    // SerpApi (بحث جوجل لمصادر المذاكرة). اختياري: من غيره الميزة بتختفي بهدوء.
+    SERPAPI_KEY: z.string().min(10).optional().or(z.literal('')),
     // سقف زمني لنداء واحد (الدفعة كلها بتستنى جوه النداء الواحد).
     JUDGE0_TIMEOUT_MS: z.coerce.number().int().min(1000).max(120000).default(45000),
     // مفتاح هروب صريح: يبعت التستات المخفية لخدمة عامة. معناه إن أسئلة

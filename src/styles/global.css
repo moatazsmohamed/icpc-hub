@@ -3501,3 +3501,10 @@ button {
   color: var(--text);
   font-weight: 700;
 }
+
+/* كارت مصادر المذاكرة (صفحة المسألة) */
+.resources { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.resources__item { display: grid; gap: 3px; }
+.resources__link { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.resources__source { font-size: 12px; opacity: 0.7; }
+.resources__snippet { margin: 0; font-size: 13px; opacity: 0.85; line-height: 1.6; }

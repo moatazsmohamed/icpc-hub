@@ -92,6 +92,11 @@ const schema = z
     // عدد تستاته (الدفعة الواحدة بتاخد 20 تست).
     JUDGE0_MAX_CALLS: z.coerce.number().int().min(1).max(100000).default(600),
     JUDGE0_WINDOW_MS: z.coerce.number().int().min(1000).max(24 * 60 * 60 * 1000).default(60 * 60 * 1000),
+    // تزامن طابور التصحيح: كام تسليم بيتصححوا في نفس اللحظة. ٢ كانت بتسقّف
+    // المنصة عند ~٦٢ تسليم/دقيقة والقياس الحقيقي على ce.judge0.com طلّع
+    // ٢٢٠/دقيقة بـ٨ متزامنين من غير أي 429، فالـ٦ أمان ومفيش داعي نبقى أبطأ
+    // من المحرك نفسه. سقف ١٢ عشان مانغرقش خدمة عامة.
+    JUDGE_CONCURRENCY: z.coerce.number().int().min(1).max(12).default(6),
     // توكن قراءة تفاصيل /healthz (حالة الـ docker والطابور). الزائر بياخد {ok}.
     JUDGE_STATUS_TOKEN: z.string().min(16).optional().or(z.literal('')),
 

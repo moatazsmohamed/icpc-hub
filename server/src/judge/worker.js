@@ -20,7 +20,7 @@ import { config } from '../config.js';
 import { remainingBudget } from '../lib/runtime.js';
 import { staleClaimIso } from '../lib/recheck.js';
 
-const CONCURRENCY = 2;
+const CONCURRENCY = config.JUDGE_CONCURRENCY;
 const MAX_QUEUE = 200;
 
 const queue = [];

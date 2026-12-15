@@ -706,11 +706,15 @@
     "samples": [
       {
         "input": "the quick brown fox\n",
-        "output": "quick\n"
+        "output": "quick\n",
+        "explanation_ar": "أطول كلمة هي quick وطولها 5.",
+        "explanation_en": "The longest word is quick with length 5."
       },
       {
         "input": "a bb ccc\n",
-        "output": "ccc\n"
+        "output": "ccc\n",
+        "explanation_ar": "ccc طولها 3، وأطول من bb وa.",
+        "explanation_en": "ccc has length 3, longer than bb and a."
       }
     ],
     "tests": [

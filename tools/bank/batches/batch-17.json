@@ -94,11 +94,15 @@
     "samples": [
       {
         "input": "5\n1 2 3 4 5\n",
-        "output": "YES\n"
+        "output": "YES\n",
+        "explanation_ar": "1 ≤ 2 ≤ 3 ≤ 4 ≤ 5، مفيش عنصر أكبر من اللي بعده.",
+        "explanation_en": "1 <= 2 <= 3 <= 4 <= 5, no element is bigger than the next one."
       },
       {
         "input": "4\n1 3 2 4\n",
-        "output": "NO\n"
+        "output": "NO\n",
+        "explanation_ar": "3 أكبر من 2 اللي بعده، فالترتيب مكسور عند الموضع ده.",
+        "explanation_en": "3 is bigger than the 2 after it, so the order breaks there."
       }
     ],
     "tests": [
@@ -625,11 +629,15 @@
     "samples": [
       {
         "input": "10\n",
-        "output": "3\n"
+        "output": "3\n",
+        "explanation_ar": "3×3 = 9 ≤ 10 و4×4 = 16 > 10، فالجواب 3.",
+        "explanation_en": "3x3 = 9 <= 10 and 4x4 = 16 > 10, so the answer is 3."
       },
       {
         "input": "16\n",
-        "output": "4\n"
+        "output": "4\n",
+        "explanation_ar": "16 مربع كامل، فالجذر المقطوع هو 4.",
+        "explanation_en": "16 is a perfect square, so the floored root is 4."
       }
     ],
     "tests": [

@@ -418,11 +418,15 @@
     "samples": [
       {
         "input": "5\n2 7 9 3 1\n",
-        "output": "12\n"
+        "output": "12\n",
+        "explanation_ar": "أفضل اختيار 2 + 9 + 1 = 12، ومفيش اختيار أعلى من كده.",
+        "explanation_en": "The best pick is 2 + 9 + 1 = 12, and nothing beats it."
       },
       {
         "input": "4\n2 1 1 2\n",
-        "output": "4\n"
+        "output": "4\n",
+        "explanation_ar": "أفضل اختيار 2 + 2 = 4، وهما مش متجاورين.",
+        "explanation_en": "The best pick is 2 + 2 = 4, and they are not adjacent."
       }
     ],
     "tests": [

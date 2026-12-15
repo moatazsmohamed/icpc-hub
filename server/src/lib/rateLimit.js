@@ -94,10 +94,15 @@ export const recheckLimiter = rateLimit({
   handler: handlerFactory('recheck'),
 });
 
+// ٢٠ محاولة/١٥ دقيقة لكل IP كانت بتقفل القاعة: ٤٠ طالب بيدخلوا في نفس اللحظة
+// على نفس الـIP العام (واي فاي القاعة) = نصهم 429. القفل الحقيقي ضد التخمين
+// هو (إيميل + IP) — LOGIN_MAX_ATTEMPTS محاولات وبعدها قفل — والتأخير التدريجي
+// على الإيميل. الطبقة دي بقت ٦٠/١٥ دقيقة لكل IP: لسه بتمنع الغرق، وبتسمح
+// بدخول قاعة كاملة مرة واحدة.
 export const loginIpLimiter = rateLimit({
   ...shared,
   windowMs: config.LOGIN_WINDOW_MS,
-  limit: config.LOGIN_MAX_ATTEMPTS * 4,
+  limit: config.LOGIN_MAX_ATTEMPTS * 12,
   store: storeFor('login-ip'),
   keyGenerator: (req) => `login:${clientIp(req)}`,
   handler: handlerFactory('login-ip'),

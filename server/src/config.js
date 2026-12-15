@@ -110,7 +110,12 @@ const schema = z
 
     SUBMISSION_RATE_LIMIT: z.coerce.number().int().min(1).max(120).default(10),
     SUBMISSION_RATE_WINDOW_MS: z.coerce.number().int().min(1000).default(60000),
-    GLOBAL_RATE_LIMIT: z.coerce.number().int().min(1).default(120),
+    // حد عام لكل IP. ١٢٠ كانت كفاية لما كل واحد على خطه، بس الحد مفتاحه IP
+    // والطلاب في قاعة واحدة (واي فاي واحد/NAT) بيشتركوا في نفس الـIP العام:
+    // ٤٠ طالب × ~٧ طلبات/دقيقة (feed كل ١٠ ثانية) = ~٢٨٠ في الدقيقة، يعني
+    // القاعة كلها كانت تاخد 429 في أول دقيقة من المسابقة. ٦٠٠ لسه حد حقيقي
+    // (١٠ في الثانية) وبيغطي القاعة من غير ما نفتح الباب.
+    GLOBAL_RATE_LIMIT: z.coerce.number().int().min(1).default(600),
     GLOBAL_RATE_WINDOW_MS: z.coerce.number().int().min(1000).default(60000),
     LOGIN_MAX_ATTEMPTS: z.coerce.number().int().min(1).max(50).default(5),
     LOGIN_WINDOW_MS: z.coerce.number().int().min(1000).default(15 * 60 * 1000),
@@ -126,7 +131,10 @@ const schema = z
     // ذاكرة العملية. لو الجدول مش موجود بننزل للذاكرة تلقائيًا مع تحذير في
     // اللوج، فالميزة ما بتكسرش على بيئة لسه ما اشتغّلتش عليها الـ migration.
     DUEL_STORE: z.enum(['db', 'memory']).default('db'),
-    REGISTER_RATE_LIMIT: z.coerce.number().int().min(1).max(100).default(5),
+    // ٥ في الساعة لكل IP كانت بتخلي تسجيل ٤٠ طالب على واي فاي القاعة ياخد
+    // ٨ ساعات. ٣٠ في الساعة لسه بتمنع التسجيل بالجملة (وباقي الطبقات شغالة:
+    // إيميل فريد، حد عام، تأخير تدريجي على الدخول).
+    REGISTER_RATE_LIMIT: z.coerce.number().int().min(1).max(100).default(30),
     REGISTER_RATE_WINDOW_MS: z.coerce.number().int().min(1000).default(60 * 60 * 1000),
     REFRESH_RATE_LIMIT: z.coerce.number().int().min(1).max(1000).default(120),
     REFRESH_RATE_WINDOW_MS: z.coerce.number().int().min(1000).default(15 * 60 * 1000),

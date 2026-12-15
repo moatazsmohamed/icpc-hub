@@ -133,6 +133,16 @@ const schema = z
 
     ALERT_WEBHOOK_URL: z.string().url().optional().or(z.literal('')),
 
+    // ---- إيميلات المسابقات المجدولة ---------------------------------------
+    // من غير EMAIL_PROVIDER + مفتاحه، الإرسال بيبقى في وضع جاف (dry run):
+    // الرسالة بتتسجل ومبتتبعتش لحد. عشان التجربة تبقى على حساب معتز بس.
+    EMAIL_PROVIDER: z.enum(['none', 'resend']).default('none'),
+    RESEND_API_KEY: z.string().min(10).optional().or(z.literal('')),
+    EMAIL_FROM: z.string().min(5).optional().or(z.literal('')),
+    CONTEST_REMINDER_MINUTES: z.coerce.number().int().min(1).max(1440).default(30),
+    // المستلم الوحيد المسموح في وضع التجربة (إيميل معتز).
+    CONTEST_TEST_RECIPIENT: z.string().email().optional().or(z.literal('')),
+
     // ---- Datadog (مونيتورنج الـAPI) ---------------------------------------
     // اختياري بالكامل: من غير DD_API_KEY الـreporter مقفول ومفيش أي نداء خارجي.
     // المتغيرات دي كانت مستخدمة في metricsMiddleware من غير ما تتعرّف هنا،

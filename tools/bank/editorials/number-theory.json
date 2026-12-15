@@ -412,5 +412,59 @@
       "تجاوز q في الضرب"
     ],
     "status": "draft"
+  },
+  {
+    "slug": "is-power-of-three",
+    "title": "هل العدد قوة للتلاتة",
+    "topic": "Number Theory",
+    "difficulty": "Easy",
+    "idea": "قوة التلاتة بتفضل قابلة للقسمة على 3 لحد ما توصل 1، فأي باقي غير صفر معناها مش قوة.",
+    "solution": "لو n ≤ 0 اطبع NO. طول ما n % 3 == 0: n /= 3. اطبع YES لو n == 1 وإلا NO.",
+    "complexity": {
+      "time": "O(log₃ n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "نسيان إن 1 قوة للتلاتة",
+      "الاعتماد على اللوغاريتم العشري",
+      "قبول الأعداد اللي فيها عوامل تانية"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "is-prime-check",
+    "title": "هل العدد أولي",
+    "topic": "Number Theory",
+    "difficulty": "Easy",
+    "idea": "لو العدد له قاسم أكبر من 1 فلازم يكون له قاسم ≤ جذره، فالفحص لحد √n كفاية.",
+    "solution": "لو n < 2 اطبع NO. لكل d من 2 لـ √n (شرط d ≤ n/d): لو n % d == 0 اطبع NO واقف. اطبع YES.",
+    "complexity": {
+      "time": "O(√n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "المرور لحد n",
+      "نسيان إن 1 مش أولي",
+      "تجاوز int في d·d"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "b2-nt-fermat-little-check",
+    "title": "فحص فيرما الصغير",
+    "topic": "Number Theory",
+    "difficulty": "Medium",
+    "idea": "المطلوب مقارنة a^p بـa في الـmod p، والقوة بتتحسب بالأس السريع في O(log p) من غير أي حساب ضخم.",
+    "solution": "اطبع YES لو modpow(a, p, p) == a % p وإلا NO.",
+    "complexity": {
+      "time": "O(log p)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "حساب a^p كامل",
+      "نسيان a % p للطرف التاني",
+      "الاعتماد على إن الفحص يثبت الأولية (مش صحيح دايمًا)"
+    ],
+    "status": "draft"
   }
 ]

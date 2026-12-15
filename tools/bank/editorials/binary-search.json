@@ -466,5 +466,77 @@
       "نسيان إن أقل سرعة ممكنة 1"
     ],
     "status": "draft"
+  },
+  {
+    "slug": "count-smaller-than",
+    "title": "عدد العناصر الأصغر من قيمة",
+    "topic": "Binary Search",
+    "difficulty": "Easy",
+    "idea": "مع استعلامات كتيرة، ترتيب المصفوفة مرة واحدة ثم lower_bound لكل استعلام بيدّي O(log n) للاستعلام.",
+    "solution": "رتّب المصفوفة. لكل استعلام x اطبع lower_bound(x) (أول موضع ≥ x = عدد الأصغر منه).",
+    "complexity": {
+      "time": "O(n log n + q log n)",
+      "memory": "O(1) إضافي"
+    },
+    "pitfalls": [
+      "استخدام upper_bound فيحسب المتساوي",
+      "عدم الترتيب قبل البحث",
+      "عدّ الأكبر بالغلط"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "first-true-index",
+    "title": "أول موضع قيمته واحد",
+    "topic": "Binary Search",
+    "difficulty": "Easy",
+    "idea": "المصفوفة على شكل أصفار ثم واحدات، فالخاصية رتيبة ومكنبحث ثنائي على أول موضع قيمته 1.",
+    "solution": "left = 0 وright = n−1 وans = −1. طول ما left ≤ right: mid = (left+right)/2؛ لو a[mid] == 1 يبقى ans = mid وright = mid−1، وإلا left = mid+1. اطبع ans.",
+    "complexity": {
+      "time": "O(log n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "المرور الخطي",
+      "نسيان حالة كلها أصفار (−1)",
+      "التوقف عند أي واحد مش الأول"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "b2-bs-lower-bound",
+    "title": "أول عنصر لا يقل عن القيمة",
+    "topic": "Binary Search",
+    "difficulty": "Medium",
+    "idea": "lower_bound هو أول موضع قيمته ≥ x، والبحث الثنائي بيحافظ على إن كل اللي على الشمال أصغر منه.",
+    "solution": "left = 0 وright = n. طول ما left < right: mid = (left+right)/2؛ لو a[mid] < x يبقى left = mid+1، وإلا right = mid. اطبع left (وممكن يساوي n).",
+    "complexity": {
+      "time": "O(log n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "استخدام ≤ فيتخطى أول موضع مساوي",
+      "حد right = n−1 فيمنع الجواب n",
+      "حلقة لا نهائية"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "b2-bs-matrix-search",
+    "title": "البحث في مصفوفة مرتبة",
+    "topic": "Binary Search",
+    "difficulty": "Medium",
+    "idea": "المصفوفة مرتبة صف ورا صف (كل صف أكبر من اللي قبله)، فممكن نعتبرها مصفوفة مسطّحة بطول n·m ونعمل بحث ثنائي واحد.",
+    "solution": "lo = 0 وhi = n·m−1. لكل mid: r = mid / m وc = mid % m؛ قارن a[r][c] بالهدف وحرّك الحدود. اطبع YES/NO.",
+    "complexity": {
+      "time": "O(log(n·m))",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "البحث في كل صف لوحده (O(n log m))",
+      "خطأ في تحويل الفهرس",
+      "نسيان إن الصفوف مرتبة ومتصلة"
+    ],
+    "status": "draft"
   }
 ]

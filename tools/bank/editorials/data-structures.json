@@ -825,5 +825,167 @@
       "الاعتماد على الترتيب"
     ],
     "status": "draft"
+  },
+  {
+    "slug": "count-occurrences-of-value",
+    "title": "عدّ قيمة معينة",
+    "topic": "Data Structures",
+    "difficulty": "Easy",
+    "idea": "عدّ قيمة واحدة محتاج مرور واحد وشرط مساواة، مفيش أي حاجة أذكى من كده.",
+    "solution": "مرّ على العناصر وزوّد العدّاد لكل a[i] = x، ثم اطبع العدّاد.",
+    "complexity": {
+      "time": "O(n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "عدّ القيم القريبة بدل المساوية",
+      "نسيان إن القيمة ممكن تكون مش موجودة (0)",
+      "عدّ المواضع بدل القيم"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "count-odd-numbers",
+    "title": "عدد الأعداد الفردية",
+    "topic": "Data Structures",
+    "difficulty": "Easy",
+    "idea": "الفردي هو اللي باقيه على 2 مش صفر، والسالبة الفردية بتاخد نفس القاعدة، والصفر زوجي.",
+    "solution": "مرّ على العناصر وزوّد العدّاد لكل a % 2 != 0، ثم اطبعه.",
+    "complexity": {
+      "time": "O(n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "استخدام a % 2 == 1 فتفوت الفردي السالب في بعض اللغات",
+      "حساب الصفر كفردي",
+      "طباعة العدد بدل العدّاد"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "count-pairs-with-distance-at-most",
+    "title": "أزواج بمسافة صغيرة",
+    "topic": "Data Structures",
+    "difficulty": "Easy",
+    "idea": "المصفوفة مرتبة، فلكل j كل الـi اللي تحقق a[j] − a[i] ≤ k هي مدى متصل من مؤشر واحد — مؤشرين بيكفوا.",
+    "solution": "i = 0؛ لكل j من 1 لـ n−1: طول ما a[j] − a[i] > k حرّك i؛ بعدها زوّد (j − i) على الجواب (كل i من i لـ j−1 مع j). اطبع الجواب.",
+    "complexity": {
+      "time": "O(n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "عدّ الأزواج المزدوجة",
+      "عدم تحريك المؤشر للخلف",
+      "نسيان إن المصفوفة مرتبة أصلاً فمش محتاج ترتيب"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "count-pairs-with-even-sum",
+    "title": "أزواج مجموعها زوجي",
+    "topic": "Data Structures",
+    "difficulty": "Easy",
+    "idea": "المجموع زوجي لو الاتنين بنفس الزوجية، فالجواب C(e,2) + C(o,2) من عدّ الزوجي والفردي.",
+    "solution": "عُدّ e وo. اطبع e·(e−1)/2 + o·(o−1)/2 بنوع 64-بت.",
+    "complexity": {
+      "time": "O(n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "عدّ الأزواج المزدوجة",
+      "استخدام e²",
+      "تجاوز int"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "count-pairs-with-product-k",
+    "title": "أزواج حاصل ضربها k",
+    "topic": "Data Structures",
+    "difficulty": "Easy",
+    "idea": "الأعداد موجبة وn صغيرة (2000)، فممكن نجرب كل الأزواج، أو نستخدم خريطة تكرارات ونبحث عن k/a[i] — بس لازم نتجنب عدّ الزوج مرتين.",
+    "solution": "map من القيمة لتكرارها. لكل قيمة x: لو x ≠ k/x زوّد count[x]·count[k/x]؛ لو x = k/x (أي x² = k) زوّد C(count[x],2). اقسم المجموع على 2 لو حسبت كل الاتجاهات، أو اتبع ترتيبًا يمنع التكرار.",
+    "complexity": {
+      "time": "O(n) بالخريطة أو O(n²) بالتجريب",
+      "memory": "O(n)"
+    },
+    "pitfalls": [
+      "عدّ الزوج مرتين",
+      "نسيان حالة x = k/x (العدّ الذاتي)",
+      "القسمة على صفر لو فيه أصفار"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "count-pairs-abs-diff-k",
+    "title": "أزواج فرقها k",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "idea": "الفرق المطلق = k يعني كل قيمة x ليها شريكتين محتملتين x−k وx+k، فخريطة التكرارات بتحسم العدّ في مرور واحد.",
+    "solution": "map تكرارات. لو k > 0: لكل قيمة x موجودة زوّد count[x]·count[x+k]. لو k = 0: زوّد C(count[x],2) لكل قيمة.",
+    "complexity": {
+      "time": "O(n)",
+      "memory": "O(n)"
+    },
+    "pitfalls": [
+      "نسيان حالة k = 0 (الأزواج من نفس القيمة)",
+      "عدّ الزوج مرتين (x−k وx+k)",
+      "تجاوز int في المجموع"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "count-pairs-with-difference-k",
+    "title": "عدد الأزواج بفرق k",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "idea": "مع n صغيرة (2000) التجريب المزدوج كفاية، والشرط هو |a[i] − a[j]| = k لأي ترتيب مواضع.",
+    "solution": "لكل i < j: لو |a[i] − a[j]| = k زوّد العدّاد. اطبع العدّاد.",
+    "complexity": {
+      "time": "O(n²)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "نسيان القيمة المطلقة",
+      "عدّ الزوج مرتين",
+      "الاعتماد على الترتيب"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "count-pairs-with-given-difference",
+    "title": "عدد الأزواج بفرق معين",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "idea": "لكل قيمة x الشريك هو x+D (لأن الترتيب بينهم ثابت)، فمجموع count[x]·count[x+D] على كل القيم بيدّي الجواب من غير أي عدّ مزدوج.",
+    "solution": "map تكرارات. لو D = 0: اجمع C(count[x],2). لو D > 0: اجمع count[x]·count[x+D] لكل x في الخريطة. اطبع بنوع 64-بت.",
+    "complexity": {
+      "time": "O(n)",
+      "memory": "O(n)"
+    },
+    "pitfalls": [
+      "عدّ الاتجاهين (x−D وx+D) فيتحسب كل زوج مرتين",
+      "نسيان D = 0",
+      "تجاوز int"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "count-pairs-with-given-sum",
+    "title": "عدّ الأزواج بمجموع معين",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "idea": "الزوج بيتحسب بمواضعه، فمع n = 2000 التجريب المزدوج كفاية، أو خريطة تكرارات بعدّ تراكمي.",
+    "solution": "لكل i < j: لو a[i] + a[j] = k زوّد العدّاد. (أو مرور واحد مع map: لكل x زوّد count[k−x] قبل ما تضيف x للخريطة.)",
+    "complexity": {
+      "time": "O(n²) أو O(n) بالخريطة",
+      "memory": "O(1) أو O(n)"
+    },
+    "pitfalls": [
+      "عدّ الزوج مرتين",
+      "إضافة العنصر للخريطة قبل ما تعدّ نفسه",
+      "تجاوز int"
+    ],
+    "status": "draft"
   }
 ]

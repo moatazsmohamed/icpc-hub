@@ -105,6 +105,20 @@ authRouter.post('/login', loginIpLimiter, async (req, res, next) => {
     });
 
     if (error) {
+      // إيميل مش متأكد ≠ باسورد غلط. Supabase بيرجّع السبب في error.code،
+      // وقبل كده كنا بنرمي رسالة واحدة للكل فالطالب يفضل يدوّر على باسورد
+      // مش غلط أصلًا. الرسالة دلوقتي بتقول له يعمل إيه، وفيه مسار لإعادة
+      // إرسال التأكيد.
+      if (error.code === 'email_not_confirmed' || error.code === 'email_not_verified') {
+        await audit('auth.login_unconfirmed', { ip, meta: { email_domain: body.email.split('@')[1] } });
+        return res.status(403).json({
+          error: {
+            code: 'email_not_confirmed',
+            message: 'لازم تأكد إيميلك الأول. افتح الرسالة اللي بعتناها على بريدك، أو اطلب واحدة جديدة.',
+            resend: '/api/auth/resend-confirmation',
+          },
+        });
+      }
       const state = await loginThrottle.fail(body.email, ip);
       await loginEmailThrottle.fail(body.email);
       await audit('auth.login_failed', { ip, meta: { email_domain: body.email.split('@')[1] } });
@@ -141,6 +155,31 @@ authRouter.post('/login', loginIpLimiter, async (req, res, next) => {
  * نسيت كلمة المرور — بيطلب من Supabase يبعت رابط الاستعادة (Supabase Auth نفسه،
  * مفيش جدول توكنات عندنا). الرد دايمًا 202 بنفس النص عشان ما نكشفش مين عنده حساب.
  */
+/**
+ * POST /api/auth/resend-confirmation — إعادة إرسال رسالة تأكيد الإيميل.
+ * نفس قاعدة التسجيل: الرد واحد دايمًا (202) عشان ما نكشفش مين عنده حساب.
+ */
+authRouter.post('/resend-confirmation', loginIpLimiter, async (req, res, next) => {
+  try {
+    const email = String(req.body?.email ?? '').trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+      throw badRequest('الإيميل مش صالح');
+    }
+    const { error } = await supabaseAuth.auth.resend(
+      buildSignupConfirmRequest(email, config.PUBLIC_SITE_URL),
+    );
+    if (error) {
+      log.warn('auth.resend_confirmation_failed', {
+        email_domain: email.split('@')[1],
+        reason: String(error.message ?? error),
+      });
+    }
+    res.status(202).json({ message: 'لو الإيميل ده محتاج تأكيد، رسالة جديدة في الطريق.' });
+  } catch (err) {
+    next(err);
+  }
+});
+
 authRouter.post('/forgot-password', loginIpLimiter, async (req, res, next) => {
   try {
     const body = parse(forgotPasswordSchema, req.body);

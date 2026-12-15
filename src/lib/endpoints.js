@@ -28,6 +28,10 @@ export async function getStudyResources(topic, lang = 'en') {
   return api.get(`/api/resources?${query}`, { auth: false });
 }
 
+/** إعادة إرسال رسالة تأكيد الإيميل (بعد رسالة «أكد إيميلك الأول»). */
+export const resendConfirmation = (email) =>
+  api.post('/api/auth/resend-confirmation', { email }, { auth: false });
+
 export async function login({ email, password, remember = true }) {
   const data = await api.post('/api/auth/login', { email, password }, { auth: false });
   const profile = await withToken(data.session.access_token, () => api.get('/api/auth/me'));

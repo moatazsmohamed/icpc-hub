@@ -140,6 +140,9 @@ const schema = z
     RESEND_API_KEY: z.string().min(10).optional().or(z.literal('')),
     EMAIL_FROM: z.string().min(5).optional().or(z.literal('')),
     CONTEST_REMINDER_MINUTES: z.coerce.number().int().min(1).max(1440).default(30),
+    // توكن مستقل لنداء الـcron بتاع المسابقات (مش نفس توكن الـsweep،
+    // عشان تدوير واحد منهم ما يكسرش التاني).
+    CONTEST_CRON_TOKEN: z.string().min(16).optional().or(z.literal('')),
     // المستلم الوحيد المسموح في وضع التجربة (إيميل معتز).
     CONTEST_TEST_RECIPIENT: z.string().email().optional().or(z.literal('')),
 

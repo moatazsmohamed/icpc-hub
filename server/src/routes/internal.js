@@ -25,6 +25,18 @@ function guard(req) {
   if (!sweepTokenOk(config.JUDGE_SWEEP_TOKEN, given)) throw notFound();
 }
 
+/**
+ * حارس نداء المسابقات: توكن مستقل (CONTEST_CRON_TOKEN) ولو مش متظبط
+ * بيرجع لتوكن الـsweep. التوكن الغلط بيرجّع 404 زي أي مسار مش موجود.
+ */
+function contestGuard(req) {
+  const expected = config.CONTEST_CRON_TOKEN || config.JUDGE_SWEEP_TOKEN;
+  if (!expected) throw notFound();
+  const given =
+    req.get('x-contest-cron-token') || req.get('x-judge-sweep-token') || req.get('authorization');
+  if (!sweepTokenOk(expected, given)) throw notFound();
+}
+
 async function runSweep(req, res, next) {
   try {
     guard(req);
@@ -50,7 +62,7 @@ internalRouter.post('/judge/sweep', runSweep);
 // CONTEST_TEST_RECIPIENT (إيميل معتز)، عشان مفيش إيميل حقيقي يطلع لحد تاني.
 internalRouter.all('/contest-cron', async (req, res, next) => {
   try {
-    guard(req);
+    contestGuard(req);
     const now = Date.now();
     const windowStart = new Date(now - 24 * 3600 * 1000).toISOString();
     const windowEnd = new Date(now + 48 * 3600 * 1000).toISOString();

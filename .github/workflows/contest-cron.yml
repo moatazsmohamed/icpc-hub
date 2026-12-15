@@ -33,7 +33,7 @@ jobs:
           fi
           code=$(curl -sS -o /tmp/out.json -w '%{http_code}' \
             -X POST "$API/api/internal/contest-cron" \
-            -H "x-judge-sweep-token: $TOKEN" \
+            -H "x-contest-cron-token: $TOKEN" \
             -H 'content-type: application/json' \
             -d '{}')
           echo "HTTP $code"

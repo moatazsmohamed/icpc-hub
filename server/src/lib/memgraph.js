@@ -179,7 +179,9 @@ export function createGraphSource({ memgraph, postgres } = {}) {
   async function withFallback(method, args, pgMethod) {
     if (memgraph?.enabled) {
       const out = await memgraph[method](...args);
-      if (out) return { source: 'memgraph', data: out };
+      // نتيجة فاضية = الجراف لسه ما اتمزامنش، فبنروح على Postgres بدل ما
+      // نرجّع قايمة فاضية للمستخدم ونقول إنها من Memgraph.
+      if (Array.isArray(out) && out.length) return { source: 'memgraph', data: out };
     }
     return { source: 'postgres', data: pgMethod ? await pgMethod() : null };
   }

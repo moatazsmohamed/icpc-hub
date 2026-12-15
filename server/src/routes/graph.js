@@ -27,8 +27,23 @@ const memgraphClient = createMemgraphClient({
 });
 const graphSource = createGraphSource({ memgraph: memgraphClient });
 
+// مزامنة واحدة لكل عملية تشغيل: بنبني جراف Postgres وبعدها نبعته لـMemgraph.
+// لو المزامنة فشلت، بنعيد المحاولة في الطلب اللي بعده (مش كل طلب).
+let syncedToMemgraph = false;
+
 async function graph() {
-  return loadGraphFromDb({ supabase: supabaseAdmin, cache });
+  const g = await loadGraphFromDb({ supabase: supabaseAdmin, cache });
+  if (!syncedToMemgraph && memgraphClient.enabled) {
+    syncedToMemgraph = true;
+    const rows = [...g.nodes.values()].map((n) => ({
+      id: n.id, slug: n.slug, title: n.title, topic: n.topic, difficulty: n.difficulty,
+    }));
+    memgraphClient
+      .syncProblems(rows)
+      .then((ok) => { if (!ok) syncedToMemgraph = false; })
+      .catch(() => { syncedToMemgraph = false; });
+  }
+  return g;
 }
 
 /** بيدور على المسألة بالـid أو الـslug (الواجهة بتبعت الـslug عادةً). */

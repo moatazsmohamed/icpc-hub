@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { getGraphNext } from '../lib/endpoints.js';
-import { useT } from '../i18n/index.js';
+import { useT, useLanguage } from '../i18n/index.js';
 import DifficultyBadge from './DifficultyBadge';
 import { IconBolt } from './Icons';
 
@@ -14,7 +14,10 @@ import { IconBolt } from './Icons';
  */
 export default function NextSteps({ slug }) {
   const t = useT();
+  const lang = useLanguage();
   const [data, setData] = useState(null);
+  // في وضع الإنجليزي بنعرض العنوان الإنجليزي لو موجود — قبل كده كان عربي دايماً.
+  const titleOf = (item) => (lang === 'en' ? item.title_en || item.title : item.title);
 
   useEffect(() => {
     if (!slug) return undefined;
@@ -52,7 +55,7 @@ export default function NextSteps({ slug }) {
               {prerequisites.map((item) => (
                 <li key={item.id}>
                   <Link to={`/problem/${item.slug}`} className="next-steps__link">
-                    {item.title}
+                    {titleOf(item)}
                   </Link>
                   <DifficultyBadge level={item.difficulty} />
                 </li>
@@ -67,7 +70,7 @@ export default function NextSteps({ slug }) {
               {next.map((item) => (
                 <li key={item.id}>
                   <Link to={`/problem/${item.slug}`} className="next-steps__link">
-                    {item.title}
+                    {titleOf(item)}
                   </Link>
                   <DifficultyBadge level={item.difficulty} />
                   {item.together > 0 && (

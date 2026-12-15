@@ -336,8 +336,8 @@ export default function ProblemSolve() {
           <div className="statement__head">
             <div className="statement__meta">
               <span className="problem-card__code">{problem.code}</span>
-              <span className="badge badge--muted">{t('الزمن {n}s', { n: Math.round((problem.timeLimitMs ?? 2000) / 1000) })}</span>
-              <span className="badge badge--muted">{t('الذاكرة {n}MB', { n: problem.memoryLimitMb ?? 256 })}</span>
+              <span className="badge badge--muted">{t('الزمن {n} ثانية', { n: Math.round((problem.timeLimitMs ?? 2000) / 1000) })}</span>
+              <span className="badge badge--muted">{t('الذاكرة {n} ميجابايت', { n: problem.memoryLimitMb ?? 256 })}</span>
               <span className="badge badge--muted">Standard I/O</span>
             </div>
             <h2 className="statement__title">{problem.title}</h2>

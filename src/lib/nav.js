@@ -14,6 +14,7 @@ export const NAV_LINKS = [
   { to: '/cf-postmortem', label: 'تحليل Codeforces', icon: 'trophy' },
   { to: '/team', label: 'تدريب الفريق', icon: 'users' },
   { to: '/leaderboard', label: 'الترتيب العام', icon: 'trophy' },
+  { to: '/numbers', label: 'أرقام المنصة', icon: 'grid' },
   { to: '/coach', label: 'لوحة المدرب', icon: 'users' },
   { to: '/community', label: 'المجتمع', icon: 'send' },
   { to: '/submissions', label: 'سجل التسليمات', icon: 'clock' },

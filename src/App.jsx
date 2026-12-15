@@ -31,6 +31,7 @@ const ResetPassword = lazyWithRetry(() => import('./pages/ResetPassword'));
 const Terms = lazyWithRetry(() => import('./pages/Terms'));
 const Privacy = lazyWithRetry(() => import('./pages/Privacy'));
 const Security = lazyWithRetry(() => import('./pages/Security'));
+const Numbers = lazyWithRetry(() => import('./pages/Numbers'));
 
 /**
  * رابط الاستعادة ممكن يرجع على أي مسار حسب Site URL في Supabase، والتوكنات
@@ -41,7 +42,7 @@ const Security = lazyWithRetry(() => import('./pages/Security'));
  * عشان المستخدم يعرف إن جلسته خلصت بدل ما يقابل أخطاء غامضة. الصفحات
  * العامة (اللاندنج والبنك والقانوني) مش بتتحوّل — الجلسة مش لازمة ليها.
  */
-const PUBLIC_PATHS = new Set(['/', '/login', '/forgot-password', '/reset-password', '/terms', '/privacy', '/problems', '/contest', '/leaderboard', '/start', '/practice', '/security']);
+const PUBLIC_PATHS = new Set(['/', '/login', '/forgot-password', '/reset-password', '/terms', '/privacy', '/problems', '/contest', '/leaderboard', '/start', '/practice', '/security', '/numbers']);
 
 function SessionExpiryRedirect() {
   const navigate = useNavigate();
@@ -111,6 +112,7 @@ export default function App() {
       <Route path="/contest" element={<LiveContest />} />
       <Route path="/practice" element={<Practice />} />
       <Route path="/post-mortem" element={<PostMortem />} />
+      <Route path="/numbers" element={<Numbers />} />
       <Route path="/cf-postmortem" element={<CfPostMortem />} />
       <Route path="/team" element={<TeamTraining />} />
       <Route path="/profile" element={<Profile />} />

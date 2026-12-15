@@ -269,3 +269,8 @@ export const listReviews = (submissionId, { limit = 20, offset = 0 } = {}) =>
 
 export const createReview = ({ submissionId, rating, comment }) =>
   api.post('/api/reviews', { submission_id: submissionId, rating, comment });
+
+/* ============ أرقام المنصة ============ */
+
+/** أرقام المنصة العامة (مسائل/تسليمات/متوسط زمن التصحيح) — مسار عام. */
+export const platformNumbers = () => api.get('/api/stats/platform', { auth: false });

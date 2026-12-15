@@ -5,7 +5,7 @@
  *   • التسجيل بيبدأ student دايمًا: أي role جاي من العميل بيتجاهل،
  *     وTrigger handle_new_user بيفرض نفس القاعدة (شوف migration 0008).
  *   • الترقية لـ coach/admin بأدمن بس من لوحة الإدارة (roleChange.js).
- *   • email_confirm: false دايمًا — الحساب مابيفتحش غير بعد تأكيد الإيميل.
+ *   • email_confirm: true دايمًا — الحساب بيفتح من أول لحظة (التأكيد اختياري).
  *   • الرد واحد في كل الحالات (مفيش كشف إن الإيميل مسجّل).
  */
 import test from 'node:test';
@@ -43,10 +43,10 @@ test('admin من التسجيل مستحيل: أي دور جاي من العمي
   }
 });
 
-test('الحساب مش بيتأكد تلقائيًا (email_confirm = false)', () => {
+test('الحساب بيفتح فورًا (email_confirm = true) — التأكيد اختياري', () => {
   for (const role of ['student', 'coach']) {
     const payload = buildCreateUserPayload(parse(registerSchema, { ...base, role }));
-    assert.equal(payload.email_confirm, false);
+    assert.equal(payload.email_confirm, true);
   }
 });
 
@@ -60,7 +60,7 @@ test('الرد واحد ومفيهوش أي تفاصيل عن وجود الإي�
 test('الحقول الغريبة في الـ body مش بتوصل لـ Supabase', () => {
   const body = parse(registerSchema, { ...base, role: 'coach', email_confirm: true, points: 500, is_admin: true });
   const payload = buildCreateUserPayload(body);
-  assert.equal(payload.email_confirm, false);
+  assert.equal(payload.email_confirm, true);
   assert.equal(payload.user_metadata.role, 'student');
   assert.equal(payload.user_metadata.points, undefined);
   assert.equal(payload.user_metadata.is_admin, undefined);

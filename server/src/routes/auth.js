@@ -12,13 +12,13 @@
 import { Router } from 'express';
 import { supabaseAdmin, supabaseAuth } from '../lib/supabase.js';
 import { forgotPasswordSchema, loginSchema, parse, refreshSchema, registerSchema, resetPasswordSchema } from '../lib/validate.js';
-import { badRequest, conflict, tooMany, unauthorized } from '../lib/errors.js';
+import { badRequest, conflict, tooMany, unauthorized, unavailable } from '../lib/errors.js';
 import { clientIp } from '../lib/sanitize.js';
 import { log, securityEvent } from '../lib/logger.js';
 import { loginEmailThrottle, loginIpLimiter, loginThrottle, refreshLimiter, registerLimiter, teamActionLimiter } from '../lib/rateLimit.js';
 import { buildCreateUserPayload, buildSignupConfirmRequest, registerResponseBody } from '../lib/registration.js';
 import { validateDeleteRequest, teamBlockMessage } from '../lib/accountDeletion.js';
-import { requireAuth } from '../lib/auth.js';
+import { optionalAuth, requireAuth } from '../lib/auth.js';
 import { config } from '../config.js';
 import { createClient } from '@supabase/supabase-js';
 
@@ -159,22 +159,38 @@ authRouter.post('/login', loginIpLimiter, async (req, res, next) => {
  * POST /api/auth/resend-confirmation — إعادة إرسال رسالة تأكيد الإيميل.
  * نفس قاعدة التسجيل: الرد واحد دايمًا (202) عشان ما نكشفش مين عنده حساب.
  */
-authRouter.post('/resend-confirmation', loginIpLimiter, async (req, res, next) => {
+authRouter.post('/resend-confirmation', loginIpLimiter, optionalAuth, async (req, res, next) => {
   try {
-    const email = String(req.body?.email ?? '').trim().toLowerCase();
+    // لو الطالب مسجّل دخول، إحنا عارفين إيميله — فبنقدر نقول له الحقيقة:
+    // اتبعتت ولا فشلت وليه. للزائر الرد بيفضل 202 دايمًا عشان ما نكشفش
+    // مين عنده حساب.
+    const signedInEmail = String(req.user?.email ?? '').trim().toLowerCase();
+    const email = signedInEmail || String(req.body?.email ?? '').trim().toLowerCase();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
       throw badRequest('الإيميل مش صالح');
     }
     const { error } = await supabaseAuth.auth.resend(
       buildSignupConfirmRequest(email, config.PUBLIC_SITE_URL),
     );
+
     if (error) {
       log.warn('auth.resend_confirmation_failed', {
         email_domain: email.split('@')[1],
         reason: String(error.message ?? error),
       });
+      if (!signedInEmail) {
+        return res.status(202).json({ message: 'لو الإيميل ده محتاج تأكيد، رسالة جديدة في الطريق.' });
+      }
+      throw unavailable(
+        'email_delivery_failed',
+        'الإيميل اتبعت للمزوّد بس الإرسال فشل — غالبًا عنوان البريد نفسه مش موجود أو النطاق غلط. راجع الإيميل أو كلّم الأدمن يفعّل حسابك يدويًا.',
+      );
     }
-    res.status(202).json({ message: 'لو الإيميل ده محتاج تأكيد، رسالة جديدة في الطريق.' });
+
+    if (!signedInEmail) {
+      return res.status(202).json({ message: 'لو الإيميل ده محتاج تأكيد، رسالة جديدة في الطريق.' });
+    }
+    res.json({ sent: true, email, message: 'بعتنالك رسالة تأكيد جديدة. بص على البريد (وكمان الـspam).' });
   } catch (err) {
     next(err);
   }
@@ -297,7 +313,7 @@ authRouter.post('/coach-request', requireAuth, teamActionLimiter, async (req, re
 authRouter.get('/me', requireAuth, async (req, res, next) => {
   try {
     // طلب دور مدرب لسه مستني موافقة؟ التنقّل بيوري تنبيه، والملف الشخصي
-    // بيقول «الطلب اتبعت» — من غير الرقم ده الطالب يفضل يسأل هو طلب ولا لأ.
+    // بيقول «الطلب اتبعت».
     let coachRequestPending = false;
     if (req.user.role === 'student') {
       const { data } = await supabaseAdmin
@@ -311,6 +327,9 @@ authRouter.get('/me', requireAuth, async (req, res, next) => {
     }
 
     res.json({
+      // الإيميل غير المؤكد مش بيمنع أي حاجة في المنصة — بيظهر بادج بس.
+      email_confirmed: req.user.email_confirmed !== false,
+      coach_request_pending: coachRequestPending,
       user: {
         id: req.user.id,
         email: req.user.email,
@@ -321,7 +340,6 @@ authRouter.get('/me', requireAuth, async (req, res, next) => {
         faculty: req.user.faculty,
         created_at: req.user.created_at,
       },
-      coach_request_pending: coachRequestPending,
     });
   } catch (err) {
     next(err);

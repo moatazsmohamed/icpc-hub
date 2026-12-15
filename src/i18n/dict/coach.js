@@ -28,6 +28,7 @@ export default {
   'العضو': 'Member',
   'آخر نشاط': 'Last activity',
   'الحالة': 'Status',
+  'كل الوقت': 'All time',
   'آخر 7 أيام': 'Last 7 days',
   'لوحة المدرب بتبان بعد تسجيل الدخول — سجّل دخول بحساب المدرب وهتشوف تقدم كل عضو على حدة.':
     'The coach dashboard opens after you sign in — sign in with your coach account to see each member\'s progress.',

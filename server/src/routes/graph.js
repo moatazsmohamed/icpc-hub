@@ -14,6 +14,12 @@ import { learningPath, nextProblems, prerequisitesOf } from '../lib/knowledgeGra
 
 export const graphRouter = Router();
 
+/** بيضيف العنوان الإنجليزي لو الجراف عارفه — الواجهة تختار حسب اللغة. */
+function withTitleEn(node) {
+  if (!node) return node;
+  return { ...node, title_en: node.title_en ?? null };
+}
+
 const cache = createGraphCache();
 
 async function graph() {
@@ -38,9 +44,17 @@ graphRouter.get('/next', async (req, res, next) => {
     if (!node) return next(notFound('المسألة مش موجودة'));
     const limit = Math.min(5, Math.max(1, Number(req.query.limit) || 3));
     return res.json({
-      problem: { id: node.id, slug: node.slug, title: node.title, topic: node.topic, difficulty: node.difficulty },
-      next: nextProblems(g, node.id, { limit }),
-      prerequisites: prerequisitesOf(g, node.id, { limit }),
+      problem: {
+        id: node.id,
+        slug: node.slug,
+        title: node.title,
+        title_en: node.title_en ?? null,
+        topic: node.topic,
+        difficulty: node.difficulty,
+      },
+      // العنوان الإنجليزي كمان: صفحة الحل في وضع en كانت بتطبع عنوان عربي.
+      next: nextProblems(g, node.id, { limit }).map(withTitleEn),
+      prerequisites: prerequisitesOf(g, node.id, { limit }).map(withTitleEn),
       source: config.MEMGRAPH_URI ? 'memgraph-ready' : 'postgres',
     });
   } catch (err) {

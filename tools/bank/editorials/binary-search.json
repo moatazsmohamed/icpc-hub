@@ -142,5 +142,113 @@
       "نسيان حالة المدى الفاضي (الجواب 0)"
     ],
     "status": "draft"
+  },
+  {
+    "slug": "b2-bs-first-one",
+    "title": "أول يوم نجاح",
+    "topic": "Binary Search",
+    "difficulty": "Easy",
+    "idea": "المصفوفة شكلها 0 0 0 1 1 1 — رتيبة، فممكن تعمل بحث ثنائي على أول موضع قيمته 1 بدل ما تمشي على كل الأيام.",
+    "solution": "lo = 0، hi = n−1، answer = −1. طول ما lo ≤ hi: mid؛ لو a[mid] = 1 يبقى answer = mid وhi = mid−1، غير كده lo = mid+1. اطبع answer.",
+    "complexity": {
+      "time": "O(log n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "المرور الخطي مع n كبيرة",
+      "نسيان حالة عدم وجود أي 1",
+      "تحديث answer في كل مرة من غير تضييق النطاق"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "min-in-rotated",
+    "title": "أصغر قيمة في مصفوفة مدورة",
+    "topic": "Binary Search",
+    "difficulty": "Easy",
+    "idea": "المصفوفة المدورة فيها نقطة دوران، وأصغر قيمة عندها. مقارنة المنتصف بآخر النطاق بتقولك أصغر قيمة في أي نص.",
+    "solution": "lo = 0، hi = n−1. طول ما lo < hi: mid؛ لو a[mid] > a[hi] يبقى lo = mid+1، غير كده hi = mid. الجواب a[lo].",
+    "complexity": {
+      "time": "O(log n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "المقارنة بأول عنصر بدل آخر النطاق",
+      "استخدام lo = mid فالحلقة متقفلش",
+      "مصفوفة غير مدورة — لازم ترجع العنصر الأول"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "kth-smallest-sorted-matrix",
+    "title": "العنصر رقم k في مصفوفة مرتبة صفوفًا وأعمدة",
+    "topic": "Binary Search",
+    "difficulty": "Hard",
+    "idea": "بدل تجميع كل العناصر وترتيبها، ابحث ثنائيًا على القيمة: عدّ كام عنصر ≤ منتصف القيمة (العدّ بيمشي من أسفل-يسار وبيتحرك بذكاء في O(n))، وقرّب على أصغر قيمة عددها ≥ k.",
+    "solution": "lo = a[0][0]، hi = a[n−1][n−1]. طول ما lo < hi: mid؛ count = عدد العناصر ≤ mid (ابدأ من (n−1, 0) وحرّك لفوق أو يمين)؛ لو count < k يبقى lo = mid+1، غير كده hi = mid. اطبع lo.",
+    "complexity": {
+      "time": "O(n log(max−min))",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "عدّ العناصر بمسح المصفوفة كلها — O(n²) في كل خطوة",
+      "حدود البحث غلط",
+      "نسيان إن التكرار بيتحسب (k على العناصر مش على القيم المختلفة)"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "b2-bs-kth-missing",
+    "title": "العدد المفقود رقم k",
+    "topic": "Binary Search",
+    "difficulty": "Medium",
+    "idea": "عند أي موضع i، عدد الأعداد المفقودة قبله = a[i] − (i+1) (لأن المفروض تكون i+1 عدد). الرقم ده متزايد، فممكن بحث ثنائي على أول موضع عدد المفقود قبله ≥ k.",
+    "solution": "بحث ثنائي: لو a[mid] − (mid+1) < k يبقى lo = mid+1، غير كده hi = mid. بعد الحلقة الجواب = lo + k (أو a[lo−1] + (k − missing قبل lo)).",
+    "complexity": {
+      "time": "O(log n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "نسيان إن الأعداد المفقودة ممكن تكون قبل أول عنصر (k = 1 → 1)",
+      "خطأ في صيغة a[i] − (i+1)",
+      "الاعتماد على إن المصفوفة بتبدأ من 1"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "b2-bs-upper-bound",
+    "title": "أول عنصر أكبر من قيمة",
+    "topic": "Binary Search",
+    "difficulty": "Medium",
+    "idea": "upper bound = أول موضع قيمته أكبر بصراحة من x. لو كل العناصر ≤ x، الجواب n.",
+    "solution": "lo = 0، hi = n. طول ما lo < hi: mid؛ لو a[mid] ≤ x يبقى lo = mid+1، غير كده hi = mid. اطبع lo.",
+    "complexity": {
+      "time": "O(log n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "استخدام < بدل ≤ فالنتيجة بتبقى lower bound",
+      "نسيان إن الجواب ممكن يكون n",
+      "تعريف hi = n−1 بدل n"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "kth-smallest-pair-distance",
+    "title": "الفرق رقم k بين أزواج",
+    "topic": "Binary Search",
+    "difficulty": "Medium",
+    "idea": "عدد الأزواج اللي فرقها ≤ d متزايد مع d، فممكن بحث ثنائي على قيمة الفرق. العدّ لكل d بيتم بمؤشرين على المصفوفة المرتبة في O(n).",
+    "solution": "رتّب المصفوفة. lo = 0، hi = a[n−1] − a[0]. لكل mid: عدّ الأزواج بفرق ≤ mid بمؤشرين (لكل j، حرّك i لحد a[j] − a[i] ≤ mid، وزوّد j−i). لو العدّ < k يبقى lo = mid+1، غير كده hi = mid. اطبع lo.",
+    "complexity": {
+      "time": "O(n log n + n log(maxDiff))",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "توليد كل الفروق وترتيبها — O(n² log n)",
+      "العدّ المزدوج للأزواج",
+      "حد أعلى غلط للبحث"
+    ],
+    "status": "draft"
   }
 ]

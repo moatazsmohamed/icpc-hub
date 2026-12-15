@@ -34,6 +34,20 @@ export function notFoundHandler(req, res) {
 }
 
 /**
+ * الخدمة اللي تحت (Supabase/PostgREST، أو وسيط زي Cloudflare) بترجّع أحيانًا
+ * صفحة HTML بدل JSON لما تكون واقعة أو بتعدّي حد الاستخدام (502/503/522).
+ * قبل كده الخطأ ده كان بيوصل للعميل 500 «حصل خطأ في السيرفر» ويروح Sentry
+ * كأنه عيب في الكود (ICPC-HUB-7)، ومفيش أي إشارة إن المشكلة في الخدمة نفسها.
+ * دلوقتي بنعرفه ونرجّع 503 برسالة مفهومة، والتفاصيل تفضل في اللوج.
+ */
+const HTML_BODY_RE = /^\s*<(?:!doctype|html|head|body)\b/i;
+
+export function isUpstreamHtmlError(err) {
+  const message = typeof err?.message === 'string' ? err.message : '';
+  return message.length > 0 && HTML_BODY_RE.test(message.slice(0, 200));
+}
+
+/**
  * أخطاء المكتبات (body-parser / http-errors) بتوصل هنا كأخطاء عادية بـ `type`
  * و`status`، مش ApiError. قبل كده أي خطأ منهم كان بيتحوّل 500، ورسالة الـ
  * parser نفسها كانت بتطلع للعميل (body-parser بيحط expose = true)، فـ JSON
@@ -67,6 +81,16 @@ export function classifyError(err) {
   if (mapped) {
     const [status, code, message] = mapped;
     return { status, code, message, details: undefined };
+  }
+
+  // رد HTML من الخدمة اللي تحت = الخدمة نفسها مش متاحة، مش عيب في الكود.
+  if (isUpstreamHtmlError(err)) {
+    return {
+      status: 503,
+      code: 'upstream_unavailable',
+      message: 'خدمة البيانات مش متاحة دلوقتي، جرّب تاني بعد شوية',
+      details: undefined,
+    };
   }
 
   // أي خطأ تاني بـ status رقمي في نطاق 4xx (http-errors) بيتحوّل لرسالة عامة

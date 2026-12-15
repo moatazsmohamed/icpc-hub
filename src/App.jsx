@@ -18,6 +18,8 @@ const PostMortem = lazyWithRetry(() => import('./pages/PostMortem'));
 const CfPostMortem = lazyWithRetry(() => import('./pages/CfPostMortem'));
 const TeamTraining = lazyWithRetry(() => import('./pages/TeamTraining'));
 const AdminIntegrity = lazyWithRetry(() => import('./pages/AdminIntegrity'));
+const AdminBalloons = lazyWithRetry(() => import('./pages/AdminBalloons'));
+const TeamLive = lazyWithRetry(() => import('./pages/TeamLive'));
 const Profile = lazyWithRetry(() => import('./pages/Profile'));
 const Leaderboard = lazyWithRetry(() => import('./pages/Leaderboard'));
 const Start = lazyWithRetry(() => import('./pages/Start'));
@@ -140,6 +142,15 @@ export default function App() {
           </AdminRoute>
         }
       />
+      <Route
+        path="/admin/balloons"
+        element={
+          <AdminRoute>
+            <AdminBalloons />
+          </AdminRoute>
+        }
+      />
+      <Route path="/team/live" element={<TeamLive />} />
       <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
       </Suspense>

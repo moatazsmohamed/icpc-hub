@@ -107,6 +107,8 @@ export default function ProblemSolve() {
   const [reviewError, setReviewError] = useState(null);
   // نتيجة تسجيل المحاولة في مراجعة اليوم: 'scheduled' أو 'closed' أو null.
   const [reviewNote, setReviewNote] = useState(null);
+  // الشرح: مقفول افتراضيًا عشان مايتحرقش الحل قبل المحاولة.
+  const [editorialOpen, setEditorialOpen] = useState(false);
 
   const code = codes[language] ?? '';
 
@@ -125,6 +127,7 @@ export default function ProblemSolve() {
     setReviewError(null);
     setReviewNote(null);
     setHintError(null);
+    setEditorialOpen(false);
   }, [id]);
 
   // مزامنة التلميحات مع المسألة اللي اتحملت (المفتوح بس في وضع الـ API)
@@ -754,6 +757,72 @@ export default function ProblemSolve() {
               </div>
             </div>
           </div>
+
+          {/* الشرح: مقفول لحد ما الطالب يفتحه بنفسه */}
+          {problem?.editorial && (
+            <div className="card">
+              <div className="card__head">
+                <IconSpark width={16} height={16} style={{ color: 'var(--accent)' }} />
+                <div>
+                  <div className="card__title">{t('الشرح')}</div>
+                  <div className="card__hint">{t('الفكرة والحل الكامل — افتحه بعد ما تجرب بنفسك')}</div>
+                </div>
+                <button
+                  className="btn btn--secondary btn--sm editorial__toggle"
+                  type="button"
+                  aria-expanded={editorialOpen}
+                  onClick={() => setEditorialOpen((open) => !open)}
+                >
+                  {editorialOpen ? t('اقفل الشرح') : t('افتح الشرح')}
+                </button>
+              </div>
+              {editorialOpen && (
+                <div className="card__body editorial">
+                  {problem.editorial.idea && (
+                    <section className="editorial__block">
+                      <h3 className="editorial__label">{t('الفكرة')}</h3>
+                      <p className="editorial__text">{problem.editorial.idea}</p>
+                    </section>
+                  )}
+                  {problem.editorial.solution && (
+                    <section className="editorial__block">
+                      <h3 className="editorial__label">{t('خطوات الحل')}</h3>
+                      <p className="editorial__text">{problem.editorial.solution}</p>
+                    </section>
+                  )}
+                  {(problem.editorial.time || problem.editorial.memory) && (
+                    <section className="editorial__block">
+                      <h3 className="editorial__label">{t('التعقيد')}</h3>
+                      <div className="editorial__complexity">
+                        {problem.editorial.time && (
+                          <span className="badge badge--muted">
+                            {t('الزمن')}: {problem.editorial.time}
+                          </span>
+                        )}
+                        {problem.editorial.memory && (
+                          <span className="badge badge--muted">
+                            {t('الذاكرة')}: {problem.editorial.memory}
+                          </span>
+                        )}
+                      </div>
+                    </section>
+                  )}
+                  {problem.editorial.pitfalls.length > 0 && (
+                    <section className="editorial__block">
+                      <h3 className="editorial__label">{t('أخطاء شائعة')}</h3>
+                      <ul className="editorial__pitfalls">
+                        {problem.editorial.pitfalls.map((pitfall) => (
+                          <li key={pitfall} className="editorial__pitfall">
+                            {pitfall}
+                          </li>
+                        ))}
+                      </ul>
+                    </section>
+                  )}
+                </div>
+              )}
+            </div>
+          )}
 
           <NextSteps slug={problem?.slug} />
 

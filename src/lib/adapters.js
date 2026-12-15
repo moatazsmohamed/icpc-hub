@@ -277,6 +277,16 @@ export function problemFromApiDetail(p, lang = 'ar') {
     })),
     hintsTotal: p.hints_total ?? (p.hints ?? []).length,
     hintPenaltyPct: p.hints_penalty_pct ?? 0,
+    // الشرح الكامل: بييجي جاهز من السيرفر لما المسألة تكون منشورة ومش مقفولة.
+    editorial: p.editorial
+      ? {
+          idea: p.editorial.idea ?? '',
+          solution: p.editorial.solution ?? '',
+          time: p.editorial.time_complexity ?? '',
+          memory: p.editorial.memory_complexity ?? '',
+          pitfalls: Array.isArray(p.editorial.pitfalls) ? p.editorial.pitfalls : [],
+        }
+      : null,
   };
 }
 

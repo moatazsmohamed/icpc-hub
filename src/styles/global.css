@@ -3596,3 +3596,64 @@ button {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+
+/* الشرح (editorial): مقفول افتراضيًا، مفيش جلو ولا حركات قوية — بس حد خفيف
+   ونفس ألوان الكروت التانية، والـRTL متظبط بالخصائص المنطقية. */
+.editorial__toggle {
+  margin-inline-start: auto;
+  flex: 0 0 auto;
+}
+
+.editorial {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.editorial__block {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.editorial__label {
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-dim);
+}
+
+.editorial__text {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.95;
+  color: var(--muted);
+}
+
+.editorial__complexity {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.editorial__pitfalls {
+  margin: 0;
+  padding-inline-start: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.editorial__pitfall {
+  font-size: 12.5px;
+  line-height: 1.85;
+  color: var(--muted);
+}
+
+@media (max-width: 640px) {
+  .editorial__toggle {
+    margin-inline-start: 0;
+    width: 100%;
+    justify-content: center;
+  }
+}

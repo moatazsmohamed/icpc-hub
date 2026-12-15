@@ -7,6 +7,7 @@
  */
 import { Router } from 'express';
 import { config } from '../config.js';
+import { createLinkChecker, verifyItems } from '../lib/linkCheck.js';
 import {
   createCallBudget,
   createResourcesCache,
@@ -18,6 +19,11 @@ export const resourcesRouter = Router();
 
 const cache = createResourcesCache();
 const budget = createCallBudget();
+// من غير BROWSERLESS_TOKEN المفتش بيفضل مقفول، والمسار بيشتغل زي الأول بالظبط.
+const linkChecker = createLinkChecker({
+  token: config.BROWSERLESS_TOKEN || '',
+  baseUrl: config.BROWSERLESS_URL || undefined,
+});
 
 resourcesRouter.get('/', async (req, res) => {
   const topic = String(req.query.topic ?? '').trim();
@@ -30,6 +36,7 @@ resourcesRouter.get('/', async (req, res) => {
       apiKey: config.SERPAPI_KEY || '',
       cache,
       budget,
+      verify: (items) => verifyItems(items, linkChecker, { limit: 2, budgetMs: 7000 }),
     });
     res.set('Cache-Control', 'public, max-age=600');
     return res.json({ topic, available: true, cached, items });

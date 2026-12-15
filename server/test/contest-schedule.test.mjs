@@ -15,7 +15,7 @@ const CONTEST = {
   title: 'جولة تدريب',
   start_time: '2026-12-16T16:00:00.000Z',
   end_time: '2026-12-16T21:00:00.000Z',
-  is_published: false,
+  is_public: false,
   reminder_sent_at: null,
   result_sent_at: null,
 };
@@ -42,7 +42,7 @@ test('المسابقة بتفتح لوحدها أول ما تبدأ', () => {
 
 test('مسابقة منشورة أصلًا مش بتتفتح تاني', () => {
   const plan = planSync({
-    contests: [{ ...CONTEST, is_published: true }],
+    contests: [{ ...CONTEST, is_public: true }],
     now: T('2026-12-16T16:05:00.000Z'),
   });
   assert.equal(plan.open.length, 0);

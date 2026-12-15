@@ -6,6 +6,8 @@ import {
   parseSerpApi,
   ResourcesUnavailable,
   SERPAPI_TIMEOUT_MS,
+  TOPIC_QUERIES_AR,
+  normalizeLang,
   searchResources,
   TOPIC_QUERIES,
 } from '../src/lib/resources.js';
@@ -140,4 +142,45 @@ test('مفيش مفتاح بيتسرب في رسالة الخطأ', async () => 
 
 test('سقف وقت SerpApi ٢٥ ثانية (كان ٨ وبيقطع الردود البطيئة)', () => {
   assert.equal(SERPAPI_TIMEOUT_MS, 25000);
+});
+
+test('normalizeLang: عربي/إنجليزي بس، وأي حاجة تانية بترجع en', () => {
+  assert.equal(normalizeLang('ar'), 'ar');
+  assert.equal(normalizeLang('AR'), 'ar');
+  assert.equal(normalizeLang('en'), 'en');
+  assert.equal(normalizeLang('fr'), 'en');
+  assert.equal(normalizeLang(''), 'en');
+  assert.equal(normalizeLang(undefined), 'en');
+});
+
+test('كل موضوع له كويري عربي', () => {
+  for (const topic of Object.keys(TOPIC_QUERIES_AR)) {
+    assert.ok(TOPIC_QUERIES_AR[topic].length > 8);
+  }
+});
+
+test('الكاش بيفرّق بين العربي والإنجليزي', async () => {
+  const cache = createResourcesCache();
+  const calls = [];
+  const fetchImpl = async (url) => {
+    calls.push(url);
+    return { ok: true, json: async () => ({ organic_results: [{ title: 'T', link: `https://x.example/${calls.length}`, snippet: '' }] }) };
+  };
+  await searchResources({ topic: 'DP', apiKey: 'k'.repeat(20), fetchImpl, cache, lang: 'en' });
+  await searchResources({ topic: 'DP', apiKey: 'k'.repeat(20), fetchImpl, cache, lang: 'ar' });
+  assert.equal(calls.length, 2);
+  assert.ok(cache.get('DP:en'));
+  assert.ok(cache.get('DP:ar'));
+});
+
+test('البحث العربي بيبعت hl=ar وgl=eg', async () => {
+  let seen = '';
+  const fetchImpl = async (url) => {
+    seen = url;
+    return { ok: true, json: async () => ({ organic_results: [] }) };
+  };
+  await searchResources({ topic: 'Graphs', apiKey: 'k'.repeat(20), fetchImpl, cache: createResourcesCache(), lang: 'ar' });
+  assert.match(seen, /hl=ar/);
+  assert.match(seen, /gl=eg/);
+  assert.match(decodeURIComponent(seen), /خوارزميات/);
 });

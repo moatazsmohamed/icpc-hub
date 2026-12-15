@@ -10,6 +10,7 @@ import { config } from '../config.js';
 import {
   createCallBudget,
   createResourcesCache,
+  normalizeLang,
   ResourcesUnavailable,
   searchResources,
 } from '../lib/resources.js';
@@ -21,6 +22,7 @@ const budget = createCallBudget();
 
 resourcesRouter.get('/', async (req, res) => {
   const topic = String(req.query.topic ?? '').trim();
+  const lang = normalizeLang(req.query.lang);
   if (!topic) {
     return res.status(400).json({ error: { code: 'topic_required', message: 'محتاج تحديد الموضوع' } });
   }
@@ -30,13 +32,14 @@ resourcesRouter.get('/', async (req, res) => {
       apiKey: config.SERPAPI_KEY || '',
       cache,
       budget,
+      lang,
     });
     res.set('Cache-Control', 'public, max-age=600');
-    return res.json({ topic, available: true, cached, items });
+    return res.json({ topic, lang, available: true, cached, items });
   } catch (err) {
     const code = err instanceof ResourcesUnavailable ? err.code : 'upstream';
     if (code === 'not_configured' || code === 'unknown_topic') {
-      return res.json({ topic, available: false, items: [] });
+      return res.json({ topic, lang, available: false, items: [] });
     }
     return res
       .status(503)

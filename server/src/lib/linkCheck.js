@@ -46,14 +46,29 @@ export function createLinkChecker({ token, baseUrl = DEFAULT_BROWSERLESS_URL, fe
   };
 }
 
+/** النص الظاهر بس (من غير وسوم وسكربتات) — ده اللي بيحكم إذا كانت الصفحة فيها محتوى. */
+export function visibleText(html) {
+  return String(html ?? '')
+    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&[a-z#0-9]+;/gi, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
 /** فحص الـHTML اللي رجع: صفحة فاضية أو صفحة «مش موجودة» مش مصدر صالح. */
 export function inspectHtml(html) {
-  const text = String(html ?? '');
-  if (text.trim().length < 400) return { ok: null, title: '', reason: 'thin' };
-  const titleMatch = text.match(/<title[^>]*>([\s\S]{1,200}?)<\/title>/i);
+  const raw = String(html ?? '');
+  if (raw.trim().length === 0) return { ok: null, title: '', reason: 'thin' };
+  const titleMatch = raw.match(/<title[^>]*>([\s\S]{1,200}?)<\/title>/i);
   const title = (titleMatch?.[1] ?? '').replace(/\s+/g, ' ').trim();
-  const notFound = /(page not found|404 not found|لا يوجد|الصفحة غير موجودة)/i.test(title) || /<h1[^>]*>\s*404\s*<\/h1>/i.test(text);
-  if (notFound) return { ok: false, title, reason: 'not_found' };
+  const text = visibleText(raw);
+  const head = `${title} ${text.slice(0, 300)}`;
+  if (/(page not found|404 not found|404 -|not found \(404\)|لا يوجد|الصفحة غير موجودة|خطأ ٤٠٤)/i.test(head)) {
+    return { ok: false, title, reason: 'not_found' };
+  }
+  if (text.length < 200) return { ok: null, title, reason: 'thin' };
   return { ok: true, title, reason: 'ok' };
 }
 

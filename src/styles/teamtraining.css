@@ -96,3 +96,24 @@
 .tt-table--plan .cf-tr {
   grid-template-columns: 40px minmax(120px, 1.6fr) 70px minmax(90px, 1fr) minmax(90px, 1fr) 80px;
 }
+
+/* موبايل: اسم اللاعب وhandle فوق بعض بدل صف واحد بيفوت الشاشة */
+@media (max-width: 560px) {
+  .tt-members {
+    flex-basis: 100%;
+    width: 100%;
+  }
+
+  .tt-member {
+    display: grid;
+    grid-template-columns: 22px minmax(0, 1fr);
+    gap: 6px;
+  }
+
+  .tt-member input {
+    width: 100%;
+    min-width: 0;
+    flex: none;
+    grid-column: 1 / -1;
+  }
+}

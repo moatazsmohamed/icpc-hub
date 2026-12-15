@@ -1,0 +1,133 @@
+/* مسار التعلّم: شريط التقدّم، الاقتراحات، وكروت المواضيع. */
+
+.lp-h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0 0 12px;
+  color: var(--text);
+}
+
+.lp-note {
+  margin: 8px 0 0;
+  font-size: 12.5px;
+  line-height: 1.8;
+  color: var(--muted);
+}
+
+.lp-overall,
+.lp-next,
+.lp-topics {
+  margin-top: 22px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.lp-bar {
+  height: 10px;
+  border-radius: 999px;
+  background: var(--border);
+  overflow: hidden;
+}
+
+.lp-bar--sm {
+  height: 7px;
+}
+
+.lp-bar__fill {
+  display: block;
+  height: 100%;
+  background: var(--accent, #2ee6a8);
+}
+
+.lp-next__list {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.lp-next__item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md, 12px);
+}
+
+.lp-next__title {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.lp-next__topic {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.lp-next__link {
+  margin-inline-start: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent, #2ee6a8);
+}
+
+.lp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+}
+
+.lp-topic {
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md, 12px);
+  display: grid;
+  gap: 8px;
+}
+
+.lp-topic--done {
+  border-color: var(--accent, #2ee6a8);
+}
+
+.lp-topic__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.lp-topic__name {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.lp-topic__num {
+  font-variant-numeric: tabular-nums;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.lp-topic__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.lp-topic__link {
+  color: var(--accent, #2ee6a8);
+  font-weight: 600;
+}

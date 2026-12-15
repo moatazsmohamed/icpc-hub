@@ -54,6 +54,15 @@ export default function Community() {
   const [editing, setEditing] = useState(null);
 
   const load = useCallback(async (offset = 0) => {
+    // الزائر مش هيعمل نداء للمجتمع: الإعلانات والمناقشات للمسجلين، والنداء
+    // من غير جلسة بيرجع 401 وبيطلع رسالة خطأ حمرا على صفحة عامة.
+    if (!user) {
+      setItems([]);
+      setTotal(0);
+      setError(null);
+      setLoading(false);
+      return;
+    }
     setLoading(true);
     setError(null);
     try {
@@ -66,7 +75,7 @@ export default function Community() {
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [user]);
 
   useEffect(() => {
     load(0);
@@ -276,7 +285,7 @@ export default function Community() {
           })}
         </ul>
 
-        {!loading && !items.length && !error && (
+        {user && !loading && !items.length && !error && (
           <p className="cm-empty">{t('مفيش إعلانات لسه. أول إعلان بيظهر هنا.')}</p>
         )}
 

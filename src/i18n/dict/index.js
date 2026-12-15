@@ -19,6 +19,7 @@ import practice from './practice.js';
 import path from './path.js';
 import postmortem from './postmortem.js';
 import cfpostmortem from './cfpostmortem.js';
+import teamtraining from './teamtraining.js';
 
 // كل القاموس: المفتاح هو النص العربي الأصلي كما هو في الكود، والقيمة الإنجليزي.
-export const EN_DICT = Object.assign({}, shell, landing, login, reset, problembank, coach, profile, live, solve, data, admin, community, submissions, start, legal, people, reviews, practice, path, postmortem, cfpostmortem);
+export const EN_DICT = Object.assign({}, shell, landing, login, reset, problembank, coach, profile, live, solve, data, admin, community, submissions, start, legal, people, reviews, practice, path, postmortem, cfpostmortem, teamtraining);

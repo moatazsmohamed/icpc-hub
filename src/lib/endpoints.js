@@ -1,4 +1,12 @@
 /**
+ * «اللي بعدها» من جراف المعرفة: مسائل نفس الموضوع الأقرب صعوبةً، ومتطلبات
+ * سابقة. مسار عام، من غير توكن.
+ */
+export async function getGraphNext(slug) {
+  return api.get(`/api/graph/next?problem=${encodeURIComponent(slug)}`, { auth: false });
+}
+
+/**
  * نداءات الـ API بالاسم — الصفحات بتستعمل الدوال دي بدل ما تتعامل مع fetch.
  * كل دالة بترجع شكل الـ API زي ما هو؛ التحويل لشكل الصفحة في adapters.js.
  */

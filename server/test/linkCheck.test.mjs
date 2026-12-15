@@ -110,3 +110,16 @@ test('searchResources: من غير verify النتايج زي ما هي (سلو�
   assert.equal(out.items.length, 1);
   assert.equal(out.items[0].verified, undefined);
 });
+
+test('صفحة خطأ بعنوان معروف (Wikimedia Error / Just a moment) → مش متأكدين ومن غير عنوان', () => {
+  const wiki = inspectHtml(page('Wikimedia Error'));
+  assert.equal(wiki.ok, null);
+  assert.equal(wiki.reason, 'error_page');
+  assert.equal(wiki.title, '');
+  const cf = inspectHtml(page('Just a moment...'));
+  assert.equal(cf.ok, null);
+});
+
+test('عنوان «Error» لوحده بيتعامل كصفحة خطأ', () => {
+  assert.equal(inspectHtml(page('Error')).reason, 'error_page');
+});

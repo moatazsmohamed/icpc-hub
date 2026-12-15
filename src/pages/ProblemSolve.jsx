@@ -6,6 +6,7 @@ import { languages } from '../lib/languages.js';
 import DifficultyBadge from '../components/DifficultyBadge';
 import ProblemDiscussion from '../components/ProblemDiscussion';
 import StudyResources from '../components/StudyResources';
+import NextSteps from '../components/NextSteps';
 import '../styles/community.css';
 import PracticeTicker from '../components/PracticeTicker';
 import { freshCodeBuffers } from '../lib/uiMaps.js';
@@ -707,6 +708,8 @@ export default function ProblemSolve() {
               </div>
             </div>
           </div>
+
+          <NextSteps slug={problem?.slug} />
 
           <StudyResources topic={problem?.topic} />
         </div>

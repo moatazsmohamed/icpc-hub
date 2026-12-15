@@ -102,6 +102,11 @@ export default {
   'افتح سجل التسليمات وشوف تفاصيل التسليمة.': 'Open the submission history and read the details.',
   'مصادر مذاكرة للموضوع': 'Study resources for this topic',
   'شروحات ومراجع عن {topic} — مش حلول للمسألة.': 'Guides and references on {topic} — not solutions to the problem.',
+  'اللي بعدها': 'What comes next',
+  'مبني على مسائل حلها ناس حلوا المسألة دي — من جراف المعرفة': 'Based on problems solved by people who solved this one — from the knowledge graph',
+  'قبلها — أساسيات نفس الموضوع': 'Before it — the basics of the same topic',
+  'جرّب بعدها': 'Try next',
+  '{n} حلّوها معاها': '{n} solved both',
   'مصادر عربية': 'Arabic resources',
   'مصادر إنجليزية': 'English resources',
 };

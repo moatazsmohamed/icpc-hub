@@ -36,16 +36,12 @@ problemsRouter.get('/', optionalAuth, async (req, res, next) => {
     // القرار (معتز): رقم واحد موحّد في كل مكان؛ مسألة موجودة في القاعدة مايصحّ
     // تختفي من العد. النص والتلميحات والتستات تفضل مقفولة زي ما هي —
     // القفل الحقيقي في مسار المسألة نفسه (problemSealDecision).
-    const sealedIds = isAdmin(req.user) ? new Set() : await loadSealedProblemIds(supabaseAdmin);
-    // مسائل مسابقة لسه مابدأتش مش بتظهر في البنك لحد غير الأدمن. بنستثنيها في
-    // الاستعلام نفسه مش بعد الصفحة، عشان العدّ (total) والترقيم يفضلوا مضبوطين:
-    // الفلترة بعد range كانت بتخلي total أكبر من عدد المسائل اللي بتتعرض،
-    // وصفحة كاملة تطلع فيها أقل من limit مسألة.
+    // القفل بيتحسب لكل مستخدم (وضع الفريق بيفتح مسائل لفريقه)، والقرار:
+    // المقفولة بتظهر في البنك متعلّمة `sealed` ومحسوبة في الإجمالي.
     const sealedIds = await loadSealedProblemIds(supabaseAdmin, {
       userId: req.user?.id ?? null,
       isAdminUser: isAdmin(req.user),
     });
-    const sealedFilter = sealedFilterValue(sealedIds);
 
     let builder = supabaseAdmin
       .from('problems')

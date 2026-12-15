@@ -269,3 +269,29 @@ export const listReviews = (submissionId, { limit = 20, offset = 0 } = {}) =>
 
 export const createReview = ({ submissionId, rating, comment }) =>
   api.post('/api/reviews', { submission_id: submissionId, rating, comment });
+
+/* ============ التحدي المباشر ============ */
+
+/**
+ * التحدي المباشر: اتنين على نفس المسألة، وأول قبول بيكسب.
+ * `scope`: open (مفتوحة لأي حد) / active (شغالة) / mine (بتاعتي) / finished.
+ */
+export const listDuels = ({ scope = 'open', limit = 20 } = {}) =>
+  api.get(`/api/duels?scope=${encodeURIComponent(scope)}&limit=${limit}`);
+
+/** تحدي واحد بحالته اللحظية — نفس النداء اللي الصفحة بتـpoll عليه. */
+export const getDuel = (id) => api.get(`/api/duels/${encodeURIComponent(id)}`);
+
+export const createDuel = ({ problemId, durationSeconds, opponentHandle }) =>
+  api.post('/api/duels', {
+    problem_id: problemId,
+    duration_seconds: durationSeconds,
+    ...(opponentHandle ? { opponent_handle: opponentHandle } : {}),
+  });
+
+export const joinDuel = (id) => api.post(`/api/duels/${encodeURIComponent(id)}/join`, {});
+export const cancelDuel = (id) => api.post(`/api/duels/${encodeURIComponent(id)}/cancel`, {});
+export const forfeitDuel = (id) => api.post(`/api/duels/${encodeURIComponent(id)}/forfeit`, {});
+
+/** ترتيب المتصدرين — محسوب من التحديات المخلّصة على السيرفر. */
+export const duelLeaderboard = () => api.get('/api/duels/leaderboard');

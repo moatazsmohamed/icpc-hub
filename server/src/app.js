@@ -17,6 +17,7 @@ import { submissionsRouter } from './routes/submissions.js';
 import { contestsRouter } from './routes/contests.js';
 import { contestFeedRouter } from './routes/contestFeed.js';
 import { teamsRouter } from './routes/teams.js';
+import { duelsRouter } from './routes/duels.js';
 import { reviewsRouter } from './routes/reviews.js';
 import { communityRouter } from './routes/community.js';
 import { featuresRouter } from './routes/features.js';
@@ -181,6 +182,7 @@ export function createApp() {
   app.use('/api/contests', contestFeedRouter);
   app.use('/api/contests', contestsRouter);
   app.use('/api/teams', teamsRouter);
+  app.use('/api/duels', duelsRouter);
   app.use('/api/reviews', reviewsRouter);
   app.use('/api/community', communityRouter);
   app.use('/api/leaderboard', leaderboardRouter);

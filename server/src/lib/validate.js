@@ -197,3 +197,26 @@ export const adminContestPatchSchema = z
 export const adminContestProblemsSchema = z.strictObject({
   problem_ids: z.array(z.string().uuid()).max(100),
 });
+
+/* ============ التحدي المباشر ============ */
+
+/**
+ * إنشاء تحدي: المسألة + المدة (3 دقايق لحد ساعة) + خصم اختياري بالـ handle.
+ * strictObject: أي حقل زيادة (فايز، نتيجة، وقت بداية…) بيترفض 400 بدل ما
+ * يتشال بصمت — الفايز بيتحدد في السيرفر من التسليمات، مش من الطلب.
+ */
+export const createDuelSchema = z.strictObject({
+  problem_id: z.string().uuid(),
+  duration_seconds: z.coerce.number().int().min(180).max(3600).optional(),
+  opponent_handle: z
+    .string()
+    .trim()
+    .regex(/^[a-zA-Z0-9_]{3,32}$/, 'الـ handle بحروف إنجليزي وأرقام و _ بس')
+    .optional(),
+});
+
+/** قايمة التحديات: النطاق + العدد. */
+export const duelListSchema = z.object({
+  scope: z.enum(['open', 'active', 'mine', 'finished']).default('open'),
+  limit: z.coerce.number().int().min(1).max(50).default(20),
+});

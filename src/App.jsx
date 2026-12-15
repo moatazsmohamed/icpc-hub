@@ -12,6 +12,8 @@ const ProblemBank = lazyWithRetry(() => import('./pages/ProblemBank'));
 const ProblemSolve = lazyWithRetry(() => import('./pages/ProblemSolve'));
 const CoachDashboard = lazyWithRetry(() => import('./pages/CoachDashboard'));
 const LiveContest = lazyWithRetry(() => import('./pages/LiveContest'));
+const Duel = lazyWithRetry(() => import('./pages/Duel'));
+const DuelRoom = lazyWithRetry(() => import('./pages/DuelRoom'));
 const Practice = lazyWithRetry(() => import('./pages/Practice'));
 const PostMortem = lazyWithRetry(() => import('./pages/PostMortem'));
 const CfPostMortem = lazyWithRetry(() => import('./pages/CfPostMortem'));
@@ -109,6 +111,8 @@ export default function App() {
       <Route path="/problem/:id" element={<ProblemSolve />} />
       <Route path="/coach" element={<CoachDashboard />} />
       <Route path="/contest" element={<LiveContest />} />
+      <Route path="/duel" element={<Duel />} />
+      <Route path="/duel/:id" element={<DuelRoom />} />
       <Route path="/practice" element={<Practice />} />
       <Route path="/post-mortem" element={<PostMortem />} />
       <Route path="/cf-postmortem" element={<CfPostMortem />} />

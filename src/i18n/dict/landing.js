@@ -8,7 +8,7 @@ export default {
   'المسابقات': 'Contests',
   'لوحة المدرب': 'Coach dashboard',
   'دخول': 'Sign in',
-  'هاكاثون JudgeCraft 2026 · مجتمع BATU ICPC': 'JudgeCraft 2026 hackathon · BATU ICPC community',
+  'هاكاثون Judge Hackathon 2026 · مجتمع BATU ICPC': 'Judge Hackathon 2026 hackathon · BATU ICPC community',
   'تدريب ومسابقات ICPC': 'ICPC training and contests',
   'للطالب وللمدرب': 'for students and coaches',
   'منصة واحدة للطالب اللي بيستعد للمسابقات: بنك مسائل بالعربي بتلميحات متدرجة وتصحيح على اختبارات، وللمدرب اللي بيدير فريق: لوحة بتوريه أداء كل عضو في كل موضوع من تسليماته الفعلية.':
@@ -65,9 +65,9 @@ export default {
   'شغّل محاكاة': 'Run a simulation',
   'اختار مسائل من البنك واعمل مسابقة بوقت ولوحة نتائج.': 'Pick problems from the bank and run a timed contest with a scoreboard.',
   'الهاكاثون': 'The hackathon',
-  'JudgeCraft 2026 — منصة ICPC Hub كمشروع تقديم': 'JudgeCraft 2026 — ICPC Hub as a submission',
-  'المنصة دي هي مشروع التقديم لهاكاثون JudgeCraft 2026 اللي بينظّمه مجتمع BATU ICPC من 16 لـ 20 ديسمبر 2026.':
-    'This platform is the submission for the JudgeCraft 2026 hackathon run by the BATU ICPC community, 16–20 December 2026.',
+  'Judge Hackathon 2026 — منصة ICPC Hub كمشروع تقديم': 'Judge Hackathon 2026 — ICPC Hub as a submission',
+  'المنصة دي هي مشروع التقديم لهاكاثون Judge Hackathon 2026 (المعروف في إعلان المنظمين باسم JudgeCraft) اللي بينظّمه مجتمع BATU ICPC من 16 لـ 20 ديسمبر 2026.':
+    'This platform is the submission for Judge Hackathon 2026 — the BATU ICPC community hackathon announced as JudgeCraft — 16–20 December 2026.',
   'الفترة': 'Dates',
   '16–20 ديسمبر 2026': '16–20 December 2026',
   'اللي بنقدّمه': 'What we submit',
@@ -79,8 +79,8 @@ export default {
   'منصة تدريب وإدارة مسابقات ICPC': 'ICPC training and contest management platform',
   'تسجيل الدخول': 'Sign in',
   'إنشاء حساب': 'Create an account',
-  'ICPC Hub · مشروع تقديم هاكاثون JudgeCraft 2026 · مجتمع BATU ICPC':
-    'ICPC Hub · JudgeCraft 2026 submission · BATU ICPC community',
+  'ICPC Hub · مشروع تقديم هاكاثون Judge Hackathon 2026 · مجتمع BATU ICPC':
+    'ICPC Hub · Judge Hackathon 2026 submission · BATU ICPC community',
 
   // ---- إعادة تصميم الصفحة الرئيسية ----
   'شغال جزئيًا': 'Partial',

@@ -1,0 +1,1232 @@
+[
+  {
+    "slug": "b2-bit-lowest-set-bit",
+    "code": "A",
+    "title": "أقل بت مضبوط",
+    "title_en": "Lowest Set Bit",
+    "topic": "Bitmask",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nمعاك عدد صحيح غير سالب n. عايز قيمة أقل بت مضبوط فيه، يعني أصغر قوة للعدد 2 موجودة في تمثيله الثنائي. لو n = 0 اطبع 0.\n\nمثال: 12 = 1100 في النظام الثنائي، فأقل بت مضبوط قيمته 4. وفيه طريقة سريعة: n & (-n).",
+    "statement_en": "## Problem\n\nGiven a non-negative integer n, find the value of its lowest set bit: the smallest power of 2 present in its binary form. When n = 0, print 0.\n\nExample: 12 is 1100 in binary, so its lowest set bit is 4. A fast way is n & (-n).",
+    "input_format": "سطر واحد فيه عدد صحيح n.",
+    "input_format_en": "One line with a single integer n.",
+    "output_format": "اطبع عدد صحيح واحد: قيمة أقل بت مضبوط.",
+    "output_format_en": "Print one integer: the value of the lowest set bit.",
+    "constraints": [
+      "0 ≤ n ≤ 1,000,000,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "0 <= n <= 1,000,000,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "12\n",
+        "output": "4\n",
+        "explanation_ar": "12 = 1100، وأقل بت مضبوط هو البت بقيمة 4.",
+        "explanation_en": "12 is 1100, and the lowest set bit has value 4."
+      },
+      {
+        "input": "0\n",
+        "output": "0\n",
+        "explanation_ar": "مفيش بتات مضبوطة في الصفر.",
+        "explanation_en": "Zero has no set bits."
+      }
+    ],
+    "tests": [
+      {
+        "input": "12\n",
+        "is_sample": true
+      },
+      {
+        "input": "0\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n"
+      },
+      {
+        "input": "7\n"
+      },
+      {
+        "input": "8\n"
+      },
+      {
+        "input": "1000000000\n"
+      },
+      {
+        "input": "6\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "البت الأخير",
+        "text": "أقل بت مضبوط بيظهر من باقي القسمة على 2 لو العدد فردي، وإلا لازم تزيح."
+      },
+      {
+        "level": 10,
+        "title": "الإزاحة",
+        "text": "اقسم على 2 لحد ما يبقى العدد فردي، وكل قسمة بتحرك البت خانة."
+      },
+      {
+        "level": 20,
+        "title": "الحيلة الجاهزة",
+        "text": "في تمثيل المتمم الثنائي، n & (-n) بيسيب أقل بت مضبوط لوحده."
+      }
+    ],
+    "solution": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nconsole.log(n === 0 ? 0 : n & -n);",
+    "brute": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nlet value = 1;\nlet x = n;\nwhile (x > 0 && x % 2 === 0) {\n  x /= 2;\n  value *= 2;\n}\nconsole.log(x === 0 ? 0 : value);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Bitmask"
+    ]
+  },
+  {
+    "slug": "b2-bit-clear-lowest-set-bit",
+    "code": "A",
+    "title": "إطفاء أقل بت مضبوط",
+    "title_en": "Clear the Lowest Set Bit",
+    "topic": "Bitmask",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nمعاك عدد صحيح غير سالب n. عايز نفس العدد بعد إطفاء أقل بت مضبوط فيه (تحويله من 1 لـ 0) وسيبان باقي البتات زي ما هي.\n\nمثال: 12 = 1100، أقل بت مضبوط هو 4، وبعد الإطفاء الناتج 8 = 1000. الحيلة: n & (n - 1). ولو n = 0 الناتج 0.",
+    "statement_en": "## Problem\n\nGiven a non-negative integer n, clear its lowest set bit (turn that 1 into 0) and leave every other bit unchanged.\n\nExample: 12 is 1100, its lowest set bit is 4, and clearing it gives 8, which is 1000. The trick is n & (n - 1). When n = 0 the answer is 0.",
+    "input_format": "سطر واحد فيه عدد صحيح n.",
+    "input_format_en": "One line with a single integer n.",
+    "output_format": "اطبع عدد صحيح واحد: العدد بعد الإطفاء.",
+    "output_format_en": "Print one integer: the number after clearing the bit.",
+    "constraints": [
+      "0 ≤ n ≤ 1,000,000,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "0 <= n <= 1,000,000,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "12\n",
+        "output": "8\n",
+        "explanation_ar": "12 = 1100، وإطفاء البت 4 بيدّي 1000 = 8.",
+        "explanation_en": "12 is 1100, and clearing the 4 bit gives 1000, which is 8."
+      },
+      {
+        "input": "0\n",
+        "output": "0\n",
+        "explanation_ar": "مفيش بت مضبوط، فالناتج صفر.",
+        "explanation_en": "No set bits, so the answer is zero."
+      }
+    ],
+    "tests": [
+      {
+        "input": "12\n",
+        "is_sample": true
+      },
+      {
+        "input": "0\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n"
+      },
+      {
+        "input": "7\n"
+      },
+      {
+        "input": "8\n"
+      },
+      {
+        "input": "1000000000\n"
+      },
+      {
+        "input": "15\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "شيل بت واحد",
+        "text": "الإطفاء بيقلل العدد بقيمة البت."
+      },
+      {
+        "level": 10,
+        "title": "الطرح",
+        "text": "n - 1 بيقلب كل الأصفار اللي تحت أقل بت مضبوط لـ 1، والبت نفسه لـ 0."
+      },
+      {
+        "level": 20,
+        "title": "الـ AND",
+        "text": "n & (n - 1) بيمسح البت ده وبيسيب الباقي."
+      }
+    ],
+    "solution": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nconsole.log(n === 0 ? 0 : n & (n - 1));",
+    "brute": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nlet low = 1;\nlet x = n;\nwhile (x > 0 && x % 2 === 0) {\n  x /= 2;\n  low *= 2;\n}\nconsole.log(x === 0 ? 0 : n - low);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Bitmask"
+    ]
+  },
+  {
+    "slug": "b2-bit-highest-power-of-two",
+    "code": "A",
+    "title": "أكبر قوة للاتنين",
+    "title_en": "Largest Power of Two Below",
+    "topic": "Bitmask",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nمعاك عدد صحيح موجب n. عايز أكبر قوة للعدد 2 أصغر من أو تساوي n.\n\nمثال: n = 20، أكبر قوة للاتنين تحته هي 16، ولو n = 16 فالجواب 16 نفسه. القوى هي 1 و2 و4 و8 و16 و32 وهكذا.\n\nمثال تاني: لما n = 1 فالجواب 1 لأن 1 أصغر قوة للاتنين، ولما n = 3 فالجواب 2 لأن 4 أكبر من n. لاحظ إن الجواب لازم يكون قوة للاتنين بالظبط، مش أي عدد أصغر من n.",
+    "statement_en": "## Problem\n\nGiven a positive integer n, find the largest power of 2 that is at most n.\n\nExample: for n = 20 the answer is 16, and for n = 16 the answer is 16 itself. The powers are 1, 2, 4, 8, 16, 32 and so on.",
+    "input_format": "سطر واحد فيه عدد صحيح n.",
+    "input_format_en": "One line with a single integer n.",
+    "output_format": "اطبع عدد صحيح واحد: أكبر قوة للاتنين لا تتجاوز n.",
+    "output_format_en": "Print one integer: the largest power of two not exceeding n.",
+    "constraints": [
+      "1 ≤ n ≤ 1,000,000,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 <= n <= 1,000,000,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "20\n",
+        "output": "16\n",
+        "explanation_ar": "16 ≤ 20 و32 > 20.",
+        "explanation_en": "16 <= 20 and 32 > 20."
+      },
+      {
+        "input": "16\n",
+        "output": "16\n",
+        "explanation_ar": "16 قوة للاتنين بالظبط.",
+        "explanation_en": "16 is exactly a power of two."
+      }
+    ],
+    "tests": [
+      {
+        "input": "20\n",
+        "is_sample": true
+      },
+      {
+        "input": "16\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n"
+      },
+      {
+        "input": "2\n"
+      },
+      {
+        "input": "1000000000\n"
+      },
+      {
+        "input": "1000\n"
+      },
+      {
+        "input": "3\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "ضاعف لحد ما تعدي",
+        "text": "ابدأ من 1 وضاعف لحد ما القيمة التالية تبقى أكبر من n."
+      },
+      {
+        "level": 10,
+        "title": "أو استخدم البتات",
+        "text": "أعلى بت مضبوط في n هو أكبر قوة للاتنين تحته."
+      },
+      {
+        "level": 20,
+        "title": "مثال",
+        "text": "لو n = 20 = 10100، أعلى بت قيمته 16."
+      }
+    ],
+    "solution": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nlet power = 1;\nwhile (power * 2 <= n) power *= 2;\nconsole.log(power);",
+    "brute": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nlet highest = 1;\nfor (let bit = 0; bit < 31; bit += 1) {\n  const value = 2 ** bit;\n  if (value <= n) highest = value;\n}\nconsole.log(highest);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Bitmask"
+    ]
+  },
+  {
+    "slug": "b2-bit-next-power-of-two",
+    "code": "A",
+    "title": "أقرب قوة للاتنين فوق",
+    "title_en": "Smallest Power of Two Above",
+    "topic": "Bitmask",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nمعاك عدد صحيح موجب n. عايز أصغر قوة للعدد 2 أكبر من أو تساوي n.\n\nمثال: n = 20، أقرب قوة للاتنين فوقه هي 32، ولو n = 16 فالجواب 16. الدالة دي بتستخدم كتير لما توزع حجم على خانات ثنائية.\n\nمثال تاني: لما n = 1 فالجواب 1، ولما n = 5 فالجواب 8. أي عدد مش قوة للاتنين هتلاقي أول قوة فوقه بتغطيه، والجواب لازم يكون قوة للاتنين بالظبط.",
+    "statement_en": "## Problem\n\nGiven a positive integer n, find the smallest power of 2 that is at least n.\n\nExample: for n = 20 the answer is 32, and for n = 16 the answer is 16. This function is used often when sizing binary buckets.",
+    "input_format": "سطر واحد فيه عدد صحيح n.",
+    "input_format_en": "One line with a single integer n.",
+    "output_format": "اطبع عدد صحيح واحد: أصغر قوة للاتنين لا تقل عن n.",
+    "output_format_en": "Print one integer: the smallest power of two not below n.",
+    "constraints": [
+      "1 ≤ n ≤ 1,000,000,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 <= n <= 1,000,000,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "20\n",
+        "output": "32\n",
+        "explanation_ar": "16 < 20، فأول قوة تكفي هي 32.",
+        "explanation_en": "16 is below 20, so the first power that covers it is 32."
+      },
+      {
+        "input": "16\n",
+        "output": "16\n",
+        "explanation_ar": "16 قوة للاتنين بالظبط.",
+        "explanation_en": "16 is exactly a power of two."
+      }
+    ],
+    "tests": [
+      {
+        "input": "20\n",
+        "is_sample": true
+      },
+      {
+        "input": "16\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n"
+      },
+      {
+        "input": "2\n"
+      },
+      {
+        "input": "1000000000\n"
+      },
+      {
+        "input": "1000\n"
+      },
+      {
+        "input": "3\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "ضاعف",
+        "text": "ابدأ من 1 وضاعف لحد ما توصل لقيمة ≥ n."
+      },
+      {
+        "level": 10,
+        "title": "أو استخدم اللوغاريتم",
+        "text": "السقف = 2 مرفوعة لـ ceil(log2(n))، مع تصحيح للقوى المضبوطة."
+      },
+      {
+        "level": 20,
+        "title": "تحقق",
+        "text": "بعد الحساب اتأكد إن القيمة ≥ n وإن نصها أصغر من n."
+      }
+    ],
+    "solution": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nlet power = 1;\nwhile (power < n) power *= 2;\nconsole.log(power);",
+    "brute": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nlet power = 1;\nfor (let bit = 0; bit <= 31; bit += 1) {\n  const value = 2 ** bit;\n  if (value >= n) {\n    power = value;\n    break;\n  }\n}\nconsole.log(power);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Bitmask"
+    ]
+  },
+  {
+    "slug": "b2-bit-rotate-left",
+    "code": "A",
+    "title": "تدوير البتات لليسار",
+    "title_en": "Rotate Bits Left",
+    "topic": "Bitmask",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nمعاك عدد صحيح غير سالب n بيمثل 32 بت، وعدد k. عايز تدوير البتات لليسار k مرة: البتات اللي بتخرج من أعلى خانة بترجع تدخل من أقل خانة.\n\nمثال: n = 1 و k = 1، الناتج 2. ولو n = 2147483648 (أعلى بت بس) و k = 1، الناتج 1 لأن البت دار ووصل لآخر خانة.",
+    "statement_en": "## Problem\n\nYou are given a non-negative 32-bit integer n and a count k. Rotate the bits left by k positions: bits pushed out of the top come back in at the bottom.\n\nExample: n = 1 with k = 1 gives 2. For n = 2147483648 (only the top bit set) with k = 1 the answer is 1, because the bit wrapped around to the bottom.",
+    "input_format": "سطر واحد فيه عددين صحيحين n و k.",
+    "input_format_en": "One line with two integers n and k.",
+    "output_format": "اطبع عدد صحيح واحد: الناتج بعد التدوير.",
+    "output_format_en": "Print one integer: the rotated value.",
+    "constraints": [
+      "0 ≤ n ≤ 4,294,967,295",
+      "0 ≤ k ≤ 31",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "0 <= n <= 4,294,967,295",
+      "0 <= k <= 31",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "1 1\n",
+        "output": "2\n",
+        "explanation_ar": "البت الوحيد اتحرك خانة لليسار.",
+        "explanation_en": "The single bit moved one place left."
+      },
+      {
+        "input": "2147483648 1\n",
+        "output": "1\n",
+        "explanation_ar": "أعلى بت دار ورجع لأقل خانة.",
+        "explanation_en": "The top bit wrapped around to the lowest position."
+      }
+    ],
+    "tests": [
+      {
+        "input": "1 1\n",
+        "is_sample": true
+      },
+      {
+        "input": "2147483648 1\n",
+        "is_sample": true
+      },
+      {
+        "input": "0 5\n"
+      },
+      {
+        "input": "12 2\n"
+      },
+      {
+        "input": "4294967295 7\n"
+      },
+      {
+        "input": "1 31\n"
+      },
+      {
+        "input": "1000000 0\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "الحركة",
+        "text": "التدوير لليسار k = (n << k) | (n >>> (32 - k))."
+      },
+      {
+        "level": 10,
+        "title": "32 بت",
+        "text": "القناع لازم يخلي القيمة في حدود 32 بت، يعني استخدم >>> 0 في النهاية."
+      },
+      {
+        "level": 20,
+        "title": "الحالة k = 0",
+        "text": "لما k تساوي صفر الناتج هو n زي ما هو."
+      }
+    ],
+    "solution": "const [n, k] = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst value = n >>> 0;\nif (k === 0) {\n  console.log(value);\n} else {\n  console.log((((value << k) | (value >>> (32 - k))) >>> 0)); \n}",
+    "brute": "const [n, k] = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nlet value = n >>> 0;\nfor (let step = 0; step < k; step += 1) {\n  const top = value >>> 31;\n  value = (((value << 1) >>> 0) | top) >>> 0;\n}\nconsole.log(value);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Bitmask"
+    ]
+  },
+  {
+    "slug": "b2-bit-rotate-right",
+    "code": "A",
+    "title": "تدوير البتات لليمين",
+    "title_en": "Rotate Bits Right",
+    "topic": "Bitmask",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nمعاك عدد صحيح غير سالب n بيمثل 32 بت، وعدد k. عايز تدوير البتات لليمين k مرة: البتات اللي بتخرج من أقل خانة بترجع تدخل من أعلى خانة.\n\nمثال: n = 2 و k = 1، الناتج 1. ولو n = 1 و k = 1، الناتج 2147483648 لأن البت دار لأعلى خانة.",
+    "statement_en": "## Problem\n\nYou are given a non-negative 32-bit integer n and a count k. Rotate the bits right by k positions: bits pushed out of the bottom come back in at the top.\n\nExample: n = 2 with k = 1 gives 1. For n = 1 with k = 1 the answer is 2147483648, because the bit wrapped around to the top.",
+    "input_format": "سطر واحد فيه عددين صحيحين n و k.",
+    "input_format_en": "One line with two integers n and k.",
+    "output_format": "اطبع عدد صحيح واحد: الناتج بعد التدوير.",
+    "output_format_en": "Print one integer: the rotated value.",
+    "constraints": [
+      "0 ≤ n ≤ 4,294,967,295",
+      "0 ≤ k ≤ 31",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "0 <= n <= 4,294,967,295",
+      "0 <= k <= 31",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "2 1\n",
+        "output": "1\n",
+        "explanation_ar": "البت الوحيد اتحرك خانة لليمين.",
+        "explanation_en": "The single bit moved one place right."
+      },
+      {
+        "input": "1 1\n",
+        "output": "2147483648\n",
+        "explanation_ar": "أقل بت دار ورجع لأعلى خانة.",
+        "explanation_en": "The lowest bit wrapped around to the top."
+      }
+    ],
+    "tests": [
+      {
+        "input": "2 1\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 1\n",
+        "is_sample": true
+      },
+      {
+        "input": "0 3\n"
+      },
+      {
+        "input": "12 2\n"
+      },
+      {
+        "input": "4294967295 5\n"
+      },
+      {
+        "input": "1 31\n"
+      },
+      {
+        "input": "1000000 0\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "الحركة",
+        "text": "التدوير لليمين k = (n >>> k) | (n << (32 - k))."
+      },
+      {
+        "level": 10,
+        "title": "القناع",
+        "text": "استخدم >>> 0 في النهاية عشان تفضل في 32 بت."
+      },
+      {
+        "level": 20,
+        "title": "الحالة k = 0",
+        "text": "الناتج هو n زي ما هو."
+      }
+    ],
+    "solution": "const [n, k] = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst value = n >>> 0;\nif (k === 0) {\n  console.log(value);\n} else {\n  console.log(((value >>> k) | (value << (32 - k))) >>> 0);\n}",
+    "brute": "const [n, k] = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nlet value = n >>> 0;\nfor (let step = 0; step < k; step += 1) {\n  const bottom = value & 1;\n  value = ((value >>> 1) | (bottom << 31)) >>> 0;\n}\nconsole.log(value);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Bitmask"
+    ]
+  },
+  {
+    "slug": "b2-bit-binary-gap",
+    "code": "A",
+    "title": "أطول فجوة في الثنائي",
+    "title_en": "Longest Binary Gap",
+    "topic": "Bitmask",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nفي التمثيل الثنائي لعدد صحيح موجب، الفجوة هي أطول سلسلة أصفار محصورة بين بتين مضبوطين.\n\nمعاك n، اطبع طول أطول فجوة. مثال: 9 = 1001، فيه فجوة طولها 2. ولو n = 15 = 1111 مفيش أصفار فالجواب 0. ولو n = 1 فالجواب 0.",
+    "statement_en": "## Problem\n\nIn the binary form of a positive integer, a gap is the longest run of zeros between two set bits.\n\nGiven n, print the length of its longest gap. Example: 9 is 1001, so the gap has length 2. For n = 15 = 1111 there are no zeros and the answer is 0. For n = 1 the answer is also 0.",
+    "input_format": "سطر واحد فيه عدد صحيح n.",
+    "input_format_en": "One line with a single integer n.",
+    "output_format": "اطبع عدد صحيح واحد: طول أطول فجوة.",
+    "output_format_en": "Print one integer: the length of the longest gap.",
+    "constraints": [
+      "1 ≤ n ≤ 1,000,000,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 <= n <= 1,000,000,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "9\n",
+        "output": "2\n",
+        "explanation_ar": "9 = 1001، وفيها صفرين بين البتين.",
+        "explanation_en": "9 is 1001, with two zeros between the ones."
+      },
+      {
+        "input": "15\n",
+        "output": "0\n",
+        "explanation_ar": "15 = 1111، مفيش أصفار.",
+        "explanation_en": "15 is 1111, with no zeros."
+      }
+    ],
+    "tests": [
+      {
+        "input": "9\n",
+        "is_sample": true
+      },
+      {
+        "input": "15\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n"
+      },
+      {
+        "input": "6\n"
+      },
+      {
+        "input": "529\n"
+      },
+      {
+        "input": "1000000000\n"
+      },
+      {
+        "input": "2\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "التمثيل الثنائي",
+        "text": "حوّل العدد لنص ثنائي وامشي عليه."
+      },
+      {
+        "level": 10,
+        "title": "عدّ الأصفار",
+        "text": "كل ما تشوف صفر بعد بت مضبوط زوّد العدّاد."
+      },
+      {
+        "level": 20,
+        "title": "اقطع",
+        "text": "أول ما تلاقي بت مضبوط تاني، قارن الطول بالأكبر وابدأ من جديد."
+      }
+    ],
+    "solution": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nconst bits = n.toString(2);\nlet best = 0;\nlet run = -1;\nfor (const ch of bits) {\n  if (ch === '1') {\n    if (run > best) best = run;\n    run = 0;\n  } else if (run >= 0) {\n    run += 1;\n  }\n}\nconsole.log(best);",
+    "brute": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nlet value = n;\nlet best = 0;\nlet zeros = 0;\nlet started = false;\nwhile (value > 0) {\n  const bit = value % 2;\n  if (bit === 1) {\n    if (started && zeros > best) best = zeros;\n    started = true;\n    zeros = 0;\n  } else if (started) {\n    zeros += 1;\n  }\n  value = Math.floor(value / 2);\n}\nconsole.log(best);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Bitmask"
+    ]
+  },
+  {
+    "slug": "b2-bit-alternating-bits-check",
+    "code": "A",
+    "title": "بتات متبادلة",
+    "title_en": "Alternating Bits",
+    "topic": "Bitmask",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nالعدد بتاته متبادلة لو كل بتين متجاورين في تمثيله الثنائي مختلفين، يعني الشكل 1010 أو 101 أو 10.\n\nمعاك n، اطبع YES لو البتات متبادلة وNO لو مش كده. مثال: 5 = 101 متبادل، و7 = 111 مش متبادل.",
+    "statement_en": "## Problem\n\nA number has alternating bits when every two neighbouring bits in its binary form differ, giving shapes like 1010, 101 or 10.\n\nGiven n, print YES when the bits alternate and NO otherwise. Example: 5 = 101 alternates, while 7 = 111 does not.",
+    "input_format": "سطر واحد فيه عدد صحيح n.",
+    "input_format_en": "One line with a single integer n.",
+    "output_format": "اطبع YES أو NO.",
+    "output_format_en": "Print YES or NO.",
+    "constraints": [
+      "1 ≤ n ≤ 1,000,000,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 <= n <= 1,000,000,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "5\n",
+        "output": "YES\n",
+        "explanation_ar": "5 = 101، فكل بتين متجاورين مختلفين.",
+        "explanation_en": "5 is 101, so every neighbouring pair differs."
+      },
+      {
+        "input": "7\n",
+        "output": "NO\n",
+        "explanation_ar": "7 = 111، وفيه بتين متجاورين متساويين.",
+        "explanation_en": "7 is 111, with two equal neighbours."
+      }
+    ],
+    "tests": [
+      {
+        "input": "5\n",
+        "is_sample": true
+      },
+      {
+        "input": "7\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n"
+      },
+      {
+        "input": "2\n"
+      },
+      {
+        "input": "10\n"
+      },
+      {
+        "input": "1000000000\n"
+      },
+      {
+        "input": "21\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "قارن كل بت باللي بعده",
+        "text": "الشرط إن البت الحالي يختلف عن البت اللي بعده."
+      },
+      {
+        "level": 10,
+        "title": "حيلة",
+        "text": "لو الإزاحة n ^ (n >> 1) كلها بتات مضبوطة، فالبتات متبادلة."
+      },
+      {
+        "level": 20,
+        "title": "أو نص ثنائي",
+        "text": "حوّل لنص ثنائي واتأكد إن مفيش حرفين متساويين متجاورين."
+      }
+    ],
+    "solution": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nconst bits = n.toString(2);\nlet ok = true;\nfor (let i = 1; i < bits.length; i += 1) {\n  if (bits[i] === bits[i - 1]) {\n    ok = false;\n    break;\n  }\n}\nconsole.log(ok ? 'YES' : 'NO');",
+    "brute": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nconst mixed = n ^ (n >> 1);\nconst allOnes = (mixed & (mixed + 1)) === 0;\nconsole.log(allOnes ? 'YES' : 'NO');",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Bitmask"
+    ]
+  },
+  {
+    "slug": "b2-bit-swap-nibbles",
+    "code": "A",
+    "title": "تبديل النبلات",
+    "title_en": "Swap Nibbles",
+    "topic": "Bitmask",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nالبتة الواحدة في النظام الثنائي، والنبل هو 4 بتات. معاك عدد صحيح من 0 لـ 255 (بايت واحد).\n\nعايز تبدل النبل الأعلى بالنبل الأقل: النبل الأعلى يروح مكان الأقل والعكس. مثال: 0x12 = 00010010، بعد التبديل يبقى 0x21 = 00100001، يعني 33.",
+    "statement_en": "## Problem\n\nA nibble is 4 bits. You are given an integer from 0 to 255, a single byte.\n\nSwap the high nibble with the low nibble: the high one moves to the low position and the other way round. Example: 0x12 = 00010010 becomes 0x21 = 00100001, which is 33.",
+    "input_format": "سطر واحد فيه عدد صحيح n من 0 لـ 255.",
+    "input_format_en": "One line with an integer n from 0 to 255.",
+    "output_format": "اطبع عدد صحيح واحد: العدد بعد التبديل.",
+    "output_format_en": "Print one integer: the value after the swap.",
+    "constraints": [
+      "0 ≤ n ≤ 255",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "0 <= n <= 255",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "18\n",
+        "output": "33\n",
+        "explanation_ar": "18 = 0x12 = 00010010، وبعد التبديل 0x21 = 33.",
+        "explanation_en": "18 is 0x12 = 00010010, and after the swap it is 0x21 = 33."
+      },
+      {
+        "input": "240\n",
+        "output": "15\n",
+        "explanation_ar": "240 = 11110000، وبعد التبديل 00001111 = 15.",
+        "explanation_en": "240 is 11110000, and after the swap it is 00001111 = 15."
+      }
+    ],
+    "tests": [
+      {
+        "input": "18\n",
+        "is_sample": true
+      },
+      {
+        "input": "240\n",
+        "is_sample": true
+      },
+      {
+        "input": "0\n"
+      },
+      {
+        "input": "255\n"
+      },
+      {
+        "input": "1\n"
+      },
+      {
+        "input": "170\n"
+      },
+      {
+        "input": "128\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "افصل النبلين",
+        "text": "النبل الأعلى = n >> 4، والأقل = n & 15."
+      },
+      {
+        "level": 10,
+        "title": "بدل",
+        "text": "الناتج = (الأقل << 4) | الأعلى."
+      },
+      {
+        "level": 20,
+        "title": "التأكد",
+        "text": "الناتج لازم يفضل في المدى من 0 لـ 255."
+      }
+    ],
+    "solution": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nconst high = n >> 4;\nconst low = n & 15;\nconsole.log((low << 4) | high);",
+    "brute": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nconst bits = n.toString(2).padStart(8, '0');\nconst swapped = bits.slice(4) + bits.slice(0, 4);\nconsole.log(parseInt(swapped, 2));",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Bitmask"
+    ]
+  },
+  {
+    "slug": "b2-bit-trailing-ones-count",
+    "code": "A",
+    "title": "عدد الآحاد المتتالية",
+    "title_en": "Trailing Ones",
+    "topic": "Bitmask",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nمعاك عدد صحيح غير سالب n. عايز عدد الآحاد المتتالية في آخر التمثيل الثنائي، يعني من أقل بت وطالع لحد أول صفر.\n\nمثال: 7 = 111 فيه 3 آحاد متتالية، و12 = 1100 مفيش ولا واحد في الآخر فالجواب 0، و11 = 1011 فيه 2.",
+    "statement_en": "## Problem\n\nGiven a non-negative integer n, count the consecutive ones at the end of its binary form, starting from the lowest bit and stopping at the first zero.\n\nExample: 7 = 111 has 3 trailing ones, 12 = 1100 has 0, and 11 = 1011 has 2.",
+    "input_format": "سطر واحد فيه عدد صحيح n.",
+    "input_format_en": "One line with a single integer n.",
+    "output_format": "اطبع عدد صحيح واحد: عدد الآحاد المتتالية في الآخر.",
+    "output_format_en": "Print one integer: the number of trailing ones.",
+    "constraints": [
+      "0 ≤ n ≤ 1,000,000,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "0 <= n <= 1,000,000,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "7\n",
+        "output": "3\n",
+        "explanation_ar": "7 = 111، كل بتاته آحاد.",
+        "explanation_en": "7 is 111, all ones."
+      },
+      {
+        "input": "12\n",
+        "output": "0\n",
+        "explanation_ar": "12 = 1100، آخر بتين أصفار.",
+        "explanation_en": "12 is 1100, ending in two zeros."
+      }
+    ],
+    "tests": [
+      {
+        "input": "7\n",
+        "is_sample": true
+      },
+      {
+        "input": "12\n",
+        "is_sample": true
+      },
+      {
+        "input": "0\n"
+      },
+      {
+        "input": "1\n"
+      },
+      {
+        "input": "11\n"
+      },
+      {
+        "input": "1000000000\n"
+      },
+      {
+        "input": "255\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "افحص من الآخر",
+        "text": "لو آخر بت صفر، الجواب صفر."
+      },
+      {
+        "level": 10,
+        "title": "اقسم على 2",
+        "text": "كل مرة العدد فردي زوّد العدّاد واقسم على 2."
+      },
+      {
+        "level": 20,
+        "title": "حيلة",
+        "text": "عدد الآحاد المتتالية = عدد الأصفار المتتالية في n + 1 بعد قلب البتات... أو ببساطة (n + 1) & -(n + 1) بيديك أول صفر."
+      }
+    ],
+    "solution": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nlet x = n;\nlet count = 0;\nwhile (x % 2 === 1) {\n  count += 1;\n  x = Math.floor(x / 2);\n}\nconsole.log(count);",
+    "brute": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nconst bits = n.toString(2);\nlet count = 0;\nfor (let i = bits.length - 1; i >= 0; i -= 1) {\n  if (bits[i] !== '1') break;\n  count += 1;\n}\nconsole.log(count);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Bitmask"
+    ]
+  },
+  {
+    "slug": "b2-bit-extract-bit-range",
+    "code": "A",
+    "title": "استخراج مدى بتات",
+    "title_en": "Extract a Bit Range",
+    "topic": "Bitmask",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nمعاك عدد صحيح n وحدين l و r (بترقيم من 0 لأقل بت). عايز تستخرج البتات من l لـ r شاملين، وترجعهم كعدد صحيح في آخر الخانات.\n\nمثال: n = 182 = 10110110، لو l = 1 و r = 4، البتات هي 1011 (من الخانة 1 لـ 4) وقيمتها 11.",
+    "statement_en": "## Problem\n\nGiven an integer n and two bounds l and r (counting from 0 at the lowest bit), extract the bits from l to r inclusive and return them as an integer in the lowest positions.\n\nExample: n = 182 = 10110110. With l = 1 and r = 4 the bits are 1011 and their value is 11.",
+    "input_format": "سطر واحد فيه تلات أعداد صحيحة n و l و r، مع l ≤ r.",
+    "input_format_en": "One line with three integers n, l and r, with l <= r.",
+    "output_format": "اطبع عدد صحيح واحد: قيمة البتات المستخرجة.",
+    "output_format_en": "Print one integer: the value of the extracted bits.",
+    "constraints": [
+      "0 ≤ n ≤ 1,000,000,000",
+      "0 ≤ l ≤ r ≤ 30",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "0 <= n <= 1,000,000,000",
+      "0 <= l <= r <= 30",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "182 1 4\n",
+        "output": "11\n",
+        "explanation_ar": "البحث في 10110110 من الخانة 1 لـ 4 بيدّي 1011 = 11.",
+        "explanation_en": "Reading 10110110 from position 1 to 4 gives 1011 = 11."
+      },
+      {
+        "input": "5 0 0\n",
+        "output": "1\n",
+        "explanation_ar": "أقل بت في 5 = 101 هو 1.",
+        "explanation_en": "The lowest bit of 5 = 101 is 1."
+      }
+    ],
+    "tests": [
+      {
+        "input": "182 1 4\n",
+        "is_sample": true
+      },
+      {
+        "input": "5 0 0\n",
+        "is_sample": true
+      },
+      {
+        "input": "0 0 5\n"
+      },
+      {
+        "input": "255 0 7\n"
+      },
+      {
+        "input": "1000000000 3 9\n"
+      },
+      {
+        "input": "1024 10 10\n"
+      },
+      {
+        "input": "7 1 2\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "ازح لتحت",
+        "text": "أول حاجة: n >> l بيجيب البتات في مكانها الصح."
+      },
+      {
+        "level": 10,
+        "title": "قناع",
+        "text": "بعد الإزاحة، القناع (1 << (r - l + 1)) - 1 بيخلي الطول المطلوب بس."
+      },
+      {
+        "level": 20,
+        "title": "احتياط",
+        "text": "استخدم >>> 0 لو الإزاحة عدّت 31."
+      }
+    ],
+    "solution": "const [n, l, r] = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst width = r - l + 1;\nconst mask = width >= 31 ? 0x7fffffff : (1 << width) - 1;\nconsole.log((n >>> l) & mask);",
+    "brute": "const [n, l, r] = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst bits = n.toString(2).padStart(32, '0');\nconst slice = bits.slice(32 - r - 1, 32 - l);\nconsole.log(slice.length ? parseInt(slice, 2) : 0);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Bitmask"
+    ]
+  },
+  {
+    "slug": "b2-bit-set-bit-range",
+    "code": "A",
+    "title": "ضبط مدى بتات",
+    "title_en": "Set a Bit Range",
+    "topic": "Bitmask",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nمعاك عدد صحيح n وحدين l و r. عايز تضبط كل البتات من l لـ r (شاملين) على 1، وتسيب باقي البتات زي ما هي.\n\nمثال: n = 8 = 1000، لو l = 0 و r = 2، البتات التلاتة الأولى بتضبط فيبقى 1111 = 15. ولو n = 5 = 101 و l = 1 و r = 1، الناتج 7.",
+    "statement_en": "## Problem\n\nGiven an integer n and two bounds l and r, set every bit from l to r inclusive to 1 and leave the other bits unchanged.\n\nExample: n = 8 = 1000 with l = 0 and r = 2 sets the lowest three bits, giving 1111 = 15. For n = 5 = 101 with l = 1 and r = 1 the answer is 7.",
+    "input_format": "سطر واحد فيه تلات أعداد صحيحة n و l و r، مع l ≤ r.",
+    "input_format_en": "One line with three integers n, l and r, with l <= r.",
+    "output_format": "اطبع عدد صحيح واحد: الناتج.",
+    "output_format_en": "Print one integer: the result.",
+    "constraints": [
+      "0 ≤ n ≤ 1,000,000,000",
+      "0 ≤ l ≤ r ≤ 30",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "0 <= n <= 1,000,000,000",
+      "0 <= l <= r <= 30",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "8 0 2\n",
+        "output": "15\n",
+        "explanation_ar": "1000 بعد ضبط البتات 0 و1 و2 يبقى 1111 = 15.",
+        "explanation_en": "1000 with bits 0, 1 and 2 set becomes 1111 = 15."
+      },
+      {
+        "input": "5 1 1\n",
+        "output": "7\n",
+        "explanation_ar": "101 وضبط البت 1 بيدّي 111 = 7.",
+        "explanation_en": "101 with bit 1 set gives 111 = 7."
+      }
+    ],
+    "tests": [
+      {
+        "input": "8 0 2\n",
+        "is_sample": true
+      },
+      {
+        "input": "5 1 1\n",
+        "is_sample": true
+      },
+      {
+        "input": "0 0 30\n"
+      },
+      {
+        "input": "1024 0 0\n"
+      },
+      {
+        "input": "1000000000 5 10\n"
+      },
+      {
+        "input": "7 3 3\n"
+      },
+      {
+        "input": "0 2 2\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "اقناع المدى",
+        "text": "المدى بيتمثل بقناع فيه 1 من l لـ r."
+      },
+      {
+        "level": 10,
+        "title": "بناء القناع",
+        "text": "((1 << (r - l + 1)) - 1) << l."
+      },
+      {
+        "level": 20,
+        "title": "الدمج",
+        "text": "n | القناع."
+      }
+    ],
+    "solution": "const [n, l, r] = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst width = r - l + 1;\nconst ones = width >= 31 ? 0x7fffffff : (1 << width) - 1;\nconst mask = (ones << l) >>> 0;\nconsole.log((n | mask) >>> 0);",
+    "brute": "const [n, l, r] = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nlet value = n;\nfor (let bit = l; bit <= r; bit += 1) {\n  value = value | (1 << bit);\n}\nconsole.log(value >>> 0);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Bitmask"
+    ]
+  },
+  {
+    "slug": "b2-bit-clear-bit-range",
+    "code": "A",
+    "title": "تفريغ مدى بتات",
+    "title_en": "Clear a Bit Range",
+    "topic": "Bitmask",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nمعاك عدد صحيح n وحدين l و r. عايز تصفّر كل البتات من l لـ r (شاملين)، وتسيب باقي البتات زي ما هي.\n\nمثال: n = 255 = 11111111، لو l = 4 و r = 7، الناتج 15 = 00001111. ولو n = 7 و l = 0 و r = 2، الناتج 0.",
+    "statement_en": "## Problem\n\nGiven an integer n and two bounds l and r, clear every bit from l to r inclusive to zero and leave the other bits unchanged.\n\nExample: n = 255 = 11111111 with l = 4 and r = 7 gives 15 = 00001111. For n = 7 with l = 0 and r = 2 the answer is 0.",
+    "input_format": "سطر واحد فيه تلات أعداد صحيحة n و l و r، مع l ≤ r.",
+    "input_format_en": "One line with three integers n, l and r, with l <= r.",
+    "output_format": "اطبع عدد صحيح واحد: الناتج.",
+    "output_format_en": "Print one integer: the result.",
+    "constraints": [
+      "0 ≤ n ≤ 1,000,000,000",
+      "0 ≤ l ≤ r ≤ 30",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "0 <= n <= 1,000,000,000",
+      "0 <= l <= r <= 30",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "255 4 7\n",
+        "output": "15\n",
+        "explanation_ar": "أعلى أربع بتات اتصفّرت، فباقي 00001111 = 15.",
+        "explanation_en": "The top four bits were cleared, leaving 00001111 = 15."
+      },
+      {
+        "input": "7 0 2\n",
+        "output": "0\n",
+        "explanation_ar": "كل البتات كانت في المدى فاتصفّرت.",
+        "explanation_en": "Every bit was inside the range and got cleared."
+      }
+    ],
+    "tests": [
+      {
+        "input": "255 4 7\n",
+        "is_sample": true
+      },
+      {
+        "input": "7 0 2\n",
+        "is_sample": true
+      },
+      {
+        "input": "0 0 5\n"
+      },
+      {
+        "input": "1024 10 10\n"
+      },
+      {
+        "input": "1000000000 0 0\n"
+      },
+      {
+        "input": "7 3 3\n"
+      },
+      {
+        "input": "170 2 5\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "قناع معكوس",
+        "text": "اعمل قناع المدى وبعدين اقلبه."
+      },
+      {
+        "level": 10,
+        "title": "القلب",
+        "text": "الباقي = n & ~القناع."
+      },
+      {
+        "level": 20,
+        "title": "الحساب",
+        "text": "القناع = ((1 << (r - l + 1)) - 1) << l، والقلب بيخلي البتات بره المدى بس."
+      }
+    ],
+    "solution": "const [n, l, r] = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst width = r - l + 1;\nconst ones = width >= 31 ? 0x7fffffff : (1 << width) - 1;\nconst mask = (ones << l) >>> 0;\nconsole.log((n & ~mask) >>> 0);",
+    "brute": "const [n, l, r] = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nlet value = n;\nfor (let bit = l; bit <= r; bit += 1) {\n  value = value & ~(1 << bit);\n}\nconsole.log(value >>> 0);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Bitmask"
+    ]
+  },
+  {
+    "slug": "b2-bit-kth-set-bit-index",
+    "code": "A",
+    "title": "موضع البت المضبوط رقم k",
+    "title_en": "Position of the k-th Set Bit",
+    "topic": "Bitmask",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nمعاك عدد صحيح غير سالب n وعدد k. عايز موضع البت المضبوط رقم k في التمثيل الثنائي، بترقيم من 0 لأقل بت.\n\nمثال: n = 10 = 1010، البتات المضبوطة في المواضع 1 و3. فـ k = 1 بيدي 1، و k = 2 بيدي 3. لو العدد فيه أقل من k بتات مضبوطة اطبع -1.",
+    "statement_en": "## Problem\n\nGiven a non-negative integer n and a count k, find the position of the k-th set bit in its binary form, counting from 0 at the lowest bit.\n\nExample: n = 10 = 1010 has set bits at positions 1 and 3. So k = 1 gives 1 and k = 2 gives 3. When n has fewer than k set bits, print -1.",
+    "input_format": "سطر واحد فيه عددين صحيحين n و k.",
+    "input_format_en": "One line with two integers n and k.",
+    "output_format": "اطبع عدد صحيح واحد: الموضع، أو -1.",
+    "output_format_en": "Print one integer: the position, or -1.",
+    "constraints": [
+      "0 ≤ n ≤ 1,000,000,000",
+      "1 ≤ k ≤ 31",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "0 <= n <= 1,000,000,000",
+      "1 <= k <= 31",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "10 2\n",
+        "output": "3\n",
+        "explanation_ar": "10 = 1010، والبت المضبوط التاني في الموضع 3.",
+        "explanation_en": "10 is 1010, and the second set bit sits at position 3."
+      },
+      {
+        "input": "8 2\n",
+        "output": "-1\n",
+        "explanation_ar": "8 = 1000 فيه بت مضبوط واحد بس.",
+        "explanation_en": "8 is 1000 with a single set bit."
+      }
+    ],
+    "tests": [
+      {
+        "input": "10 2\n",
+        "is_sample": true
+      },
+      {
+        "input": "8 2\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 1\n"
+      },
+      {
+        "input": "7 3\n"
+      },
+      {
+        "input": "1000000000 5\n"
+      },
+      {
+        "input": "0 1\n"
+      },
+      {
+        "input": "1023 10\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "امشي بت بت",
+        "text": "اقرا البتات من الأقل وعدّ المضبوط منها."
+      },
+      {
+        "level": 10,
+        "title": "الإزاحة",
+        "text": "البت في الموضع p قيمته (n >> p) & 1."
+      },
+      {
+        "level": 20,
+        "title": "التوقف",
+        "text": "أول ما العدّاد يوصل لـ k اطبع الموضع."
+      }
+    ],
+    "solution": "const [n, k] = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nlet seen = 0;\nlet answer = -1;\nfor (let pos = 0; pos < 31; pos += 1) {\n  if (((n >>> pos) & 1) === 1) {\n    seen += 1;\n    if (seen === k) {\n      answer = pos;\n      break;\n    }\n  }\n}\nconsole.log(answer);",
+    "brute": "const [n, k] = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst bits = n.toString(2).split('').reverse();\nlet seen = 0;\nlet answer = -1;\nfor (let i = 0; i < bits.length; i += 1) {\n  if (bits[i] === '1') {\n    seen += 1;\n    if (seen === k) {\n      answer = i;\n      break;\n    }\n  }\n}\nconsole.log(answer);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Bitmask"
+    ]
+  }
+]

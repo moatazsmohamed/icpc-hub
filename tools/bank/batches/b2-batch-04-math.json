@@ -1,0 +1,1247 @@
+[
+  {
+    "slug": "b2-math-matrix-diagonal-difference",
+    "code": "A",
+    "title": "فرق القطرين",
+    "title_en": "Diagonal Difference",
+    "topic": "Math",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nمعاك مصفوفة مربعة n×n. القطر الرئيسي بيمشي من الركن الأعلى شمال للركن الأسفل يمين، والقطر التاني بيمشي من الركن الأعلى يمين للأسفل شمال.\n\nاحسب مجموع كل قطر، وبعدين اطبع الفرق بينهم بالمطلق (الأكبر ناقص الأصغر). العنصر اللي في النص لما n فردية بيتحسب في الاتنين.",
+    "statement_en": "## Problem\n\nYou are given an n x n square matrix. The main diagonal runs from the top-left corner to the bottom-right, and the other diagonal runs from the top-right to the bottom-left.\n\nSum each diagonal and print the absolute difference between the two sums (the larger minus the smaller). The middle element when n is odd belongs to both diagonals.",
+    "input_format": "السطر الأول فيه n. بعدهم n سطر، كل سطر فيه n عدد صحيح.",
+    "input_format_en": "The first line has n. Then n lines follow, each with n integers.",
+    "output_format": "اطبع عدد صحيح واحد: الفرق المطلق بين مجموع القطرين.",
+    "output_format_en": "Print one integer: the absolute difference between the two diagonal sums.",
+    "constraints": [
+      "1 ≤ n ≤ 1,000",
+      "-1,000,000 ≤ كل عنصر ≤ 1,000,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 ≤ n <= 1,000",
+      "-1,000,000 ≤ every element ≤ 1,000,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "3\n1 2 3\n4 5 6\n7 8 9\n",
+        "output": "0\n",
+        "explanation_ar": "القطر الرئيسي 1 + 5 + 9 = 15 والتاني 3 + 5 + 7 = 15، فالفرق صفر.",
+        "explanation_en": "The main diagonal is 1 + 5 + 9 = 15 and the other is 3 + 5 + 7 = 15, so the difference is zero."
+      },
+      {
+        "input": "2\n1 2\n3 4\n",
+        "output": "0\n",
+        "explanation_ar": "1 + 4 = 5 و2 + 3 = 5، فالفرق صفر.",
+        "explanation_en": "1 + 4 = 5 and 2 + 3 = 5, so the difference is zero."
+      }
+    ],
+    "tests": [
+      {
+        "input": "3\n1 2 3\n4 5 6\n7 8 9\n",
+        "is_sample": true
+      },
+      {
+        "input": "2\n1 2\n3 4\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n7\n"
+      },
+      {
+        "input": "3\n1 2 3\n4 5 6\n7 8 10\n"
+      },
+      {
+        "input": "2\n-1 5\n5 -1\n"
+      },
+      {
+        "input": "4\n1 1 1 1\n1 1 1 1\n1 1 1 1\n1 1 1 1\n"
+      },
+      {
+        "input": "3\n-5 0 0\n0 -5 0\n0 0 -5\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "فهرسين في لفة واحدة",
+        "text": "في الصف i، عنصر القطر الرئيسي عند العمود i وعنصر القطر التاني عند العمود n-1-i."
+      },
+      {
+        "level": 10,
+        "title": "اجمع الاتنين",
+        "text": "خلي مجموعين منفصلين وانت بتقرا الصفوف."
+      },
+      {
+        "level": 20,
+        "title": "الفرق",
+        "text": "بعد الجمع اطرح الصغير من الكبير."
+      }
+    ],
+    "solution": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst n = Number(lines[0].trim());\nlet main = 0;\nlet anti = 0;\nfor (let i = 0; i < n; i += 1) {\n  const row = lines[1 + i].trim().split(/\\s+/).map(Number);\n  main += row[i];\n  anti += row[n - 1 - i];\n}\nconsole.log(Math.abs(main - anti));",
+    "brute": "const data = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = data[0];\nconst cells = data.slice(1);\nconst at = (i, j) => cells[i * n + j];\nconst d1 = [];\nconst d2 = [];\nfor (let i = 0; i < n; i += 1) {\n  d1.push(at(i, i));\n  d2.push(at(i, n - 1 - i));\n}\nconst sum = (arr) => arr.reduce((a, b) => a + b, 0);\nconst diff = sum(d1) - sum(d2);\nconsole.log(diff < 0 ? -diff : diff);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Math",
+      "Matrix"
+    ]
+  },
+  {
+    "slug": "b2-math-symmetric-matrix-check",
+    "code": "A",
+    "title": "مصفوفة متماثلة",
+    "title_en": "Symmetric Matrix Check",
+    "topic": "Math",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nالمصفوفة المربعة متماثلة لو كانت مساوية لمنقولها، يعني العنصر اللي في الصف i والعمود j بيساوي العنصر اللي في الصف j والعمود i لكل i و j.\n\nمعاك مصفوفة n×n، اطبع YES لو متماثلة وNO لو مش متماثلة. كل مصفوفة قطرية متماثلة دايمًا.",
+    "statement_en": "## Problem\n\nA square matrix is symmetric when it equals its transpose: the element in row i and column j equals the element in row j and column i, for every i and j.\n\nGiven an n x n matrix, print YES when it is symmetric and NO otherwise. Every diagonal matrix is always symmetric.",
+    "input_format": "السطر الأول فيه n. بعدهم n سطر، كل سطر فيه n عدد صحيح.",
+    "input_format_en": "The first line has n. Then n lines follow, each with n integers.",
+    "output_format": "اطبع YES أو NO.",
+    "output_format_en": "Print YES or NO.",
+    "constraints": [
+      "1 ≤ n ≤ 500",
+      "-1,000,000 ≤ كل عنصر ≤ 1,000,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 ≤ n <= 500",
+      "-1,000,000 ≤ every element ≤ 1,000,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "2\n1 2\n2 3\n",
+        "output": "YES\n",
+        "explanation_ar": "العنصر (1,2) = 2 و(2,1) = 2، فالمصفوفة متماثلة.",
+        "explanation_en": "Element (1,2) is 2 and (2,1) is 2, so the matrix is symmetric."
+      },
+      {
+        "input": "2\n1 2\n3 4\n",
+        "output": "NO\n",
+        "explanation_ar": "العنصر (1,2) = 2 لكن (2,1) = 3.",
+        "explanation_en": "Element (1,2) is 2 but (2,1) is 3."
+      }
+    ],
+    "tests": [
+      {
+        "input": "2\n1 2\n2 3\n",
+        "is_sample": true
+      },
+      {
+        "input": "2\n1 2\n3 4\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n5\n"
+      },
+      {
+        "input": "3\n1 0 0\n0 2 0\n0 0 3\n"
+      },
+      {
+        "input": "3\n1 2 3\n2 4 5\n3 5 6\n"
+      },
+      {
+        "input": "3\n1 2 3\n2 4 5\n3 5 7\n"
+      },
+      {
+        "input": "2\n0 0\n0 0\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "قارن نصف المصفوفة",
+        "text": "يكفي تفحص العناصر اللي فوق القطر وتقارنها باللي تحته."
+      },
+      {
+        "level": 10,
+        "title": "اقرا المصفوفة كاملة",
+        "text": "اقرا الصفوف في مصفوفة ثنائية الأبعاد الأول."
+      },
+      {
+        "level": 20,
+        "title": "أول اختلاف",
+        "text": "أول ما تلاقي زوج مش متساوي اطبع NO واقف."
+      }
+    ],
+    "solution": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst n = Number(lines[0].trim());\nconst m = [];\nfor (let i = 0; i < n; i += 1) m.push(lines[1 + i].trim().split(/\\s+/).map(Number));\nlet ok = true;\nfor (let i = 0; i < n && ok; i += 1) {\n  for (let j = i + 1; j < n; j += 1) {\n    if (m[i][j] !== m[j][i]) {\n      ok = false;\n      break;\n    }\n  }\n}\nconsole.log(ok ? 'YES' : 'NO');",
+    "brute": "const data = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = data[0];\nconst cells = data.slice(1);\nconst flat = (i, j) => cells[i * n + j];\nlet bad = 0;\nfor (let i = 0; i < n; i += 1) {\n  for (let j = 0; j < n; j += 1) {\n    if (flat(i, j) !== flat(j, i)) bad += 1;\n  }\n}\nconsole.log(bad === 0 ? 'YES' : 'NO');",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Math",
+      "Matrix"
+    ]
+  },
+  {
+    "slug": "b2-math-geometric-sum-mod",
+    "code": "A",
+    "title": "مجموع متسلسلة هندسية",
+    "title_en": "Geometric Series Sum",
+    "topic": "Math",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nمعاك a و r و n. عايز مجموع أول n حد من المتسلسلة الهندسية: a + a·r + a·r² + ... + a·r^(n-1)، بس modulo 1,000,000,007.\n\nالأرقام بتكبر بسرعة، فممنوع تحسب القوة كاملة. استخدم القوة السريعة واجمع بالطريقة اللي تخليك في مدى آمن.",
+    "statement_en": "## Problem\n\nGiven a, r and n, compute the sum of the first n terms of the geometric series: a + a*r + a*r^2 + ... + a*r^(n-1), modulo 1,000,000,007.\n\nThe numbers grow fast, so the full power must never be computed. Use fast exponentiation and keep every step inside a safe range.",
+    "input_format": "سطر واحد فيه تلات أعداد صحيحة a و r و n.",
+    "input_format_en": "One line with three integers a, r and n.",
+    "output_format": "اطبع عدد صحيح واحد: المجموع modulo 1,000,000,007.",
+    "output_format_en": "Print one integer: the sum modulo 1,000,000,007.",
+    "constraints": [
+      "0 ≤ a ≤ 1,000,000,000",
+      "0 ≤ r ≤ 1,000,000,000",
+      "1 ≤ n ≤ 100,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "0 ≤ a <= 1,000,000,000",
+      "0 ≤ r <= 1,000,000,000",
+      "1 <= n <= 100,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "2 3 4\n",
+        "output": "80\n",
+        "explanation_ar": "2 + 6 + 18 + 54 = 80.",
+        "explanation_en": "2 + 6 + 18 + 54 = 80."
+      },
+      {
+        "input": "5 1 3\n",
+        "output": "15\n",
+        "explanation_ar": "5 + 5 + 5 = 15، لأن r = 1.",
+        "explanation_en": "5 + 5 + 5 = 15, because r = 1."
+      }
+    ],
+    "tests": [
+      {
+        "input": "2 3 4\n",
+        "is_sample": true
+      },
+      {
+        "input": "5 1 3\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 2 10\n"
+      },
+      {
+        "input": "7 0 5\n"
+      },
+      {
+        "input": "1000000000 1000000000 100000\n"
+      },
+      {
+        "input": "0 5 7\n"
+      },
+      {
+        "input": "3 2 1\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "مجموع القوى",
+        "text": "لو عرفت مجموع r^i من 0 لـ n-1، اضربه في a."
+      },
+      {
+        "level": 10,
+        "title": "التضعيف",
+        "text": "مجموع أول 2k حد = مجموع أول k حد × (1 + r^k)."
+      },
+      {
+        "level": 20,
+        "title": "الضرب الآمن",
+        "text": "كل ضرب خده modulo 1e9+7، واستخدم BigInt عشان الضرب ما يعديش 2^53."
+      }
+    ],
+    "solution": "const [a, r, n] = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map((x) => BigInt(x));\nconst MOD = 1000000007n;\nconst powMod = (base, exp) => {\n  let result = 1n;\n  let b = base % MOD;\n  let e = exp;\n  while (e > 0n) {\n    if (e % 2n === 1n) result = (result * b) % MOD;\n    b = (b * b) % MOD;\n    e /= 2n;\n  }\n  return result;\n};\nconst geo = (base, count) => {\n  if (count === 0n) return 0n;\n  if (count % 2n === 0n) {\n    const half = geo(base, count / 2n);\n    return (half * ((1n + powMod(base, count / 2n)) % MOD)) % MOD;\n  }\n  return (geo(base, count - 1n) + powMod(base, count - 1n)) % MOD;\n};\nconsole.log(((a % MOD) * geo(r, n) % MOD).toString());",
+    "brute": "const [a, r, n] = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map((x) => BigInt(x));\nconst MOD = 1000000007n;\nlet term = a % MOD;\nlet total = 0n;\nfor (let i = 0n; i < n; i += 1n) {\n  total = (total + term) % MOD;\n  term = (term * r) % MOD;\n}\nconsole.log(total.toString());",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Math",
+      "Modular Arithmetic"
+    ]
+  },
+  {
+    "slug": "b2-math-arithmetic-progression-sum",
+    "code": "A",
+    "title": "مجموع متتالية حسابية",
+    "title_en": "Arithmetic Progression Sum",
+    "topic": "Math",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nمتتالية حسابية أول حد فيها a والفرق الثابت بين الحدود d، وعدد حدودها n. الحد الأخير هو a + (n-1)·d، والمجموع هو n × (أول حد + آخر حد) / 2.\n\nمعاك a و d و n، اطبع مجموع الحدود. الحدود ممكن تكون سالبة، فخد بالك من الإشارة.",
+    "statement_en": "## Problem\n\nAn arithmetic progression starts at a, steps by a constant d, and has n terms. The last term is a + (n-1)*d, and the sum is n times (first + last) divided by 2.\n\nGiven a, d and n, print the sum of the terms. Terms can be negative, so mind the sign.",
+    "input_format": "سطر واحد فيه تلات أعداد صحيحة a و d و n.",
+    "input_format_en": "One line with three integers a, d and n.",
+    "output_format": "اطبع عدد صحيح واحد: مجموع حدود المتتالية.",
+    "output_format_en": "Print one integer: the sum of the terms.",
+    "constraints": [
+      "-1,000,000 ≤ a, d ≤ 1,000,000",
+      "1 ≤ n ≤ 1,000,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "-1,000,000 <= a, d <= 1,000,000",
+      "1 <= n <= 1,000,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "1 2 5\n",
+        "output": "25\n",
+        "explanation_ar": "الحدود 1 3 5 7 9 ومجموعها 25.",
+        "explanation_en": "The terms are 1, 3, 5, 7, 9 and they sum to 25."
+      },
+      {
+        "input": "10 -3 4\n",
+        "output": "22\n",
+        "explanation_ar": "الحدود 10 7 4 1 ومجموعها 22.",
+        "explanation_en": "The terms are 10, 7, 4, 1 and they sum to 22."
+      }
+    ],
+    "tests": [
+      {
+        "input": "1 2 5\n",
+        "is_sample": true
+      },
+      {
+        "input": "10 -3 4\n",
+        "is_sample": true
+      },
+      {
+        "input": "0 0 1000000\n"
+      },
+      {
+        "input": "-5 1 3\n"
+      },
+      {
+        "input": "1000000 1000000 1000000\n"
+      },
+      {
+        "input": "7 0 1\n"
+      },
+      {
+        "input": "-1000000 -1000000 999999\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "حد أخير",
+        "text": "آخر حد = a + (n-1) × d."
+      },
+      {
+        "level": 10,
+        "title": "الصيغة",
+        "text": "المجموع = n × (a + last) / 2، والضرب قبل القسمة بيخلي الناتج صحيح."
+      },
+      {
+        "level": 20,
+        "title": "الأرقام الكبيرة",
+        "text": "المجموع ممكن يعدي 2^53، فاستخدم BigInt."
+      }
+    ],
+    "solution": "const [a, d, n] = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map((x) => BigInt(x));\nconst last = a + (n - 1n) * d;\nconsole.log(((n * (a + last)) / 2n).toString());",
+    "brute": "const [a, d, n] = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map((x) => BigInt(x));\nlet term = a;\nlet total = 0n;\nfor (let i = 0n; i < n; i += 1n) {\n  total += term;\n  term += d;\n}\nconsole.log(total.toString());",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Math"
+    ]
+  },
+  {
+    "slug": "b2-math-count-digit-occurrences",
+    "code": "A",
+    "title": "عدّ ظهور رقم",
+    "title_en": "Count Digit Occurrences",
+    "topic": "Math",
+    "difficulty": "Hard",
+    "statement_ar": "## المسألة\n\nمعاك n ورقم k (من 0 لـ 9). عايز تعرف كام مرة الرقم k بيظهر لو كتبت كل الأعداد من 1 لـ n ورا بعض في النظام العشري.\n\nمثال: من 1 لـ 20 والرقم 1 بيظهر 12 مرة: في 1 و10 و11 (مرتين) و12 لحد 19. الأعداد بتتكتب من غير أصفار في الأول، فـ 07 مش 7.",
+    "statement_en": "## Problem\n\nGiven n and a digit k (from 0 to 9), count how many times k appears when you write every number from 1 to n in decimal, one after another.\n\nExample: from 1 to 20 the digit 1 appears 12 times: in 1, 10, 11 (twice) and 12 through 19. Numbers are written without leading zeros, so 07 is just 7.",
+    "input_format": "سطر واحد فيه عددين صحيحين n و k.",
+    "input_format_en": "One line with two integers n and k.",
+    "output_format": "اطبع عدد صحيح واحد: عدد مرات ظهور الرقم k.",
+    "output_format_en": "Print one integer: how many times the digit k appears.",
+    "constraints": [
+      "1 ≤ n ≤ 200,000",
+      "0 ≤ k ≤ 9",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 <= n <= 200,000",
+      "0 <= k <= 9",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 400,
+    "samples": [
+      {
+        "input": "20 1\n",
+        "output": "12\n",
+        "explanation_ar": "1 و10 و11 (مرتين) و12 لـ 19 يعني 12 مرة.",
+        "explanation_en": "1, 10, 11 (twice) and 12 to 19 give 12 times."
+      },
+      {
+        "input": "10 0\n",
+        "output": "1\n",
+        "explanation_ar": "الصفر بيظهر مرة واحدة بس، في العدد 10.",
+        "explanation_en": "Zero appears only once, in the number 10."
+      }
+    ],
+    "tests": [
+      {
+        "input": "20 1\n",
+        "is_sample": true
+      },
+      {
+        "input": "10 0\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 0\n"
+      },
+      {
+        "input": "100 9\n"
+      },
+      {
+        "input": "200000 2\n"
+      },
+      {
+        "input": "99999 5\n"
+      },
+      {
+        "input": "5 5\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "خانة خانة",
+        "text": "لكل خانة (آحاد، عشرات، مئات) احسب كام مرة الرقم k بيقع فيها."
+      },
+      {
+        "level": 10,
+        "title": "ثلاث أجزاء",
+        "text": "لخانة قيمتها pos: الجزء الأعلى high، الرقم cur، والجزء الأقل low."
+      },
+      {
+        "level": 20,
+        "title": "الصفر مختلف",
+        "text": "الصفر مش بيتحسب في الخانات العليا الفاضية، فمعاملته فيها تصحيح."
+      }
+    ],
+    "solution": "const [n, k] = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nlet total = 0;\nfor (let pos = 1; pos <= n; pos *= 10) {\n  const high = Math.floor(n / (pos * 10));\n  const cur = Math.floor(n / pos) % 10;\n  const low = n % pos;\n  if (k === 0) {\n    if (high === 0) continue;\n    total += (high - 1) * pos;\n    if (cur > 0) total += pos;\n    else if (cur === 0) total += low + 1;\n  } else {\n    total += high * pos;\n    if (cur > k) total += pos;\n    else if (cur === k) total += low + 1;\n  }\n}\nconsole.log(total);",
+    "brute": "const [n, k] = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nlet total = 0;\nfor (let x = 1; x <= n; x += 1) {\n  for (const ch of String(x)) {\n    if (Number(ch) === k) total += 1;\n  }\n}\nconsole.log(total);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Math",
+      "Counting"
+    ]
+  },
+  {
+    "slug": "b2-math-product-nonzero-digits",
+    "code": "A",
+    "title": "حاصل ضرب الأرقام غير الصفرية",
+    "title_en": "Product of Non-Zero Digits",
+    "topic": "Math",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nمعاك عدد صحيح غير سالب. عايز حاصل ضرب أرقامه اللي مش صفر، والأصفار بتتجاهل خالص.\n\nمثال: 40506، الأرقام غير الصفرية 4 و5 و6 وحاصل ضربهم 120. ولو كل الأرقام أصفار، زي 0، الناتج 0. والعدد 1000000000 كل أرقامه ما عدا الأول أصفار، فالناتج 1.",
+    "statement_en": "## Problem\n\nGiven a non-negative integer, compute the product of its non-zero digits. Zeros are ignored completely.\n\nExample: 40506 has non-zero digits 4, 5 and 6, and their product is 120. When every digit is zero, as in 0, the answer is 0.",
+    "input_format": "سطر واحد فيه عدد صحيح n.",
+    "input_format_en": "One line with a single integer n.",
+    "output_format": "اطبع عدد صحيح واحد: حاصل ضرب الأرقام غير الصفرية.",
+    "output_format_en": "Print one integer: the product of the non-zero digits.",
+    "constraints": [
+      "0 ≤ n ≤ 1,000,000,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "0 <= n <= 1,000,000,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "40506\n",
+        "output": "120\n",
+        "explanation_ar": "4 × 5 × 6 = 120، والأصفار اتجاهلت.",
+        "explanation_en": "4 x 5 x 6 = 120, and the zeros were ignored."
+      },
+      {
+        "input": "0\n",
+        "output": "0\n",
+        "explanation_ar": "الرقم الوحيد صفر، فالناتج 0.",
+        "explanation_en": "The only digit is zero, so the answer is 0."
+      }
+    ],
+    "tests": [
+      {
+        "input": "40506\n",
+        "is_sample": true
+      },
+      {
+        "input": "0\n",
+        "is_sample": true
+      },
+      {
+        "input": "111\n"
+      },
+      {
+        "input": "909\n"
+      },
+      {
+        "input": "1000000000\n"
+      },
+      {
+        "input": "7\n"
+      },
+      {
+        "input": "2030405\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "اقرا الأرقام",
+        "text": "الرقم الأخير n % 10، وباقي العدد floor(n / 10)."
+      },
+      {
+        "level": 10,
+        "title": "تجاهل الصفر",
+        "text": "لو الرقم مش صفر، اضربه في الناتج."
+      },
+      {
+        "level": 20,
+        "title": "حالة الصفر",
+        "text": "لو مفيش ولا رقم غير صفري، الناتج صفر."
+      }
+    ],
+    "solution": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nlet x = n;\nlet product = 1;\nlet found = false;\nwhile (x > 0) {\n  const digit = x % 10;\n  if (digit !== 0) {\n    product *= digit;\n    found = true;\n  }\n  x = Math.floor(x / 10);\n}\nconsole.log(found ? product : 0);",
+    "brute": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nconst digits = String(n).split('').map(Number).filter((d) => d !== 0);\nif (digits.length === 0) console.log(0);\nelse console.log(digits.reduce((a, b) => a * b, 1));",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Math",
+      "Digits"
+    ]
+  },
+  {
+    "slug": "b2-math-first-digit",
+    "code": "A",
+    "title": "أول رقم",
+    "title_en": "First Digit",
+    "topic": "Math",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nمعاك عدد صحيح موجب. عايز أول رقم فيه من الشمال، يعني أعلى خانة.\n\nمثال: 80394 أول رقم فيه 8. الحل الساذج بيقسم على 10 لحد ما يتبقى رقم واحد، والحل التاني بياخد أول حرف من النص، وده أسرع لو العدد كبير.",
+    "statement_en": "## Problem\n\nGiven a positive integer, find its first digit from the left, that is the most significant digit.\n\nExample: the first digit of 80394 is 8. The straightforward solution divides by 10 until one digit remains, and the other one uses the length of the number.",
+    "input_format": "سطر واحد فيه عدد صحيح n.",
+    "input_format_en": "One line with a single integer n.",
+    "output_format": "اطبع عدد صحيح واحد من 1 لـ 9: أول رقم.",
+    "output_format_en": "Print one integer from 1 to 9: the first digit.",
+    "constraints": [
+      "1 ≤ n ≤ 1,000,000,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 <= n <= 1,000,000,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "80394\n",
+        "output": "8\n",
+        "explanation_ar": "أول رقم من الشمال هو 8.",
+        "explanation_en": "The first digit from the left is 8."
+      },
+      {
+        "input": "7\n",
+        "output": "7\n",
+        "explanation_ar": "العدد من رقم واحد، فأوله هو نفسه.",
+        "explanation_en": "A single-digit number is its own first digit."
+      }
+    ],
+    "tests": [
+      {
+        "input": "80394\n",
+        "is_sample": true
+      },
+      {
+        "input": "7\n",
+        "is_sample": true
+      },
+      {
+        "input": "1000000000\n"
+      },
+      {
+        "input": "999\n"
+      },
+      {
+        "input": "10\n"
+      },
+      {
+        "input": "123456789\n"
+      },
+      {
+        "input": "5\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "اقسم على 10",
+        "text": "كل قسمة على 10 بتشيل آخر رقم."
+      },
+      {
+        "level": 10,
+        "title": "اقف عند رقم واحد",
+        "text": "كرر لحد ما n يبقى أصغر من 10."
+      },
+      {
+        "level": 20,
+        "title": "أو بالطول",
+        "text": "أول رقم = floor(n / 10^(عدد الأرقام - 1))."
+      }
+    ],
+    "solution": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nlet x = n;\nwhile (x >= 10) x = Math.floor(x / 10);\nconsole.log(x);",
+    "brute": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nconst text = String(n);\nconsole.log(Number(text[0]));",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Math",
+      "Digits"
+    ]
+  },
+  {
+    "slug": "b2-math-digit-count",
+    "code": "A",
+    "title": "عدد الأرقام",
+    "title_en": "Number of Digits",
+    "topic": "Math",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nمعاك عدد صحيح غير سالب. عايز عدد أرقامه في النظام العشري، مع اعتبار إن الصفر رقمه واحد.\n\nمثال: 4821 فيه 4 أرقام، و7 فيه رقم واحد، و0 فيه رقم واحد. الحل التاني بيحسب باللوغاريتم مع تصحيح الحدود.",
+    "statement_en": "## Problem\n\nGiven a non-negative integer, count its decimal digits, counting zero as one digit.\n\nExample: 4821 has 4 digits, 7 has 1 digit, and 0 has 1 digit. The second solution uses a logarithm with a correction at the boundaries.",
+    "input_format": "سطر واحد فيه عدد صحيح n.",
+    "input_format_en": "One line with a single integer n.",
+    "output_format": "اطبع عدد صحيح واحد: عدد أرقام n.",
+    "output_format_en": "Print one integer: the number of digits of n.",
+    "constraints": [
+      "0 ≤ n ≤ 1,000,000,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "0 <= n <= 1,000,000,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "4821\n",
+        "output": "4\n",
+        "explanation_ar": "4 و8 و2 و1 يعني 4 أرقام.",
+        "explanation_en": "4, 8, 2 and 1 make 4 digits."
+      },
+      {
+        "input": "0\n",
+        "output": "1\n",
+        "explanation_ar": "الصفر بيتكتب برقم واحد.",
+        "explanation_en": "Zero is written with one digit."
+      }
+    ],
+    "tests": [
+      {
+        "input": "4821\n",
+        "is_sample": true
+      },
+      {
+        "input": "0\n",
+        "is_sample": true
+      },
+      {
+        "input": "9\n"
+      },
+      {
+        "input": "10\n"
+      },
+      {
+        "input": "1000000000\n"
+      },
+      {
+        "input": "999\n"
+      },
+      {
+        "input": "123456789\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "اقسم على 10",
+        "text": "كل قسمة على 10 بتشيل رقم، فعدّ القسمات."
+      },
+      {
+        "level": 10,
+        "title": "حالة الصفر",
+        "text": "الصفر مش بيدخل أي قسمة، فخليه حالة خاصة."
+      },
+      {
+        "level": 20,
+        "title": "أو باللوغاريتم",
+        "text": "عدد الأرقام = floor(log10(n)) + 1 لـ n أكبر من صفر، مع تصحيح التقريب."
+      }
+    ],
+    "solution": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nif (n === 0) {\n  console.log(1);\n} else {\n  let count = 0;\n  let x = n;\n  while (x > 0) {\n    count += 1;\n    x = Math.floor(x / 10);\n  }\n  console.log(count);\n}",
+    "brute": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nconsole.log(String(n).length);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Math",
+      "Digits"
+    ]
+  },
+  {
+    "slug": "b2-math-reverse-and-add",
+    "code": "A",
+    "title": "اقلب واجمع",
+    "title_en": "Reverse and Add",
+    "topic": "Math",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nمعاك عدد صحيح غير سالب n. اقلب أرقامه (يعني اقراه من اليمين للشمال) واحصل على r، وبعدين اطبع n + r.\n\nمثال: n = 123، بعد القلب 321، والمجموع 444. ولو n = 1200 فالقلب 21، لأن الأصفار في الأول بتختفي.",
+    "statement_en": "## Problem\n\nGiven a non-negative integer n, reverse its digits (read it from right to left) to get r, then print n + r.\n\nExample: n = 123 becomes 321, and the sum is 444. For n = 1200 the reverse is 21, because leading zeros disappear.",
+    "input_format": "سطر واحد فيه عدد صحيح n.",
+    "input_format_en": "One line with a single integer n.",
+    "output_format": "اطبع عدد صحيح واحد: n + مقلوبه.",
+    "output_format_en": "Print one integer: n plus its reverse.",
+    "constraints": [
+      "0 ≤ n ≤ 1,000,000,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "0 <= n <= 1,000,000,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "123\n",
+        "output": "444\n",
+        "explanation_ar": "123 + 321 = 444.",
+        "explanation_en": "123 + 321 = 444."
+      },
+      {
+        "input": "1200\n",
+        "output": "1221\n",
+        "explanation_ar": "مقلوب 1200 هو 21، والمجموع 1221.",
+        "explanation_en": "The reverse of 1200 is 21, and the sum is 1221."
+      }
+    ],
+    "tests": [
+      {
+        "input": "123\n",
+        "is_sample": true
+      },
+      {
+        "input": "1200\n",
+        "is_sample": true
+      },
+      {
+        "input": "0\n"
+      },
+      {
+        "input": "9\n"
+      },
+      {
+        "input": "1000000000\n"
+      },
+      {
+        "input": "987654321\n"
+      },
+      {
+        "input": "10\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "اقلب رقم رقم",
+        "text": "خد الأرقام من اليمين وابني المقلوب: r = r × 10 + digit."
+      },
+      {
+        "level": 10,
+        "title": "الأصفار",
+        "text": "الأصفار في آخر العدد بتصبح أصفار في أول المقلوب، وبتختفي تلقائيًا في الحساب."
+      },
+      {
+        "level": 20,
+        "title": "اجمع",
+        "text": "الناتج n + r، وممكن يوصل 2×10^9 فالرقم لسه في المدى."
+      }
+    ],
+    "solution": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nlet x = n;\nlet reversed = 0;\nwhile (x > 0) {\n  reversed = reversed * 10 + (x % 10);\n  x = Math.floor(x / 10);\n}\nconsole.log(n + reversed);",
+    "brute": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nconst reversed = Number(String(n).split('').reverse().join(''));\nconsole.log(n + reversed);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Math",
+      "Digits"
+    ]
+  },
+  {
+    "slug": "b2-math-count-cubes-in-range",
+    "code": "A",
+    "title": "عدد المكعبات في مدى",
+    "title_en": "Count Cubes in a Range",
+    "topic": "Math",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nمعاك مدى من a لـ b. عايز عدد الأعداد الصحيحة k اللي مكعبها k³ بيقع في المدى، يعني a ≤ k³ ≤ b، مع k موجب.\n\nمثال: المدى من 8 لـ 27 فيه مكعبين: 8 (2³) و27 (3³). المدى من 9 لـ 26 مفيهوش ولا مكعب.",
+    "statement_en": "## Problem\n\nYou are given a range from a to b. Count the positive integers k whose cube k^3 lies in the range: a <= k^3 <= b.\n\nExample: the range 8 to 27 holds two cubes, 8 (2^3) and 27 (3^3). The range 9 to 26 holds none.",
+    "input_format": "سطر واحد فيه عددين صحيحين a و b.",
+    "input_format_en": "One line with two integers a and b.",
+    "output_format": "اطبع عدد صحيح واحد: عدد المكعبات في المدى.",
+    "output_format_en": "Print one integer: how many cubes lie in the range.",
+    "constraints": [
+      "1 ≤ a ≤ b ≤ 1,000,000,000,000,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 <= a <= b <= 1,000,000,000,000,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "8 27\n",
+        "output": "2\n",
+        "explanation_ar": "2³ = 8 و3³ = 27، الاتنين جوه المدى.",
+        "explanation_en": "2^3 = 8 and 3^3 = 27, both inside the range."
+      },
+      {
+        "input": "9 26\n",
+        "output": "0\n",
+        "explanation_ar": "أصغر مكعب أكبر من 9 هو 27، فهو بره المدى.",
+        "explanation_en": "The smallest cube above 9 is 27, which is outside the range."
+      }
+    ],
+    "tests": [
+      {
+        "input": "8 27\n",
+        "is_sample": true
+      },
+      {
+        "input": "9 26\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 1\n"
+      },
+      {
+        "input": "1 1000000000000000\n"
+      },
+      {
+        "input": "2 7\n"
+      },
+      {
+        "input": "1000 1000\n"
+      },
+      {
+        "input": "999999999999999 1000000000000000\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "جذور تقريبية",
+        "text": "عدد المكعبات لحد x هو floor(الجذر التكعيبي لـ x)."
+      },
+      {
+        "level": 10,
+        "title": "اطرح",
+        "text": "الجواب = floor(cbrt(b)) - floor(cbrt(a-1))."
+      },
+      {
+        "level": 20,
+        "title": "صحّح التقريب",
+        "text": "الجذر التقريبي ممكن يبقى بعيد بواحد، فعدّل بالمقارنة."
+      }
+    ],
+    "solution": "const [a, b] = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst floorCbrt = (x) => {\n  if (x <= 0) return 0;\n  let k = Math.round(Math.cbrt(x));\n  while (k * k * k > x) k -= 1;\n  while ((k + 1) * (k + 1) * (k + 1) <= x) k += 1;\n  return k;\n};\nconsole.log(floorCbrt(b) - floorCbrt(a - 1));",
+    "brute": "const [a, b] = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nlet count = 0;\nlet k = 1;\nwhile (k * k * k <= b) {\n  if (k * k * k >= a) count += 1;\n  k += 1;\n}\nconsole.log(count);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Math",
+      "Binary Search"
+    ]
+  },
+  {
+    "slug": "b2-math-sum-digits-in-range",
+    "code": "A",
+    "title": "مجموع أرقام الأعداد",
+    "title_en": "Sum of Digits From One to N",
+    "topic": "Math",
+    "difficulty": "Hard",
+    "statement_ar": "## المسألة\n\nمعاك n. عايز مجموع أرقام كل الأعداد من 1 لـ n لما تتكتب في النظام العشري.\n\nمثال: n = 12، الأعداد 1 لـ 9 مجموع أرقامها 45، و10 و11 و12 بيدّوا 1 + 2 + 3 = 6، فالمجموع 51. الحل السريع بيعد كل خانة لوحدها بدل ما يلف على الأعداد.",
+    "statement_en": "## Problem\n\nGiven n, compute the sum of the digits of every number from 1 to n written in decimal.\n\nExample: for n = 12 the numbers 1 to 9 contribute 45, and 10, 11, 12 contribute 1 + 2 + 3 = 6, so the total is 51. The fast solution counts each digit position separately instead of walking the numbers.",
+    "input_format": "سطر واحد فيه عدد صحيح n.",
+    "input_format_en": "One line with a single integer n.",
+    "output_format": "اطبع عدد صحيح واحد: مجموع كل الأرقام.",
+    "output_format_en": "Print one integer: the sum of all the digits.",
+    "constraints": [
+      "1 ≤ n ≤ 200,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 <= n <= 200,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 400,
+    "samples": [
+      {
+        "input": "12\n",
+        "output": "51\n",
+        "explanation_ar": "45 من الأعداد 1 لـ 9 زائد 6 من 10 و11 و12.",
+        "explanation_en": "45 from 1 to 9 plus 6 from 10, 11 and 12."
+      },
+      {
+        "input": "9\n",
+        "output": "45\n",
+        "explanation_ar": "1 + 2 + ... + 9 = 45.",
+        "explanation_en": "1 + 2 + ... + 9 = 45."
+      }
+    ],
+    "tests": [
+      {
+        "input": "12\n",
+        "is_sample": true
+      },
+      {
+        "input": "9\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n"
+      },
+      {
+        "input": "100\n"
+      },
+      {
+        "input": "200000\n"
+      },
+      {
+        "input": "99999\n"
+      },
+      {
+        "input": "10\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "عدّ كل خانة",
+        "text": "في خانة معينة، الأرقام بتتكرر بنمط منتظم."
+      },
+      {
+        "level": 10,
+        "title": "ثلاث أجزاء",
+        "text": "لخانة قيمتها factor: high و cur و low، وكل جزء بيساهم بعدد محدد."
+      },
+      {
+        "level": 20,
+        "title": "مساهمة الخانة",
+        "text": "high × 45 × factor + cur(cur-1)/2 × factor + cur × (low + 1)."
+      }
+    ],
+    "solution": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nlet total = 0;\nlet factor = 1;\nwhile (factor <= n) {\n  const high = Math.floor(n / (factor * 10));\n  const cur = Math.floor(n / factor) % 10;\n  const low = n % factor;\n  total += high * 45 * factor;\n  total += ((cur * (cur - 1)) / 2) * factor;\n  total += cur * (low + 1);\n  factor *= 10;\n}\nconsole.log(total);",
+    "brute": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nlet total = 0;\nfor (let x = 1; x <= n; x += 1) {\n  let v = x;\n  while (v > 0) {\n    total += v % 10;\n    v = Math.floor(v / 10);\n  }\n}\nconsole.log(total);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Math",
+      "Counting"
+    ]
+  },
+  {
+    "slug": "b2-math-collatz-maximum",
+    "code": "A",
+    "title": "أعلى قيمة في مسار كولاتز",
+    "title_en": "Highest Value in a Collatz Path",
+    "topic": "Math",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nمسار كولاتز بيبدأ من عدد صحيح موجب، وكل خطوة: لو العدد زوجي اقسمه على 2، ولو فردي اضربه في 3 وزوّد 1، وبتوقف لما توصل لـ 1.\n\nمعاك n، اطبع أعلى قيمة ظهرت في المسار كله، بما فيها n نفسها و1.",
+    "statement_en": "## Problem\n\nThe Collatz path starts at a positive integer. Each step halves an even number, and replaces an odd number by 3 times it plus 1. The path stops at 1.\n\nGiven n, print the highest value reached anywhere on the path, including n itself and 1.",
+    "input_format": "سطر واحد فيه عدد صحيح n.",
+    "input_format_en": "One line with a single integer n.",
+    "output_format": "اطبع عدد صحيح واحد: أعلى قيمة في المسار.",
+    "output_format_en": "Print one integer: the highest value on the path.",
+    "constraints": [
+      "1 ≤ n ≤ 1,000,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 <= n <= 1,000,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "6\n",
+        "output": "16\n",
+        "explanation_ar": "المسار 6 ← 3 ← 10 ← 5 ← 16 ← 8 ← 4 ← 2 ← 1، وأعلى قيمة 16.",
+        "explanation_en": "The path is 6, 3, 10, 5, 16, 8, 4, 2, 1 and the highest value is 16."
+      },
+      {
+        "input": "1\n",
+        "output": "1\n",
+        "explanation_ar": "المسار فيه 1 بس.",
+        "explanation_en": "The path holds only 1."
+      }
+    ],
+    "tests": [
+      {
+        "input": "6\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n",
+        "is_sample": true
+      },
+      {
+        "input": "27\n"
+      },
+      {
+        "input": "1000000\n"
+      },
+      {
+        "input": "7\n"
+      },
+      {
+        "input": "97\n"
+      },
+      {
+        "input": "2\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "تابع الأكبر",
+        "text": "في كل خطوة قارن القيمة الحالية بأعلى قيمة شفتها."
+      },
+      {
+        "level": 10,
+        "title": "القاعدة",
+        "text": "لو x زوجي فـ x/2، ولو فردي فـ 3x+1."
+      },
+      {
+        "level": 20,
+        "title": "الحدود",
+        "text": "المسار بيطلع فوق n بكتير، فمتقلّمهاش في متغير صغير."
+      }
+    ],
+    "solution": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nlet x = n;\nlet best = n;\nwhile (x !== 1) {\n  x = x % 2 === 0 ? x / 2 : 3 * x + 1;\n  if (x > best) best = x;\n}\nconsole.log(best);",
+    "brute": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nconst seen = [n];\nlet current = n;\nwhile (current !== 1) {\n  if (current % 2 === 0) current = current / 2;\n  else current = 3 * current + 1;\n  seen.push(current);\n}\nlet best = seen[0];\nfor (const value of seen) {\n  if (value > best) best = value;\n}\nconsole.log(best);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Math",
+      "Simulation"
+    ]
+  },
+  {
+    "slug": "b2-math-amicable-pair",
+    "code": "A",
+    "title": "زوج أعداد متحابة",
+    "title_en": "Amicable Pair",
+    "topic": "Math",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nالعددين a و b متحابين لو كل واحد منهم بيساوي مجموع القواسم الصحيحة للتانى، والقواسم الصحيحة هي كل قواسم العدد ما عدا نفسه. وأيضًا لازم a ≠ b.\n\nمثال: 220 و284 متحابين: مجموع قواسم 220 الصحيحة 284، ومجموع قواسم 284 الصحيحة 220. اطبع YES أو NO.",
+    "statement_en": "## Problem\n\nTwo numbers a and b are amicable when each equals the sum of the proper divisors of the other, where proper divisors are all divisors except the number itself. Also a and b must be different.\n\nExample: 220 and 284 are amicable, since the proper divisors of 220 sum to 284 and those of 284 sum to 220. Print YES or NO.",
+    "input_format": "سطر واحد فيه عددين صحيحين a و b.",
+    "input_format_en": "One line with two integers a and b.",
+    "output_format": "اطبع YES أو NO.",
+    "output_format_en": "Print YES or NO.",
+    "constraints": [
+      "1 ≤ a, b ≤ 1,000,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 <= a, b <= 1,000,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "220 284\n",
+        "output": "YES\n",
+        "explanation_ar": "قواسم 220 الصحيحة مجموعها 284 والعكس.",
+        "explanation_en": "The proper divisors of 220 sum to 284 and the other way round."
+      },
+      {
+        "input": "6 6\n",
+        "output": "NO\n",
+        "explanation_ar": "العددين نفس العدد، والزوج المتحاب لازم يكونوا مختلفين.",
+        "explanation_en": "Both are the same number, and an amicable pair must be distinct."
+      }
+    ],
+    "tests": [
+      {
+        "input": "220 284\n",
+        "is_sample": true
+      },
+      {
+        "input": "6 6\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 1\n"
+      },
+      {
+        "input": "284 220\n"
+      },
+      {
+        "input": "10 20\n"
+      },
+      {
+        "input": "1184 1210\n"
+      },
+      {
+        "input": "6 28\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "احسب مجموع القواسم",
+        "text": "لكل عدد، لف من 1 لـ sqrt(x) واجمع القواسم وزوجها."
+      },
+      {
+        "level": 10,
+        "title": "استبعد العدد",
+        "text": "مجموع القواسم الصحيحة = مجموع كل القواسم ناقص العدد نفسه."
+      },
+      {
+        "level": 20,
+        "title": "قارن الاتجاهين",
+        "text": "a يساوي مجموع قواسم b، وb يساوي مجموع قواسم a، و a ≠ b."
+      }
+    ],
+    "solution": "const [a, b] = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst properSum = (x) => {\n  if (x <= 1) return 0;\n  let total = 1;\n  for (let d = 2; d * d <= x; d += 1) {\n    if (x % d === 0) {\n      total += d;\n      if (d !== x / d) total += x / d;\n    }\n  }\n  return total;\n};\nconst ok = a !== b && properSum(a) === b && properSum(b) === a;\nconsole.log(ok ? 'YES' : 'NO');",
+    "brute": "const [a, b] = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst properSum = (x) => {\n  let total = 0;\n  for (let d = 1; d < x; d += 1) {\n    if (x % d === 0) total += d;\n  }\n  return total;\n};\nconsole.log(a !== b && properSum(a) === b && properSum(b) === a ? 'YES' : 'NO');",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Math",
+      "Number Theory"
+    ]
+  },
+  {
+    "slug": "b2-math-count-pairs-even-sum",
+    "code": "A",
+    "title": "أزواج مجموعها زوجي",
+    "title_en": "Pairs With an Even Sum",
+    "topic": "Math",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nمعاك مصفوفة أعداد صحيحة. عايز عدد الأزواج (i, j) بحيث i < j ومجموع العنصرين زوجي.\n\nمجموع عددين زوجي لو الاتنين زوجيين أو الاتنين فرديين. فلو عندك e عدد زوجي وo عدد فردي، الجواب هو C(e,2) + C(o,2).",
+    "statement_en": "## Problem\n\nGiven an array of integers, count the pairs (i, j) with i < j whose sum is even.\n\nTwo numbers sum to an even value when both are even or both are odd. So with e even values and o odd values, the answer is C(e,2) + C(o,2).",
+    "input_format": "السطر الأول فيه n، والسطر التاني فيه n عدد صحيح.",
+    "input_format_en": "The first line has n, and the second line has n integers.",
+    "output_format": "اطبع عدد صحيح واحد: عدد الأزواج اللي مجموعها زوجي.",
+    "output_format_en": "Print one integer: the number of pairs with an even sum.",
+    "constraints": [
+      "1 ≤ n ≤ 100,000",
+      "-1,000,000,000 ≤ كل قيمة ≤ 1,000,000,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 <= n <= 100,000",
+      "-1,000,000,000 <= every value <= 1,000,000,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "4\n1 2 3 4\n",
+        "output": "2\n",
+        "explanation_ar": "الزوجيان (1,3) و(2,4) مجموعهم زوجي.",
+        "explanation_en": "The pairs (1,3) and (2,4) have even sums."
+      },
+      {
+        "input": "3\n1 3 5\n",
+        "output": "3\n",
+        "explanation_ar": "كل الأزواج من أعداد فردية، ومجموع أي اتنين زوجي.",
+        "explanation_en": "All values are odd, so every pair sums to an even number."
+      }
+    ],
+    "tests": [
+      {
+        "input": "4\n1 2 3 4\n",
+        "is_sample": true
+      },
+      {
+        "input": "3\n1 3 5\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n7\n"
+      },
+      {
+        "input": "5\n-2 -4 0 2 4\n"
+      },
+      {
+        "input": "6\n1 -1 2 -2 3 -3\n"
+      },
+      {
+        "input": "2\n0 0\n"
+      },
+      {
+        "input": "5\n1 2 3 4 5\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "عدّ الزوجي والفردي",
+        "text": "مرة واحدة على المصفوفة كفاية."
+      },
+      {
+        "level": 10,
+        "title": "التوافيق",
+        "text": "اختيار أي اتنين من نفس النوع بيدي مجموع زوجي."
+      },
+      {
+        "level": 20,
+        "title": "الصيغة",
+        "text": "e(e-1)/2 + o(o-1)/2، والأرقام في المدى الآمن."
+      }
+    ],
+    "solution": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst n = Number(lines[0].trim());\nconst a = lines[1].trim().split(/\\s+/).map(Number).slice(0, n);\nlet even = 0;\nfor (const x of a) if (x % 2 === 0) even += 1;\nconst odd = n - even;\nconsole.log((even * (even - 1)) / 2 + (odd * (odd - 1)) / 2);",
+    "brute": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst n = Number(lines[0].trim());\nconst a = lines[1].trim().split(/\\s+/).map(Number).slice(0, n);\nlet count = 0;\nfor (let i = 0; i < n; i += 1) {\n  for (let j = i + 1; j < n; j += 1) {\n    if ((a[i] + a[j]) % 2 === 0) count += 1;\n  }\n}\nconsole.log(count);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Math",
+      "Counting"
+    ]
+  }
+]

@@ -1,0 +1,903 @@
+[
+  {
+    "slug": "b2-math-clock-hand-angle",
+    "code": "A",
+    "title": "زاوية عقارب الساعة",
+    "title_en": "Clock Hand Angle",
+    "topic": "Math",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nساعة حائط فيها عقرب ساعات وعقرب دقايق. عقرب الدقايق بيتحرك 6 درجات كل دقيقة، وعقرب الساعات بيتحرك 30 درجة كل ساعة زائد نص درجة كل دقيقة.\n\nفي وقت معيّن h:m، احسب الزاوية الأصغر بين العقربين. الزاوية ممكن تطلع نص درجة، فاطبع ضعف الزاوية (الزاوية بالدرجات مضروبة في 2)، والرقم ده دايمًا صحيح.\n\nمثال: الساعة 3:00 الزاوية 90 درجة، فالناتج 180.",
+    "statement_en": "## Problem\n\nA wall clock has an hour hand and a minute hand. The minute hand moves 6 degrees per minute. The hour hand moves 30 degrees per hour plus half a degree per minute.\n\nAt time h:m, find the smaller angle between the two hands. The angle can be a half degree, so print twice the angle (the angle in degrees multiplied by 2); that value is always an integer.\n\nExample: at 3:00 the angle is 90 degrees, so the answer is 180.",
+    "input_format": "سطر واحد فيه عددين h و m: الساعة من 1 لـ 12، والدقايق من 0 لـ 59.",
+    "input_format_en": "One line with two integers h and m: the hour from 1 to 12, and the minutes from 0 to 59.",
+    "output_format": "اطبع عدد صحيح واحد: ضعف الزاوية الأصغر بين العقربين.",
+    "output_format_en": "Print one integer: twice the smaller angle between the two hands.",
+    "constraints": [
+      "1 ≤ h ≤ 12",
+      "0 ≤ m ≤ 59",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 ≤ h ≤ 12",
+      "0 ≤ m ≤ 59",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "3 0\n",
+        "output": "180\n",
+        "explanation_ar": "الساعة 3:00 الزاوية 90 درجة، وضعفها 180.",
+        "explanation_en": "At 3:00 the angle is 90 degrees, so twice it is 180."
+      },
+      {
+        "input": "12 30\n",
+        "output": "330\n",
+        "explanation_ar": "الساعة 12:30 الزاوية 165 درجة، وضعفها 330.",
+        "explanation_en": "At 12:30 the angle is 165 degrees, so twice it is 330."
+      }
+    ],
+    "tests": [
+      {
+        "input": "3 0\n",
+        "is_sample": true
+      },
+      {
+        "input": "12 30\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 0\n"
+      },
+      {
+        "input": "6 45\n"
+      },
+      {
+        "input": "9 20\n"
+      },
+      {
+        "input": "11 55\n"
+      },
+      {
+        "input": "12 0\n"
+      },
+      {
+        "input": "2 12\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "اضرب كل عقرب في وحدات نصف درجة",
+        "text": "عقرب الساعات بيتحرك نصف درجة كل دقيقة، فحسابه بوحدات نص درجة بيخلي كل الأرقام صحيحة."
+      },
+      {
+        "level": 10,
+        "title": "الفرق بين موضعين على دايرة",
+        "text": "موضع عقرب الساعات بوحدات نص درجة = 60*h + m، وموضع عقرب الدقايق = 12*m."
+      },
+      {
+        "level": 20,
+        "title": "اقلب الفرق لو عدّى النص",
+        "text": "خد الفرق modulo 720، وبعدين أقل قيمة بين الفرق و 720 ناقصه."
+      }
+    ],
+    "solution": "const [h, m] = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst d = Math.abs(60 * h - 11 * m) % 720;\nconsole.log(Math.min(d, 720 - d));",
+    "brute": "const [h, m] = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nlet minute = 0;\nlet hour = 0;\nconst total = (h % 12) * 60 + m;\nfor (let i = 0; i < total; i += 1) {\n  minute = (minute + 12) % 720;\n  hour = (hour + 1) % 720;\n}\nlet d = Math.abs(minute - hour);\nif (d > 360) d = 720 - d;\nconsole.log(d);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Math",
+      "Simulation"
+    ]
+  },
+  {
+    "slug": "b2-math-multiplicative-persistence",
+    "code": "A",
+    "title": "مثابرة الضرب",
+    "title_en": "Multiplicative Persistence",
+    "topic": "Math",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعملية الضرب المتكرر: خد عدد، اضرب أرقامه في بعض، وكرر العملية على الناتج لحد ما توصل لرقم واحد من خانة واحدة. عدد الخطوات اللي خدتها هو «مثابرة الضرب» للعدد.\n\nمثال: 39 ← 3×9 = 27 ← 2×7 = 14 ← 1×4 = 4، فالمثابرة 3 خطوات.\n\nلو العدد من خانة واحدة أصلًا، المثابرة 0. معاك n، اطبع مثابرة الضرب بتاعته.",
+    "statement_en": "## Problem\n\nRepeated multiplication: take a number, multiply its digits together, and repeat on the result until you reach a single digit. The number of steps you took is the multiplicative persistence of the number.\n\nExample: 39 -> 3x9 = 27 -> 2x7 = 14 -> 1x4 = 4, so the persistence is 3 steps.\n\nA single-digit number has persistence 0. Given n, print its multiplicative persistence.",
+    "input_format": "سطر واحد فيه عدد صحيح n.",
+    "input_format_en": "One line with a single integer n.",
+    "output_format": "اطبع عدد صحيح واحد: عدد الخطوات لحد ما توصل لرقم واحد.",
+    "output_format_en": "Print one integer: the number of steps until a single digit is reached.",
+    "constraints": [
+      "0 ≤ n ≤ 1,000,000,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "0 ≤ n ≤ 1,000,000,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "39\n",
+        "output": "3\n",
+        "explanation_ar": "39 ← 27 ← 14 ← 4، تلات خطوات.",
+        "explanation_en": "39 -> 27 -> 14 -> 4, three steps."
+      },
+      {
+        "input": "10\n",
+        "output": "1\n",
+        "explanation_ar": "10 ← 1×0 = 0، خطوة واحدة وبقى رقم واحد.",
+        "explanation_en": "10 -> 1x0 = 0, one step and it is a single digit."
+      }
+    ],
+    "tests": [
+      {
+        "input": "39\n",
+        "is_sample": true
+      },
+      {
+        "input": "10\n",
+        "is_sample": true
+      },
+      {
+        "input": "0\n"
+      },
+      {
+        "input": "7\n"
+      },
+      {
+        "input": "999\n"
+      },
+      {
+        "input": "25\n"
+      },
+      {
+        "input": "1234\n"
+      },
+      {
+        "input": "888888888\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "كل خطوة بتقصّر العدد",
+        "text": "ضرب أرقام عدد بيتعامل معاه رقم رقم، وده أسهل طريقة تحسب الخطوة."
+      },
+      {
+        "level": 10,
+        "title": "اقسم على 10",
+        "text": "الرقم الأخير n % 10، وباقي العدد floor(n / 10)؛ كرر لحد ما العدد يخلص."
+      },
+      {
+        "level": 20,
+        "title": "لفة خارجية",
+        "text": "لفة خارجية بتشتغل طول ما n أكبر من 9، وجواها بتحسب حاصل ضرب الأرقام وتخزنه في n وتزوّد العداد."
+      }
+    ],
+    "solution": "let n = Number(require('fs').readFileSync(0, 'utf8').trim());\nlet steps = 0;\nwhile (n > 9) {\n  let p = 1;\n  let x = n;\n  while (x > 0) {\n    p *= x % 10;\n    x = Math.floor(x / 10);\n  }\n  n = p;\n  steps += 1;\n}\nconsole.log(steps);",
+    "brute": "let n = Number(require('fs').readFileSync(0, 'utf8').trim());\nlet steps = 0;\nwhile (String(n).length > 1) {\n  let p = 1;\n  for (const ch of String(n)) p *= Number(ch);\n  n = p;\n  steps += 1;\n}\nconsole.log(steps);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Math",
+      "Digits"
+    ]
+  },
+  {
+    "slug": "b2-math-triangular-index",
+    "code": "A",
+    "title": "رقم المثلث",
+    "title_en": "Triangular Index",
+    "topic": "Math",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nالأعداد المثلثية بتتكوّن بجمع الأعداد من 1: 1، 3، 6، 10، 15، 21، ... والعدد المثلث رقم k هو k(k+1)/2.\n\nمعاك عدد n. لو n عدد مثلث اطبع رقمه k (بحيث يبقى مجموع الأعداد من 1 لـ k يساوي n). لو مش عدد مثلث اطبع -1.",
+    "statement_en": "## Problem\n\nTriangular numbers come from adding consecutive integers: 1, 3, 6, 10, 15, 21, ... and the k-th triangular number is k(k+1)/2.\n\nGiven n, print its index k if n is triangular (so the sum from 1 to k equals n). If n is not triangular, print -1.",
+    "input_format": "سطر واحد فيه عدد صحيح n.",
+    "input_format_en": "One line with a single integer n.",
+    "output_format": "اطبع عدد صحيح واحد: رقم العدد المثلث k، أو -1 لو n مش عدد مثلث.",
+    "output_format_en": "Print one integer: the index k of the triangular number, or -1 when n is not triangular.",
+    "constraints": [
+      "1 ≤ n ≤ 1,000,000,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 ≤ n ≤ 1,000,000,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "10\n",
+        "output": "4\n",
+        "explanation_ar": "1+2+3+4 = 10، فهو العدد المثلث رقم 4.",
+        "explanation_en": "1+2+3+4 = 10, so it is the 4th triangular number."
+      },
+      {
+        "input": "8\n",
+        "output": "-1\n",
+        "explanation_ar": "الأعداد المثلثية حوالي 8 هي 6 و10، فـ 8 مش منها.",
+        "explanation_en": "The triangular numbers around 8 are 6 and 10, so 8 is not one."
+      }
+    ],
+    "tests": [
+      {
+        "input": "10\n",
+        "is_sample": true
+      },
+      {
+        "input": "8\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n"
+      },
+      {
+        "input": "3\n"
+      },
+      {
+        "input": "6\n"
+      },
+      {
+        "input": "7\n"
+      },
+      {
+        "input": "1000000000\n"
+      },
+      {
+        "input": "500500\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "حل المعادلة",
+        "text": "لو n = k(k+1)/2 يبقى k قريب من جذر 2n."
+      },
+      {
+        "level": 10,
+        "title": "صيغة مباشرة",
+        "text": "k ≈ (sqrt(8n+1) - 1) / 2، وبعدين اتأكد من الضرب."
+      },
+      {
+        "level": 20,
+        "title": "صحّح التقريب",
+        "text": "بعد ما تاخد floor للصيغة، قرّب k لفوق أو لتحت لحد ما k(k+1)/2 يبقى أقرب عدد لـ n، وبعدها قارن."
+      }
+    ],
+    "solution": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nlet k = Math.floor((Math.sqrt(8 * n + 1) - 1) / 2);\nwhile ((k + 1) * (k + 2) / 2 <= n) k += 1;\nwhile (k * (k + 1) / 2 > n) k -= 1;\nconsole.log(k * (k + 1) / 2 === n ? k : -1);",
+    "brute": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nlet sum = 0;\nlet i = 0;\nwhile (sum < n) {\n  i += 1;\n  sum += i;\n}\nconsole.log(sum === n ? i : -1);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Math",
+      "Binary Search"
+    ]
+  },
+  {
+    "slug": "b2-math-count-divisible-three-numbers",
+    "code": "A",
+    "title": "أعداد بتقبل القسمة على واحد من تلاتة",
+    "title_en": "Divisible by Any of Three",
+    "topic": "Math",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nمعاك تلات أعداد صحيحة a و b و c، وعدد n. عايز تعرف كام عدد صحيح من 1 لـ n بيقبل القسمة على a أو على b أو على c (يكفي واحد منهم).\n\nمثال: a = 2 و b = 3 و c = 5 و n = 10، الأعداد هي 2، 3، 4، 5، 6، 8، 9، 10، يعني 8 أعداد.",
+    "statement_en": "## Problem\n\nYou are given three integers a, b and c, and a number n. Count the integers from 1 to n that are divisible by a, by b, or by c (at least one of them).\n\nExample: a = 2, b = 3, c = 5 and n = 10. The numbers are 2, 3, 4, 5, 6, 8, 9, 10, so the answer is 8.",
+    "input_format": "سطر واحد فيه أربع أعداد صحيحة a و b و c و n.",
+    "input_format_en": "One line with four integers a, b, c and n.",
+    "output_format": "اطبع عدد صحيح واحد: عدد الأعداد من 1 لـ n اللي بتقبل القسمة على واحد منهم على الأقل.",
+    "output_format_en": "Print one integer: how many integers from 1 to n are divisible by at least one of them.",
+    "constraints": [
+      "1 ≤ a, b, c ≤ 1,000",
+      "1 ≤ n ≤ 100,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 ≤ a, b, c ≤ 1,000",
+      "1 ≤ n ≤ 100,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "2 3 5 10\n",
+        "output": "8\n",
+        "explanation_ar": "خمسة أعداد زوجية وتلاتة مضاعفات 3 واتنين مضاعفات 5، والتداخل بيتشال.",
+        "explanation_en": "Five even numbers, three multiples of 3 and two multiples of 5, with the overlaps removed."
+      },
+      {
+        "input": "7 7 7 20\n",
+        "output": "2\n",
+        "explanation_ar": "المضاعفات اللي بتقبل القسمة على 7 لحد 20 هي 7 و14 بس.",
+        "explanation_en": "The multiples of 7 up to 20 are only 7 and 14."
+      }
+    ],
+    "tests": [
+      {
+        "input": "2 3 5 10\n",
+        "is_sample": true
+      },
+      {
+        "input": "7 7 7 20\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 1 1 5\n"
+      },
+      {
+        "input": "4 6 10 30\n"
+      },
+      {
+        "input": "2 2 3 100\n"
+      },
+      {
+        "input": "1000 1000 1000 100000\n"
+      },
+      {
+        "input": "6 10 15 60\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "مبدأ الشمول والاستبعاد",
+        "text": "اجمع كل واحد لوحده، واشيل اللي اتعد مرتين، وضيف اللي اتشال زيادة."
+      },
+      {
+        "level": 10,
+        "title": "المضاعف المشترك الأصغر",
+        "text": "عدد الأعداد اللي بتقبل القسمة على a و b مع بعض لحد n هو floor(n / lcm(a, b))."
+      },
+      {
+        "level": 20,
+        "title": "التلاتة مع بعض",
+        "text": "lcm(a,b,c) = lcm(lcm(a,b), c)، وبعدها الصيغة: مجموع الفردي ناقص الثنائي زائد الثلاثي."
+      }
+    ],
+    "solution": "const v = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst [a, b, c, n] = v;\nconst gcd = (x, y) => (y === 0 ? x : gcd(y, x % y));\nconst lcm = (x, y) => (x / gcd(x, y)) * y;\nconst ab = lcm(a, b);\nconst ac = lcm(a, c);\nconst bc = lcm(b, c);\nconst abc = lcm(ab, c);\nconst f = (d) => Math.floor(n / d);\nconsole.log(f(a) + f(b) + f(c) - f(ab) - f(ac) - f(bc) + f(abc));",
+    "brute": "const v = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst [a, b, c, n] = v;\nlet count = 0;\nfor (let i = 1; i <= n; i += 1) {\n  if (i % a === 0 || i % b === 0 || i % c === 0) count += 1;\n}\nconsole.log(count);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Math",
+      "Number Theory"
+    ]
+  },
+  {
+    "slug": "b2-math-roman-to-integer",
+    "code": "A",
+    "title": "الأرقام الرومانية لعدد",
+    "title_en": "Roman Numeral to Integer",
+    "topic": "Math",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nالأرقام الرومانية بتتكتب بالحروف I و V و X و L و C و D و M. القاعدة العادية: الحرف اللي قيمته أقل وبيجي قبل حرف أكبر بيتشال منه (IV = 4، IX = 9، XL = 40، XC = 90، CD = 400، CM = 900).\n\nمعاك رقم روماني صحيح، حوّله لعدد صحيح عادي.",
+    "statement_en": "## Problem\n\nRoman numerals are written with the letters I, V, X, L, C, D and M. The usual rule: a smaller letter placed before a larger one is subtracted (IV = 4, IX = 9, XL = 40, XC = 90, CD = 400, CM = 900).\n\nGiven a valid Roman numeral, convert it to an ordinary integer.",
+    "input_format": "سطر واحد فيه نص مكوّن من حروف رومانية كبيرة بس.",
+    "input_format_en": "One line with a string of uppercase Roman letters.",
+    "output_format": "اطبع عدد صحيح واحد: قيمة الرقم الروماني.",
+    "output_format_en": "Print one integer: the value of the Roman numeral.",
+    "constraints": [
+      "1 ≤ طول النص ≤ 15",
+      "الرقم الروماني صحيح ومكتوب بالقواعد القياسية",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 ≤ length of the string ≤ 15",
+      "The Roman numeral is valid and written with the standard rules",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "MCMXCIV\n",
+        "output": "1994\n",
+        "explanation_ar": "M = 1000، CM = 900، XC = 90، IV = 4، فالمجموع 1994.",
+        "explanation_en": "M = 1000, CM = 900, XC = 90, IV = 4, so the total is 1994."
+      },
+      {
+        "input": "LVIII\n",
+        "output": "58\n",
+        "explanation_ar": "L = 50، V = 5، III = 3، فالمجموع 58.",
+        "explanation_en": "L = 50, V = 5, III = 3, so the total is 58."
+      }
+    ],
+    "tests": [
+      {
+        "input": "MCMXCIV\n",
+        "is_sample": true
+      },
+      {
+        "input": "LVIII\n",
+        "is_sample": true
+      },
+      {
+        "input": "IX\n"
+      },
+      {
+        "input": "III\n"
+      },
+      {
+        "input": "MMMCMXCIX\n"
+      },
+      {
+        "input": "XL\n"
+      },
+      {
+        "input": "CDXLIV\n"
+      },
+      {
+        "input": "D\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "قيمة كل حرف",
+        "text": "I = 1، V = 5، X = 10، L = 50، C = 100، D = 500، M = 1000."
+      },
+      {
+        "level": 10,
+        "title": "قارن الحرف باللي بعده",
+        "text": "لو الحرف الحالي أصغر من اللي بعده، اطرحه؛ غير كده اجمع."
+      },
+      {
+        "level": 20,
+        "title": "أو جمّع الأزواج",
+        "text": "ممكن كمان تمشي على النص وتشوف أول حرفين: لو الأصغر قبل الأكبر خد قيمتهم جاهزة (IV = 4) واقفز خطوتين."
+      }
+    ],
+    "solution": "const s = require('fs').readFileSync(0, 'utf8').trim();\nconst val = { I: 1, V: 5, X: 10, L: 50, C: 100, D: 500, M: 1000 };\nlet total = 0;\nfor (let i = 0; i < s.length; i += 1) {\n  const cur = val[s[i]];\n  const next = i + 1 < s.length ? val[s[i + 1]] : 0;\n  total += cur < next ? -cur : cur;\n}\nconsole.log(total);",
+    "brute": "const s = require('fs').readFileSync(0, 'utf8').trim();\nconst pair = { IV: 4, IX: 9, XL: 40, XC: 90, CD: 400, CM: 900 };\nconst single = { I: 1, V: 5, X: 10, L: 50, C: 100, D: 500, M: 1000 };\nlet total = 0;\nlet i = 0;\nwhile (i < s.length) {\n  const two = s.slice(i, i + 2);\n  if (pair[two] !== undefined) {\n    total += pair[two];\n    i += 2;\n  } else {\n    total += single[s[i]];\n    i += 1;\n  }\n}\nconsole.log(total);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Math",
+      "Strings"
+    ]
+  },
+  {
+    "slug": "b2-math-integer-to-roman",
+    "code": "A",
+    "title": "عدد لرقم روماني",
+    "title_en": "Integer to Roman Numeral",
+    "topic": "Math",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعايز تكتب عدد صحيح بالأرقام الرومانية بالقواعد القياسية: الرموز M و D و C و L و X و V و I، والطرح بيستخدم IV و IX و XL و XC و CD و CM بس. ممنوع أي رمز يتكرر أكتر من تلات مرات.\n\nمعاك عدد n من 1 لـ 3999، اطبع كتابته الرومانية.",
+    "statement_en": "## Problem\n\nWrite an integer as a Roman numeral using the standard rules: the symbols M, D, C, L, X, V and I, with subtraction only through IV, IX, XL, XC, CD and CM. No symbol may repeat more than three times.\n\nGiven n from 1 to 3999, print its Roman form.",
+    "input_format": "سطر واحد فيه عدد صحيح n.",
+    "input_format_en": "One line with a single integer n.",
+    "output_format": "اطبع سطر واحد فيه الرقم الروماني.",
+    "output_format_en": "Print one line with the Roman numeral.",
+    "constraints": [
+      "1 ≤ n ≤ 3,999",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 ≤ n ≤ 3,999",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "1994\n",
+        "output": "MCMXCIV\n",
+        "explanation_ar": "1000 + 900 + 90 + 4 = 1994.",
+        "explanation_en": "1000 + 900 + 90 + 4 = 1994."
+      },
+      {
+        "input": "58\n",
+        "output": "LVIII\n",
+        "explanation_ar": "50 + 5 + 3 = 58.",
+        "explanation_en": "50 + 5 + 3 = 58."
+      }
+    ],
+    "tests": [
+      {
+        "input": "1994\n",
+        "is_sample": true
+      },
+      {
+        "input": "58\n",
+        "is_sample": true
+      },
+      {
+        "input": "3999\n"
+      },
+      {
+        "input": "4\n"
+      },
+      {
+        "input": "9\n"
+      },
+      {
+        "input": "40\n"
+      },
+      {
+        "input": "444\n"
+      },
+      {
+        "input": "3888\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "ابدأ من أكبر قيمة",
+        "text": "اكتب جدول القيم من M = 1000 لحد I = 1، ومعاها قيم الطرح 900 و400 و90 و40 و9 و4."
+      },
+      {
+        "level": 10,
+        "title": "اطرح وكرر",
+        "text": "طول ما n أكبر من أو يساوي القيمة، اطرح القيمة وضيف رمزها للناتج."
+      },
+      {
+        "level": 20,
+        "title": "أو خانة خانة",
+        "text": "الآلاف بتبقى M متكررة، والمئات والتens والآحاد لكل منهم جدول ثابت من 0 لـ 9."
+      }
+    ],
+    "solution": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nconst table = [[1000, 'M'], [900, 'CM'], [500, 'D'], [400, 'CD'], [100, 'C'], [90, 'XC'],\n  [50, 'L'], [40, 'XL'], [10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']];\nlet rest = n;\nlet out = '';\nfor (const [value, sym] of table) {\n  while (rest >= value) {\n    out += sym;\n    rest -= value;\n  }\n}\nconsole.log(out);",
+    "brute": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nconst thousands = ['', 'M', 'MM', 'MMM'];\nconst hundreds = ['', 'C', 'CC', 'CCC', 'CD', 'D', 'DC', 'DCC', 'DCCC', 'CM'];\nconst tens = ['', 'X', 'XX', 'XXX', 'XL', 'L', 'LX', 'LXX', 'LXXX', 'XC'];\nconst ones = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX'];\nconsole.log(\n  thousands[Math.floor(n / 1000)] +\n  hundreds[Math.floor(n / 100) % 10] +\n  tens[Math.floor(n / 10) % 10] +\n  ones[n % 10],\n);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Math",
+      "Strings"
+    ]
+  },
+  {
+    "slug": "b2-math-squares-in-grid",
+    "code": "A",
+    "title": "عدد المربعات في شبكة",
+    "title_en": "Squares in a Grid",
+    "topic": "Math",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك شبكة من المربعات الصغيرة بحجم n صف و m عمود. عايز تحسب عدد كل المربعات اللي ممكن ترسمها على خطوط الشبكة، بأي حجم: 1×1، 2×2، وهكذا لحد أصغر بعد في الشبكة.\n\nمثال: شبكة 3×4 فيها 12 مربع صغير، و6 مربعات 2×2، و2 مربع 3×3، يعني 20 مربع.",
+    "statement_en": "## Problem\n\nYou have a grid of unit cells with n rows and m columns. Count every square you can draw along the grid lines, of any size: 1x1, 2x2, and so on up to the smaller side of the grid.\n\nExample: a 3x4 grid has 12 unit squares, 6 squares of size 2x2 and 2 squares of size 3x3, so 20 squares in total.",
+    "input_format": "سطر واحد فيه عددين صحيحين n و m.",
+    "input_format_en": "One line with two integers n and m.",
+    "output_format": "اطبع عدد صحيح واحد: عدد المربعات بكل الأحجام.",
+    "output_format_en": "Print one integer: the number of squares of all sizes.",
+    "constraints": [
+      "1 ≤ n, m ≤ 1,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 ≤ n, m ≤ 1,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "3 4\n",
+        "output": "20\n",
+        "explanation_ar": "12 + 6 + 2 = 20.",
+        "explanation_en": "12 + 6 + 2 = 20."
+      },
+      {
+        "input": "2 2\n",
+        "output": "5\n",
+        "explanation_ar": "4 مربعات صغيرة ومربع واحد 2×2.",
+        "explanation_en": "4 unit squares and one 2x2 square."
+      }
+    ],
+    "tests": [
+      {
+        "input": "3 4\n",
+        "is_sample": true
+      },
+      {
+        "input": "2 2\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 1\n"
+      },
+      {
+        "input": "1 5\n"
+      },
+      {
+        "input": "5 5\n"
+      },
+      {
+        "input": "10 10\n"
+      },
+      {
+        "input": "2 7\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "عدّي على الأحجام",
+        "text": "لكل حجم k، عدد المربعات k×k هو (n-k+1)(m-k+1)."
+      },
+      {
+        "level": 10,
+        "title": "حد الحجم",
+        "text": "k بيمشي من 1 لحد أصغر بعد في الشبكة."
+      },
+      {
+        "level": 20,
+        "title": "أو من الركن",
+        "text": "لكل خلية اعتبرها الركن الأعلى الشمال، وعدّي كام حجم بيطلع منها: min(n-i, m-j)."
+      }
+    ],
+    "solution": "const [n, m] = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nlet total = 0;\nfor (let k = 1; k <= Math.min(n, m); k += 1) total += (n - k + 1) * (m - k + 1);\nconsole.log(total);",
+    "brute": "const [n, m] = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nlet total = 0;\nfor (let i = 0; i < n; i += 1) {\n  for (let j = 0; j < m; j += 1) {\n    total += Math.min(n - i, m - j);\n  }\n}\nconsole.log(total);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Math",
+      "Counting"
+    ]
+  },
+  {
+    "slug": "b2-math-polygon-diagonals",
+    "code": "A",
+    "title": "أقطار المضلع",
+    "title_en": "Polygon Diagonals",
+    "topic": "Math",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nالمضلع المحدب اللي فيه n رأس. القطر هو قطعة مستقيمة بتوصل رأسين مش متجاورين (مش ضلع من أضلاع المضلع).\n\nمعاك n، احسب عدد الأقطار. كل رأس بيتوصل بـ n-3 رأس تاني غير المتجاورين، وكل قطر بيتحسب مرتين، فالإجابة n(n-3)/2.",
+    "statement_en": "## Problem\n\nA convex polygon has n vertices. A diagonal is a segment joining two non-adjacent vertices (not an edge of the polygon).\n\nGiven n, count the diagonals. Each vertex joins n-3 other non-adjacent vertices, and every diagonal is counted twice, so the answer is n(n-3)/2.",
+    "input_format": "سطر واحد فيه عدد صحيح n.",
+    "input_format_en": "One line with a single integer n.",
+    "output_format": "اطبع عدد صحيح واحد: عدد الأقطار.",
+    "output_format_en": "Print one integer: the number of diagonals.",
+    "constraints": [
+      "3 ≤ n ≤ 100,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "3 ≤ n ≤ 100,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "5\n",
+        "output": "5\n",
+        "explanation_ar": "الخماسي فيه 5 أقطار.",
+        "explanation_en": "A pentagon has 5 diagonals."
+      },
+      {
+        "input": "3\n",
+        "output": "0\n",
+        "explanation_ar": "المثلث مفيش فيه أقطار، كل الأزواج أضلاع.",
+        "explanation_en": "A triangle has no diagonals, every pair is an edge."
+      }
+    ],
+    "tests": [
+      {
+        "input": "5\n",
+        "is_sample": true
+      },
+      {
+        "input": "3\n",
+        "is_sample": true
+      },
+      {
+        "input": "4\n"
+      },
+      {
+        "input": "6\n"
+      },
+      {
+        "input": "100000\n"
+      },
+      {
+        "input": "10\n"
+      },
+      {
+        "input": "12\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "عدّ الأزواج كلها",
+        "text": "كل زوج رؤوس هو يا ضلع يا قطر، وعدد الأزواج n(n-1)/2."
+      },
+      {
+        "level": 10,
+        "title": "اشيل الأضلاع",
+        "text": "اطرح n من عدد الأزواج كلها."
+      },
+      {
+        "level": 20,
+        "title": "الصيغة",
+        "text": "n(n-1)/2 - n = n(n-3)/2."
+      }
+    ],
+    "solution": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nconsole.log((n * (n - 3)) / 2);",
+    "brute": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nconst pairs = (n * (n - 1)) / 2;\nconsole.log(pairs - n);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Math",
+      "Counting"
+    ]
+  },
+  {
+    "slug": "b2-math-lattice-points-in-circle",
+    "code": "A",
+    "title": "نقاط شبكية في دايرة",
+    "title_en": "Lattice Points in a Circle",
+    "topic": "Math",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nمعاك نصف قطر r. عايز تعرف كام نقطة شبكية (x, y) بأعداد صحيحة بتحقق x² + y² ≤ r²، ومركز الدايرة في نقطة الأصل (0, 0). النقاط على الحدود محسوبة.\n\nمثال: r = 2، النقاط اللي بتحقق الشرط 13 نقطة (منها (2,0) و(1,1) و(0,0)).",
+    "statement_en": "## Problem\n\nGiven a radius r, count the lattice points (x, y) with integer coordinates satisfying x^2 + y^2 <= r^2, with the circle centered at the origin (0, 0). Points on the boundary count.\n\nExample: for r = 2 there are 13 such points (including (2,0), (1,1) and (0,0)).",
+    "input_format": "سطر واحد فيه عدد صحيح r.",
+    "input_format_en": "One line with a single integer r.",
+    "output_format": "اطبع عدد صحيح واحد: عدد النقاط الشبكية جوه الدايرة أو على حدودها.",
+    "output_format_en": "Print one integer: the number of lattice points inside or on the circle.",
+    "constraints": [
+      "0 ≤ r ≤ 1,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "0 ≤ r ≤ 1,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "2\n",
+        "output": "13\n",
+        "explanation_ar": "5 نقاط على المحور x و5 على المحور y ونقطة الأصل اتعدت مرتين، زائد 4 نقاط قطرية.",
+        "explanation_en": "Five points on each axis with the origin counted twice, plus 4 diagonal points."
+      },
+      {
+        "input": "0\n",
+        "output": "1\n",
+        "explanation_ar": "نصف القطر صفر يعني نقطة الأصل بس.",
+        "explanation_en": "Radius zero means only the origin."
+      }
+    ],
+    "tests": [
+      {
+        "input": "2\n",
+        "is_sample": true
+      },
+      {
+        "input": "0\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n"
+      },
+      {
+        "input": "3\n"
+      },
+      {
+        "input": "5\n"
+      },
+      {
+        "input": "1000\n"
+      },
+      {
+        "input": "17\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "ثبّت x",
+        "text": "لكل x من -r لـ r، الـ y المسموح من -floor(sqrt(r²-x²)) لـ +floor(sqrt(r²-x²))."
+      },
+      {
+        "level": 10,
+        "title": "عدد فردي",
+        "text": "كل عمود فيه 2 * floor(sqrt(r² - x²)) + 1 نقطة."
+      },
+      {
+        "level": 20,
+        "title": "أو عدّ رباعي",
+        "text": "عدّ الربع الأول بكل نقاطه ثم استخدم التماثل مع مراعاة النقاط على المحاور."
+      }
+    ],
+    "solution": "const r = Number(require('fs').readFileSync(0, 'utf8').trim());\nlet total = 0;\nfor (let x = -r; x <= r; x += 1) {\n  let y = Math.floor(Math.sqrt(r * r - x * x));\n  while (y * y + x * x > r * r) y -= 1;\n  while ((y + 1) * (y + 1) + x * x <= r * r) y += 1;\n  total += 2 * y + 1;\n}\nconsole.log(total);",
+    "brute": "const r = Number(require('fs').readFileSync(0, 'utf8').trim());\nlet total = 0;\nfor (let x = -r; x <= r; x += 1) {\n  for (let y = -r; y <= r; y += 1) {\n    if (x * x + y * y <= r * r) total += 1;\n  }\n}\nconsole.log(total);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Math",
+      "Geometry"
+    ]
+  },
+  {
+    "slug": "b2-math-digit-sum-power-of-two",
+    "code": "A",
+    "title": "مجموع أرقام 2^n",
+    "title_en": "Digit Sum of 2^n",
+    "topic": "Math",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nالعدد 2 مرفوع لأس n بيكبر بسرعة جدًا، فحسابه بالأرقام العادية بيغلط لما n يكبر. عايز مجموع أرقامه العشرية بالظبط، من غير أي تقريب.\n\nمثال: n = 10، فالعدد 1024 ومجموع أرقامه 1 + 0 + 2 + 4 = 7. ومثال تاني: n = 20، فالعدد 1048576 ومجموع أرقامه 31.",
+    "statement_en": "## Problem\n\nThe number 2 to the power n grows very fast, so ordinary floating point arithmetic gets it wrong. You want the exact sum of its decimal digits.\n\nExample: n = 10, so the number is 1024 and the digit sum is 1 + 0 + 2 + 4 = 7.",
+    "input_format": "سطر واحد فيه عدد صحيح n.",
+    "input_format_en": "One line with a single integer n.",
+    "output_format": "اطبع عدد صحيح واحد: مجموع أرقام 2^n في النظام العشري.",
+    "output_format_en": "Print one integer: the sum of the decimal digits of 2^n.",
+    "constraints": [
+      "0 ≤ n ≤ 200",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "0 ≤ n ≤ 200",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "10\n",
+        "output": "7\n",
+        "explanation_ar": "2^10 = 1024 ومجموع أرقامه 7.",
+        "explanation_en": "2^10 = 1024 and its digits sum to 7."
+      },
+      {
+        "input": "0\n",
+        "output": "1\n",
+        "explanation_ar": "2^0 = 1، فالمجموع 1.",
+        "explanation_en": "2^0 = 1, so the sum is 1."
+      }
+    ],
+    "tests": [
+      {
+        "input": "10\n",
+        "is_sample": true
+      },
+      {
+        "input": "0\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n"
+      },
+      {
+        "input": "100\n"
+      },
+      {
+        "input": "200\n"
+      },
+      {
+        "input": "50\n"
+      },
+      {
+        "input": "77\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "خزّن الأرقام في مصفوفة",
+        "text": "بدل ما تعتمد على نوع بيانات محدود، خزّن كل رقم عشري في خانة."
+      },
+      {
+        "level": 10,
+        "title": "ضرب مصفوفة في 2",
+        "text": "كل مرة: اضرب كل خانة في 2 وضيف الحمل للخانة اللي بعدها."
+      },
+      {
+        "level": 20,
+        "title": "أو BigInt",
+        "text": "JS فيها BigInt بيحسب بدقة: 2n ** BigInt(n) وبعدها حوّل النص لـ string واجمع الأرقام."
+      }
+    ],
+    "solution": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nconst value = 2n ** BigInt(n);\nlet sum = 0;\nfor (const ch of value.toString()) sum += Number(ch);\nconsole.log(sum);",
+    "brute": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nconst digits = [1];\nfor (let step = 0; step < n; step += 1) {\n  let carry = 0;\n  for (let i = 0; i < digits.length; i += 1) {\n    const value = digits[i] * 2 + carry;\n    digits[i] = value % 10;\n    carry = Math.floor(value / 10);\n  }\n  if (carry > 0) digits.push(carry);\n}\nlet sum = 0;\nfor (const d of digits) sum += d;\nconsole.log(sum);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Math",
+      "BigInt"
+    ]
+  }
+]

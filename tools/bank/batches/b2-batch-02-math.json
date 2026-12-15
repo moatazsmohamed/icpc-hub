@@ -1,0 +1,1054 @@
+[
+  {
+    "slug": "b2-math-days-between-dates",
+    "code": "A",
+    "title": "الأيام بين تاريخين",
+    "title_en": "Days Between Two Dates",
+    "topic": "Math",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nمعاك تاريخين في التقويم الميلادي (جريجوري)، والتاريخ الأول قبل التاني أو بيساويه. عايز تعرف كام يوم بينهم بالظبط، من غير ما تحسب يوم البداية.\n\nالسنة كبيسة لو بتقبل القسمة على 4 ومش على 100، أو لو بتقبل القسمة على 400. والشهور أطوالها معروفة، وفبراير 29 يوم في السنة الكبيسة.\n\nمثال: من 1 يناير 2024 لـ 1 يناير 2025 فيه 366 يوم لأن 2024 كبيسة.",
+    "statement_en": "## Problem\n\nYou are given two dates in the Gregorian calendar, with the first date no later than the second. Count the exact number of days between them, not counting the starting day.\n\nA year is a leap year when it is divisible by 4 and not by 100, or when it is divisible by 400. Month lengths are the usual ones, and February has 29 days in a leap year.\n\nExample: from 1 January 2024 to 1 January 2025 there are 366 days because 2024 is a leap year.",
+    "input_format": "سطرين: السطر الأول فيه y1 و m1 و d1، والسطر التاني فيه y2 و m2 و d2.",
+    "input_format_en": "Two lines: the first has y1, m1, d1 and the second has y2, m2, d2.",
+    "output_format": "اطبع عدد صحيح واحد: عدد الأيام بين التاريخين.",
+    "output_format_en": "Print one integer: the number of days between the two dates.",
+    "constraints": [
+      "1 ≤ y1 ≤ y2 ≤ 9,999",
+      "كل تاريخ صحيح وموجود في التقويم",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 ≤ y1 ≤ y2 ≤ 9,999",
+      "Every date is valid and exists in the calendar",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "2024 1 1\n2025 1 1\n",
+        "output": "366\n",
+        "explanation_ar": "سنة 2024 كبيسة فيها 366 يوم، فمن أولها لأول 2025 فيه 366 يوم.",
+        "explanation_en": "The year 2024 is a leap year with 366 days, so from its first day to the first day of 2025 there are 366 days."
+      },
+      {
+        "input": "2026 12 15\n2026 12 15\n",
+        "output": "0\n",
+        "explanation_ar": "نفس اليوم، فالمسافة صفر.",
+        "explanation_en": "The same day, so the distance is zero."
+      }
+    ],
+    "tests": [
+      {
+        "input": "2024 1 1\n2025 1 1\n",
+        "is_sample": true
+      },
+      {
+        "input": "2026 12 15\n2026 12 15\n",
+        "is_sample": true
+      },
+      {
+        "input": "2023 1 1\n2023 3 1\n"
+      },
+      {
+        "input": "2000 2 28\n2000 3 1\n"
+      },
+      {
+        "input": "1900 2 28\n1900 3 1\n"
+      },
+      {
+        "input": "1999 12 31\n2000 1 1\n"
+      },
+      {
+        "input": "2024 2 28\n2024 3 1\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "حوّل كل تاريخ لرقم يوم",
+        "text": "لو حولت التاريخ لعدد أيام من بداية التقويم، الفرق بين الرقمين هو الجواب."
+      },
+      {
+        "level": 10,
+        "title": "عدّ أيام السنوات",
+        "text": "أيام كل سنة قبل y هي 365 لكل سنة زائد عدد السنوات الكبيسة قبلها."
+      },
+      {
+        "level": 20,
+        "title": "بعدها الشهور",
+        "text": "اجمع أطوال الشهور اللي قبل m في نفس السنة، وزوّد يوم لو فبراير في سنة كبيسة و m بعد فبراير."
+      }
+    ],
+    "solution": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst [y1, m1, d1] = lines[0].trim().split(/\\s+/).map(Number);\nconst [y2, m2, d2] = lines[1].trim().split(/\\s+/).map(Number);\nconst isLeap = (y) => (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;\nconst monthDays = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];\nconst dayNumber = (y, m, d) => {\n  let days = 0;\n  for (let year = 1; year < y; year += 1) days += isLeap(year) ? 366 : 365;\n  for (let month = 0; month < m - 1; month += 1) {\n    days += monthDays[month] + (month === 1 && isLeap(y) ? 1 : 0);\n  }\n  return days + d;\n};\nconsole.log(dayNumber(y2, m2, d2) - dayNumber(y1, m1, d1));",
+    "brute": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst [y1, m1, d1] = lines[0].trim().split(/\\s+/).map(Number);\nconst [y2, m2, d2] = lines[1].trim().split(/\\s+/).map(Number);\nconst isLeap = (y) => (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;\nconst monthDays = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];\nlet y = y1;\nlet m = m1;\nlet d = d1;\nlet count = 0;\nwhile (!(y === y2 && m === m2 && d === d2)) {\n  d += 1;\n  const limit = monthDays[m - 1] + (m === 2 && isLeap(y) ? 1 : 0);\n  if (d > limit) {\n    d = 1;\n    m += 1;\n    if (m > 12) {\n      m = 1;\n      y += 1;\n    }\n  }\n  count += 1;\n}\nconsole.log(count);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Math",
+      "Dates"
+    ]
+  },
+  {
+    "slug": "b2-math-count-leap-years",
+    "code": "A",
+    "title": "عدد السنوات الكبيسة",
+    "title_en": "Count Leap Years",
+    "topic": "Math",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nالسنة كبيسة لو بتقبل القسمة على 4 ومش على 100، أو لو بتقبل القسمة على 400. يعني 1900 مش كبيسة، و2000 كبيسة، و2024 كبيسة.\n\nمعاك سنتين y1 و y2، احسب عدد السنوات الكبيسة في المدى من y1 لـ y2 شامل الطرفين.",
+    "statement_en": "## Problem\n\nA year is a leap year when it is divisible by 4 and not by 100, or when it is divisible by 400. So 1900 is not a leap year, 2000 is, and 2024 is.\n\nGiven two years y1 and y2, count the leap years in the range from y1 to y2 inclusive.",
+    "input_format": "سطر واحد فيه عددين صحيحين y1 و y2.",
+    "input_format_en": "One line with two integers y1 and y2.",
+    "output_format": "اطبع عدد صحيح واحد: عدد السنوات الكبيسة في المدى.",
+    "output_format_en": "Print one integer: the number of leap years in the range.",
+    "constraints": [
+      "1 ≤ y1 ≤ y2 ≤ 1,000,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 ≤ y1 ≤ y2 ≤ 1,000,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "1900 1910\n",
+        "output": "2\n",
+        "explanation_ar": "الكبيسة في المدى هي 1904 و1908، لأن 1900 مش كبيسة.",
+        "explanation_en": "The leap years in the range are 1904 and 1908, since 1900 is not one."
+      },
+      {
+        "input": "2000 2000\n",
+        "output": "1\n",
+        "explanation_ar": "2000 بتقبل القسمة على 400، فهي كبيسة.",
+        "explanation_en": "2000 is divisible by 400, so it is a leap year."
+      }
+    ],
+    "tests": [
+      {
+        "input": "1900 1910\n",
+        "is_sample": true
+      },
+      {
+        "input": "2000 2000\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 4\n"
+      },
+      {
+        "input": "1999 2100\n"
+      },
+      {
+        "input": "2023 2023\n"
+      },
+      {
+        "input": "1600 1700\n"
+      },
+      {
+        "input": "1 1000000\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "عدّ بمضاعفات 4",
+        "text": "عدد المضاعفات لحد y هو floor(y / 4)، ونفس الحكاية لـ 100 و400."
+      },
+      {
+        "level": 10,
+        "title": "اطرح اللي قبل البداية",
+        "text": "احسب العدد لحد y2 واشيل العدد لحد y1 - 1."
+      },
+      {
+        "level": 20,
+        "title": "اجمع التصحيح",
+        "text": "مضاعفات 4 ناقص مضاعفات 100 زائد مضاعفات 400."
+      }
+    ],
+    "solution": "const [y1, y2] = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst upto = (y) => Math.floor(y / 4) - Math.floor(y / 100) + Math.floor(y / 400);\nconsole.log(upto(y2) - upto(y1 - 1));",
+    "brute": "const [y1, y2] = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nlet count = 0;\nfor (let y = y1; y <= y2; y += 1) {\n  if ((y % 4 === 0 && y % 100 !== 0) || y % 400 === 0) count += 1;\n}\nconsole.log(count);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Math",
+      "Dates"
+    ]
+  },
+  {
+    "slug": "b2-math-weekday-of-date",
+    "code": "A",
+    "title": "يوم الأسبوع",
+    "title_en": "Weekday of a Date",
+    "topic": "Math",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nمعاك تاريخ صحيح في التقويم الميلادي. عايز تعرف يوم الأسبوع بتاعه، ومرقّم من 0 للاتنين لحد 6 للحد.\n\nاعتمد على إن 1 يناير سنة 1 كان يوم الاتنين في التقويم الميلادي الجريجوري. السنة الكبيسة بتقبل القسمة على 4 ومش على 100، أو بتقبل القسمة على 400.",
+    "statement_en": "## Problem\n\nGiven a valid Gregorian date, find its weekday, numbered from 0 for Monday up to 6 for Sunday.\n\nUse the fact that 1 January of year 1 was a Monday in the proleptic Gregorian calendar. A leap year is divisible by 4 and not by 100, or divisible by 400.",
+    "input_format": "سطر واحد فيه تلات أعداد صحيحة y و m و d.",
+    "input_format_en": "One line with three integers y, m and d.",
+    "output_format": "اطبع عدد صحيح واحد من 0 لـ 6: يوم الأسبوع.",
+    "output_format_en": "Print one integer from 0 to 6: the weekday.",
+    "constraints": [
+      "1 ≤ y ≤ 9,999",
+      "1 ≤ m ≤ 12",
+      "التاريخ صحيح وموجود في التقويم",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 ≤ y ≤ 9,999",
+      "1 ≤ m ≤ 12",
+      "The date is valid and exists in the calendar",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "2026 12 15\n",
+        "output": "1\n",
+        "explanation_ar": "15 ديسمبر 2026 يوم التلات، ورقمه 1.",
+        "explanation_en": "15 December 2026 is a Tuesday, which is number 1."
+      },
+      {
+        "input": "2000 1 1\n",
+        "output": "5\n",
+        "explanation_ar": "1 يناير 2000 كان يوم السبت، ورقمه 5.",
+        "explanation_en": "1 January 2000 was a Saturday, which is number 5."
+      }
+    ],
+    "tests": [
+      {
+        "input": "2026 12 15\n",
+        "is_sample": true
+      },
+      {
+        "input": "2000 1 1\n",
+        "is_sample": true
+      },
+      {
+        "input": "2024 2 29\n"
+      },
+      {
+        "input": "1999 12 31\n"
+      },
+      {
+        "input": "1900 1 1\n"
+      },
+      {
+        "input": "2023 7 4\n"
+      },
+      {
+        "input": "2001 9 11\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "حوّل التاريخ لرقم يوم",
+        "text": "كل يوم ليه رقم متسلسل من بداية التقويم، والفرق بين الأرقام modulo 7 بيدي اليوم."
+      },
+      {
+        "level": 10,
+        "title": "ابدأ من مرجع",
+        "text": "1 يناير سنة 1 رقمه 1، ويومه الاتنين، فاليوم = (رقم اليوم - 1) mod 7."
+      },
+      {
+        "level": 20,
+        "title": "احسب الرقم",
+        "text": "أيام السنوات اللي قبل y زائد أيام الشهور اللي قبل m زائد d، مع تصحيح فبراير في السنة الكبيسة."
+      }
+    ],
+    "solution": "const [y, m, d] = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst isLeap = (year) => (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;\nconst monthDays = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];\nlet dayNumber = 0;\nfor (let year = 1; year < y; year += 1) dayNumber += isLeap(year) ? 366 : 365;\nfor (let month = 0; month < m - 1; month += 1) {\n  dayNumber += monthDays[month] + (month === 1 && isLeap(y) ? 1 : 0);\n}\ndayNumber += d;\nconsole.log((dayNumber - 1) % 7);",
+    "brute": "const [y, m, d] = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst isLeap = (year) => (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;\nconst monthDays = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];\nlet weekday = 0;\nlet cy = 1;\nlet cm = 1;\nlet cd = 1;\nwhile (!(cy === y && cm === m && cd === d)) {\n  cd += 1;\n  const limit = monthDays[cm - 1] + (cm === 2 && isLeap(cy) ? 1 : 0);\n  if (cd > limit) {\n    cd = 1;\n    cm += 1;\n    if (cm > 12) {\n      cm = 1;\n      cy += 1;\n    }\n  }\n  weekday = (weekday + 1) % 7;\n}\nconsole.log(weekday);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Math",
+      "Dates"
+    ]
+  },
+  {
+    "slug": "b2-math-seconds-to-clock",
+    "code": "A",
+    "title": "ثواني لساعة",
+    "title_en": "Seconds to Clock",
+    "topic": "Math",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nمعاك عدد ثواني، عايز تحوله لصيغة ساعة ودقيقة وثانية على شكل H:MM:SS، بحيث الساعة من غير أصفار في الأول والدقايق والثواني كل واحدة رقمين بالظبط.\n\nمثال: 3661 ثانية = ساعة واحدة و1 دقيقة و1 ثانية، فالناتج 1:01:01.",
+    "statement_en": "## Problem\n\nGiven a number of seconds, convert it to hours, minutes and seconds in the form H:MM:SS, where the hours have no leading zeros and the minutes and seconds are always two digits.\n\nExample: 3661 seconds is 1 hour, 1 minute and 1 second, so the output is 1:01:01.",
+    "input_format": "سطر واحد فيه عدد صحيح t: عدد الثواني.",
+    "input_format_en": "One line with a single integer t: the number of seconds.",
+    "output_format": "اطبع سطر واحد فيه الوقت بصيغة H:MM:SS.",
+    "output_format_en": "Print one line with the time in the form H:MM:SS.",
+    "constraints": [
+      "0 ≤ t ≤ 86,399",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "0 ≤ t ≤ 86,399",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "3661\n",
+        "output": "1:01:01\n",
+        "explanation_ar": "3661 = 3600 + 60 + 1، يعني ساعة ودقيقة وثانية.",
+        "explanation_en": "3661 = 3600 + 60 + 1, so one hour, one minute and one second."
+      },
+      {
+        "input": "0\n",
+        "output": "0:00:00\n",
+        "explanation_ar": "صفر ثانية يعني كل الخانات أصفار.",
+        "explanation_en": "Zero seconds means every field is zero."
+      }
+    ],
+    "tests": [
+      {
+        "input": "3661\n",
+        "is_sample": true
+      },
+      {
+        "input": "0\n",
+        "is_sample": true
+      },
+      {
+        "input": "59\n"
+      },
+      {
+        "input": "3600\n"
+      },
+      {
+        "input": "86399\n"
+      },
+      {
+        "input": "7325\n"
+      },
+      {
+        "input": "600\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "قسمة وباقي",
+        "text": "الساعات = floor(t / 3600)، والباقي بيكمل الدقايق والثواني."
+      },
+      {
+        "level": 10,
+        "title": "الدقايق والثواني",
+        "text": "الدقايق = floor((t % 3600) / 60)، والثواني = t % 60."
+      },
+      {
+        "level": 20,
+        "title": "الأصفار",
+        "text": "استخدم String(x).padStart(2, \"0\") للدقايق والثواني."
+      }
+    ],
+    "solution": "const t = Number(require('fs').readFileSync(0, 'utf8').trim());\nconst h = Math.floor(t / 3600);\nconst m = Math.floor((t % 3600) / 60);\nconst s = t % 60;\nconsole.log(`${h}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`);",
+    "brute": "const t = Number(require('fs').readFileSync(0, 'utf8').trim());\nlet rest = t;\nlet h = 0;\nwhile (rest >= 3600) {\n  rest -= 3600;\n  h += 1;\n}\nlet m = 0;\nwhile (rest >= 60) {\n  rest -= 60;\n  m += 1;\n}\nconst two = (v) => (v < 10 ? `0${v}` : String(v));\nconsole.log(`${h}:${two(m)}:${two(rest)}`);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Math"
+    ]
+  },
+  {
+    "slug": "b2-math-sum-first-n-even",
+    "code": "A",
+    "title": "مجموع أول n عدد زوجي",
+    "title_en": "Sum of the First n Even Numbers",
+    "topic": "Math",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nالأعداد الزوجية بتبدأ 2، 4، 6، 8، ... وعايز مجموع أول n عدد منها.\n\nمعاك n، اطبع المجموع. مثلًا أول 3 أعداد زوجية 2 + 4 + 6 = 12، وده بيساوي n(n+1). الحل السريع بيستخدم صيغة مقفولة بدل ما يلف على الأعداد واحد واحد.",
+    "statement_en": "## Problem\n\nThe even numbers start 2, 4, 6, 8, ... and you want the sum of the first n of them.\n\nGiven n, print the sum. For example the first 3 even numbers give 2 + 4 + 6 = 12, which equals n(n+1).",
+    "input_format": "سطر واحد فيه عدد صحيح n.",
+    "input_format_en": "One line with a single integer n.",
+    "output_format": "اطبع عدد صحيح واحد: مجموع أول n عدد زوجي.",
+    "output_format_en": "Print one integer: the sum of the first n even numbers.",
+    "constraints": [
+      "1 ≤ n ≤ 1,000,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 ≤ n <= 1,000,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "3\n",
+        "output": "12\n",
+        "explanation_ar": "2 + 4 + 6 = 12، وده 3 × 4.",
+        "explanation_en": "2 + 4 + 6 = 12, which is 3 x 4."
+      },
+      {
+        "input": "1\n",
+        "output": "2\n",
+        "explanation_ar": "أول عدد زوجي هو 2.",
+        "explanation_en": "The first even number is 2."
+      }
+    ],
+    "tests": [
+      {
+        "input": "3\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n",
+        "is_sample": true
+      },
+      {
+        "input": "5\n"
+      },
+      {
+        "input": "100\n"
+      },
+      {
+        "input": "1000000\n"
+      },
+      {
+        "input": "999999\n"
+      },
+      {
+        "input": "2\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "اكتبها متسلسلة",
+        "text": "2 + 4 + ... + 2n = 2 × (1 + 2 + ... + n)."
+      },
+      {
+        "level": 10,
+        "title": "استخدم مجموع الأعداد",
+        "text": "مجموع 1 لـ n هو n(n+1)/2، فاضربه في 2."
+      },
+      {
+        "level": 20,
+        "title": "الناتج النهائي",
+        "text": "n(n+1). خد بالك من الضرب لو n كبير."
+      }
+    ],
+    "solution": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nconsole.log(n * (n + 1));",
+    "brute": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nlet sum = 0;\nfor (let i = 1; i <= n; i += 1) sum += 2 * i;\nconsole.log(sum);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Math"
+    ]
+  },
+  {
+    "slug": "b2-math-sum-first-n-cubes",
+    "code": "A",
+    "title": "مجموع أول n مكعب",
+    "title_en": "Sum of the First n Cubes",
+    "topic": "Math",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعايز مجموع أول n مكعب: 1³ + 2³ + 3³ + ... + n³. الأرقام بتكبر بسرعة، فالمجموع عند n = 1000 بيبقى 250500250000، وده أكبر من اللي بيتخزن في الأرقام العادية بدقة.\n\nمعاك n، اطبع المجموع بالظبط.",
+    "statement_en": "## Problem\n\nCompute the sum of the first n cubes: 1^3 + 2^3 + 3^3 + ... + n^3. The numbers grow fast, so the sum for n = 1000 is 250500250000, which is bigger than ordinary floating point integers can hold exactly.\n\nGiven n, print the exact sum.",
+    "input_format": "سطر واحد فيه عدد صحيح n.",
+    "input_format_en": "One line with a single integer n.",
+    "output_format": "اطبع عدد صحيح واحد: مجموع أول n مكعب.",
+    "output_format_en": "Print one integer: the sum of the first n cubes.",
+    "constraints": [
+      "1 ≤ n ≤ 1,000,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 ≤ n ≤ 1,000,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "4\n",
+        "output": "100\n",
+        "explanation_ar": "1 + 8 + 27 + 64 = 100.",
+        "explanation_en": "1 + 8 + 27 + 64 = 100."
+      },
+      {
+        "input": "1\n",
+        "output": "1\n",
+        "explanation_ar": "أول مكعب هو 1.",
+        "explanation_en": "The first cube is 1."
+      }
+    ],
+    "tests": [
+      {
+        "input": "4\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n",
+        "is_sample": true
+      },
+      {
+        "input": "1000\n"
+      },
+      {
+        "input": "1000000\n"
+      },
+      {
+        "input": "10\n"
+      },
+      {
+        "input": "500000\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "فيه صيغة مقفولة",
+        "text": "مجموع المكعبات بيساوي مربع مجموع الأعداد: (1 + 2 + ... + n)²."
+      },
+      {
+        "level": 10,
+        "title": "احسب مجموع الأعداد",
+        "text": "مجموع 1 لـ n هو n(n+1)/2، وبعدها ربّعه."
+      },
+      {
+        "level": 20,
+        "title": "دقة الأرقام",
+        "text": "الجواب بيكبر جدًا، فاستخدم BigInt عشان ما تفقدش أرقام."
+      }
+    ],
+    "solution": "const n = BigInt(require('fs').readFileSync(0, 'utf8').trim());\nconst s = (n * (n + 1n)) / 2n;\nconsole.log((s * s).toString());",
+    "brute": "const n = BigInt(require('fs').readFileSync(0, 'utf8').trim());\nlet sum = 0n;\nfor (let i = 1n; i <= n; i += 1n) sum += i * i * i;\nconsole.log(sum.toString());",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Math",
+      "BigInt"
+    ]
+  },
+  {
+    "slug": "b2-math-integer-cube-root",
+    "code": "A",
+    "title": "الجذر التكعيبي الصحيح",
+    "title_en": "Integer Cube Root",
+    "topic": "Math",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعايز أكبر عدد صحيح k بحيث k³ ≤ n. ده الجذر التكعيبي الصحيح لـ n من تحت.\n\nمثال: لو n = 27 فـ k = 3، ولو n = 26 فـ k = 2، لأن 3³ = 27 أكبر من 26. القيمة دي بتستخدم كتير في مسائل التقسيم والتجميع، وسهلة الحساب لو عرفت تقرّبها صح.",
+    "statement_en": "## Problem\n\nFind the largest integer k such that k^3 <= n. That is the integer cube root of n rounded down.\n\nExample: for n = 27 the answer is 3, and for n = 26 the answer is 2, because 27 is bigger than 26.",
+    "input_format": "سطر واحد فيه عدد صحيح n.",
+    "input_format_en": "One line with a single integer n.",
+    "output_format": "اطبع عدد صحيح واحد: أكبر k بحيث k³ ≤ n.",
+    "output_format_en": "Print one integer: the largest k with k^3 <= n.",
+    "constraints": [
+      "0 ≤ n ≤ 1,000,000,000,000,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "0 ≤ n ≤ 1,000,000,000,000,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "27\n",
+        "output": "3\n",
+        "explanation_ar": "3³ = 27 بالظبط.",
+        "explanation_en": "3^3 = 27 exactly."
+      },
+      {
+        "input": "26\n",
+        "output": "2\n",
+        "explanation_ar": "2³ = 8 ≤ 26، و3³ = 27 أكبر من 26.",
+        "explanation_en": "2^3 = 8 <= 26, and 3^3 = 27 is bigger than 26."
+      }
+    ],
+    "tests": [
+      {
+        "input": "27\n",
+        "is_sample": true
+      },
+      {
+        "input": "26\n",
+        "is_sample": true
+      },
+      {
+        "input": "0\n"
+      },
+      {
+        "input": "1\n"
+      },
+      {
+        "input": "1000000000000000\n"
+      },
+      {
+        "input": "999999999\n"
+      },
+      {
+        "input": "8\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "جذر تقريبي",
+        "text": "Math.cbrt بيدي قيمة تقريبية، وبعدها بتقرّب لتحت."
+      },
+      {
+        "level": 10,
+        "title": "صحّح بالضرب",
+        "text": "بعد التقريب، لو k³ أكبر من n قلّل k، ولو (k+1)³ ≤ n زوّد k."
+      },
+      {
+        "level": 20,
+        "title": "أو اطلع بالمكعبات",
+        "text": "ابدأ من 1 وضاعف المكعب لحد ما تعدّي n، فالجواب اللي قبله."
+      }
+    ],
+    "solution": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nlet k = Math.round(Math.cbrt(n));\nwhile (k * k * k > n) k -= 1;\nwhile ((k + 1) * (k + 1) * (k + 1) <= n) k += 1;\nconsole.log(k);",
+    "brute": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nlet k = 0;\nwhile ((k + 1) * (k + 1) * (k + 1) <= n) k += 1;\nconsole.log(k);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Math",
+      "Binary Search"
+    ]
+  },
+  {
+    "slug": "b2-math-distance-squared",
+    "code": "A",
+    "title": "مربع المسافة",
+    "title_en": "Squared Distance",
+    "topic": "Math",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nعندك نقطتين في المستوى بإحداثيات صحيحة: (x1, y1) و(x2, y2). عايز مربع المسافة بينهم، يعني (x1 - x2)² + (y1 - y2)².\n\nمربع المسافة دايمًا عدد صحيح، وبنستخدمه بدل الجذر عشان نتجنب الكسور والأخطاء التقريبية. وهو كفاية للمقارنة بين المسافات: أقرب نقطة هي اللي مربع مسافتها أصغر.",
+    "statement_en": "## Problem\n\nTwo points in the plane with integer coordinates: (x1, y1) and (x2, y2). Compute the squared distance between them, that is (x1 - x2)^2 + (y1 - y2)^2.\n\nThe squared distance is always an integer, and we use it instead of the root to avoid fractions.",
+    "input_format": "سطر واحد فيه أربع أعداد صحيحة x1 و y1 و x2 و y2.",
+    "input_format_en": "One line with four integers x1, y1, x2 and y2.",
+    "output_format": "اطبع عدد صحيح واحد: مربع المسافة.",
+    "output_format_en": "Print one integer: the squared distance.",
+    "constraints": [
+      "-1,000,000 ≤ x1, y1, x2, y2 ≤ 1,000,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "-1,000,000 ≤ x1, y1, x2, y2 ≤ 1,000,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "0 0 3 4\n",
+        "output": "25\n",
+        "explanation_ar": "9 + 16 = 25.",
+        "explanation_en": "9 + 16 = 25."
+      },
+      {
+        "input": "5 5 5 5\n",
+        "output": "0\n",
+        "explanation_ar": "نفس النقطة، فالمسافة صفر.",
+        "explanation_en": "The same point, so the distance is zero."
+      }
+    ],
+    "tests": [
+      {
+        "input": "0 0 3 4\n",
+        "is_sample": true
+      },
+      {
+        "input": "5 5 5 5\n",
+        "is_sample": true
+      },
+      {
+        "input": "-3 -4 0 0\n"
+      },
+      {
+        "input": "1000000 1000000 -1000000 -1000000\n"
+      },
+      {
+        "input": "1 2 4 6\n"
+      },
+      {
+        "input": "0 0 0 1\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "الفرق في كل محور",
+        "text": "dx = x1 - x2 و dy = y1 - y2."
+      },
+      {
+        "level": 10,
+        "title": "ربّع واجمع",
+        "text": "مربع المسافة = dx² + dy²."
+      },
+      {
+        "level": 20,
+        "title": "إشارة الفرق مش مهمة",
+        "text": "المربع بيمسح الإشارة، فتقدر تاخد القيمة المطلقة أو تسيبها."
+      }
+    ],
+    "solution": "const v = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst [x1, y1, x2, y2] = v;\nconst dx = x1 - x2;\nconst dy = y1 - y2;\nconsole.log(dx * dx + dy * dy);",
+    "brute": "const v = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst [x1, y1, x2, y2] = v;\nconst dx = Math.abs(x1 - x2);\nconst dy = Math.abs(y1 - y2);\nconsole.log(dx * dx + dy * dy);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Math",
+      "Geometry"
+    ]
+  },
+  {
+    "slug": "b2-math-manhattan-distance",
+    "code": "A",
+    "title": "مسافة المدينة",
+    "title_en": "Manhattan Distance",
+    "topic": "Math",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nفي مدينة شبكتها مربعات، المسافة بين نقطتين هي مجموع الفرق الأفقي والفرق الرأسي، يعني |x1 - x2| + |y1 - y2|. المسافة دي اسمها مسافة مانهاتن.\n\nمعاك إحداثيات نقطتين، اطبع مسافة مانهاتن بينهم.",
+    "statement_en": "## Problem\n\nIn a city laid out on a grid, the distance between two points is the horizontal difference plus the vertical difference: |x1 - x2| + |y1 - y2|. This is called the Manhattan distance.\n\nGiven the coordinates of two points, print their Manhattan distance.",
+    "input_format": "سطر واحد فيه أربع أعداد صحيحة x1 و y1 و x2 و y2.",
+    "input_format_en": "One line with four integers x1, y1, x2 and y2.",
+    "output_format": "اطبع عدد صحيح واحد: مسافة مانهاتن.",
+    "output_format_en": "Print one integer: the Manhattan distance.",
+    "constraints": [
+      "-1,000,000,000 ≤ x1, y1, x2, y2 ≤ 1,000,000,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "-1,000,000,000 ≤ x1, y1, x2, y2 ≤ 1,000,000,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "0 0 3 4\n",
+        "output": "7\n",
+        "explanation_ar": "3 + 4 = 7.",
+        "explanation_en": "3 + 4 = 7."
+      },
+      {
+        "input": "2 2 2 2\n",
+        "output": "0\n",
+        "explanation_ar": "نفس النقطة.",
+        "explanation_en": "The same point."
+      }
+    ],
+    "tests": [
+      {
+        "input": "0 0 3 4\n",
+        "is_sample": true
+      },
+      {
+        "input": "2 2 2 2\n",
+        "is_sample": true
+      },
+      {
+        "input": "-5 0 5 0\n"
+      },
+      {
+        "input": "1000000000 -1000000000 -1000000000 1000000000\n"
+      },
+      {
+        "input": "1 5 4 1\n"
+      },
+      {
+        "input": "0 0 -1 -1\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "خد الفروق",
+        "text": "dx = |x1 - x2| و dy = |y1 - y2|."
+      },
+      {
+        "level": 10,
+        "title": "اجمعهم",
+        "text": "المسافة = dx + dy."
+      },
+      {
+        "level": 20,
+        "title": "حالة الإشارات",
+        "text": "القيمة المطلقة بتخلي الترتيب مش مهم، فتقدر تطرح بأي اتجاه."
+      }
+    ],
+    "solution": "const v = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst [x1, y1, x2, y2] = v;\nconsole.log(Math.abs(x1 - x2) + Math.abs(y1 - y2));",
+    "brute": "const v = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst [x1, y1, x2, y2] = v;\nconst dx = x1 >= x2 ? x1 - x2 : x2 - x1;\nconst dy = y1 >= y2 ? y1 - y2 : y2 - y1;\nconsole.log(dx + dy);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Math",
+      "Geometry"
+    ]
+  },
+  {
+    "slug": "b2-math-points-in-rectangle",
+    "code": "A",
+    "title": "نقاط جوه مستطيل",
+    "title_en": "Points Inside a Rectangle",
+    "topic": "Math",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nمعاك مستطيل أضلاعه موازية للمحاور، بيتبني من (x1, y1) لـ (x2, y2)، مع x1 < x2 و y1 < y2. النقاط على الحدود محسوبة جوه المستطيل.\n\nبعدها معاك n نقطة، عايز تعرف كام نقطة منهم جوه المستطيل أو على حدوده.",
+    "statement_en": "## Problem\n\nAn axis-aligned rectangle spans from (x1, y1) to (x2, y2), with x1 < x2 and y1 < y2. Points on the boundary count as inside.\n\nThen you are given n points; count how many of them lie inside the rectangle or on its boundary.",
+    "input_format": "السطر الأول فيه x1 و y1 و x2 و y2. السطر التاني فيه n. بعدهم n سطر، كل سطر فيه x و y لنقطة.",
+    "input_format_en": "The first line has x1, y1, x2, y2. The second line has n. Then n lines follow, each with the x and y of one point.",
+    "output_format": "اطبع عدد صحيح واحد: عدد النقاط جوه المستطيل.",
+    "output_format_en": "Print one integer: how many points are inside the rectangle.",
+    "constraints": [
+      "-1,000,000 ≤ كل إحداثي ≤ 1,000,000",
+      "1 ≤ n ≤ 100,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "-1,000,000 ≤ every coordinate ≤ 1,000,000",
+      "1 ≤ n ≤ 100,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "0 0 5 5\n3\n1 1\n5 5\n6 0\n",
+        "output": "2\n",
+        "explanation_ar": "النقطة (1,1) جوه و(5,5) على الحد، أما (6,0) بره.",
+        "explanation_en": "The point (1,1) is inside and (5,5) is on the boundary, while (6,0) is outside."
+      },
+      {
+        "input": "0 0 1 1\n1\n2 2\n",
+        "output": "0\n",
+        "explanation_ar": "النقطة الوحيدة بره المستطيل.",
+        "explanation_en": "The only point is outside the rectangle."
+      }
+    ],
+    "tests": [
+      {
+        "input": "0 0 5 5\n3\n1 1\n5 5\n6 0\n",
+        "is_sample": true
+      },
+      {
+        "input": "0 0 1 1\n1\n2 2\n",
+        "is_sample": true
+      },
+      {
+        "input": "0 0 10 10\n4\n0 0\n10 10\n11 10\n5 5\n"
+      },
+      {
+        "input": "-3 -3 3 3\n2\n0 0\n-4 0\n"
+      },
+      {
+        "input": "0 0 0 0\n1\n0 0\n"
+      },
+      {
+        "input": "1 1 2 2\n3\n1 2\n2 1\n2 2\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "شرط كل محور",
+        "text": "النقطة جوه لو إحداثيها الأفقي بين حدود المستطيل الأفقي، ونفس الحكاية للرأسي."
+      },
+      {
+        "level": 10,
+        "title": "الحدود محسوبة",
+        "text": "استخدم ≤ و≥ مش < و>."
+      },
+      {
+        "level": 20,
+        "title": "عدّ بسيط",
+        "text": "لف على النقاط كلها وزوّد العداد لما الشرط يتحقق."
+      }
+    ],
+    "solution": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst [x1, y1, x2, y2] = lines[0].trim().split(/\\s+/).map(Number);\nconst n = Number(lines[1].trim());\nlet count = 0;\nfor (let i = 0; i < n; i += 1) {\n  const [x, y] = lines[2 + i].trim().split(/\\s+/).map(Number);\n  if (x >= x1 && x <= x2 && y >= y1 && y <= y2) count += 1;\n}\nconsole.log(count);",
+    "brute": "const data = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst x1 = data[0];\nconst y1 = data[1];\nconst x2 = data[2];\nconst y2 = data[3];\nconst n = data[4];\nlet count = 0;\nfor (let i = 0; i < n; i += 1) {\n  const x = data[5 + 2 * i];\n  const y = data[6 + 2 * i];\n  const insideX = x - x1 >= 0 && x2 - x >= 0;\n  const insideY = y - y1 >= 0 && y2 - y >= 0;\n  if (insideX && insideY) count += 1;\n}\nconsole.log(count);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Math",
+      "Geometry"
+    ]
+  },
+  {
+    "slug": "b2-math-right-triangle-check",
+    "code": "A",
+    "title": "مثلث قائم",
+    "title_en": "Right Triangle Check",
+    "topic": "Math",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nمعاك أطوال تلات أضلاع بأعداد صحيحة. عايز تعرف لو ممكن يكونوا مثلث قائم الزاوية، يعني لو مربع أكبر ضلع بيساوي مجموع مربعي الضلعين التانيين.\n\nاطبع YES لو المثلث قائم، وNO لو مش قائم أو لو الأطوال نفسها مش بتكوّن مثلث أصلًا.",
+    "statement_en": "## Problem\n\nYou are given three integer side lengths. Decide whether they can form a right triangle, that is whether the square of the largest side equals the sum of the squares of the other two.\n\nPrint YES when the triangle is right, and NO when it is not right or when the lengths do not form a triangle at all.",
+    "input_format": "سطر واحد فيه تلات أعداد صحيحة a و b و c.",
+    "input_format_en": "One line with three integers a, b and c.",
+    "output_format": "اطبع YES أو NO.",
+    "output_format_en": "Print YES or NO.",
+    "constraints": [
+      "1 ≤ a, b, c ≤ 1,000,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 ≤ a, b, c ≤ 1,000,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "3 4 5\n",
+        "output": "YES\n",
+        "explanation_ar": "9 + 16 = 25، فالمثلث قائم.",
+        "explanation_en": "9 + 16 = 25, so the triangle is right."
+      },
+      {
+        "input": "3 4 6\n",
+        "output": "NO\n",
+        "explanation_ar": "9 + 16 = 25 ومش 36.",
+        "explanation_en": "9 + 16 = 25 and not 36."
+      }
+    ],
+    "tests": [
+      {
+        "input": "3 4 5\n",
+        "is_sample": true
+      },
+      {
+        "input": "3 4 6\n",
+        "is_sample": true
+      },
+      {
+        "input": "6 8 10\n"
+      },
+      {
+        "input": "5 5 5\n"
+      },
+      {
+        "input": "1 1 2\n"
+      },
+      {
+        "input": "1000000 1 1000000\n"
+      },
+      {
+        "input": "7 24 25\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "رتّب الأضلاع",
+        "text": "أكبر ضلع هو الوتر لو المثلث قائم، فابدأ بترتيبهم."
+      },
+      {
+        "level": 10,
+        "title": "شرط المثلث",
+        "text": "لازم مجموع الضلعين الصغيرين أكبر من الكبير، وإلا مفيش مثلث."
+      },
+      {
+        "level": 20,
+        "title": "قارن المربعات",
+        "text": "لو a² + b² = c² (بعد الترتيب) اطبع YES."
+      }
+    ],
+    "solution": "const v = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst s = v.slice().sort((p, q) => p - q);\nconst [a, b, c] = s;\nconst isTriangle = a + b > c;\nconst isRight = a * a + b * b === c * c;\nconsole.log(isTriangle && isRight ? 'YES' : 'NO');",
+    "brute": "const v = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nlet hyp = v[0];\nlet i1 = 1;\nlet i2 = 2;\nif (v[1] > hyp) {\n  hyp = v[1];\n  i1 = 0;\n  i2 = 2;\n}\nif (v[2] > hyp) {\n  hyp = v[2];\n  i1 = 0;\n  i2 = 1;\n}\nconst x = v[i1];\nconst y = v[i2];\nconsole.log(x + y > hyp && x * x + y * y === hyp * hyp ? 'YES' : 'NO');",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Math",
+      "Geometry"
+    ]
+  },
+  {
+    "slug": "b2-math-slope-fraction",
+    "code": "A",
+    "title": "ميل الخط في أبسط صورة",
+    "title_en": "Slope as a Reduced Fraction",
+    "topic": "Math",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nمعاك نقطتين بإحداثيات صحيحة، ونقطة x مختلفين، فالخط مش رأسي. الميل هو (y2 - y1) / (x2 - x1)، وعايز تكتبه ككسر في أبسط صورة، والمقام دايمًا موجب.\n\nمثال: النقطتين (1, 2) و(3, 6): الميل 4/2 = 2/1، فالناتج 2/1.",
+    "statement_en": "## Problem\n\nTwo points with integer coordinates and different x values, so the line is not vertical. The slope is (y2 - y1) / (x2 - x1), and you must print it as a fraction in lowest terms with a positive denominator.\n\nExample: for the points (1, 2) and (3, 6) the slope is 4/2 = 2/1, so the answer is 2/1.",
+    "input_format": "سطر واحد فيه أربع أعداد صحيحة x1 و y1 و x2 و y2، مع x1 ≠ x2.",
+    "input_format_en": "One line with four integers x1, y1, x2, y2, with x1 != x2.",
+    "output_format": "اطبع سطر واحد فيه الكسر بالصيغة dy/dx في أبسط صورة، والمقام موجب.",
+    "output_format_en": "Print one line with the fraction as dy/dx in lowest terms with a positive denominator.",
+    "constraints": [
+      "-1,000,000 ≤ x1, y1, x2, y2 ≤ 1,000,000",
+      "x1 ≠ x2",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "-1,000,000 ≤ x1, y1, x2, y2 ≤ 1,000,000",
+      "x1 != x2",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "1 2 3 6\n",
+        "output": "2/1\n",
+        "explanation_ar": "4/2 في أبسط صورة 2/1.",
+        "explanation_en": "4/2 in lowest terms is 2/1."
+      },
+      {
+        "input": "0 5 2 1\n",
+        "output": "-2/1\n",
+        "explanation_ar": "-4/2 = -2/1، والإشارة بتتحط على البسط.",
+        "explanation_en": "-4/2 = -2/1, with the sign on the numerator."
+      }
+    ],
+    "tests": [
+      {
+        "input": "1 2 3 6\n",
+        "is_sample": true
+      },
+      {
+        "input": "0 5 2 1\n",
+        "is_sample": true
+      },
+      {
+        "input": "0 0 3 3\n"
+      },
+      {
+        "input": "0 0 -2 1\n"
+      },
+      {
+        "input": "1 1 2 4\n"
+      },
+      {
+        "input": "5 5 1 1\n"
+      },
+      {
+        "input": "-3 -7 3 5\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "احسب الفروق",
+        "text": "dy = y2 - y1 و dx = x2 - x1."
+      },
+      {
+        "level": 10,
+        "title": "اقسم على القاسم المشترك",
+        "text": "اقسم الاتنين على gcd(|dy|, |dx|)."
+      },
+      {
+        "level": 20,
+        "title": "الإشارة في المقام",
+        "text": "لو dx سالب، اضرب الاتنين في -1 عشان المقام يبقى موجب."
+      }
+    ],
+    "solution": "const [x1, y1, x2, y2] = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nlet dy = y2 - y1;\nlet dx = x2 - x1;\nconst gcd = (a, b) => (b === 0 ? a : gcd(b, a % b));\nconst g = gcd(Math.abs(dy), Math.abs(dx));\ndy /= g;\ndx /= g;\nif (dx < 0) {\n  dy = -dy;\n  dx = -dx;\n}\nconsole.log(`${dy}/${dx}`);",
+    "brute": "const [x1, y1, x2, y2] = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nlet dy = y2 - y1;\nlet dx = x2 - x1;\nif (dx < 0) {\n  dy = -dy;\n  dx = -dx;\n}\nlet k = 1;\nfor (let d = 2; d <= Math.min(Math.abs(dy), dx); d += 1) {\n  if (dy % d === 0 && dx % d === 0) k = d;\n}\nconsole.log(`${dy / k}/${dx / k}`);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Math",
+      "Number Theory"
+    ]
+  }
+]

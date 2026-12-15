@@ -1,0 +1,2358 @@
+[
+ {
+  "slug": "min-cost-to-join-ropes",
+  "code": "A",
+  "title": "أقل تكلفة لضم الحبال",
+  "title_en": "Minimum Cost to Join Ropes",
+  "topic": "Data Structures",
+  "difficulty": "Medium",
+  "statement_ar": "## المسألة\n\nعندك n حبل بأطوال مختلفة، وعايز تضمهم كلهم في حبل واحد.\nضم حبلين تكلفته مجموع أطوالهم، والحبل الناتج طوله مجموع الطولين ويدخل في الضم اللي بعده.\nالمطلوب أقل تكلفة كلية ممكنة لضم كل الحبال في حبل واحد. والأطوال كلها أعداد موجبة.",
+  "input_format": "السطر الأول فيه n. السطر الثاني فيه n عدد صحيح.",
+  "output_format": "اطبع عدد صحيح واحد: أقل تكلفة كلية.",
+  "constraints": [
+   "1 ≤ n ≤ 10^5",
+   "1 ≤ طول الحبل ≤ 10^9",
+   "الزمن المتاح: 1 ثانية",
+   "الذاكرة المتاحة: 256 ميجابايت"
+  ],
+  "points": 200,
+  "samples": [
+   {
+    "input": "4\n4 3 2 6\n",
+    "output": "29\n"
+   },
+   {
+    "input": "1\n5\n",
+    "output": "0\n"
+   }
+  ],
+  "tests": [
+   {
+    "input": "4\n4 3 2 6\n",
+    "is_sample": true
+   },
+   {
+    "input": "1\n5\n",
+    "is_sample": true
+   },
+   {
+    "input": "4\n4 10 30 22\n",
+    "is_sample": false
+   },
+   {
+    "input": "3\n15 12 20\n",
+    "is_sample": false
+   },
+   {
+    "input": "5\n13 18 29 23 28\n",
+    "is_sample": false
+   },
+   {
+    "input": "8\n11 18 18 13 16 27 1 6\n",
+    "is_sample": false
+   },
+   {
+    "input": "3\n25 16 17\n",
+    "is_sample": false
+   },
+   {
+    "input": "8\n28 28 15 3 5 13 2 2\n",
+    "is_sample": false
+   }
+  ],
+  "hints": [
+   {
+    "level": 1,
+    "title": "توجيه عام",
+    "text": "كل ضم بيضيف طول الحبل الناتج للتكلفة، فالأطوال اللي بتتدفع أكتر من مرة هي اللي لازم تبقى صغيرة."
+   },
+   {
+    "level": 2,
+    "title": "أقرب للحل",
+    "text": "ضم أصغر حبلين في كل خطوة هو الاختيار الأمثل."
+   },
+   {
+    "level": 3,
+    "title": "شبه الحل",
+    "text": "استخدم كومة صغيرة: اطلع أصغر اتنين، اجمعهم، ضيف المجموع للتكلفة، وادفع المجموع للكومة."
+   }
+  ],
+  "solution": "const t = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = t[0];\nconst heap = [];\nconst push = (v) => {\n  heap.push(v);\n  let i = heap.length - 1;\n  while (i > 0 && heap[(i - 1) >> 1] > heap[i]) { const p = (i - 1) >> 1; [heap[p], heap[i]] = [heap[i], heap[p]]; i = p; }\n};\nconst pop = () => {\n  const top = heap[0];\n  const last = heap.pop();\n  if (heap.length) {\n    heap[0] = last;\n    let i = 0;\n    for (;;) {\n      const l = 2 * i + 1, r = l + 1;\n      let m = i;\n      if (l < heap.length && heap[l] < heap[m]) m = l;\n      if (r < heap.length && heap[r] < heap[m]) m = r;\n      if (m === i) break;\n      [heap[m], heap[i]] = [heap[i], heap[m]];\n      i = m;\n    }\n  }\n  return top;\n};\nfor (const v of t.slice(1, 1 + n)) push(v);\nlet cost = 0;\nwhile (heap.length > 1) { const s = pop() + pop(); cost += s; push(s); }\nconsole.log(cost);\n",
+  "brute": "const t = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = t[0];\nconst h = t.slice(1, 1 + n);\nlet cost = 0;\nwhile (h.length > 1) {\n  let a = 0, b = 1;\n  if (h[a] > h[b]) { a = 1; b = 0; }\n  for (let i = 2; i < h.length; i += 1) {\n    if (h[i] < h[a]) { b = a; a = i; } else if (h[i] < h[b]) b = i;\n  }\n  const s = h[a] + h[b];\n  cost += s;\n  const rest = h.filter((_, i) => i !== a && i !== b);\n  rest.push(s);\n  h.length = 0;\n  for (const v of rest) h.push(v);\n}\nconsole.log(cost);\n",
+  "statement_en": "## Problem\n\nYou are given n ropes of different lengths and must join them all into a single rope.\nJoining two ropes costs the sum of their lengths, and the new rope has that length and takes part in later joins.\nYou need the smallest total cost for joining all the ropes into one. All lengths are positive numbers.",
+  "input_format_en": "The first line has n. The second line has n integers.",
+  "output_format_en": "Print a single integer: the smallest total cost.",
+  "constraints_en": [
+   "1 ≤ n ≤ 10^5",
+   "1 ≤ length of each rope ≤ 10^9",
+   "Time limit: 1 second",
+   "Memory limit: 256 megabytes"
+  ]
+ },
+ {
+  "slug": "median-of-two-sorted-lists",
+  "code": "A",
+  "title": "وسيط مصفوفتين مرتبتين",
+  "title_en": "Median of Two Sorted Arrays",
+  "topic": "Data Structures",
+  "difficulty": "Medium",
+  "statement_ar": "## المسألة\n\nعندك مصفوفتين مرتبتين تصاعديًا، الأولى فيها n عدد والتانية فيها m عدد.\nالمطلوب وسيط كل العناصر لو دمجناهم في مصفوفة واحدة مرتبة.\nلو عدد العناصر الكلي فردي، الوسيط هو العنصر اللي في النص. لو زوجي، الوسيط هو متوسط العنصرين اللي في النص، واطبعه كرقم عشري بمنزلة عشرية واحدة بالظبط.",
+  "input_format": "السطر الأول فيه n و m. السطر الثاني فيه n عدد مرتب. السطر الثالث فيه m عدد مرتب.",
+  "output_format": "اطبع الوسيط بمنزلة عشرية واحدة.",
+  "constraints": [
+   "1 ≤ n, m ≤ 10^5",
+   "-10^9 ≤ ai, bi ≤ 10^9",
+   "المصفوفتين مرتبتين تصاعديًا",
+   "الزمن المتاح: 1 ثانية",
+   "الذاكرة المتاحة: 256 ميجابايت"
+  ],
+  "points": 200,
+  "samples": [
+   {
+    "input": "3 2\n1 3 8\n2 9\n",
+    "output": "3.0\n"
+   },
+   {
+    "input": "2 2\n1 2\n3 4\n",
+    "output": "2.5\n"
+   }
+  ],
+  "tests": [
+   {
+    "input": "3 2\n1 3 8\n2 9\n",
+    "is_sample": true
+   },
+   {
+    "input": "2 2\n1 2\n3 4\n",
+    "is_sample": true
+   },
+   {
+    "input": "8 6\n-9 -5 -4 3 5 6 8 8\n-9 -2 0 0 1 2\n",
+    "is_sample": false
+   },
+   {
+    "input": "3 8\n-4 0 7\n-8 -6 -4 -4 -1 4 6 9\n",
+    "is_sample": false
+   },
+   {
+    "input": "8 8\n-8 -8 -7 -5 -4 -3 -3 3\n-8 -7 -5 0 0 2 4 8\n",
+    "is_sample": false
+   },
+   {
+    "input": "5 1\n-9 -3 1 6 7\n5\n",
+    "is_sample": false
+   },
+   {
+    "input": "4 2\n-3 -2 1 5\n2 9\n",
+    "is_sample": false
+   },
+   {
+    "input": "1 6\n-9\n-7 -6 0 3 7 7\n",
+    "is_sample": false
+   }
+  ],
+  "hints": [
+   {
+    "level": 1,
+    "title": "توجيه عام",
+    "text": "الوسيط بيعتمد على العناصر اللي في النص بس، مش على ترتيب كل العناصر."
+   },
+   {
+    "level": 2,
+    "title": "أقرب للحل",
+    "text": "لو دمجت لحد ما توصل للنص بس، الوقت بيبقى خطي في حجم النص."
+   },
+   {
+    "level": 3,
+    "title": "شبه الحل",
+    "text": "امشي بمؤشرين على المصفوفتين وخد العناصر بالترتيب لحد ما توصل للعنصر رقم (n+m)/2."
+   }
+  ],
+  "solution": "const t = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = t[0], m = t[1];\nconst a = t.slice(2, 2 + n), b = t.slice(2 + n, 2 + n + m);\nconst all = a.concat(b).sort((x, y) => x - y);\nconst len = n + m;\nconst mid = Math.floor(len / 2);\nconst med = len % 2 === 1 ? all[mid] : (all[mid - 1] + all[mid]) / 2;\nconsole.log(med.toFixed(1));\n",
+  "brute": "const t = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = t[0], m = t[1];\nconst a = t.slice(2, 2 + n), b = t.slice(2 + n, 2 + n + m);\nconst all = [];\nlet i = 0, j = 0;\nwhile (i < n && j < m) { if (a[i] <= b[j]) all.push(a[i++]); else all.push(b[j++]); }\nwhile (i < n) all.push(a[i++]);\nwhile (j < m) all.push(b[j++]);\nconst len = n + m, mid = Math.floor(len / 2);\nconsole.log((len % 2 === 1 ? all[mid] : (all[mid - 1] + all[mid]) / 2).toFixed(1));\n",
+  "statement_en": "## Problem\n\nYou are given two arrays sorted in ascending order, the first with n elements and the second with m.\nYou need the median of all elements after merging them into one sorted array.\nWhen the total count is odd the median is the middle element; when it is even the median is the average of the two middle elements, printed with exactly one digit after the decimal point.",
+  "input_format_en": "The first line has n and m. The second line has n sorted integers. The third line has m sorted integers.",
+  "output_format_en": "Print the median with one decimal digit.",
+  "constraints_en": [
+   "1 ≤ n, m ≤ 10^5",
+   "-10^9 ≤ ai, bi ≤ 10^9",
+   "Both arrays are sorted in ascending order",
+   "Time limit: 1 second",
+   "Memory limit: 256 megabytes"
+  ]
+ },
+ {
+  "slug": "running-median-after-each-insert",
+  "code": "A",
+  "title": "الوسيط بعد كل إضافة",
+  "title_en": "Running Median",
+  "topic": "Data Structures",
+  "difficulty": "Medium",
+  "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح، وبتبدأ فاضية وبتضيف عنصر واحد كل خطوة بالترتيب.\nبعد كل إضافة اطبع وسيط العناصر اللي اتضافت لحد دلوقتي، وبمنزلة عشرية واحدة.\nلو عدد العناصر فردي الوسيط هو العنصر اللي في النص، ولو زوجي فهو متوسط العنصرين اللي في النص.",
+  "input_format": "السطر الأول فيه n و k. السطر الثاني فيه n عدد صحيح.",
+  "output_format": "اطبع n سطر، كل سطر فيه الوسيط بعد الإضافة اللي في الخطوة دي.",
+  "constraints": [
+   "1 ≤ n ≤ 2000",
+   "-10^9 ≤ ai ≤ 10^9",
+   "الزمن المتاح: 1 ثانية",
+   "الذاكرة المتاحة: 256 ميجابايت"
+  ],
+  "points": 200,
+  "samples": [
+   {
+    "input": "4\n5 1 9 3\n",
+    "output": "5.0\n3.0\n5.0\n4.0\n"
+   },
+   {
+    "input": "1\n-7\n",
+    "output": "-7.0\n"
+   }
+  ],
+  "tests": [
+   {
+    "input": "4\n5 1 9 3\n",
+    "is_sample": true
+   },
+   {
+    "input": "1\n-7\n",
+    "is_sample": true
+   },
+   {
+    "input": "3\n11 12 -2\n",
+    "is_sample": false
+   },
+   {
+    "input": "8\n9 -15 -12 4 -18 -17 -7 -8\n",
+    "is_sample": false
+   },
+   {
+    "input": "12\n-2 -18 11 -20 13 0 -8 9 11 15 3 18\n",
+    "is_sample": false
+   },
+   {
+    "input": "4\n19 -14 0 -8\n",
+    "is_sample": false
+   },
+   {
+    "input": "13\n-19 15 0 -20 -16 12 20 -1 4 -14 12 -14 6\n",
+    "is_sample": false
+   },
+   {
+    "input": "3\n-8 14 -14\n",
+    "is_sample": false
+   }
+  ],
+  "hints": [
+   {
+    "level": 1,
+    "title": "توجيه عام",
+    "text": "كل خطوة بتضيف عنصر واحد بس، فالترتيب الكامل كل مرة شغل زيادة."
+   },
+   {
+    "level": 2,
+    "title": "أقرب للحل",
+    "text": "مصفوفتين (كومتين) بتحافظوا على النص: واحدة للنص الصغير وواحدة للكبير."
+   },
+   {
+    "level": 3,
+    "title": "شبه الحل",
+    "text": "خلي حجم الكومة الصغيرة يساوي حجم الكبيرة أو يزيد بواحد، والوسيط من قممهم."
+   }
+  ],
+  "solution": "const t = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = t[0];\nconst a = t.slice(1, 1 + n);\nconst out = [];\nfor (let i = 0; i < n; i += 1) {\n  const cur = a.slice(0, i + 1).sort((x, y) => x - y);\n  const len = i + 1, mid = Math.floor(len / 2);\n  out.push((len % 2 === 1 ? cur[mid] : (cur[mid - 1] + cur[mid]) / 2).toFixed(1));\n}\nconsole.log(out.join('\\n'));\n",
+  "brute": "const t = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = t[0];\nconst a = t.slice(1, 1 + n);\nconst seen = [];\nconst out = [];\nfor (const v of a) {\n  seen.push(v);\n  const s = seen.slice().sort((x, y) => x - y);\n  const len = s.length, mid = Math.floor(len / 2);\n  out.push((len % 2 === 1 ? s[mid] : (s[mid - 1] + s[mid]) / 2).toFixed(1));\n}\nconsole.log(out.join('\\n'));\n",
+  "statement_en": "## Problem\n\nYou are given an array of n integers. Start with an empty collection and add one element per step in order.\nAfter every insertion print the median of the elements added so far, with one digit after the decimal point.\nFor an odd count the median is the middle element; for an even count it is the average of the two middle elements.",
+  "input_format_en": "The first line has n and k. The second line has n integers.",
+  "output_format_en": "Print n lines, each holding the median after that step's insertion.",
+  "constraints_en": [
+   "1 ≤ n ≤ 2000",
+   "-10^9 ≤ ai ≤ 10^9",
+   "Time limit: 1 second",
+   "Memory limit: 256 megabytes"
+  ]
+ },
+ {
+  "slug": "smaller-counts-to-the-right",
+  "code": "A",
+  "title": "عدد الأصغر منه على اليمين",
+  "title_en": "Count Smaller on the Right",
+  "topic": "Data Structures",
+  "difficulty": "Medium",
+  "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح، ولكل عنصر عايز عدد العناصر الأصغر منه اللي على يمينه.\nالعناصر المتساوية مش بتتحسب، لأن الشرط أصغر تمامًا مش أصغر أو يساوي.\nاطبع n عدد مفصولة بمسافات. القيم ممكن تتكرر، والتكرار مش بيتحسب أصغر.",
+  "input_format": "السطر الأول فيه n. السطر الثاني فيه n عدد صحيح.",
+  "output_format": "اطبع n عدد صحيح: عدد الأصغر لكل عنصر.",
+  "constraints": [
+   "1 ≤ n ≤ 2000",
+   "-10^9 ≤ ai ≤ 10^9",
+   "الزمن المتاح: 1 ثانية",
+   "الذاكرة المتاحة: 256 ميجابايت"
+  ],
+  "points": 200,
+  "samples": [
+   {
+    "input": "5\n5 2 6 1 3\n",
+    "output": "3 1 2 0 0\n"
+   },
+   {
+    "input": "3\n2 2 2\n",
+    "output": "0 0 0\n"
+   }
+  ],
+  "tests": [
+   {
+    "input": "5\n5 2 6 1 3\n",
+    "is_sample": true
+   },
+   {
+    "input": "3\n2 2 2\n",
+    "is_sample": true
+   },
+   {
+    "input": "16\n5 -7 -5 3 -8 -8 -3 -3 -4 0 -7 -8 4 -5 2 0\n",
+    "is_sample": false
+   },
+   {
+    "input": "10\n-8 6 -9 7 1 -3 5 6 8 2\n",
+    "is_sample": false
+   },
+   {
+    "input": "7\n-6 1 -3 -2 5 2 9\n",
+    "is_sample": false
+   },
+   {
+    "input": "1\n8\n",
+    "is_sample": false
+   },
+   {
+    "input": "5\n-3 8 -6 -1 1\n",
+    "is_sample": false
+   },
+   {
+    "input": "13\n-3 1 -4 -9 7 -9 1 5 -5 -2 -6 -5 -4\n",
+    "is_sample": false
+   }
+  ],
+  "hints": [
+   {
+    "level": 1,
+    "title": "توجيه عام",
+    "text": "لكل عنصر محتاج تعرف كام قيمة أصغر منه ظهرت بعده."
+   },
+   {
+    "level": 2,
+    "title": "أقرب للحل",
+    "text": "لو مشيت من اليمين للشمال، كل اللي شفته هو اللي على اليمين فعلاً."
+   },
+   {
+    "level": 3,
+    "title": "شبه الحل",
+    "text": "خريطة مرتّبة على القيم (أو شجرة فينويك على الترتيب المضغوط) بتديك العدد في O(log n) لكل عنصر."
+   }
+  ],
+  "solution": "const t = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = t[0];\nconst a = t.slice(1, 1 + n);\nconst out = new Array(n).fill(0);\nfor (let i = 0; i < n; i += 1) {\n  let c = 0;\n  for (let j = i + 1; j < n; j += 1) if (a[j] < a[i]) c += 1;\n  out[i] = c;\n}\nconsole.log(out.join(' '));\n",
+  "brute": "const t = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = t[0];\nconst a = t.slice(1, 1 + n);\nconst out = [];\nfor (let i = 0; i < n; i += 1) {\n  const right = a.slice(i + 1).filter((v) => v < a[i]);\n  out.push(right.length);\n}\nconsole.log(out.join(' '));\n",
+  "statement_en": "## Problem\n\nYou are given an array of n integers, and for every element you need how many smaller elements stand to its right.\nEqual elements do not count, because the condition is strictly smaller.\nPrint n numbers separated by spaces. Values may repeat, and an equal value is not counted as smaller.",
+  "input_format_en": "The first line has n. The second line has n integers.",
+  "output_format_en": "Print n integers: the smaller count for each element.",
+  "constraints_en": [
+   "1 ≤ n ≤ 2000",
+   "-10^9 ≤ ai ≤ 10^9",
+   "Time limit: 1 second",
+   "Memory limit: 256 megabytes"
+  ]
+ },
+ {
+  "slug": "two-dimensional-prefix-sums",
+  "code": "A",
+  "title": "مجموع مستطيل في جدول",
+  "title_en": "Rectangle Sums",
+  "topic": "Data Structures",
+  "difficulty": "Medium",
+  "statement_ar": "## المسألة\n\nعندك جدول فيه n صف و m عمود، وكل خلية فيها عدد صحيح، وعندك q سؤال.\nكل سؤال بيحدد مستطيل بأربع إحداثيات r1 c1 r2 c2، والمطلوب مجموع كل الخلايا جواه شامل الحدود.\nاطبع مجموع كل مستطيل في سطر، والصفوف والأعمدة بتبدأ من 1.",
+  "input_format": "السطر الأول فيه n و m. بعد كده n سطر، كل سطر فيه m عدد صحيح. بعدهم السطر فيه q وبعده q سطر، كل سطر فيه r1 c1 r2 c2.",
+  "output_format": "اطبع q سطر، كل سطر فيه مجموع المستطيل المطلوب.",
+  "constraints": [
+   "1 ≤ n, m ≤ 1000",
+   "1 ≤ q ≤ 10^5",
+   "1 ≤ r1 ≤ r2 ≤ n و 1 ≤ c1 ≤ c2 ≤ m",
+   "-10^9 ≤ aij ≤ 10^9",
+   "الزمن المتاح: 1 ثانية",
+   "الذاكرة المتاحة: 256 ميجابايت"
+  ],
+  "points": 200,
+  "samples": [
+   {
+    "input": "2 3\n1 2 3\n4 5 6\n2\n1 1 1 3\n1 2 2 3\n",
+    "output": "6\n16\n"
+   },
+   {
+    "input": "1 1\n-5\n1\n1 1 1 1\n",
+    "output": "-5\n"
+   }
+  ],
+  "tests": [
+   {
+    "input": "2 3\n1 2 3\n4 5 6\n2\n1 1 1 3\n1 2 2 3\n",
+    "is_sample": true
+   },
+   {
+    "input": "1 1\n-5\n1\n1 1 1 1\n",
+    "is_sample": true
+   },
+   {
+    "input": "4 4\n6 2 9 -3\n7 -5 0 -5\n-6 -1 8 -5\n0 -6 -7 1\n1\n3 3 4 4\n",
+    "is_sample": false
+   },
+   {
+    "input": "2 1\n5\n-1\n3\n1 1 2 1\n1 1 2 1\n1 1 2 1\n",
+    "is_sample": false
+   },
+   {
+    "input": "1 1\n-3\n1\n1 1 1 1\n",
+    "is_sample": false
+   },
+   {
+    "input": "2 2\n-5 7\n3 -9\n3\n1 1 2 2\n1 1 2 2\n2 1 2 1\n",
+    "is_sample": false
+   },
+   {
+    "input": "2 3\n-7 -9 3\n8 0 -8\n1\n2 1 2 1\n",
+    "is_sample": false
+   },
+   {
+    "input": "3 3\n-4 -6 2\n6 -2 3\n8 -6 9\n1\n1 1 2 3\n",
+    "is_sample": false
+   }
+  ],
+  "hints": [
+   {
+    "level": 1,
+    "title": "توجيه عام",
+    "text": "كل مستطيل بيتقسم لأربع مستطيلات بادئة، فالحساب من الأول كل مرة غالي."
+   },
+   {
+    "level": 2,
+    "title": "أقرب للحل",
+    "text": "خزّن مجموع كل مستطيل من (1,1) لـ (i,j) في جدول بادئة."
+   },
+   {
+    "level": 3,
+    "title": "شبه الحل",
+    "text": "مجموع (r1,c1) لـ (r2,c2) = P[r2][c2] - P[r1-1][c2] - P[r2][c1-1] + P[r1-1][c1-1]."
+   }
+  ],
+  "solution": "const t = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = t[0], m = t[1];\nconst g = [];\nlet p = 2;\nfor (let i = 0; i < n; i += 1) { g.push(t.slice(p, p + m)); p += m; }\nconst P2 = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(0));\nfor (let i = 1; i <= n; i += 1) for (let j = 1; j <= m; j += 1) {\n  P2[i][j] = g[i - 1][j - 1] + P2[i - 1][j] + P2[i][j - 1] - P2[i - 1][j - 1];\n}\nconst q = t[p++];\nconst out = [];\nfor (let k = 0; k < q; k += 1) {\n  const r1 = t[p++], c1 = t[p++], r2 = t[p++], c2 = t[p++];\n  out.push(P2[r2][c2] - P2[r1 - 1][c2] - P2[r2][c1 - 1] + P2[r1 - 1][c1 - 1]);\n}\nconsole.log(out.join('\\n'));\n",
+  "brute": "const t = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = t[0], m = t[1];\nconst g = [];\nlet p = 2;\nfor (let i = 0; i < n; i += 1) { g.push(t.slice(p, p + m)); p += m; }\nconst q = t[p++];\nconst out = [];\nfor (let k = 0; k < q; k += 1) {\n  const r1 = t[p++], c1 = t[p++], r2 = t[p++], c2 = t[p++];\n  let s = 0;\n  for (let i = r1; i <= r2; i += 1) for (let j = c1; j <= c2; j += 1) s += g[i - 1][j - 1];\n  out.push(s);\n}\nconsole.log(out.join('\\n'));\n",
+  "statement_en": "## Problem\n\nYou are given a grid with n rows and m columns holding integers, and q questions.\nEvery question gives a rectangle with four coordinates r1 c1 r2 c2, and you need the sum of all cells inside it inclusive.\nPrint each rectangle sum on its own line; rows and columns count from 1.",
+  "input_format_en": "The first line has n and m. Each of the next n lines has m integers. The next line has q, and each of the q lines after it has r1 c1 r2 c2.",
+  "output_format_en": "Print q lines, each holding the requested rectangle sum.",
+  "constraints_en": [
+   "1 ≤ n, m ≤ 1000",
+   "1 ≤ q ≤ 10^5",
+   "1 ≤ r1 ≤ r2 ≤ n and 1 ≤ c1 ≤ c2 ≤ m",
+   "-10^9 ≤ aij ≤ 10^9",
+   "Time limit: 1 second",
+   "Memory limit: 256 megabytes"
+  ]
+ },
+ {
+  "slug": "stack-with-minimum-operations",
+  "code": "A",
+  "title": "مكدس بيطلع أصغر عنصر",
+  "title_en": "Stack With a Minimum",
+  "topic": "Data Structures",
+  "difficulty": "Medium",
+  "statement_ar": "## المسألة\n\nعايز مكدس بيدعم تلات عمليات: push x بيضيف قيمة، pop بيشيل آخر قيمة، min بيطلب أصغر قيمة موجودة حاليا.\nمفيش pop ولا min على مكدس فاضي في المدخلات، فمش محتاج تتعامل مع الحالة دي.\nالمطلوب تطبع أصغر قيمة في كل مرة تيجي فيها عملية min.",
+  "input_format": "السطر الأول فيه q. بعدهم q سطر، كل سطر فيه عملية: push x أو pop أو min.",
+  "output_format": "اطبع سطر لكل عملية min فيه أصغر قيمة في المكدس وقتها.",
+  "constraints": [
+   "1 ≤ q ≤ 10^5",
+   "-10^9 ≤ x ≤ 10^9",
+   "الزمن المتاح: 1 ثانية",
+   "الذاكرة المتاحة: 256 ميجابايت"
+  ],
+  "points": 200,
+  "samples": [
+   {
+    "input": "6\npush 5\npush 2\nmin\npush 8\nmin\npop\n",
+    "output": "2\n2\n"
+   },
+   {
+    "input": "3\npush -4\nmin\npush 0\n",
+    "output": "-4\n"
+   }
+  ],
+  "tests": [
+   {
+    "input": "6\npush 5\npush 2\nmin\npush 8\nmin\npop\n",
+    "is_sample": true
+   },
+   {
+    "input": "3\npush -4\nmin\npush 0\n",
+    "is_sample": true
+   },
+   {
+    "input": "10\npush -8\nmin\nmin\nmin\nmin\nmin\nmin\npop\npush 0\npop\n",
+    "is_sample": false
+   },
+   {
+    "input": "6\npush -1\npush 6\nmin\nmin\nmin\npop\n",
+    "is_sample": false
+   },
+   {
+    "input": "4\npush -7\nmin\npop\npush -1\n",
+    "is_sample": false
+   },
+   {
+    "input": "7\npush 2\nmin\npush -9\nmin\nmin\npop\npop\n",
+    "is_sample": false
+   },
+   {
+    "input": "7\npush -6\nmin\nmin\npop\npush -7\npush 3\nmin\n",
+    "is_sample": false
+   },
+   {
+    "input": "8\npush 7\npush 5\npop\npush -4\npush 2\nmin\npop\nmin\n",
+    "is_sample": false
+   }
+  ],
+  "hints": [
+   {
+    "level": 1,
+    "title": "توجيه عام",
+    "text": "لو حسبت الأصغر من الأول كل مرة، الوقت بيرتفع مع كل عملية."
+   },
+   {
+    "level": 2,
+    "title": "أقرب للحل",
+    "text": "خزّن مع كل عنصر أصغر قيمة في المكدس لحد ما دخل، وده بيتحدّث في خطوة واحدة."
+   },
+   {
+    "level": 3,
+    "title": "شبه الحل",
+    "text": "مكدس تاني فيه الأصغر لحد كل مستوى: push بيضيف min(x, top)، وpop بيشيل من الاتنين."
+   }
+  ],
+  "solution": "const raw = require('fs').readFileSync(0, 'utf8').trim().split('\\n').map((l) => l.trim());\nconst q = Number(raw[0]);\nconst st = [], mn = [];\nconst out = [];\nfor (let i = 1; i <= q; i += 1) {\n  const parts = raw[i].split(/\\s+/);\n  if (parts[0] === 'push') {\n    const x = Number(parts[1]);\n    st.push(x);\n    mn.push(mn.length ? Math.min(mn[mn.length - 1], x) : x);\n  } else if (parts[0] === 'pop') {\n    st.pop(); mn.pop();\n  } else {\n    out.push(mn[mn.length - 1]);\n  }\n}\nconsole.log(out.join('\\n'));\n",
+  "brute": "const raw = require('fs').readFileSync(0, 'utf8').trim().split('\\n').map((l) => l.trim());\nconst q = Number(raw[0]);\nconst st = [];\nconst out = [];\nfor (let i = 1; i <= q; i += 1) {\n  const parts = raw[i].split(/\\s+/);\n  if (parts[0] === 'push') st.push(Number(parts[1]));\n  else if (parts[0] === 'pop') st.pop();\n  else {\n    let best = Infinity;\n    for (const v of st) if (v < best) best = v;\n    out.push(best);\n  }\n}\nconsole.log(out.join('\\n'));\n",
+  "statement_en": "## Problem\n\nYou need a stack supporting three operations: push x adds a value, pop removes the last value, and min asks for the smallest value currently in the stack.\nThere is no pop or min on an empty stack in the input, so you do not have to handle that case.\nPrint the smallest value every time a min operation appears.",
+  "input_format_en": "The first line has q. Each of the next q lines holds one operation: push x, pop or min.",
+  "output_format_en": "Print one line per min operation holding the smallest value in the stack at that moment.",
+  "constraints_en": [
+   "1 ≤ q ≤ 10^5",
+   "-10^9 ≤ x ≤ 10^9",
+   "Time limit: 1 second",
+   "Memory limit: 256 megabytes"
+  ]
+ },
+ {
+  "slug": "circular-next-greater-element",
+  "code": "A",
+  "title": "أول أكبر منه في مصفوفة دائرية",
+  "title_en": "Circular Next Greater",
+  "topic": "Data Structures",
+  "difficulty": "Medium",
+  "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح، ولكل عنصر عايز أول عنصر أكبر منه وانت ماشي لليمين، ولو وصلت لآخر المصفوفة تلف على أولها.\nالمصفوفة بتتلف مرة واحدة بس، فلو دورت دورة كاملة ومفيش أكبر منه اطبع -1.\nاطبع n عدد مفصولة بمسافات.",
+  "input_format": "السطر الأول فيه n. السطر الثاني فيه n عدد صحيح.",
+  "output_format": "اطبع n عدد صحيح: أول أكبر لكل عنصر أو -1.",
+  "constraints": [
+   "1 ≤ n ≤ 10^5",
+   "-10^9 ≤ ai ≤ 10^9",
+   "الزمن المتاح: 1 ثانية",
+   "الذاكرة المتاحة: 256 ميجابايت"
+  ],
+  "points": 200,
+  "samples": [
+   {
+    "input": "4\n1 3 2 4\n",
+    "output": "3 4 4 -1\n"
+   },
+   {
+    "input": "3\n5 5 5\n",
+    "output": "-1 -1 -1\n"
+   }
+  ],
+  "tests": [
+   {
+    "input": "4\n1 3 2 4\n",
+    "is_sample": true
+   },
+   {
+    "input": "3\n5 5 5\n",
+    "is_sample": true
+   },
+   {
+    "input": "1\n8\n",
+    "is_sample": false
+   },
+   {
+    "input": "5\n3 8 1 4 5\n",
+    "is_sample": false
+   },
+   {
+    "input": "13\n3 5 2 0 8 0 5 7 2 3 1 2 9\n",
+    "is_sample": false
+   },
+   {
+    "input": "3\n9 4 2\n",
+    "is_sample": false
+   },
+   {
+    "input": "7\n1 7 9 9 4 5 7\n",
+    "is_sample": false
+   },
+   {
+    "input": "3\n9 2 2\n",
+    "is_sample": false
+   }
+  ],
+  "hints": [
+   {
+    "level": 1,
+    "title": "توجيه عام",
+    "text": "الدوران معناه إن كل عنصر ممكن ياخد جوابه من بعد آخر المصفوفة كمان."
+   },
+   {
+    "level": 2,
+    "title": "أقرب للحل",
+    "text": "لو كررت المصفوفة مرتين ومشيت عليها بمكدس، كل عنصر بياخد جوابه في الدورة دي."
+   },
+   {
+    "level": 3,
+    "title": "شبه الحل",
+    "text": "استخدم مؤشر i من 0 لـ 2n-1 والقيمة a[i % n]، واقبل الجواب بس للمواضع الأولى n."
+   }
+  ],
+  "solution": "const t = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = t[0];\nconst a = t.slice(1, 1 + n);\nconst out = new Array(n).fill(-1);\nconst st = [];\nfor (let i = 0; i < 2 * n; i += 1) {\n  const v = a[i % n];\n  while (st.length && a[st[st.length - 1]] < v) { const idx = st.pop(); if (idx < n) out[idx] = v; }\n  if (i < n) st.push(i);\n}\nconsole.log(out.join(' '));\n",
+  "brute": "const t = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = t[0];\nconst a = t.slice(1, 1 + n);\nconst out = [];\nfor (let i = 0; i < n; i += 1) {\n  let r = -1;\n  for (let k = 1; k < n; k += 1) { const v = a[(i + k) % n]; if (v > a[i]) { r = v; break; } }\n  out.push(r);\n}\nconsole.log(out.join(' '));\n",
+  "statement_en": "## Problem\n\nYou are given an array of n integers, and for every element you need the first larger element found while moving right, wrapping to the start after the end.\nThe array is scanned only once around, so after a full lap with nothing larger, print -1.\nPrint n numbers separated by spaces.",
+  "input_format_en": "The first line has n. The second line has n integers.",
+  "output_format_en": "Print n integers: the first larger element for each position, or -1.",
+  "constraints_en": [
+   "1 ≤ n ≤ 10^5",
+   "-10^9 ≤ ai ≤ 10^9",
+   "Time limit: 1 second",
+   "Memory limit: 256 megabytes"
+  ]
+ },
+ {
+  "slug": "longest-subarray-with-k-distinct",
+  "code": "A",
+  "title": "أطول قطعة فيها k قيمة مختلفة",
+  "title_en": "Longest Subarray With k Distinct",
+  "topic": "Data Structures",
+  "difficulty": "Medium",
+  "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح وعدد k، ومطلوب أطول قطعة فرعية متصلة فيها عدد القيم المختلفة لا يزيد عن k.\nالقطعة لازم تكون متصلة، والعدد بيتحسب على القيم المختلفة مش على العناصر.\nاطبع طول أطول قطعة، ولو كل المصفوفة تحقق الشرط فالجواب n.",
+  "input_format": "السطر الأول فيه n و k. السطر الثاني فيه n عدد صحيح.",
+  "output_format": "اطبع عدد صحيح واحد: أطول طول ممكن.",
+  "constraints": [
+   "1 ≤ n ≤ 10^5",
+   "1 ≤ k ≤ n",
+   "-10^9 ≤ ai ≤ 10^9",
+   "الزمن المتاح: 1 ثانية",
+   "الذاكرة المتاحة: 256 ميجابايت"
+  ],
+  "points": 200,
+  "samples": [
+   {
+    "input": "7 2\n1 2 1 3 3 4 4\n",
+    "output": "4\n"
+   },
+   {
+    "input": "4 4\n1 2 3 4\n",
+    "output": "4\n"
+   }
+  ],
+  "tests": [
+   {
+    "input": "7 2\n1 2 1 3 3 4 4\n",
+    "is_sample": true
+   },
+   {
+    "input": "4 4\n1 2 3 4\n",
+    "is_sample": true
+   },
+   {
+    "input": "3 3\n1 1 3\n",
+    "is_sample": false
+   },
+   {
+    "input": "14 9\n4 4 4 4 2 0 4 4 3 1 0 4 2 0\n",
+    "is_sample": false
+   },
+   {
+    "input": "16 12\n0 0 2 1 1 3 0 1 4 0 4 4 0 4 2 3\n",
+    "is_sample": false
+   },
+   {
+    "input": "18 6\n0 2 2 3 0 3 2 2 3 4 2 4 0 3 0 3 2 3\n",
+    "is_sample": false
+   },
+   {
+    "input": "18 17\n4 1 3 0 1 0 4 0 2 1 0 4 4 4 1 0 2 2\n",
+    "is_sample": false
+   },
+   {
+    "input": "12 6\n3 1 0 2 0 0 1 3 2 0 2 2\n",
+    "is_sample": false
+   }
+  ],
+  "hints": [
+   {
+    "level": 1,
+    "title": "توجيه عام",
+    "text": "النافذة المنزلقة مناسبة لأن عدد القيم المختلفة بيزيد وينقص بشكل رتيب مع اتساع النافذة."
+   },
+   {
+    "level": 2,
+    "title": "أقرب للحل",
+    "text": "خريطة بتعدّ كل قيمة جوه النافذة، وحجمها هو عدد القيم المختلفة."
+   },
+   {
+    "level": 3,
+    "title": "شبه الحل",
+    "text": "وسّع اليمين، ولو الحجم عدّى k حرّك الشمال لحد ما يرجع، وسجّل أطول نافذة صالحة."
+   }
+  ],
+  "solution": "const t = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = t[0], k = t[1];\nconst a = t.slice(2, 2 + n);\nconst cnt = new Map();\nlet l = 0, best = 0;\nfor (let r = 0; r < n; r += 1) {\n  cnt.set(a[r], (cnt.get(a[r]) || 0) + 1);\n  while (cnt.size > k) {\n    const c = cnt.get(a[l]) - 1;\n    if (c === 0) cnt.delete(a[l]); else cnt.set(a[l], c);\n    l += 1;\n  }\n  best = Math.max(best, r - l + 1);\n}\nconsole.log(best);\n",
+  "brute": "const t = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = t[0], k = t[1];\nconst a = t.slice(2, 2 + n);\nlet best = 0;\nfor (let i = 0; i < n; i += 1) {\n  const s = new Set();\n  for (let j = i; j < n; j += 1) {\n    s.add(a[j]);\n    if (s.size <= k) best = Math.max(best, j - i + 1);\n  }\n}\nconsole.log(best);\n",
+  "statement_en": "## Problem\n\nYou are given an array of n integers and a number k, and you need the longest contiguous subarray holding at most k distinct values.\nThe subarray must be contiguous, and the count is over distinct values, not elements.\nPrint the length of the longest such subarray; when the whole array qualifies the answer is n.",
+  "input_format_en": "The first line has n and k. The second line has n integers.",
+  "output_format_en": "Print a single integer: the longest possible length.",
+  "constraints_en": [
+   "1 ≤ n ≤ 10^5",
+   "1 ≤ k ≤ n",
+   "-10^9 ≤ ai ≤ 10^9",
+   "Time limit: 1 second",
+   "Memory limit: 256 megabytes"
+  ]
+ },
+ {
+  "slug": "count-pairs-with-difference-k",
+  "code": "A",
+  "title": "عدد الأزواج بفرق k",
+  "title_en": "Pairs With Difference k",
+  "topic": "Data Structures",
+  "difficulty": "Medium",
+  "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح وعدد k موجب، ومطلوب عدد الأزواج (i, j) اللي i < j والفرق المطلق بين قيمتهم يساوي k.\nالفرق المطلق معناه |ai - aj|، والاتجاه مش مهم.\nاطبع عدد الأزواج. والقيم ممكن تتكرر، والتكرار بيعمل أزواج زيادة.",
+  "input_format": "السطر الأول فيه n و k. السطر الثاني فيه n عدد صحيح.",
+  "output_format": "اطبع عدد صحيح واحد: عدد الأزواج.",
+  "constraints": [
+   "1 ≤ n ≤ 2000",
+   "1 ≤ k ≤ 10^9",
+   "-10^9 ≤ ai ≤ 10^9",
+   "الزمن المتاح: 1 ثانية",
+   "الذاكرة المتاحة: 256 ميجابايت"
+  ],
+  "points": 200,
+  "samples": [
+   {
+    "input": "5 2\n1 5 3 4 2\n",
+    "output": "3\n"
+   },
+   {
+    "input": "4 0\n7 7 7 7\n",
+    "output": "6\n"
+   }
+  ],
+  "tests": [
+   {
+    "input": "5 2\n1 5 3 4 2\n",
+    "is_sample": true
+   },
+   {
+    "input": "4 0\n7 7 7 7\n",
+    "is_sample": true
+   },
+   {
+    "input": "14 4\n0 -5 8 7 -3 -6 2 -7 -7 -8 -3 -3 -3 5\n",
+    "is_sample": false
+   },
+   {
+    "input": "16 4\n3 -5 -6 3 -4 -3 4 -5 -3 -7 -5 3 4 -5 -6 -2\n",
+    "is_sample": false
+   },
+   {
+    "input": "6 0\n0 1 5 -8 7 3\n",
+    "is_sample": false
+   },
+   {
+    "input": "5 3\n-8 -4 -8 -6 0\n",
+    "is_sample": false
+   },
+   {
+    "input": "12 2\n4 -2 -5 2 -7 -8 -3 5 2 -6 0 2\n",
+    "is_sample": false
+   },
+   {
+    "input": "7 3\n3 -7 -8 -7 -8 0 3\n",
+    "is_sample": false
+   }
+  ],
+  "hints": [
+   {
+    "level": 1,
+    "title": "توجيه عام",
+    "text": "لكل قيمة محتاج تعرف إذا كانت القيمة اللي بتبعد عنها k ظهرت قبل كده."
+   },
+   {
+    "level": 2,
+    "title": "أقرب للحل",
+    "text": "خريطة بتعدّ القيم اللي شفتها، وكل عنصر بيسأل عن قيمتين: v - k و v + k."
+   },
+   {
+    "level": 3,
+    "title": "شبه الحل",
+    "text": "زوّد الجواب بعدد مرات (v - k) و(v + k) اللي شفتهم، وبعدها سجّل v. لو k = 0 احسب التوافيق بدل العدّ المزدوج."
+   }
+  ],
+  "solution": "const t = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = t[0], k = t[1];\nconst a = t.slice(2, 2 + n);\nconst cnt = new Map();\nlet ans = 0;\nfor (const v of a) {\n  if (k === 0) {\n    const c = cnt.get(v) || 0;\n    ans += c;\n    cnt.set(v, c + 1);\n  } else {\n    ans += (cnt.get(v - k) || 0) + (cnt.get(v + k) || 0);\n    cnt.set(v, (cnt.get(v) || 0) + 1);\n  }\n}\nconsole.log(ans);\n",
+  "brute": "const t = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = t[0], k = t[1];\nconst a = t.slice(2, 2 + n);\nlet ans = 0;\nfor (let i = 0; i < n; i += 1) for (let j = i + 1; j < n; j += 1) if (Math.abs(a[i] - a[j]) === k) ans += 1;\nconsole.log(ans);\n",
+  "statement_en": "## Problem\n\nYou are given an array of n integers and a positive number k, and you need the number of pairs (i, j) with i < j whose absolute difference equals k.\nThe absolute difference is |ai - aj|, so the direction does not matter.\nPrint the number of such pairs. Values may repeat, and repeats create extra pairs.",
+  "input_format_en": "The first line has n and k. The second line has n integers.",
+  "output_format_en": "Print a single integer: the number of pairs.",
+  "constraints_en": [
+   "1 ≤ n ≤ 2000",
+   "1 ≤ k ≤ 10^9",
+   "-10^9 ≤ ai ≤ 10^9",
+   "Time limit: 1 second",
+   "Memory limit: 256 megabytes"
+  ]
+ },
+ {
+  "slug": "product-of-others-per-position",
+  "code": "A",
+  "title": "حاصل ضرب الكل ما عدا نفسه",
+  "title_en": "Product Except Self",
+  "topic": "Data Structures",
+  "difficulty": "Medium",
+  "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح، ولكل موضع عايز حاصل ضرب كل العناصر ما عدا العنصر اللي في الموضع ده.\nالقسمة على العنصر نفسه مش مسموحة كحل، لأن المصفوفة ممكن يكون فيها صفر.\nاطبع n عدد مفصولة بمسافات.",
+  "input_format": "السطر الأول فيه n. السطر الثاني فيه n عدد صحيح.",
+  "output_format": "اطبع n عدد صحيح: حاصل الضرب لكل موضع.",
+  "constraints": [
+   "2 ≤ n ≤ 10^5",
+   "-10 ≤ ai ≤ 10",
+   "الزمن المتاح: 1 ثانية",
+   "الذاكرة المتاحة: 256 ميجابايت"
+  ],
+  "points": 200,
+  "samples": [
+   {
+    "input": "4\n1 2 3 4\n",
+    "output": "24 12 8 6\n"
+   },
+   {
+    "input": "3\n0 5 2\n",
+    "output": "10 0 0\n"
+   }
+  ],
+  "tests": [
+   {
+    "input": "4\n1 2 3 4\n",
+    "is_sample": true
+   },
+   {
+    "input": "3\n0 5 2\n",
+    "is_sample": true
+   },
+   {
+    "input": "9\n1 -3 -3 1 -2 -2 2 -3 -2\n",
+    "is_sample": false
+   },
+   {
+    "input": "10\n-2 -3 0 0 2 -4 3 1 0 2\n",
+    "is_sample": false
+   },
+   {
+    "input": "10\n4 4 -2 3 -4 -2 -4 -3 0 -1\n",
+    "is_sample": false
+   },
+   {
+    "input": "7\n1 2 -1 -3 1 -4 -4\n",
+    "is_sample": false
+   },
+   {
+    "input": "5\n2 1 -4 -4 4\n",
+    "is_sample": false
+   },
+   {
+    "input": "7\n-4 1 2 -4 3 0 4\n",
+    "is_sample": false
+   }
+  ],
+  "hints": [
+   {
+    "level": 1,
+    "title": "توجيه عام",
+    "text": "حاصل الضرب لكل موضع = ضرب كل اللي على الشمال × ضرب كل اللي على اليمين."
+   },
+   {
+    "level": 2,
+    "title": "أقرب للحل",
+    "text": "جهّز مصفوفة ضرب البادئة ومصفوفة ضرب اللاحقة، والجواب حاصل ضربهم."
+   },
+   {
+    "level": 3,
+    "title": "شبه الحل",
+    "text": "pref[i] = ضرب a[0..i-1] و suf[i] = ضرب a[i+1..n-1]، والجواب pref[i] * suf[i]."
+   }
+  ],
+  "solution": "const t = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = t[0];\nconst a = t.slice(1, 1 + n);\nconst pref = new Array(n).fill(1), suf = new Array(n).fill(1);\nfor (let i = 1; i < n; i += 1) pref[i] = pref[i - 1] * a[i - 1];\nfor (let i = n - 2; i >= 0; i -= 1) suf[i] = suf[i + 1] * a[i + 1];\nconsole.log(a.map((_, i) => pref[i] * suf[i]).join(' '));\n",
+  "brute": "const t = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = t[0];\nconst a = t.slice(1, 1 + n);\nconst out = [];\nfor (let i = 0; i < n; i += 1) {\n  let p = 1;\n  for (let j = 0; j < n; j += 1) if (j !== i) p *= a[j];\n  out.push(p);\n}\nconsole.log(out.join(' '));\n",
+  "statement_en": "## Problem\n\nYou are given an array of n integers, and for every position you need the product of all elements except the one at that position.\nDividing by the element is not the intended solution, because the array may contain zero.\nPrint n numbers separated by spaces.",
+  "input_format_en": "The first line has n. The second line has n integers.",
+  "output_format_en": "Print n integers: the product for each position.",
+  "constraints_en": [
+   "2 ≤ n ≤ 10^5",
+   "-10 ≤ ai ≤ 10",
+   "Time limit: 1 second",
+   "Memory limit: 256 megabytes"
+  ]
+ },
+ {
+  "slug": "find-duplicate-value",
+  "code": "A",
+  "title": "القيمة المتكررة",
+  "title_en": "Find the Duplicate",
+  "topic": "Data Structures",
+  "difficulty": "Medium",
+  "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n+1 عدد، كل عدد منهم بين 1 و n، وفيه قيمة واحدة بتتكرر أكتر من مرة.\nالمطلوب تعرف القيمة المتكررة، وممكن تكون متكررة مرتين أو أكتر.\nاطبع القيمة المتكررة. وممكن القيمة المتكررة تظهر أكتر من مرتين.",
+  "input_format": "السطر الأول فيه n. السطر الثاني فيه n عدد صحيح.",
+  "output_format": "اطبع القيمة المتكررة.",
+  "constraints": [
+   "1 ≤ n ≤ 10^5",
+   "1 ≤ ai ≤ n",
+   "طول المصفوفة n+1",
+   "الزمن المتاح: 1 ثانية",
+   "الذاكرة المتاحة: 256 ميجابايت"
+  ],
+  "points": 200,
+  "samples": [
+   {
+    "input": "3\n1 3 2 3\n",
+    "output": "3\n"
+   },
+   {
+    "input": "1\n1 1\n",
+    "output": "1\n"
+   }
+  ],
+  "tests": [
+   {
+    "input": "3\n1 3 2 3\n",
+    "is_sample": true
+   },
+   {
+    "input": "1\n1 1\n",
+    "is_sample": true
+   },
+   {
+    "input": "9\n1 2 3 3 4 5 6 7 8 9\n",
+    "is_sample": false
+   },
+   {
+    "input": "9\n1 2 3 4 5 6 7 8 9 9\n",
+    "is_sample": false
+   },
+   {
+    "input": "6\n1 2 3 3 4 5 6\n",
+    "is_sample": false
+   },
+   {
+    "input": "4\n1 2 3 4 4\n",
+    "is_sample": false
+   },
+   {
+    "input": "6\n1 2 3 4 5 5 6\n",
+    "is_sample": false
+   },
+   {
+    "input": "7\n1 2 3 4 4 5 6 7\n",
+    "is_sample": false
+   }
+  ],
+  "hints": [
+   {
+    "level": 1,
+    "title": "توجيه عام",
+    "text": "عدد العناصر أكبر من عدد القيم الممكنة، فالتكرار مضمون."
+   },
+   {
+    "level": 2,
+    "title": "أقرب للحل",
+    "text": "العدّ المباشر لكل قيمة بيكشف المتكررة بسهولة."
+   },
+   {
+    "level": 3,
+    "title": "شبه الحل",
+    "text": "خريطة بتعدّ القيم، وأول قيمة عدّها أكبر من 1 هي الجواب."
+   }
+  ],
+  "solution": "const t = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = t[0];\nconst cnt = new Map();\nfor (let i = 1; i <= n + 1; i += 1) cnt.set(t[i], (cnt.get(t[i]) || 0) + 1);\nfor (const [v, c] of cnt) if (c > 1) { console.log(v); break; }\n",
+  "brute": "const t = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = t[0];\nconst a = t.slice(1, 1 + n + 1);\nfor (let i = 0; i < a.length; i += 1) {\n  let c = 0;\n  for (let j = 0; j < a.length; j += 1) if (a[j] === a[i]) c += 1;\n  if (c > 1) { console.log(a[i]); break; }\n}\n",
+  "statement_en": "## Problem\n\nYou are given an array of n+1 numbers, each between 1 and n, and one value repeats more than once.\nYou need the repeated value, which may appear twice or more.\nPrint that repeated value. The repeated value may appear more than twice.",
+  "input_format_en": "The first line has n. The second line has n integers.",
+  "output_format_en": "Print the repeated value.",
+  "constraints_en": [
+   "1 ≤ n ≤ 10^5",
+   "1 ≤ ai ≤ n",
+   "The array length is n+1",
+   "Time limit: 1 second",
+   "Memory limit: 256 megabytes"
+  ]
+ },
+ {
+  "slug": "rotate-matrix-clockwise",
+  "code": "A",
+  "title": "لف الجدول 90 درجة",
+  "title_en": "Rotate the Grid",
+  "topic": "Data Structures",
+  "difficulty": "Medium",
+  "statement_ar": "## المسألة\n\nعندك جدول مربع فيه n صف و n عمود، وكل خلية فيها عدد صحيح.\nالمطلوب تلف الجدول 90 درجة مع عقارب الساعة، والخلية اللي كانت فوق على الشمال تروح فوق على اليمين.\nاطبع الجدول بعد اللف، كل صف في سطر.",
+  "input_format": "السطر الأول فيه n و m. بعد كده n سطر، كل سطر فيه m عدد صحيح.",
+  "output_format": "اطبع n سطر، كل سطر فيه n عدد صحيح مفصولة بمسافات.",
+  "constraints": [
+   "1 ≤ n ≤ 200",
+   "-10^9 ≤ aij ≤ 10^9",
+   "الجدول مربع: عدد الصفوف يساوي عدد الأعمدة",
+   "الزمن المتاح: 1 ثانية",
+   "الذاكرة المتاحة: 256 ميجابايت"
+  ],
+  "points": 200,
+  "samples": [
+   {
+    "input": "2\n1 2\n3 4\n",
+    "output": "3 1\n4 2\n"
+   },
+   {
+    "input": "1\n7\n",
+    "output": "7\n"
+   }
+  ],
+  "tests": [
+   {
+    "input": "2\n1 2\n3 4\n",
+    "is_sample": true
+   },
+   {
+    "input": "1\n7\n",
+    "is_sample": true
+   },
+   {
+    "input": "5\n7 8 -5 6 -9\n-5 -9 -7 -1 -3\n-8 9 7 -3 -6\n2 -1 3 2 -5\n-4 -4 3 1 -4\n",
+    "is_sample": false
+   },
+   {
+    "input": "3\n1 3 -3\n-6 1 -8\n-9 -4 4\n",
+    "is_sample": false
+   },
+   {
+    "input": "2\n4 2\n-8 9\n",
+    "is_sample": false
+   },
+   {
+    "input": "3\n9 -8 2\n4 -8 6\n0 8 -7\n",
+    "is_sample": false
+   },
+   {
+    "input": "4\n3 -3 -4 -2\n-2 -5 -7 -1\n3 7 8 -7\n6 -3 4 9\n",
+    "is_sample": false
+   },
+   {
+    "input": "2\n5 5\n-4 3\n",
+    "is_sample": false
+   }
+  ],
+  "hints": [
+   {
+    "level": 1,
+    "title": "توجيه عام",
+    "text": "اللف بيحوّل الصف إلى عمود، والعمود إلى صف."
+   },
+   {
+    "level": 2,
+    "title": "أقرب للحل",
+    "text": "الخلية (i, j) بتروح للموضع (j, n-1-i) بعد اللف مع عقارب الساعة."
+   },
+   {
+    "level": 3,
+    "title": "شبه الحل",
+    "text": "ابنِ جدول جديد وأملا الخلية (j, n-1-i) بقيمة (i, j)، وبعدها اطبعه."
+   }
+  ],
+  "solution": "const t = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = t[0];\nconst g = [];\nlet p = 1;\nfor (let i = 0; i < n; i += 1) { g.push(t.slice(p, p + n)); p += n; }\nconst out = Array.from({ length: n }, () => new Array(n).fill(0));\nfor (let i = 0; i < n; i += 1) for (let j = 0; j < n; j += 1) out[j][n - 1 - i] = g[i][j];\nconsole.log(out.map((row) => row.join(' ')).join('\\n'));\n",
+  "brute": "const t = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = t[0];\nconst g = [];\nlet p = 1;\nfor (let i = 0; i < n; i += 1) { g.push(t.slice(p, p + n)); p += n; }\nconst out = [];\nfor (let c = 0; c < n; c += 1) {\n  const row = [];\n  for (let r = n - 1; r >= 0; r -= 1) row.push(g[r][c]);\n  out.push(row.join(' '));\n}\nconsole.log(out.join('\\n'));\n",
+  "statement_en": "## Problem\n\nYou are given a square grid with n rows and n columns holding integers.\nRotate the grid 90 degrees clockwise, so the top-left cell moves to the top-right.\nPrint the rotated grid, one row per line.",
+  "input_format_en": "The first line has n and m. Each of the next n lines has m integers.",
+  "output_format_en": "Print n lines, each holding n integers separated by spaces.",
+  "constraints_en": [
+   "1 ≤ n ≤ 200",
+   "-10^9 ≤ aij ≤ 10^9",
+   "The grid is square: rows equal columns",
+   "Time limit: 1 second",
+   "Memory limit: 256 megabytes"
+  ]
+ },
+ {
+  "slug": "spiral-order-of-grid",
+  "code": "A",
+  "title": "ترتيب الجدول حلزونيًا",
+  "title_en": "Spiral Order",
+  "topic": "Data Structures",
+  "difficulty": "Medium",
+  "statement_ar": "## المسألة\n\nعندك جدول فيه n صف و m عمود، وكل خلية فيها عدد صحيح.\nالمطلوب تقرا الخلايا بترتيب حلزوني: تبدأ من فوق على الشمال، تمشي يمين على الصف الأول، وبعدها تحت، وبعدها شمال، وبعدها فوق، وتكمل للداخل.\nاطبع كل القيم بترتيب القراءة ده في سطر واحد.",
+  "input_format": "السطر الأول فيه n و m. بعد كده n سطر، كل سطر فيه m عدد صحيح.",
+  "output_format": "اطبع n×m عدد صحيح بترتيب القراءة الحلزوني.",
+  "constraints": [
+   "1 ≤ n, m ≤ 100",
+   "-10^9 ≤ aij ≤ 10^9",
+   "الزمن المتاح: 1 ثانية",
+   "الذاكرة المتاحة: 256 ميجابايت"
+  ],
+  "points": 200,
+  "samples": [
+   {
+    "input": "2 3\n1 2 3\n4 5 6\n",
+    "output": "1 2 3 6 5 4\n"
+   },
+   {
+    "input": "1 1\n9\n",
+    "output": "9\n"
+   }
+  ],
+  "tests": [
+   {
+    "input": "2 3\n1 2 3\n4 5 6\n",
+    "is_sample": true
+   },
+   {
+    "input": "1 1\n9\n",
+    "is_sample": true
+   },
+   {
+    "input": "3 3\n3 -3 -6\n1 -8 -9\n-4 4 1\n",
+    "is_sample": false
+   },
+   {
+    "input": "2 4\n2 -8 9 -9\n8 -8 -9 -1\n",
+    "is_sample": false
+   },
+   {
+    "input": "3 1\n2\n4\n-8\n",
+    "is_sample": false
+   },
+   {
+    "input": "4 4\n-3 -4 -2 -2\n-5 -7 -1 3\n7 8 -7 6\n-3 4 9 -3\n",
+    "is_sample": false
+   },
+   {
+    "input": "2 4\n5 -4 3 2\n4 7 -6 8\n",
+    "is_sample": false
+   },
+   {
+    "input": "2 3\n5 -8 7\n-3 -2 0\n",
+    "is_sample": false
+   }
+  ],
+  "hints": [
+   {
+    "level": 1,
+    "title": "توجيه عام",
+    "text": "كل دورة حلزونية بتشيل الإطار الخارجي وتدخل للداخل."
+   },
+   {
+    "level": 2,
+    "title": "أقرب للحل",
+    "text": "حافظ على أربع حدود: أعلى، أسفل، شمال، يمين، وقلّصهم بعد كل ضلع."
+   },
+   {
+    "level": 3,
+    "title": "شبه الحل",
+    "text": "اطبع الصف العلوي، ثم العمود الأيمن، ثم الصف السفلي بالعكس، ثم العمود الأيسر بالعكس، وبعدها قلّص الحدود."
+   }
+  ],
+  "solution": "const t = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = t[0], m = t[1];\nconst g = [];\nlet p = 2;\nfor (let i = 0; i < n; i += 1) { g.push(t.slice(p, p + m)); p += m; }\nlet top = 0, bottom = n - 1, left = 0, right = m - 1;\nconst out = [];\nwhile (top <= bottom && left <= right) {\n  for (let j = left; j <= right; j += 1) out.push(g[top][j]);\n  top += 1;\n  for (let i = top; i <= bottom; i += 1) out.push(g[i][right]);\n  right -= 1;\n  if (top <= bottom) {\n    for (let j = right; j >= left; j -= 1) out.push(g[bottom][j]);\n    bottom -= 1;\n  }\n  if (left <= right) {\n    for (let i = bottom; i >= top; i -= 1) out.push(g[i][left]);\n    left += 1;\n  }\n}\nconsole.log(out.join(' '));\n",
+  "brute": "const t = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = t[0], m = t[1];\nconst g = [];\nlet p = 2;\nfor (let i = 0; i < n; i += 1) { g.push(t.slice(p, p + m)); p += m; }\nconst seen = Array.from({ length: n }, () => new Array(m).fill(false));\nconst dirs = [[0, 1], [1, 0], [0, -1], [-1, 0]];\nlet r = 0, c = 0, d = 0;\nconst out = [];\nfor (let step = 0; step < n * m; step += 1) {\n  out.push(g[r][c]);\n  seen[r][c] = true;\n  let nr = r + dirs[d][0], nc = c + dirs[d][1];\n  if (nr < 0 || nc < 0 || nr >= n || nc >= m || seen[nr][nc]) { d = (d + 1) % 4; nr = r + dirs[d][0]; nc = c + dirs[d][1]; }\n  r = nr; c = nc;\n}\nconsole.log(out.join(' '));\n",
+  "statement_en": "## Problem\n\nYou are given a grid with n rows and m columns holding integers.\nRead the cells in spiral order: start at the top-left, go right along the first row, then down, then left, then up, and keep moving inward.\nPrint every value in that reading order on one line.",
+  "input_format_en": "The first line has n and m. Each of the next n lines has m integers.",
+  "output_format_en": "Print n×m integers in spiral reading order.",
+  "constraints_en": [
+   "1 ≤ n, m ≤ 100",
+   "-10^9 ≤ aij ≤ 10^9",
+   "Time limit: 1 second",
+   "Memory limit: 256 megabytes"
+  ]
+ },
+ {
+  "slug": "merge-overlapping-intervals",
+  "code": "A",
+  "title": "دمج الفترات المتداخلة",
+  "title_en": "Merge Intervals",
+  "topic": "Data Structures",
+  "difficulty": "Medium",
+  "statement_ar": "## المسألة\n\nعندك n فترة، كل فترة ليها بداية ونهاية، والمطلوب تدمج الفترات اللي بتتداخل مع بعض.\nفترتين بتتداخل لو فيه نقطة مشتركة بينهم، ولو نهاية واحدة تساوي بداية التانية يبقوا متداخلين.\nاطبع الفترات الناتجة مرتبة، كل فترة في سطر بصيغة l r.",
+  "input_format": "السطر الأول فيه n. بعدهم n سطر، كل سطر فيه l و r.",
+  "output_format": "اطبع الفترات المدموجة مرتبة، كل فترة في سطر.",
+  "constraints": [
+   "1 ≤ n ≤ 10^5",
+   "0 ≤ l ≤ r ≤ 10^9",
+   "الزمن المتاح: 1 ثانية",
+   "الذاكرة المتاحة: 256 ميجابايت"
+  ],
+  "points": 200,
+  "samples": [
+   {
+    "input": "4\n1 3\n2 6\n8 10\n15 18\n",
+    "output": "1 6\n8 10\n15 18\n"
+   },
+   {
+    "input": "3\n1 4\n4 5\n7 9\n",
+    "output": "1 5\n7 9\n"
+   }
+  ],
+  "tests": [
+   {
+    "input": "4\n1 3\n2 6\n8 10\n15 18\n",
+    "is_sample": true
+   },
+   {
+    "input": "3\n1 4\n4 5\n7 9\n",
+    "is_sample": true
+   },
+   {
+    "input": "4\n13 15\n1 5\n0 4\n1 1\n",
+    "is_sample": false
+   },
+   {
+    "input": "6\n18 18\n11 14\n1 4\n9 14\n17 17\n15 16\n",
+    "is_sample": false
+   },
+   {
+    "input": "7\n12 13\n19 20\n7 8\n4 4\n8 13\n12 16\n17 17\n",
+    "is_sample": false
+   },
+   {
+    "input": "3\n14 17\n5 10\n12 17\n",
+    "is_sample": false
+   },
+   {
+    "input": "4\n17 19\n14 14\n16 17\n19 20\n",
+    "is_sample": false
+   },
+   {
+    "input": "3\n19 21\n5 9\n19 20\n",
+    "is_sample": false
+   }
+  ],
+  "hints": [
+   {
+    "level": 1,
+    "title": "توجيه عام",
+    "text": "الترتيب بالبداية بيخلي الفترات المتداخلة جنب بعض."
+   },
+   {
+    "level": 2,
+    "title": "أقرب للحل",
+    "text": "بعد الترتيب، قارن بداية كل فترة بنهاية الفترة المدموجة الحالية."
+   },
+   {
+    "level": 3,
+    "title": "شبه الحل",
+    "text": "لو البداية ≤ النهاية الحالية، وسّع النهاية بـ max، وإلا ابدأ فترة جديدة."
+   }
+  ],
+  "solution": "const t = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = t[0];\nconst iv = [];\nlet p = 1;\nfor (let i = 0; i < n; i += 1) iv.push([t[p++], t[p++]]);\niv.sort((x, y) => x[0] - y[0]);\nconst out = [];\nfor (const [l, r] of iv) {\n  if (out.length && l <= out[out.length - 1][1]) out[out.length - 1][1] = Math.max(out[out.length - 1][1], r);\n  else out.push([l, r]);\n}\nconsole.log(out.map((x) => x.join(' ')).join('\\n'));\n",
+  "brute": "const t = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = t[0];\nconst iv = [];\nlet p = 1;\nfor (let i = 0; i < n; i += 1) iv.push([t[p++], t[p++]]);\nlet merged = true;\nwhile (merged) {\n  merged = false;\n  for (let i = 0; i < iv.length; i += 1) {\n    for (let j = i + 1; j < iv.length; j += 1) {\n      const a = iv[i], b = iv[j];\n      if (a[0] <= b[1] && b[0] <= a[1]) {\n        iv[i] = [Math.min(a[0], b[0]), Math.max(a[1], b[1])];\n        iv.splice(j, 1);\n        merged = true;\n        break;\n      }\n    }\n    if (merged) break;\n  }\n}\niv.sort((x, y) => x[0] - y[0]);\nconsole.log(iv.map((x) => x.join(' ')).join('\\n'));\n",
+  "statement_en": "## Problem\n\nYou are given n intervals, each with a start and an end, and you must merge the intervals that overlap.\nTwo intervals overlap when they share a point, so an end equal to another start means they overlap.\nPrint the resulting intervals in order, one per line as l r.",
+  "input_format_en": "The first line has n. Each of the next n lines has l and r.",
+  "output_format_en": "Print the merged intervals in order, one per line.",
+  "constraints_en": [
+   "1 ≤ n ≤ 10^5",
+   "0 ≤ l ≤ r ≤ 10^9",
+   "Time limit: 1 second",
+   "Memory limit: 256 megabytes"
+  ]
+ },
+ {
+  "slug": "count-vowels-in-text",
+  "code": "A",
+  "title": "عدّ حروف العلة",
+  "title_en": "Count Vowels",
+  "topic": "Strings",
+  "difficulty": "Easy",
+  "statement_ar": "## المسألة\n\nعندك نص مكوّن من حروف إنجليزي صغيرة، ومطلوب عدد حروف العلة فيه.\nحروف العلة في الإنجليزي هي a و e و i و o و u، وأي حرف تاني مش بيتحسب.\nاطبع عدد حروف العلة في النص. والحروف الكبيرة مش موجودة في المدخلات، فمش محتاج تحول حالة الحروف.",
+  "input_format": "سطر واحد فيه نص مكوّن من حروف إنجليزي صغيرة.",
+  "output_format": "اطبع عدد صحيح واحد: عدد حروف العلة.",
+  "constraints": [
+   "1 ≤ طول النص ≤ 10^5",
+   "النص حروف إنجليزي صغيرة بس",
+   "الزمن المتاح: 1 ثانية",
+   "الذاكرة المتاحة: 256 ميجابايت"
+  ],
+  "points": 100,
+  "samples": [
+   {
+    "input": "icpchub\n",
+    "output": "2\n"
+   },
+   {
+    "input": "xyz\n",
+    "output": "0\n"
+   }
+  ],
+  "tests": [
+   {
+    "input": "icpchub\n",
+    "is_sample": true
+   },
+   {
+    "input": "xyz\n",
+    "is_sample": true
+   },
+   {
+    "input": "ioa\n",
+    "is_sample": false
+   },
+   {
+    "input": "uoddoaouuaidd\n",
+    "is_sample": false
+   },
+   {
+    "input": "aud\n",
+    "is_sample": false
+   },
+   {
+    "input": "bdcouibciobub\n",
+    "is_sample": false
+   },
+   {
+    "input": "ubuudcbddcdiae\n",
+    "is_sample": false
+   },
+   {
+    "input": "b\n",
+    "is_sample": false
+   }
+  ],
+  "hints": [
+   {
+    "level": 1,
+    "title": "توجيه عام",
+    "text": "محتاج تمرة واحدة على النص."
+   },
+   {
+    "level": 2,
+    "title": "أقرب للحل",
+    "text": "حدد مجموعة الحروف الخمسة وقارن كل حرف بيها."
+   },
+   {
+    "level": 3,
+    "title": "شبه الحل",
+    "text": "لف على الحروف، ولو الحرف في \"aeiou\" زوّد العدّاد."
+   }
+  ],
+  "solution": "const s = require('fs').readFileSync(0, 'utf8').trim();\nlet c = 0;\nfor (const ch of s) if ('aeiou'.includes(ch)) c += 1;\nconsole.log(c);\n",
+  "brute": "const s = require('fs').readFileSync(0, 'utf8').trim();\nconst vowels = ['a', 'e', 'i', 'o', 'u'];\nlet c = 0;\nfor (let i = 0; i < s.length; i += 1) if (vowels.includes(s[i])) c += 1;\nconsole.log(c);\n",
+  "statement_en": "## Problem\n\nYou are given a string of lowercase English letters and need the number of vowels in it.\nThe vowels are a, e, i, o and u, and any other letter does not count.\nPrint how many vowels the string holds. The input has no uppercase letters, so no case conversion is needed.",
+  "input_format_en": "A single line holding a string of lowercase English letters.",
+  "output_format_en": "Print a single integer: the number of vowels.",
+  "constraints_en": [
+   "1 ≤ length of the string ≤ 10^5",
+   "The string holds lowercase English letters only",
+   "Time limit: 1 second",
+   "Memory limit: 256 megabytes"
+  ]
+ },
+ {
+  "slug": "reverse-the-text",
+  "code": "A",
+  "title": "اعكس النص",
+  "title_en": "Reverse the String",
+  "topic": "Strings",
+  "difficulty": "Easy",
+  "statement_ar": "## المسألة\n\nعندك نص مكوّن من حروف إنجليزي صغيرة، ومطلوب تعكسه حرف حرف.\nيعني آخر حرف يبقى الأول، وأول حرف يبقى الأخير، وكل الحروف بتفضل زي ما هي بدون حذف.\nاطبع النص بعد العكس. ومفيش مسافات في النص، فالحروف كلها متلزقة.",
+  "input_format": "سطر واحد فيه نص مكوّن من حروف إنجليزي صغيرة.",
+  "output_format": "اطبع النص بعد العكس.",
+  "constraints": [
+   "1 ≤ طول النص ≤ 10^5",
+   "النص حروف إنجليزي صغيرة بس",
+   "الزمن المتاح: 1 ثانية",
+   "الذاكرة المتاحة: 256 ميجابايت"
+  ],
+  "points": 100,
+  "samples": [
+   {
+    "input": "hello\n",
+    "output": "olleh\n"
+   },
+   {
+    "input": "a\n",
+    "output": "a\n"
+   }
+  ],
+  "tests": [
+   {
+    "input": "hello\n",
+    "is_sample": true
+   },
+   {
+    "input": "a\n",
+    "is_sample": true
+   },
+   {
+    "input": "fddbbfdadddae\n",
+    "is_sample": false
+   },
+   {
+    "input": "ade\n",
+    "is_sample": false
+   },
+   {
+    "input": "aebbddcafebcd\n",
+    "is_sample": false
+   },
+   {
+    "input": "dfaeddfbebabfb\n",
+    "is_sample": false
+   },
+   {
+    "input": "a\n",
+    "is_sample": false
+   },
+   {
+    "input": "ffebfbafcbfdaaccb\n",
+    "is_sample": false
+   }
+  ],
+  "hints": [
+   {
+    "level": 1,
+    "title": "توجيه عام",
+    "text": "العكس بيغيّر الترتيب بس."
+   },
+   {
+    "level": 2,
+    "title": "أقرب للحل",
+    "text": "ممكن تطبع من آخر حرف للأول من غير نص جديد."
+   },
+   {
+    "level": 3,
+    "title": "شبه الحل",
+    "text": "اقرا الحروف من s.length-1 لـ 0 واجمعهم في نص واحد."
+   }
+  ],
+  "solution": "const s = require('fs').readFileSync(0, 'utf8').trim();\nconsole.log(s.split('').reverse().join(''));\n",
+  "brute": "const s = require('fs').readFileSync(0, 'utf8').trim();\nlet out = '';\nfor (let i = s.length - 1; i >= 0; i -= 1) out += s[i];\nconsole.log(out);\n",
+  "statement_en": "## Problem\n\nYou are given a string of lowercase English letters and must reverse it character by character.\nThe last letter becomes the first, the first becomes the last, and no letter is dropped.\nPrint the reversed string. The string has no spaces, so the letters are all joined.",
+  "input_format_en": "A single line holding a string of lowercase English letters.",
+  "output_format_en": "Print the reversed string.",
+  "constraints_en": [
+   "1 ≤ length of the string ≤ 10^5",
+   "The string holds lowercase English letters only",
+   "Time limit: 1 second",
+   "Memory limit: 256 megabytes"
+  ]
+ },
+ {
+  "slug": "palindrome-text-check",
+  "code": "A",
+  "title": "النص متناظر؟",
+  "title_en": "Palindrome Check",
+  "topic": "Strings",
+  "difficulty": "Easy",
+  "statement_ar": "## المسألة\n\nعندك نص مكوّن من حروف إنجليزي صغيرة، والمطلوب تعرف إذا كان بيتقري زي ما هو من الاتجاهين ولا لأ.\nالنص المتناظر هو اللي أول حرف فيه يساوي آخر حرف، وتاني حرف يساوي قبل الأخير، وهكذا.\nاطبع YES لو متناظر، و NO لو مش متناظر.",
+  "input_format": "سطر واحد فيه نص مكوّن من حروف إنجليزي صغيرة.",
+  "output_format": "اطبع YES أو NO.",
+  "constraints": [
+   "1 ≤ طول النص ≤ 10^5",
+   "النص حروف إنجليزي صغيرة بس",
+   "الزمن المتاح: 1 ثانية",
+   "الذاكرة المتاحة: 256 ميجابايت"
+  ],
+  "points": 100,
+  "samples": [
+   {
+    "input": "level\n",
+    "output": "YES\n"
+   },
+   {
+    "input": "abc\n",
+    "output": "NO\n"
+   }
+  ],
+  "tests": [
+   {
+    "input": "level\n",
+    "is_sample": true
+   },
+   {
+    "input": "abc\n",
+    "is_sample": true
+   },
+   {
+    "input": "ab\n",
+    "is_sample": false
+   },
+   {
+    "input": "aaabbba\n",
+    "is_sample": false
+   },
+   {
+    "input": "babbaaa\n",
+    "is_sample": false
+   },
+   {
+    "input": "a\n",
+    "is_sample": false
+   },
+   {
+    "input": "aaababaab\n",
+    "is_sample": false
+   },
+   {
+    "input": "aabbb\n",
+    "is_sample": false
+   }
+  ],
+  "hints": [
+   {
+    "level": 1,
+    "title": "توجيه عام",
+    "text": "قارن الحروف من الطرفين للداخل."
+   },
+   {
+    "level": 2,
+    "title": "أقرب للحل",
+    "text": "أول تعارض بيحدد الإجابة."
+   },
+   {
+    "level": 3,
+    "title": "شبه الحل",
+    "text": "مؤشرين i من الأول و j من الآخر، وتحركهم للداخل لحد ما يتقابلوا."
+   }
+  ],
+  "solution": "const s = require('fs').readFileSync(0, 'utf8').trim();\nconsole.log(s === s.split('').reverse().join('') ? 'YES' : 'NO');\n",
+  "brute": "const s = require('fs').readFileSync(0, 'utf8').trim();\nlet ok = true;\nfor (let i = 0, j = s.length - 1; i < j; i += 1, j -= 1) if (s[i] !== s[j]) ok = false;\nconsole.log(ok ? 'YES' : 'NO');\n",
+  "statement_en": "## Problem\n\nYou are given a string of lowercase English letters and must decide whether it reads the same in both directions.\nA palindrome has its first letter equal to its last, its second equal to the one before last, and so on.\nPrint YES when it is a palindrome and NO otherwise.",
+  "input_format_en": "A single line holding a string of lowercase English letters.",
+  "output_format_en": "Print YES or NO.",
+  "constraints_en": [
+   "1 ≤ length of the string ≤ 10^5",
+   "The string holds lowercase English letters only",
+   "Time limit: 1 second",
+   "Memory limit: 256 megabytes"
+  ]
+ },
+ {
+  "slug": "first-letter-seen-once",
+  "code": "A",
+  "title": "أول حرف مش متكرر",
+  "title_en": "First Non-Repeating Letter",
+  "topic": "Strings",
+  "difficulty": "Easy",
+  "statement_ar": "## المسألة\n\nعندك نص مكوّن من حروف إنجليزي صغيرة، ومطلوب أول حرف بيظهر مرة واحدة بس في النص.\nلو فيه أكتر من حرف بيظهر مرة واحدة، المطلوب الأول في الترتيب من أول النص.\nلو كل الحروف متكررة اطبع -1. والحروف اللي بتظهر مرة واحدة ممكن تكون كتير، فالمطلوب الأول منهم بس.",
+  "input_format": "سطر واحد فيه نص مكوّن من حروف إنجليزي صغيرة.",
+  "output_format": "اطبع الحرف المطلوب، أو -1 لو مفيش.",
+  "constraints": [
+   "1 ≤ طول النص ≤ 10^5",
+   "النص حروف إنجليزي صغيرة بس",
+   "الزمن المتاح: 1 ثانية",
+   "الذاكرة المتاحة: 256 ميجابايت"
+  ],
+  "points": 100,
+  "samples": [
+   {
+    "input": "aabbcd\n",
+    "output": "c\n"
+   },
+   {
+    "input": "aabb\n",
+    "output": "-1\n"
+   }
+  ],
+  "tests": [
+   {
+    "input": "aabbcd\n",
+    "is_sample": true
+   },
+   {
+    "input": "aabb\n",
+    "is_sample": true
+   },
+   {
+    "input": "abbddca\n",
+    "is_sample": false
+   },
+   {
+    "input": "daddbba\n",
+    "is_sample": false
+   },
+   {
+    "input": "a\n",
+    "is_sample": false
+   },
+   {
+    "input": "bbacbdaac\n",
+    "is_sample": false
+   },
+   {
+    "input": "bacdc\n",
+    "is_sample": false
+   },
+   {
+    "input": "abcabacbb\n",
+    "is_sample": false
+   }
+  ],
+  "hints": [
+   {
+    "level": 1,
+    "title": "توجيه عام",
+    "text": "محتاج تعرف عدد ظهور كل حرف قبل ما تقرر."
+   },
+   {
+    "level": 2,
+    "title": "أقرب للحل",
+    "text": "عدّ الحروف الأول، وبعدها امشي على النص بالترتيب."
+   },
+   {
+    "level": 3,
+    "title": "شبه الحل",
+    "text": "خريطة للعدّ، وبعدها أول حرف عدّه 1 هو الجواب."
+   }
+  ],
+  "solution": "const s = require('fs').readFileSync(0, 'utf8').trim();\nconst cnt = new Map();\nfor (const ch of s) cnt.set(ch, (cnt.get(ch) || 0) + 1);\nlet ans = '-1';\nfor (const ch of s) if (cnt.get(ch) === 1) { ans = ch; break; }\nconsole.log(ans);\n",
+  "brute": "const s = require('fs').readFileSync(0, 'utf8').trim();\nlet ans = '-1';\nfor (let i = 0; i < s.length; i += 1) {\n  let c = 0;\n  for (let j = 0; j < s.length; j += 1) if (s[j] === s[i]) c += 1;\n  if (c === 1) { ans = s[i]; break; }\n}\nconsole.log(ans);\n",
+  "statement_en": "## Problem\n\nYou are given a string of lowercase English letters and need the first letter that appears exactly once in the string.\nWhen several letters appear once, the first one from the start of the string is required.\nPrint -1 when every letter repeats. Several letters may appear once, and only the first of them is required.",
+  "input_format_en": "A single line holding a string of lowercase English letters.",
+  "output_format_en": "Print the required letter, or -1 when there is none.",
+  "constraints_en": [
+   "1 ≤ length of the string ≤ 10^5",
+   "The string holds lowercase English letters only",
+   "Time limit: 1 second",
+   "Memory limit: 256 megabytes"
+  ]
+ },
+ {
+  "slug": "word-count-in-a-line",
+  "code": "A",
+  "title": "عدّ الكلمات",
+  "title_en": "Count the Words",
+  "topic": "Strings",
+  "difficulty": "Easy",
+  "statement_ar": "## المسألة\n\nعندك سطر فيه كلمات مكوّنة من حروف إنجليزي صغيرة، والكلمات مفصولة بمسافة واحدة أو أكتر.\nالمطلوب عدد الكلمات في السطر، والمسافات الزيادة في الأول أو الآخر مش بتتحسب كلمات.\nاطبع عدد الكلمات. والكلمات كلها حروف إنجليزي صغيرة بدون علامات ترقيم.",
+  "input_format": "سطر واحد فيه كلمات إنجليزي مفصولة بمسافات.",
+  "output_format": "اطبع عدد صحيح واحد: عدد الكلمات.",
+  "constraints": [
+   "1 ≤ طول السطر ≤ 10^5",
+   "الكلمات حروف إنجليزي صغيرة بس",
+   "الزمن المتاح: 1 ثانية",
+   "الذاكرة المتاحة: 256 ميجابايت"
+  ],
+  "points": 100,
+  "samples": [
+   {
+    "input": "icpc hub is fun\n",
+    "output": "4\n"
+   },
+   {
+    "input": "   solo   \n",
+    "output": "1\n"
+   }
+  ],
+  "tests": [
+   {
+    "input": "icpc hub is fun\n",
+    "is_sample": true
+   },
+   {
+    "input": "   solo   \n",
+    "is_sample": true
+   },
+   {
+    "input": "  cacb caca a ac \n",
+    "is_sample": false
+   },
+   {
+    "input": "  b \n",
+    "is_sample": false
+   },
+   {
+    "input": "  acaac acb a baa b \n",
+    "is_sample": false
+   },
+   {
+    "input": "  aaccb cbbcc bbaa \n",
+    "is_sample": false
+   },
+   {
+    "input": "  a bacca b ca baab \n",
+    "is_sample": false
+   },
+   {
+    "input": "  c acac aac ac \n",
+    "is_sample": false
+   }
+  ],
+  "hints": [
+   {
+    "level": 1,
+    "title": "توجيه عام",
+    "text": "المسافات المتكررة مش كلمات، فالتقسيم لازم يتعامل معاها."
+   },
+   {
+    "level": 2,
+    "title": "أقرب للحل",
+    "text": "trim الأول بيشيل المسافات الزيادة من الطرفين."
+   },
+   {
+    "level": 3,
+    "title": "شبه الحل",
+    "text": "بعد trim، لو السطر فاضي اطبع 0، غير كده عدّ المقاطع المفصولة بمسافات."
+   }
+  ],
+  "solution": "const s = require('fs').readFileSync(0, 'utf8').trim();\nif (!s) { console.log(0); } else { console.log(s.split(/\\s+/).length); }\n",
+  "brute": "const s = require('fs').readFileSync(0, 'utf8').trim();\nlet c = 0, inWord = false;\nfor (const ch of s) {\n  if (ch === ' ') { inWord = false; }\n  else if (!inWord) { inWord = true; c += 1; }\n}\nconsole.log(c);\n",
+  "statement_en": "## Problem\n\nYou are given a line holding lowercase English words separated by one or more spaces.\nYou need the number of words in the line, and extra spaces at the start or the end do not count as words.\nPrint the number of words. Every word is plain lowercase English letters with no punctuation.",
+  "input_format_en": "A single line holding English words separated by spaces.",
+  "output_format_en": "Print a single integer: the number of words.",
+  "constraints_en": [
+   "1 ≤ length of the line ≤ 10^5",
+   "The words hold lowercase English letters only",
+   "Time limit: 1 second",
+   "Memory limit: 256 megabytes"
+  ]
+ },
+ {
+  "slug": "edit-distance-between-words",
+  "code": "A",
+  "title": "أقل تعديلات",
+  "title_en": "Edit Distance",
+  "topic": "Strings",
+  "difficulty": "Hard",
+  "statement_ar": "## المسألة\n\nعندك كلمتين، ومطلوب أقل عدد عمليات تحول الأولى للتانية.\nالعمليات المسموحة: تحذف حرف، تضيف حرف، أو تبدل حرف بحرف تاني، وكل واحدة بتكلف خطوة.\nاطبع أقل عدد خطوات، ولو الكلمتين متساويين اطبع 0.",
+  "input_format": "السطر الأول فيه النص الأول. السطر الثاني فيه النص التاني.",
+  "output_format": "اطبع عدد صحيح واحد: أقل عدد خطوات.",
+  "constraints": [
+   "1 ≤ طول كل كلمة ≤ 300",
+   "الكلمتين حروف إنجليزي صغيرة بس",
+   "الزمن المتاح: 1 ثانية",
+   "الذاكرة المتاحة: 256 ميجابايت"
+  ],
+  "points": 400,
+  "samples": [
+   {
+    "input": "horse\nros\n",
+    "output": "3\n"
+   },
+   {
+    "input": "abc\nabc\n",
+    "output": "0\n"
+   }
+  ],
+  "tests": [
+   {
+    "input": "horse\nros\n",
+    "is_sample": true
+   },
+   {
+    "input": "abc\nabc\n",
+    "is_sample": true
+   },
+   {
+    "input": "caaa\nbcac\n",
+    "is_sample": false
+   },
+   {
+    "input": "a\nb\n",
+    "is_sample": false
+   },
+   {
+    "input": "baaba\ncbbca\n",
+    "is_sample": false
+   },
+   {
+    "input": "accacb\nabaa\n",
+    "is_sample": false
+   },
+   {
+    "input": "b\nc\n",
+    "is_sample": false
+   },
+   {
+    "input": "cbcbb\naca\n",
+    "is_sample": false
+   }
+  ],
+  "hints": [
+   {
+    "level": 1,
+    "title": "توجيه عام",
+    "text": "قارن الكلمتين من الآخر للأول: آخر حرف لو متساوي مفيش تكلفة."
+   },
+   {
+    "level": 2,
+    "title": "أقرب للحل",
+    "text": "لو مختلف، عندك تلات اختيارات: حذف، إضافة، أو تبديل، وخد أرخصهم."
+   },
+   {
+    "level": 3,
+    "title": "شبه الحل",
+    "text": "dp[i][j] = أقل تكلفة لأول i حرف من الأولى وأول j من التانية، والجواب dp[n][m]."
+   }
+  ],
+  "solution": "const raw = require('fs').readFileSync(0, 'utf8').trim().split('\\n').map((l) => l.trim());\nconst a = raw[0], b = raw[1];\nconst n = a.length, m = b.length;\nconst dp = Array.from({ length: n + 1 }, (_, i) => new Array(m + 1).fill(0));\nfor (let i = 0; i <= n; i += 1) dp[i][0] = i;\nfor (let j = 0; j <= m; j += 1) dp[0][j] = j;\nfor (let i = 1; i <= n; i += 1) for (let j = 1; j <= m; j += 1) {\n  if (a[i - 1] === b[j - 1]) dp[i][j] = dp[i - 1][j - 1];\n  else dp[i][j] = 1 + Math.min(dp[i - 1][j], dp[i][j - 1], dp[i - 1][j - 1]);\n}\nconsole.log(dp[n][m]);\n",
+  "brute": "const raw = require('fs').readFileSync(0, 'utf8').trim().split('\\n').map((l) => l.trim());\nconst a = raw[0], b = raw[1];\nconst rec = (i, j) => {\n  if (i === a.length) return b.length - j;\n  if (j === b.length) return a.length - i;\n  if (a[i] === b[j]) return rec(i + 1, j + 1);\n  return 1 + Math.min(rec(i + 1, j), rec(i, j + 1), rec(i + 1, j + 1));\n};\nconsole.log(rec(0, 0));\n",
+  "statement_en": "## Problem\n\nYou are given two words and need the smallest number of operations turning the first into the second.\nAllowed operations are deleting a letter, inserting a letter and replacing one letter with another, each costing one step.\nPrint the smallest number of steps, and print 0 when the words are already equal.",
+  "input_format_en": "The first line holds the first string. The second line holds the second string.",
+  "output_format_en": "Print a single integer: the smallest number of steps.",
+  "constraints_en": [
+   "1 ≤ length of each word ≤ 300",
+   "Both words hold lowercase English letters only",
+   "Time limit: 1 second",
+   "Memory limit: 256 megabytes"
+  ]
+ },
+ {
+  "slug": "longest-palindrome-subsequence-length",
+  "code": "A",
+  "title": "أطول تسلسل متناظر",
+  "title_en": "Longest Palindromic Subsequence",
+  "topic": "Strings",
+  "difficulty": "Hard",
+  "statement_ar": "## المسألة\n\nعندك نص مكوّن من حروف إنجليزي صغيرة، ومطلوب أطول تسلسل متناظر جواه.\nالتسلسل هنا مش لازم يكون متصل، ممكن تشيل حروف من النص وتفضل الحروف اللي عايزها بترتيبها.\nاطبع طول أطول تسلسل متناظر، والنص كله لو هو نفسه متناظر فالجواب طوله.",
+  "input_format": "سطر واحد فيه نص مكوّن من حروف إنجليزي صغيرة.",
+  "output_format": "اطبع عدد صحيح واحد: أطول طول.",
+  "constraints": [
+   "1 ≤ طول النص ≤ 300",
+   "النص حروف إنجليزي صغيرة بس",
+   "الزمن المتاح: 1 ثانية",
+   "الذاكرة المتاحة: 256 ميجابايت"
+  ],
+  "points": 400,
+  "samples": [
+   {
+    "input": "bbbab\n",
+    "output": "4\n"
+   },
+   {
+    "input": "cbbd\n",
+    "output": "2\n"
+   }
+  ],
+  "tests": [
+   {
+    "input": "bbbab\n",
+    "is_sample": true
+   },
+   {
+    "input": "cbbd\n",
+    "is_sample": true
+   },
+   {
+    "input": "b\n",
+    "is_sample": false
+   },
+   {
+    "input": "cbaabacbb\n",
+    "is_sample": false
+   },
+   {
+    "input": "accacba\n",
+    "is_sample": false
+   },
+   {
+    "input": "bb\n",
+    "is_sample": false
+   },
+   {
+    "input": "bcbcbbacaa\n",
+    "is_sample": false
+   },
+   {
+    "input": "aaaaabbc\n",
+    "is_sample": false
+   }
+  ],
+  "hints": [
+   {
+    "level": 1,
+    "title": "توجيه عام",
+    "text": "التسلسل مش متصل، فالقرار عند كل طرف: ناخد الحرفين ولا نشيل واحد منهم."
+   },
+   {
+    "level": 2,
+    "title": "أقرب للحل",
+    "text": "لو أول حرف وآخر حرف متساويين، أفضل حل بياخدهم الاتنين."
+   },
+   {
+    "level": 3,
+    "title": "شبه الحل",
+    "text": "dp[l][r] = أطول تسلسل في النطاق، ولو الطرفين متساويين dp[l][r] = 2 + dp[l+1][r-1]."
+   }
+  ],
+  "solution": "const s = require('fs').readFileSync(0, 'utf8').trim();\nconst n = s.length;\nconst dp = Array.from({ length: n }, () => new Array(n).fill(0));\nfor (let i = n - 1; i >= 0; i -= 1) {\n  dp[i][i] = 1;\n  for (let j = i + 1; j < n; j += 1) {\n    if (s[i] === s[j]) dp[i][j] = (i + 1 <= j - 1 ? dp[i + 1][j - 1] : 0) + 2;\n    else dp[i][j] = Math.max(dp[i + 1][j], dp[i][j - 1]);\n  }\n}\nconsole.log(n ? dp[0][n - 1] : 0);\n",
+  "brute": "const s = require('fs').readFileSync(0, 'utf8').trim();\nconst n = s.length;\nconst isPal = (t) => t === t.split('').reverse().join('');\nlet best = 0;\nfor (let mask = 0; mask < (1 << n); mask += 1) {\n  let t = '';\n  for (let i = 0; i < n; i += 1) if (mask & (1 << i)) t += s[i];\n  if (t.length > best && isPal(t)) best = t.length;\n}\nconsole.log(best);\n",
+  "statement_en": "## Problem\n\nYou are given a string of lowercase English letters and need the longest palindromic subsequence inside it.\nA subsequence does not have to be contiguous, so you may drop letters and keep the rest in order.\nPrint the length of the longest palindromic subsequence; when the whole string is a palindrome the answer is its length.",
+  "input_format_en": "A single line holding a string of lowercase English letters.",
+  "output_format_en": "Print a single integer: the longest length.",
+  "constraints_en": [
+   "1 ≤ length of the string ≤ 300",
+   "The string holds lowercase English letters only",
+   "Time limit: 1 second",
+   "Memory limit: 256 megabytes"
+  ]
+ },
+ {
+  "slug": "palindrome-partition-cuts",
+  "code": "A",
+  "title": "أقل قطع للتناظر",
+  "title_en": "Palindrome Partitioning",
+  "topic": "Strings",
+  "difficulty": "Hard",
+  "statement_ar": "## المسألة\n\nعندك نص مكوّن من حروف إنجليزي صغيرة، ومطلوب تقسمه لقطع بحيث كل قطعة تكون متناظرة.\nالمطلوب أقل عدد قطع ممكن، والقطع لازم تغطي النص كله من غير ما تتداخل.\nاطبع أقل عدد قطع، ولو النص كله متناظر فالجواب 0.",
+  "input_format": "سطر واحد فيه نص مكوّن من حروف إنجليزي صغيرة.",
+  "output_format": "اطبع عدد صحيح واحد: أقل عدد قطع.",
+  "constraints": [
+   "1 ≤ طول النص ≤ 300",
+   "النص حروف إنجليزي صغيرة بس",
+   "الزمن المتاح: 1 ثانية",
+   "الذاكرة المتاحة: 256 ميجابايت"
+  ],
+  "points": 400,
+  "samples": [
+   {
+    "input": "aab\n",
+    "output": "1\n"
+   },
+   {
+    "input": "aba\n",
+    "output": "0\n"
+   }
+  ],
+  "tests": [
+   {
+    "input": "aab\n",
+    "is_sample": true
+   },
+   {
+    "input": "aba\n",
+    "is_sample": true
+   },
+   {
+    "input": "baababbaa\n",
+    "is_sample": false
+   },
+   {
+    "input": "aababaa\n",
+    "is_sample": false
+   },
+   {
+    "input": "bb\n",
+    "is_sample": false
+   },
+   {
+    "input": "bbbbaaabba\n",
+    "is_sample": false
+   },
+   {
+    "input": "aaaaabba\n",
+    "is_sample": false
+   },
+   {
+    "input": "bbaaba\n",
+    "is_sample": false
+   }
+  ],
+  "hints": [
+   {
+    "level": 1,
+    "title": "توجيه عام",
+    "text": "كل قطعة متناظرة، فمحتاج تعرف بسرعة أي نطاق متناظر."
+   },
+   {
+    "level": 2,
+    "title": "أقرب للحل",
+    "text": "احسب جدول isPal[l][r] الأول، وبعدها dp على المواضع."
+   },
+   {
+    "level": 3,
+    "title": "شبه الحل",
+    "text": "dp[i] = أقل قطع لأول i حرف، ولو النطاق (j+1..i) متناظر dp[i] = min(dp[i], dp[j] + 1)."
+   }
+  ],
+  "solution": "const s = require('fs').readFileSync(0, 'utf8').trim();\nconst n = s.length;\nif (!n) { console.log(0); } else {\n  const pal = Array.from({ length: n }, () => new Array(n).fill(false));\n  for (let i = n - 1; i >= 0; i -= 1) for (let j = i; j < n; j += 1) {\n    pal[i][j] = s[i] === s[j] && (j - i < 2 || pal[i + 1][j - 1]);\n  }\n  const dp = new Array(n).fill(Infinity);\n  for (let i = 0; i < n; i += 1) {\n    for (let j = 0; j <= i; j += 1) {\n      if (pal[j][i]) dp[i] = Math.min(dp[i], (j === 0 ? 0 : dp[j - 1]) + 1);\n    }\n  }\n  console.log(dp[n - 1] - 1);\n}\n",
+  "brute": "const s = require('fs').readFileSync(0, 'utf8').trim();\nconst n = s.length;\nconst isPal = (t) => t === t.split('').reverse().join('');\nconst rec = (i) => {\n  if (i === n) return 0;\n  let best = Infinity;\n  for (let j = i; j < n; j += 1) if (isPal(s.slice(i, j + 1))) best = Math.min(best, 1 + rec(j + 1));\n  return best;\n};\nconsole.log(n ? rec(0) - 1 : 0);\n",
+  "statement_en": "## Problem\n\nYou are given a string of lowercase English letters and must split it into pieces where every piece is a palindrome.\nYou need the smallest number of cuts, and the pieces must cover the whole string without overlapping.\nPrint the smallest number of cuts, and print 0 when the whole string is already a palindrome.",
+  "input_format_en": "A single line holding a string of lowercase English letters.",
+  "output_format_en": "Print a single integer: the smallest number of cuts.",
+  "constraints_en": [
+   "1 ≤ length of the string ≤ 300",
+   "The string holds lowercase English letters only",
+   "Time limit: 1 second",
+   "Memory limit: 256 megabytes"
+  ]
+ },
+ {
+  "slug": "longest-valid-brackets",
+  "code": "A",
+  "title": "أطول قوسين صحيحين",
+  "title_en": "Longest Valid Parentheses",
+  "topic": "Strings",
+  "difficulty": "Hard",
+  "statement_ar": "## المسألة\n\nعندك نص فيه أقواس () بس، ومطلوب أطول جزء متصل فيه بيمثل أقواس متوازنة صح.\nالجزء لازم يكون متصل، والأقواس لازم تتقفل بترتيبها الصح من غير زيادة أو نقص.\nاطبع طول أطول جزء صحيح، ولو مفيش اطبع 0.",
+  "input_format": "سطر واحد فيه أقواس ( و ) بدون مسافات.",
+  "output_format": "اطبع عدد صحيح واحد: أطول طول صحيح.",
+  "constraints": [
+   "1 ≤ طول النص ≤ 2000",
+   "النص فيه ( و ) بس",
+   "الزمن المتاح: 1 ثانية",
+   "الذاكرة المتاحة: 256 ميجابايت"
+  ],
+  "points": 400,
+  "samples": [
+   {
+    "input": "(()\n",
+    "output": "2\n"
+   },
+   {
+    "input": ")()())\n",
+    "output": "4\n"
+   }
+  ],
+  "tests": [
+   {
+    "input": "(()\n",
+    "is_sample": true
+   },
+   {
+    "input": ")()())\n",
+    "is_sample": true
+   },
+   {
+    "input": ")(()()((())\n",
+    "is_sample": false
+   },
+   {
+    "input": "))\n",
+    "is_sample": false
+   },
+   {
+    "input": "))))((())(\n",
+    "is_sample": false
+   },
+   {
+    "input": "((((())(\n",
+    "is_sample": false
+   },
+   {
+    "input": "))(()(\n",
+    "is_sample": false
+   },
+   {
+    "input": "))(())()(((\n",
+    "is_sample": false
+   }
+  ],
+  "hints": [
+   {
+    "level": 1,
+    "title": "توجيه عام",
+    "text": "القوس الصحيح بيقفل اللي قبله، والمكدس بيحفظ المواضع المفتوحة."
+   },
+   {
+    "level": 2,
+    "title": "أقرب للحل",
+    "text": "كل قوس قافل بيطابق آخر قوس مفتوح، والمسافة بينهم بتدي طول جزء صحيح."
+   },
+   {
+    "level": 3,
+    "title": "شبه الحل",
+    "text": "مكدس فيه -1 كبداية، ولكل ( ادفع موضعه، ولكل ) اطلع؛ لو المكدس فضل فاضي ادفع الموضع."
+   }
+  ],
+  "solution": "const s = require('fs').readFileSync(0, 'utf8').trim();\nconst st = [-1];\nlet best = 0;\nfor (let i = 0; i < s.length; i += 1) {\n  if (s[i] === '(') st.push(i);\n  else {\n    st.pop();\n    if (!st.length) st.push(i);\n    else best = Math.max(best, i - st[st.length - 1]);\n  }\n}\nconsole.log(best);\n",
+  "brute": "const s = require('fs').readFileSync(0, 'utf8').trim();\nconst ok = (t) => {\n  let d = 0;\n  for (const ch of t) { d += ch === '(' ? 1 : -1; if (d < 0) return false; }\n  return d === 0;\n};\nlet best = 0;\nfor (let i = 0; i < s.length; i += 1) for (let j = i + 2; j <= s.length; j += 2) {\n  if (j - i > best && ok(s.slice(i, j))) best = j - i;\n}\nconsole.log(best);\n",
+  "statement_en": "## Problem\n\nYou are given a string holding only the brackets () and need the longest contiguous part that forms balanced brackets.\nThe part must be contiguous, and its brackets must close in the right order with nothing extra or missing.\nPrint the length of the longest valid part, and print 0 when there is none.",
+  "input_format_en": "A single line holding the brackets ( and ) with no spaces.",
+  "output_format_en": "Print a single integer: the longest valid length.",
+  "constraints_en": [
+   "1 ≤ length of the string ≤ 2000",
+   "The string holds only ( and )",
+   "Time limit: 1 second",
+   "Memory limit: 256 megabytes"
+  ]
+ },
+ {
+  "slug": "split-text-into-dictionary-words",
+  "code": "A",
+  "title": "ينفع تتقسم لكلمات؟",
+  "title_en": "Word Break",
+  "topic": "Strings",
+  "difficulty": "Medium",
+  "statement_ar": "## المسألة\n\nعندك نص بدون مسافات وقائمة كلمات، ومطلوب تعرف إذا كان النص ينفع يتقسم لكلمات من القائمة.\nالتقسيم لازم يغطي النص كله من الأول للآخر، والكلمات بتتاخد من القائمة زي ما هي.\nاطبع YES لو ينفع، و NO لو مش ينفع.",
+  "input_format": "السطر الأول فيه النص. السطر التاني فيه عدد الكلمات m. بعدهم m سطر، كل سطر فيه كلمة.",
+  "output_format": "اطبع YES أو NO.",
+  "constraints": [
+   "1 ≤ طول النص ≤ 300",
+   "1 ≤ m ≤ 100",
+   "كل الكلمات حروف إنجليزي صغيرة",
+   "الزمن المتاح: 1 ثانية",
+   "الذاكرة المتاحة: 256 ميجابايت"
+  ],
+  "points": 200,
+  "samples": [
+   {
+    "input": "leetcode\n2\nleet\ncode\n",
+    "output": "YES\n"
+   },
+   {
+    "input": "abc\n1\nz\n",
+    "output": "NO\n"
+   }
+  ],
+  "tests": [
+   {
+    "input": "leetcode\n2\nleet\ncode\n",
+    "is_sample": true
+   },
+   {
+    "input": "abc\n1\nz\n",
+    "is_sample": true
+   },
+   {
+    "input": "bba\n2\nb\nba\n",
+    "is_sample": false
+   },
+   {
+    "input": "bbbaa\n2\nbbb\naa\n",
+    "is_sample": false
+   },
+   {
+    "input": "aaa\n2\naa\na\n",
+    "is_sample": false
+   },
+   {
+    "input": "bbaab\n2\nbb\naab\n",
+    "is_sample": false
+   },
+   {
+    "input": "bbab\n2\nbba\nb\n",
+    "is_sample": false
+   },
+   {
+    "input": "abab\n2\naba\nb\n",
+    "is_sample": false
+   }
+  ],
+  "hints": [
+   {
+    "level": 1,
+    "title": "توجيه عام",
+    "text": "كل موضع في النص ممكن يكون نهاية كلمة، فمحتاج تعرف المواضع اللي ينفع توصلها."
+   },
+   {
+    "level": 2,
+    "title": "أقرب للحل",
+    "text": "dp[i] يعني أول i حرف ينفعوا يتقسموا."
+   },
+   {
+    "level": 3,
+    "title": "شبه الحل",
+    "text": "dp[0] = true، ولكل i ولكل كلمة: لو dp[i] والنص من i بيبدأ بالكلمة، dp[i+len] = true."
+   }
+  ],
+  "solution": "const raw = require('fs').readFileSync(0, 'utf8').trim().split('\\n').map((l) => l.trim());\nconst s = raw[0];\nconst m = Number(raw[1]);\nconst words = raw.slice(2, 2 + m);\nconst dp = new Array(s.length + 1).fill(false);\ndp[0] = true;\nfor (let i = 0; i <= s.length; i += 1) {\n  if (!dp[i]) continue;\n  for (const w of words) if (s.startsWith(w, i)) dp[i + w.length] = true;\n}\nconsole.log(dp[s.length] ? 'YES' : 'NO');\n",
+  "brute": "const raw = require('fs').readFileSync(0, 'utf8').trim().split('\\n').map((l) => l.trim());\nconst s = raw[0];\nconst m = Number(raw[1]);\nconst words = raw.slice(2, 2 + m);\nconst rec = (i) => {\n  if (i === s.length) return true;\n  for (const w of words) if (s.startsWith(w, i) && rec(i + w.length)) return true;\n  return false;\n};\nconsole.log(rec(0) ? 'YES' : 'NO');\n",
+  "statement_en": "## Problem\n\nYou are given a string with no spaces and a list of words, and must decide whether the string can be split into words from the list.\nThe split must cover the whole string from start to end, and the words are taken from the list unchanged.\nPrint YES when it is possible and NO otherwise.",
+  "input_format_en": "The first line holds the string. The second line holds the number of words m, and each of the next m lines holds one word.",
+  "output_format_en": "Print YES or NO.",
+  "constraints_en": [
+   "1 ≤ length of the string ≤ 300",
+   "1 ≤ m ≤ 100",
+   "Every word holds lowercase English letters",
+   "Time limit: 1 second",
+   "Memory limit: 256 megabytes"
+  ]
+ },
+ {
+  "slug": "how-many-distinct-subsequences",
+  "code": "A",
+  "title": "عدد التسلسلات المختلفة",
+  "title_en": "Distinct Subsequences",
+  "topic": "Strings",
+  "difficulty": "Hard",
+  "statement_ar": "## المسألة\n\nعندك نص مكوّن من حروف إنجليزي صغيرة، ومطلوب عدد التسلسلات المختلفة اللي ممكن تطلع منه.\nالتسلسل بيطلع بحذف حروف من النص مع الحفاظ على ترتيب الباقي، والتسلسل الفاضي بيتحسب واحد.\nالتسلسلين المختلفين في الحروف بيتحسبوا الاتنين، والمتساويين في الحروف بيتحسبوا مرة واحدة.",
+  "input_format": "سطر واحد فيه نص مكوّن من حروف إنجليزي صغيرة.",
+  "output_format": "اطبع عدد صحيح واحد: عدد التسلسلات المختلفة.",
+  "constraints": [
+   "1 ≤ طول النص ≤ 300",
+   "النص حروف إنجليزي صغيرة بس",
+   "الزمن المتاح: 1 ثانية",
+   "الذاكرة المتاحة: 256 ميجابايت"
+  ],
+  "points": 400,
+  "samples": [
+   {
+    "input": "abc\n",
+    "output": "8\n"
+   },
+   {
+    "input": "aaa\n",
+    "output": "4\n"
+   }
+  ],
+  "tests": [
+   {
+    "input": "abc\n",
+    "is_sample": true
+   },
+   {
+    "input": "aaa\n",
+    "is_sample": true
+   },
+   {
+    "input": "bbbbaaabba\n",
+    "is_sample": false
+   },
+   {
+    "input": "aaaaabba\n",
+    "is_sample": false
+   },
+   {
+    "input": "bbaaba\n",
+    "is_sample": false
+   },
+   {
+    "input": "bbaabbabaaa\n",
+    "is_sample": false
+   },
+   {
+    "input": "abaabbabab\n",
+    "is_sample": false
+   },
+   {
+    "input": "aaaababa\n",
+    "is_sample": false
+   }
+  ],
+  "hints": [
+   {
+    "level": 1,
+    "title": "توجيه عام",
+    "text": "التكرار بيحصل لما نفس الحرف يظهر أكتر من مرة."
+   },
+   {
+    "level": 2,
+    "title": "أقرب للحل",
+    "text": "خزّن لكل حرف آخر عدد مساهمات، عشان تشيل المكرر."
+   },
+   {
+    "level": 3,
+    "title": "شبه الحل",
+    "text": "dp[i] = 2*dp[i-1] - dp[last[s[i]]-1]، مع dp[0] = 1."
+   }
+  ],
+  "solution": "const s = require('fs').readFileSync(0, 'utf8').trim();\nconst n = s.length;\nconst dp = new Array(n + 1).fill(0);\ndp[0] = 1;\nconst last = new Map();\nfor (let i = 1; i <= n; i += 1) {\n  dp[i] = 2 * dp[i - 1];\n  const ch = s[i - 1];\n  if (last.has(ch)) dp[i] -= dp[last.get(ch) - 1];\n  last.set(ch, i);\n}\nconsole.log(dp[n]);\n",
+  "brute": "const s = require('fs').readFileSync(0, 'utf8').trim();\nconst n = s.length;\nconst seen = new Set();\nfor (let mask = 0; mask < (1 << n); mask += 1) {\n  let t = '';\n  for (let i = 0; i < n; i += 1) if (mask & (1 << i)) t += s[i];\n  seen.add(t);\n}\nconsole.log(seen.size);\n",
+  "statement_en": "## Problem\n\nYou are given a string of lowercase English letters and need the number of distinct subsequences it can produce.\nA subsequence comes from deleting letters while keeping the rest in order, and the empty subsequence counts as one.\nDifferent texts count separately, and two subsequences with the same text count once.",
+  "input_format_en": "A single line holding a string of lowercase English letters.",
+  "output_format_en": "Print a single integer: the number of distinct subsequences.",
+  "constraints_en": [
+   "1 ≤ length of the string ≤ 300",
+   "The string holds lowercase English letters only",
+   "Time limit: 1 second",
+   "Memory limit: 256 megabytes"
+  ]
+ },
+ {
+  "slug": "shortest-window-subsequence",
+  "code": "A",
+  "title": "أقصر نافذة فيها النمط كتسلسل",
+  "title_en": "Minimum Window Subsequence",
+  "topic": "Strings",
+  "difficulty": "Hard",
+  "statement_ar": "## المسألة\n\nعندك نص طويل ونمط قصير، ومطلوب أقصر قطعة متصلة في النص الطويل فيها النمط كتسلسل.\nالتسلسل معناه إن حروف النمط بتظهر بالترتيب بس مش لازم تكون جنب بعض.\nاطبع طول أقصر قطعة، ولو مفيش قطعة فيها النمط كتسلسل اطبع -1.",
+  "input_format": "السطر الأول فيه النص الأول. السطر الثاني فيه النص التاني.",
+  "output_format": "اطبع طول أقصر نافذة، أو -1 لو مفيش.",
+  "constraints": [
+   "1 ≤ طول النمط ≤ طول النص ≤ 300",
+   "النصين حروف إنجليزي صغيرة بس",
+   "الزمن المتاح: 1 ثانية",
+   "الذاكرة المتاحة: 256 ميجابايت"
+  ],
+  "points": 400,
+  "samples": [
+   {
+    "input": "abcdebdde\nbde\n",
+    "output": "4\n"
+   },
+   {
+    "input": "abc\nz\n",
+    "output": "-1\n"
+   }
+  ],
+  "tests": [
+   {
+    "input": "abcdebdde\nbde\n",
+    "is_sample": true
+   },
+   {
+    "input": "abc\nz\n",
+    "is_sample": true
+   },
+   {
+    "input": "ccacaaba\ncbc\n",
+    "is_sample": false
+   },
+   {
+    "input": "bcccababac\nabacbccc\n",
+    "is_sample": false
+   },
+   {
+    "input": "aabbca\naaa\n",
+    "is_sample": false
+   },
+   {
+    "input": "bcab\nab\n",
+    "is_sample": false
+   },
+   {
+    "input": "aaccca\nbab\n",
+    "is_sample": false
+   },
+   {
+    "input": "c\nb\n",
+    "is_sample": false
+   }
+  ],
+  "hints": [
+   {
+    "level": 1,
+    "title": "توجيه عام",
+    "text": "التسلسل مش متصل، فمحتاج تتبع النمط حرف حرف جوه النافذة."
+   },
+   {
+    "level": 2,
+    "title": "أقرب للحل",
+    "text": "لكل بداية، امشي على النص لحد ما تخلص النمط، وخد الطول."
+   },
+   {
+    "level": 3,
+    "title": "شبه الحل",
+    "text": "لكل i: طابق النمط من i، وسجّل موضع آخر حرف، وخد أقصر طول بين كل النهايات."
+   }
+  ],
+  "solution": "const raw = require('fs').readFileSync(0, 'utf8').trim().split('\\n').map((l) => l.trim());\nconst s = raw[0], t = raw[1];\nlet best = Infinity;\nfor (let i = 0; i < s.length; i += 1) {\n  let k = 0, j = i;\n  while (j < s.length && k < t.length) { if (s[j] === t[k]) k += 1; j += 1; }\n  if (k === t.length) best = Math.min(best, j - i);\n}\nconsole.log(best === Infinity ? -1 : best);\n",
+  "brute": "const raw = require('fs').readFileSync(0, 'utf8').trim().split('\\n').map((l) => l.trim());\nconst s = raw[0], t = raw[1];\nconst isSub = (w) => { let k = 0; for (const ch of w) if (k < t.length && ch === t[k]) k += 1; return k === t.length; };\nlet best = Infinity;\nfor (let i = 0; i < s.length; i += 1) for (let j = i + t.length; j <= s.length; j += 1) {\n  if (j - i < best && isSub(s.slice(i, j))) best = j - i;\n}\nconsole.log(best === Infinity ? -1 : best);\n",
+  "statement_en": "## Problem\n\nYou are given a long string and a short pattern, and need the shortest contiguous window of the long string holding the pattern as a subsequence.\nA subsequence means the pattern letters appear in order but not necessarily next to each other.\nPrint the length of the shortest window, and print -1 when no window holds the pattern as a subsequence.",
+  "input_format_en": "The first line holds the first string. The second line holds the second string.",
+  "output_format_en": "Print the shortest length, or -1 when there is none.",
+  "constraints_en": [
+   "1 ≤ pattern length ≤ string length ≤ 300",
+   "Both strings hold lowercase English letters only",
+   "Time limit: 1 second",
+   "Memory limit: 256 megabytes"
+  ]
+ }
+]

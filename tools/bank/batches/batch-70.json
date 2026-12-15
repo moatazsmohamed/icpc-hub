@@ -1,0 +1,2352 @@
+[
+ {
+  "slug": "count-distinct-values",
+  "code": "A",
+  "title": "عدد القيم المختلفة",
+  "title_en": "Number of Distinct Values",
+  "topic": "Data Structures",
+  "difficulty": "Easy",
+  "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح، ومطلوب عدد القيم المختلفة اللي فيها.\nالقيمة اللي بتتكرر أكتر من مرة بتتحسب مرة واحدة بس، والمواضع مش مهمة.\nاطبع عدد القيم المختلفة، ومش مطلوب تعرف كل قيمة منهم.",
+  "input_format": "السطر الأول فيه n. السطر الثاني فيه n عدد صحيح.",
+  "output_format": "اطبع عدد صحيح واحد: عدد القيم المختلفة.",
+  "constraints": [
+   "1 ≤ n ≤ 1000",
+   "-10^4 ≤ ai ≤ 10^4",
+   "الزمن المتاح: 1 ثانية",
+   "الذاكرة المتاحة: 256 ميجابايت"
+  ],
+  "points": 100,
+  "samples": [
+   {
+    "input": "6\n4 4 1 9 1 4\n",
+    "output": "3\n"
+   },
+   {
+    "input": "1\n7\n",
+    "output": "1\n"
+   }
+  ],
+  "tests": [
+   {
+    "input": "6\n4 4 1 9 1 4\n",
+    "is_sample": true
+   },
+   {
+    "input": "1\n7\n",
+    "is_sample": true
+   },
+   {
+    "input": "9\n4 2 3 2 3 2 2 1 8\n",
+    "is_sample": false
+   },
+   {
+    "input": "4\n8 3 4 4\n",
+    "is_sample": false
+   },
+   {
+    "input": "7\n0 8 0 2 3 0 0\n",
+    "is_sample": false
+   },
+   {
+    "input": "12\n7 7 4 6 3 7 0 6 4 3 3 0\n",
+    "is_sample": false
+   },
+   {
+    "input": "17\n6 4 5 4 2 8 4 1 0 3 6 6 4 8 5 6 2\n",
+    "is_sample": false
+   },
+   {
+    "input": "6\n1 7 5 3 3 7\n",
+    "is_sample": false
+   }
+  ],
+  "hints": [
+   {
+    "level": 1,
+    "title": "توجيه عام",
+    "text": "التكرار مش بيزود العدد، فمحتاج تشيله من الحساب."
+   },
+   {
+    "level": 2,
+    "title": "أقرب للحل",
+    "text": "لو رتبت المصفوفة، القيم المتساوية بتبقى جنب بعض، وكل قيمة جديدة بتظهر بعد قيمة مختلفة."
+   },
+   {
+    "level": 3,
+    "title": "شبه الحل",
+    "text": "بديل أسهل: ضيف كل عنصر في set، وحجم الـ set في الآخر هو الجواب."
+   }
+  ],
+  "solution": "const t = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = t[0];\nconsole.log(new Set(t.slice(1, 1 + n)).size);\n",
+  "brute": "const t = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = t[0];\nconst a = t.slice(1, 1 + n).sort((x, y) => x - y);\nlet c = 0;\nfor (let i = 0; i < n; i += 1) if (i === 0 || a[i] !== a[i - 1]) c += 1;\nconsole.log(c);\n",
+  "statement_en": "## Problem\n\nYou are given an array of n integers and need the number of distinct values it holds.\nA value that appears many times counts only once, and positions do not matter.\nPrint how many distinct values there are, and you do not have to list them.",
+  "input_format_en": "The first line has n. The second line has n integers.",
+  "output_format_en": "Print a single integer: the number of distinct values.",
+  "constraints_en": [
+   "1 ≤ n ≤ 1000",
+   "-10^4 ≤ ai ≤ 10^4",
+   "Time limit: 1 second",
+   "Memory limit: 256 megabytes"
+  ]
+ },
+ {
+  "slug": "move-zeros-to-the-end",
+  "code": "A",
+  "title": "زحزحة الأصفار للآخر",
+  "title_en": "Move Zeros to the End",
+  "topic": "Data Structures",
+  "difficulty": "Easy",
+  "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح، وفيها أصفار ممكن تكون كتير.\nالمطلوب تحرك كل الأصفار لآخر المصفوفة، وباقي الأعداد تفضل بنفس ترتيبها اللي كانت بيه.\nاطبع المصفوفة بعد الحركة، والأعداد نفسها ما تتغيرش ولا تتشال.",
+  "input_format": "السطر الأول فيه n. السطر الثاني فيه n عدد صحيح.",
+  "output_format": "اطبع n عدد صحيح مفصولة بمسافات.",
+  "constraints": [
+   "1 ≤ n ≤ 1000",
+   "-10^4 ≤ ai ≤ 10^4",
+   "الزمن المتاح: 1 ثانية",
+   "الذاكرة المتاحة: 256 ميجابايت"
+  ],
+  "points": 100,
+  "samples": [
+   {
+    "input": "6\n0 5 0 3 0 8\n",
+    "output": "5 3 8 0 0 0\n"
+   },
+   {
+    "input": "4\n1 2 3 4\n",
+    "output": "1 2 3 4\n"
+   }
+  ],
+  "tests": [
+   {
+    "input": "6\n0 5 0 3 0 8\n",
+    "is_sample": true
+   },
+   {
+    "input": "4\n1 2 3 4\n",
+    "is_sample": true
+   },
+   {
+    "input": "4\n1 2 2 2\n",
+    "is_sample": false
+   },
+   {
+    "input": "7\n0 0 1 1 0 0 1\n",
+    "is_sample": false
+   },
+   {
+    "input": "12\n3 3 2 3 1 3 0 3 2 1 1 0\n",
+    "is_sample": false
+   },
+   {
+    "input": "17\n3 2 2 2 1 2 0 0 1 3 3 2 2 3 1 0 1\n",
+    "is_sample": false
+   },
+   {
+    "input": "6\n0 3 2 1 1 3\n",
+    "is_sample": false
+   },
+   {
+    "input": "22\n0 0 1 3 2 2 1 2 0 2 3 2 2 0 2 2 0 1 0 1 0 3\n",
+    "is_sample": false
+   }
+  ],
+  "hints": [
+   {
+    "level": 1,
+    "title": "توجيه عام",
+    "text": "الترتيب النسبي للأعداد غير الصفرية لازم يفضل زي ما هو."
+   },
+   {
+    "level": 2,
+    "title": "أقرب للحل",
+    "text": "اجمع الأعداد غير الصفرية في مصفوفة جديدة بالترتيب، وبعدها كمّل بباقي عدد الأصفار."
+   },
+   {
+    "level": 3,
+    "title": "شبه الحل",
+    "text": "count = عدد الأصفار، وout = الأعداد غير الصفرية بترتيبها، وبعدها اطبع out ووراها count صفر."
+   }
+  ],
+  "solution": "const t = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = t[0];\nconst a = t.slice(1, 1 + n);\nconst out = a.filter((v) => v !== 0);\nwhile (out.length < n) out.push(0);\nconsole.log(out.join(' '));\n",
+  "brute": "const t = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = t[0];\nconst a = t.slice(1, 1 + n);\nconst out = [];\nfor (let i = 0; i < n; i += 1) if (a[i] !== 0) out.push(a[i]);\nfor (let i = out.length; i < n; i += 1) out.push(0);\nconsole.log(out.join(' '));\n",
+  "statement_en": "## Problem\n\nYou are given an array of n integers that may hold many zeros.\nYou must move every zero to the end of the array while the other numbers keep their original relative order.\nPrint the array after the move, with no value changed or removed.",
+  "input_format_en": "The first line has n. The second line has n integers.",
+  "output_format_en": "Print n integers separated by spaces.",
+  "constraints_en": [
+   "1 ≤ n ≤ 1000",
+   "-10^4 ≤ ai ≤ 10^4",
+   "Time limit: 1 second",
+   "Memory limit: 256 megabytes"
+  ]
+ },
+ {
+  "slug": "dedupe-keep-first-order",
+  "code": "A",
+  "title": "شيل التكرار واسيب الترتيب",
+  "title_en": "Remove Duplicates, Keep Order",
+  "topic": "Data Structures",
+  "difficulty": "Easy",
+  "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح، وفيها قيم متكررة.\nالمطلوب تشيل التكرار بحيث كل قيمة تظهر مرة واحدة بس، وتحتفظ بترتيب أول ظهور لكل قيمة.\nاطبع المصفوفة بعد إزالة التكرار، ومش مهم عدد العناصر اللي اتشالت.",
+  "input_format": "السطر الأول فيه n. السطر الثاني فيه n عدد صحيح.",
+  "output_format": "اطبع القيم المختلفة بترتيب أول ظهور كل واحدة، مفصولة بمسافات.",
+  "constraints": [
+   "1 ≤ n ≤ 1000",
+   "-10^4 ≤ ai ≤ 10^4",
+   "الزمن المتاح: 1 ثانية",
+   "الذاكرة المتاحة: 256 ميجابايت"
+  ],
+  "points": 100,
+  "samples": [
+   {
+    "input": "7\n3 1 3 5 1 7 3\n",
+    "output": "3 1 5 7\n"
+   },
+   {
+    "input": "2\n9 9\n",
+    "output": "9\n"
+   }
+  ],
+  "tests": [
+   {
+    "input": "7\n3 1 3 5 1 7 3\n",
+    "is_sample": true
+   },
+   {
+    "input": "2\n9 9\n",
+    "is_sample": true
+   },
+   {
+    "input": "7\n0 4 5 0 1 1 0\n",
+    "is_sample": false
+   },
+   {
+    "input": "12\n3 3 2 3 1 3 0 3 6 5 5 2\n",
+    "is_sample": false
+   },
+   {
+    "input": "17\n3 6 2 2 2 1 6 5 5 4 5 2 0 0 1 3 6\n",
+    "is_sample": false
+   },
+   {
+    "input": "6\n0 5 3 2 1 1\n",
+    "is_sample": false
+   },
+   {
+    "input": "2\n6 4\n",
+    "is_sample": false
+   },
+   {
+    "input": "5\n2 5 5 6 0\n",
+    "is_sample": false
+   }
+  ],
+  "hints": [
+   {
+    "level": 1,
+    "title": "توجيه عام",
+    "text": "الترتيب هنا هو ترتيب أول ظهور، مش ترتيب القيمة نفسها."
+   },
+   {
+    "level": 2,
+    "title": "أقرب للحل",
+    "text": "محتاج تعرف بسرعة إذا كانت القيمة ظهرت قبل كده، وده شغل الـ set."
+   },
+   {
+    "level": 3,
+    "title": "شبه الحل",
+    "text": "لف على المصفوفة، ولو القيمة مش في الـ set ضيفها للـ set وللناتج، وفي الآخر اطبع الناتج."
+   }
+  ],
+  "solution": "const t = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = t[0];\nconst seen = new Set();\nconst out = [];\nfor (let i = 1; i <= n; i += 1) {\n  const v = t[i];\n  if (!seen.has(v)) { seen.add(v); out.push(v); }\n}\nconsole.log(out.join(' '));\n",
+  "brute": "const t = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = t[0];\nconst a = t.slice(1, 1 + n);\nconst out = [];\nfor (let i = 0; i < n; i += 1) {\n  let before = false;\n  for (let j = 0; j < i; j += 1) if (a[j] === a[i]) before = true;\n  if (!before) out.push(a[i]);\n}\nconsole.log(out.join(' '));\n",
+  "statement_en": "## Problem\n\nYou are given an array of n integers that holds repeated values.\nRemove the duplicates so every value appears once, keeping the order of each value's first appearance.\nPrint the array after removing duplicates, and the number of removed elements does not matter.",
+  "input_format_en": "The first line has n. The second line has n integers.",
+  "output_format_en": "Print the distinct values in first-appearance order, separated by spaces.",
+  "constraints_en": [
+   "1 ≤ n ≤ 1000",
+   "-10^4 ≤ ai ≤ 10^4",
+   "Time limit: 1 second",
+   "Memory limit: 256 megabytes"
+  ]
+ },
+ {
+  "slug": "most-frequent-value",
+  "code": "A",
+  "title": "القيمة الأكثر تكرارًا",
+  "title_en": "Most Frequent Value",
+  "topic": "Data Structures",
+  "difficulty": "Medium",
+  "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح، ومطلوب القيمة اللي بتتكرر أكتر من غيرها.\nلو أكتر من قيمة عندها نفس أعلى عدد تكرار، اطبع أصغرهم في القيمة.\nاطبع القيمة نفسها مش عدد تكرارها، والقيم ممكن تكون سالبة عادي.",
+  "input_format": "السطر الأول فيه n. السطر الثاني فيه n عدد صحيح.",
+  "output_format": "اطبع القيمة الأكثر تكرارًا (وأصغرها عند التعادل).",
+  "constraints": [
+   "1 ≤ n ≤ 1000",
+   "-10^4 ≤ ai ≤ 10^4",
+   "الزمن المتاح: 1 ثانية",
+   "الذاكرة المتاحة: 256 ميجابايت"
+  ],
+  "points": 200,
+  "samples": [
+   {
+    "input": "6\n4 1 4 2 2 4\n",
+    "output": "4\n"
+   },
+   {
+    "input": "4\n5 5 1 1\n",
+    "output": "1\n"
+   }
+  ],
+  "tests": [
+   {
+    "input": "6\n4 1 4 2 2 4\n",
+    "is_sample": true
+   },
+   {
+    "input": "4\n5 5 1 1\n",
+    "is_sample": true
+   },
+   {
+    "input": "12\n3 3 2 3 1 3 0 3 5 5 2 1\n",
+    "is_sample": false
+   },
+   {
+    "input": "17\n3 2 2 2 1 5 5 4 5 2 0 0 1 3 5 3 2\n",
+    "is_sample": false
+   },
+   {
+    "input": "6\n0 5 3 2 1 1\n",
+    "is_sample": false
+   },
+   {
+    "input": "2\n4 0\n",
+    "is_sample": false
+   },
+   {
+    "input": "5\n2 5 5 0 2\n",
+    "is_sample": false
+   },
+   {
+    "input": "6\n3 5 3 5 2 3\n",
+    "is_sample": false
+   }
+  ],
+  "hints": [
+   {
+    "level": 1,
+    "title": "توجيه عام",
+    "text": "محتاج تعدّ كل قيمة على حدة، وبعدها تختار الأعلى."
+   },
+   {
+    "level": 2,
+    "title": "أقرب للحل",
+    "text": "خريطة من القيمة لعدد تكرارها بتخليك تخلص العدّ في لفة واحدة."
+   },
+   {
+    "level": 3,
+    "title": "شبه الحل",
+    "text": "بعد العدّ، لف على القيم ورتب الاختيار بـ (العدد تنازلي، القيمة تصاعدي)."
+   }
+  ],
+  "solution": "const t = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = t[0];\nconst cnt = new Map();\nfor (let i = 1; i <= n; i += 1) cnt.set(t[i], (cnt.get(t[i]) || 0) + 1);\nlet best = null, bestC = -1;\nfor (const [v, c] of cnt) if (c > bestC || (c === bestC && v < best)) { best = v; bestC = c; }\nconsole.log(best);\n",
+  "brute": "const t = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = t[0];\nconst a = t.slice(1, 1 + n);\nlet best = null, bestC = -1;\nfor (const v of a) {\n  let c = 0;\n  for (const w of a) if (w === v) c += 1;\n  if (c > bestC || (c === bestC && v < best)) { best = v; bestC = c; }\n}\nconsole.log(best);\n",
+  "statement_en": "## Problem\n\nYou are given an array of n integers and need the value that appears more often than any other.\nIf several values share the highest count, print the smallest of them.\nPrint the value itself, not its count, and the values may be negative.",
+  "input_format_en": "The first line has n. The second line has n integers.",
+  "output_format_en": "Print the most frequent value, the smallest one when there is a tie.",
+  "constraints_en": [
+   "1 ≤ n ≤ 1000",
+   "-10^4 ≤ ai ≤ 10^4",
+   "Time limit: 1 second",
+   "Memory limit: 256 megabytes"
+  ]
+ },
+ {
+  "slug": "count-pairs-with-given-sum",
+  "code": "A",
+  "title": "عدّ الأزواج بمجموع معين",
+  "title_en": "Count Pairs With a Given Sum",
+  "topic": "Data Structures",
+  "difficulty": "Medium",
+  "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح وهدف k، ومطلوب عدد الأزواج (i, j) اللي i < j ومجموع ai + aj يساوي k بالظبط.\nالزوج بيتحسب بمواضعه، فلو نفس القيمة موجودة في أكتر من موضع كل زوج منهم بيتحسب لوحده.\nاطبع عدد الأزواج اللي تحقق الشرط.",
+  "input_format": "السطر الأول فيه n و k. السطر الثاني فيه n عدد صحيح.",
+  "output_format": "اطبع عدد صحيح واحد: عدد الأزواج.",
+  "constraints": [
+   "1 ≤ n ≤ 2000",
+   "-10^4 ≤ ai ≤ 10^4",
+   "-10^4 ≤ k ≤ 10^4",
+   "الزمن المتاح: 1 ثانية",
+   "الذاكرة المتاحة: 256 ميجابايت"
+  ],
+  "points": 200,
+  "samples": [
+   {
+    "input": "5 7\n1 6 3 4 3\n",
+    "output": "3\n"
+   },
+   {
+    "input": "4 0\n1 -1 2 -2\n",
+    "output": "2\n"
+   }
+  ],
+  "tests": [
+   {
+    "input": "5 7\n1 6 3 4 3\n",
+    "is_sample": true
+   },
+   {
+    "input": "4 0\n1 -1 2 -2\n",
+    "is_sample": true
+   },
+   {
+    "input": "17 3\n-1 1 -1 -5 7 -2 -7 -10 -3 2 3 -2 6 0 10 2 -6\n",
+    "is_sample": false
+   },
+   {
+    "input": "6 -7\n4 0 -3 -4 5 10\n",
+    "is_sample": false
+   },
+   {
+    "input": "2 6\n-7 6\n",
+    "is_sample": false
+   },
+   {
+    "input": "5 -2\n10 -7 0 8 -5\n",
+    "is_sample": false
+   },
+   {
+    "input": "6 3\n3 10 -1 5 -4 5\n",
+    "is_sample": false
+   },
+   {
+    "input": "5 -3\n-10 9 4 -5 -7\n",
+    "is_sample": false
+   }
+  ],
+  "hints": [
+   {
+    "level": 1,
+    "title": "توجيه عام",
+    "text": "الزوج بيتحدد بموضعين مختلفين، والترتيب مش مهم لأن i < j."
+   },
+   {
+    "level": 2,
+    "title": "أقرب للحل",
+    "text": "لكل عنصر، انت عارف القيمة اللي لازم تكون قبله: k - ai."
+   },
+   {
+    "level": 3,
+    "title": "شبه الحل",
+    "text": "خريطة بتعدّ القيم اللي عدّت، وكل عنصر زوّد الجواب بعدد مرات (k - ai) اللي شفتها قبله."
+   }
+  ],
+  "solution": "const t = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = t[0], k = t[1];\nconst seen = new Map();\nlet c = 0;\nfor (let i = 2; i < 2 + n; i += 1) {\n  const v = t[i];\n  c += seen.get(k - v) || 0;\n  seen.set(v, (seen.get(v) || 0) + 1);\n}\nconsole.log(c);\n",
+  "brute": "const t = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = t[0], k = t[1];\nconst a = t.slice(2, 2 + n);\nlet c = 0;\nfor (let i = 0; i < n; i += 1) for (let j = i + 1; j < n; j += 1) if (a[i] + a[j] === k) c += 1;\nconsole.log(c);\n",
+  "statement_en": "## Problem\n\nYou are given an array of n integers and a target k, and you need the number of pairs (i, j) with i < j whose sum ai + aj equals k exactly.\nPairs are counted by position, so repeated values in different positions give separate pairs.\nPrint the number of pairs that satisfy the condition.",
+  "input_format_en": "The first line has n and k. The second line has n integers.",
+  "output_format_en": "Print a single integer: the number of pairs.",
+  "constraints_en": [
+   "1 ≤ n ≤ 2000",
+   "-10^4 ≤ ai ≤ 10^4",
+   "-10^4 ≤ k ≤ 10^4",
+   "Time limit: 1 second",
+   "Memory limit: 256 megabytes"
+  ]
+ },
+ {
+  "slug": "running-maximum-prefix",
+  "code": "A",
+  "title": "أكبر قيمة لحد كل موضع",
+  "title_en": "Running Maximum",
+  "topic": "Data Structures",
+  "difficulty": "Easy",
+  "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح، وعايز لكل موضع أكبر قيمة ظهرت من أول المصفوفة لحد الموضع ده.\nيعني الناتج مصفوفة فيها n قيمة، الأولى هي العنصر الأول، وكل واحدة بعدها أكبر من اللي قبلها أو تساويها.\nاطبع الـ n قيمة مفصولة بمسافات.",
+  "input_format": "السطر الأول فيه n. السطر الثاني فيه n عدد صحيح.",
+  "output_format": "اطبع n عدد صحيح: أكبر قيمة في كل بادئة.",
+  "constraints": [
+   "1 ≤ n ≤ 1000",
+   "-10^4 ≤ ai ≤ 10^4",
+   "الزمن المتاح: 1 ثانية",
+   "الذاكرة المتاحة: 256 ميجابايت"
+  ],
+  "points": 100,
+  "samples": [
+   {
+    "input": "6\n3 9 2 9 1 5\n",
+    "output": "3 9 9 9 9 9\n"
+   },
+   {
+    "input": "3\n-4 -1 -9\n",
+    "output": "-4 -1 -1\n"
+   }
+  ],
+  "tests": [
+   {
+    "input": "6\n3 9 2 9 1 5\n",
+    "is_sample": true
+   },
+   {
+    "input": "3\n-4 -1 -9\n",
+    "is_sample": true
+   },
+   {
+    "input": "6\n-12 6 -1 -5 -8 -9\n",
+    "is_sample": false
+   },
+   {
+    "input": "2\n10 13\n",
+    "is_sample": false
+   },
+   {
+    "input": "5\n-7 6 5 12 13\n",
+    "is_sample": false
+   },
+   {
+    "input": "6\n-2 7 -2 5 -6 0\n",
+    "is_sample": false
+   },
+   {
+    "input": "5\n-8 -15 4 -1 -10\n",
+    "is_sample": false
+   },
+   {
+    "input": "10\n13 11 -13 -15 3 -6 -2 -3 1 -4\n",
+    "is_sample": false
+   }
+  ],
+  "hints": [
+   {
+    "level": 1,
+    "title": "توجيه عام",
+    "text": "البادئة بتبني على اللي قبلها، فمش محتاج تعيد الحساب من الأول."
+   },
+   {
+    "level": 2,
+    "title": "أقرب للحل",
+    "text": "خد متغير best فيه أكبر قيمة شفتها لحد دلوقتي، وحدّثه مع كل عنصر."
+   },
+   {
+    "level": 3,
+    "title": "شبه الحل",
+    "text": "best = max(best, a[i]) في كل خطوة، واطبع best بعد كل تحديث."
+   }
+  ],
+  "solution": "const t = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = t[0];\nconst out = [];\nlet best = -Infinity;\nfor (let i = 1; i <= n; i += 1) { best = Math.max(best, t[i]); out.push(best); }\nconsole.log(out.join(' '));\n",
+  "brute": "const t = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = t[0];\nconst a = t.slice(1, 1 + n);\nconst out = [];\nfor (let i = 0; i < n; i += 1) {\n  let best = a[0];\n  for (let j = 0; j <= i; j += 1) if (a[j] > best) best = a[j];\n  out.push(best);\n}\nconsole.log(out.join(' '));\n",
+  "statement_en": "## Problem\n\nYou are given an array of n integers, and for every position you need the largest value seen from the start of the array up to that position.\nThe result is an array of n values: the first is the first element, and each later value is at least as large as the one before it.\nPrint the n values separated by spaces.",
+  "input_format_en": "The first line has n. The second line has n integers.",
+  "output_format_en": "Print n integers: the maximum of every prefix.",
+  "constraints_en": [
+   "1 ≤ n ≤ 1000",
+   "-10^4 ≤ ai ≤ 10^4",
+   "Time limit: 1 second",
+   "Memory limit: 256 megabytes"
+  ]
+ },
+ {
+  "slug": "suffix-minimum-array",
+  "code": "A",
+  "title": "أصغر قيمة من كل موضع للنهاية",
+  "title_en": "Suffix Minimum",
+  "topic": "Data Structures",
+  "difficulty": "Easy",
+  "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح، وعايز لكل موضع أصغر قيمة موجودة من الموضع ده لحد آخر المصفوفة.\nالناتج فيه n قيمة: آخر واحدة هي العنصر الأخير، وكل قيمة قبله أصغر منها أو تساويها.\nاطبع الـ n قيمة مفصولة بمسافات.",
+  "input_format": "السطر الأول فيه n. السطر الثاني فيه n عدد صحيح.",
+  "output_format": "اطبع n عدد صحيح: أصغر قيمة في كل لاحقة.",
+  "constraints": [
+   "1 ≤ n ≤ 1000",
+   "-10^4 ≤ ai ≤ 10^4",
+   "الزمن المتاح: 1 ثانية",
+   "الذاكرة المتاحة: 256 ميجابايت"
+  ],
+  "points": 100,
+  "samples": [
+   {
+    "input": "5\n4 1 7 2 9\n",
+    "output": "1 1 2 2 9\n"
+   },
+   {
+    "input": "2\n-3 -8\n",
+    "output": "-8 -8\n"
+   }
+  ],
+  "tests": [
+   {
+    "input": "5\n4 1 7 2 9\n",
+    "is_sample": true
+   },
+   {
+    "input": "2\n-3 -8\n",
+    "is_sample": true
+   },
+   {
+    "input": "2\n10 13\n",
+    "is_sample": false
+   },
+   {
+    "input": "5\n-7 6 5 12 13\n",
+    "is_sample": false
+   },
+   {
+    "input": "6\n-2 7 -2 5 -6 0\n",
+    "is_sample": false
+   },
+   {
+    "input": "5\n-8 -15 4 -1 -10\n",
+    "is_sample": false
+   },
+   {
+    "input": "10\n13 11 -13 -15 3 -6 -2 -3 1 -4\n",
+    "is_sample": false
+   },
+   {
+    "input": "13\n11 3 -10 -9 -10 -9 -10 6 6 -13 7 9 -11\n",
+    "is_sample": false
+   }
+  ],
+  "hints": [
+   {
+    "level": 1,
+    "title": "توجيه عام",
+    "text": "ابدأ من آخر المصفوفة وامشي لورا، لأن كل لاحقة بتبني على اللي بعدها."
+   },
+   {
+    "level": 2,
+    "title": "أقرب للحل",
+    "text": "خد متغير best فيه أصغر قيمة شفتها من الآخر، وحدّثه وانت راجع."
+   },
+   {
+    "level": 3,
+    "title": "شبه الحل",
+    "text": "for من n-1 لـ 0: best = min(best, a[i]) واحفظ best في مصفوفة الناتج، وبعدها اطبعها بالترتيب."
+   }
+  ],
+  "solution": "const t = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = t[0];\nconst out = new Array(n);\nlet best = Infinity;\nfor (let i = n; i >= 1; i -= 1) { best = Math.min(best, t[i]); out[i - 1] = best; }\nconsole.log(out.join(' '));\n",
+  "brute": "const t = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = t[0];\nconst a = t.slice(1, 1 + n);\nconst out = [];\nfor (let i = 0; i < n; i += 1) {\n  let best = a[i];\n  for (let j = i; j < n; j += 1) if (a[j] < best) best = a[j];\n  out.push(best);\n}\nconsole.log(out.join(' '));\n",
+  "statement_en": "## Problem\n\nYou are given an array of n integers, and for every position you need the smallest value from that position to the end of the array.\nThe result holds n values: the last one is the last element, and each earlier value is at most the one after it.\nPrint the n values separated by spaces.",
+  "input_format_en": "The first line has n. The second line has n integers.",
+  "output_format_en": "Print n integers: the minimum of every suffix.",
+  "constraints_en": [
+   "1 ≤ n ≤ 1000",
+   "-10^4 ≤ ai ≤ 10^4",
+   "Time limit: 1 second",
+   "Memory limit: 256 megabytes"
+  ]
+ },
+ {
+  "slug": "majority-value-check",
+  "code": "A",
+  "title": "القيمة الغالبة",
+  "title_en": "Majority Value",
+  "topic": "Data Structures",
+  "difficulty": "Medium",
+  "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح، والقيمة الغالبة هي اللي بتظهر أكتر من نصف عدد العناصر (أكتر من n/2).\nلو فيه قيمة كده اطبعها، ولو مفيش اطبع -1.\nخلي بالك إن الظهور بنص بالظبط مش كفاية، لازم يكون أكبر من النص.",
+  "input_format": "السطر الأول فيه n. السطر الثاني فيه n عدد صحيح.",
+  "output_format": "اطبع القيمة الغالبة، أو -1 لو مفيش.",
+  "constraints": [
+   "1 ≤ n ≤ 1000",
+   "-10^4 ≤ ai ≤ 10^4",
+   "الزمن المتاح: 1 ثانية",
+   "الذاكرة المتاحة: 256 ميجابايت"
+  ],
+  "points": 200,
+  "samples": [
+   {
+    "input": "6\n2 2 1 2 3 2\n",
+    "output": "2\n"
+   },
+   {
+    "input": "4\n1 2 1 2\n",
+    "output": "-1\n"
+   }
+  ],
+  "tests": [
+   {
+    "input": "6\n2 2 1 2 3 2\n",
+    "is_sample": true
+   },
+   {
+    "input": "4\n1 2 1 2\n",
+    "is_sample": true
+   },
+   {
+    "input": "5\n2 0 2 1 0\n",
+    "is_sample": false
+   },
+   {
+    "input": "6\n3 3 2 3 1 3\n",
+    "is_sample": false
+   },
+   {
+    "input": "5\n1 0 3 1 0\n",
+    "is_sample": false
+   },
+   {
+    "input": "10\n0 0 2 3 3 2 1 1 2 3\n",
+    "is_sample": false
+   },
+   {
+    "input": "13\n1 1 1 1 1 0 1 2 0 3 3 0 0\n",
+    "is_sample": false
+   },
+   {
+    "input": "13\n0 1 2 3 0 2 0 2 3 0 0 1 2\n",
+    "is_sample": false
+   }
+  ],
+  "hints": [
+   {
+    "level": 1,
+    "title": "توجيه عام",
+    "text": "مش أي قيمة متكررة تكون غالبة، لازم تتعدى نصف العدد."
+   },
+   {
+    "level": 2,
+    "title": "أقرب للحل",
+    "text": "عدّ كل قيمة، وبعدها شوف إذا كان في واحدة منهم عددها أكبر من n/2."
+   },
+   {
+    "level": 3,
+    "title": "شبه الحل",
+    "text": "خريطة للعدّ + شرط count * 2 > n. لو مفيش قيمة بتحققه اطبع -1."
+   }
+  ],
+  "solution": "const t = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = t[0];\nconst cnt = new Map();\nfor (let i = 1; i <= n; i += 1) cnt.set(t[i], (cnt.get(t[i]) || 0) + 1);\nlet ans = -1;\nfor (const [v, c] of cnt) if (c * 2 > n) ans = v;\nconsole.log(ans);\n",
+  "brute": "const t = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = t[0];\nconst a = t.slice(1, 1 + n);\nlet ans = -1;\nfor (let i = 0; i < n; i += 1) {\n  let c = 0;\n  for (let j = 0; j < n; j += 1) if (a[j] === a[i]) c += 1;\n  if (c * 2 > n) ans = a[i];\n}\nconsole.log(ans);\n",
+  "statement_en": "## Problem\n\nYou are given an array of n integers. The majority value is the one appearing strictly more than half of the elements, meaning more than n/2.\nPrint that value when it exists, and print -1 when it does not.\nAppearing exactly n/2 times is not enough: the count must be strictly larger.",
+  "input_format_en": "The first line has n. The second line has n integers.",
+  "output_format_en": "Print the majority value, or -1 when none exists.",
+  "constraints_en": [
+   "1 ≤ n ≤ 1000",
+   "-10^4 ≤ ai ≤ 10^4",
+   "Time limit: 1 second",
+   "Memory limit: 256 megabytes"
+  ]
+ },
+ {
+  "slug": "count-signs-in-array",
+  "code": "A",
+  "title": "عدّ السالب والموجب والصفر",
+  "title_en": "Count Negatives, Zeros and Positives",
+  "topic": "Data Structures",
+  "difficulty": "Easy",
+  "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح، ومطلوب تعدّ فيها تلات حاجات: عدد الأعداد السالبة، وعدد الأصفار، وعدد الأعداد الموجبة.\nالصفر مش سالب ومش موجب، فبيتحسب في خانة لوحده.\nاطبع التلات أعداد في سطر واحد بالترتيب ده: سالب، صفر، موجب.",
+  "input_format": "السطر الأول فيه n. السطر الثاني فيه n عدد صحيح.",
+  "output_format": "اطبع تلات أعداد صحيحة: عدد السالب، وعدد الأصفار، وعدد الموجب.",
+  "constraints": [
+   "1 ≤ n ≤ 1000",
+   "-10^4 ≤ ai ≤ 10^4",
+   "الزمن المتاح: 1 ثانية",
+   "الذاكرة المتاحة: 256 ميجابايت"
+  ],
+  "points": 100,
+  "samples": [
+   {
+    "input": "6\n-3 0 5 -1 0 7\n",
+    "output": "2 2 2\n"
+   },
+   {
+    "input": "3\n0 0 0\n",
+    "output": "0 3 0\n"
+   }
+  ],
+  "tests": [
+   {
+    "input": "6\n-3 0 5 -1 0 7\n",
+    "is_sample": true
+   },
+   {
+    "input": "3\n0 0 0\n",
+    "is_sample": true
+   },
+   {
+    "input": "6\n1 1 5 -1 2 -2\n",
+    "is_sample": false
+   },
+   {
+    "input": "5\n-2 -5 4 2 -3\n",
+    "is_sample": false
+   },
+   {
+    "input": "10\n-4 -5 4 -1 1 1 3 0 -3 -2\n",
+    "is_sample": false
+   },
+   {
+    "input": "13\n4 -3 -2 -3 -2 -3 5 5 -4 -3 -1 -5 2\n",
+    "is_sample": false
+   },
+   {
+    "input": "13\n-5 -2 -1 5 2 -5 -1 -5 -1 4 1 -4 4\n",
+    "is_sample": false
+   },
+   {
+    "input": "7\n5 -2 1 4 3 -5 -3\n",
+    "is_sample": false
+   }
+  ],
+  "hints": [
+   {
+    "level": 1,
+    "title": "توجيه عام",
+    "text": "كل عنصر بيروح لخانة واحدة بس، فالتلات عدّادات مجموعهم لازم يساوي n."
+   },
+   {
+    "level": 2,
+    "title": "أقرب للحل",
+    "text": "لفة واحدة على العناصر مع تلات عدّادات كفاية."
+   },
+   {
+    "level": 3,
+    "title": "شبه الحل",
+    "text": "if (v < 0) neg++ else if (v === 0) zero++ else pos++، وبعدها اطبع التلاتة."
+   }
+  ],
+  "solution": "const t = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = t[0];\nlet neg = 0, zero = 0, pos = 0;\nfor (let i = 1; i <= n; i += 1) {\n  if (t[i] < 0) neg += 1; else if (t[i] === 0) zero += 1; else pos += 1;\n}\nconsole.log(neg, zero, pos);\n",
+  "brute": "const t = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = t[0];\nconst a = t.slice(1, 1 + n);\nconsole.log(a.filter((v) => v < 0).length, a.filter((v) => v === 0).length, a.filter((v) => v > 0).length);\n",
+  "statement_en": "## Problem\n\nYou are given an array of n integers and must count three things: how many are negative, how many are zero and how many are positive.\nZero is neither negative nor positive, so it gets its own count.\nPrint the three numbers on one line in this order: negatives, zeros, positives.",
+  "input_format_en": "The first line has n. The second line has n integers.",
+  "output_format_en": "Print three integers: the number of negatives, of zeros and of positives.",
+  "constraints_en": [
+   "1 ≤ n ≤ 1000",
+   "-10^4 ≤ ai ≤ 10^4",
+   "Time limit: 1 second",
+   "Memory limit: 256 megabytes"
+  ]
+ },
+ {
+  "slug": "minimum-and-maximum-value",
+  "code": "A",
+  "title": "أصغر وأكبر قيمة",
+  "title_en": "Minimum and Maximum",
+  "topic": "Data Structures",
+  "difficulty": "Easy",
+  "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح، ومطلوب أصغر قيمة فيها وأكبر قيمة فيها.\nالقيم ممكن تكون سالبة، وممكن كلها تكون متساوية.\nاطبع القيمتين في سطر واحد: الأصغر الأول وبعدها الأكبر، ومفيش مسافات زيادة في آخر السطر.",
+  "input_format": "السطر الأول فيه n. السطر الثاني فيه n عدد صحيح.",
+  "output_format": "اطبع عددين: أصغر قيمة ثم أكبر قيمة.",
+  "constraints": [
+   "1 ≤ n ≤ 1000",
+   "-10^4 ≤ ai ≤ 10^4",
+   "الزمن المتاح: 1 ثانية",
+   "الذاكرة المتاحة: 256 ميجابايت"
+  ],
+  "points": 100,
+  "samples": [
+   {
+    "input": "5\n4 -9 2 7 -3\n",
+    "output": "-9 7\n"
+   },
+   {
+    "input": "2\n8 8\n",
+    "output": "8 8\n"
+   }
+  ],
+  "tests": [
+   {
+    "input": "5\n4 -9 2 7 -3\n",
+    "is_sample": true
+   },
+   {
+    "input": "2\n8 8\n",
+    "is_sample": true
+   },
+   {
+    "input": "5\n-8 -15 4 -1 -10\n",
+    "is_sample": false
+   },
+   {
+    "input": "10\n13 11 -13 -15 3 -6 -2 -3 1 -4\n",
+    "is_sample": false
+   },
+   {
+    "input": "13\n11 3 -10 -9 -10 -9 -10 6 6 -13 7 9 -11\n",
+    "is_sample": false
+   },
+   {
+    "input": "13\n9 14 11 11 -15 -9 14 12 -6 5 0 -14 12\n",
+    "is_sample": false
+   },
+   {
+    "input": "7\n6 -9 -2 4 2 -14 -11\n",
+    "is_sample": false
+   },
+   {
+    "input": "16\n7 -7 15 -6 -9 -13 -13 -7 11 2 -5 -7 -4 11 11 -3\n",
+    "is_sample": false
+   }
+  ],
+  "hints": [
+   {
+    "level": 1,
+    "title": "توجيه عام",
+    "text": "لو بدأت الأصغر بـ 0 هتغلط لما كل القيم تبقى موجبة، فابدأ من أول عنصر."
+   },
+   {
+    "level": 2,
+    "title": "أقرب للحل",
+    "text": "مرة واحدة على المصفوفة كفاية لو بتحدّث الأصغر والأكبر مع بعض."
+   },
+   {
+    "level": 3,
+    "title": "شبه الحل",
+    "text": "min = max = a[0]، وبعدها لكل عنصر: min = Math.min(min, v) و max = Math.max(max, v)."
+   }
+  ],
+  "solution": "const t = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = t[0];\nconst a = t.slice(1, 1 + n);\nconsole.log(Math.min(...a), Math.max(...a));\n",
+  "brute": "const t = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = t[0];\nconst a = t.slice(1, 1 + n);\nlet mn = a[0], mx = a[0];\nfor (const v of a) { if (v < mn) mn = v; if (v > mx) mx = v; }\nconsole.log(mn, mx);\n",
+  "statement_en": "## Problem\n\nYou are given an array of n integers and need both its smallest value and its largest value.\nValues may be negative, and they may all be equal.\nPrint both values on one line: the minimum first, then the maximum, with no trailing spaces.",
+  "input_format_en": "The first line has n. The second line has n integers.",
+  "output_format_en": "Print two integers: the minimum then the maximum.",
+  "constraints_en": [
+   "1 ≤ n ≤ 1000",
+   "-10^4 ≤ ai ≤ 10^4",
+   "Time limit: 1 second",
+   "Memory limit: 256 megabytes"
+  ]
+ },
+ {
+  "slug": "reverse-array-values",
+  "code": "A",
+  "title": "اعكس المصفوفة",
+  "title_en": "Reverse the Array",
+  "topic": "Data Structures",
+  "difficulty": "Easy",
+  "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح، والمطلوب تعكس ترتيب عناصرها.\nيعني العنصر الأخير يبقى الأول، والأول يبقى الأخير، وهكذا لكل العناصر.\nاطبع المصفوفة بعد العكس، والقيم نفسها ما تتغيرش، وعدد العناصر بيفضل n زي ما هو.",
+  "input_format": "السطر الأول فيه n. السطر الثاني فيه n عدد صحيح.",
+  "output_format": "اطبع n عدد صحيح مفصولة بمسافات.",
+  "constraints": [
+   "1 ≤ n ≤ 1000",
+   "-10^4 ≤ ai ≤ 10^4",
+   "الزمن المتاح: 1 ثانية",
+   "الذاكرة المتاحة: 256 ميجابايت"
+  ],
+  "points": 100,
+  "samples": [
+   {
+    "input": "5\n1 2 3 4 5\n",
+    "output": "5 4 3 2 1\n"
+   },
+   {
+    "input": "1\n7\n",
+    "output": "7\n"
+   }
+  ],
+  "tests": [
+   {
+    "input": "5\n1 2 3 4 5\n",
+    "is_sample": true
+   },
+   {
+    "input": "1\n7\n",
+    "is_sample": true
+   },
+   {
+    "input": "10\n-15 -19 17 -1 7 4 13 2 -12 -8\n",
+    "is_sample": false
+   },
+   {
+    "input": "13\n17 -9 -7 -10 -8 -10 -15 -11 -2 -20 8 9 20\n",
+    "is_sample": false
+   },
+   {
+    "input": "13\n-20 -7 -1 20 10 -18 -4 -18 -1 16 7 -14 17\n",
+    "is_sample": false
+   },
+   {
+    "input": "7\n-7 7 18 14 -17 -12 10\n",
+    "is_sample": false
+   },
+   {
+    "input": "16\n-3 -2 -8 -16 -16 -4 14 1 -4 3 5 -9 -5 -5 11 -16\n",
+    "is_sample": false
+   },
+   {
+    "input": "4\n-12 14 18 -9\n",
+    "is_sample": false
+   }
+  ],
+  "hints": [
+   {
+    "level": 1,
+    "title": "توجيه عام",
+    "text": "العكس بيغيّر الترتيب بس، مش القيم."
+   },
+   {
+    "level": 2,
+    "title": "أقرب للحل",
+    "text": "ممكن تطبع من الآخر للأول من غير ما تعمل مصفوفة جديدة."
+   },
+   {
+    "level": 3,
+    "title": "شبه الحل",
+    "text": "for من n-1 لـ 0 واطبع كل عنصر، أو استخدم reverse() على نسخة من المصفوفة."
+   }
+  ],
+  "solution": "const t = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = t[0];\nconsole.log(t.slice(1, 1 + n).reverse().join(' '));\n",
+  "brute": "const t = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = t[0];\nconst out = [];\nfor (let i = n; i >= 1; i -= 1) out.push(t[i]);\nconsole.log(out.join(' '));\n",
+  "statement_en": "## Problem\n\nYou are given an array of n integers and must reverse the order of its elements.\nThe last element becomes the first, the first becomes the last, and so on for every element.\nPrint the array after reversing, with no value changed and the count still n.",
+  "input_format_en": "The first line has n. The second line has n integers.",
+  "output_format_en": "Print n integers separated by spaces.",
+  "constraints_en": [
+   "1 ≤ n ≤ 1000",
+   "-10^4 ≤ ai ≤ 10^4",
+   "Time limit: 1 second",
+   "Memory limit: 256 megabytes"
+  ]
+ },
+ {
+  "slug": "merge-two-sorted-lists",
+  "code": "A",
+  "title": "دمج مصفوفتين مرتبتين",
+  "title_en": "Merge Two Sorted Arrays",
+  "topic": "Data Structures",
+  "difficulty": "Easy",
+  "statement_ar": "## المسألة\n\nعندك مصفوفتين مرتبتين تصاعديًا، الأولى فيها n عدد والتانية فيها m عدد.\nالمطلوب تدمجهم في مصفوفة واحدة مرتبة تصاعديًا فيها كل العناصر، ومن غير ما تشيل أي قيمة.\nاطبع المصفوفة الناتجة مفصولة بمسافات.",
+  "input_format": "السطر الأول فيه n و m. السطر الثاني فيه n عدد مرتب تصاعديًا. السطر الثالث فيه m عدد مرتب تصاعديًا.",
+  "output_format": "اطبع n+m عدد صحيح مرتبة تصاعديًا.",
+  "constraints": [
+   "0 ≤ n, m ≤ 1000",
+   "n + m ≥ 1",
+   "-10^9 ≤ ai, bi ≤ 10^9",
+   "الزمن المتاح: 1 ثانية",
+   "الذاكرة المتاحة: 256 ميجابايت"
+  ],
+  "points": 100,
+  "samples": [
+   {
+    "input": "3 4\n1 5 9\n2 3 10 11\n",
+    "output": "1 2 3 5 9 10 11\n"
+   },
+   {
+    "input": "0 3\n-2 0 4\n",
+    "output": "-2 0 4\n"
+   }
+  ],
+  "tests": [
+   {
+    "input": "3 4\n1 5 9\n2 3 10 11\n",
+    "is_sample": true
+   },
+   {
+    "input": "0 3\n-2 0 4\n",
+    "is_sample": true
+   },
+   {
+    "input": "7 3\n-7 -5 -4 -4 -3 -3 0\n-9 5 5\n",
+    "is_sample": false
+   },
+   {
+    "input": "7 1\n-8 -8 -3 -1 0 0 6\n9\n",
+    "is_sample": false
+   },
+   {
+    "input": "4 4\n-8 -5 4 8\n-8 -4 6 7\n",
+    "is_sample": false
+   },
+   {
+    "input": "8 5\n-7 -7 -3 -1 -1 0 1 8\n-4 -2 -2 2 3\n",
+    "is_sample": false
+   },
+   {
+    "input": "2 3\n-4 8\n-5 -2 5\n",
+    "is_sample": false
+   },
+   {
+    "input": "2 6\n-7 0\n-9 -8 2 3 4 7\n",
+    "is_sample": false
+   }
+  ],
+  "hints": [
+   {
+    "level": 1,
+    "title": "توجيه عام",
+    "text": "الاتنين مرتبين، فمش محتاج ترتيب من الأول تاني."
+   },
+   {
+    "level": 2,
+    "title": "أقرب للحل",
+    "text": "قارن رأس المصفوفتين وخد الأصغر، وكمّل لحد ما واحدة منهم تخلص."
+   },
+   {
+    "level": 3,
+    "title": "شبه الحل",
+    "text": "مؤشرين i و j: خد الأصغر بين a[i] و b[j] وزوّد مؤشره، وبعدها ضيف باقي المصفوفة اللي لسه فيها عناصر."
+   }
+  ],
+  "solution": "const t = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = t[0], m = t[1];\nconst a = t.slice(2, 2 + n), b = t.slice(2 + n, 2 + n + m);\nconst out = [];\nlet i = 0, j = 0;\nwhile (i < n && j < m) out.push(a[i] <= b[j] ? a[i++] : b[j++]);\nwhile (i < n) out.push(a[i++]);\nwhile (j < m) out.push(b[j++]);\nconsole.log(out.join(' '));\n",
+  "brute": "const t = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = t[0], m = t[1];\nconst all = t.slice(2, 2 + n + m).sort((x, y) => x - y);\nconsole.log(all.join(' '));\n",
+  "statement_en": "## Problem\n\nYou are given two arrays sorted in ascending order: the first holds n numbers and the second holds m numbers.\nMerge them into one ascending array holding every element of both, with nothing removed.\nPrint the merged array separated by spaces.",
+  "input_format_en": "The first line has n and m. The second line has n integers in ascending order. The third line has m integers in ascending order.",
+  "output_format_en": "Print n+m integers in ascending order.",
+  "constraints_en": [
+   "0 ≤ n, m ≤ 1000",
+   "n + m ≥ 1",
+   "-10^9 ≤ ai, bi ≤ 10^9",
+   "Time limit: 1 second",
+   "Memory limit: 256 megabytes"
+  ]
+ },
+ {
+  "slug": "sum-of-unique-values",
+  "code": "A",
+  "title": "مجموع القيم اللي بتيجي مرة واحدة",
+  "title_en": "Sum of Values Appearing Once",
+  "topic": "Data Structures",
+  "difficulty": "Medium",
+  "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح، ومطلوب مجموع القيم اللي بتظهر مرة واحدة بس في المصفوفة.\nالقيمة اللي بتظهر مرتين أو أكتر بتتشال من المجموع خالص، مش بتتحسب مرة.\nاطبع المجموع، ولو كل القيم متكررة اطبع 0.",
+  "input_format": "السطر الأول فيه n. السطر الثاني فيه n عدد صحيح.",
+  "output_format": "اطبع عدد صحيح واحد: مجموع القيم اللي بتظهر مرة واحدة.",
+  "constraints": [
+   "1 ≤ n ≤ 1000",
+   "-10^4 ≤ ai ≤ 10^4",
+   "الزمن المتاح: 1 ثانية",
+   "الذاكرة المتاحة: 256 ميجابايت"
+  ],
+  "points": 200,
+  "samples": [
+   {
+    "input": "6\n2 3 2 5 7 3\n",
+    "output": "12\n"
+   },
+   {
+    "input": "4\n1 1 2 2\n",
+    "output": "0\n"
+   }
+  ],
+  "tests": [
+   {
+    "input": "6\n2 3 2 5 7 3\n",
+    "is_sample": true
+   },
+   {
+    "input": "4\n1 1 2 2\n",
+    "is_sample": true
+   },
+   {
+    "input": "13\n6 -6 -3 -2 4 1 -6 6 -2 -6 -2 3 0\n",
+    "is_sample": false
+   },
+   {
+    "input": "7\n4 -3 0 3 2 -6 -4\n",
+    "is_sample": false
+   },
+   {
+    "input": "16\n5 -2 -2 -3 -5 -5 -2 2 -1 -2 -1 0 -4 -3 -3 1\n",
+    "is_sample": false
+   },
+   {
+    "input": "4\n5 -4 2 3\n",
+    "is_sample": false
+   },
+   {
+    "input": "18\n-5 -1 3 3 -2 -5 2 -1 0 0 -6 -6 -5 1 4 -3 6 -1\n",
+    "is_sample": false
+   },
+   {
+    "input": "18\n6 -2 3 -6 3 4 -3 -2 -6 0 0 4 -4 -5 1 -6 2 -3\n",
+    "is_sample": false
+   }
+  ],
+  "hints": [
+   {
+    "level": 1,
+    "title": "توجيه عام",
+    "text": "الشرط على عدد التكرار الكلي للقيمة، مش على الموضع."
+   },
+   {
+    "level": 2,
+    "title": "أقرب للحل",
+    "text": "عدّ كل قيمة الأول في خريطة، وبعدها اجمع القيم اللي عددها 1."
+   },
+   {
+    "level": 3,
+    "title": "شبه الحل",
+    "text": "map من القيمة لعددها، وبعدها for على الخريطة: if (c === 1) sum += v."
+   }
+  ],
+  "solution": "const t = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = t[0];\nconst cnt = new Map();\nfor (let i = 1; i <= n; i += 1) cnt.set(t[i], (cnt.get(t[i]) || 0) + 1);\nlet s = 0;\nfor (const [v, c] of cnt) if (c === 1) s += v;\nconsole.log(s);\n",
+  "brute": "const t = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = t[0];\nconst a = t.slice(1, 1 + n);\nlet s = 0;\nfor (const v of a) {\n  let c = 0;\n  for (const w of a) if (w === v) c += 1;\n  if (c === 1) s += v;\n}\nconsole.log(s);\n",
+  "statement_en": "## Problem\n\nYou are given an array of n integers and need the sum of the values that appear exactly once.\nA value that appears twice or more is left out of the sum entirely, not counted once.\nPrint the sum, and print 0 when every value is repeated.",
+  "input_format_en": "The first line has n. The second line has n integers.",
+  "output_format_en": "Print a single integer: the sum of the values that appear once.",
+  "constraints_en": [
+   "1 ≤ n ≤ 1000",
+   "-10^4 ≤ ai ≤ 10^4",
+   "Time limit: 1 second",
+   "Memory limit: 256 megabytes"
+  ]
+ },
+ {
+  "slug": "kth-smallest-value",
+  "code": "A",
+  "title": "تاني أصغر قيمة؟ لأ، k-أصغر",
+  "title_en": "k-th Smallest Value",
+  "topic": "Data Structures",
+  "difficulty": "Medium",
+  "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح وعدد k، ومطلوب القيمة اللي ترتيبها k لو رتبنا المصفوفة تصاعديًا.\nالترتيب بيعد من 1، يعني k = 1 معناها أصغر قيمة، و k = n معناها أكبر قيمة.\nالقيم المتكررة بتاخد مكانها في الترتيب عادي، فمصفوفة فيها 3 3 5 ترتيبها 3 ثم 3 ثم 5.",
+  "input_format": "السطر الأول فيه n و k. السطر الثاني فيه n عدد صحيح.",
+  "output_format": "اطبع القيمة اللي ترتيبها k في الترتيب التصاعدي.",
+  "constraints": [
+   "1 ≤ n ≤ 1000",
+   "1 ≤ k ≤ n",
+   "-10^9 ≤ ai ≤ 10^9",
+   "الزمن المتاح: 1 ثانية",
+   "الذاكرة المتاحة: 256 ميجابايت"
+  ],
+  "points": 200,
+  "samples": [
+   {
+    "input": "5 2\n7 3 9 1 3\n",
+    "output": "3\n"
+   },
+   {
+    "input": "1 1\n-4\n",
+    "output": "-4\n"
+   }
+  ],
+  "tests": [
+   {
+    "input": "5 2\n7 3 9 1 3\n",
+    "is_sample": true
+   },
+   {
+    "input": "1 1\n-4\n",
+    "is_sample": true
+   },
+   {
+    "input": "7 4\n7 18 14 -17 -12 10 -18\n",
+    "is_sample": false
+   },
+   {
+    "input": "16 5\n-2 -8 -16 -16 -4 14 1 -4 3 5 -9 -5 -5 11 -16 20\n",
+    "is_sample": false
+   },
+   {
+    "input": "4 3\n14 18 -9 -6\n",
+    "is_sample": false
+   },
+   {
+    "input": "18 2\n2 18 18 -2 -15 12 2 5 6 -19 -18 -14 8 -6 2 -15 11 1\n",
+    "is_sample": false
+   },
+   {
+    "input": "18 5\n19 -19 19 -7 -4 -17 5 4 -12 -15 9 -20 13 -5 -19 -16 -10 18\n",
+    "is_sample": false
+   },
+   {
+    "input": "1 8\n-13\n",
+    "is_sample": false
+   }
+  ],
+  "hints": [
+   {
+    "level": 1,
+    "title": "توجيه عام",
+    "text": "الترتيب الكامل بيحل المسألة، بس مش لازم ترتب كل حاجة لو عايز أسرع."
+   },
+   {
+    "level": 2,
+    "title": "أقرب للحل",
+    "text": "الترتيب التصاعدي بيحط أصغر قيمة في الموضع 1، فالموضع k هو العنصر رقم k."
+   },
+   {
+    "level": 3,
+    "title": "شبه الحل",
+    "text": "رتب المصفوفة تصاعديًا واطبع العنصر اللي مؤشره k-1 (لأن المصفوفة بتعد من 0)."
+   }
+  ],
+  "solution": "const t = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = t[0], k = t[1];\nconst a = t.slice(2, 2 + n).sort((x, y) => x - y);\nconsole.log(a[k - 1]);\n",
+  "brute": "const t = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = t[0], k = t[1];\nconst a = t.slice(2, 2 + n);\nconst used = new Array(n).fill(false);\nlet ans = null;\nfor (let step = 0; step < k; step += 1) {\n  let bestI = -1;\n  for (let i = 0; i < n; i += 1) {\n    if (used[i]) continue;\n    if (bestI === -1 || a[i] < a[bestI]) bestI = i;\n  }\n  used[bestI] = true;\n  ans = a[bestI];\n}\nconsole.log(ans);\n",
+  "statement_en": "## Problem\n\nYou are given an array of n integers and a number k, and you need the value in position k after sorting the array in ascending order.\nPositions are counted from 1, so k = 1 is the smallest value and k = n is the largest.\nRepeated values keep their places, so the array 3 3 5 has the order 3, then 3, then 5.",
+  "input_format_en": "The first line has n and k. The second line has n integers.",
+  "output_format_en": "Print the value in position k of the ascending order.",
+  "constraints_en": [
+   "1 ≤ n ≤ 1000",
+   "1 ≤ k ≤ n",
+   "-10^9 ≤ ai ≤ 10^9",
+   "Time limit: 1 second",
+   "Memory limit: 256 megabytes"
+  ]
+ },
+ {
+  "slug": "count-greater-than-value",
+  "code": "A",
+  "title": "عدّ القيم الأكبر من رقم",
+  "title_en": "Count Values Greater Than x",
+  "topic": "Data Structures",
+  "difficulty": "Medium",
+  "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح وقيمة x، ومطلوب عدد العناصر اللي أكبر من x بالظبط.\nالعناصر اللي تساوي x مش بتتحسب، لأن الشرط أكبر تمامًا مش أكبر أو يساوي.\nاطبع العدد، ولو كل العناصر أصغر من x اطبع 0.",
+  "input_format": "السطر الأول فيه n و k. السطر الثاني فيه n عدد صحيح.",
+  "output_format": "اطبع عدد صحيح واحد: عدد العناصر الأكبر من x.",
+  "constraints": [
+   "1 ≤ n ≤ 10^5",
+   "-10^9 ≤ ai ≤ 10^9",
+   "-10^9 ≤ x ≤ 10^9",
+   "الزمن المتاح: 1 ثانية",
+   "الذاكرة المتاحة: 256 ميجابايت"
+  ],
+  "points": 200,
+  "samples": [
+   {
+    "input": "5 3\n1 3 5 3 8\n",
+    "output": "2\n"
+   },
+   {
+    "input": "3 9\n9 9 9\n",
+    "output": "0\n"
+   }
+  ],
+  "tests": [
+   {
+    "input": "5 3\n1 3 5 3 8\n",
+    "is_sample": true
+   },
+   {
+    "input": "3 9\n9 9 9\n",
+    "is_sample": true
+   },
+   {
+    "input": "21 5\n-2 -1 -4 -8 -8 -2 7 0 -2 1 2 -5 -3 -3 5 -8 10 8 10 -8 9\n",
+    "is_sample": false
+   },
+   {
+    "input": "4 -6\n7 9 -5 -3\n",
+    "is_sample": false
+   },
+   {
+    "input": "18 -8\n1 9 9 -1 -8 6 1 2 3 -10 -9 -7 4 10 -3 1 -8 5\n",
+    "is_sample": false
+   },
+   {
+    "input": "18 -1\n9 -10 9 10 -4 -2 -9 2 2 10 -6 -8 4 -10 6 -3 -10 -8\n",
+    "is_sample": false
+   },
+   {
+    "input": "1 5\n-7\n",
+    "is_sample": false
+   },
+   {
+    "input": "3 -4\n-6 -1 -3\n",
+    "is_sample": false
+   }
+  ],
+  "hints": [
+   {
+    "level": 1,
+    "title": "توجيه عام",
+    "text": "المقارنة صارمة، فتساوي x مش داخل في العدّ."
+   },
+   {
+    "level": 2,
+    "title": "أقرب للحل",
+    "text": "لو رتبت المصفوفة، كل العناصر الأكبر من x بتبقى في آخر جزء منها."
+   },
+   {
+    "level": 3,
+    "title": "شبه الحل",
+    "text": "رتب تصاعديًا واستخدم upper_bound (أول عنصر أكبر من x)، والجواب n - الموضع ده."
+   }
+  ],
+  "solution": "const t = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = t[0], x = t[1];\nconst a = t.slice(2, 2 + n).sort((p, q) => p - q);\nlet lo = 0, hi = n;\nwhile (lo < hi) { const mid = (lo + hi) >> 1; if (a[mid] <= x) lo = mid + 1; else hi = mid; }\nconsole.log(n - lo);\n",
+  "brute": "const t = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = t[0], x = t[1];\nlet c = 0;\nfor (let i = 2; i < 2 + n; i += 1) if (t[i] > x) c += 1;\nconsole.log(c);\n",
+  "statement_en": "## Problem\n\nYou are given an array of n integers and a value x, and you need how many elements are strictly greater than x.\nElements equal to x do not count, because the condition is strictly greater, not greater or equal.\nPrint the count, and print 0 when every element is smaller than x.",
+  "input_format_en": "The first line has n and k. The second line has n integers.",
+  "output_format_en": "Print a single integer: how many elements are greater than x.",
+  "constraints_en": [
+   "1 ≤ n ≤ 10^5",
+   "-10^9 ≤ ai ≤ 10^9",
+   "-10^9 ≤ x ≤ 10^9",
+   "Time limit: 1 second",
+   "Memory limit: 256 megabytes"
+  ]
+ },
+ {
+  "slug": "largest-gap-after-sort",
+  "code": "A",
+  "title": "أكبر فرق بين قيمتين متتاليتين",
+  "title_en": "Largest Gap Between Consecutive Values",
+  "topic": "Data Structures",
+  "difficulty": "Medium",
+  "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح، ومطلوب أكبر فرق بين قيمتين متتاليتين بعد ما ترتب المصفوفة تصاعديًا وتشيل التكرار.\nالفرق بيتحسب بين قيمة والقيمة اللي بعدها في الترتيب، مش بين أي قيمتين.\nلو كل القيم متساوية (يعني قيمة مختلفة واحدة) اطبع 0.",
+  "input_format": "السطر الأول فيه n. السطر الثاني فيه n عدد صحيح.",
+  "output_format": "اطبع عدد صحيح واحد: أكبر فرق بين قيمتين متتاليتين.",
+  "constraints": [
+   "1 ≤ n ≤ 1000",
+   "-10^4 ≤ ai ≤ 10^4",
+   "الزمن المتاح: 1 ثانية",
+   "الذاكرة المتاحة: 256 ميجابايت"
+  ],
+  "points": 200,
+  "samples": [
+   {
+    "input": "6\n10 1 4 4 20 7\n",
+    "output": "10\n"
+   },
+   {
+    "input": "3\n5 5 5\n",
+    "output": "0\n"
+   }
+  ],
+  "tests": [
+   {
+    "input": "6\n10 1 4 4 20 7\n",
+    "is_sample": true
+   },
+   {
+    "input": "3\n5 5 5\n",
+    "is_sample": true
+   },
+   {
+    "input": "4\n-6 7 9 -5\n",
+    "is_sample": false
+   },
+   {
+    "input": "18\n-8 1 9 9 -1 -8 6 1 2 3 -10 -9 -7 4 10 -3 1 -8\n",
+    "is_sample": false
+   },
+   {
+    "input": "18\n-1 9 -10 9 10 -4 -2 -9 2 2 10 -6 -8 4 -10 6 -3 -10\n",
+    "is_sample": false
+   },
+   {
+    "input": "1\n5\n",
+    "is_sample": false
+   },
+   {
+    "input": "3\n-4 -6 -1\n",
+    "is_sample": false
+   },
+   {
+    "input": "19\n-5 10 -3 -2 5 10 7 6 -5 10 9 6 0 6 5 4 -1 10 -8\n",
+    "is_sample": false
+   }
+  ],
+  "hints": [
+   {
+    "level": 1,
+    "title": "توجيه عام",
+    "text": "الترتيب هو اللي بيحدد مين \"متتالية\"، فابدأ بيه."
+   },
+   {
+    "level": 2,
+    "title": "أقرب للحل",
+    "text": "بعد الترتيب، الفروق المهمة هي بين كل عنصر والعنصر اللي بعده مباشرة."
+   },
+   {
+    "level": 3,
+    "title": "شبه الحل",
+    "text": "رتب، شيل التكرار، وخد أقصى فرق a[i+1] - a[i] على القيم المختلفة."
+   }
+  ],
+  "solution": "const t = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = t[0];\nconst a = [...new Set(t.slice(1, 1 + n))].sort((x, y) => x - y);\nlet best = 0;\nfor (let i = 1; i < a.length; i += 1) best = Math.max(best, a[i] - a[i - 1]);\nconsole.log(best);\n",
+  "brute": "const t = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = t[0];\nconst a = t.slice(1, 1 + n);\nlet best = 0;\nfor (const u of a) {\n  let next = null;\n  for (const v of a) if (v > u && (next === null || v < next)) next = v;\n  if (next !== null && next - u > best) best = next - u;\n}\nconsole.log(best);\n",
+  "statement_en": "## Problem\n\nYou are given an array of n integers and need the largest gap between two consecutive values after sorting ascending and removing duplicates.\nThe gap is measured between a value and the next one in the sorted order, not between any two values.\nIf every value is equal, so there is a single distinct value, print 0.",
+  "input_format_en": "The first line has n. The second line has n integers.",
+  "output_format_en": "Print a single integer: the largest gap between consecutive values.",
+  "constraints_en": [
+   "1 ≤ n ≤ 1000",
+   "-10^4 ≤ ai ≤ 10^4",
+   "Time limit: 1 second",
+   "Memory limit: 256 megabytes"
+  ]
+ },
+ {
+  "slug": "all-values-distinct-check",
+  "code": "A",
+  "title": "كل القيم مختلفة؟",
+  "title_en": "Are All Values Distinct?",
+  "topic": "Data Structures",
+  "difficulty": "Easy",
+  "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح، ومطلوب تعرف إذا كانت كل قيمها مختلفة عن بعض ولا فيها تكرار.\nلو كل قيمة ظهرت مرة واحدة بالظبط اطبع YES، ولو فيه أي قيمة اتكررت اطبع NO.\nالحروف لازم تكون كبيرة زي ما هي مكتوبة.",
+  "input_format": "السطر الأول فيه n. السطر الثاني فيه n عدد صحيح.",
+  "output_format": "اطبع YES لو كل القيم مختلفة، و NO لو فيه تكرار.",
+  "constraints": [
+   "1 ≤ n ≤ 1000",
+   "-10^4 ≤ ai ≤ 10^4",
+   "الزمن المتاح: 1 ثانية",
+   "الذاكرة المتاحة: 256 ميجابايت"
+  ],
+  "points": 100,
+  "samples": [
+   {
+    "input": "4\n1 5 2 9\n",
+    "output": "YES\n"
+   },
+   {
+    "input": "4\n1 5 1 9\n",
+    "output": "NO\n"
+   }
+  ],
+  "tests": [
+   {
+    "input": "4\n1 5 2 9\n",
+    "is_sample": true
+   },
+   {
+    "input": "4\n1 5 1 9\n",
+    "is_sample": true
+   },
+   {
+    "input": "9\n0 2 4 6 4 2 0 4 2\n",
+    "is_sample": false
+   },
+   {
+    "input": "9\n6 2 4 0 4 5 6 1 2\n",
+    "is_sample": false
+   },
+   {
+    "input": "1\n3\n",
+    "is_sample": false
+   },
+   {
+    "input": "2\n1 1\n",
+    "is_sample": false
+   },
+   {
+    "input": "10\n1 5 1 6 6 2 3 5 4 4\n",
+    "is_sample": false
+   },
+   {
+    "input": "9\n2 4 0 6 1 0 3 2 0\n",
+    "is_sample": false
+   }
+  ],
+  "hints": [
+   {
+    "level": 1,
+    "title": "توجيه عام",
+    "text": "مش محتاج تعدّ كل قيمة، محتاج تعرف بس إذا كان في تكرار واحد."
+   },
+   {
+    "level": 2,
+    "title": "أقرب للحل",
+    "text": "set بيحتفظ بقيمة واحدة من كل رقم، فحجمه بيقولك عدد القيم المختلفة."
+   },
+   {
+    "level": 3,
+    "title": "شبه الحل",
+    "text": "لو حجم الـ set يساوي n اطبع YES، غير كده NO."
+   }
+  ],
+  "solution": "const t = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = t[0];\nconst s = new Set(t.slice(1, 1 + n));\nconsole.log(s.size === n ? 'YES' : 'NO');\n",
+  "brute": "const t = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = t[0];\nconst a = t.slice(1, 1 + n);\nlet ok = true;\nfor (let i = 0; i < n; i += 1) for (let j = i + 1; j < n; j += 1) if (a[i] === a[j]) ok = false;\nconsole.log(ok ? 'YES' : 'NO');\n",
+  "statement_en": "## Problem\n\nYou are given an array of n integers and must decide whether every value is different or some value repeats.\nPrint YES when every value appears exactly once, and print NO when any value repeats.\nThe letters must be uppercase exactly as written.",
+  "input_format_en": "The first line has n. The second line has n integers.",
+  "output_format_en": "Print YES when all values are distinct, and NO when some value repeats.",
+  "constraints_en": [
+   "1 ≤ n ≤ 1000",
+   "-10^4 ≤ ai ≤ 10^4",
+   "Time limit: 1 second",
+   "Memory limit: 256 megabytes"
+  ]
+ },
+ {
+  "slug": "missing-number-in-sequence",
+  "code": "A",
+  "title": "الرقم الناقص",
+  "title_en": "The Missing Number",
+  "topic": "Data Structures",
+  "difficulty": "Easy",
+  "statement_ar": "## المسألة\n\nعندك الأعداد من 1 لـ n ما عدا عدد واحد ناقص، والأعداد جاية في ترتيب عشوائي في مصفوفة فيها n-1 عدد.\nالمطلوب تعرف العدد الناقص، وكل الأعداد من 1 لـ n بتظهر مرة واحدة بالظبط ما عدا الناقص.\nاطبع العدد الناقص.",
+  "input_format": "السطر الأول فيه n. السطر الثاني فيه n عدد صحيح.",
+  "output_format": "اطبع العدد الناقص.",
+  "constraints": [
+   "2 ≤ n ≤ 10^5",
+   "1 ≤ ai ≤ n",
+   "الأعداد كلها مختلفة",
+   "الزمن المتاح: 1 ثانية",
+   "الذاكرة المتاحة: 256 ميجابايت"
+  ],
+  "points": 100,
+  "samples": [
+   {
+    "input": "5\n1 5 3 2\n",
+    "output": "4\n"
+   },
+   {
+    "input": "2\n2\n",
+    "output": "1\n"
+   }
+  ],
+  "tests": [
+   {
+    "input": "5\n1 5 3 2\n",
+    "is_sample": true
+   },
+   {
+    "input": "2\n2\n",
+    "is_sample": true
+   },
+   {
+    "input": "19\n1 2 3 4 5 6 7 8 9 11 12 13 14 15 16 17 18 19\n",
+    "is_sample": false
+   },
+   {
+    "input": "2\n1\n",
+    "is_sample": false
+   },
+   {
+    "input": "4\n1 3 4\n",
+    "is_sample": false
+   },
+   {
+    "input": "20\n1 2 3 4 5 7 8 9 10 11 12 13 14 15 16 17 18 19 20\n",
+    "is_sample": false
+   },
+   {
+    "input": "18\n1 2 3 4 5 6 7 8 9 10 11 13 14 15 16 17 18\n",
+    "is_sample": false
+   },
+   {
+    "input": "19\n1 2 3 4 5 6 7 8 9 10 12 13 14 15 16 17 18 19\n",
+    "is_sample": false
+   }
+  ],
+  "hints": [
+   {
+    "level": 1,
+    "title": "توجيه عام",
+    "text": "مجموع الأعداد من 1 لـ n معروف من صيغة جاهزة."
+   },
+   {
+    "level": 2,
+    "title": "أقرب للحل",
+    "text": "لو جمعت الأعداد اللي في المصفوفة وطرحت من مجموع 1..n، الفرق هو الناقص."
+   },
+   {
+    "level": 3,
+    "title": "شبه الحل",
+    "text": "sum = n*(n+1)/2، وبعدها اطبع sum - مجموع عناصر المصفوفة."
+   }
+  ],
+  "solution": "const t = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = t[0];\nconst sum = t.slice(1, 1 + n - 1).reduce((a, b) => a + b, 0);\nconsole.log((n * (n + 1)) / 2 - sum);\n",
+  "brute": "const t = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = t[0];\nconst a = t.slice(1, 1 + n - 1);\nfor (let v = 1; v <= n; v += 1) if (!a.includes(v)) console.log(v);\n",
+  "statement_en": "## Problem\n\nYou are given the numbers from 1 to n except one missing number, shuffled into an array of n-1 integers.\nYou must find the missing number; every number from 1 to n appears exactly once except the missing one.\nPrint the missing number.",
+  "input_format_en": "The first line has n. The second line has n integers.",
+  "output_format_en": "Print the missing number.",
+  "constraints_en": [
+   "2 ≤ n ≤ 10^5",
+   "1 ≤ ai ≤ n",
+   "All the numbers are distinct",
+   "Time limit: 1 second",
+   "Memory limit: 256 megabytes"
+  ]
+ },
+ {
+  "slug": "count-repeated-values",
+  "code": "A",
+  "title": "عدد القيم المتكررة",
+  "title_en": "How Many Values Repeat",
+  "topic": "Data Structures",
+  "difficulty": "Easy",
+  "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح، ومطلوب عدد القيم المختلفة اللي بتظهر أكتر من مرة.\nالقيمة اللي بتظهر 5 مرات بتتحسب قيمة واحدة بس، ولو ظهرت مرة واحدة مش بتتحسب خالص.\nاطبع عدد القيم المتكررة، وده رقم بين 0 و n/2 على الأكتر.",
+  "input_format": "السطر الأول فيه n. السطر الثاني فيه n عدد صحيح.",
+  "output_format": "اطبع عدد صحيح واحد: عدد القيم المتكررة.",
+  "constraints": [
+   "1 ≤ n ≤ 1000",
+   "-10^4 ≤ ai ≤ 10^4",
+   "الزمن المتاح: 1 ثانية",
+   "الذاكرة المتاحة: 256 ميجابايت"
+  ],
+  "points": 100,
+  "samples": [
+   {
+    "input": "7\n2 2 2 5 7 7 9\n",
+    "output": "2\n"
+   },
+   {
+    "input": "3\n1 2 3\n",
+    "output": "0\n"
+   }
+  ],
+  "tests": [
+   {
+    "input": "7\n2 2 2 5 7 7 9\n",
+    "is_sample": true
+   },
+   {
+    "input": "3\n1 2 3\n",
+    "is_sample": true
+   },
+   {
+    "input": "1\n3\n",
+    "is_sample": false
+   },
+   {
+    "input": "3\n1 1 2\n",
+    "is_sample": false
+   },
+   {
+    "input": "19\n1 5 1 2 3 5 4 4 1 5 4 4 2 5 4 3 3 2 5\n",
+    "is_sample": false
+   },
+   {
+    "input": "17\n2 4 0 1 0 3 2 0 3 2 2 0 4 4 1 0 2\n",
+    "is_sample": false
+   },
+   {
+    "input": "18\n2 1 5 2 1 2 3 2 4 0 5 4 2 5 2 5 4 0\n",
+    "is_sample": false
+   },
+   {
+    "input": "11\n0 0 2 0 0 4 5 1 1 2 5\n",
+    "is_sample": false
+   }
+  ],
+  "hints": [
+   {
+    "level": 1,
+    "title": "توجيه عام",
+    "text": "السؤال عن القيم مش عن العناصر، فالتكرار المتعدد لقيمة واحدة يتحسب مرة."
+   },
+   {
+    "level": 2,
+    "title": "أقرب للحل",
+    "text": "عدّ كل قيمة، وبعدها عدّ القيم اللي عدّها أكبر من 1."
+   },
+   {
+    "level": 3,
+    "title": "شبه الحل",
+    "text": "خريطة للعدّ + عدّاد يزيد لما c > 1."
+   }
+  ],
+  "solution": "const t = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = t[0];\nconst cnt = new Map();\nfor (let i = 1; i <= n; i += 1) cnt.set(t[i], (cnt.get(t[i]) || 0) + 1);\nlet c = 0;\nfor (const v of cnt.values()) if (v > 1) c += 1;\nconsole.log(c);\n",
+  "brute": "const t = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = t[0];\nconst a = t.slice(1, 1 + n);\nlet c = 0;\nfor (const v of new Set(a)) {\n  let k = 0;\n  for (const w of a) if (w === v) k += 1;\n  if (k > 1) c += 1;\n}\nconsole.log(c);\n",
+  "statement_en": "## Problem\n\nYou are given an array of n integers and need how many distinct values appear more than once.\nA value appearing five times counts as one repeated value, and a value appearing once does not count at all.\nPrint how many repeated values there are, a number between 0 and n/2 at most.",
+  "input_format_en": "The first line has n. The second line has n integers.",
+  "output_format_en": "Print a single integer: the number of repeated values.",
+  "constraints_en": [
+   "1 ≤ n ≤ 1000",
+   "-10^4 ≤ ai ≤ 10^4",
+   "Time limit: 1 second",
+   "Memory limit: 256 megabytes"
+  ]
+ },
+ {
+  "slug": "balanced-brackets-check",
+  "code": "A",
+  "title": "الأقواس المتوازنة",
+  "title_en": "Balanced Brackets",
+  "topic": "Data Structures",
+  "difficulty": "Medium",
+  "statement_ar": "## المسألة\n\nعندك نص فيه أقواس من تلات أنواع: () و [] و {}، وممكن يكون فيه حروف تانية بينهم.\nالمطلوب تعرف إذا كان كل قوس اتفتح بيتقفل بنفس النوع وبالترتيب الصح ولا لأ.\nاطبع YES لو النص متوازن، و NO لو فيه قوس مش متقفل أو اتقفل بنوع غلط أو الترتيب مقلوب.",
+  "input_format": "سطر واحد فيه نص من حروف وأقواس، بدون مسافات.",
+  "output_format": "اطبع YES أو NO.",
+  "constraints": [
+   "1 ≤ طول النص ≤ 10^5",
+   "النص فيه حروف إنجليزي وأقواس () [] {} بس",
+   "الزمن المتاح: 1 ثانية",
+   "الذاكرة المتاحة: 256 ميجابايت"
+  ],
+  "points": 200,
+  "samples": [
+   {
+    "input": "(a[b]{c})\n",
+    "output": "YES\n"
+   },
+   {
+    "input": "([)]\n",
+    "output": "NO\n"
+   }
+  ],
+  "tests": [
+   {
+    "input": "(a[b]{c})\n",
+    "is_sample": true
+   },
+   {
+    "input": "([)]\n",
+    "is_sample": true
+   },
+   {
+    "input": "(c\n",
+    "is_sample": false
+   },
+   {
+    "input": "c(){}}c}[}\n",
+    "is_sample": false
+   },
+   {
+    "input": "[a(a][b])\n",
+    "is_sample": false
+   },
+   {
+    "input": "[c[c)])a}\n",
+    "is_sample": false
+   },
+   {
+    "input": "aa)ba}\n",
+    "is_sample": false
+   },
+   {
+    "input": "b}a[{}b{)]]\n",
+    "is_sample": false
+   }
+  ],
+  "hints": [
+   {
+    "level": 1,
+    "title": "توجيه عام",
+    "text": "القوس اللي اتقفل لازم يكون آخر قوس اتفتح، وده ترتيب LIFO."
+   },
+   {
+    "level": 2,
+    "title": "أقرب للحل",
+    "text": "المكدس (stack) بيحفظ الأقواس المفتوحة، وكل قوس قافل بيطابق آخر واحد في المكدس."
+   },
+   {
+    "level": 3,
+    "title": "شبه الحل",
+    "text": "لو الحرف قوس فاتح ادفعه للمكدس، ولو قافل شوف إذا كان بيطابق آخر واحد؛ وفي الآخر المكدس لازم يبقى فاضي."
+   }
+  ],
+  "solution": "const s = require('fs').readFileSync(0, 'utf8').trim();\nconst open = { ')': '(', ']': '[', '}': '{' };\nconst st = [];\nlet ok = true;\nfor (const ch of s) {\n  if (ch === '(' || ch === '[' || ch === '{') st.push(ch);\n  else if (open[ch]) {\n    if (st.pop() !== open[ch]) { ok = false; break; }\n  }\n}\nconsole.log(ok && st.length === 0 ? 'YES' : 'NO');\n",
+  "brute": "const s = require('fs').readFileSync(0, 'utf8').trim().replace(/[^()\\[\\]{}]/g, '');\nlet prev = null;\nlet cur = s;\nwhile (prev !== cur) {\n  prev = cur;\n  cur = cur.replace(/\\(\\)|\\[\\]|\\{\\}/g, '');\n}\nconsole.log(cur.length === 0 ? 'YES' : 'NO');\n",
+  "statement_en": "## Problem\n\nYou are given a string holding three kinds of brackets, () and [] and {}, and it may contain other characters between them.\nDecide whether every opened bracket is closed with the same kind and in the right order.\nPrint YES when the string is balanced, and NO when a bracket is unclosed, closed with the wrong kind, or closed in the wrong order.",
+  "input_format_en": "A single line holding letters and brackets with no spaces.",
+  "output_format_en": "Print YES or NO.",
+  "constraints_en": [
+   "1 ≤ length of the string ≤ 10^5",
+   "The string holds English letters and the brackets () [] {} only",
+   "Time limit: 1 second",
+   "Memory limit: 256 megabytes"
+  ]
+ },
+ {
+  "slug": "max-sum-window-of-size-k",
+  "code": "A",
+  "title": "أكبر مجموع لنافذة بحجم k",
+  "title_en": "Best Window Sum",
+  "topic": "Data Structures",
+  "difficulty": "Medium",
+  "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح وعدد k، وعايز أكبر مجموع لأي k عناصر متتالية في المصفوفة.\nالنافذة لازم تكون عناصرها جنب بعض بترتيب المصفوفة، مش أي k عناصر من أي مكان.\nاطبع أكبر مجموع ممكن، والقيم ممكن تكون سالبة فالمجموع ممكن يطلع سالب.",
+  "input_format": "السطر الأول فيه n و k. السطر الثاني فيه n عدد صحيح.",
+  "output_format": "اطبع عدد صحيح واحد: أكبر مجموع لنافذة بحجم k.",
+  "constraints": [
+   "1 ≤ k ≤ n ≤ 10^5",
+   "-10^9 ≤ ai ≤ 10^9",
+   "الزمن المتاح: 1 ثانية",
+   "الذاكرة المتاحة: 256 ميجابايت"
+  ],
+  "points": 200,
+  "samples": [
+   {
+    "input": "5 2\n1 -3 4 4 -1\n",
+    "output": "8\n"
+   },
+   {
+    "input": "3 3\n-5 -2 -9\n",
+    "output": "-16\n"
+   }
+  ],
+  "tests": [
+   {
+    "input": "5 2\n1 -3 4 4 -1\n",
+    "is_sample": true
+   },
+   {
+    "input": "3 3\n-5 -2 -9\n",
+    "is_sample": true
+   },
+   {
+    "input": "13 6\n-8 -10 13 14 -3 3 13 7 -6 2 -7 -3 12\n",
+    "is_sample": false
+   },
+   {
+    "input": "4 1\n8 -7 -8 -8\n",
+    "is_sample": false
+   },
+   {
+    "input": "2 2\n7 9\n",
+    "is_sample": false
+   },
+   {
+    "input": "14 9\n2 7 12 -12 -10 -3 -8 -6 -15 -8 -12 3 -15 -12\n",
+    "is_sample": false
+   },
+   {
+    "input": "9 7\n0 -7 -13 -6 -5 -15 -13 0 -15\n",
+    "is_sample": false
+   },
+   {
+    "input": "3 2\n-14 3 3\n",
+    "is_sample": false
+   }
+  ],
+  "hints": [
+   {
+    "level": 1,
+    "title": "توجيه عام",
+    "text": "كل نافذة بتشبه اللي قبلها ما عدا عنصر داخل وعنصر خارج."
+   },
+   {
+    "level": 2,
+    "title": "أقرب للحل",
+    "text": "احسب مجموع أول نافذة، وبعدها حرّكها خطوة: اطرح اللي خرج وزوّد اللي دخل."
+   },
+   {
+    "level": 3,
+    "title": "شبه الحل",
+    "text": "sum = sum - a[i-k] + a[i] في كل خطوة، وخد أقصى sum شفته."
+   }
+  ],
+  "solution": "const t = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = t[0], k = t[1];\nconst a = t.slice(2, 2 + n);\nlet s = 0;\nfor (let i = 0; i < k; i += 1) s += a[i];\nlet best = s;\nfor (let i = k; i < n; i += 1) { s += a[i] - a[i - k]; if (s > best) best = s; }\nconsole.log(best);\n",
+  "brute": "const t = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = t[0], k = t[1];\nconst a = t.slice(2, 2 + n);\nlet best = null;\nfor (let i = 0; i + k <= n; i += 1) {\n  let s = 0;\n  for (let j = i; j < i + k; j += 1) s += a[j];\n  if (best === null || s > best) best = s;\n}\nconsole.log(best);\n",
+  "statement_en": "## Problem\n\nYou are given an array of n integers and a number k, and you need the largest sum of any k consecutive elements.\nThe window must hold neighbours in the array order, not any k elements from anywhere.\nPrint the largest possible sum; values may be negative, so the answer itself may be negative.",
+  "input_format_en": "The first line has n and k. The second line has n integers.",
+  "output_format_en": "Print a single integer: the largest sum of a window of size k.",
+  "constraints_en": [
+   "1 ≤ k ≤ n ≤ 10^5",
+   "-10^9 ≤ ai ≤ 10^9",
+   "Time limit: 1 second",
+   "Memory limit: 256 megabytes"
+  ]
+ },
+ {
+  "slug": "all-window-sums",
+  "code": "A",
+  "title": "مجموع كل نافذة",
+  "title_en": "Every Window Sum",
+  "topic": "Data Structures",
+  "difficulty": "Easy",
+  "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح وعدد k، وعايز مجموع كل نافذة من k عناصر متتالية.\nعدد النوافذ هو n - k + 1، وأول نافذة بتبدأ من أول عنصر.\nاطبع مجموع كل نافذة في سطر واحد بالترتيب من أول المصفوفة لآخرها.",
+  "input_format": "السطر الأول فيه n و k. السطر الثاني فيه n عدد صحيح.",
+  "output_format": "اطبع n-k+1 عدد صحيح: مجموع كل نافذة بالترتيب.",
+  "constraints": [
+   "1 ≤ k ≤ n ≤ 10^5",
+   "-10^9 ≤ ai ≤ 10^9",
+   "الزمن المتاح: 1 ثانية",
+   "الذاكرة المتاحة: 256 ميجابايت"
+  ],
+  "points": 100,
+  "samples": [
+   {
+    "input": "5 3\n1 2 3 4 5\n",
+    "output": "6 9 12\n"
+   },
+   {
+    "input": "2 1\n-7 4\n",
+    "output": "-7 4\n"
+   }
+  ],
+  "tests": [
+   {
+    "input": "5 3\n1 2 3 4 5\n",
+    "is_sample": true
+   },
+   {
+    "input": "2 1\n-7 4\n",
+    "is_sample": true
+   },
+   {
+    "input": "4 1\n8 -7 -8 -8\n",
+    "is_sample": false
+   },
+   {
+    "input": "2 2\n7 9\n",
+    "is_sample": false
+   },
+   {
+    "input": "14 9\n2 7 12 -12 -10 -3 -8 -6 -15 -8 -12 3 -15 -12\n",
+    "is_sample": false
+   },
+   {
+    "input": "9 7\n0 -7 -13 -6 -5 -15 -13 0 -15\n",
+    "is_sample": false
+   },
+   {
+    "input": "3 2\n-14 3 3\n",
+    "is_sample": false
+   },
+   {
+    "input": "12 2\n-2 2 -1 3 -5 -7 1 -3 -3 4 -14 10\n",
+    "is_sample": false
+   }
+  ],
+  "hints": [
+   {
+    "level": 1,
+    "title": "توجيه عام",
+    "text": "النوافذ المتتالية بتشترك في معظم عناصرها."
+   },
+   {
+    "level": 2,
+    "title": "أقرب للحل",
+    "text": "مجموع نافذة جديدة = مجموع القديمة ناقص العنصر الخارج زائد العنصر الداخل."
+   },
+   {
+    "level": 3,
+    "title": "شبه الحل",
+    "text": "اطبع sum بعد كل تحديث، بداية من مجموع أول k عناصر."
+   }
+  ],
+  "solution": "const t = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = t[0], k = t[1];\nconst a = t.slice(2, 2 + n);\nlet s = 0;\nfor (let i = 0; i < k; i += 1) s += a[i];\nconst out = [s];\nfor (let i = k; i < n; i += 1) { s += a[i] - a[i - k]; out.push(s); }\nconsole.log(out.join(' '));\n",
+  "brute": "const t = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = t[0], k = t[1];\nconst a = t.slice(2, 2 + n);\nconst out = [];\nfor (let i = 0; i + k <= n; i += 1) {\n  let s = 0;\n  for (let j = i; j < i + k; j += 1) s += a[j];\n  out.push(s);\n}\nconsole.log(out.join(' '));\n",
+  "statement_en": "## Problem\n\nYou are given an array of n integers and a number k, and you need the sum of every window of k consecutive elements.\nThere are n - k + 1 windows, and the first one starts at the first element.\nPrint the sum of each window on one line, in order from the start of the array to its end.",
+  "input_format_en": "The first line has n and k. The second line has n integers.",
+  "output_format_en": "Print n-k+1 integers: the sum of every window in order.",
+  "constraints_en": [
+   "1 ≤ k ≤ n ≤ 10^5",
+   "-10^9 ≤ ai ≤ 10^9",
+   "Time limit: 1 second",
+   "Memory limit: 256 megabytes"
+  ]
+ },
+ {
+  "slug": "sort-values-by-frequency",
+  "code": "A",
+  "title": "ترتيب القيم حسب تكرارها",
+  "title_en": "Sort Values by Frequency",
+  "topic": "Data Structures",
+  "difficulty": "Medium",
+  "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح، ومطلوب ترتب قيمها حسب عدد التكرار.\nالقيمة اللي بتتكرر أكتر بتيجي الأول، ولو قيمتين ليهم نفس التكرار الأصغر في القيمة بتيجي الأول.\nلو قيمتين متساويتين في التكرار والقيمة، ترتيبهم مش مهم، بس هنا مستحيل يحصل لأن القيم نفسها هي اللي بتترتب.",
+  "input_format": "السطر الأول فيه n. السطر الثاني فيه n عدد صحيح.",
+  "output_format": "اطبع n عدد صحيح: كل القيم مرتبة حسب التكرار تنازليًا ثم القيمة تصاعديًا.",
+  "constraints": [
+   "1 ≤ n ≤ 1000",
+   "-10^4 ≤ ai ≤ 10^4",
+   "الزمن المتاح: 1 ثانية",
+   "الذاكرة المتاحة: 256 ميجابايت"
+  ],
+  "points": 200,
+  "samples": [
+   {
+    "input": "6\n4 4 1 2 2 4\n",
+    "output": "4 4 4 2 2 1\n"
+   },
+   {
+    "input": "3\n5 1 5\n",
+    "output": "5 5 1\n"
+   }
+  ],
+  "tests": [
+   {
+    "input": "6\n4 4 1 2 2 4\n",
+    "is_sample": true
+   },
+   {
+    "input": "3\n5 1 5\n",
+    "is_sample": true
+   },
+   {
+    "input": "2\n2 1\n",
+    "is_sample": false
+   },
+   {
+    "input": "14\n4 4 0 1 3 1 2 0 1 0 4 0 0 1\n",
+    "is_sample": false
+   },
+   {
+    "input": "9\n3 3 2 0 2 2 0 0 3\n",
+    "is_sample": false
+   },
+   {
+    "input": "3\n3 0 4\n",
+    "is_sample": false
+   },
+   {
+    "input": "12\n0 3 4 3 4 2 2 4 3 3 4 0\n",
+    "is_sample": false
+   },
+   {
+    "input": "18\n2 1 4 4 2 4 1 3 1 1 0 3 1 1 4 4 4 1\n",
+    "is_sample": false
+   }
+  ],
+  "hints": [
+   {
+    "level": 1,
+    "title": "توجيه عام",
+    "text": "الترتيب هنا على القيم نفسها، والقيم المتكررة بتتكرر في الناتج."
+   },
+   {
+    "level": 2,
+    "title": "أقرب للحل",
+    "text": "عدّ كل قيمة، وبعدها رتب عناصر المصفوفة بمقارنة تعتمد على (العدد، القيمة)."
+   },
+   {
+    "level": 3,
+    "title": "شبه الحل",
+    "text": "sort بمقارنة: لو count مختلف الأكبر عدد الأول، ولو متساوي الأصغر قيمة الأول."
+   }
+  ],
+  "solution": "const t = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = t[0];\nconst a = t.slice(1, 1 + n);\nconst cnt = new Map();\nfor (const v of a) cnt.set(v, (cnt.get(v) || 0) + 1);\na.sort((x, y) => (cnt.get(y) - cnt.get(x)) || (x - y));\nconsole.log(a.join(' '));\n",
+  "brute": "const t = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = t[0];\nconst a = t.slice(1, 1 + n);\nconst key = (v) => {\n  let c = 0;\n  for (const w of a) if (w === v) c += 1;\n  return c;\n};\na.sort((x, y) => { const kx = key(x), ky = key(y); if (kx !== ky) return ky - kx; return x - y; });\nconsole.log(a.join(' '));\n",
+  "statement_en": "## Problem\n\nYou are given an array of n integers and must order its values by how often they appear.\nA value with a higher count comes first, and when two values share a count the smaller value comes first.\nPrint the values in that order; repeated values keep their count in the output.",
+  "input_format_en": "The first line has n. The second line has n integers.",
+  "output_format_en": "Print n integers: all values ordered by count descending, then by value ascending.",
+  "constraints_en": [
+   "1 ≤ n ≤ 1000",
+   "-10^4 ≤ ai ≤ 10^4",
+   "Time limit: 1 second",
+   "Memory limit: 256 megabytes"
+  ]
+ },
+ {
+  "slug": "evens-before-odds-stable",
+  "code": "A",
+  "title": "الزوجي الأول",
+  "title_en": "Evens First",
+  "topic": "Data Structures",
+  "difficulty": "Easy",
+  "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح، ومطلوب تعيد ترتيبها بحيث كل الأعداد الزوجية تيجي الأول وكل الأعداد الفردية تيجي بعدها.\nجوه مجموعة الزوجي والترتيب الأصلي لازم يفضل زي ما هو، ونفس الكلام لمجموعة الفردي.\nاطبع المصفوفة بعد الترتيب، ومن غير ما تضيف أو تشيل أي عنصر.",
+  "input_format": "السطر الأول فيه n. السطر الثاني فيه n عدد صحيح.",
+  "output_format": "اطبع n عدد صحيح: الزوجي بترتيبه ثم الفردي بترتيبه.",
+  "constraints": [
+   "1 ≤ n ≤ 1000",
+   "-10^4 ≤ ai ≤ 10^4",
+   "الزمن المتاح: 1 ثانية",
+   "الذاكرة المتاحة: 256 ميجابايت"
+  ],
+  "points": 100,
+  "samples": [
+   {
+    "input": "6\n3 2 7 4 9 8\n",
+    "output": "2 4 8 3 7 9\n"
+   },
+   {
+    "input": "5\n1 3 5 7 9\n",
+    "output": "1 3 5 7 9\n"
+   }
+  ],
+  "tests": [
+   {
+    "input": "6\n3 2 7 4 9 8\n",
+    "is_sample": true
+   },
+   {
+    "input": "5\n1 3 5 7 9\n",
+    "is_sample": true
+   },
+   {
+    "input": "14\n13 14 -13 -9 4 -6 -2 -19 -6 -13 16 -20 -14 -10\n",
+    "is_sample": false
+   },
+   {
+    "input": "9\n6 11 -4 -15 -1 1 -19 -16 10\n",
+    "is_sample": false
+   },
+   {
+    "input": "3\n5 -18 17\n",
+    "is_sample": false
+   },
+   {
+    "input": "12\n-16 7 15 9 16 1 -4 12 4 5 19 -18\n",
+    "is_sample": false
+   },
+   {
+    "input": "18\n0 -12 15 14 -1 12 -8 7 -10 -11 -14 11 -6 -7 12 15 12 -11\n",
+    "is_sample": false
+   },
+   {
+    "input": "3\n2 6 -13\n",
+    "is_sample": false
+   }
+  ],
+  "hints": [
+   {
+    "level": 1,
+    "title": "توجيه عام",
+    "text": "الترتيب مستقر، يعني القيم اللي في نفس المجموعة مش بتتبدل."
+   },
+   {
+    "level": 2,
+    "title": "أقرب للحل",
+    "text": "اجمع الزوجي في مصفوفة والفردي في مصفوفة تانية بالترتيب."
+   },
+   {
+    "level": 3,
+    "title": "شبه الحل",
+    "text": "لفة واحدة: if (v % 2 === 0) evens.push(v) else odds.push(v)، واطبع evens ثم odds."
+   }
+  ],
+  "solution": "const t = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = t[0];\nconst a = t.slice(1, 1 + n);\nconst ev = a.filter((v) => ((v % 2) + 2) % 2 === 0);\nconst od = a.filter((v) => ((v % 2) + 2) % 2 === 1);\nconsole.log(ev.concat(od).join(' '));\n",
+  "brute": "const t = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = t[0];\nconst a = t.slice(1, 1 + n);\nconst out = [];\nfor (const v of a) if (Math.abs(v % 2) === 0) out.push(v);\nfor (const v of a) if (Math.abs(v % 2) === 1) out.push(v);\nconsole.log(out.join(' '));\n",
+  "statement_en": "## Problem\n\nYou are given an array of n integers and must reorder it so that every even number comes first and every odd number comes after them.\nInside the even group the original order must be kept, and the same holds for the odd group.\nPrint the reordered array without adding or removing any element.",
+  "input_format_en": "The first line has n. The second line has n integers.",
+  "output_format_en": "Print n integers: the evens in order, then the odds in order.",
+  "constraints_en": [
+   "1 ≤ n ≤ 1000",
+   "-10^4 ≤ ai ≤ 10^4",
+   "Time limit: 1 second",
+   "Memory limit: 256 megabytes"
+  ]
+ },
+ {
+  "slug": "next-greater-element-right",
+  "code": "A",
+  "title": "أول أكبر منه على اليمين",
+  "title_en": "Next Greater on the Right",
+  "topic": "Data Structures",
+  "difficulty": "Medium",
+  "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح، ولكل عنصر عايز أول عنصر أكبر منه على يمينه.\n\"أول\" معناه أقرب موضع على اليمين، مش أي عنصر أكبر. لو مفيش عنصر أكبر على اليمين اطبع -1 للموضع ده.\nاطبع n قيمة مفصولة بمسافات.",
+  "input_format": "السطر الأول فيه n. السطر الثاني فيه n عدد صحيح.",
+  "output_format": "اطبع n عدد صحيح: أول أكبر لكل عنصر أو -1.",
+  "constraints": [
+   "1 ≤ n ≤ 1000",
+   "-10^4 ≤ ai ≤ 10^4",
+   "الزمن المتاح: 1 ثانية",
+   "الذاكرة المتاحة: 256 ميجابايت"
+  ],
+  "points": 200,
+  "samples": [
+   {
+    "input": "5\n2 5 3 9 4\n",
+    "output": "5 9 9 -1 -1\n"
+   },
+   {
+    "input": "4\n9 8 7 6\n",
+    "output": "-1 -1 -1 -1\n"
+   }
+  ],
+  "tests": [
+   {
+    "input": "5\n2 5 3 9 4\n",
+    "is_sample": true
+   },
+   {
+    "input": "4\n9 8 7 6\n",
+    "is_sample": true
+   },
+   {
+    "input": "9\n8 10 3 -3 4 5 -5 -3 10\n",
+    "is_sample": false
+   },
+   {
+    "input": "3\n7 -4 13\n",
+    "is_sample": false
+   },
+   {
+    "input": "12\n-3 8 12 9 13 5 3 11 7 7 14 -4\n",
+    "is_sample": false
+   },
+   {
+    "input": "18\n5 -1 12 12 4 11 1 8 0 -1 -2 10 15 2 1 11 12 11\n",
+    "is_sample": false
+   },
+   {
+    "input": "3\n6 8 -2\n",
+    "is_sample": false
+   },
+   {
+    "input": "16\n3 6 15 2 10 5 -3 12 5 2 12 -3 -1 6 -2 6\n",
+    "is_sample": false
+   }
+  ],
+  "hints": [
+   {
+    "level": 1,
+    "title": "توجيه عام",
+    "text": "مش كل عنصر محتاج تدور عليه من الأول، فيه عناصر بتتشال من الحساب لما تلاقي أكبر منها."
+   },
+   {
+    "level": 2,
+    "title": "أقرب للحل",
+    "text": "المكدس التنازلي بيحفظ العناصر اللي لسه مستنية أكبر منها."
+   },
+   {
+    "level": 3,
+    "title": "شبه الحل",
+    "text": "لف من اليمين للشمال: شيل من المكدس كل اللي أصغر أو يساوي العنصر الحالي، وبعدها اللي في القمة هو الجواب."
+   }
+  ],
+  "solution": "const t = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = t[0];\nconst a = t.slice(1, 1 + n);\nconst out = new Array(n).fill(-1);\nconst st = [];\nfor (let i = n - 1; i >= 0; i -= 1) {\n  while (st.length && st[st.length - 1] <= a[i]) st.pop();\n  out[i] = st.length ? st[st.length - 1] : -1;\n  st.push(a[i]);\n}\nconsole.log(out.join(' '));\n",
+  "brute": "const t = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = t[0];\nconst a = t.slice(1, 1 + n);\nconst out = [];\nfor (let i = 0; i < n; i += 1) {\n  let r = -1;\n  for (let j = i + 1; j < n; j += 1) if (a[j] > a[i]) { r = a[j]; break; }\n  out.push(r);\n}\nconsole.log(out.join(' '));\n",
+  "statement_en": "## Problem\n\nYou are given an array of n integers and, for every element, you need the first element to its right that is strictly greater.\n\"First\" means the nearest position on the right, not any greater element. When nothing greater exists on the right, print -1 for that position.\nPrint n values separated by spaces.",
+  "input_format_en": "The first line has n. The second line has n integers.",
+  "output_format_en": "Print n integers: the next greater value for each element, or -1.",
+  "constraints_en": [
+   "1 ≤ n ≤ 1000",
+   "-10^4 ≤ ai ≤ 10^4",
+   "Time limit: 1 second",
+   "Memory limit: 256 megabytes"
+  ]
+ },
+ {
+  "slug": "previous-smaller-element-left",
+  "code": "A",
+  "title": "أقرب أصغر منه على الشمال",
+  "title_en": "Previous Smaller on the Left",
+  "topic": "Data Structures",
+  "difficulty": "Medium",
+  "statement_ar": "## المسألة\n\nعندك مصفوفة فيها n عدد صحيح، ولكل عنصر عايز أقرب عنصر أصغر منه على شماله.\nالقرب بالمسافة في المصفوفة، مش بالقيمة، ولو مفيش عنصر أصغر على الشمال اطبع -1، والعنصر الأول دايما جوابه -1.\nاطبع n قيمة مفصولة بمسافات.",
+  "input_format": "السطر الأول فيه n. السطر الثاني فيه n عدد صحيح.",
+  "output_format": "اطبع n عدد صحيح: أقرب أصغر لكل عنصر أو -1.",
+  "constraints": [
+   "1 ≤ n ≤ 1000",
+   "-10^4 ≤ ai ≤ 10^4",
+   "الزمن المتاح: 1 ثانية",
+   "الذاكرة المتاحة: 256 ميجابايت"
+  ],
+  "points": 200,
+  "samples": [
+   {
+    "input": "5\n4 2 5 1 3\n",
+    "output": "-1 -1 2 -1 1\n"
+   },
+   {
+    "input": "3\n1 2 3\n",
+    "output": "-1 1 2\n"
+   }
+  ],
+  "tests": [
+   {
+    "input": "5\n4 2 5 1 3\n",
+    "is_sample": true
+   },
+   {
+    "input": "3\n1 2 3\n",
+    "is_sample": true
+   },
+   {
+    "input": "3\n7 -4 13\n",
+    "is_sample": false
+   },
+   {
+    "input": "12\n-3 8 12 9 13 5 3 11 7 7 14 -4\n",
+    "is_sample": false
+   },
+   {
+    "input": "18\n5 -1 12 12 4 11 1 8 0 -1 -2 10 15 2 1 11 12 11\n",
+    "is_sample": false
+   },
+   {
+    "input": "3\n6 8 -2\n",
+    "is_sample": false
+   },
+   {
+    "input": "16\n3 6 15 2 10 5 -3 12 5 2 12 -3 -1 6 -2 6\n",
+    "is_sample": false
+   },
+   {
+    "input": "8\n11 12 0 2 2 12 3 7\n",
+    "is_sample": false
+   }
+  ],
+  "hints": [
+   {
+    "level": 1,
+    "title": "توجيه عام",
+    "text": "العناصر الكبيرة اللي على الشمال بتمنع اللي بعدها من الوصول لعناصر أصغر منها."
+   },
+   {
+    "level": 2,
+    "title": "أقرب للحل",
+    "text": "المكدس المتزايد بيحفظ العناصر المرشحة، وأي عنصر أكبر أو يساوي بيتشال."
+   },
+   {
+    "level": 3,
+    "title": "شبه الحل",
+    "text": "لف من الشمال: شيل من المكدس كل اللي أكبر أو يساوي العنصر الحالي، وقمة المكدس هي الجواب."
+   }
+  ],
+  "solution": "const t = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = t[0];\nconst a = t.slice(1, 1 + n);\nconst out = new Array(n).fill(-1);\nconst st = [];\nfor (let i = 0; i < n; i += 1) {\n  while (st.length && st[st.length - 1] >= a[i]) st.pop();\n  out[i] = st.length ? st[st.length - 1] : -1;\n  st.push(a[i]);\n}\nconsole.log(out.join(' '));\n",
+  "brute": "const t = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = t[0];\nconst a = t.slice(1, 1 + n);\nconst out = [];\nfor (let i = 0; i < n; i += 1) {\n  let r = -1;\n  for (let j = i - 1; j >= 0; j -= 1) if (a[j] < a[i]) { r = a[j]; break; }\n  out.push(r);\n}\nconsole.log(out.join(' '));\n",
+  "statement_en": "## Problem\n\nYou are given an array of n integers and, for every element, you need the nearest smaller element on its left.\nNearest means by distance in the array, not by value, and when no smaller element exists on the left print -1; the first element always answers -1.\nPrint n values separated by spaces.",
+  "input_format_en": "The first line has n. The second line has n integers.",
+  "output_format_en": "Print n integers: the previous smaller value for each element, or -1.",
+  "constraints_en": [
+   "1 ≤ n ≤ 1000",
+   "-10^4 ≤ ai ≤ 10^4",
+   "Time limit: 1 second",
+   "Memory limit: 256 megabytes"
+  ]
+ }
+]

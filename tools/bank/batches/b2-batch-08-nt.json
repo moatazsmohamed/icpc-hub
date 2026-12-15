@@ -1,0 +1,889 @@
+[
+  {
+    "slug": "b2-nt-squarefree-count",
+    "code": "A",
+    "title": "عدد الأعداد الخالية من المربعات",
+    "title_en": "Count Square-Free Numbers",
+    "topic": "Number Theory",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nالعدد خالي من المربعات لو مفيش أي عدد مربع أكبر من 1 بيقسمه. يعني 6 و10 و15 خالية، لكن 12 مش خالية لأن 4 بيقسمها، و18 مش خالية لأن 9 بيقسمها.\n\nمعاك n، عايز عدد الأعداد الخالية من المربعات من 1 لـ n.",
+    "statement_en": "## Problem\n\nA number is square-free when no perfect square above 1 divides it. So 6, 10 and 15 are square-free, while 12 is not because 4 divides it, and 18 is not because 9 divides it.\n\nGiven n, count the square-free numbers from 1 to n.",
+    "input_format": "سطر واحد فيه عدد صحيح n.",
+    "input_format_en": "One line with a single integer n.",
+    "output_format": "اطبع عدد صحيح واحد: عدد الأعداد الخالية من المربعات.",
+    "output_format_en": "Print one integer: how many square-free numbers there are.",
+    "constraints": [
+      "1 ≤ n ≤ 100,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 <= n <= 100,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "10\n",
+        "output": "7\n",
+        "explanation_ar": "الأعداد الخالية من المربعات لحد 10: 1 و2 و3 و5 و6 و7 و10، لأن 4 و8 فيهم 4، و9 فيها 9.",
+        "explanation_en": "The square-free numbers up to 10 are 1, 2, 3, 5, 6, 7 and 10, since 4 and 8 contain 4 and 9 contains 9."
+      },
+      {
+        "input": "1\n",
+        "output": "1\n",
+        "explanation_ar": "العدد 1 خالي من المربعات.",
+        "explanation_en": "The number 1 is square-free."
+      }
+    ],
+    "tests": [
+      {
+        "input": "10\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n",
+        "is_sample": true
+      },
+      {
+        "input": "2\n"
+      },
+      {
+        "input": "20\n"
+      },
+      {
+        "input": "100000\n"
+      },
+      {
+        "input": "100\n"
+      },
+      {
+        "input": "4\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "اشطب المضاعفات",
+        "text": "لكل مربع i²، كل مضاعفاته مش خالية من المربعات."
+      },
+      {
+        "level": 10,
+        "title": "ابدأ من 4",
+        "text": "المربعات تبدأ من 4، وكل مضاعفاتها بتتشطب."
+      },
+      {
+        "level": 20,
+        "title": "أو افحص كل عدد",
+        "text": "لكل عدد، جرّب المربعات لحد جذره وشوف هل بتقسمه."
+      }
+    ],
+    "solution": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nconst bad = new Uint8Array(n + 1);\nfor (let i = 2; i * i <= n; i += 1) {\n  const square = i * i;\n  for (let m = square; m <= n; m += square) bad[m] = 1;\n}\nlet count = 0;\nfor (let x = 1; x <= n; x += 1) if (!bad[x]) count += 1;\nconsole.log(count);",
+    "brute": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nlet count = 0;\nfor (let x = 1; x <= n; x += 1) {\n  let free = true;\n  for (let d = 2; d * d <= x; d += 1) {\n    if (x % (d * d) === 0) {\n      free = false;\n      break;\n    }\n  }\n  if (free) count += 1;\n}\nconsole.log(count);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Number Theory"
+    ]
+  },
+  {
+    "slug": "b2-nt-smallest-pair-gcd-lcm",
+    "code": "A",
+    "title": "أصغر زوج بقاسم ومضاعف",
+    "title_en": "Smallest Pair With GCD and LCM",
+    "topic": "Number Theory",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nمعاك القاسم المشترك الأكبر g والمضاعف المشترك الأصغر l لعددين موجبين a و b. عايز أصغر زوج ممكن (a, b) بحيث a ≤ b.\n\nلازم l يقبل القسمة على g، وإلا مفيش زوج ممكن ونطبع -1. ولأي زوج صحيح، a × b = g × l.\n\nمثال: g = 2 و l = 12، أصغر زوج هو 2 و12.",
+    "statement_en": "## Problem\n\nYou are given the greatest common divisor g and the least common multiple l of two positive numbers a and b. Find the smallest possible pair (a, b) with a <= b.\n\nl must be divisible by g, otherwise no pair exists and the answer is -1. For any valid pair, a x b = g x l.\n\nExample: with g = 2 and l = 12 the smallest pair is 2 and 12.",
+    "input_format": "سطر واحد فيه عددين صحيحين g و l.",
+    "input_format_en": "One line with two integers g and l.",
+    "output_format": "اطبع سطر واحد فيه a و b مفصولين بمسافة، أو -1 لو مفيش زوج.",
+    "output_format_en": "Print one line with a and b separated by a space, or -1 when no pair exists.",
+    "constraints": [
+      "1 ≤ g ≤ 1,000,000",
+      "1 ≤ l ≤ 1,000,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 <= g <= 1,000,000",
+      "1 <= l <= 1,000,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "2 12\n",
+        "output": "2 12\n",
+        "explanation_ar": "gcd(2,12) = 2 و lcm(2,12) = 12، و2 أصغر a ممكن.",
+        "explanation_en": "gcd(2,12) = 2 and lcm(2,12) = 12, and 2 is the smallest possible a."
+      },
+      {
+        "input": "3 10\n",
+        "output": "-1\n",
+        "explanation_ar": "10 مش بيقبل القسمة على 3، فمفيش زوج.",
+        "explanation_en": "10 is not divisible by 3, so no pair exists."
+      }
+    ],
+    "tests": [
+      {
+        "input": "2 12\n",
+        "is_sample": true
+      },
+      {
+        "input": "3 10\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 1\n"
+      },
+      {
+        "input": "5 5\n"
+      },
+      {
+        "input": "6 12\n"
+      },
+      {
+        "input": "4 36\n"
+      },
+      {
+        "input": "7 20\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "شرط الوجود",
+        "text": "لو l % g مش صفر، اطبع -1."
+      },
+      {
+        "level": 10,
+        "title": "أصغر a",
+        "text": "a لازم يكون من مضاعفات g، وأصغر قيمة ممكنة هي g نفسها."
+      },
+      {
+        "level": 20,
+        "title": "جرب الزوج",
+        "text": "لو a = g و b = l، القاسم هو g والمضاعف هو l، فهو دايًا حل صحيح."
+      }
+    ],
+    "solution": "const [g, l] = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nif (l % g !== 0) {\n  console.log(-1);\n} else {\n  console.log(`${g} ${l}`);\n}",
+    "brute": "const [g, l] = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst gcd = (a, b) => (b === 0 ? a : gcd(b, a % b));\nconst target = g * l;\nlet answer = null;\nfor (let a = g; a * a <= target; a += 1) {\n  if (target % a !== 0) continue;\n  const b = target / a;\n  if (gcd(a, b) === g) {\n    answer = `${a} ${b}`;\n    break;\n  }\n}\nconsole.log(answer === null ? -1 : answer);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Number Theory",
+      "GCD"
+    ]
+  },
+  {
+    "slug": "b2-nt-modular-inverse-check",
+    "code": "A",
+    "title": "فحص المعكوس الضربي",
+    "title_en": "Check a Modular Inverse",
+    "topic": "Number Theory",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nمعاك تلات أعداد a و b و m. عايز تعرف هل b هو المعكوس الضربي لـ a modulo m، يعني هل a × b ≡ 1 (mod m).\n\nاطبع YES لو الشرط متحقق وNO لو مش متحقق. مثال: a = 3 و b = 4 و m = 11، الضرب 12 و 12 mod 11 = 1، فالجواب YES.",
+    "statement_en": "## Problem\n\nYou are given three numbers a, b and m. Decide whether b is the modular inverse of a modulo m, that is whether a x b = 1 (mod m).\n\nPrint YES when the condition holds and NO otherwise. Example: a = 3, b = 4 and m = 11 give 12, and 12 mod 11 = 1, so the answer is YES.",
+    "input_format": "سطر واحد فيه تلات أعداد صحيحة a و b و m.",
+    "input_format_en": "One line with three integers a, b and m.",
+    "output_format": "اطبع YES أو NO.",
+    "output_format_en": "Print YES or NO.",
+    "constraints": [
+      "0 ≤ a, b ≤ 1,000,000",
+      "2 ≤ m ≤ 1,000,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "0 <= a, b <= 1,000,000",
+      "2 <= m <= 1,000,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "3 4 11\n",
+        "output": "YES\n",
+        "explanation_ar": "3 × 4 = 12 و 12 mod 11 = 1.",
+        "explanation_en": "3 x 4 = 12 and 12 mod 11 = 1."
+      },
+      {
+        "input": "2 3 7\n",
+        "output": "NO\n",
+        "explanation_ar": "2 × 3 = 6، و 6 mod 7 = 6 مش 1.",
+        "explanation_en": "2 x 3 = 6, and 6 mod 7 is 6, not 1."
+      }
+    ],
+    "tests": [
+      {
+        "input": "3 4 11\n",
+        "is_sample": true
+      },
+      {
+        "input": "2 3 7\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 1 2\n"
+      },
+      {
+        "input": "0 5 7\n"
+      },
+      {
+        "input": "1000000 1000000 999983\n"
+      },
+      {
+        "input": "5 5 6\n"
+      },
+      {
+        "input": "7 3 10\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "اضرب وخد الباقي",
+        "text": "الشرط هو (a × b) % m == 1."
+      },
+      {
+        "level": 10,
+        "title": "الحجم",
+        "text": "a × b ممكن يوصل 10^12، وده لسه في مدى الأرقام الصحيحة."
+      },
+      {
+        "level": 20,
+        "title": "حالة الصفر",
+        "text": "لو a أو b صفر، الضرب صفر ومش هيساوي 1."
+      }
+    ],
+    "solution": "const [a, b, m] = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconsole.log((a * b) % m === 1 ? 'YES' : 'NO');",
+    "brute": "const [a, b, m] = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst left = (a % m) * (b % m);\nconst rest = left - Math.floor(left / m) * m;\nconsole.log(rest === 1 ? 'YES' : 'NO');",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Number Theory",
+      "Modular Arithmetic"
+    ]
+  },
+  {
+    "slug": "b2-nt-fermat-little-check",
+    "code": "A",
+    "title": "فحص فيرما الصغير",
+    "title_en": "Fermat Little Check",
+    "topic": "Number Theory",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nنظرية فيرما الصغيرة بتقول إنه لو p عدد أولي و a أي عدد صحيح، فـ a^p ≡ a (mod p).\n\nمعاك p و a، عايز تفحص الشرط ده بنفسك: احسب a^p modulo p وقارنه بـ a modulo p. اطبع YES لو متساويين وNO لو مختلفين. الأعداد المركبة ممكن تفشل في الاختبار، زي p = 4 و a = 2.",
+    "statement_en": "## Problem\n\nFermat's little theorem says that when p is prime and a is any integer, a^p = a (mod p).\n\nGiven p and a, check that condition yourself: compute a^p modulo p and compare it with a modulo p. Print YES when they are equal and NO otherwise. Composite numbers can fail the test, as with p = 4 and a = 2.",
+    "input_format": "سطر واحد فيه عددين صحيحين p و a.",
+    "input_format_en": "One line with two integers p and a.",
+    "output_format": "اطبع YES أو NO.",
+    "output_format_en": "Print YES or NO.",
+    "constraints": [
+      "2 ≤ p ≤ 1,000",
+      "0 ≤ a ≤ 1,000,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "2 <= p <= 1,000",
+      "0 <= a <= 1,000,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "7 3\n",
+        "output": "YES\n",
+        "explanation_ar": "3^7 = 2187، و 2187 mod 7 = 3، فمتساويين.",
+        "explanation_en": "3^7 = 2187 and 2187 mod 7 = 3, so they match."
+      },
+      {
+        "input": "4 2\n",
+        "output": "NO\n",
+        "explanation_ar": "2^4 = 16 و 16 mod 4 = 0، لكن 2 mod 4 = 2.",
+        "explanation_en": "2^4 = 16 and 16 mod 4 = 0, but 2 mod 4 is 2."
+      }
+    ],
+    "tests": [
+      {
+        "input": "7 3\n",
+        "is_sample": true
+      },
+      {
+        "input": "4 2\n",
+        "is_sample": true
+      },
+      {
+        "input": "2 5\n"
+      },
+      {
+        "input": "9 2\n"
+      },
+      {
+        "input": "5 0\n"
+      },
+      {
+        "input": "1000 999999\n"
+      },
+      {
+        "input": "6 5\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "القوة السريعة",
+        "text": "احسب a^p mod p بالتربيع المتكرر من غير ما تكبر الأرقام."
+      },
+      {
+        "level": 10,
+        "title": "قارن",
+        "text": "قارن الناتج بـ a mod p."
+      },
+      {
+        "level": 20,
+        "title": "أو اضرب p مرة",
+        "text": "p صغير هنا، فممكن تضرب وتاخد الباقي في كل خطوة."
+      }
+    ],
+    "solution": "const [p, a] = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map((x) => BigInt(x));\nconst powMod = (base, exp, mod) => {\n  let result = 1n;\n  let b = base % mod;\n  let e = exp;\n  while (e > 0n) {\n    if (e % 2n === 1n) result = (result * b) % mod;\n    b = (b * b) % mod;\n    e /= 2n;\n  }\n  return result;\n};\nconsole.log(powMod(a, p, p) === a % p ? 'YES' : 'NO');",
+    "brute": "const [p, a] = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nlet value = 1 % p;\nfor (let i = 0; i < p; i += 1) value = (value * (a % p)) % p;\nconsole.log(value === a % p ? 'YES' : 'NO');",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Number Theory",
+      "Modular Arithmetic"
+    ]
+  },
+  {
+    "slug": "b2-nt-prime-factorization-format",
+    "code": "A",
+    "title": "تحليل العدد بصيغة مضغوطة",
+    "title_en": "Factorisation in Compact Form",
+    "topic": "Number Theory",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nمعاك عدد صحيح أكبر من 1. عايز تحليله لعوامله الأولية بصيغة مضغوطة: العوامل مرتبة تصاعديًا، وكل عامل مرفوع لأس، والضرب بينهم بعلامة *، والأس 1 بيتكتب من غير ^.\n\nمثال: 360 = 2³ × 3² × 5، فالناتج 2^3*3^2*5. والعدد 13 أولي فالناتج 13.",
+    "statement_en": "## Problem\n\nGiven an integer above 1, write its prime factorisation in compact form: factors in increasing order, each with its exponent, joined by *, and an exponent of 1 written without ^.\n\nExample: 360 = 2^3 x 3^2 x 5, so the output is 2^3*3^2*5. The prime 13 gives simply 13.",
+    "input_format": "سطر واحد فيه عدد صحيح n أكبر من 1.",
+    "input_format_en": "One line with a single integer n above 1.",
+    "output_format": "اطبع سطر واحد فيه التحليل بالصيغة المطلوبة.",
+    "output_format_en": "Print one line with the factorisation in the required form.",
+    "constraints": [
+      "2 ≤ n ≤ 1,000,000,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "2 <= n <= 1,000,000,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "360\n",
+        "output": "2^3*3^2*5\n",
+        "explanation_ar": "360 = 8 × 9 × 5.",
+        "explanation_en": "360 = 8 x 9 x 5."
+      },
+      {
+        "input": "13\n",
+        "output": "13\n",
+        "explanation_ar": "13 أولي، فمفيش أس يتكتب.",
+        "explanation_en": "13 is prime, so there is no exponent to write."
+      }
+    ],
+    "tests": [
+      {
+        "input": "360\n",
+        "is_sample": true
+      },
+      {
+        "input": "13\n",
+        "is_sample": true
+      },
+      {
+        "input": "2\n"
+      },
+      {
+        "input": "1000000000\n"
+      },
+      {
+        "input": "999999937\n"
+      },
+      {
+        "input": "1024\n"
+      },
+      {
+        "input": "97\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "اقسم على أصغر عامل",
+        "text": "اقسم على 2 لحد ما يبقى فردي، وبعدين جرّب الأعداد الفردية."
+      },
+      {
+        "level": 10,
+        "title": "عدّ الأس",
+        "text": "لكل عامل، عد كام مرة بيقسم العدد."
+      },
+      {
+        "level": 20,
+        "title": "لو باقي أكبر من 1",
+        "text": "الباقي ده عامل أولي بأس 1."
+      }
+    ],
+    "solution": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nconst parts = [];\nlet rest = n;\nlet d = 2;\nwhile (d * d <= rest) {\n  if (rest % d === 0) {\n    let e = 0;\n    while (rest % d === 0) {\n      rest /= d;\n      e += 1;\n    }\n    parts.push(e === 1 ? String(d) : `${d}^${e}`);\n  }\n  d += d === 2 ? 1 : 2;\n}\nif (rest > 1) parts.push(String(rest));\nconsole.log(parts.join('*'));",
+    "brute": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nconst primes = [];\nconst isPrime = new Uint8Array(Math.floor(Math.sqrt(n)) + 1).fill(1);\nfor (let i = 0; i < isPrime.length; i += 1) if (i < 2) isPrime[i] = 0;\nfor (let i = 2; i * i < isPrime.length; i += 1) {\n  if (isPrime[i]) for (let j = i * i; j < isPrime.length; j += i) isPrime[j] = 0;\n}\nfor (let i = 2; i < isPrime.length; i += 1) if (isPrime[i]) primes.push(i);\nconst parts = [];\nlet rest = n;\nfor (const p of primes) {\n  if (p * p > rest) break;\n  if (rest % p !== 0) continue;\n  let e = 0;\n  while (rest % p === 0) {\n    rest /= p;\n    e += 1;\n  }\n  parts.push(e === 1 ? String(p) : `${p}^${e}`);\n}\nif (rest > 1) parts.push(String(rest));\nconsole.log(parts.join('*'));",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Number Theory",
+      "Primes"
+    ]
+  },
+  {
+    "slug": "b2-nt-even-divisors-count",
+    "code": "A",
+    "title": "عدد القواسم الزوجية",
+    "title_en": "Count of Even Divisors",
+    "topic": "Number Theory",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nمعاك عدد صحيح n. عايز عدد قواسمه اللي بتقبل القسمة على 2.\n\nلو n فردي فمفيش ولا قاسم زوجي. ولو n = 2^a × m حيث m فردي، فعدد القواسم الزوجية هو a × (عدد قواسم m).\n\nمثال: 12 = 2² × 3، فالقواسم الزوجية 2 و4 و6 و12، يعني 4 = 2 × 2.",
+    "statement_en": "## Problem\n\nGiven an integer n, count its divisors that are divisible by 2.\n\nWhen n is odd there are none. Writing n = 2^a x m with m odd, the count of even divisors is a times the divisor count of m.\n\nExample: 12 = 2^2 x 3 has the even divisors 2, 4, 6 and 12, so 4 = 2 x 2.",
+    "input_format": "سطر واحد فيه عدد صحيح n.",
+    "input_format_en": "One line with a single integer n.",
+    "output_format": "اطبع عدد صحيح واحد: عدد القواسم الزوجية.",
+    "output_format_en": "Print one integer: the number of even divisors.",
+    "constraints": [
+      "1 ≤ n ≤ 1,000,000,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 <= n <= 1,000,000,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "12\n",
+        "output": "4\n",
+        "explanation_ar": "2 و4 و6 و12.",
+        "explanation_en": "2, 4, 6 and 12."
+      },
+      {
+        "input": "9\n",
+        "output": "0\n",
+        "explanation_ar": "9 فردي، فكل قواسمه فردية.",
+        "explanation_en": "9 is odd, so all its divisors are odd."
+      }
+    ],
+    "tests": [
+      {
+        "input": "12\n",
+        "is_sample": true
+      },
+      {
+        "input": "9\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n"
+      },
+      {
+        "input": "2\n"
+      },
+      {
+        "input": "36\n"
+      },
+      {
+        "input": "1000000000\n"
+      },
+      {
+        "input": "999999999\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "شيل قوى 2",
+        "text": "اقسم n على 2 لحد ما يبقى فردي وعد كام مرة."
+      },
+      {
+        "level": 10,
+        "title": "قواسم الجزء الفردي",
+        "text": "عدد قواسم الجزء الفردي من تحليله."
+      },
+      {
+        "level": 20,
+        "title": "اضرب",
+        "text": "عدد القواسم الزوجية = عدد قوى 2 × عدد قواسم الجزء الفردي."
+      }
+    ],
+    "solution": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nlet rest = n;\nlet twos = 0;\nwhile (rest % 2 === 0) {\n  rest /= 2;\n  twos += 1;\n}\nif (twos === 0) {\n  console.log(0);\n} else {\n  let divisors = 1;\n  let d = 3;\n  while (d * d <= rest) {\n    if (rest % d === 0) {\n      let e = 0;\n      while (rest % d === 0) {\n        rest /= d;\n        e += 1;\n      }\n      divisors *= e + 1;\n    }\n    d += 2;\n  }\n  if (rest > 1) divisors *= 2;\n  console.log(twos * divisors);\n}",
+    "brute": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nlet count = 0;\nfor (let d = 1; d * d <= n; d += 1) {\n  if (n % d !== 0) continue;\n  if (d % 2 === 0) count += 1;\n  const other = n / d;\n  if (other !== d && other % 2 === 0) count += 1;\n}\nconsole.log(count);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Number Theory",
+      "Divisors"
+    ]
+  },
+  {
+    "slug": "b2-nt-count-coprimes-in-range",
+    "code": "A",
+    "title": "أعداد أولية نسبيًا في مدى",
+    "title_en": "Coprimes in a Range",
+    "topic": "Number Theory",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nمعاك n ومدى من a لـ b. عايز عدد الأعداد الصحيحة في المدى اللي القاسم المشترك الأكبر بينها وبين n يساوي 1.\n\nمثال: n = 6 والمدى من 1 لـ 6، الأعداد الأولية نسبيًا مع 6 هي 1 و5، يعني 2 أعداد. وده نفس قيمة دالة أويلر phi(6).",
+    "statement_en": "## Problem\n\nYou are given n and a range from a to b. Count the integers in the range whose greatest common divisor with n is 1.\n\nExample: with n = 6 and the range 1 to 6, the numbers coprime with 6 are 1 and 5, so 2 numbers, which equals Euler phi(6).",
+    "input_format": "سطر واحد فيه تلات أعداد صحيحة n و a و b، مع a ≤ b.",
+    "input_format_en": "One line with three integers n, a and b, with a <= b.",
+    "output_format": "اطبع عدد صحيح واحد: عدد الأعداد الأولية نسبيًا مع n في المدى.",
+    "output_format_en": "Print one integer: how many numbers in the range are coprime with n.",
+    "constraints": [
+      "1 ≤ n ≤ 100,000",
+      "1 ≤ a ≤ b ≤ 100,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 <= n <= 100,000",
+      "1 <= a <= b <= 100,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "6 1 6\n",
+        "output": "2\n",
+        "explanation_ar": "1 و5 فقط.",
+        "explanation_en": "Only 1 and 5."
+      },
+      {
+        "input": "12 5 10\n",
+        "output": "2\n",
+        "explanation_ar": "الأعداد 5 و7 فقط اللي القاسم المشترك بينها وبين 12 يساوي 1.",
+        "explanation_en": "Only 5 and 7 have gcd 1 with 12."
+      }
+    ],
+    "tests": [
+      {
+        "input": "6 1 6\n",
+        "is_sample": true
+      },
+      {
+        "input": "12 5 10\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 1 100\n"
+      },
+      {
+        "input": "10 1 10\n"
+      },
+      {
+        "input": "100000 1 100000\n"
+      },
+      {
+        "input": "7 7 7\n"
+      },
+      {
+        "input": "30 1 30\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "احسب القاسم",
+        "text": "لكل عدد في المدى احسب gcd مع n."
+      },
+      {
+        "level": 10,
+        "title": "أو استخدم التحليل",
+        "text": "الأعداد اللي بتشارك n أي عامل أولي مش أولية نسبيًا، فتقدر تشطب مضاعفات عوامل n."
+      },
+      {
+        "level": 20,
+        "title": "الحد",
+        "text": "المدى لحد 10^5، فالفحص المباشر كفاية."
+      }
+    ],
+    "solution": "const [n, a, b] = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst gcd = (x, y) => (y === 0 ? x : gcd(y, x % y));\nlet count = 0;\nfor (let x = a; x <= b; x += 1) if (gcd(x, n) === 1) count += 1;\nconsole.log(count);",
+    "brute": "const [n, a, b] = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst blocked = new Uint8Array(b - a + 1);\nlet rest = n;\nlet d = 2;\nconst factors = [];\nwhile (d * d <= rest) {\n  if (rest % d === 0) {\n    factors.push(d);\n    while (rest % d === 0) rest /= d;\n  }\n  d += 1;\n}\nif (rest > 1) factors.push(rest);\nfor (const p of factors) {\n  let start = Math.ceil(a / p) * p;\n  for (let x = start; x <= b; x += p) blocked[x - a] = 1;\n}\nlet count = 0;\nfor (let i = 0; i < blocked.length; i += 1) if (!blocked[i]) count += 1;\nconsole.log(count);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Number Theory",
+      "GCD"
+    ]
+  },
+  {
+    "slug": "b2-nt-tau-sum-range",
+    "code": "A",
+    "title": "مجموع عدد القواسم",
+    "title_en": "Sum of Divisor Counts",
+    "topic": "Number Theory",
+    "difficulty": "Hard",
+    "statement_ar": "## المسألة\n\nمعاك n. عايز مجموع عدد القواسم لكل عدد من 1 لـ n.\n\nمثال: من 1 لـ 4، عدد القواسم هو 1 و2 و2 و3، والمجموع 8. فيه صيغة أسرع: مجموع floor(n/d) لكل d من 1 لـ n، لأن كل عدد من مضاعفات d بيساهم بواحد.",
+    "statement_en": "## Problem\n\nGiven n, sum the number of divisors of every integer from 1 to n.\n\nExample: from 1 to 4 the divisor counts are 1, 2, 2 and 3, so the total is 8. A faster identity is the sum of floor(n/d) over d from 1 to n, since every multiple of d contributes one.",
+    "input_format": "سطر واحد فيه عدد صحيح n.",
+    "input_format_en": "One line with a single integer n.",
+    "output_format": "اطبع عدد صحيح واحد: المجموع.",
+    "output_format_en": "Print one integer: the total.",
+    "constraints": [
+      "1 ≤ n ≤ 1,000,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 <= n <= 1,000,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 400,
+    "samples": [
+      {
+        "input": "4\n",
+        "output": "8\n",
+        "explanation_ar": "1 + 2 + 2 + 3 = 8.",
+        "explanation_en": "1 + 2 + 2 + 3 = 8."
+      },
+      {
+        "input": "1\n",
+        "output": "1\n",
+        "explanation_ar": "العدد 1 له قاسم واحد.",
+        "explanation_en": "The number 1 has one divisor."
+      }
+    ],
+    "tests": [
+      {
+        "input": "4\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n",
+        "is_sample": true
+      },
+      {
+        "input": "2\n"
+      },
+      {
+        "input": "10\n"
+      },
+      {
+        "input": "1000000\n"
+      },
+      {
+        "input": "100\n"
+      },
+      {
+        "input": "999999\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "اقلب العد",
+        "text": "بدل ما تعد قواسم كل عدد، عد مضاعفات كل قاسم."
+      },
+      {
+        "level": 10,
+        "title": "الصيغة",
+        "text": "مجموع floor(n/d) لكل d."
+      },
+      {
+        "level": 20,
+        "title": "لفة واحدة",
+        "text": "لفة من 1 لـ n بتحسب كل حاجة."
+      }
+    ],
+    "solution": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nlet total = 0;\nfor (let d = 1; d <= n; d += 1) total += Math.floor(n / d);\nconsole.log(total);",
+    "brute": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nlet total = 0;\nfor (let d = 1; d <= n; d += 1) {\n  for (let multiple = d; multiple <= n; multiple += d) total += 1;\n}\nconsole.log(total);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Number Theory",
+      "Divisors"
+    ]
+  },
+  {
+    "slug": "b2-nt-prime-index",
+    "code": "A",
+    "title": "ترتيب العدد الأولي",
+    "title_en": "Prime Index",
+    "topic": "Number Theory",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nمعاك عدد صحيح n. لو n عدد أولي، اطبع ترتيبه بين الأعداد الأولية بداية من 1. لو مش أولي، اطبع 0.\n\nمثال: 2 ترتيبه 1، و3 ترتيبه 2، و13 ترتيبه 6، أما 12 فمش أولي فالناتج 0. العدد 1 مش أولي برضه.",
+    "statement_en": "## Problem\n\nGiven an integer n, print its position among the primes starting from 1 when it is prime, and 0 otherwise.\n\nExample: 2 is number 1, 3 is number 2, 13 is number 6, while 12 is not prime so the answer is 0. The number 1 is not prime either.",
+    "input_format": "سطر واحد فيه عدد صحيح n.",
+    "input_format_en": "One line with a single integer n.",
+    "output_format": "اطبع عدد صحيح واحد: الترتيب، أو 0.",
+    "output_format_en": "Print one integer: the index, or 0.",
+    "constraints": [
+      "1 ≤ n ≤ 1,000,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 <= n <= 1,000,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "13\n",
+        "output": "6\n",
+        "explanation_ar": "الأوليات 2 و3 و5 و7 و11 و13، فـ 13 رقم 6.",
+        "explanation_en": "The primes are 2, 3, 5, 7, 11 and 13, so 13 is number 6."
+      },
+      {
+        "input": "12\n",
+        "output": "0\n",
+        "explanation_ar": "12 مش أولي.",
+        "explanation_en": "12 is not prime."
+      }
+    ],
+    "tests": [
+      {
+        "input": "13\n",
+        "is_sample": true
+      },
+      {
+        "input": "12\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n"
+      },
+      {
+        "input": "2\n"
+      },
+      {
+        "input": "1000000\n"
+      },
+      {
+        "input": "999983\n"
+      },
+      {
+        "input": "4\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "غربال",
+        "text": "اعمل غربال لحد n وعدّ الأوليات بالترتيب."
+      },
+      {
+        "level": 10,
+        "title": "قف عند n",
+        "text": "لما توصل لـ n وهو أولي، الترتيب هو الجواب."
+      },
+      {
+        "level": 20,
+        "title": "مش أولي",
+        "text": "لو n مش أولي، اطبع 0."
+      }
+    ],
+    "solution": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nconst isPrime = new Uint8Array(n + 1).fill(1);\nif (n >= 1) {\n  isPrime[0] = 0;\n  isPrime[1] = 0;\n}\nfor (let i = 2; i * i <= n; i += 1) {\n  if (isPrime[i]) for (let j = i * i; j <= n; j += i) isPrime[j] = 0;\n}\nif (n < 2 || !isPrime[n]) {\n  console.log(0);\n} else {\n  let index = 0;\n  for (let x = 2; x <= n; x += 1) if (isPrime[x]) index += 1;\n  console.log(index);\n}",
+    "brute": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nconst prime = (x) => {\n  if (x < 2) return false;\n  for (let d = 2; d * d <= x; d += 1) if (x % d === 0) return false;\n  return true;\n};\nif (!prime(n)) {\n  console.log(0);\n} else {\n  let index = 0;\n  for (let x = 2; x <= n; x += 1) if (prime(x)) index += 1;\n  console.log(index);\n}",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Number Theory",
+      "Primes"
+    ]
+  },
+  {
+    "slug": "b2-nt-sum-gcd-with-n",
+    "code": "A",
+    "title": "مجموع القاسم المشترك مع n",
+    "title_en": "Sum of GCD With N",
+    "topic": "Number Theory",
+    "difficulty": "Hard",
+    "statement_ar": "## المسألة\n\nمعاك n. عايز مجموع gcd(i, n) لكل i من 1 لـ n.\n\nمثال: n = 6، القيم gcd(1,6) = 1، gcd(2,6) = 2، gcd(3,6) = 3، gcd(4,6) = 2، gcd(5,6) = 1، gcd(6,6) = 6، فالمجموع 15.\n\nفيه صيغة أسرع: لف على قواسم n، ولكل قاسم d زوّد d × phi(n/d).",
+    "statement_en": "## Problem\n\nGiven n, sum gcd(i, n) over every i from 1 to n.\n\nExample: for n = 6 the values are gcd(1,6) = 1, gcd(2,6) = 2, gcd(3,6) = 3, gcd(4,6) = 2, gcd(5,6) = 1 and gcd(6,6) = 6, so the total is 15.\n\nA faster identity walks the divisors of n and adds d x phi(n/d) for each divisor d.",
+    "input_format": "سطر واحد فيه عدد صحيح n.",
+    "input_format_en": "One line with a single integer n.",
+    "output_format": "اطبع عدد صحيح واحد: المجموع.",
+    "output_format_en": "Print one integer: the total.",
+    "constraints": [
+      "1 ≤ n ≤ 100,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 <= n <= 100,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 400,
+    "samples": [
+      {
+        "input": "6\n",
+        "output": "15\n",
+        "explanation_ar": "1 + 2 + 3 + 2 + 1 + 6 = 15.",
+        "explanation_en": "1 + 2 + 3 + 2 + 1 + 6 = 15."
+      },
+      {
+        "input": "1\n",
+        "output": "1\n",
+        "explanation_ar": "gcd(1,1) = 1.",
+        "explanation_en": "gcd(1,1) = 1."
+      }
+    ],
+    "tests": [
+      {
+        "input": "6\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n",
+        "is_sample": true
+      },
+      {
+        "input": "2\n"
+      },
+      {
+        "input": "12\n"
+      },
+      {
+        "input": "100000\n"
+      },
+      {
+        "input": "997\n"
+      },
+      {
+        "input": "36\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "دالة أويلر",
+        "text": "phi(k) هو عدد الأعداد من 1 لـ k الأولية نسبيًا مع k."
+      },
+      {
+        "level": 10,
+        "title": "مجموعة القواسم",
+        "text": "كل قيمة gcd(i,n) لازم تكون قاسم لـ n."
+      },
+      {
+        "level": 20,
+        "title": "الصيغة",
+        "text": "لكل قاسم d، عدد الـ i اللي gcd(i,n) = d هو phi(n/d)."
+      }
+    ],
+    "solution": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nconst phi = (x) => {\n  let result = x;\n  let rest = x;\n  let d = 2;\n  while (d * d <= rest) {\n    if (rest % d === 0) {\n      while (rest % d === 0) rest /= d;\n      result -= result / d;\n    }\n    d += 1;\n  }\n  if (rest > 1) result -= result / rest;\n  return result;\n};\nlet total = 0;\nfor (let d = 1; d * d <= n; d += 1) {\n  if (n % d !== 0) continue;\n  total += d * phi(n / d);\n  const other = n / d;\n  if (other !== d) total += other * phi(d);\n}\nconsole.log(total);",
+    "brute": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nconst gcd = (a, b) => (b === 0 ? a : gcd(b, a % b));\nlet total = 0;\nfor (let i = 1; i <= n; i += 1) total += gcd(i, n);\nconsole.log(total);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Number Theory",
+      "Euler Phi"
+    ]
+  }
+]

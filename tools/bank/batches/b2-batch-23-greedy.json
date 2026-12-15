@@ -1,0 +1,1008 @@
+[
+  {
+    "slug": "b2-greedy-merge-intervals",
+    "code": "A",
+    "title": "دمج الفترات المتداخلة",
+    "title_en": "Merging Overlapping Ranges",
+    "topic": "Greedy",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nمعاك مجموعة فترات على خط الأعداد، كل فترة ليها بداية ونهاية. الفترتين بيتدموا في فترة واحدة لو فيه نقطة مشتركة بينهم، يعني بداية واحدة أصغر من أو تساوي نهاية التانية.\n\nعايز تعرف كام فترة مستقلة هتفضل بعد ما تدمج كل المتداخل. مثال: الفترات (1,3) و(2,6) و(8,10) و(15,18)، بعد الدمج تبقى (1,6) و(8,10) و(15,18)، فالجواب 3 فترات.",
+    "statement_en": "## Problem\n\nYou are given a set of ranges on the number line, each with a start and an end. When two ranges overlap or touch, merging turns them into one range.\n\nFind how many separate ranges remain after merging everything that overlaps. Example: (1,3), (2,6), (8,10) and (15,18) become (1,6), (8,10) and (15,18), so the answer is 3.",
+    "input_format": "السطر الأول فيه n. بعدهم n سطر، كل سطر فيه بداية الفترة ونهايتها.",
+    "input_format_en": "The first line has n. Then n lines follow, each with the range start and end.",
+    "output_format": "اطبع عدد صحيح واحد: عدد الفترات بعد الدمج.",
+    "output_format_en": "Print one integer: the number of ranges after merging.",
+    "constraints": [
+      "1 ≤ n ≤ 1,000",
+      "0 ≤ البداية ≤ النهاية ≤ 1,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 <= n <= 1,000",
+      "0 <= start <= end <= 1,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "4\n1 3\n2 6\n8 10\n15 18\n",
+        "output": "3\n",
+        "explanation_ar": "الفترتين الأولانيين بيتداخلوا فبيبقوا واحدة.",
+        "explanation_en": "The first two ranges overlap and become one."
+      },
+      {
+        "input": "3\n1 2\n3 4\n5 6\n",
+        "output": "3\n",
+        "explanation_ar": "كل فترة بعيدة عن التانية فمفيش دمج.",
+        "explanation_en": "The ranges are far apart, so nothing merges."
+      }
+    ],
+    "tests": [
+      {
+        "input": "4\n1 3\n2 6\n8 10\n15 18\n",
+        "is_sample": true
+      },
+      {
+        "input": "3\n1 2\n3 4\n5 6\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n0 0\n"
+      },
+      {
+        "input": "2\n1 1\n1 1\n"
+      },
+      {
+        "input": "3\n1 5\n2 3\n4 8\n"
+      },
+      {
+        "input": "4\n0 10\n1 2\n3 4\n20 30\n"
+      },
+      {
+        "input": "2\n5 6\n1 2\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "الترتيب",
+        "text": "رتّب الفترات حسب بدايتها."
+      },
+      {
+        "level": 10,
+        "title": "الدمج",
+        "text": "امشي بالترتيب، ولو بداية الفترة الجديدة أصغر من أو تساوي نهاية الحالية، مدّ النهاية."
+      },
+      {
+        "level": 20,
+        "title": "العد",
+        "text": "كل مرة تلاقي بداية أكبر من النهاية الحالية، دي فترة جديدة."
+      }
+    ],
+    "solution": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst n = Number(lines[0].trim());\nconst iv = [];\nfor (let i = 0; i < n; i += 1) {\n  const [s, e] = lines[1 + i].trim().split(/\\s+/).map(Number);\n  iv.push([s, e]);\n}\niv.sort((a, b) => a[0] - b[0] || a[1] - b[1]);\nlet merged = 0;\nlet curEnd = -Infinity;\nfor (const [s, e] of iv) {\n  if (s > curEnd) {\n    merged += 1;\n    curEnd = e;\n  } else if (e > curEnd) {\n    curEnd = e;\n  }\n}\nconsole.log(merged);",
+    "brute": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst n = Number(lines[0].trim());\nconst iv = [];\nfor (let i = 0; i < n; i += 1) {\n  const [s, e] = lines[1 + i].trim().split(/\\s+/).map(Number);\n  iv.push([s, e]);\n}\nconst parent = iv.map((_, i) => i);\nconst find = (x) => {\n  let root = x;\n  while (parent[root] !== root) root = parent[root];\n  let cur = x;\n  while (parent[cur] !== cur) {\n    const nxt = parent[cur];\n    parent[cur] = root;\n    cur = nxt;\n  }\n  return root;\n};\nfor (let i = 0; i < n; i += 1) {\n  for (let j = i + 1; j < n; j += 1) {\n    const share = iv[i][0] <= iv[j][1] && iv[j][0] <= iv[i][1];\n    if (share) {\n      const a = find(i);\n      const b = find(j);\n      if (a !== b) parent[a] = b;\n    }\n  }\n}\nlet groups = 0;\nfor (let i = 0; i < n; i += 1) if (find(i) === i) groups += 1;\nconsole.log(groups);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Greedy",
+      "Sorting",
+      "Intervals"
+    ]
+  },
+  {
+    "slug": "b2-greedy-refuel-stops",
+    "code": "A",
+    "title": "أقل عدد محطات وقود",
+    "title_en": "Fewest Refuel Stops",
+    "topic": "Greedy",
+    "difficulty": "Hard",
+    "statement_ar": "## المسألة\n\nعايز تسافر مسافة target وخزان عربيتك بيبدأ بـ startFuel. على الطريق فيه n محطة، كل محطة ليها مسافة من البداية وكمية وقود تقدر تاخدها لو وقفت عندها.\n\nعايز توصل لنهاية الطريق بأقل عدد وقفات. لو مش ممكن توصل اطبع 1- . مثال: المسافة 100 والوقود 10، ومحطات عند 10 و20 و30 و60 فيها 60 و30 و30 و40، فالحل وقفة واحدة عند المحطة اللي عند 10.",
+    "statement_en": "## Problem\n\nYou want to travel a distance of target and your car starts with startFuel litres. There are n stations on the way, each with a distance from the start and an amount of fuel available if you stop there.\n\nFind the fewest stops that get you to the end. Print -1 when the trip is impossible. Example: target 100 with 10 litres and stations at 10, 20, 30 and 60 holding 60, 30, 30 and 40 litres needs one stop.",
+    "input_format": "السطر الأول فيه target و startFuel و n. بعدهم n سطر، كل سطر فيه مسافة المحطة والوقود اللي فيها.",
+    "input_format_en": "The first line has target, startFuel and n. Then n lines follow, each with the station distance and its fuel.",
+    "output_format": "اطبع عدد صحيح واحد: أقل عدد وقفات، أو 1- لو مستحيل.",
+    "output_format_en": "Print one integer: the fewest stops, or -1 when impossible.",
+    "constraints": [
+      "1 ≤ target ≤ 1,000",
+      "0 ≤ startFuel ≤ 1,000",
+      "1 ≤ n ≤ 500",
+      "0 ≤ مسافة المحطة < target",
+      "0 ≤ وقود المحطة ≤ 500",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 <= target <= 1,000",
+      "0 <= startFuel <= 1,000",
+      "1 <= n <= 500",
+      "0 <= station distance < target",
+      "0 <= station fuel <= 500",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 400,
+    "samples": [
+      {
+        "input": "100 10 4\n10 60\n20 30\n30 30\n60 40\n",
+        "output": "2\n",
+        "explanation_ar": "أول محطة فيها أكبر وقود في المتناول فبنقف عندها.",
+        "explanation_en": "The first station holds the most fuel in reach, so we stop there."
+      },
+      {
+        "input": "100 10 1\n90 50\n",
+        "output": "-1\n",
+        "explanation_ar": "المحطة أبعد من مدى الخزان فمش هنوصلها.",
+        "explanation_en": "The only station is beyond the first tank of fuel."
+      }
+    ],
+    "tests": [
+      {
+        "input": "100 10 4\n10 60\n20 30\n30 30\n60 40\n",
+        "is_sample": true
+      },
+      {
+        "input": "100 10 1\n90 50\n",
+        "is_sample": true
+      },
+      {
+        "input": "10 10 1\n5 5\n"
+      },
+      {
+        "input": "10 0 1\n1 10\n"
+      },
+      {
+        "input": "50 20 2\n10 10\n40 30\n"
+      },
+      {
+        "input": "30 15 2\n10 20\n20 5\n"
+      },
+      {
+        "input": "100 5 3\n5 5\n10 5\n15 5\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "الترتيب",
+        "text": "رتّب المحطات حسب مسافتها من البداية."
+      },
+      {
+        "level": 10,
+        "title": "المدى",
+        "text": "من كل نقطة وصلت لها، شوف كل المحطات اللي جوه مدى الوقود الحالي."
+      },
+      {
+        "level": 20,
+        "title": "الاختيار",
+        "text": "اختار المحطة اللي فيها أكبر وقود، وده أفضل من أي محطة أقل."
+      }
+    ],
+    "solution": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst [target, startFuel, n] = lines[0].trim().split(/\\s+/).map(Number);\nconst st = [];\nfor (let i = 0; i < n; i += 1) {\n  const [pos, fuel] = lines[1 + i].trim().split(/\\s+/).map(Number);\n  st.push([pos, fuel]);\n}\nst.sort((a, b) => a[0] - b[0]);\nlet covered = startFuel;\nlet stops = 0;\nconst used = new Array(n).fill(false);\nwhile (covered < target) {\n  let pick = -1;\n  let best = -1;\n  for (let j = 0; j < n; j += 1) {\n    if (!used[j] && st[j][0] <= covered && st[j][1] > best) {\n      best = st[j][1];\n      pick = j;\n    }\n  }\n  if (pick === -1) {\n    stops = -1;\n    break;\n  }\n  used[pick] = true;\n  covered += st[pick][1];\n  stops += 1;\n}\nconsole.log(stops);",
+    "brute": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst [target, startFuel, n] = lines[0].trim().split(/\\s+/).map(Number);\nconst st = [];\nfor (let i = 0; i < n; i += 1) {\n  const [pos, fuel] = lines[1 + i].trim().split(/\\s+/).map(Number);\n  st.push([pos, fuel]);\n}\nlet frontier = new Map();\nfrontier.set(0, startFuel);\nlet stops = 0;\nlet answer = -1;\nwhile (frontier.size > 0) {\n  for (const [pos, fuel] of frontier) {\n    if (pos + fuel >= target) answer = stops;\n  }\n  if (answer !== -1) break;\n  const next = new Map();\n  for (const [pos, fuel] of frontier) {\n    for (const [p, f] of st) {\n      if (p > pos && p <= pos + fuel) {\n        if (!next.has(p) || next.get(p) < f) next.set(p, f);\n      }\n    }\n  }\n  frontier = next;\n  stops += 1;\n}\nconsole.log(answer);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Greedy",
+      "Sorting"
+    ]
+  },
+  {
+    "slug": "b2-greedy-job-deadlines",
+    "code": "A",
+    "title": "أرباح المهام بمواعيد",
+    "title_en": "Job Profits with Deadlines",
+    "topic": "Greedy",
+    "difficulty": "Hard",
+    "statement_ar": "## المسألة\n\nمعاك n مهمة، كل مهمة بتاخد وحدة زمن واحدة بس، وليها موعد نهائي وربح. تقدر تنفذ مهمة واحدة في كل وحدة زمن، والتنفيذ يبدأ من الزمن 1.\n\nعايز أكبر ربح ممكن من المهام اللي تنفذها قبل مواعيدها. مثال: مهمتين، الأولى موعدها 1 وربحها 20، والتانية موعدها 2 وربحها 30، فتنفذ الاتنين وتربح 50. لكن لو التانية موعدها 1 كمان، تختار اللي ربحها 30 بس.",
+    "statement_en": "## Problem\n\nYou have n jobs, each taking one unit of time, each with a deadline and a profit. You can run one job per unit of time, starting at time 1.\n\nFind the largest total profit from jobs finished before their deadlines. Example: with profits 20 and 30 and deadlines 1 and 2 you run both for 50, but if both deadlines are 1 you take only the 30.",
+    "input_format": "السطر الأول فيه n. بعدهم n سطر، كل سطر فيه الموعد النهائي للمهمة وربحها.",
+    "input_format_en": "The first line has n. Then n lines follow, each with the job deadline and its profit.",
+    "output_format": "اطبع عدد صحيح واحد: أكبر ربح ممكن.",
+    "output_format_en": "Print one integer: the largest total profit.",
+    "constraints": [
+      "1 ≤ n ≤ 1,000",
+      "1 ≤ الموعد ≤ 1,000",
+      "1 ≤ الربح ≤ 10,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 <= n <= 1,000",
+      "1 <= deadline <= 1,000",
+      "1 <= profit <= 10,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 400,
+    "samples": [
+      {
+        "input": "2\n1 20\n2 30\n",
+        "output": "50\n",
+        "explanation_ar": "الاتنين ينفعوا في وحدتين زمن مختلفين.",
+        "explanation_en": "Both fit into two different time slots."
+      },
+      {
+        "input": "2\n1 20\n1 30\n",
+        "output": "30\n",
+        "explanation_ar": "موعد واحد بس متاح، فبناخد الأكبر ربحًا.",
+        "explanation_en": "Only one slot is available, so the richer job wins."
+      }
+    ],
+    "tests": [
+      {
+        "input": "2\n1 20\n2 30\n",
+        "is_sample": true
+      },
+      {
+        "input": "2\n1 20\n1 30\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n1 5\n"
+      },
+      {
+        "input": "3\n1 5\n1 6\n1 7\n"
+      },
+      {
+        "input": "3\n1 10\n2 20\n3 30\n"
+      },
+      {
+        "input": "4\n2 5\n1 9\n2 6\n1 4\n"
+      },
+      {
+        "input": "3\n3 4\n1 5\n3 9\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "الترتيب",
+        "text": "رتّب المهام حسب الربح تنازليًا."
+      },
+      {
+        "level": 10,
+        "title": "المكان",
+        "text": "لكل مهمة، دوّر على آخر وحدة زمن فاضية قبل موعدها."
+      },
+      {
+        "level": 20,
+        "title": "القبول",
+        "text": "لو لقيت مكان فاضي نزّل المهمة فيه وزوّد الربح، وإلا سيبها."
+      }
+    ],
+    "solution": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst n = Number(lines[0].trim());\nconst jobs = [];\nlet maxDeadline = 0;\nfor (let i = 0; i < n; i += 1) {\n  const [d, p] = lines[1 + i].trim().split(/\\s+/).map(Number);\n  jobs.push([p, d]);\n  if (d > maxDeadline) maxDeadline = d;\n}\njobs.sort((a, b) => b[0] - a[0]);\nconst slot = new Array(maxDeadline + 1).fill(false);\nlet profit = 0;\nfor (const [p, d] of jobs) {\n  for (let t = Math.min(d, maxDeadline); t >= 1; t -= 1) {\n    if (!slot[t]) {\n      slot[t] = true;\n      profit += p;\n      break;\n    }\n  }\n}\nconsole.log(profit);",
+    "brute": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst n = Number(lines[0].trim());\nconst jobs = [];\nfor (let i = 0; i < n; i += 1) {\n  const [d, p] = lines[1 + i].trim().split(/\\s+/).map(Number);\n  jobs.push([d, p]);\n}\nlet best = 0;\nfor (let mask = 0; mask < 1 << n; mask += 1) {\n  const chosen = [];\n  let profit = 0;\n  for (let i = 0; i < n; i += 1) {\n    if (((mask >>> i) & 1) === 1) {\n      chosen.push(jobs[i]);\n      profit += jobs[i][1];\n    }\n  }\n  if (profit <= best) continue;\n  chosen.sort((a, b) => a[0] - b[0]);\n  let ok = true;\n  for (let i = 0; i < chosen.length; i += 1) {\n    if (chosen[i][0] < i + 1) {\n      ok = false;\n      break;\n    }\n  }\n  if (ok) best = profit;\n}\nconsole.log(best);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Greedy",
+      "Sorting"
+    ]
+  },
+  {
+    "slug": "b2-greedy-group-ones",
+    "code": "A",
+    "title": "تجميع الآحاد في مكان واحد",
+    "title_en": "Grouping the Ones Together",
+    "topic": "Greedy",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nمعاك مصفوفة فيها أصفار وآحاد بس. في خطوة واحدة تقدر تبدّل أي عنصرين في المصفوفة.\n\nعايز أقل عدد تبديلات تخلي كل الآحاد متجمعين في مكان واحد متواصل، من غير أصفار بينهم. مثال: 1 0 0 1 1، عدد الآحاد 3، أحسن نافذة بتاخد 1 و1 و0 فمحتاج تبديل واحد بس. أما 1 0 1 0 1 فمحتاج تبديلين.",
+    "statement_en": "## Problem\n\nYou are given an array holding only zeros and ones. One move swaps any two elements.\n\nFind the fewest swaps that make all the ones sit together in one block, with no zeros between them. Example: 1 0 0 1 1 needs one swap, since the best block holds two ones and one zero, while 1 0 1 0 1 needs two.",
+    "input_format": "السطر الأول فيه n. السطر التاني فيه n عدد صحيح، كل واحد صفر أو واحد.",
+    "input_format_en": "The first line has n. The second line has n integers, each zero or one.",
+    "output_format": "اطبع عدد صحيح واحد: أقل عدد تبديلات.",
+    "output_format_en": "Print one integer: the fewest swaps.",
+    "constraints": [
+      "1 ≤ n ≤ 2,000",
+      "كل قيمة صفر أو واحد",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 <= n <= 2,000",
+      "every value is zero or one",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "5\n1 0 0 1 1\n",
+        "output": "1\n",
+        "explanation_ar": "أحسن نافذة فيها آحاد أكتر، فمحتاج تبديل واحد.",
+        "explanation_en": "The best window holds the most ones, so one swap suffices."
+      },
+      {
+        "input": "5\n1 1 1 1 1\n",
+        "output": "0\n",
+        "explanation_ar": "كلهم آحاد متجمعين أصلاً.",
+        "explanation_en": "All values are already grouped."
+      }
+    ],
+    "tests": [
+      {
+        "input": "5\n1 0 0 1 1\n",
+        "is_sample": true
+      },
+      {
+        "input": "5\n1 1 1 1 1\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n0\n"
+      },
+      {
+        "input": "2\n0 0\n"
+      },
+      {
+        "input": "4\n1 0 1 0\n"
+      },
+      {
+        "input": "6\n0 1 0 1 0 1\n"
+      },
+      {
+        "input": "5\n1 0 1 1 0\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "العدد",
+        "text": "احسب عدد الآحاد الكلي k."
+      },
+      {
+        "level": 10,
+        "title": "النافذة",
+        "text": "أي حل بيحط الآحاد في نافذة طولها k، فالمطلوب نافذة فيها أقل عدد أصفار."
+      },
+      {
+        "level": 20,
+        "title": "الحساب",
+        "text": "استخدم مجموع تراكمي تجيب بيه عدد الآحاد في كل نافذة بسرعة."
+      }
+    ],
+    "solution": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst n = Number(lines[0].trim());\nconst a = lines[1].trim().split(/\\s+/).map(Number).slice(0, n);\nconst ones = a.reduce((acc, v) => acc + v, 0);\nif (ones === 0 || ones === n) {\n  console.log(0);\n} else {\n  const prefix = new Array(n + 1).fill(0);\n  for (let i = 0; i < n; i += 1) prefix[i + 1] = prefix[i] + a[i];\n  let best = Infinity;\n  for (let start = 0; start + ones <= n; start += 1) {\n    const zeros = ones - (prefix[start + ones] - prefix[start]);\n    if (zeros < best) best = zeros;\n  }\n  console.log(best);\n}",
+    "brute": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst n = Number(lines[0].trim());\nconst a = lines[1].trim().split(/\\s+/).map(Number).slice(0, n);\nlet ones = 0;\nfor (const v of a) ones += v;\nif (ones === 0 || ones === n) {\n  console.log(0);\n} else {\n  let best = Infinity;\n  for (let start = 0; start + ones <= n; start += 1) {\n    let zeros = 0;\n    for (let i = start; i < start + ones; i += 1) if (a[i] === 0) zeros += 1;\n    if (zeros < best) best = zeros;\n  }\n  console.log(best);\n}",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Greedy",
+      "Sliding Window",
+      "Prefix Sum"
+    ]
+  },
+  {
+    "slug": "b2-greedy-pair-chain",
+    "code": "A",
+    "title": "أطول سلسلة أزواج",
+    "title_en": "Longest Pair Chain",
+    "topic": "Greedy",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nمعاك n زوج من الأعداد، كل زوج فيه بداية ونهاية والبداية أصغر من النهاية. تقدر تعمل سلسلة من الأزواج لو نهاية الزوج الأول أصغر من بداية الزوج اللي بعده.\n\nعايز أطول سلسلة ممكنة، ومش مهم ترتيب الأزواج في الإدخال. مثال: الأزواج (1,2) و(2,3) و(3,4)، أطول سلسلة (1,2) و(3,4) طولها 2، لأن (2,3) بيتداخل مع الاتنين.",
+    "statement_en": "## Problem\n\nYou are given n pairs of numbers, each with a start and an end where the start is smaller. A chain is built when the end of one pair is smaller than the start of the next.\n\nFind the longest possible chain, in any input order. Example: (1,2), (2,3) and (3,4) give the chain (1,2) and (3,4) of length 2.",
+    "input_format": "السطر الأول فيه n. بعدهم n سطر، كل سطر فيه بداية الزوج ونهايته.",
+    "input_format_en": "The first line has n. Then n lines follow, each with the pair start and end.",
+    "output_format": "اطبع عدد صحيح واحد: أطول سلسلة.",
+    "output_format_en": "Print one integer: the longest chain.",
+    "constraints": [
+      "1 ≤ n ≤ 1,000",
+      "0 ≤ البداية < النهاية ≤ 10,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 <= n <= 1,000",
+      "0 <= start < end <= 10,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "3\n1 2\n2 3\n3 4\n",
+        "output": "2\n",
+        "explanation_ar": "ناخد (1,2) و(3,4) لأن (2,3) بيتداخل مع الاتنين.",
+        "explanation_en": "We take (1,2) and (3,4), since (2,3) overlaps both."
+      },
+      {
+        "input": "2\n5 6\n1 2\n",
+        "output": "2\n",
+        "explanation_ar": "الزوج (1,2) قبل (5,6) مهما كان ترتيب الإدخال.",
+        "explanation_en": "The pair (1,2) comes before (5,6) whatever the input order."
+      }
+    ],
+    "tests": [
+      {
+        "input": "3\n1 2\n2 3\n3 4\n",
+        "is_sample": true
+      },
+      {
+        "input": "2\n5 6\n1 2\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n1 2\n"
+      },
+      {
+        "input": "3\n1 10\n2 3\n4 5\n"
+      },
+      {
+        "input": "4\n1 2\n3 4\n5 6\n7 8\n"
+      },
+      {
+        "input": "3\n1 2\n1 2\n1 2\n"
+      },
+      {
+        "input": "4\n2 3\n1 5\n6 7\n5 9\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "الترتيب",
+        "text": "رتّب الأزواج حسب نهايتها تصاعديًا."
+      },
+      {
+        "level": 10,
+        "title": "الاختيار",
+        "text": "خد الزوج اللي بدايته أكبر من نهاية آخر زوج مختار."
+      },
+      {
+        "level": 20,
+        "title": "السبب",
+        "text": "الزوج اللي بينتهي بدري بيسيب مساحة أكبر للأزواج اللي بعده."
+      }
+    ],
+    "solution": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst n = Number(lines[0].trim());\nconst pairs = [];\nfor (let i = 0; i < n; i += 1) {\n  const [a, b] = lines[1 + i].trim().split(/\\s+/).map(Number);\n  pairs.push([b, a]);\n}\npairs.sort((x, y) => x[0] - y[0] || x[1] - y[1]);\nlet last = -Infinity;\nlet chain = 0;\nfor (const [b, a] of pairs) {\n  if (a > last) {\n    chain += 1;\n    last = b;\n  }\n}\nconsole.log(chain);",
+    "brute": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst n = Number(lines[0].trim());\nconst pairs = [];\nfor (let i = 0; i < n; i += 1) {\n  const [a, b] = lines[1 + i].trim().split(/\\s+/).map(Number);\n  pairs.push([a, b]);\n}\npairs.sort((x, y) => x[0] - y[0] || x[1] - y[1]);\nconst dp = new Array(n).fill(1);\nlet best = 0;\nfor (let i = 0; i < n; i += 1) {\n  for (let j = 0; j < i; j += 1) {\n    if (pairs[j][1] < pairs[i][0] && dp[j] + 1 > dp[i]) dp[i] = dp[j] + 1;\n  }\n  if (dp[i] > best) best = dp[i];\n}\nconsole.log(best);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Greedy",
+      "Sorting",
+      "Intervals"
+    ]
+  },
+  {
+    "slug": "b2-greedy-bracket-swaps",
+    "code": "A",
+    "title": "تبديلات توازن الأقواس",
+    "title_en": "Swaps to Balance Brackets",
+    "topic": "Greedy",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nمعاك نص مكوّن من أقواس مربعة فاتحة وقافلة، وطوله عدد زوجي. في خطوة واحدة تقدر تبدّل مكان أي قوسين في النص.\n\nعايز أقل عدد تبديلات تخلي النص متوازن، يعني كل قوس فاتح ليه قافل بعده وعدد الفاتحين يساوي عدد القافلين في أي بادئة. مثال: النص ] [ محتاج تبديل واحد، والنص ] ] [ [ محتاج تبديل واحد كمان.",
+    "statement_en": "## Problem\n\nYou are given a string of opening and closing square brackets whose length is even. One move swaps the positions of any two brackets.\n\nFind the fewest swaps that make the string balanced, so every opening bracket closes later and no prefix has more closers than openers. Example: ][ needs one swap, and ]][[ needs one swap as well.",
+    "input_format": "سطر واحد فيه النص.",
+    "input_format_en": "One line with the string.",
+    "output_format": "اطبع عدد صحيح واحد: أقل عدد تبديلات.",
+    "output_format_en": "Print one integer: the fewest swaps.",
+    "constraints": [
+      "2 ≤ طول النص ≤ 2,000",
+      "الطول زوجي",
+      "الحروف أقواس مربعة بس",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "2 <= length of the string <= 2,000",
+      "the length is even",
+      "characters are square brackets only",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "][\n",
+        "output": "1\n",
+        "explanation_ar": "قوس قافل قبل الفاتح، فتبديل واحد يكفي.",
+        "explanation_en": "A closer comes first, so one swap fixes it."
+      },
+      {
+        "input": "[]][][\n",
+        "output": "1\n",
+        "explanation_ar": "الخلل في موضع واحد بس فمحتاج تبديل واحد.",
+        "explanation_en": "Only one position breaks the balance, so one swap is enough."
+      }
+    ],
+    "tests": [
+      {
+        "input": "][\n",
+        "is_sample": true
+      },
+      {
+        "input": "[]][][\n",
+        "is_sample": true
+      },
+      {
+        "input": "[]\n"
+      },
+      {
+        "input": "]][[\n"
+      },
+      {
+        "input": "[[]]\n"
+      },
+      {
+        "input": "]]]][[[[\n"
+      },
+      {
+        "input": "][][\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "العد",
+        "text": "امشي على النص واحسب التوازن، وكل قافل بيجي ومالكش فاتح قبله بيبقى خلل."
+      },
+      {
+        "level": 10,
+        "title": "العدد",
+        "text": "لو عدد الأخلاء b، فأقل تبديلات = (b + 1) / 2 بعد التقريب لتحت."
+      },
+      {
+        "level": 20,
+        "title": "السبب",
+        "text": "التبديل الواحد بيصلّح خللين في الغالب، ولو خلل واحد بس بيصلّحه لوحده."
+      }
+    ],
+    "solution": "const s = require('fs').readFileSync(0, 'utf8').trim();\nlet depth = 0;\nlet bad = 0;\nfor (const ch of s) {\n  if (ch === '[') depth += 1;\n  else if (depth > 0) depth -= 1;\n  else bad += 1;\n}\nconsole.log(Math.floor((bad + 1) / 2));",
+    "brute": "const s = require('fs').readFileSync(0, 'utf8').trim();\nconst arr = s.split('');\nconst balanced = (text) => {\n  let d = 0;\n  for (const ch of text) {\n    d += ch === '[' ? 1 : -1;\n    if (d < 0) return false;\n  }\n  return d === 0;\n};\nlet swaps = 0;\nwhile (!balanced(arr.join(''))) {\n  let d = 0;\n  let at = -1;\n  for (let i = 0; i < arr.length; i += 1) {\n    d += arr[i] === '[' ? 1 : -1;\n    if (d < 0) {\n      at = i;\n      break;\n    }\n  }\n  let from = arr.length - 1;\n  while (arr[from] !== '[') from -= 1;\n  const tmp = arr[at];\n  arr[at] = arr[from];\n  arr[from] = tmp;\n  swaps += 1;\n}\nconsole.log(swaps);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Greedy",
+      "Strings"
+    ]
+  },
+  {
+    "slug": "b2-greedy-ticket-queue",
+    "code": "A",
+    "title": "طابور التذاكر",
+    "title_en": "Standing in the Ticket Queue",
+    "topic": "Greedy",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nفيه n شخص واقفين في طابور، كل شخص عايز يشتري عدد معين من التذاكر. كل شخص بياخد تذكرة واحدة كل دورة، والطابور بيلف: بعد آخر واحد يرجع أول واحد لو لسه عايز تذاكر.\n\nعايز تعرف الشخص رقم k هيخلص امتى، يعني بعد كام تذكرة اتباعت من أول الطابور لحد ما ياخد آخر تذكرة ليه. مثال: 3 أشخاص عايزين 2 و1 و3، والشخص رقم 1 عايز 1، فالأول ياخد واحدة والتاني واحدة ويخلص، فالجواب 2.",
+    "statement_en": "## Problem\n\nn people stand in a queue, each wanting a certain number of tickets. Every person buys one ticket per round, and the queue wraps around: after the last person it returns to the first while anyone still wants tickets.\n\nFind when person k finishes, meaning how many tickets have been sold when they take their last one. Example: three people wanting 2, 1 and 3 tickets, with person index 1 wanting a single ticket, finishes after two tickets.",
+    "input_format": "السطر الأول فيه n و k. السطر التاني فيه n عدد صحيح: عدد التذاكر اللي كل شخص عايزها.",
+    "input_format_en": "The first line has n and k. The second line has n integers with the tickets each person wants.",
+    "output_format": "اطبع عدد صحيح واحد: عدد التذاكر المباعة لحد ما الشخص k يخلص.",
+    "output_format_en": "Print one integer: the number of tickets sold when person k finishes.",
+    "constraints": [
+      "1 ≤ n ≤ 1,000",
+      "0 ≤ k < n",
+      "1 ≤ عدد التذاكر ≤ 1,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 <= n <= 1,000",
+      "0 <= k < n",
+      "1 <= tickets wanted <= 1,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "3 1\n2 1 3\n",
+        "output": "2\n",
+        "explanation_ar": "الأول ياخد تذكرة والتاني ياخد تذكرة ويخلص.",
+        "explanation_en": "The first person buys one and person k buys one and finishes."
+      },
+      {
+        "input": "2 0\n5 1\n",
+        "output": "6\n",
+        "explanation_ar": "الأول محتاج خمس تذاكر، والتاني بيخلص بعد أول دورة.",
+        "explanation_en": "The first person needs five tickets and the second finishes after one round."
+      }
+    ],
+    "tests": [
+      {
+        "input": "3 1\n2 1 3\n",
+        "is_sample": true
+      },
+      {
+        "input": "2 0\n5 1\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 0\n1\n"
+      },
+      {
+        "input": "2 1\n1 1\n"
+      },
+      {
+        "input": "3 0\n1 2 3\n"
+      },
+      {
+        "input": "4 2\n3 3 3 3\n"
+      },
+      {
+        "input": "2 0\n1 5\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "الدورات",
+        "text": "الشخص k بياخد تذكرة في كل دورة لحد ما يخلص."
+      },
+      {
+        "level": 10,
+        "title": "اللي قبله",
+        "text": "كل واحد قبله بياخد أقل عدد من تذاكره وتذاكر k."
+      },
+      {
+        "level": 20,
+        "title": "اللي بعده",
+        "text": "كل واحد بعده بياخد أقل عدد، بس بواحد أقل من تذاكر k لأنه بيقف قبل ما يكمل الدورة الأخيرة."
+      }
+    ],
+    "solution": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst [n, k] = lines[0].trim().split(/\\s+/).map(Number);\nconst tickets = lines[1].trim().split(/\\s+/).map(Number).slice(0, n);\nconst mine = tickets[k];\nlet total = mine;\nfor (let i = 0; i < k; i += 1) total += Math.min(tickets[i], mine);\nfor (let i = k + 1; i < n; i += 1) total += Math.min(tickets[i], mine - 1);\nconsole.log(total);",
+    "brute": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst [n, k] = lines[0].trim().split(/\\s+/).map(Number);\nconst tickets = lines[1].trim().split(/\\s+/).map(Number).slice(0, n);\nlet time = 0;\nwhile (tickets[k] > 0) {\n  for (let i = 0; i < n; i += 1) {\n    if (tickets[i] > 0) {\n      tickets[i] -= 1;\n      time += 1;\n      if (tickets[k] === 0) break;\n    }\n  }\n}\nconsole.log(time);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Greedy",
+      "Simulation"
+    ]
+  },
+  {
+    "slug": "b2-greedy-non-decreasing",
+    "code": "A",
+    "title": "تكلفة الترتيب غير المتناقص",
+    "title_en": "Cost of a Non-Decreasing Array",
+    "topic": "Greedy",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nمعاك مصفوفة أعداد صحيحة. في خطوة واحدة تقدر تزوّد أي عنصر بواحد، ومش مسموح تقلّل أي عنصر.\n\nعايز أقل عدد خطوات تخلي المصفوفة غير متناقصة، يعني كل عنصر أكبر من أو يساوي اللي قبله. مثال: 3 و2 و1 محتاج 3 خطوات: نرفع 2 لـ 3 (خطوة) و1 لـ 3 (خطوتين).",
+    "statement_en": "## Problem\n\nYou are given an array of integers. One move raises any element by one, and you may never lower an element.\n\nFind the fewest moves that make the array non-decreasing, meaning every element is at least the one before it. Example: 3, 2, 1 needs three moves: raise the 2 to 3 and the 1 to 3.",
+    "input_format": "السطر الأول فيه n. السطر التاني فيه n عدد صحيح.",
+    "input_format_en": "The first line has n. The second line has n integers.",
+    "output_format": "اطبع عدد صحيح واحد: أقل عدد خطوات.",
+    "output_format_en": "Print one integer: the fewest moves.",
+    "constraints": [
+      "1 ≤ n ≤ 1,000",
+      "0 ≤ كل قيمة ≤ 1,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 <= n <= 1,000",
+      "0 <= every value <= 1,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "3\n3 2 1\n",
+        "output": "3\n",
+        "explanation_ar": "كل عنصر لازم يوصل لقيمة اللي قبله أو أعلى.",
+        "explanation_en": "Every element has to reach at least the value before it."
+      },
+      {
+        "input": "3\n1 2 3\n",
+        "output": "0\n",
+        "explanation_ar": "المصفوفة غير متناقصة أصلاً.",
+        "explanation_en": "The array is already non-decreasing."
+      }
+    ],
+    "tests": [
+      {
+        "input": "3\n3 2 1\n",
+        "is_sample": true
+      },
+      {
+        "input": "3\n1 2 3\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n5\n"
+      },
+      {
+        "input": "2\n1 1\n"
+      },
+      {
+        "input": "4\n1 1 1 1\n"
+      },
+      {
+        "input": "3\n5 4 3\n"
+      },
+      {
+        "input": "5\n1 3 2 4 3\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "المرور",
+        "text": "امشي من الشمال لليمين واحتفظ بآخر قيمة اتظبطت."
+      },
+      {
+        "level": 10,
+        "title": "الرفع",
+        "text": "لو العنصر أصغر من اللي قبله، ارفعه لقيمة اللي قبله."
+      },
+      {
+        "level": 20,
+        "title": "الجمع",
+        "text": "اجمع الفروق، وكل فرق هو عدد الخطوات اللازمة."
+      }
+    ],
+    "solution": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst n = Number(lines[0].trim());\nconst a = lines[1].trim().split(/\\s+/).map(Number).slice(0, n);\nlet moves = 0;\nfor (let i = 1; i < n; i += 1) {\n  if (a[i] < a[i - 1]) {\n    moves += a[i - 1] - a[i];\n    a[i] = a[i - 1];\n  }\n}\nconsole.log(moves);",
+    "brute": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst n = Number(lines[0].trim());\nconst a = lines[1].trim().split(/\\s+/).map(Number).slice(0, n);\nconst sorted = () => {\n  for (let i = 1; i < n; i += 1) if (a[i] < a[i - 1]) return false;\n  return true;\n};\nlet moves = 0;\nwhile (!sorted()) {\n  for (let i = 1; i < n; i += 1) {\n    if (a[i] < a[i - 1]) {\n      a[i] += 1;\n      moves += 1;\n      break;\n    }\n  }\n}\nconsole.log(moves);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Greedy",
+      "Arrays"
+    ]
+  },
+  {
+    "slug": "b2-greedy-h-index",
+    "code": "A",
+    "title": "مؤشر h للباحث",
+    "title_en": "The Researcher h-Index",
+    "topic": "Greedy",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nباحث عنده n ورقة بحثية، وكل ورقة ليها عدد اقتباسات. مؤشر h معناه إن فيه h ورقة على الأقل كل واحدة منهم اتقتبست h مرة على الأقل، والباقي مش مهم.\n\nعايز أكبر قيمة ممكنة لـ h. مثال: اقتباسات 3 و0 و6 و1 و5، فمؤشر h = 3 لأن فيه 3 ورقات على الأقل عندهم 3 اقتباسات. ولو الاقتباسات 1 و1 و1، فمؤشر h = 1.",
+    "statement_en": "## Problem\n\nA researcher has n papers, each with a number of citations. The h-index is the largest h such that at least h papers each have at least h citations.\n\nFind the largest possible h. Example: citations 3, 0, 6, 1, 5 give h = 3, while 1, 1, 1 give h = 1.",
+    "input_format": "السطر الأول فيه n. السطر التاني فيه n عدد صحيح: اقتباسات كل ورقة.",
+    "input_format_en": "The first line has n. The second line has n integers with the citations of each paper.",
+    "output_format": "اطبع عدد صحيح واحد: مؤشر h.",
+    "output_format_en": "Print one integer: the h-index.",
+    "constraints": [
+      "1 ≤ n ≤ 2,000",
+      "0 ≤ كل عدد اقتباسات ≤ 10,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 <= n <= 2,000",
+      "0 <= citations <= 10,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "5\n3 0 6 1 5\n",
+        "output": "3\n",
+        "explanation_ar": "تلات ورقات عندهم 3 اقتباسات على الأقل.",
+        "explanation_en": "Three papers have at least three citations."
+      },
+      {
+        "input": "3\n1 1 1\n",
+        "output": "1\n",
+        "explanation_ar": "h = 1 لأن مفيش ورقتين عندهم اقتباسين.",
+        "explanation_en": "h is 1 because no two papers have two citations."
+      }
+    ],
+    "tests": [
+      {
+        "input": "5\n3 0 6 1 5\n",
+        "is_sample": true
+      },
+      {
+        "input": "3\n1 1 1\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n0\n"
+      },
+      {
+        "input": "1\n100\n"
+      },
+      {
+        "input": "4\n0 0 0 0\n"
+      },
+      {
+        "input": "4\n10 10 10 10\n"
+      },
+      {
+        "input": "6\n5 5 5 5 5 5\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "الترتيب",
+        "text": "رتّب الاقتباسات تنازليًا."
+      },
+      {
+        "level": 10,
+        "title": "الفحص",
+        "text": "أول ورقة في الترتيب رقمها 1، والتانية رقمها 2 وهكذا."
+      },
+      {
+        "level": 20,
+        "title": "النتيجة",
+        "text": "أكبر رقم ورقة قيمتها أكبر من أو تساوي رقمها هو مؤشر h."
+      }
+    ],
+    "solution": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst n = Number(lines[0].trim());\nconst c = lines[1].trim().split(/\\s+/).map(Number).slice(0, n).sort((x, y) => y - x);\nlet h = 0;\nfor (let i = 0; i < n; i += 1) {\n  if (c[i] >= i + 1) h = i + 1;\n}\nconsole.log(h);",
+    "brute": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst n = Number(lines[0].trim());\nconst c = lines[1].trim().split(/\\s+/).map(Number).slice(0, n);\nlet h = 0;\nfor (let candidate = n; candidate >= 0; candidate -= 1) {\n  let count = 0;\n  for (const v of c) if (v >= candidate) count += 1;\n  if (count >= candidate) {\n    h = candidate;\n    break;\n  }\n}\nconsole.log(h);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Greedy",
+      "Sorting"
+    ]
+  },
+  {
+    "slug": "b2-greedy-furthest-colors",
+    "code": "A",
+    "title": "أبعد بيتين بألوان مختلفة",
+    "title_en": "Furthest Houses of Different Colors",
+    "topic": "Greedy",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nفيه n بيت على خط مستقيم، كل بيت ليه لون. عايز تختار بيتين مختلفين في اللون بحيث المسافة بينهم تبقى أكبر ما يمكن.\n\nالمسافة هي الفرق بين أرقام البيتين. لو كل البيوت بنفس اللون اطبع 1- . مثال: الألوان 1 و1 و2 و3، أبعد بيتين هما الأول (لون 1) والرابع (لون 3) بمسافة 3.",
+    "statement_en": "## Problem\n\nn houses stand on a line, each painted a color. Choose two houses with different colors so the distance between them is as large as possible.\n\nThe distance is the difference between their indices. Print -1 when every house has the same color. Example: colors 1, 1, 2, 3 give the first and last houses, a distance of 3.",
+    "input_format": "السطر الأول فيه n. السطر التاني فيه n عدد صحيح يمثلون ألوان البيوت.",
+    "input_format_en": "The first line has n. The second line has n integers with the house colors.",
+    "output_format": "اطبع عدد صحيح واحد: أكبر مسافة، أو 1- لو كل الألوان واحدة.",
+    "output_format_en": "Print one integer: the largest distance, or -1 when all colors match.",
+    "constraints": [
+      "2 ≤ n ≤ 2,000",
+      "1 ≤ كل لون ≤ 1,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "2 <= n <= 2,000",
+      "1 <= every color <= 1,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "4\n1 1 2 3\n",
+        "output": "3\n",
+        "explanation_ar": "أبعد بيتين لونهم مختلف هما الأول والرابع.",
+        "explanation_en": "The first and last houses have different colors."
+      },
+      {
+        "input": "3\n5 5 5\n",
+        "output": "-1\n",
+        "explanation_ar": "كل الألوان واحدة فمفيش زوج مختلف.",
+        "explanation_en": "Every color matches, so no valid pair exists."
+      }
+    ],
+    "tests": [
+      {
+        "input": "4\n1 1 2 3\n",
+        "is_sample": true
+      },
+      {
+        "input": "3\n5 5 5\n",
+        "is_sample": true
+      },
+      {
+        "input": "2\n1 2\n"
+      },
+      {
+        "input": "2\n1 1\n"
+      },
+      {
+        "input": "5\n1 2 1 2 1\n"
+      },
+      {
+        "input": "3\n2 2 1\n"
+      },
+      {
+        "input": "6\n3 3 3 1 3 3\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "الأول",
+        "text": "أبعد مسافة ممكنة بتبدأ من البيت الأول أو تنتهي عند البيت الأخير."
+      },
+      {
+        "level": 10,
+        "title": "الفحص",
+        "text": "دوّر على آخر بيت لونه مختلف عن الأول، وأول بيت لونه مختلف عن الأخير."
+      },
+      {
+        "level": 20,
+        "title": "المقارنة",
+        "text": "اطبع أكبر مسافة من الاتنين."
+      }
+    ],
+    "solution": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst n = Number(lines[0].trim());\nconst c = lines[1].trim().split(/\\s+/).map(Number).slice(0, n);\nif (n === 1) {\n  console.log(-1);\n} else {\n  let best = -1;\n  for (let i = 1; i < n; i += 1) {\n    if (c[i] !== c[0] && i > best) best = i;\n  }\n  for (let i = n - 2; i >= 0; i -= 1) {\n    const dist = n - 1 - i;\n    if (c[i] !== c[n - 1] && dist > best) best = dist;\n  }\n  console.log(best);\n}",
+    "brute": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst n = Number(lines[0].trim());\nconst c = lines[1].trim().split(/\\s+/).map(Number).slice(0, n);\nlet best = -1;\nfor (let i = 0; i < n; i += 1) {\n  for (let j = i + 1; j < n; j += 1) {\n    if (c[i] !== c[j] && j - i > best) best = j - i;\n  }\n}\nconsole.log(best);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Greedy",
+      "Arrays"
+    ]
+  },
+  {
+    "slug": "b2-greedy-water-bottles",
+    "code": "A",
+    "title": "زجاجات المياه الفارغة",
+    "title_en": "Trading Empty Water Bottles",
+    "topic": "Greedy",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nمعاك عدد من زجاجات المياه الممتلئة. كل مرة تشرب زجاجة بتبقى فاضية، وتقدر تجمع عدد معين من الزجاجات الفارغة وتستبدلهم بزجاجة ممتلئة واحدة.\n\nعايز أكبر عدد زجاجات تقدر تشربه في الآخر. مثال: 9 زجاجات ممتلئة، وكل 3 فاضية بتتبدل بواحدة ممتلئة، فتشرب 13 زجاجة. لكن لو كل 2 فاضية بواحدة، تشرب 17.",
+    "statement_en": "## Problem\n\nYou start with some full water bottles. Drinking one leaves an empty bottle, and a fixed number of empty bottles can be traded for one full bottle.\n\nFind the most bottles you can drink in total. Example: 9 full bottles trading 3 empties for one full bottle give 13 drinks, while trading 2 empties gives 17.",
+    "input_format": "سطر واحد فيه عدد الزجاجات الممتلئة وعدد الفاضية المطلوب للاستبدال.",
+    "input_format_en": "One line with the number of full bottles and the empties needed for one trade.",
+    "output_format": "اطبع عدد صحيح واحد: أكبر عدد زجاجات تتشرب.",
+    "output_format_en": "Print one integer: the most bottles you can drink.",
+    "constraints": [
+      "1 ≤ عدد الزجاجات ≤ 100",
+      "2 ≤ الفاضي المطلوب ≤ 100",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 <= number of bottles <= 100",
+      "2 <= empties needed <= 100",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "9 3\n",
+        "output": "13\n",
+        "explanation_ar": "كل 3 فاضية بتدي واحدة ممتلئة لحد ما الفاضي يقل عن 3.",
+        "explanation_en": "Every three empties yield a full bottle until fewer than three remain."
+      },
+      {
+        "input": "9 2\n",
+        "output": "17\n",
+        "explanation_ar": "الاستبدال بواحدة لكل اتنين فاضي بيدي 17 زجاجة.",
+        "explanation_en": "Trading two empties at a time yields 17 drinks."
+      }
+    ],
+    "tests": [
+      {
+        "input": "9 3\n",
+        "is_sample": true
+      },
+      {
+        "input": "9 2\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 2\n"
+      },
+      {
+        "input": "2 2\n"
+      },
+      {
+        "input": "3 3\n"
+      },
+      {
+        "input": "10 4\n"
+      },
+      {
+        "input": "15 2\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "الدورة",
+        "text": "احسب كام زجاجة ممتلئة جديدة تقدر تجيبها من الفاضي اللي معاك."
+      },
+      {
+        "level": 10,
+        "title": "الباقي",
+        "text": "الفاضي اللي مش كفاية بيتضاف على الفاضي الجديد بعد الشرب."
+      },
+      {
+        "level": 20,
+        "title": "التوقف",
+        "text": "لما الفاضي يبقى أقل من المطلوب، زوّد الباقي على المجموع."
+      }
+    ],
+    "solution": "const line = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst full = line[0];\nconst exchange = line[1];\nlet bottles = full;\nlet drunk = 0;\nwhile (bottles >= exchange) {\n  const fresh = Math.floor(bottles / exchange);\n  drunk += fresh * exchange;\n  bottles = bottles % exchange + fresh;\n}\ndrunk += bottles;\nconsole.log(drunk);",
+    "brute": "const line = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst full = line[0];\nconst exchange = line[1];\nif (exchange <= 1) {\n  console.log(full);\n} else {\n  console.log(full + Math.floor((full - 1) / (exchange - 1)));\n}",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Greedy",
+      "Math",
+      "Simulation"
+    ]
+  }
+]

@@ -1,0 +1,912 @@
+[
+  {
+    "slug": "b2-bs-value-range",
+    "code": "A",
+    "title": "أول وآخر موضع لقيمة",
+    "title_en": "First and Last Position",
+    "topic": "Binary Search",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nمعاك مصفوفة مرتبة تصاعديًا فيها قيم متكررة، وعندك قيمة. عايز أول موضع وآخر موضع بتحصل فيهم القيمة دي.\n\nلو القيمة مش موجودة اطبع 1- و1- . مثال: المصفوفة 5 و7 و7 و8 و8 و10 والقيمة 8، أول موضع 3 وآخر موضع 4. لكن القيمة 6 مش موجودة خالص.",
+    "statement_en": "## Problem\n\nYou are given a sorted array with repeated values and a target. Find the first and the last index holding that value.\n\nWhen the value is absent print -1 and -1. Example: 5, 7, 7, 8, 8, 10 with target 8 answers 3 and 4, while 6 is absent.",
+    "input_format": "السطر الأول فيه n والقيمة. السطر التاني فيه n عدد صحيح مرتب تصاعديًا.",
+    "input_format_en": "The first line has n and the target. The second line has n integers in increasing order.",
+    "output_format": "اطبع الموضعين مفصولين بمسافة، أو 1- و1- لو القيمة مش موجودة.",
+    "output_format_en": "Print both indices separated by a space, or -1 and -1 when absent.",
+    "constraints": [
+      "1 ≤ n ≤ 100,000",
+      "-1,000,000 ≤ كل قيمة ≤ 1,000,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 <= n <= 100,000",
+      "-1,000,000 <= every value <= 1,000,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "6 8\n5 7 7 8 8 10\n",
+        "output": "3 4\n",
+        "explanation_ar": "القيمة 8 بتاخد الموضعين 3 و4.",
+        "explanation_en": "The value 8 fills indices 3 and 4."
+      },
+      {
+        "input": "6 6\n5 7 7 8 8 10\n",
+        "output": "-1 -1\n",
+        "explanation_ar": "القيمة 6 مش موجودة فالجواب 1- و1-.",
+        "explanation_en": "The value 6 never appears, so the answer is -1 and -1."
+      }
+    ],
+    "tests": [
+      {
+        "input": "6 8\n5 7 7 8 8 10\n",
+        "is_sample": true
+      },
+      {
+        "input": "6 6\n5 7 7 8 8 10\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 5\n5\n"
+      },
+      {
+        "input": "1 6\n5\n"
+      },
+      {
+        "input": "4 2\n1 2 2 3\n"
+      },
+      {
+        "input": "5 1\n1 1 1 1 1\n"
+      },
+      {
+        "input": "3 9\n7 8 9\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "البداية",
+        "text": "دوّر على أول موضع فيه القيمة ببحث ثنائي."
+      },
+      {
+        "level": 10,
+        "title": "النهاية",
+        "text": "دوّر على أول موضع فيه قيمة أكبر من القيمة المطلوبة."
+      },
+      {
+        "level": 20,
+        "title": "الطرح",
+        "text": "الموضع اللي قبل الأخير هو آخر تكرار."
+      }
+    ],
+    "solution": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst [n, target] = lines[0].trim().split(/\\s+/).map(Number);\nconst a = lines[1].trim().split(/\\s+/).map(Number).slice(0, n);\nconst bound = (strict) => {\n  let lo = 0;\n  let hi = n;\n  while (lo < hi) {\n    const mid = Math.floor((lo + hi) / 2);\n    const ok = strict ? a[mid] > target : a[mid] >= target;\n    if (ok) hi = mid;\n    else lo = mid + 1;\n  }\n  return lo;\n};\nconst first = bound(false);\nconst after = bound(true);\nif (first === after) console.log('-1 -1');\nelse console.log(first + ' ' + (after - 1));",
+    "brute": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst [n, target] = lines[0].trim().split(/\\s+/).map(Number);\nconst a = lines[1].trim().split(/\\s+/).map(Number).slice(0, n);\nlet first = -1;\nlet last = -1;\nfor (let i = 0; i < n; i += 1) {\n  if (a[i] === target) {\n    if (first === -1) first = i;\n    last = i;\n  }\n}\nconsole.log(first === -1 ? '-1 -1' : first + ' ' + last);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Binary Search",
+      "Arrays"
+    ]
+  },
+  {
+    "slug": "b2-bs-kth-pair-sum",
+    "code": "A",
+    "title": "مجموع الزوج رقم k",
+    "title_en": "The k-th Pair Sum",
+    "topic": "Binary Search",
+    "difficulty": "Hard",
+    "statement_ar": "## المسألة\n\nمعاك مصفوفة أعداد صحيحة، وعايز كل مجاميع كل زوج من موضعين مختلفين مرتبة تصاعديًا، وتاخد المجموع رقم k في الترتيب.\n\nالترقيم يبدأ من 1. مثال: القيم 1 و2 و3 و4، المجاميع 3 و4 و5 و5 و6 و7، فالمجموع رقم 3 هو 5. ولو k = 6 فالجواب 7.",
+    "statement_en": "## Problem\n\nYou are given an array of integers. Sort the sums of every pair of distinct positions in increasing order and take the k-th one.\n\nCounting starts at 1. Example: values 1, 2, 3, 4 give sums 3, 4, 5, 5, 6, 7, so the third sum is 5 and the sixth is 7.",
+    "input_format": "السطر الأول فيه n و k. السطر التاني فيه n عدد صحيح.",
+    "input_format_en": "The first line has n and k. The second line has n integers.",
+    "output_format": "اطبع عدد صحيح واحد: المجموع رقم k.",
+    "output_format_en": "Print one integer: the k-th sum.",
+    "constraints": [
+      "2 ≤ n ≤ 2,000",
+      "1 ≤ k ≤ n × (n - 1) / 2",
+      "0 ≤ كل قيمة ≤ 10,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "2 <= n <= 2,000",
+      "1 <= k <= n * (n - 1) / 2",
+      "0 <= every value <= 10,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 400,
+    "samples": [
+      {
+        "input": "4 3\n1 2 3 4\n",
+        "output": "5\n",
+        "explanation_ar": "المجاميع مرتبة 3 و4 و5 و5 و6 و7 فالتالت 5.",
+        "explanation_en": "The sorted sums are 3, 4, 5, 5, 6, 7 so the third is 5."
+      },
+      {
+        "input": "4 6\n1 2 3 4\n",
+        "output": "7\n",
+        "explanation_ar": "آخر مجموع في الترتيب هو 7.",
+        "explanation_en": "The last sum in order is 7."
+      }
+    ],
+    "tests": [
+      {
+        "input": "4 3\n1 2 3 4\n",
+        "is_sample": true
+      },
+      {
+        "input": "4 6\n1 2 3 4\n",
+        "is_sample": true
+      },
+      {
+        "input": "2 1\n1 1\n"
+      },
+      {
+        "input": "3 1\n5 5 5\n"
+      },
+      {
+        "input": "3 3\n1 2 3\n"
+      },
+      {
+        "input": "4 2\n10 0 10 0\n"
+      },
+      {
+        "input": "5 5\n1 1 1 1 1\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "البحث",
+        "text": "ابحث على قيمة المجموع نفسها بين أصغر مجموع وأكبر مجموع."
+      },
+      {
+        "level": 10,
+        "title": "العد",
+        "text": "لكل قيمة احسب كام زوج مجموعه أصغر منها أو يساويها."
+      },
+      {
+        "level": 20,
+        "title": "العد السريع",
+        "text": "بعد الترتيب استخدم مؤشرين تحسب بيهم عدد الأزواج في وقت خطي."
+      }
+    ],
+    "solution": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst [n, k] = lines[0].trim().split(/\\s+/).map(Number);\nconst a = lines[1].trim().split(/\\s+/).map(Number).slice(0, n).sort((x, y) => x - y);\nconst countAtMost = (limit) => {\n  let total = 0;\n  let left = 0;\n  let right = n - 1;\n  while (left < right) {\n    if (a[left] + a[right] <= limit) {\n      total += right - left;\n      left += 1;\n    } else {\n      right -= 1;\n    }\n  }\n  return total;\n};\nlet lo = a[0] + a[1];\nlet hi = a[n - 1] + a[n - 2];\nwhile (lo < hi) {\n  const mid = Math.floor((lo + hi) / 2);\n  if (countAtMost(mid) >= k) hi = mid;\n  else lo = mid + 1;\n}\nconsole.log(lo);",
+    "brute": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst [n, k] = lines[0].trim().split(/\\s+/).map(Number);\nconst a = lines[1].trim().split(/\\s+/).map(Number).slice(0, n);\nconst sums = [];\nfor (let i = 0; i < n; i += 1) {\n  for (let j = i + 1; j < n; j += 1) sums.push(a[i] + a[j]);\n}\nsums.sort((x, y) => x - y);\nconsole.log(sums[k - 1]);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Binary Search",
+      "Two Pointers"
+    ]
+  },
+  {
+    "slug": "b2-bs-first-one",
+    "code": "A",
+    "title": "أول يوم نجاح",
+    "title_en": "The First Successful Day",
+    "topic": "Binary Search",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nفيه n يوم متتاليين، كل يوم فيه 0 لو الخطة فشلت و1 لو نجحت. القاعدة إن أول يوم ينجح، كل الأيام اللي بعده بتنجح كمان.\n\nعايز أول يوم نجاح، ولو كل الأيام فشلت اطبع 1- . مثال: 0 و0 و0 و1 و1، أول يوم نجاح رقمه 3. لكن 0 و0 و0 فمفيش نجاح خالص.",
+    "statement_en": "## Problem\n\nThere are n consecutive days, each marked 0 when the plan failed and 1 when it worked. Once a day works, every later day works too.\n\nFind the first successful day, or print -1 when every day failed. Example: 0, 0, 0, 1, 1 answers 3, while 0, 0, 0 answers -1.",
+    "input_format": "السطر الأول فيه n. السطر التاني فيه n عدد صحيح، كل واحد 0 أو 1.",
+    "input_format_en": "The first line has n. The second line has n integers, each zero or one.",
+    "output_format": "اطبع رقم أول يوم نجاح، أو 1- لو مفيش.",
+    "output_format_en": "Print the first successful day index, or -1 when none exists.",
+    "constraints": [
+      "1 ≤ n ≤ 100,000",
+      "كل قيمة 0 أو 1",
+      "المصفوفة مرتبة: أصفار بعدين آحاد",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 <= n <= 100,000",
+      "every value is 0 or 1",
+      "the array is sorted: zeros then ones",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "5\n0 0 0 1 1\n",
+        "output": "3\n",
+        "explanation_ar": "أول واحد في الموضع 3.",
+        "explanation_en": "The first one sits at index 3."
+      },
+      {
+        "input": "3\n0 0 0\n",
+        "output": "-1\n",
+        "explanation_ar": "كل الأيام فشلت فالجواب 1-.",
+        "explanation_en": "Every day failed, so the answer is -1."
+      }
+    ],
+    "tests": [
+      {
+        "input": "5\n0 0 0 1 1\n",
+        "is_sample": true
+      },
+      {
+        "input": "3\n0 0 0\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n1\n"
+      },
+      {
+        "input": "1\n0\n"
+      },
+      {
+        "input": "2\n0 1\n"
+      },
+      {
+        "input": "4\n1 1 1 1\n"
+      },
+      {
+        "input": "6\n0 0 1 1 1 1\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "النطاق",
+        "text": "الآحاد في آخر المصفوفة، فالجواب في نص معين."
+      },
+      {
+        "level": 10,
+        "title": "المقارنة",
+        "text": "لو المنتصف واحد، الجواب هو أو قبله، وإلا بعده."
+      },
+      {
+        "level": 20,
+        "title": "الحد",
+        "text": "لما النطاق يخلص من غير واحد، مفيش نجاح."
+      }
+    ],
+    "solution": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst n = Number(lines[0].trim());\nconst a = lines[1].trim().split(/\\s+/).map(Number).slice(0, n);\nlet lo = 0;\nlet hi = n - 1;\nlet answer = -1;\nwhile (lo <= hi) {\n  const mid = Math.floor((lo + hi) / 2);\n  if (a[mid] === 1) {\n    answer = mid;\n    hi = mid - 1;\n  } else {\n    lo = mid + 1;\n  }\n}\nconsole.log(answer);",
+    "brute": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst n = Number(lines[0].trim());\nconst a = lines[1].trim().split(/\\s+/).map(Number).slice(0, n);\nlet answer = -1;\nfor (let i = 0; i < n; i += 1) {\n  if (a[i] === 1) {\n    answer = i;\n    break;\n  }\n}\nconsole.log(answer);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Binary Search",
+      "Arrays"
+    ]
+  },
+  {
+    "slug": "b2-bs-rotation-count",
+    "code": "A",
+    "title": "عدد مرات التدوير",
+    "title_en": "Counting the Rotations",
+    "topic": "Binary Search",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nمصفوفة مرتبة تصاعديًا بقيم مختلفة اتدوّرت k مرة، وكل تدويرة بتنقل آخر عنصر لأول المصفوفة. عايز تعرف عدد مرات التدوير k.\n\nعدد التدويرات بيساوي موضع أصغر عنصر في المصفوفة. مثال: 3 و4 و5 و1 و2، أصغر عنصر 1 في الموضع 3 فالجواب 3. ولو المصفوفة 1 و2 و3 فمفيش تدوير والجواب 0.",
+    "statement_en": "## Problem\n\nA sorted array of distinct values was rotated k times, each rotation moving the last element to the front. Find k.\n\nThe rotation count equals the index of the smallest element. Example: 3, 4, 5, 1, 2 answers 3, while 1, 2, 3 answers 0.",
+    "input_format": "السطر الأول فيه n. السطر التاني فيه n عدد صحيح بعد التدوير.",
+    "input_format_en": "The first line has n. The second line has n integers after the rotation.",
+    "output_format": "اطبع عدد صحيح واحد: عدد التدويرات.",
+    "output_format_en": "Print one integer: the number of rotations.",
+    "constraints": [
+      "1 ≤ n ≤ 100,000",
+      "-1,000,000 ≤ كل قيمة ≤ 1,000,000",
+      "كل القيم مختلفة",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 <= n <= 100,000",
+      "-1,000,000 <= every value <= 1,000,000",
+      "all values are distinct",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "5\n3 4 5 1 2\n",
+        "output": "3\n",
+        "explanation_ar": "أصغر عنصر في الموضع 3 فاتدوّرت 3 مرات.",
+        "explanation_en": "The smallest value sits at index 3, so it rotated three times."
+      },
+      {
+        "input": "3\n1 2 3\n",
+        "output": "0\n",
+        "explanation_ar": "المصفوفة مرتبة فأصفار تدوير.",
+        "explanation_en": "The array is sorted, so no rotations happened."
+      }
+    ],
+    "tests": [
+      {
+        "input": "5\n3 4 5 1 2\n",
+        "is_sample": true
+      },
+      {
+        "input": "3\n1 2 3\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n5\n"
+      },
+      {
+        "input": "2\n2 1\n"
+      },
+      {
+        "input": "4\n2 3 4 1\n"
+      },
+      {
+        "input": "5\n9 1 2 3 4\n"
+      },
+      {
+        "input": "3\n2 3 1\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "الملاحظة",
+        "text": "أصغر عنصر هو نقطة القطع، وموضعه هو عدد التدويرات."
+      },
+      {
+        "level": 10,
+        "title": "المقارنة",
+        "text": "قارن المنتصف بآخر النطاق."
+      },
+      {
+        "level": 20,
+        "title": "القرار",
+        "text": "لو المنتصف أكبر من الأخير، أصغر عنصر على اليمين، وإلا على الشمال."
+      }
+    ],
+    "solution": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst n = Number(lines[0].trim());\nconst a = lines[1].trim().split(/\\s+/).map(Number).slice(0, n);\nlet lo = 0;\nlet hi = n - 1;\nwhile (lo < hi) {\n  const mid = Math.floor((lo + hi) / 2);\n  if (a[mid] > a[hi]) lo = mid + 1;\n  else hi = mid;\n}\nconsole.log(lo);",
+    "brute": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst n = Number(lines[0].trim());\nconst a = lines[1].trim().split(/\\s+/).map(Number).slice(0, n);\nlet best = 0;\nfor (let i = 1; i < n; i += 1) if (a[i] < a[best]) best = i;\nconsole.log(best);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Binary Search",
+      "Arrays"
+    ]
+  },
+  {
+    "slug": "b2-bs-pairs-below-sum",
+    "code": "A",
+    "title": "عدد الأزواج تحت حد معين",
+    "title_en": "Pairs Below a Sum",
+    "topic": "Binary Search",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nمعاك مصفوفة أعداد صحيحة وقيمة حد. عايز عدد الأزواج من موضعين مختلفين اللي مجموعهم أصغر من الحد بشكل صارم.\n\nمثال: القيم 1 و2 و3 و4 والحد 5، الأزواج اللي مجموعها أقل من 5 هي (1,2) و(1,3) بس، فالجواب 2. ولو الحد 3 فمفيش أي زوج لأن أصغر مجموع 3 مش أصغر من 3.",
+    "statement_en": "## Problem\n\nYou are given an array of integers and a limit. Count the pairs of distinct positions whose sum is strictly smaller than the limit.\n\nExample: values 1, 2, 3, 4 with limit 5 have two such pairs, (1,2) and (1,3). With limit 3 the answer is zero.",
+    "input_format": "السطر الأول فيه n والحد. السطر التاني فيه n عدد صحيح.",
+    "input_format_en": "The first line has n and the limit. The second line has n integers.",
+    "output_format": "اطبع عدد صحيح واحد: عدد الأزواج.",
+    "output_format_en": "Print one integer: the number of pairs.",
+    "constraints": [
+      "1 ≤ n ≤ 100,000",
+      "0 ≤ كل قيمة ≤ 100,000",
+      "0 ≤ الحد ≤ 200,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 <= n <= 100,000",
+      "0 <= every value <= 100,000",
+      "0 <= limit <= 200,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "4 5\n1 2 3 4\n",
+        "output": "2\n",
+        "explanation_ar": "الأزواج (1,2) و(1,3) بس مجموعهم أقل من 5.",
+        "explanation_en": "Only (1,2) and (1,3) stay below 5."
+      },
+      {
+        "input": "4 3\n1 2 3 4\n",
+        "output": "0\n",
+        "explanation_ar": "أصغر مجموع 3 مش أصغر من الحد.",
+        "explanation_en": "The smallest sum equals the limit, so nothing counts."
+      }
+    ],
+    "tests": [
+      {
+        "input": "4 5\n1 2 3 4\n",
+        "is_sample": true
+      },
+      {
+        "input": "4 3\n1 2 3 4\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 5\n1\n"
+      },
+      {
+        "input": "2 3\n1 2\n"
+      },
+      {
+        "input": "3 10\n5 5 5\n"
+      },
+      {
+        "input": "5 1\n0 0 0 0 0\n"
+      },
+      {
+        "input": "4 4\n1 1 1 1\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "الترتيب",
+        "text": "رتّب المصفوفة الأول."
+      },
+      {
+        "level": 10,
+        "title": "المؤشرين",
+        "text": "ابدأ من أصغر قيمة وأكبر قيمة، ولو مجموعهم أصغر من الحد كل الأزواج مع الأصغر بتتحسب."
+      },
+      {
+        "level": 20,
+        "title": "الحركة",
+        "text": "لو المجموع أكبر من أو يساوي الحد، حرّك المؤشر اليمين للشمال."
+      }
+    ],
+    "solution": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst [n, target] = lines[0].trim().split(/\\s+/).map(Number);\nconst a = lines[1].trim().split(/\\s+/).map(Number).slice(0, n).sort((x, y) => x - y);\nlet left = 0;\nlet right = n - 1;\nlet count = 0;\nwhile (left < right) {\n  if (a[left] + a[right] < target) {\n    count += right - left;\n    left += 1;\n  } else {\n    right -= 1;\n  }\n}\nconsole.log(count);",
+    "brute": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst [n, target] = lines[0].trim().split(/\\s+/).map(Number);\nconst a = lines[1].trim().split(/\\s+/).map(Number).slice(0, n);\nlet count = 0;\nfor (let i = 0; i < n; i += 1) {\n  for (let j = i + 1; j < n; j += 1) {\n    if (a[i] + a[j] < target) count += 1;\n  }\n}\nconsole.log(count);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Binary Search",
+      "Two Pointers"
+    ]
+  },
+  {
+    "slug": "b2-bs-perfect-square",
+    "code": "A",
+    "title": "هل العدد مربع كامل",
+    "title_en": "Is It a Perfect Square",
+    "topic": "Binary Search",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nمعاك عدد صحيح غير سالب n. عايز تعرف لو العدد ده مربع كامل، يعني فيه عدد صحيح r بحيث r × r بيساوي n بالظبط.\n\nاطبع YES لو مربع كامل، وNO لو مش مربع. مثال: 16 مربع كامل لأن 4 × 4 = 16، و15 مش مربع كامل لأن الجذر بين 3 و4. ولو n = 0 فهو مربع كامل.",
+    "statement_en": "## Problem\n\nYou are given a non-negative integer n. Decide whether n is a perfect square, meaning some integer r has r times r exactly equal to n.\n\nPrint YES for a perfect square and NO otherwise. Example: 16 is a perfect square, 15 is not, and 0 counts as one.",
+    "input_format": "سطر واحد فيه العدد n.",
+    "input_format_en": "One line with the integer n.",
+    "output_format": "اطبع YES أو NO.",
+    "output_format_en": "Print YES or NO.",
+    "constraints": [
+      "0 ≤ n ≤ 1,000,000,000,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "0 <= n <= 1,000,000,000,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "16\n",
+        "output": "YES\n",
+        "explanation_ar": "أربعة في أربعة بيساوي 16 بالظبط.",
+        "explanation_en": "Four times four is exactly 16."
+      },
+      {
+        "input": "15\n",
+        "output": "NO\n",
+        "explanation_ar": "مفيش عدد صحيح مربعه 15.",
+        "explanation_en": "No integer squares to 15."
+      }
+    ],
+    "tests": [
+      {
+        "input": "16\n",
+        "is_sample": true
+      },
+      {
+        "input": "15\n",
+        "is_sample": true
+      },
+      {
+        "input": "0\n"
+      },
+      {
+        "input": "1\n"
+      },
+      {
+        "input": "2\n"
+      },
+      {
+        "input": "1000000000000\n"
+      },
+      {
+        "input": "999999999999\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "النطاق",
+        "text": "الجذر بين 0 و n، فابحث في النطاق ده."
+      },
+      {
+        "level": 10,
+        "title": "المقارنة",
+        "text": "قارن مربع المنتصف بالعدد نفسه."
+      },
+      {
+        "level": 20,
+        "title": "التساوي",
+        "text": "لو لقيت مربع بيساوي العدد بالظبط، اطبع YES."
+      }
+    ],
+    "solution": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nlet lo = 0;\nlet hi = 1000000;\nlet answer = 'NO';\nwhile (lo <= hi) {\n  const mid = Math.floor((lo + hi) / 2);\n  if (mid * mid === n) {\n    answer = 'YES';\n    break;\n  }\n  if (mid * mid < n) lo = mid + 1;\n  else hi = mid - 1;\n}\nconsole.log(answer);",
+    "brute": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nlet r = Math.floor(Math.sqrt(n));\nwhile (r * r > n) r -= 1;\nwhile ((r + 1) * (r + 1) <= n) r += 1;\nconsole.log(r * r === n ? 'YES' : 'NO');",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Binary Search",
+      "Math"
+    ]
+  },
+  {
+    "slug": "b2-bs-closest-pair-sum",
+    "code": "A",
+    "title": "أقرب مجموع زوج للهدف",
+    "title_en": "Closest Pair Sum",
+    "topic": "Binary Search",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nمعاك مصفوفة أعداد صحيحة وقيمة هدف. عايز مجموع الزوج (من موضعين مختلفين) اللي أقرب للهدف من ناحية الفرق المطلق.\n\nلو فيه أكتر من زوج بنفس المسافة، أي واحد فيهم مقبول لأن مجموعهم واحد. مثال: القيم 1 و3 و5 و8 والهدف 10، أقرب مجموع 8 من 3 + 5، بفرق 2.",
+    "statement_en": "## Problem\n\nYou are given an array of integers and a target. Find the pair sum (from two distinct positions) closest to the target by absolute difference.\n\nWhen several pairs tie, their sums are equal so any of them is fine. Example: values 1, 3, 5, 8 with target 10 answer 8 from 3 + 5.",
+    "input_format": "السطر الأول فيه n والهدف. السطر التاني فيه n عدد صحيح.",
+    "input_format_en": "The first line has n and the target. The second line has n integers.",
+    "output_format": "اطبع عدد صحيح واحد: أقرب مجموع.",
+    "output_format_en": "Print one integer: the closest sum.",
+    "constraints": [
+      "2 ≤ n ≤ 100,000",
+      "-1,000,000 ≤ كل قيمة ≤ 1,000,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "2 <= n <= 100,000",
+      "-1,000,000 <= every value <= 1,000,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "4 10\n1 3 5 8\n",
+        "output": "9\n",
+        "explanation_ar": "أقرب مجموع للهدف هو 8 بفرق 2.",
+        "explanation_en": "The closest sum to the target is 8, two away."
+      },
+      {
+        "input": "3 4\n1 1 1\n",
+        "output": "2\n",
+        "explanation_ar": "كل الأزواج مجموعها 2 فالجواب 2.",
+        "explanation_en": "Every pair sums to 2, so the answer is 2."
+      }
+    ],
+    "tests": [
+      {
+        "input": "4 10\n1 3 5 8\n",
+        "is_sample": true
+      },
+      {
+        "input": "3 4\n1 1 1\n",
+        "is_sample": true
+      },
+      {
+        "input": "2 5\n1 2\n"
+      },
+      {
+        "input": "2 0\n-3 4\n"
+      },
+      {
+        "input": "5 10\n1 2 3 4 5\n"
+      },
+      {
+        "input": "3 100\n1 2 3\n"
+      },
+      {
+        "input": "4 -5\n-10 -2 3 9\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "الترتيب",
+        "text": "رتّب المصفوفة الأول."
+      },
+      {
+        "level": 10,
+        "title": "المؤشرين",
+        "text": "ابدأ من أصغر قيمة وأكبر قيمة وقارن مجموعهم بالهدف."
+      },
+      {
+        "level": 20,
+        "title": "الحركة",
+        "text": "لو المجموع أصغر من الهدف حرّك الشمال، ولو أكبر حرّك اليمين."
+      }
+    ],
+    "solution": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst [n, target] = lines[0].trim().split(/\\s+/).map(Number);\nconst a = lines[1].trim().split(/\\s+/).map(Number).slice(0, n).sort((x, y) => x - y);\nlet left = 0;\nlet right = n - 1;\nlet best = a[0] + a[1];\nwhile (left < right) {\n  const sum = a[left] + a[right];\n  if (Math.abs(sum - target) < Math.abs(best - target)) best = sum;\n  if (sum < target) left += 1;\n  else if (sum > target) right -= 1;\n  else {\n    best = sum;\n    break;\n  }\n}\nconsole.log(best);",
+    "brute": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst [n, target] = lines[0].trim().split(/\\s+/).map(Number);\nconst a = lines[1].trim().split(/\\s+/).map(Number).slice(0, n);\nlet best = a[0] + a[1];\nfor (let i = 0; i < n; i += 1) {\n  for (let j = i + 1; j < n; j += 1) {\n    const sum = a[i] + a[j];\n    if (Math.abs(sum - target) < Math.abs(best - target)) best = sum;\n  }\n}\nconsole.log(best);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Binary Search",
+      "Two Pointers"
+    ]
+  },
+  {
+    "slug": "b2-bs-insert-position",
+    "code": "A",
+    "title": "موضع الإدخال",
+    "title_en": "The Insert Position",
+    "topic": "Binary Search",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nمعاك مصفوفة مرتبة تصاعديًا بقيم مختلفة، وعندك قيمة جديدة عايز تحطها في مكانها بحيث تفضل المصفوفة مرتبة.\n\nلو القيمة موجودة أصلاً اطبع موضعها. لو مش موجودة اطبع الموضع اللي لو حطيتها فيه تفضل المصفوفة مرتبة، ولو أكبر من كل العناصر اطبع n. مثال: 1 و3 و5 والقيمة 4، موضع الإدخال 2.",
+    "statement_en": "## Problem\n\nYou are given a sorted array of distinct values and a new value to insert so the array stays sorted.\n\nWhen the value exists, print its index. Otherwise print the index where it belongs, and print n when it is larger than everything. Example: 1, 3, 5 with value 4 answers 2.",
+    "input_format": "السطر الأول فيه n والقيمة. السطر التاني فيه n عدد صحيح مرتب تصاعديًا.",
+    "input_format_en": "The first line has n and the value. The second line has n integers in increasing order.",
+    "output_format": "اطبع عدد صحيح واحد: موضع الإدخال.",
+    "output_format_en": "Print one integer: the insert position.",
+    "constraints": [
+      "1 ≤ n ≤ 100,000",
+      "-1,000,000 ≤ كل قيمة ≤ 1,000,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 <= n <= 100,000",
+      "-1,000,000 <= every value <= 1,000,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "3 4\n1 3 5\n",
+        "output": "2\n",
+        "explanation_ar": "القيمة 4 بتتحط بين 3 و5 في الموضع 2.",
+        "explanation_en": "The value 4 belongs between 3 and 5 at index 2."
+      },
+      {
+        "input": "3 9\n1 3 5\n",
+        "output": "3\n",
+        "explanation_ar": "القيمة 9 أكبر من كل العناصر فمكانها بعديهم.",
+        "explanation_en": "The value 9 is larger than everything, so it goes last."
+      }
+    ],
+    "tests": [
+      {
+        "input": "3 4\n1 3 5\n",
+        "is_sample": true
+      },
+      {
+        "input": "3 9\n1 3 5\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 1\n1\n"
+      },
+      {
+        "input": "1 0\n1\n"
+      },
+      {
+        "input": "3 6\n1 3 5\n"
+      },
+      {
+        "input": "4 -5\n-3 0 2 4\n"
+      },
+      {
+        "input": "2 2\n1 3\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "النطاق",
+        "text": "الجواب بين 0 و n."
+      },
+      {
+        "level": 10,
+        "title": "المقارنة",
+        "text": "لو المنتصف أصغر من القيمة، الجواب بعده، وإلا هو أو قبله."
+      },
+      {
+        "level": 20,
+        "title": "الحد",
+        "text": "لو كل العناصر أصغر، الجواب بيبقى n."
+      }
+    ],
+    "solution": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst [n, target] = lines[0].trim().split(/\\s+/).map(Number);\nconst a = lines[1].trim().split(/\\s+/).map(Number).slice(0, n);\nlet lo = 0;\nlet hi = n;\nwhile (lo < hi) {\n  const mid = Math.floor((lo + hi) / 2);\n  if (a[mid] < target) lo = mid + 1;\n  else hi = mid;\n}\nconsole.log(lo);",
+    "brute": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst [n, target] = lines[0].trim().split(/\\s+/).map(Number);\nconst a = lines[1].trim().split(/\\s+/).map(Number).slice(0, n);\nlet position = n;\nfor (let i = 0; i < n; i += 1) {\n  if (a[i] >= target) {\n    position = i;\n    break;\n  }\n}\nconsole.log(position);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Binary Search",
+      "Arrays"
+    ]
+  },
+  {
+    "slug": "b2-bs-pairs-equal-sum",
+    "code": "A",
+    "title": "عدد الأزواج بمجموع الهدف",
+    "title_en": "Pairs with the Target Sum",
+    "topic": "Binary Search",
+    "difficulty": "Hard",
+    "statement_ar": "## المسألة\n\nمعاك مصفوفة أعداد صحيحة وقيمة هدف. عايز عدد كل الأزواج من موضعين مختلفين اللي مجموعهم بيساوي الهدف بالظبط.\n\nالقيم ممكن تتكرر، وكل زوج بيتحسب مرة واحدة. مثال: 1 و5 و3 و3 و3 والهدف 6، الأزواج (1,5) و(3,3) بكل التوليفات الممكنة بين التلاتات، فالجواب 4.",
+    "statement_en": "## Problem\n\nYou are given an array of integers and a target. Count every pair of distinct positions whose sum equals the target exactly.\n\nValues may repeat and each pair counts once. Example: 1, 5, 3, 3, 3 with target 6 counts (1,5) plus every combination of the three 3s, for 4 pairs.",
+    "input_format": "السطر الأول فيه n والهدف. السطر التاني فيه n عدد صحيح.",
+    "input_format_en": "The first line has n and the target. The second line has n integers.",
+    "output_format": "اطبع عدد صحيح واحد: عدد الأزواج.",
+    "output_format_en": "Print one integer: the number of pairs.",
+    "constraints": [
+      "1 ≤ n ≤ 100,000",
+      "0 ≤ كل قيمة ≤ 100,000",
+      "0 ≤ الهدف ≤ 200,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 <= n <= 100,000",
+      "0 <= every value <= 100,000",
+      "0 <= target <= 200,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 400,
+    "samples": [
+      {
+        "input": "5 6\n1 5 3 3 3\n",
+        "output": "4\n",
+        "explanation_ar": "زوج واحد من 1 و5، وتلاتة أزواج من التلاتات.",
+        "explanation_en": "One pair of 1 and 5 plus three pairs among the threes."
+      },
+      {
+        "input": "3 7\n1 2 3\n",
+        "output": "0\n",
+        "explanation_ar": "مفيش زوج مجموعه 7.",
+        "explanation_en": "No pair sums to 7."
+      }
+    ],
+    "tests": [
+      {
+        "input": "5 6\n1 5 3 3 3\n",
+        "is_sample": true
+      },
+      {
+        "input": "3 7\n1 2 3\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 5\n1\n"
+      },
+      {
+        "input": "2 4\n2 2\n"
+      },
+      {
+        "input": "4 4\n1 3 3 1\n"
+      },
+      {
+        "input": "5 10\n5 5 5 5 5\n"
+      },
+      {
+        "input": "3 3\n1 2 3\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "الترتيب",
+        "text": "رتّب المصفوفة الأول."
+      },
+      {
+        "level": 10,
+        "title": "المؤشرين",
+        "text": "ابدأ من الطرفين، ولو المجموع أصغر حرّك الشمال ولو أكبر حرّك اليمين."
+      },
+      {
+        "level": 20,
+        "title": "التكرار",
+        "text": "لو المجموع صح، احسب تكرار كل طرف واضربهم في بعض."
+      }
+    ],
+    "solution": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst [n, target] = lines[0].trim().split(/\\s+/).map(Number);\nconst a = lines[1].trim().split(/\\s+/).map(Number).slice(0, n).sort((x, y) => x - y);\nlet left = 0;\nlet right = n - 1;\nlet count = 0;\nwhile (left < right) {\n  const sum = a[left] + a[right];\n  if (sum === target) {\n    if (a[left] === a[right]) {\n      const run = right - left + 1;\n      count += (run * (run - 1)) / 2;\n      break;\n    }\n    let lc = 1;\n    let rc = 1;\n    while (left + 1 < right && a[left + 1] === a[left]) {\n      lc += 1;\n      left += 1;\n    }\n    while (right - 1 > left && a[right - 1] === a[right]) {\n      rc += 1;\n      right -= 1;\n    }\n    count += lc * rc;\n    left += 1;\n    right -= 1;\n  } else if (sum < target) {\n    left += 1;\n  } else {\n    right -= 1;\n  }\n}\nconsole.log(count);",
+    "brute": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst [n, target] = lines[0].trim().split(/\\s+/).map(Number);\nconst a = lines[1].trim().split(/\\s+/).map(Number).slice(0, n);\nlet count = 0;\nfor (let i = 0; i < n; i += 1) {\n  for (let j = i + 1; j < n; j += 1) {\n    if (a[i] + a[j] === target) count += 1;\n  }\n}\nconsole.log(count);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Binary Search",
+      "Two Pointers"
+    ]
+  },
+  {
+    "slug": "b2-bs-kth-largest",
+    "code": "A",
+    "title": "العنصر رقم k من الأكبر",
+    "title_en": "The k-th Largest Value",
+    "topic": "Binary Search",
+    "difficulty": "Hard",
+    "statement_ar": "## المسألة\n\nمعاك مصفوفة أعداد صحيحة غير مرتبة وعدد k. عايز العنصر رقم k في الترتيب التنازلي، يعني لو رتّبت القيم من الأكبر للأصغر العنصر اللي في الموضع k.\n\nالترقيم يبدأ من 1، والقيم ممكن تتكرر. مثال: القيم 3 و2 و1 و5 و6 و4 و k = 2، الترتيب التنازلي 6 و5 و4 و3 و2 و1 فالجواب 5.",
+    "statement_en": "## Problem\n\nYou are given an unsorted array of integers and a count k. Find the k-th value in decreasing order, meaning the element at position k when the values are sorted from largest to smallest.\n\nCounting starts at 1 and values may repeat. Example: 3, 2, 1, 5, 6, 4 with k = 2 answers 5.",
+    "input_format": "السطر الأول فيه n و k. السطر التاني فيه n عدد صحيح.",
+    "input_format_en": "The first line has n and k. The second line has n integers.",
+    "output_format": "اطبع عدد صحيح واحد: العنصر رقم k من الأكبر.",
+    "output_format_en": "Print one integer: the k-th largest value.",
+    "constraints": [
+      "1 ≤ n ≤ 100,000",
+      "1 ≤ k ≤ n",
+      "0 ≤ كل قيمة ≤ 1,000,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 <= n <= 100,000",
+      "1 <= k <= n",
+      "0 <= every value <= 1,000,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 400,
+    "samples": [
+      {
+        "input": "6 2\n3 2 1 5 6 4\n",
+        "output": "5\n",
+        "explanation_ar": "الترتيب التنازلي 6 و5 فالتاني 5.",
+        "explanation_en": "Sorted downward the values start 6, 5, so the answer is 5."
+      },
+      {
+        "input": "4 4\n7 7 7 7\n",
+        "output": "7\n",
+        "explanation_ar": "كل القيم متساوية فالجواب 7.",
+        "explanation_en": "All values match, so the answer is 7."
+      }
+    ],
+    "tests": [
+      {
+        "input": "6 2\n3 2 1 5 6 4\n",
+        "is_sample": true
+      },
+      {
+        "input": "4 4\n7 7 7 7\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 1\n5\n"
+      },
+      {
+        "input": "3 1\n2 9 4\n"
+      },
+      {
+        "input": "3 3\n2 9 4\n"
+      },
+      {
+        "input": "5 3\n1 1 1 2 2\n"
+      },
+      {
+        "input": "2 2\n0 1\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "البحث",
+        "text": "ابحث على القيمة نفسها بين أصغر قيمة وأكبر قيمة."
+      },
+      {
+        "level": 10,
+        "title": "العد",
+        "text": "لكل قيمة احسب كام عنصر أكبر منها أو يساويها."
+      },
+      {
+        "level": 20,
+        "title": "الاتجاه",
+        "text": "لو العدد في حدود k، القيمة دي ممكن تكون الجواب أو أصغر، وإلا لازم تكبر."
+      }
+    ],
+    "solution": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst [n, k] = lines[0].trim().split(/\\s+/).map(Number);\nconst a = lines[1].trim().split(/\\s+/).map(Number).slice(0, n);\nconst atLeast = (value) => {\n  let total = 0;\n  for (const x of a) if (x >= value) total += 1;\n  return total;\n};\nlet lo = Math.min(...a);\nlet hi = Math.max(...a);\nwhile (lo < hi) {\n  const mid = Math.ceil((lo + hi) / 2);\n  if (atLeast(mid) >= k) lo = mid;\n  else hi = mid - 1;\n}\nconsole.log(lo);",
+    "brute": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst [n, k] = lines[0].trim().split(/\\s+/).map(Number);\nconst a = lines[1].trim().split(/\\s+/).map(Number).slice(0, n).sort((x, y) => y - x);\nconsole.log(a[k - 1]);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Binary Search",
+      "Arrays"
+    ]
+  }
+]

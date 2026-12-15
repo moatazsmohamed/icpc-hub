@@ -1,0 +1,926 @@
+[
+  {
+    "slug": "b2-bs-eating-speed",
+    "code": "A",
+    "title": "سرعة أكل الموز",
+    "title_en": "The Eating Speed",
+    "topic": "Binary Search",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nفيه n كومة موز، الكومة رقم i فيها piles[i] موزة. عايز تخلصهم في h ساعة، وبتاكل بسرعة ثابتة k موزة في الساعة. كل ساعة تختار كومة وتاكل منها لحد k موزة، ولو الكومة خلصت قبل ما الساعة تخلص مش بتكمل في كومة تانية.\n\nعايز أقل سرعة k تخليك تخلص كل الموز في h ساعة أو أقل. مثال: الكوم 3 و6 و7 و11 و h = 8، أقل سرعة 4.",
+    "statement_en": "## Problem\n\nThere are n piles of bananas, pile i holding piles[i] bananas. You want to finish them within h hours at a fixed speed k bananas per hour. Each hour you pick one pile and eat up to k bananas from it, and a pile finished early does not continue in the next pile.\n\nFind the smallest speed k that clears everything within h hours. Example: piles 3, 6, 7, 11 with h = 8 need speed 4.",
+    "input_format": "السطر الأول فيه n و h. السطر التاني فيه n عدد صحيح يمثلون أحجام الكوم.",
+    "input_format_en": "The first line has n and h. The second line has n integers with the pile sizes.",
+    "output_format": "اطبع عدد صحيح واحد: أقل سرعة.",
+    "output_format_en": "Print one integer: the smallest speed.",
+    "constraints": [
+      "1 ≤ n ≤ 10,000",
+      "n ≤ h ≤ 100,000",
+      "1 ≤ كل كومة ≤ 10,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 <= n <= 10,000",
+      "n <= h <= 100,000",
+      "1 <= every pile <= 10,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "4 8\n3 6 7 11\n",
+        "output": "4\n",
+        "explanation_ar": "بسرعة 4 الساعات المطلوبة 1 و2 و2 و3 مجموعها 8.",
+        "explanation_en": "At speed 4 the piles take 1, 2, 2 and 3 hours for a total of 8."
+      },
+      {
+        "input": "3 3\n1 1 1\n",
+        "output": "1\n",
+        "explanation_ar": "كل كومة بتخلص في ساعة واحدة.",
+        "explanation_en": "Each pile takes one hour."
+      }
+    ],
+    "tests": [
+      {
+        "input": "4 8\n3 6 7 11\n",
+        "is_sample": true
+      },
+      {
+        "input": "3 3\n1 1 1\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 1\n5\n"
+      },
+      {
+        "input": "2 2\n3 6\n"
+      },
+      {
+        "input": "3 6\n2 2 2\n"
+      },
+      {
+        "input": "5 10\n1 1 1 1 1\n"
+      },
+      {
+        "input": "2 5\n10 10\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "السرعة",
+        "text": "السرعة بين 1 وأكبر كومة، فتقدر تبحث في النطاق ده."
+      },
+      {
+        "level": 10,
+        "title": "الحساب",
+        "text": "لكل سرعة احسب مجموع الساعات المطلوبة لكل كومة."
+      },
+      {
+        "level": 20,
+        "title": "الاتجاه",
+        "text": "لو المجموع في حدود h، جرب سرعة أقل، وإلا لازم تزوّد."
+      }
+    ],
+    "solution": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst [n, h] = lines[0].trim().split(/\\s+/).map(Number);\nconst piles = lines[1].trim().split(/\\s+/).map(Number).slice(0, n);\nconst hours = (speed) => {\n  let total = 0;\n  for (const p of piles) total += Math.floor((p + speed - 1) / speed);\n  return total;\n};\nlet lo = 1;\nlet hi = Math.max(...piles);\nlet answer = hi;\nwhile (lo <= hi) {\n  const mid = Math.floor((lo + hi) / 2);\n  if (hours(mid) <= h) {\n    answer = mid;\n    hi = mid - 1;\n  } else {\n    lo = mid + 1;\n  }\n}\nconsole.log(answer);",
+    "brute": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst [n, h] = lines[0].trim().split(/\\s+/).map(Number);\nconst piles = lines[1].trim().split(/\\s+/).map(Number).slice(0, n);\nconst top = Math.max(...piles);\nlet answer = top;\nfor (let speed = 1; speed <= top; speed += 1) {\n  let total = 0;\n  for (const p of piles) total += Math.ceil(p / speed);\n  if (total <= h) {\n    answer = speed;\n    break;\n  }\n}\nconsole.log(answer);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Binary Search",
+      "Arrays"
+    ]
+  },
+  {
+    "slug": "b2-bs-ship-capacity",
+    "code": "A",
+    "title": "سعة السفينة",
+    "title_en": "Ship Capacity",
+    "topic": "Binary Search",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nفيه n صندوق على رصيف، الصندوق رقم i وزنه w[i]. عايز تشحنهم كلهم في days يوم بسفينة سعتها cap. كل يوم بتحمّل صناديق متتالية بالترتيب لحد ما السعة تخلص، ومش مسموح تقسم صندوق.\n\nعايز أقل سعة تخليك تشحن كل حاجة في days يوم أو أقل. مثال: أوزان من 1 لـ 10 في 5 أيام، أقل سعة 15.",
+    "statement_en": "## Problem\n\nBoxes sit on a dock, box i weighing w[i]. You must ship them all within days days on a ship of capacity cap. Each day you load consecutive boxes in order until capacity runs out, and boxes cannot be split.\n\nFind the smallest capacity that ships everything within days days. Example: weights 1 to 10 in 5 days need capacity 15.",
+    "input_format": "السطر الأول فيه n و days. السطر التاني فيه n عدد صحيح يمثلون الأوزان.",
+    "input_format_en": "The first line has n and days. The second line has n integers with the weights.",
+    "output_format": "اطبع عدد صحيح واحد: أقل سعة.",
+    "output_format_en": "Print one integer: the smallest capacity.",
+    "constraints": [
+      "1 ≤ n ≤ 10,000",
+      "1 ≤ days ≤ n",
+      "1 ≤ كل وزن ≤ 10,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 <= n <= 10,000",
+      "1 <= days <= n",
+      "1 <= every weight <= 10,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "10 5\n1 2 3 4 5 6 7 8 9 10\n",
+        "output": "15\n",
+        "explanation_ar": "بسعة 15 بنشحن في خمس أيام بالظبط.",
+        "explanation_en": "Capacity 15 fits the boxes into exactly five days."
+      },
+      {
+        "input": "3 3\n1 2 3\n",
+        "output": "3\n",
+        "explanation_ar": "كل صندوق في يوم لوحده.",
+        "explanation_en": "Each box travels on its own day."
+      }
+    ],
+    "tests": [
+      {
+        "input": "10 5\n1 2 3 4 5 6 7 8 9 10\n",
+        "is_sample": true
+      },
+      {
+        "input": "3 3\n1 2 3\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 1\n5\n"
+      },
+      {
+        "input": "3 1\n1 2 3\n"
+      },
+      {
+        "input": "3 2\n3 2 2\n"
+      },
+      {
+        "input": "4 2\n1 2 3 4\n"
+      },
+      {
+        "input": "5 3\n5 4 3 2 1\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "الحد الأدنى",
+        "text": "السعة لازم تكون على الأقل أكبر وزن، وإلا الصندوق ده مش هيتشحن."
+      },
+      {
+        "level": 10,
+        "title": "الحد الأعلى",
+        "text": "مجموع الأوزان دايماً بيكفي في يوم واحد."
+      },
+      {
+        "level": 20,
+        "title": "الفحص",
+        "text": "لكل سعة احسب كام يوم محتاج وقارن بالأيام المتاحة."
+      }
+    ],
+    "solution": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst [n, days] = lines[0].trim().split(/\\s+/).map(Number);\nconst w = lines[1].trim().split(/\\s+/).map(Number).slice(0, n);\nconst needed = (cap) => {\n  let d = 1;\n  let load = 0;\n  for (const x of w) {\n    if (load + x > cap) {\n      d += 1;\n      load = x;\n    } else {\n      load += x;\n    }\n  }\n  return d;\n};\nlet lo = Math.max(...w);\nlet hi = w.reduce((a, b) => a + b, 0);\nwhile (lo < hi) {\n  const mid = Math.floor((lo + hi) / 2);\n  if (needed(mid) <= days) hi = mid;\n  else lo = mid + 1;\n}\nconsole.log(lo);",
+    "brute": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst [n, days] = lines[0].trim().split(/\\s+/).map(Number);\nconst w = lines[1].trim().split(/\\s+/).map(Number).slice(0, n);\nconst top = Math.max(...w);\nconst total = w.reduce((a, b) => a + b, 0);\nlet answer = total;\nfor (let cap = top; cap <= total; cap += 1) {\n  let used = 1;\n  let load = 0;\n  for (const x of w) {\n    if (load + x > cap) {\n      used += 1;\n      load = x;\n    } else {\n      load += x;\n    }\n  }\n  if (used <= days) {\n    answer = cap;\n    break;\n  }\n}\nconsole.log(answer);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Binary Search",
+      "Arrays"
+    ]
+  },
+  {
+    "slug": "b2-bs-split-largest-sum",
+    "code": "A",
+    "title": "أقل أكبر مجموع بعد التقسيم",
+    "title_en": "Smallest Largest Split Sum",
+    "topic": "Binary Search",
+    "difficulty": "Hard",
+    "statement_ar": "## المسألة\n\nمعاك مصفوفة أعداد غير سالبة وعدد m. عايز تقسم المصفوفة لـ m أجزاء متتالية غير فاضية، وكل جزء بياخد مجموع عناصره.\n\nعايز أقل قيمة ممكنة لأكبر مجموع بين الأجزاء. مثال: 7 و2 و5 و10 و8 مع m = 2، أفضل تقسيم 7 و2 و5 في جزء و10 و8 في التاني، فأكبر مجموع 18.",
+    "statement_en": "## Problem\n\nYou are given an array of non-negative numbers and a count m. Split the array into m non-empty consecutive parts, each with the sum of its elements.\n\nFind the smallest possible value of the largest part sum. Example: 7, 2, 5, 10, 8 with m = 2 splits as 7, 2, 5 and 10, 8 for a largest sum of 18.",
+    "input_format": "السطر الأول فيه n و m. السطر التاني فيه n عدد صحيح غير سالب.",
+    "input_format_en": "The first line has n and m. The second line has n non-negative integers.",
+    "output_format": "اطبع عدد صحيح واحد: أقل أكبر مجموع.",
+    "output_format_en": "Print one integer: the smallest largest sum.",
+    "constraints": [
+      "1 ≤ n ≤ 500",
+      "1 ≤ m ≤ n",
+      "0 ≤ كل قيمة ≤ 10,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 <= n <= 500",
+      "1 <= m <= n",
+      "0 <= every value <= 10,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 400,
+    "samples": [
+      {
+        "input": "5 2\n7 2 5 10 8\n",
+        "output": "18\n",
+        "explanation_ar": "التقسيم بيخلي أكبر مجموع 18.",
+        "explanation_en": "The split keeps the largest sum at 18."
+      },
+      {
+        "input": "3 3\n1 2 3\n",
+        "output": "3\n",
+        "explanation_ar": "كل عنصر جزء لوحده فأكبر مجموع 3.",
+        "explanation_en": "Each element is its own part, so the largest sum is 3."
+      }
+    ],
+    "tests": [
+      {
+        "input": "5 2\n7 2 5 10 8\n",
+        "is_sample": true
+      },
+      {
+        "input": "3 3\n1 2 3\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 1\n5\n"
+      },
+      {
+        "input": "2 1\n1 2\n"
+      },
+      {
+        "input": "4 2\n1 2 3 4\n"
+      },
+      {
+        "input": "3 2\n10 0 10\n"
+      },
+      {
+        "input": "5 5\n1 1 1 1 1\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "الحدود",
+        "text": "أصغر قيمة ممكنة للجواب هي أكبر عنصر، وأكبر قيمة هي مجموع المصفوفة."
+      },
+      {
+        "level": 10,
+        "title": "الفحص",
+        "text": "لكل قيمة جرب تقسيم جشع واحسب كام جزء تحتاج."
+      },
+      {
+        "level": 20,
+        "title": "الاتجاه",
+        "text": "لو الأجزاء في حدود m، الجواب ممكن يكون أصغر، وإلا لازم يبقى أكبر."
+      }
+    ],
+    "solution": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst [n, m] = lines[0].trim().split(/\\s+/).map(Number);\nconst a = lines[1].trim().split(/\\s+/).map(Number).slice(0, n);\nconst parts = (cap) => {\n  let count = 1;\n  let load = 0;\n  for (const x of a) {\n    if (load + x > cap) {\n      count += 1;\n      load = x;\n    } else {\n      load += x;\n    }\n  }\n  return count;\n};\nlet lo = Math.max(...a);\nlet hi = a.reduce((x, y) => x + y, 0);\nwhile (lo < hi) {\n  const mid = Math.floor((lo + hi) / 2);\n  if (parts(mid) <= m) hi = mid;\n  else lo = mid + 1;\n}\nconsole.log(lo);",
+    "brute": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst [n, m] = lines[0].trim().split(/\\s+/).map(Number);\nconst a = lines[1].trim().split(/\\s+/).map(Number).slice(0, n);\nconst dp = [];\nfor (let i = 0; i <= n; i += 1) dp.push(new Array(m + 1).fill(Infinity));\ndp[0][0] = 0;\nfor (let i = 1; i <= n; i += 1) {\n  for (let k = 1; k <= m; k += 1) {\n    let sum = 0;\n    for (let j = i - 1; j >= 0; j -= 1) {\n      sum += a[j];\n      const candidate = Math.max(dp[j][k - 1], sum);\n      if (candidate < dp[i][k]) dp[i][k] = candidate;\n    }\n  }\n}\nconsole.log(dp[n][m]);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Binary Search",
+      "Arrays"
+    ]
+  },
+  {
+    "slug": "b2-bs-max-min-gap",
+    "code": "A",
+    "title": "أكبر مسافة صغرى",
+    "title_en": "Largest Minimum Gap",
+    "topic": "Binary Search",
+    "difficulty": "Hard",
+    "statement_ar": "## المسألة\n\nفيه n موضع على خط أعداد مرتبة تصاعديًا. عايز تحط m كرات في m مواضع مختلفة منهم، بحيث أقل مسافة بين أي كرتين تبقى أكبر ما يمكن.\n\nاطبع أكبر مسافة صغرى ممكنة. مثال: المواضع 1 و2 و3 و4 و7 و m = 3، أفضل توزيع 1 و4 و7 فأقل مسافة 3. ولو m = 2، أفضل مسافة 6 بين 1 و7.",
+    "statement_en": "## Problem\n\nYou are given n positions sorted on a number line. Place m balls on m distinct positions so that the smallest gap between any two balls is as large as possible.\n\nPrint that largest possible minimum gap. Example: positions 1, 2, 3, 4, 7 with m = 3 place balls at 1, 4 and 7 for a minimum gap of 3.",
+    "input_format": "السطر الأول فيه n و m. السطر التاني فيه n عدد صحيح يمثلون المواضع.",
+    "input_format_en": "The first line has n and m. The second line has n integers with the positions.",
+    "output_format": "اطبع عدد صحيح واحد: أكبر مسافة صغرى.",
+    "output_format_en": "Print one integer: the largest minimum gap.",
+    "constraints": [
+      "2 ≤ m ≤ n ≤ 1,000",
+      "0 ≤ كل موضع ≤ 10,000",
+      "كل المواضع مختلفة",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "2 <= m <= n <= 1,000",
+      "0 <= every position <= 10,000",
+      "all positions are distinct",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 400,
+    "samples": [
+      {
+        "input": "5 3\n1 2 3 4 7\n",
+        "output": "3\n",
+        "explanation_ar": "التوزيع 1 و4 و7 بيدي أقل مسافة 3.",
+        "explanation_en": "Placing at 1, 4 and 7 gives a minimum gap of 3."
+      },
+      {
+        "input": "5 2\n1 2 3 4 7\n",
+        "output": "6\n",
+        "explanation_ar": "أكبر مسافة بين كرتين هي بين أول وآخر موضع.",
+        "explanation_en": "Two balls reach the widest gap between the first and last positions."
+      }
+    ],
+    "tests": [
+      {
+        "input": "5 3\n1 2 3 4 7\n",
+        "is_sample": true
+      },
+      {
+        "input": "5 2\n1 2 3 4 7\n",
+        "is_sample": true
+      },
+      {
+        "input": "2 2\n0 10\n"
+      },
+      {
+        "input": "3 3\n1 5 9\n"
+      },
+      {
+        "input": "4 2\n1 2 3 4\n"
+      },
+      {
+        "input": "6 3\n1 2 8 9 10 20\n"
+      },
+      {
+        "input": "3 2\n0 3 5\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "الحدود",
+        "text": "أقل مسافة بين 1 وأكبر فرق بين موضعين."
+      },
+      {
+        "level": 10,
+        "title": "الفحص",
+        "text": "لكل مسافة جرب تحط الكرات بجشع من أول موضع."
+      },
+      {
+        "level": 20,
+        "title": "الاتجاه",
+        "text": "لو قدرت تحط m كرات، جرب مسافة أكبر، وإلا صغّر."
+      }
+    ],
+    "solution": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst [n, m] = lines[0].trim().split(/\\s+/).map(Number);\nconst pos = lines[1].trim().split(/\\s+/).map(Number).slice(0, n).sort((a, b) => a - b);\nconst fits = (gap) => {\n  let placed = 1;\n  let last = pos[0];\n  for (let i = 1; i < n; i += 1) {\n    if (pos[i] - last >= gap) {\n      placed += 1;\n      last = pos[i];\n    }\n  }\n  return placed >= m;\n};\nlet lo = 1;\nlet hi = pos[n - 1] - pos[0];\nlet answer = 0;\nwhile (lo <= hi) {\n  const mid = Math.floor((lo + hi) / 2);\n  if (fits(mid)) {\n    answer = mid;\n    lo = mid + 1;\n  } else {\n    hi = mid - 1;\n  }\n}\nconsole.log(answer);",
+    "brute": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst [n, m] = lines[0].trim().split(/\\s+/).map(Number);\nconst pos = lines[1].trim().split(/\\s+/).map(Number).slice(0, n).sort((a, b) => a - b);\nlet result = 0;\nconst walk = (index, left, last, minGap) => {\n  if (left === 0) {\n    if (minGap > result) result = minGap;\n    return;\n  }\n  for (let i = index; i < n; i += 1) {\n    const gap = last === -1 ? Infinity : pos[i] - last;\n    walk(i + 1, left - 1, pos[i], last === -1 ? Infinity : Math.min(minGap, gap));\n  }\n};\nwalk(0, m, -1, Infinity);\nconsole.log(result);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Binary Search",
+      "Greedy"
+    ]
+  },
+  {
+    "slug": "b2-bs-kth-in-matrix",
+    "code": "A",
+    "title": "العنصر رقم k في مصفوفة مرتبة",
+    "title_en": "The k-th Value in a Sorted Matrix",
+    "topic": "Binary Search",
+    "difficulty": "Hard",
+    "statement_ar": "## المسألة\n\nمعاك مصفوفة n صف و m عمود، كل صف مرتب تصاعديًا وكل عمود مرتب تصاعديًا كمان. عايز العنصر رقم k في الترتيب التصاعدي لكل عناصر المصفوفة.\n\nالترقيم يبدأ من 1، والقيم ممكن تتكرر. مثال: مصفوفة 1 و5 و9 في الصف الأول و10 و11 و13 في التاني و12 و13 و15 في التالت، العنصر رقم 8 هو 13.",
+    "statement_en": "## Problem\n\nYou are given a matrix with n rows and m columns where every row and every column is sorted in increasing order. Find the k-th smallest value across the whole matrix.\n\nCounting starts at 1 and values may repeat. Example: rows 1, 5, 9 and 10, 11, 13 and 12, 13, 15 give 13 as the eighth value.",
+    "input_format": "السطر الأول فيه n و m و k. بعدهم n سطر، كل سطر فيه m عدد صحيح مرتب تصاعديًا.",
+    "input_format_en": "The first line has n, m and k. Then n lines follow, each with m integers in increasing order.",
+    "output_format": "اطبع عدد صحيح واحد: العنصر رقم k.",
+    "output_format_en": "Print one integer: the k-th smallest value.",
+    "constraints": [
+      "1 ≤ n ≤ 300",
+      "1 ≤ m ≤ 300",
+      "1 ≤ k ≤ n × m",
+      "1 ≤ كل قيمة ≤ 1,000,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 <= n <= 300",
+      "1 <= m <= 300",
+      "1 <= k <= n * m",
+      "1 <= every value <= 1,000,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 400,
+    "samples": [
+      {
+        "input": "3 3 8\n1 5 9\n10 11 13\n12 13 15\n",
+        "output": "13\n",
+        "explanation_ar": "الترتيب التصاعدي بيخلي العنصر التامن 13.",
+        "explanation_en": "The eighth value in increasing order is 13."
+      },
+      {
+        "input": "1 3 1\n2 4 6\n",
+        "output": "2\n",
+        "explanation_ar": "صف واحد فالعنصر الأول هو 2.",
+        "explanation_en": "A single row makes the first value 2."
+      }
+    ],
+    "tests": [
+      {
+        "input": "3 3 8\n1 5 9\n10 11 13\n12 13 15\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 3 1\n2 4 6\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 1 1\n7\n"
+      },
+      {
+        "input": "2 2 4\n1 2\n3 4\n"
+      },
+      {
+        "input": "2 2 1\n1 1\n1 1\n"
+      },
+      {
+        "input": "3 2 5\n1 2\n3 4\n5 6\n"
+      },
+      {
+        "input": "2 3 2\n1 5 9\n2 6 10\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "العد",
+        "text": "لكل قيمة x احسب كام عنصر أصغر منها أو يساويها."
+      },
+      {
+        "level": 10,
+        "title": "البحث",
+        "text": "ابحث ثنائيًا على القيمة نفسها بين أصغر وأكبر عنصر."
+      },
+      {
+        "level": 20,
+        "title": "العد السريع",
+        "text": "جوه كل صف استخدم بحث ثنائي تجيب بيه عدد العناصر الأصغر."
+      }
+    ],
+    "solution": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst [n, m, k] = lines[0].trim().split(/\\s+/).map(Number);\nconst mat = [];\nfor (let i = 0; i < n; i += 1) {\n  mat.push(lines[1 + i].trim().split(/\\s+/).map(Number).slice(0, m));\n}\nconst countAtMost = (value) => {\n  let total = 0;\n  for (let r = 0; r < n; r += 1) {\n    let lo = 0;\n    let hi = m;\n    while (lo < hi) {\n      const mid = Math.floor((lo + hi) / 2);\n      if (mat[r][mid] <= value) lo = mid + 1;\n      else hi = mid;\n    }\n    total += lo;\n  }\n  return total;\n};\nlet lo = mat[0][0];\nlet hi = mat[n - 1][m - 1];\nwhile (lo < hi) {\n  const mid = Math.floor((lo + hi) / 2);\n  if (countAtMost(mid) >= k) hi = mid;\n  else lo = mid + 1;\n}\nconsole.log(lo);",
+    "brute": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst [n, m, k] = lines[0].trim().split(/\\s+/).map(Number);\nconst all = [];\nfor (let i = 0; i < n; i += 1) {\n  for (const v of lines[1 + i].trim().split(/\\s+/).map(Number).slice(0, m)) all.push(v);\n}\nall.sort((a, b) => a - b);\nconsole.log(all[k - 1]);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Binary Search",
+      "Matrix"
+    ]
+  },
+  {
+    "slug": "b2-bs-bouquet-days",
+    "code": "A",
+    "title": "يوم تجميع البوكيهات",
+    "title_en": "The Day of the Bouquets",
+    "topic": "Binary Search",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nفيه n زهرة في صف، الزهرة رقم i بتتفتح في اليوم bloom[i]. عايز تجمع m بوكيه، وكل بوكيه محتاج k زهرات متجاورين ومفتوحين، وكل زهرة تتحسب مرة واحدة بس.\n\nعايز أقل يوم تقدر تجمع فيه m بوكيه، ولو مش ممكن اطبع 1- . مثال: 1 و10 و3 و10 و2، مع m = 3 و k = 1، أقل يوم 3. ولو m = 2 و k = 2، الجواب 1- لأن مفيش زهرتين متجاورين بيفتحوا مع بعض.",
+    "statement_en": "## Problem\n\nn flowers grow in a row, and flower i blooms on day bloom[i]. You want m bouquets, each needing k adjacent bloomed flowers, and each flower counts once.\n\nFind the earliest day that yields m bouquets, or print -1 when impossible. Example: 1, 10, 3, 10, 2 with m = 3 and k = 1 answers 3.",
+    "input_format": "السطر الأول فيه n و m و k. السطر التاني فيه n عدد صحيح: يوم تفتح كل زهرة.",
+    "input_format_en": "The first line has n, m and k. The second line has n integers with each bloom day.",
+    "output_format": "اطبع عدد صحيح واحد: أقل يوم، أو 1- لو مستحيل.",
+    "output_format_en": "Print one integer: the earliest day, or -1 when impossible.",
+    "constraints": [
+      "1 ≤ n ≤ 10,000",
+      "1 ≤ m ≤ n",
+      "1 ≤ k ≤ n",
+      "1 ≤ كل يوم ≤ 10,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 <= n <= 10,000",
+      "1 <= m <= n",
+      "1 <= k <= n",
+      "1 <= every day <= 10,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "5 3 1\n1 10 3 10 2\n",
+        "output": "3\n",
+        "explanation_ar": "بعد اليوم التالت فيه 3 زهرات مفتوحين فبنعمل 3 بوكيهات.",
+        "explanation_en": "By day three, three flowers are open, enough for three bouquets."
+      },
+      {
+        "input": "5 2 2\n1 10 3 10 2\n",
+        "output": "10\n",
+        "explanation_ar": "مفيش زهرتين متجاورين بيفتحوا مع بعض في أي يوم.",
+        "explanation_en": "No two adjacent flowers ever bloom together."
+      }
+    ],
+    "tests": [
+      {
+        "input": "5 3 1\n1 10 3 10 2\n",
+        "is_sample": true
+      },
+      {
+        "input": "5 2 2\n1 10 3 10 2\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 1 1\n5\n"
+      },
+      {
+        "input": "3 1 2\n1 2 3\n"
+      },
+      {
+        "input": "3 1 2\n2 2 3\n"
+      },
+      {
+        "input": "4 2 2\n1 2 1 2\n"
+      },
+      {
+        "input": "6 3 2\n1 2 3 4 5 6\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "الفحص",
+        "text": "لكل يوم احسب كام بوكيه تقدر تجمعه."
+      },
+      {
+        "level": 10,
+        "title": "الجشع",
+        "text": "امشي على الزهرات واحسب أطول سلسلة متجاورة مفتوحة، وكل k منها بوكيه."
+      },
+      {
+        "level": 20,
+        "title": "البحث",
+        "text": "لو يوم معين نفع، كل الأيام اللي بعده بتنفع، فتقدر تبحث ثنائيًا."
+      }
+    ],
+    "solution": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst [n, m, k] = lines[0].trim().split(/\\s+/).map(Number);\nconst bloom = lines[1].trim().split(/\\s+/).map(Number).slice(0, n);\nconst makeable = (day) => {\n  let bouquets = 0;\n  let run = 0;\n  for (const b of bloom) {\n    if (b <= day) {\n      run += 1;\n      if (run === k) {\n        bouquets += 1;\n        run = 0;\n      }\n    } else {\n      run = 0;\n    }\n  }\n  return bouquets >= m;\n};\nlet lo = 1;\nlet hi = Math.max(...bloom);\nlet answer = -1;\nwhile (lo <= hi) {\n  const mid = Math.floor((lo + hi) / 2);\n  if (makeable(mid)) {\n    answer = mid;\n    hi = mid - 1;\n  } else {\n    lo = mid + 1;\n  }\n}\nconsole.log(answer);",
+    "brute": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst [n, m, k] = lines[0].trim().split(/\\s+/).map(Number);\nconst bloom = lines[1].trim().split(/\\s+/).map(Number).slice(0, n);\nconst top = Math.max(...bloom);\nlet answer = -1;\nfor (let day = 1; day <= top; day += 1) {\n  let bouquets = 0;\n  let run = 0;\n  for (const b of bloom) {\n    if (b <= day) {\n      run += 1;\n      if (run === k) {\n        bouquets += 1;\n        run = 0;\n      }\n    } else {\n      run = 0;\n    }\n  }\n  if (bouquets >= m) {\n    answer = day;\n    break;\n  }\n}\nconsole.log(answer);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Binary Search",
+      "Arrays"
+    ]
+  },
+  {
+    "slug": "b2-bs-kth-missing",
+    "code": "A",
+    "title": "العدد المفقود رقم k",
+    "title_en": "The k-th Missing Number",
+    "topic": "Binary Search",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nمعاك مصفوفة مرتبة تصاعديًا فيها أعداد صحيحة موجبة مختلفة. عايز العدد الموجب رقم k اللي مش موجود في المصفوفة، بترتيب تصاعدي.\n\nمثال: المصفوفة 2 و3 و4 و7 و11 و k = 5، الأعداد المفقودة 1 و5 و6 و8 و9، فالجواب 9. ولو k = 1 فالجواب 1.",
+    "statement_en": "## Problem\n\nYou are given a sorted array of distinct positive integers. Find the k-th positive integer that does not appear in the array, counting upward.\n\nExample: 2, 3, 4, 7, 11 with k = 5 skips 1, 5, 6, 8 and 9, so the answer is 9, while k = 1 answers 1.",
+    "input_format": "السطر الأول فيه n و k. السطر التاني فيه n عدد صحيح مرتب تصاعديًا.",
+    "input_format_en": "The first line has n and k. The second line has n integers in increasing order.",
+    "output_format": "اطبع عدد صحيح واحد: العدد المفقود رقم k.",
+    "output_format_en": "Print one integer: the k-th missing value.",
+    "constraints": [
+      "1 ≤ n ≤ 100,000",
+      "1 ≤ k ≤ 100,000",
+      "1 ≤ كل قيمة ≤ 1,000,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 <= n <= 100,000",
+      "1 <= k <= 100,000",
+      "1 <= every value <= 1,000,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "5 5\n2 3 4 7 11\n",
+        "output": "9\n",
+        "explanation_ar": "خامس عدد مفقود هو 9.",
+        "explanation_en": "The fifth missing value is 9."
+      },
+      {
+        "input": "5 1\n2 3 4 7 11\n",
+        "output": "1\n",
+        "explanation_ar": "أول عدد مفقود هو 1.",
+        "explanation_en": "The first missing value is 1."
+      }
+    ],
+    "tests": [
+      {
+        "input": "5 5\n2 3 4 7 11\n",
+        "is_sample": true
+      },
+      {
+        "input": "5 1\n2 3 4 7 11\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 1\n1\n"
+      },
+      {
+        "input": "1 2\n1\n"
+      },
+      {
+        "input": "3 1\n5 6 7\n"
+      },
+      {
+        "input": "4 3\n1 2 3 4\n"
+      },
+      {
+        "input": "6 4\n1 3 5 7 9 11\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "الملاحظة",
+        "text": "قبل الموضع i فيه a[i] - i - 1 عدد مفقود."
+      },
+      {
+        "level": 10,
+        "title": "الشرط",
+        "text": "عايز أول موضع عدد المفقود قبله أكبر من أو يساوي k."
+      },
+      {
+        "level": 20,
+        "title": "النتيجة",
+        "text": "الجواب هو الموضع ده زايد k."
+      }
+    ],
+    "solution": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst [n, k] = lines[0].trim().split(/\\s+/).map(Number);\nconst a = lines[1].trim().split(/\\s+/).map(Number).slice(0, n);\nconst missingBefore = (index) => a[index] - index - 1;\nlet lo = 0;\nlet hi = n - 1;\nwhile (lo <= hi) {\n  const mid = Math.floor((lo + hi) / 2);\n  if (missingBefore(mid) < k) lo = mid + 1;\n  else hi = mid - 1;\n}\nconsole.log(lo + k);",
+    "brute": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst [n, k] = lines[0].trim().split(/\\s+/).map(Number);\nconst a = lines[1].trim().split(/\\s+/).map(Number).slice(0, n);\nconst present = new Set(a);\nlet value = 1;\nlet count = 0;\nlet answer = 0;\nwhile (true) {\n  if (!present.has(value)) {\n    count += 1;\n    if (count === k) {\n      answer = value;\n      break;\n    }\n  }\n  value += 1;\n}\nconsole.log(answer);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Binary Search",
+      "Arrays"
+    ]
+  },
+  {
+    "slug": "b2-bs-wood-cutter",
+    "code": "A",
+    "title": "منشار الخشب",
+    "title_en": "The Wood Saw",
+    "topic": "Binary Search",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nفيه n شجرة، الشجرة رقم i طولها h[i]. عندك منشار بتظبطه على ارتفاع معين، وبيقطع كل جزء من الشجر اللي فوق الارتفاع ده.\n\nعايز أعلى ارتفاع للمنشار يجيبلك على الأقل need وحدة خشب. مثال: أطوال 20 و15 و10 و17 و need = 7، أفضل ارتفاع 15 وبيجيب 7 وحدات بالظبط.",
+    "statement_en": "## Problem\n\nn trees stand in a forest, tree i having height h[i]. You set a saw to some height and it cuts everything above that height.\n\nFind the highest saw height that still yields at least need units of wood. Example: heights 20, 15, 10, 17 with need = 7 answer 15, which yields exactly 7 units.",
+    "input_format": "السطر الأول فيه n و need. السطر التاني فيه n عدد صحيح: أطوال الشجر.",
+    "input_format_en": "The first line has n and need. The second line has n integers with the tree heights.",
+    "output_format": "اطبع عدد صحيح واحد: أعلى ارتفاع للمنشار.",
+    "output_format_en": "Print one integer: the highest saw height.",
+    "constraints": [
+      "1 ≤ n ≤ 10,000",
+      "1 ≤ need ≤ 100,000",
+      "1 ≤ كل طول ≤ 10,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 <= n <= 10,000",
+      "1 <= need <= 100,000",
+      "1 <= every height <= 10,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "4 7\n20 15 10 17\n",
+        "output": "15\n",
+        "explanation_ar": "على ارتفاع 15 بناخد 5 و2 = 7 وحدات.",
+        "explanation_en": "At height 15 the cuts give 5 plus 2 units, exactly 7."
+      },
+      {
+        "input": "3 1\n1 2 3\n",
+        "output": "2\n",
+        "explanation_ar": "على ارتفاع 2 بناخد وحدة واحدة بس.",
+        "explanation_en": "At height 2 a single unit is cut."
+      }
+    ],
+    "tests": [
+      {
+        "input": "4 7\n20 15 10 17\n",
+        "is_sample": true
+      },
+      {
+        "input": "3 1\n1 2 3\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 1\n5\n"
+      },
+      {
+        "input": "2 3\n4 4\n"
+      },
+      {
+        "input": "3 10\n10 10 10\n"
+      },
+      {
+        "input": "5 1\n1 1 1 1 1\n"
+      },
+      {
+        "input": "4 12\n20 15 10 17\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "النطاق",
+        "text": "الارتفاع بين 0 وأطول شجرة."
+      },
+      {
+        "level": 10,
+        "title": "الحساب",
+        "text": "لكل ارتفاع احسب مجموع الخشب اللي فوقه."
+      },
+      {
+        "level": 20,
+        "title": "البحث",
+        "text": "لو الارتفاع ده جاب need، جرب ارتفاع أعلى، وإلا قلّل."
+      }
+    ],
+    "solution": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst [n, need] = lines[0].trim().split(/\\s+/).map(Number);\nconst h = lines[1].trim().split(/\\s+/).map(Number).slice(0, n);\nconst wood = (height) => {\n  let total = 0;\n  for (const t of h) if (t > height) total += t - height;\n  return total;\n};\nlet lo = 0;\nlet hi = Math.max(...h);\nlet answer = 0;\nwhile (lo <= hi) {\n  const mid = Math.floor((lo + hi) / 2);\n  if (wood(mid) >= need) {\n    answer = mid;\n    lo = mid + 1;\n  } else {\n    hi = mid - 1;\n  }\n}\nconsole.log(answer);",
+    "brute": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst [n, need] = lines[0].trim().split(/\\s+/).map(Number);\nconst h = lines[1].trim().split(/\\s+/).map(Number).slice(0, n);\nconst top = Math.max(...h);\nlet answer = 0;\nfor (let height = top; height >= 0; height -= 1) {\n  let total = 0;\n  for (const t of h) if (t > height) total += t - height;\n  if (total >= need) {\n    answer = height;\n    break;\n  }\n}\nconsole.log(answer);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Binary Search",
+      "Arrays"
+    ]
+  },
+  {
+    "slug": "b2-bs-matrix-search",
+    "code": "A",
+    "title": "البحث في مصفوفة مرتبة",
+    "title_en": "Searching a Sorted Matrix",
+    "topic": "Binary Search",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nمعاك مصفوفة n صف و m عمود، كل صف مرتب تصاعديًا، وأول عنصر في كل صف أكبر من آخر عنصر في الصف اللي قبله. يعني لو قريتها صف ورا صف بتبقى مصفوفة مرتبة تصاعديًا.\n\nمعاك قيمة عايز تعرف موجودة ولا لأ، واطبع YES أو NO. مثال: مصفوفة 1 و3 و5 في صف، و7 و9 و11 في التاني، والقيمة 9 موجودة.",
+    "statement_en": "## Problem\n\nYou are given a matrix with n rows and m columns where each row is sorted and the first value of every row is larger than the last value of the previous row, so reading it row by row gives a sorted array.\n\nDecide whether a target appears and print YES or NO. Example: rows 1, 3, 5 and 7, 9, 11 contain 9.",
+    "input_format": "السطر الأول فيه n و m والقيمة المطلوبة. بعدهم n سطر، كل سطر فيه m عدد صحيح.",
+    "input_format_en": "The first line has n, m and the target. Then n lines follow, each with m integers.",
+    "output_format": "اطبع YES أو NO.",
+    "output_format_en": "Print YES or NO.",
+    "constraints": [
+      "1 ≤ n ≤ 300",
+      "1 ≤ m ≤ 300",
+      "-1,000,000 ≤ كل قيمة ≤ 1,000,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 <= n <= 300",
+      "1 <= m <= 300",
+      "-1,000,000 <= every value <= 1,000,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "2 3 9\n1 3 5\n7 9 11\n",
+        "output": "YES\n",
+        "explanation_ar": "القيمة 9 في الصف التاني والعمود التاني.",
+        "explanation_en": "The value 9 sits in the second row and second column."
+      },
+      {
+        "input": "2 3 6\n1 3 5\n7 9 11\n",
+        "output": "NO\n",
+        "explanation_ar": "القيمة 6 مش موجودة.",
+        "explanation_en": "The value 6 is absent."
+      }
+    ],
+    "tests": [
+      {
+        "input": "2 3 9\n1 3 5\n7 9 11\n",
+        "is_sample": true
+      },
+      {
+        "input": "2 3 6\n1 3 5\n7 9 11\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 1 5\n5\n"
+      },
+      {
+        "input": "1 1 5\n6\n"
+      },
+      {
+        "input": "2 2 4\n1 2\n3 4\n"
+      },
+      {
+        "input": "3 1 7\n1\n5\n9\n"
+      },
+      {
+        "input": "2 3 1\n1 2 3\n4 5 6\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "القراءة",
+        "text": "المصفوفة كلها مرتبة لو قريتها صف ورا صف."
+      },
+      {
+        "level": 10,
+        "title": "التحويل",
+        "text": "حوّل الموضع الأحادي i لصف i / m وعمود i % m."
+      },
+      {
+        "level": 20,
+        "title": "البحث",
+        "text": "استخدم بحث ثنائي عادي على كل العناصر."
+      }
+    ],
+    "solution": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst [n, m, target] = lines[0].trim().split(/\\s+/).map(Number);\nconst flat = [];\nfor (let i = 0; i < n; i += 1) {\n  for (const v of lines[1 + i].trim().split(/\\s+/).map(Number).slice(0, m)) flat.push(v);\n}\nlet lo = 0;\nlet hi = flat.length - 1;\nlet answer = 'NO';\nwhile (lo <= hi) {\n  const mid = Math.floor((lo + hi) / 2);\n  if (flat[mid] === target) {\n    answer = 'YES';\n    break;\n  }\n  if (flat[mid] < target) lo = mid + 1;\n  else hi = mid - 1;\n}\nconsole.log(answer);",
+    "brute": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst [n, m, target] = lines[0].trim().split(/\\s+/).map(Number);\nlet found = false;\nfor (let i = 0; i < n; i += 1) {\n  for (const v of lines[1 + i].trim().split(/\\s+/).map(Number).slice(0, m)) {\n    if (v === target) found = true;\n  }\n}\nconsole.log(found ? 'YES' : 'NO');",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Binary Search",
+      "Matrix"
+    ]
+  },
+  {
+    "slug": "b2-bs-count-negatives",
+    "code": "A",
+    "title": "عدد الأعداد السالبة",
+    "title_en": "Counting Negative Values",
+    "topic": "Binary Search",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nمعاك مصفوفة n صف و m عمود، كل صف مرتب تصاعديًا من الأصغر للأكبر، وكل عمود مرتب تصاعديًا كمان. عايز عدد الأعداد السالبة في المصفوفة كلها.\n\nمثال: مصفوفة فيها -5 و-3 و1 في صف، و-2 و0 و4 في التاني، فالأعداد السالبة 3. عايز حل أسرع من المرور على كل عنصر.",
+    "statement_en": "## Problem\n\nYou are given a matrix with n rows and m columns where every row and every column is sorted in increasing order. Count the negative values in the whole matrix.\n\nExample: rows -5, -3, 1 and -2, 0, 4 hold three negatives. The solution should be faster than checking every cell.",
+    "input_format": "السطر الأول فيه n و m. بعدهم n سطر، كل سطر فيه m عدد صحيح مرتب تصاعديًا.",
+    "input_format_en": "The first line has n and m. Then n lines follow, each with m integers in increasing order.",
+    "output_format": "اطبع عدد صحيح واحد: عدد الأعداد السالبة.",
+    "output_format_en": "Print one integer: the number of negative values.",
+    "constraints": [
+      "1 ≤ n ≤ 300",
+      "1 ≤ m ≤ 300",
+      "-1,000,000 ≤ كل قيمة ≤ 1,000,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 <= n <= 300",
+      "1 <= m <= 300",
+      "-1,000,000 <= every value <= 1,000,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "2 3\n-5 -3 1\n-2 0 4\n",
+        "output": "3\n",
+        "explanation_ar": "تلات قيم سالبة في الصفين.",
+        "explanation_en": "Three cells hold negative values."
+      },
+      {
+        "input": "2 2\n1 2\n3 4\n",
+        "output": "0\n",
+        "explanation_ar": "كل القيم موجبة فالجواب صفر.",
+        "explanation_en": "All values are positive, so the answer is zero."
+      }
+    ],
+    "tests": [
+      {
+        "input": "2 3\n-5 -3 1\n-2 0 4\n",
+        "is_sample": true
+      },
+      {
+        "input": "2 2\n1 2\n3 4\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 1\n-1\n"
+      },
+      {
+        "input": "1 1\n0\n"
+      },
+      {
+        "input": "3 1\n-3\n-2\n-1\n"
+      },
+      {
+        "input": "2 3\n-9 -8 -7\n-6 -5 -4\n"
+      },
+      {
+        "input": "3 3\n-4 0 1\n-3 0 2\n-2 0 3\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "الصف",
+        "text": "في كل صف الأعداد السالبة في الأول، فتقدر تلاقي أول عدد غير سالب."
+      },
+      {
+        "level": 10,
+        "title": "البحث",
+        "text": "استخدم بحث ثنائي جوه كل صف."
+      },
+      {
+        "level": 20,
+        "title": "الجمع",
+        "text": "عدد السالبين في الصف هو موضع أول عدد غير سالب."
+      }
+    ],
+    "solution": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst [n, m] = lines[0].trim().split(/\\s+/).map(Number);\nconst mat = [];\nfor (let i = 0; i < n; i += 1) {\n  mat.push(lines[1 + i].trim().split(/\\s+/).map(Number).slice(0, m));\n}\nlet total = 0;\nfor (let r = 0; r < n; r += 1) {\n  let lo = 0;\n  let hi = m;\n  while (lo < hi) {\n    const mid = Math.floor((lo + hi) / 2);\n    if (mat[r][mid] < 0) lo = mid + 1;\n    else hi = mid;\n  }\n  total += lo;\n}\nconsole.log(total);",
+    "brute": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst [n, m] = lines[0].trim().split(/\\s+/).map(Number);\nlet total = 0;\nfor (let i = 0; i < n; i += 1) {\n  for (const v of lines[1 + i].trim().split(/\\s+/).map(Number).slice(0, m)) {\n    if (v < 0) total += 1;\n  }\n}\nconsole.log(total);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Binary Search",
+      "Matrix"
+    ]
+  }
+]

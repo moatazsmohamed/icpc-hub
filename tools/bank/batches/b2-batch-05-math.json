@@ -1,0 +1,1257 @@
+[
+  {
+    "slug": "b2-math-count-pairs-odd-product",
+    "code": "A",
+    "title": "أزواج حاصل ضربها فردي",
+    "title_en": "Pairs With an Odd Product",
+    "topic": "Math",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nمعاك مصفوفة أعداد صحيحة. عايز عدد الأزواج (i, j) بحيث i < j وحاصل ضرب العنصرين فردي.\n\nحاصل الضرب فردي بس لو الاتنين فرديين. فلو عدد الأعداد الفردية o، فالجواب هو عدد أزواجهم C(o, 2) = o(o-1)/2، والأعداد الزوجية مش بتشارك خالص.",
+    "statement_en": "## Problem\n\nGiven an array of integers, count the pairs (i, j) with i < j whose product is odd.\n\nA product is odd only when both factors are odd. So with o odd values, the answer is the number of pairs among them, C(o,2) = o(o-1)/2, and even values never take part.",
+    "input_format": "السطر الأول فيه n، والسطر التاني فيه n عدد صحيح.",
+    "input_format_en": "The first line has n, and the second line has n integers.",
+    "output_format": "اطبع عدد صحيح واحد: عدد الأزواج اللي حاصل ضربها فردي.",
+    "output_format_en": "Print one integer: the number of pairs with an odd product.",
+    "constraints": [
+      "1 ≤ n ≤ 100,000",
+      "-1,000,000,000 ≤ كل قيمة ≤ 1,000,000,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 <= n <= 100,000",
+      "-1,000,000,000 <= every value <= 1,000,000,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "4\n1 2 3 4\n",
+        "output": "1\n",
+        "explanation_ar": "الأعداد الفردية 1 و3، فزوج واحد بس.",
+        "explanation_en": "The odd values are 1 and 3, so there is a single pair."
+      },
+      {
+        "input": "3\n1 3 5\n",
+        "output": "3\n",
+        "explanation_ar": "كل الأزواج التلاتة حاصل ضربها فردي.",
+        "explanation_en": "All three pairs have an odd product."
+      }
+    ],
+    "tests": [
+      {
+        "input": "4\n1 2 3 4\n",
+        "is_sample": true
+      },
+      {
+        "input": "3\n1 3 5\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n9\n"
+      },
+      {
+        "input": "5\n2 4 6 8 10\n"
+      },
+      {
+        "input": "6\n1 -1 2 -2 3 -3\n"
+      },
+      {
+        "input": "2\n-1 -3\n"
+      },
+      {
+        "input": "5\n7 1 3 9 5\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "عدّ الفردي",
+        "text": "مرة واحدة على المصفوفة كفاية لتعد الأعداد الفردية."
+      },
+      {
+        "level": 10,
+        "title": "ليش الاتنين لازم فرديين",
+        "text": "زوجي × أي حاجة = زوجي، فمفيش فايدة من الأعداد الزوجية."
+      },
+      {
+        "level": 20,
+        "title": "التوافيق",
+        "text": "o(o-1)/2، وبالنسبة لـ n = 10^5 الرقم في المدى الآمن."
+      }
+    ],
+    "solution": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst n = Number(lines[0].trim());\nconst a = lines[1].trim().split(/\\s+/).map(Number).slice(0, n);\nlet odd = 0;\nfor (const x of a) if (x % 2 !== 0) odd += 1;\nconsole.log(Math.floor((odd * (odd - 1)) / 2) + 0);",
+    "brute": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst n = Number(lines[0].trim());\nconst a = lines[1].trim().split(/\\s+/).map(Number).slice(0, n);\nlet count = 0;\nfor (let i = 0; i < n; i += 1) {\n  for (let j = i + 1; j < n; j += 1) {\n    if ((a[i] * a[j]) % 2 !== 0) count += 1;\n  }\n}\nconsole.log(count);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Math",
+      "Counting"
+    ]
+  },
+  {
+    "slug": "b2-math-sum-pairwise-products",
+    "code": "A",
+    "title": "مجموع حوا صل الضرب الزوجية",
+    "title_en": "Sum of Pairwise Products",
+    "topic": "Math",
+    "difficulty": "Hard",
+    "statement_ar": "## المسألة\n\nمعاك مصفوفة أعداد صحيحة. عايز مجموع حاصل ضرب كل زوج من العناصر المختلفة: مجموع a[i] × a[j] لكل i < j.\n\nمثال: المصفوفة 1 2 3، الأزواج 1×2 + 1×3 + 2×3 = 11. الحل السريع بيستخدم إن المجموع = ((مجموع العناصر)² - مجموع مربعاتها) / 2.",
+    "statement_en": "## Problem\n\nGiven an array of integers, compute the sum of the products of every pair of distinct positions: the sum of a[i] x a[j] over all i < j.\n\nExample: for 1 2 3 the pairs give 1x2 + 1x3 + 2x3 = 11. The fast solution uses the identity: ((sum of elements)^2 - sum of squares) / 2.",
+    "input_format": "السطر الأول فيه n، والسطر التاني فيه n عدد صحيح.",
+    "input_format_en": "The first line has n, and the second line has n integers.",
+    "output_format": "اطبع عدد صحيح واحد: مجموع حوا صل الضرب.",
+    "output_format_en": "Print one integer: the sum of the pairwise products.",
+    "constraints": [
+      "1 ≤ n ≤ 2,000",
+      "-1,000,000 ≤ كل قيمة ≤ 1,000,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 <= n <= 2,000",
+      "-1,000,000 <= every value <= 1,000,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 400,
+    "samples": [
+      {
+        "input": "3\n1 2 3\n",
+        "output": "11\n",
+        "explanation_ar": "2 + 3 + 6 = 11.",
+        "explanation_en": "2 + 3 + 6 = 11."
+      },
+      {
+        "input": "2\n5 -2\n",
+        "output": "-10\n",
+        "explanation_ar": "5 × -2 = -10.",
+        "explanation_en": "5 x -2 = -10."
+      }
+    ],
+    "tests": [
+      {
+        "input": "3\n1 2 3\n",
+        "is_sample": true
+      },
+      {
+        "input": "2\n5 -2\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n7\n"
+      },
+      {
+        "input": "4\n1 1 1 1\n"
+      },
+      {
+        "input": "5\n-3 0 3 6 -6\n"
+      },
+      {
+        "input": "3\n1000000 1000000 1000000\n"
+      },
+      {
+        "input": "2\n-1000000 -1000000\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "افتح المربع",
+        "text": "(مجموع العناصر)² فيه كل الحدود a[i]² مرة واحدة وكل زوج مرتين."
+      },
+      {
+        "level": 10,
+        "title": "اطرح المربعات",
+        "text": "اطرح مجموع a[i]² واقسم على 2."
+      },
+      {
+        "level": 20,
+        "title": "دقة",
+        "text": "المجموع ممكن يوصل 10^22، فاستخدم BigInt."
+      }
+    ],
+    "solution": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst n = Number(lines[0].trim());\nconst a = lines[1].trim().split(/\\s+/).map((x) => BigInt(x)).slice(0, n);\nlet sum = 0n;\nlet squares = 0n;\nfor (const x of a) {\n  sum += x;\n  squares += x * x;\n}\nconsole.log(((sum * sum - squares) / 2n).toString());",
+    "brute": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst n = Number(lines[0].trim());\nconst a = lines[1].trim().split(/\\s+/).map((x) => BigInt(x)).slice(0, n);\nlet total = 0n;\nfor (let i = 0; i < n; i += 1) {\n  for (let j = i + 1; j < n; j += 1) total += a[i] * a[j];\n}\nconsole.log(total.toString());",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Math",
+      "BigInt"
+    ]
+  },
+  {
+    "slug": "b2-math-triangle-area-doubled",
+    "code": "A",
+    "title": "ضعف مساحة المثلث",
+    "title_en": "Doubled Triangle Area",
+    "topic": "Math",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nمعاك تلات نقاط بإحداثيات صحيحة مش على خط واحد. عايز ضعف مساحة المثلث اللي بيكوّنوه، والرقم ده دايمًا عدد صحيح وبيتحسب من حاصل الضرب الاتجاهي.\n\nمثال: النقاط (0,0) و(4,0) و(0,3) بيكوّنوا مثلث مساحته 6، فضعف المساحة 12. الحل بياخد القيمة المطلقة عشان الترتيب مش مهم.",
+    "statement_en": "## Problem\n\nYou are given three points with integer coordinates, not collinear. Compute twice the area of the triangle they form. That value is always an integer and comes from the cross product.\n\nExample: the points (0,0), (4,0) and (0,3) form a triangle of area 6, so twice the area is 12. The solution takes the absolute value, since the order of the points does not matter.",
+    "input_format": "سطر واحد فيه ستة أعداد صحيحة x1 و y1 و x2 و y2 و x3 و y3.",
+    "input_format_en": "One line with six integers x1, y1, x2, y2, x3, y3.",
+    "output_format": "اطبع عدد صحيح واحد: ضعف مساحة المثلث.",
+    "output_format_en": "Print one integer: twice the area of the triangle.",
+    "constraints": [
+      "-1,000,000 ≤ كل إحداثي ≤ 1,000,000",
+      "النقاط التلاتة مش على خط واحد",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "-1,000,000 <= every coordinate <= 1,000,000",
+      "The three points are not collinear",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "0 0 4 0 0 3\n",
+        "output": "12\n",
+        "explanation_ar": "4 × 3 = 12، وده ضعف مساحة 6.",
+        "explanation_en": "4 x 3 = 12, which is twice the area of 6."
+      },
+      {
+        "input": "0 0 1 0 0 1\n",
+        "output": "1\n",
+        "explanation_ar": "مثلث صغير مساحته 0.5، فضعفها 1.",
+        "explanation_en": "A small triangle of area 0.5, so twice it is 1."
+      }
+    ],
+    "tests": [
+      {
+        "input": "0 0 4 0 0 3\n",
+        "is_sample": true
+      },
+      {
+        "input": "0 0 1 0 0 1\n",
+        "is_sample": true
+      },
+      {
+        "input": "0 0 5 0 0 5\n"
+      },
+      {
+        "input": "1 1 4 1 1 5\n"
+      },
+      {
+        "input": "-3 -2 3 -2 -3 4\n"
+      },
+      {
+        "input": "0 0 10 10 0 10\n"
+      },
+      {
+        "input": "1000000 1000000 -1000000 1000000 0 -1000000\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "حاصل الضرب الاتجاهي",
+        "text": "ضد = |x1(y2-y3) + x2(y3-y1) + x3(y1-y2)|."
+      },
+      {
+        "level": 10,
+        "title": "ليه بيدي ضعف المساحة",
+        "text": "مساحة المثلث = نصف القيمة المطلقة للضرب الاتجاهي."
+      },
+      {
+        "level": 20,
+        "title": "الترتيب",
+        "text": "القيمة المطلقة بتخلي ترتيب النقاط مش مهم."
+      }
+    ],
+    "solution": "const v = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst [x1, y1, x2, y2, x3, y3] = v;\nconst cross = x1 * (y2 - y3) + x2 * (y3 - y1) + x3 * (y1 - y2);\nconsole.log(Math.abs(cross));",
+    "brute": "const v = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst pts = [[v[0], v[1]], [v[2], v[3]], [v[4], v[5]]];\nlet sum = 0;\nfor (let i = 0; i < pts.length; i += 1) {\n  const [xa, ya] = pts[i];\n  const [xb, yb] = pts[(i + 1) % pts.length];\n  sum += xa * yb - xb * ya;\n}\nconsole.log(sum < 0 ? -sum : sum);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Math",
+      "Geometry"
+    ]
+  },
+  {
+    "slug": "b2-math-count-even-digit-lengths",
+    "code": "A",
+    "title": "أعداد بعدد أرقام زوجي",
+    "title_en": "Numbers With an Even Digit Count",
+    "topic": "Math",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nمعاك n. عايز عدد الأعداد الصحيحة من 1 لـ n اللي عدد أرقامها زوجي: 10 لـ 99، و1000 لـ 9999، وهكذا.\n\nمثال: لحد n = 100، الأعداد اللي عدد أرقامها زوجي هي من 10 لـ 99، يعني 90 عدد. العدد 100 عنده 3 أرقام فهو مش محسوب.",
+    "statement_en": "## Problem\n\nGiven n, count the integers from 1 to n whose number of decimal digits is even: 10 to 99, 1000 to 9999, and so on.\n\nExample: up to n = 100 the numbers with an even digit count are 10 through 99, which is 90 numbers. The number 100 has 3 digits, so it does not count.",
+    "input_format": "سطر واحد فيه عدد صحيح n.",
+    "input_format_en": "One line with a single integer n.",
+    "output_format": "اطبع عدد صحيح واحد: عدد الأعداد اللي عدد أرقامها زوجي.",
+    "output_format_en": "Print one integer: how many numbers have an even digit count.",
+    "constraints": [
+      "1 ≤ n ≤ 1,000,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 <= n <= 1,000,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "100\n",
+        "output": "90\n",
+        "explanation_ar": "من 10 لـ 99 يعني 90 عدد.",
+        "explanation_en": "From 10 to 99 is 90 numbers."
+      },
+      {
+        "input": "9\n",
+        "output": "0\n",
+        "explanation_ar": "كل الأعداد من 1 لـ 9 رقمها واحد، فهو فردي.",
+        "explanation_en": "Every number from 1 to 9 has one digit, which is odd."
+      }
+    ],
+    "tests": [
+      {
+        "input": "100\n",
+        "is_sample": true
+      },
+      {
+        "input": "9\n",
+        "is_sample": true
+      },
+      {
+        "input": "10\n"
+      },
+      {
+        "input": "9999\n"
+      },
+      {
+        "input": "10000\n"
+      },
+      {
+        "input": "1000000\n"
+      },
+      {
+        "input": "99\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "عدّ المدى الكامل",
+        "text": "لكل طول زوجي L، الأعداد من 10^(L-1) لـ 10^L - 1."
+      },
+      {
+        "level": 10,
+        "title": "اجمع المديات",
+        "text": "اجمع الأطوال 2 و4 و6 و8 بالكامل."
+      },
+      {
+        "level": 20,
+        "title": "الجزء الأخير",
+        "text": "لو n جوه مدى بطول زوجي، زوّد n - 10^(L-1) + 1."
+      }
+    ],
+    "solution": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nlet total = 0;\nfor (let len = 2; len <= 10; len += 2) {\n  const low = Math.pow(10, len - 1);\n  const high = Math.pow(10, len) - 1;\n  if (n < low) break;\n  total += Math.min(n, high) - low + 1;\n}\nconsole.log(total);",
+    "brute": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nlet count = 0;\nfor (let x = 1; x <= n; x += 1) {\n  if (String(x).length % 2 === 0) count += 1;\n}\nconsole.log(count);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Math",
+      "Counting"
+    ]
+  },
+  {
+    "slug": "b2-math-count-multiples-in-range",
+    "code": "A",
+    "title": "مضاعفات في مدى",
+    "title_en": "Multiples in a Range",
+    "topic": "Math",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nمعاك مدى من a لـ b وعدد k. عايز عدد الأعداد الصحيحة في المدى اللي بتقبل القسمة على k، شامل الطرفين.\n\nمثال: المدى من 5 لـ 20 و k = 4، المضاعفات 8 و12 و16 و20 يعني 4 أعداد. العدّ السريع بيستخدم عدد المضاعفات لحد b ناقص عددها لحد a-1.",
+    "statement_en": "## Problem\n\nYou are given a range from a to b and a number k. Count the integers in the range that are divisible by k, including both ends.\n\nExample: the range 5 to 20 with k = 4 holds 8, 12, 16 and 20, so four numbers. The fast count takes the number of multiples up to b minus the number up to a-1.",
+    "input_format": "سطر واحد فيه تلات أعداد صحيحة a و b و k.",
+    "input_format_en": "One line with three integers a, b and k.",
+    "output_format": "اطبع عدد صحيح واحد: عدد المضاعفات في المدى.",
+    "output_format_en": "Print one integer: the number of multiples in the range.",
+    "constraints": [
+      "1 ≤ a ≤ b ≤ 200,000",
+      "1 ≤ k ≤ 200,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 <= a <= b <= 200,000",
+      "1 <= k <= 200,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "5 20 4\n",
+        "output": "4\n",
+        "explanation_ar": "8 و12 و16 و20.",
+        "explanation_en": "8, 12, 16 and 20."
+      },
+      {
+        "input": "1 10 7\n",
+        "output": "1\n",
+        "explanation_ar": "المضاعف الوحيد في المدى هو 7.",
+        "explanation_en": "The only multiple in the range is 7."
+      }
+    ],
+    "tests": [
+      {
+        "input": "5 20 4\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 10 7\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 1 1\n"
+      },
+      {
+        "input": "3 3 3\n"
+      },
+      {
+        "input": "1 200000 1\n"
+      },
+      {
+        "input": "199999 200000 200000\n"
+      },
+      {
+        "input": "10 10 9\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "عدّ لحد b",
+        "text": "عدد المضاعفات لحد x هو floor(x / k)."
+      },
+      {
+        "level": 10,
+        "title": "اطرح اللي قبل البداية",
+        "text": "floor(b/k) - floor((a-1)/k)."
+      },
+      {
+        "level": 20,
+        "title": "أو عدّ من أول مضاعف",
+        "text": "أول مضاعف هو ceil(a/k) × k، وبعدها زوّد k لحد ما تعدّي b."
+      }
+    ],
+    "solution": "const [a, b, k] = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconsole.log(Math.floor(b / k) - Math.floor((a - 1) / k));",
+    "brute": "const [a, b, k] = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nlet count = 0;\nfor (let x = a; x <= b; x += 1) {\n  if (x % k === 0) count += 1;\n}\nconsole.log(count);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Math"
+    ]
+  },
+  {
+    "slug": "b2-math-ceil-groups",
+    "code": "A",
+    "title": "عدد المجموعات",
+    "title_en": "Number of Groups",
+    "topic": "Math",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nمعاك n عنصر وعايز تقسيمهم لمجموعات كل واحدة بتاخد k عنصر بالظبط. عايز أقل عدد مجموعات محتاجه عشان تستوعب كل العناصر، والمجموعة الأخيرة ممكن تكون ناقصة.\n\nمثال: 10 عناصر وكل مجموعة 3، محتاج 4 مجموعات: تلاتة كاملين وواحدة فيها عنصر واحد.",
+    "statement_en": "## Problem\n\nYou have n items and you split them into groups of at most k items each. Find the smallest number of groups needed to hold every item, with the last group allowed to be partly filled.\n\nExample: 10 items with groups of 3 need 4 groups: three full ones and one holding a single item.",
+    "input_format": "سطر واحد فيه عددين صحيحين n و k.",
+    "input_format_en": "One line with two integers n and k.",
+    "output_format": "اطبع عدد صحيح واحد: أقل عدد مجموعات.",
+    "output_format_en": "Print one integer: the smallest number of groups.",
+    "constraints": [
+      "1 ≤ n ≤ 1,000,000",
+      "1 ≤ k ≤ 1,000,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 <= n <= 1,000,000",
+      "1 <= k <= 1,000,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "10 3\n",
+        "output": "4\n",
+        "explanation_ar": "3 + 3 + 3 + 1 يعني 4 مجموعات.",
+        "explanation_en": "3 + 3 + 3 + 1 means 4 groups."
+      },
+      {
+        "input": "9 3\n",
+        "output": "3\n",
+        "explanation_ar": "تلات مجموعات كاملة بالظبط.",
+        "explanation_en": "Three groups, each exactly full."
+      }
+    ],
+    "tests": [
+      {
+        "input": "10 3\n",
+        "is_sample": true
+      },
+      {
+        "input": "9 3\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 1\n"
+      },
+      {
+        "input": "1 1000000\n"
+      },
+      {
+        "input": "1000000 1\n"
+      },
+      {
+        "input": "7 2\n"
+      },
+      {
+        "input": "1000000 1000000\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "قسمة صحيحة",
+        "text": "القسمة الصحيحة n / k بتديك المجموعات الكاملة."
+      },
+      {
+        "level": 10,
+        "title": "الباقي",
+        "text": "لو فيه باقي، محتاج مجموعة زيادة."
+      },
+      {
+        "level": 20,
+        "title": "أو السقف",
+        "text": "ceil(n/k) = floor((n + k - 1) / k)."
+      }
+    ],
+    "solution": "const [n, k] = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconsole.log(Math.floor((n + k - 1) / k));",
+    "brute": "const [n, k] = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nlet groups = 0;\nlet left = n;\nwhile (left > 0) {\n  left -= k;\n  groups += 1;\n}\nconsole.log(groups);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Math"
+    ]
+  },
+  {
+    "slug": "b2-math-day-of-year",
+    "code": "A",
+    "title": "ترتيب اليوم في السنة",
+    "title_en": "Day of the Year",
+    "topic": "Math",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nمعاك تاريخ صحيح في التقويم الميلادي. عايز رقم اليوم في السنة، يعني كام يوم عدّوا من أول يناير لحد التاريخ ده شامل اليوم نفسه.\n\nمثال: 1 فبراير في سنة عادية هو اليوم 32، و1 مارس في سنة كبيسة هو اليوم 61. وفبراير في السنة الكبيسة فيه 29 يوم.",
+    "statement_en": "## Problem\n\nGiven a valid Gregorian date, find its day number within the year: how many days have passed from 1 January up to and including that date.\n\nExample: 1 February in an ordinary year is day 32, and 1 March in a leap year is day 61. February has 29 days in a leap year.",
+    "input_format": "سطر واحد فيه تلات أعداد صحيحة y و m و d.",
+    "input_format_en": "One line with three integers y, m and d.",
+    "output_format": "اطبع عدد صحيح واحد: رقم اليوم في السنة.",
+    "output_format_en": "Print one integer: the day number within the year.",
+    "constraints": [
+      "1 ≤ y ≤ 9,999",
+      "1 ≤ m ≤ 12",
+      "التاريخ صحيح وموجود في التقويم",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 <= y <= 9,999",
+      "1 <= m <= 12",
+      "The date is valid and exists in the calendar",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "2026 2 1\n",
+        "output": "32\n",
+        "explanation_ar": "يناير 31 يوم، فأول فبراير هو اليوم 32.",
+        "explanation_en": "January has 31 days, so 1 February is day 32."
+      },
+      {
+        "input": "2024 3 1\n",
+        "output": "61\n",
+        "explanation_ar": "يناير 31 وفبراير 29 في 2024، فأول مارس 61.",
+        "explanation_en": "January has 31 days and February 29 in 2024, so 1 March is day 61."
+      }
+    ],
+    "tests": [
+      {
+        "input": "2026 2 1\n",
+        "is_sample": true
+      },
+      {
+        "input": "2024 3 1\n",
+        "is_sample": true
+      },
+      {
+        "input": "2023 12 31\n"
+      },
+      {
+        "input": "2024 12 31\n"
+      },
+      {
+        "input": "2000 1 1\n"
+      },
+      {
+        "input": "1900 3 1\n"
+      },
+      {
+        "input": "2026 12 15\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "اجمع الشهور اللي فاتت",
+        "text": "كل الشهور اللي قبل m بطولها المعروف."
+      },
+      {
+        "level": 10,
+        "title": "فبراير",
+        "text": "زوّد يوم واحد لو الشهر بعد فبراير والسنة كبيسة."
+      },
+      {
+        "level": 20,
+        "title": "زوّد d",
+        "text": "بعد جمع الشهور، زوّد رقم اليوم نفسه."
+      }
+    ],
+    "solution": "const [y, m, d] = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst isLeap = (year) => (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;\nconst monthDays = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];\nlet day = d;\nfor (let i = 0; i < m - 1; i += 1) {\n  day += monthDays[i];\n  if (i === 1 && isLeap(y)) day += 1;\n}\nconsole.log(day);",
+    "brute": "const [y, m, d] = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst isLeap = (year) => (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;\nconst monthDays = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];\nif (isLeap(y)) monthDays[1] = 29;\nlet day = 0;\nfor (let month = 1; month < m; month += 1) day += monthDays[month - 1];\nconsole.log(day + d);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Math",
+      "Dates"
+    ]
+  },
+  {
+    "slug": "b2-math-days-in-month",
+    "code": "A",
+    "title": "أيام الشهر",
+    "title_en": "Days in a Month",
+    "topic": "Math",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nمعاك سنة وشهر في التقويم الميلادي. عايز عدد أيام الشهر ده.\n\nالشهور 31 يوم هي يناير ومارس ومايو ويوليو وأغسطس وأكتوبر وديسمبر، والشهور 30 يوم هي أبريل ويونيو وسبتمبر ونوفمبر. وفبراير 28 أو 29 حسب السنة الكبيسة.",
+    "statement_en": "## Problem\n\nGiven a year and a month in the Gregorian calendar, find the number of days in that month.\n\nMonths with 31 days are January, March, May, July, August, October and December. Months with 30 days are April, June, September and November. February has 28 or 29 depending on the leap year.",
+    "input_format": "سطر واحد فيه عددين صحيحين y و m.",
+    "input_format_en": "One line with two integers y and m.",
+    "output_format": "اطبع عدد صحيح واحد: عدد أيام الشهر.",
+    "output_format_en": "Print one integer: the number of days in that month.",
+    "constraints": [
+      "1 ≤ y ≤ 9,999",
+      "1 ≤ m ≤ 12",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 <= y <= 9,999",
+      "1 <= m <= 12",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "2026 2\n",
+        "output": "28\n",
+        "explanation_ar": "2026 مش كبيسة، ففبراير 28 يوم.",
+        "explanation_en": "2026 is not a leap year, so February has 28 days."
+      },
+      {
+        "input": "2024 2\n",
+        "output": "29\n",
+        "explanation_ar": "2024 كبيسة، ففبراير 29 يوم.",
+        "explanation_en": "2024 is a leap year, so February has 29 days."
+      }
+    ],
+    "tests": [
+      {
+        "input": "2026 2\n",
+        "is_sample": true
+      },
+      {
+        "input": "2024 2\n",
+        "is_sample": true
+      },
+      {
+        "input": "1900 2\n"
+      },
+      {
+        "input": "2000 2\n"
+      },
+      {
+        "input": "2026 1\n"
+      },
+      {
+        "input": "2026 4\n"
+      },
+      {
+        "input": "2026 12\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "جدول الأطوال",
+        "text": "حط أطوال الشهور في مصفوفة وارجع للشهر مباشرة."
+      },
+      {
+        "level": 10,
+        "title": "فبراير",
+        "text": "الاستثناء الوحيد هو فبراير في السنة الكبيسة."
+      },
+      {
+        "level": 20,
+        "title": "السنة الكبيسة",
+        "text": "تقبل القسمة على 4 ومش على 100، أو على 400."
+      }
+    ],
+    "solution": "const [y, m] = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst isLeap = (year) => (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;\nconst monthDays = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];\nconsole.log(m === 2 && isLeap(y) ? 29 : monthDays[m - 1]);",
+    "brute": "const [y, m] = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nlet days;\nif (m === 2) {\n  const leap = (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;\n  days = leap ? 29 : 28;\n} else if (m === 4 || m === 6 || m === 9 || m === 11) {\n  days = 30;\n} else {\n  days = 31;\n}\nconsole.log(days);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Math",
+      "Dates"
+    ]
+  },
+  {
+    "slug": "b2-math-next-leap-year",
+    "code": "A",
+    "title": "أقرب سنة كبيسة",
+    "title_en": "Next Leap Year",
+    "topic": "Math",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nالسنة كبيسة لو بتقبل القسمة على 4 ومش على 100، أو لو بتقبل القسمة على 400. معاك سنة y، عايز أصغر سنة كبيسة أكبر من أو تساوي y.\n\nمثال: لو y = 2023 فالجواب 2024، ولو y = 1900 فالجواب 1904، لأن 1900 مش كبيسة.",
+    "statement_en": "## Problem\n\nA year is a leap year when it is divisible by 4 and not by 100, or when it is divisible by 400. Given a year y, find the smallest leap year that is at least y.\n\nExample: for y = 2023 the answer is 2024, and for y = 1900 the answer is 1904, because 1900 is not a leap year.",
+    "input_format": "سطر واحد فيه عدد صحيح y.",
+    "input_format_en": "One line with a single integer y.",
+    "output_format": "اطبع عدد صحيح واحد: أصغر سنة كبيسة ≥ y.",
+    "output_format_en": "Print one integer: the smallest leap year that is at least y.",
+    "constraints": [
+      "1 ≤ y ≤ 10,000,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 <= y <= 10,000,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "2023\n",
+        "output": "2024\n",
+        "explanation_ar": "2024 كبيسة، فالجواب 2024.",
+        "explanation_en": "2024 is a leap year, so the answer is 2024."
+      },
+      {
+        "input": "1900\n",
+        "output": "1904\n",
+        "explanation_ar": "1900 بتقبل القسمة على 100 ومش على 400، فأقرب كبيسة 1904.",
+        "explanation_en": "1900 is divisible by 100 but not 400, so the next leap year is 1904."
+      }
+    ],
+    "tests": [
+      {
+        "input": "2023\n",
+        "is_sample": true
+      },
+      {
+        "input": "1900\n",
+        "is_sample": true
+      },
+      {
+        "input": "2024\n"
+      },
+      {
+        "input": "1\n"
+      },
+      {
+        "input": "9999999\n"
+      },
+      {
+        "input": "1600\n"
+      },
+      {
+        "input": "4\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "اختبر السنة نفسها الأول",
+        "text": "السنة y ممكن تكون كبيسة، فابدأ منها."
+      },
+      {
+        "level": 10,
+        "title": "زوّد سنة سنة",
+        "text": "لو مش كبيسة، جرّب y+1 وy+2 لحد ما تلاقي."
+      },
+      {
+        "level": 20,
+        "title": "أقصى مسافة",
+        "text": "أبعد سنة كبيسة بتكون على مسافة 8 سنين، زي 1896 و1904."
+      }
+    ],
+    "solution": "const y = Number(require('fs').readFileSync(0, 'utf8').trim());\nconst isLeap = (year) => (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;\nlet year = y;\nwhile (!isLeap(year)) year += 1;\nconsole.log(year);",
+    "brute": "const y = Number(require('fs').readFileSync(0, 'utf8').trim());\nconst isLeap = (year) => (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;\nfor (let candidate = y; ; candidate += 1) {\n  const ok = isLeap(candidate);\n  if (ok) {\n    console.log(candidate);\n    break;\n  }\n}",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Math",
+      "Dates"
+    ]
+  },
+  {
+    "slug": "b2-math-simple-interest-floor",
+    "code": "A",
+    "title": "الفايدة البسيطة",
+    "title_en": "Simple Interest",
+    "topic": "Math",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nفايدة بسيطة على مبلغ p بنسبة r في المية في السنة لمدة t سنة. الفايدة = p × r × t / 100، ومطلوب القيمة الصحيحة من غير كسور، يعني مقرّبة لتحت.\n\nمثال: 1000 جنيه بنسبة 5% لمدة 2 سنة، الفايدة 1000 × 5 × 2 / 100 = 100 بالظبط.",
+    "statement_en": "## Problem\n\nSimple interest on an amount p at r percent per year for t years is p x r x t / 100. You need the whole-number value, rounded down.\n\nExample: 1000 at 5 percent for 2 years gives 1000 x 5 x 2 / 100 = 100 exactly.",
+    "input_format": "سطر واحد فيه تلات أعداد صحيحة p و r و t.",
+    "input_format_en": "One line with three integers p, r and t.",
+    "output_format": "اطبع عدد صحيح واحد: الفايدة مقرّبة لتحت.",
+    "output_format_en": "Print one integer: the interest rounded down.",
+    "constraints": [
+      "0 ≤ p ≤ 1,000,000,000",
+      "0 ≤ r ≤ 100",
+      "0 ≤ t ≤ 100",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "0 <= p <= 1,000,000,000",
+      "0 <= r <= 100",
+      "0 <= t <= 100",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "1000 5 2\n",
+        "output": "100\n",
+        "explanation_ar": "1000 × 5 × 2 = 10000، والقسمة على 100 بيدّي 100.",
+        "explanation_en": "1000 x 5 x 2 = 10000, and dividing by 100 gives 100."
+      },
+      {
+        "input": "999 7 1\n",
+        "output": "69\n",
+        "explanation_ar": "999 × 7 = 6993، والقسمة على 100 بيدّي 69.93 فيقرّب لـ 69.",
+        "explanation_en": "999 x 7 = 6993, and dividing by 100 gives 69.93, rounded down to 69."
+      }
+    ],
+    "tests": [
+      {
+        "input": "1000 5 2\n",
+        "is_sample": true
+      },
+      {
+        "input": "999 7 1\n",
+        "is_sample": true
+      },
+      {
+        "input": "0 100 100\n"
+      },
+      {
+        "input": "1 100 1\n"
+      },
+      {
+        "input": "1000000000 100 100\n"
+      },
+      {
+        "input": "123 1 1\n"
+      },
+      {
+        "input": "500 10 3\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "اضرب كل حاجة",
+        "text": "الضرب كله قبل القسمة عشان تحافظ على الدقة."
+      },
+      {
+        "level": 10,
+        "title": "القسمة لتحت",
+        "text": "بعد الضرب، Math.floor للقسمة على 100."
+      },
+      {
+        "level": 20,
+        "title": "الحد الأقصى",
+        "text": "p × r × t ممكن يوصل 10^13، وده لسه في مدى الأرقام الصحيحة."
+      }
+    ],
+    "solution": "const [p, r, t] = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconsole.log(Math.floor((p * r * t) / 100));",
+    "brute": "const [p, r, t] = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nlet total = 0;\nfor (let i = 0; i < r * t; i += 1) total += p;\nconsole.log(Math.floor(total / 100));",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Math"
+    ]
+  },
+  {
+    "slug": "b2-math-count-not-divisible",
+    "code": "A",
+    "title": "أعداد مش بتقبل القسمة",
+    "title_en": "Numbers Not Divisible",
+    "topic": "Math",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nمعاك n و k. عايز عدد الأعداد من 1 لـ n اللي مش بتقبل القسمة على k.\n\nمثال: n = 10 و k = 3، المضاعفات 3 و6 و9 يعني 3 أعداد، فالباقي 7 أعداد مش بتقبل القسمة على 3. الحل السريع بيطرح عدد المضاعفات من n.",
+    "statement_en": "## Problem\n\nGiven n and k, count the numbers from 1 to n that are not divisible by k.\n\nExample: with n = 10 and k = 3 the multiples are 3, 6 and 9, so 7 numbers are not divisible by 3. The fast solution subtracts the number of multiples from n.",
+    "input_format": "سطر واحد فيه عددين صحيحين n و k.",
+    "input_format_en": "One line with two integers n and k.",
+    "output_format": "اطبع عدد صحيح واحد: عدد الأعداد اللي مش بتقبل القسمة على k.",
+    "output_format_en": "Print one integer: how many numbers are not divisible by k.",
+    "constraints": [
+      "1 ≤ n ≤ 1,000,000",
+      "1 ≤ k ≤ 1,000,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 <= n <= 1,000,000",
+      "1 <= k <= 1,000,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "10 3\n",
+        "output": "7\n",
+        "explanation_ar": "المضاعفات 3 و6 و9، فالباقي 7.",
+        "explanation_en": "The multiples are 3, 6 and 9, so 7 remain."
+      },
+      {
+        "input": "5 1\n",
+        "output": "0\n",
+        "explanation_ar": "كل الأعداد بتقبل القسمة على 1.",
+        "explanation_en": "Every number is divisible by 1."
+      }
+    ],
+    "tests": [
+      {
+        "input": "10 3\n",
+        "is_sample": true
+      },
+      {
+        "input": "5 1\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 2\n"
+      },
+      {
+        "input": "1000000 1000000\n"
+      },
+      {
+        "input": "9 10\n"
+      },
+      {
+        "input": "20 7\n"
+      },
+      {
+        "input": "7 3\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "عدد المضاعفات",
+        "text": "المضاعفات لحد n هي floor(n / k)."
+      },
+      {
+        "level": 10,
+        "title": "اطرح",
+        "text": "الأعداد اللي مش بتقبل القسمة = n - floor(n/k)."
+      },
+      {
+        "level": 20,
+        "title": "أو عدّ",
+        "text": "ممكن تعد اللي مش بتقبل القسمة مباشرة بلفة على المدى."
+      }
+    ],
+    "solution": "const [n, k] = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconsole.log(n - Math.floor(n / k));",
+    "brute": "const [n, k] = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nlet count = 0;\nfor (let x = 1; x <= n; x += 1) {\n  if (x % k !== 0) count += 1;\n}\nconsole.log(count);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Math"
+    ]
+  },
+  {
+    "slug": "b2-math-sum-multiples-of-k",
+    "code": "A",
+    "title": "مجموع مضاعفات عدد",
+    "title_en": "Sum of Multiples",
+    "topic": "Math",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nمعاك n و k. عايز مجموع كل المضاعفات الموجبة لـ k اللي أصغر من أو تساوي n.\n\nمثال: n = 10 و k = 3، المضاعفات 3 و6 و9 ومجموعها 18. لو عدد المضاعفات m = floor(n/k)، فالمجموع = k × m × (m+1) / 2.",
+    "statement_en": "## Problem\n\nGiven n and k, compute the sum of all positive multiples of k that are at most n.\n\nExample: with n = 10 and k = 3 the multiples are 3, 6 and 9, summing to 18. When the count of multiples is m = floor(n/k), the sum is k x m x (m+1) / 2.",
+    "input_format": "سطر واحد فيه عددين صحيحين n و k.",
+    "input_format_en": "One line with two integers n and k.",
+    "output_format": "اطبع عدد صحيح واحد: مجموع المضاعفات.",
+    "output_format_en": "Print one integer: the sum of the multiples.",
+    "constraints": [
+      "1 ≤ n ≤ 1,000,000",
+      "1 ≤ k ≤ 1,000,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 <= n <= 1,000,000",
+      "1 <= k <= 1,000,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "10 3\n",
+        "output": "18\n",
+        "explanation_ar": "3 + 6 + 9 = 18.",
+        "explanation_en": "3 + 6 + 9 = 18."
+      },
+      {
+        "input": "5 10\n",
+        "output": "0\n",
+        "explanation_ar": "أول مضاعف لـ 10 هو 10، وهو أكبر من 5.",
+        "explanation_en": "The first multiple of 10 is 10, which is above 5."
+      }
+    ],
+    "tests": [
+      {
+        "input": "10 3\n",
+        "is_sample": true
+      },
+      {
+        "input": "5 10\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 1\n"
+      },
+      {
+        "input": "1000000 1\n"
+      },
+      {
+        "input": "1000000 1000000\n"
+      },
+      {
+        "input": "20 4\n"
+      },
+      {
+        "input": "999 3\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "عدد المضاعفات",
+        "text": "m = floor(n / k)."
+      },
+      {
+        "level": 10,
+        "title": "مجموع أول m عدد",
+        "text": "المضاعفات هي k, 2k, ..., mk، فالمجموع k × (1 + 2 + ... + m)."
+      },
+      {
+        "level": 20,
+        "title": "الصيغة",
+        "text": "k × m × (m+1) / 2."
+      }
+    ],
+    "solution": "const [n, k] = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst m = Math.floor(n / k);\nconsole.log((k * m * (m + 1)) / 2);",
+    "brute": "const [n, k] = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nlet total = 0;\nfor (let x = k; x <= n; x += k) total += x;\nconsole.log(total);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Math"
+    ]
+  },
+  {
+    "slug": "b2-math-vector-dot-product",
+    "code": "A",
+    "title": "الضرب القياسي لمتجهين",
+    "title_en": "Dot Product of Two Vectors",
+    "topic": "Math",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nمعاك متجهين بنفس الطول n. الضرب القياسي هو مجموع حواصل ضرب العناصر المتناظرة: a[1]×b[1] + a[2]×b[2] + ... + a[n]×b[n].\n\nمثال: المتجهين (1, 2, 3) و(4, 5, 6) الضرب القياسي بتاعهم 4 + 10 + 18 = 32. والنتيجة ممكن تكون سالبة.",
+    "statement_en": "## Problem\n\nYou have two vectors of the same length n. Their dot product is the sum of the products of matching elements: a[1]x b[1] + a[2]x b[2] + ... + a[n]x b[n].\n\nExample: the vectors (1, 2, 3) and (4, 5, 6) have dot product 4 + 10 + 18 = 32. The result can be negative.",
+    "input_format": "السطر الأول فيه n. السطر التاني فيه n عدد صحيح للمتجه الأول، والسطر التالت فيه n عدد صحيح للمتجه التاني.",
+    "input_format_en": "The first line has n. The second line has n integers for the first vector, and the third line has n integers for the second vector.",
+    "output_format": "اطبع عدد صحيح واحد: الضرب القياسي.",
+    "output_format_en": "Print one integer: the dot product.",
+    "constraints": [
+      "1 ≤ n ≤ 100,000",
+      "-1,000 ≤ كل قيمة ≤ 1,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 <= n <= 100,000",
+      "-1,000 <= every value <= 1,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "3\n1 2 3\n4 5 6\n",
+        "output": "32\n",
+        "explanation_ar": "4 + 10 + 18 = 32.",
+        "explanation_en": "4 + 10 + 18 = 32."
+      },
+      {
+        "input": "2\n1 -1\n1 1\n",
+        "output": "0\n",
+        "explanation_ar": "1 + (-1) = 0.",
+        "explanation_en": "1 + (-1) = 0."
+      }
+    ],
+    "tests": [
+      {
+        "input": "3\n1 2 3\n4 5 6\n",
+        "is_sample": true
+      },
+      {
+        "input": "2\n1 -1\n1 1\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n5\n-3\n"
+      },
+      {
+        "input": "3\n1 1 1\n1 1 1\n"
+      },
+      {
+        "input": "4\n-1000 -1000 1000 1000\n-1000 1000 -1000 1000\n"
+      },
+      {
+        "input": "2\n0 0\n7 7\n"
+      },
+      {
+        "input": "5\n1 2 3 4 5\n5 4 3 2 1\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "اضرب وجمع",
+        "text": "كل عنصر في المتجه الأول مع نظيره في التاني."
+      },
+      {
+        "level": 10,
+        "title": "الحد الأقصى",
+        "text": "القيمة المطلقة لكل ضرب 10^6 وعددهم 10^5، فالمجموع في مدى آمن."
+      },
+      {
+        "level": 20,
+        "title": "الإشارة",
+        "text": "الضرب القياسي ممكن يكون سالب، فمتحطش قيم مطلقة."
+      }
+    ],
+    "solution": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst n = Number(lines[0].trim());\nconst a = lines[1].trim().split(/\\s+/).map(Number).slice(0, n);\nconst b = lines[2].trim().split(/\\s+/).map(Number).slice(0, n);\nlet total = 0;\nfor (let i = 0; i < n; i += 1) total += a[i] * b[i];\nconsole.log(total);",
+    "brute": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst n = Number(lines[0].trim());\nconst a = lines[1].trim().split(/\\s+/).map(Number).slice(0, n);\nconst b = lines[2].trim().split(/\\s+/).map(Number).slice(0, n);\nconst products = a.map((x, i) => {\n  let acc = 0;\n  for (let k = 0; k < Math.abs(b[i]); k += 1) acc += x;\n  return b[i] < 0 ? -acc : acc;\n});\nconsole.log(products.reduce((s, v) => s + v, 0));",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Math",
+      "Arrays"
+    ]
+  },
+  {
+    "slug": "b2-math-most-frequent-count",
+    "code": "A",
+    "title": "أعلى تكرار",
+    "title_en": "Highest Frequency",
+    "topic": "Math",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nمعاك مصفوفة أعداد صحيحة. عايز أعلى عدد مرات اتكرر فيها أي قيمة، يعني تكرار القيمة الأكثر شيوعًا.\n\nمثال: المصفوفة 1 2 2 3 3 3 فيها القيمة 3 مكررة تلات مرات، وهي أعلى تكرار. لو كل القيم مختلفة، الجواب 1.",
+    "statement_en": "## Problem\n\nGiven an array of integers, find the highest number of times any single value repeats, that is the frequency of the most common value.\n\nExample: the array 1 2 2 3 3 3 has the value 3 three times, which is the highest frequency. When every value is different, the answer is 1.",
+    "input_format": "السطر الأول فيه n، والسطر التاني فيه n عدد صحيح.",
+    "input_format_en": "The first line has n, and the second line has n integers.",
+    "output_format": "اطبع عدد صحيح واحد: أعلى تكرار.",
+    "output_format_en": "Print one integer: the highest frequency.",
+    "constraints": [
+      "1 ≤ n ≤ 100,000",
+      "-1,000,000,000 ≤ كل قيمة ≤ 1,000,000,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 <= n <= 100,000",
+      "-1,000,000,000 <= every value <= 1,000,000,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "6\n1 2 2 3 3 3\n",
+        "output": "3\n",
+        "explanation_ar": "القيمة 3 اتكررت 3 مرات.",
+        "explanation_en": "The value 3 appears 3 times."
+      },
+      {
+        "input": "3\n5 6 7\n",
+        "output": "1\n",
+        "explanation_ar": "كل القيم مختلفة، فأعلى تكرار 1.",
+        "explanation_en": "All values differ, so the highest frequency is 1."
+      }
+    ],
+    "tests": [
+      {
+        "input": "6\n1 2 2 3 3 3\n",
+        "is_sample": true
+      },
+      {
+        "input": "3\n5 6 7\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n0\n"
+      },
+      {
+        "input": "4\n-1 -1 -2 -2\n"
+      },
+      {
+        "input": "5\n0 0 0 0 0\n"
+      },
+      {
+        "input": "7\n9 9 8 8 8 7 7\n"
+      },
+      {
+        "input": "2\n1 2\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "عدّ التكرارات",
+        "text": "استخدم جدول (Map) يربط كل قيمة بعدد مرات ظهورها."
+      },
+      {
+        "level": 10,
+        "title": "تابع الأكبر",
+        "text": "في كل مرة تزوّد عداد قيمة، قارن بأعلى تكرار وصلت له."
+      },
+      {
+        "level": 20,
+        "title": "أو رتّب",
+        "text": "لو رتّبت المصفوفة، القيم المتساوية بتبقى جنب بعض وبتعدها في لفة واحدة."
+      }
+    ],
+    "solution": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst n = Number(lines[0].trim());\nconst a = lines[1].trim().split(/\\s+/).map(Number).slice(0, n);\nconst freq = new Map();\nlet best = 0;\nfor (const x of a) {\n  const next = (freq.get(x) ?? 0) + 1;\n  freq.set(x, next);\n  if (next > best) best = next;\n}\nconsole.log(best);",
+    "brute": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst n = Number(lines[0].trim());\nconst a = lines[1].trim().split(/\\s+/).map(Number).slice(0, n).sort((x, y) => x - y);\nlet best = 1;\nlet run = 1;\nfor (let i = 1; i < n; i += 1) {\n  if (a[i] === a[i - 1]) run += 1;\n  else run = 1;\n  if (run > best) best = run;\n}\nconsole.log(best);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Math",
+      "Arrays"
+    ]
+  }
+]

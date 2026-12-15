@@ -294,3 +294,8 @@ export const getContestAnalysis = (slug) => api.get(`/api/contests/${encodeURICo
 
 /** خريطتي من كل تسليماتي (مش مسابقة واحدة). */
 export const mySkillMap = () => api.get('/api/me/skill-map');
+
+/* ============ أرقام المنصة ============ */
+
+/** أرقام المنصة العامة (مسائل/تسليمات/متوسط زمن التصحيح) — مسار عام. */
+export const platformNumbers = () => api.get('/api/stats/platform', { auth: false });

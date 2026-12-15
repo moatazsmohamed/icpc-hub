@@ -29,6 +29,9 @@ export function computeScoreboard({
   teams,
   members,
   submissions,
+  // المستخدمين اللي سلّموا من غير فريق. من غيرهم الصفوف بتطلع فاضية تمامًا
+  // لأي مسابقة سلّم فيها أفراد (وده اللي بيحصل في الديمو).
+  users = [],
   isAdmin = false,
   now = new Date(),
 }) {
@@ -48,6 +51,27 @@ export function computeScoreboard({
       team_id: team.id,
       team: team.name,
       university: team.university,
+      solo: false,
+      solved: 0,
+      penalty: 0,
+      cells: {},
+    });
+  }
+
+  // الأفراد (من غير فريق) بياخدوا صف باسمهم — وإلا مسابقة كلها أفراد تطلع
+  // scoreboard فاضي رغم إن فيه تسليمات.
+  const userById = new Map(users.map((u) => [u.id, u]));
+  const soloKey = (userId) => `solo:${userId}`;
+  for (const sub of visible) {
+    if (userTeam.has(sub.user_id)) continue;
+    const key = soloKey(sub.user_id);
+    if (perTeam.has(key)) continue;
+    const user = userById.get(sub.user_id);
+    perTeam.set(key, {
+      team_id: null,
+      team: user?.name || (user?.handle ? `@${user.handle}` : 'مشارك فردي'),
+      university: null,
+      solo: true,
       solved: 0,
       penalty: 0,
       cells: {},
@@ -55,8 +79,8 @@ export function computeScoreboard({
   }
 
   for (const sub of visible) {
-    const teamId = userTeam.get(sub.user_id);
-    if (!teamId || !perTeam.has(teamId)) continue;
+    const teamId = userTeam.get(sub.user_id) ?? soloKey(sub.user_id);
+    if (!perTeam.has(teamId)) continue;
     const row = perTeam.get(teamId);
     const cell = row.cells[sub.problem_id] ?? { status: 'tried', attempts: 0 };
     if (cell.status === 'solved') continue; // بعد القبول مفيش محاولات بتتحسب

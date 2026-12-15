@@ -11,13 +11,45 @@ import { badRequest, notFound } from '../lib/errors.js';
 import { requireAuth } from '../lib/auth.js';
 import { createGraphCache, loadGraphFromDb } from '../lib/graphStore.js';
 import { learningPath, nextProblems, prerequisitesOf } from '../lib/knowledgeGraph.js';
+import { memgraphConfig, createMemgraphClient, createGraphSource } from '../lib/memgraph.js';
 
 export const graphRouter = Router();
 
+/** بيضيف العنوان الإنجليزي لو الجراف عارفه — الواجهة تختار حسب اللغة. */
+function withTitleEn(node) {
+  if (!node) return node;
+  return { ...node, title_en: node.title_en ?? null };
+}
+
 const cache = createGraphCache();
 
+// مصدر الجراف: Memgraph لو متظبط وشغال، وإلا Postgres (knowledgeGraph).
+const memgraphClient = createMemgraphClient({
+  ...memgraphConfig({
+    MEMGRAPH_URI: config.MEMGRAPH_URI,
+    MEMGRAPH_USER: config.MEMGRAPH_USER,
+    MEMGRAPH_PASSWORD: config.MEMGRAPH_PASSWORD,
+  }),
+});
+const graphSource = createGraphSource({ memgraph: memgraphClient });
+
+// مزامنة واحدة لكل عملية تشغيل: بنبني جراف Postgres وبعدها نبعته لـMemgraph.
+// لو المزامنة فشلت، بنعيد المحاولة في الطلب اللي بعده (مش كل طلب).
+let syncedToMemgraph = false;
+
 async function graph() {
-  return loadGraphFromDb({ supabase: supabaseAdmin, cache });
+  const g = await loadGraphFromDb({ supabase: supabaseAdmin, cache });
+  if (!syncedToMemgraph && memgraphClient.enabled) {
+    syncedToMemgraph = true;
+    const rows = [...g.nodes.values()].map((n) => ({
+      id: n.id, slug: n.slug, title: n.title, topic: n.topic, difficulty: n.difficulty,
+    }));
+    memgraphClient
+      .syncProblems(rows)
+      .then((ok) => { if (!ok) syncedToMemgraph = false; })
+      .catch(() => { syncedToMemgraph = false; });
+  }
+  return g;
 }
 
 /** بيدور على المسألة بالـid أو الـslug (الواجهة بتبعت الـslug عادةً). */
@@ -37,11 +69,25 @@ graphRouter.get('/next', async (req, res, next) => {
     const node = findProblem(g, key);
     if (!node) return next(notFound('المسألة مش موجودة'));
     const limit = Math.min(5, Math.max(1, Number(req.query.limit) || 3));
+    // Memgraph لو شغال، وإلا جراف Postgres — نفس الشكل للمستخدم.
+    const similar = await graphSource.similarProblems(
+      node.slug,
+      { limit },
+      async () => nextProblems(g, node.id, { limit }),
+    );
     return res.json({
-      problem: { id: node.id, slug: node.slug, title: node.title, topic: node.topic, difficulty: node.difficulty },
-      next: nextProblems(g, node.id, { limit }),
-      prerequisites: prerequisitesOf(g, node.id, { limit }),
-      source: config.MEMGRAPH_URI ? 'memgraph-ready' : 'postgres',
+      problem: {
+        id: node.id,
+        slug: node.slug,
+        title: node.title,
+        title_en: node.title_en ?? null,
+        topic: node.topic,
+        difficulty: node.difficulty,
+      },
+      // العنوان الإنجليزي كمان: صفحة الحل في وضع en كانت بتطبع عنوان عربي.
+      next: (similar.data ?? []).map(withTitleEn),
+      source: similar.source,
+      prerequisites: prerequisitesOf(g, node.id, { limit }).map(withTitleEn),
     });
   } catch (err) {
     return next(err);

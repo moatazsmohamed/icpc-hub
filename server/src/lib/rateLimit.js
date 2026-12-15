@@ -148,6 +148,20 @@ export const teamActionLimiter = rateLimit({
 });
 
 /**
+ * حد عمليات التحدي المباشر (إنشاء/انضمام/إلغاء/انسحاب): 30 في الساعة لكل
+ * مستخدم. من غير حد، حد يقدر يفتح تحديات بالمئات ويغرق قايمة التحديات
+ * المفتوحة ويكتب صفوف بلا سقف.
+ */
+export const duelLimiter = rateLimit({
+  ...shared,
+  windowMs: 60 * 60 * 1000,
+  limit: 30,
+  store: storeFor('duels'),
+  keyGenerator: (req) => (req.user ? `u:${req.user.id}` : `ip:${clientIp(req)}`),
+  handler: handlerFactory('duels'),
+});
+
+/**
  * حد عام لكل الـ API — ضد الغرق (DoS) البسيط.
  * بيتركّب قبل optionalAuth في app.js، فـ req.user لسه مش متحدد هنا:
  * المفتاح IP بس. (لو الترتيب اتغيّر، لازم المفتاح يتحدّث معاه.)

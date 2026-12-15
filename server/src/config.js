@@ -117,6 +117,10 @@ const schema = z
     // فين بيتخزن عدّاد حدود الاستخدام: db = جدول في قاعدة البيانات (الافتراضي
     // عشان يبقى عدّاد واحد على كل النسخ)، memory = ذاكرة العملية (للتطوير).
     RATE_LIMIT_STORE: z.enum(['db', 'memory']).default('db'),
+    // فين بتتخزن التحديات المباشرة: db = جدول duels (الافتراضي)، memory =
+    // ذاكرة العملية. لو الجدول مش موجود بننزل للذاكرة تلقائيًا مع تحذير في
+    // اللوج، فالميزة ما بتكسرش على بيئة لسه ما اشتغّلتش عليها الـ migration.
+    DUEL_STORE: z.enum(['db', 'memory']).default('db'),
     REGISTER_RATE_LIMIT: z.coerce.number().int().min(1).max(100).default(5),
     REGISTER_RATE_WINDOW_MS: z.coerce.number().int().min(1000).default(60 * 60 * 1000),
     REFRESH_RATE_LIMIT: z.coerce.number().int().min(1).max(1000).default(120),
@@ -130,6 +134,14 @@ const schema = z
     // مراجعة الكود بعد القبول — مقفولة افتراضيًا، والتحليل بيشتغل محليًا
     // على السيرفر (مفيش أي API مدفوع ولا مفتاح).
     AI_REVIEW_ENABLED: bool(false),
+
+    // ---- المدرب الذكي بعد التسليم ----------------------------------------
+    // rules = قواعد حتمية دايمًا شغالة. gemini/groq لو فيه مفتاح، وأي فشل
+    // بيرجع للقواعد بهدوء. مفيش أي بيانات تستات بتتبعت للموديل.
+    COACH_PROVIDER: z.enum(['rules', 'gemini', 'groq']).default('rules'),
+    COACH_MODEL: z.string().optional().or(z.literal('')),
+    GEMINI_API_KEY: z.string().min(8).optional().or(z.literal('')),
+    GROQ_API_KEY: z.string().min(8).optional().or(z.literal('')),
 
     ALERT_WEBHOOK_URL: z.string().url().optional().or(z.literal('')),
 
@@ -158,6 +170,12 @@ const schema = z
       .optional()
       .or(z.literal('')),
     DD_SAMPLE_RATE: z.coerce.number().min(0).max(1).default(0.1),
+
+    // ---- Memgraph (جراف المعرفة) ------------------------------------------
+    // اختياري بالكامل: من غير MEMGRAPH_URI الجراف بيتبني من Postgres زي ما هو.
+    MEMGRAPH_URI: z.string().min(6).optional().or(z.literal('')),
+    MEMGRAPH_USER: z.string().optional().or(z.literal('')),
+    MEMGRAPH_PASSWORD: z.string().optional().or(z.literal('')),
   })
   .superRefine((cfg, ctx) => {
     if (cfg.SUPABASE_SERVICE_ROLE_KEY === cfg.SUPABASE_ANON_KEY) {

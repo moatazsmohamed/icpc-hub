@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import Brand from '../components/Brand';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { IconCheck, IconBolt, IconEye, IconTarget, IconUsers } from '../components/Icons';
-import { adoptSession, login, register } from '../lib/endpoints.js';
+import { adoptSession, login, register, resendConfirmation } from '../lib/endpoints.js';
 import { API_CONFIGURED, API_HOST } from '../lib/api.js';
 import { request } from '../lib/api.js';
 import { useT } from '../i18n/index.js';
@@ -62,6 +62,8 @@ export default function Login() {
   const [university, setUniversity] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(null);
+  const [needsConfirm, setNeedsConfirm] = useState(false);
+  const [resendNote, setResendNote] = useState('');
   // لينك التأكيد في الإيميل بيرجع هنا بـ `?confirmed=1`، فنقول للطالب إن حسابه اتفتح.
   // وانتهاء الجلسة (تجديد التوكن فشل) بيرجع بـ `?expired=1` من App.jsx.
   const [notice, setNotice] = useState(() =>
@@ -149,6 +151,12 @@ export default function Login() {
 
       goToApp(result.user);
     } catch (err) {
+      // إيميل مش متأكد: بنقول له يعمل إيه بدل «الإيميل أو الباسورد غلط».
+      if (err?.code === 'email_not_confirmed') {
+        setError(err.message || t('لازم تأكد إيميلك الأول'));
+        setNeedsConfirm(true);
+        return;
+      }
       setError(
         err?.message ||
           t(mode === 'login' ? 'مش قادر أسجل دخول دلوقتي' : 'مش قادر أعمل الحساب دلوقتي'),
@@ -363,6 +371,35 @@ export default function Login() {
               <span style={{ color: 'var(--hard)' }}>●</span>
               <span>
                 {t(error)}
+              </span>
+            </div>
+          )}
+
+          {needsConfirm && (
+            <div className="auth-note">
+              <span style={{ color: 'var(--accent)' }}>●</span>
+              <span>
+                {resendNote ? t(resendNote) : t('لسه مستلمتش الرسالة؟')}{' '}
+                {!resendNote && (
+                  <button
+                    type="button"
+                    style={{ background: 'none', border: 0, color: 'var(--accent)', cursor: 'pointer', textDecoration: 'underline', padding: 0, font: 'inherit' }}
+                    disabled={busy}
+                    onClick={async () => {
+                      setBusy(true);
+                      try {
+                        await resendConfirmation(email);
+                        setResendNote('بعتنالك رسالة تأكيد جديدة. بص على البريد (وكمان الـ spam).');
+                      } catch {
+                        setResendNote('مش قادر أبعت الرسالة دلوقتي. جرّب تاني بعد شوية.');
+                      } finally {
+                        setBusy(false);
+                      }
+                    }}
+                  >
+                    {t('ابعتلي رسالة تأكيد تانية')}
+                  </button>
+                )}
               </span>
             </div>
           )}

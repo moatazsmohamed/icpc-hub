@@ -77,4 +77,16 @@ export default {
   'كل بياناتك اتشالت. هنرجعك للصفحة الرئيسية.': 'All your data has been removed. Taking you back to the home page.',
   'مش عارفين نحذف الحساب دلوقتي. جرّب تاني.': "We can't delete the account right now. Try again.",
   'كلمة المرور غلط.': 'Wrong password.',
+  'تأكيد الإيميل': 'Email confirmation',
+  'إيميلك متأكد. مفيش حاجة مطلوبة منك.': 'Your email is confirmed. Nothing to do.',
+  'حسابك شغال عادي بالإيميل ده — التأكيد اختياري، وبيظهر كبادج بس.':
+    'Your account works normally with this email - confirmation is optional and shows as a badge only.',
+  'متأكد': 'Confirmed',
+  'غير مؤكد': 'Unconfirmed',
+  'ابعتلي رسالة تأكيد': 'Send me a confirmation message',
+  'ابعت تاني بعد {s} ثانية': 'Resend in {s}s',
+  'بعتنالك رسالة تأكيد جديدة. بص على البريد (وكمان الـspam).':
+    'We sent a new confirmation message. Check your inbox (and spam).',
+  'مش قادر أبعت الرسالة دلوقتي. جرّب تاني بعد شوية أو كلّم الأدمن.':
+    "I can't send the message right now. Try again in a bit, or ask the admin.",
 };

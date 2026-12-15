@@ -1,0 +1,1075 @@
+[
+  {
+    "slug": "b2-dp-count-lis",
+    "code": "A",
+    "title": "عدد أطول المتتاليات المتزايدة",
+    "title_en": "Count Longest Increasing Subsequences",
+    "topic": "DP",
+    "difficulty": "Hard",
+    "statement_ar": "## المسألة\n\nمعاك مصفوفة أعداد. المتتالية المتزايدة هي مجموعة عناصر بترتيبها في المصفوفة وقيمها بتزيد. عايز عدد المتتاليات اللي طولها أكبر طول ممكن.\n\nمثال: 1 3 5 4 7، أطول طول 4، والمتتاليات: 1 3 5 7 و1 3 4 7، فالجواب 2. العدد ممكن يكبر، فاطبع الباقي modulo 1,000,000,007.",
+    "statement_en": "## Problem\n\nYou are given an array of numbers. An increasing subsequence keeps the original order and strictly increases in value. Count the subsequences whose length equals the maximum possible length.\n\nExample: for 1, 3, 5, 4, 7 the maximum length is 4 and the subsequences are 1 3 5 7 and 1 3 4 7, so the answer is 2. The count can grow, so print it modulo 1,000,000,007.",
+    "input_format": "السطر الأول فيه n. السطر التاني فيه n عدد صحيح.",
+    "input_format_en": "The first line has n. The second line has n integers.",
+    "output_format": "اطبع عدد صحيح واحد: عدد أطول المتتاليات modulo 1,000,000,007.",
+    "output_format_en": "Print one integer: the number of longest increasing subsequences modulo 1,000,000,007.",
+    "constraints": [
+      "1 ≤ n ≤ 15",
+      "0 ≤ كل قيمة ≤ 1,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 <= n <= 15",
+      "0 <= every value <= 1,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 400,
+    "samples": [
+      {
+        "input": "5\n1 3 5 4 7\n",
+        "output": "2\n",
+        "explanation_ar": "المتتاليتان 1 3 5 7 و1 3 4 7.",
+        "explanation_en": "The subsequences 1 3 5 7 and 1 3 4 7."
+      },
+      {
+        "input": "3\n3 2 1\n",
+        "output": "3\n",
+        "explanation_ar": "أطول طول 1، وكل عنصر متتالية لوحده.",
+        "explanation_en": "The maximum length is 1, and each element alone counts."
+      }
+    ],
+    "tests": [
+      {
+        "input": "5\n1 3 5 4 7\n",
+        "is_sample": true
+      },
+      {
+        "input": "3\n3 2 1\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n5\n"
+      },
+      {
+        "input": "4\n1 2 3 4\n"
+      },
+      {
+        "input": "4\n4 3 2 1\n"
+      },
+      {
+        "input": "5\n2 2 2 2 2\n"
+      },
+      {
+        "input": "6\n1 2 1 2 1 2\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "الطول والعدد",
+        "text": "لكل عنصر احسب أطول متتالية بتنتهي عنده وعددها."
+      },
+      {
+        "level": 10,
+        "title": "الانتقال",
+        "text": "لو العنصر السابق أصغر، الطول بيزيد واحد والعدد بيتجمع."
+      },
+      {
+        "level": 20,
+        "title": "الأقصى",
+        "text": "اجمع أعداد العناصر اللي طولها يساوي أكبر طول."
+      }
+    ],
+    "solution": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst n = Number(lines[0].trim());\nconst a = lines[1].trim().split(/\\s+/).map(Number).slice(0, n);\nconst MOD = 1000000007;\nconst len = new Array(n).fill(1);\nconst ways = new Array(n).fill(1);\nfor (let i = 0; i < n; i += 1) {\n  for (let j = 0; j < i; j += 1) {\n    if (a[j] >= a[i]) continue;\n    if (len[j] + 1 > len[i]) {\n      len[i] = len[j] + 1;\n      ways[i] = ways[j];\n    } else if (len[j] + 1 === len[i]) {\n      ways[i] = (ways[i] + ways[j]) % MOD;\n    }\n  }\n}\nconst best = Math.max(...len);\nlet total = 0;\nfor (let i = 0; i < n; i += 1) if (len[i] === best) total = (total + ways[i]) % MOD;\nconsole.log(total);",
+    "brute": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst n = Number(lines[0].trim());\nconst a = lines[1].trim().split(/\\s+/).map(Number).slice(0, n);\nlet best = 0;\nlet count = 0;\nfor (let mask = 1; mask < 1 << n; mask += 1) {\n  const picked = [];\n  for (let i = 0; i < n; i += 1) if (((mask >>> i) & 1) === 1) picked.push(a[i]);\n  let increasing = true;\n  for (let i = 1; i < picked.length; i += 1) if (picked[i] <= picked[i - 1]) increasing = false;\n  if (!increasing) continue;\n  if (picked.length > best) {\n    best = picked.length;\n    count = 1;\n  } else if (picked.length === best) {\n    count += 1;\n  }\n}\nconsole.log(count);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "DP"
+    ]
+  },
+  {
+    "slug": "b2-dp-longest-palindromic-substring",
+    "code": "A",
+    "title": "أطول مصفوفة فرعية متناظرة",
+    "title_en": "Longest Palindromic Substring",
+    "topic": "DP",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nمعاك نص. عايز طول أطول مصفوفة فرعية متصلة بتتقري من الاتجاهين زي بعض (متناظرة).\n\nمثال: النص abacdfgdcaba أطول جزء متناظر فيه هو bacdfgd... لأ، الجزء aba طوله 3. والنص abba فيه abba طوله 4.",
+    "statement_en": "## Problem\n\nYou are given a string. Find the length of the longest contiguous substring that reads the same in both directions.\n\nExample: in abba the whole string is a palindrome of length 4, and in abcba the answer is 5. Single characters are palindromes of length 1.",
+    "input_format": "سطر واحد فيه نص من حروف إنجليزية صغيرة.",
+    "input_format_en": "One line with a string of lowercase English letters.",
+    "output_format": "اطبع عدد صحيح واحد: الطول.",
+    "output_format_en": "Print one integer: the length.",
+    "constraints": [
+      "1 ≤ طول النص ≤ 200",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 <= length of the string <= 200",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "abba\n",
+        "output": "4\n",
+        "explanation_ar": "النص كله متناظر.",
+        "explanation_en": "The whole string is a palindrome."
+      },
+      {
+        "input": "abcba\n",
+        "output": "5\n",
+        "explanation_ar": "النص كله متناظر.",
+        "explanation_en": "The whole string is a palindrome."
+      }
+    ],
+    "tests": [
+      {
+        "input": "abba\n",
+        "is_sample": true
+      },
+      {
+        "input": "abcba\n",
+        "is_sample": true
+      },
+      {
+        "input": "a\n"
+      },
+      {
+        "input": "abcd\n"
+      },
+      {
+        "input": "racecar\n"
+      },
+      {
+        "input": "abacdfgdcaba\n"
+      },
+      {
+        "input": "aaaa\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "المراكز",
+        "text": "كل جزء متناظر ليه مركز: حرف واحد أو بين حرفين."
+      },
+      {
+        "level": 10,
+        "title": "التوسيع",
+        "text": "من كل مركز وسّع بره طول ما الحرفين متساويين."
+      },
+      {
+        "level": 20,
+        "title": "أو جدول",
+        "text": "isPal[i][j] = هل الجزء من i لـ j متناظر."
+      }
+    ],
+    "solution": "const s = require('fs').readFileSync(0, 'utf8').trim();\nlet best = 1;\nconst expand = (left, right) => {\n  while (left >= 0 && right < s.length && s[left] === s[right]) {\n    best = Math.max(best, right - left + 1);\n    left -= 1;\n    right += 1;\n  }\n};\nfor (let i = 0; i < s.length; i += 1) {\n  expand(i, i);\n  expand(i, i + 1);\n}\nconsole.log(best);",
+    "brute": "const s = require('fs').readFileSync(0, 'utf8').trim();\nconst n = s.length;\nconst isPal = Array.from({ length: n }, () => new Array(n).fill(false));\nlet best = 0;\nfor (let i = 0; i < n; i += 1) isPal[i][i] = true;\nfor (let len = 1; len <= n; len += 1) {\n  for (let i = 0; i + len - 1 < n; i += 1) {\n    const j = i + len - 1;\n    if (len === 1) isPal[i][j] = true;\n    else if (len === 2) isPal[i][j] = s[i] === s[j];\n    else isPal[i][j] = s[i] === s[j] && isPal[i + 1][j - 1];\n    if (isPal[i][j]) best = Math.max(best, len);\n  }\n}\nconsole.log(best);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "DP",
+      "Strings"
+    ]
+  },
+  {
+    "slug": "b2-dp-count-palindromic-substrings",
+    "code": "A",
+    "title": "عدد الأجزاء المتناظرة",
+    "title_en": "Count Palindromic Substrings",
+    "topic": "DP",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nمعاك نص. عايز عدد الأجزاء الفرعية المتصلة اللي بتتقري زي بعض من الاتجاهين، وكل جزء بيتحسب مرة واحدة حتى لو نفس النص ظهر في مكان تاني.\n\nمثال: النص aaa فيه الأجزاء a وa وa وaa وaa وaaa، فالجواب 6.",
+    "statement_en": "## Problem\n\nYou are given a string. Count the contiguous substrings that read the same in both directions, with each position counted separately even when the same text appears twice.\n\nExample: aaa holds a, a, a, aa, aa and aaa, so the answer is 6.",
+    "input_format": "سطر واحد فيه نص من حروف إنجليزية صغيرة.",
+    "input_format_en": "One line with a string of lowercase English letters.",
+    "output_format": "اطبع عدد صحيح واحد: عدد الأجزاء المتناظرة.",
+    "output_format_en": "Print one integer: the number of palindromic substrings.",
+    "constraints": [
+      "1 ≤ طول النص ≤ 200",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 <= length of the string <= 200",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "aaa\n",
+        "output": "6\n",
+        "explanation_ar": "تلاتة حروف + اتنين aa + aaa.",
+        "explanation_en": "Three single letters, two pairs and one triple."
+      },
+      {
+        "input": "ab\n",
+        "output": "2\n",
+        "explanation_ar": "حرفين، كل واحد متناظر لوحده.",
+        "explanation_en": "Two letters, each a palindrome on its own."
+      }
+    ],
+    "tests": [
+      {
+        "input": "aaa\n",
+        "is_sample": true
+      },
+      {
+        "input": "ab\n",
+        "is_sample": true
+      },
+      {
+        "input": "a\n"
+      },
+      {
+        "input": "abba\n"
+      },
+      {
+        "input": "abc\n"
+      },
+      {
+        "input": "aba\n"
+      },
+      {
+        "input": "abcddcba\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "كل مركز",
+        "text": "عدّ الأجزاء المتناظرة بمركز في كل حرف وبين كل حرفين."
+      },
+      {
+        "level": 10,
+        "title": "التوسيع",
+        "text": "من كل مركز، وسّع وعدّ كل توسيع ناجح."
+      },
+      {
+        "level": 20,
+        "title": "أو جدول",
+        "text": "املأ جدول isPal وعدّ الخانات الصحيحة."
+      }
+    ],
+    "solution": "const s = require('fs').readFileSync(0, 'utf8').trim();\nlet count = 0;\nconst expand = (left, right) => {\n  while (left >= 0 && right < s.length && s[left] === s[right]) {\n    count += 1;\n    left -= 1;\n    right += 1;\n  }\n};\nfor (let i = 0; i < s.length; i += 1) {\n  expand(i, i);\n  expand(i, i + 1);\n}\nconsole.log(count);",
+    "brute": "const s = require('fs').readFileSync(0, 'utf8').trim();\nconst n = s.length;\nconst isPal = Array.from({ length: n }, () => new Array(n).fill(false));\nlet count = 0;\nfor (let len = 1; len <= n; len += 1) {\n  for (let i = 0; i + len - 1 < n; i += 1) {\n    const j = i + len - 1;\n    if (len === 1) isPal[i][j] = true;\n    else if (len === 2) isPal[i][j] = s[i] === s[j];\n    else isPal[i][j] = s[i] === s[j] && isPal[i + 1][j - 1];\n    if (isPal[i][j]) count += 1;\n  }\n}\nconsole.log(count);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "DP",
+      "Strings"
+    ]
+  },
+  {
+    "slug": "b2-dp-bounded-coin-change",
+    "code": "A",
+    "title": "أقل عملات بكميات محدودة",
+    "title_en": "Fewest Coins With Limited Supply",
+    "topic": "DP",
+    "difficulty": "Hard",
+    "statement_ar": "## المسألة\n\nمعاك مبلغ وعدة فئات من العملات، وكل فئة عندك منها كمية محدودة. عايز أقل عدد عملات يوصل للمبلغ بالظبط.\n\nلو المبلغ مش ممكن اطبع -1. مثال: المبلغ 11، الفئات 1 (خمسة) و5 (اتنين)، الحل 5 + 5 + 1 يعني 3 عملات.",
+    "statement_en": "## Problem\n\nYou are given an amount and several coin values, each with a limited supply. Find the fewest coins that reach the amount exactly.\n\nPrint -1 when the amount is impossible. Example: amount 11 with five coins of 1 and two coins of 5 needs 5 + 5 + 1, so three coins.",
+    "input_format": "السطر الأول فيه n و target. بعدهم n سطر، كل سطر فيه قيمة العملة وعددها.",
+    "input_format_en": "The first line has n and target. Then n lines follow, each with a coin value and its count.",
+    "output_format": "اطبع عدد صحيح واحد: أقل عدد عملات، أو -1.",
+    "output_format_en": "Print one integer: the fewest coins, or -1.",
+    "constraints": [
+      "1 ≤ n ≤ 20",
+      "1 ≤ target ≤ 2,000",
+      "1 ≤ القيمة والعدد ≤ 1,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 <= n <= 20",
+      "1 <= target <= 2,000",
+      "1 <= value and count <= 1,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 400,
+    "samples": [
+      {
+        "input": "2 11\n1 5\n5 2\n",
+        "output": "3\n",
+        "explanation_ar": "5 + 5 + 1 = 11 بتلات عملات.",
+        "explanation_en": "5 + 5 + 1 = 11 with three coins."
+      },
+      {
+        "input": "1 5\n2 2\n",
+        "output": "-1\n",
+        "explanation_ar": "مفيش عملات 1، فمستحيل توصل لـ 5.",
+        "explanation_en": "Without coins of 1 the amount 5 is impossible."
+      }
+    ],
+    "tests": [
+      {
+        "input": "2 11\n1 5\n5 2\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 5\n2 2\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 1\n1 1\n"
+      },
+      {
+        "input": "2 7\n1 10\n5 1\n"
+      },
+      {
+        "input": "3 10\n1 3\n3 3\n4 3\n"
+      },
+      {
+        "input": "1 100\n7 20\n"
+      },
+      {
+        "input": "2 3\n2 5\n3 1\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "الحالة",
+        "text": "dp[s] = أقل عدد عملات للمبلغ s."
+      },
+      {
+        "level": 10,
+        "title": "الانتقال",
+        "text": "لكل فئة، جرّب تاخد 0، 1، 2، ... من عددها المتاح."
+      },
+      {
+        "level": 20,
+        "title": "البداية",
+        "text": "dp[0] = 0، وباقي المبالغ ما لا نهاية."
+      }
+    ],
+    "solution": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst [n, target] = lines[0].trim().split(/\\s+/).map(Number);\nconst coins = [];\nfor (let i = 0; i < n; i += 1) {\n  const [value, count] = lines[1 + i].trim().split(/\\s+/).map(Number);\n  coins.push([value, count]);\n}\nconst dp = new Array(target + 1).fill(Infinity);\ndp[0] = 0;\nfor (const [value, count] of coins) {\n  for (let s = target; s >= 0; s -= 1) {\n    if (dp[s] === Infinity) continue;\n    for (let take = 1; take <= count && s + take * value <= target; take += 1) {\n      const next = s + take * value;\n      if (dp[s] + take < dp[next]) dp[next] = dp[s] + take;\n    }\n  }\n}\nconsole.log(dp[target] === Infinity ? -1 : dp[target]);",
+    "brute": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst [n, target] = lines[0].trim().split(/\\s+/).map(Number);\nconst coins = [];\nfor (let i = 0; i < n; i += 1) {\n  const [value, count] = lines[1 + i].trim().split(/\\s+/).map(Number);\n  coins.push([value, count]);\n}\nconst best = (index, left, used) => {\n  if (left === 0) return used;\n  if (index === n) return Infinity;\n  let answer = Infinity;\n  const [value, count] = coins[index];\n  for (let take = 0; take <= count && take * value <= left; take += 1) {\n    const result = best(index + 1, left - take * value, used + take);\n    if (result < answer) answer = result;\n  }\n  return answer;\n};\nconst result = best(0, target, 0);\nconsole.log(result === Infinity ? -1 : result);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "DP"
+    ]
+  },
+  {
+    "slug": "b2-dp-knapsack-exactly-k-items",
+    "code": "A",
+    "title": "حقيبة بعدد محدد من العناصر",
+    "title_en": "Knapsack With Exactly K Items",
+    "topic": "DP",
+    "difficulty": "Hard",
+    "statement_ar": "## المسألة\n\nمعاك عناصر لكل واحد وزن وقيمة، وحقيبة بتشيل وزن أقصى W. عايز أعلى قيمة ممكنة باختيار k عنصر بالظبط.\n\nلو مستحيل تختار k عنصر في حدود الوزن، اطبع -1. مثال: W = 5، k = 2، العناصر (2, 10) و(3, 12) و(4, 1)، أفضل اختيار (2,10) و(3,12) بقيمة 22.",
+    "statement_en": "## Problem\n\nYou are given items with weights and values and a bag of capacity W. Find the highest total value using exactly k items.\n\nPrint -1 when no k items fit. Example: W = 5, k = 2 with items (2, 10), (3, 12) and (4, 1) gives the best pick (2,10) and (3,12) for 22.",
+    "input_format": "السطر الأول فيه n و W و k. بعدهم n سطر، كل سطر فيه وزن العنصر وقيمته.",
+    "input_format_en": "The first line has n, W and k. Then n lines follow, each with the item weight and value.",
+    "output_format": "اطبع عدد صحيح واحد: أعلى قيمة، أو -1.",
+    "output_format_en": "Print one integer: the highest value, or -1.",
+    "constraints": [
+      "1 ≤ n ≤ 20",
+      "1 ≤ W ≤ 1,000",
+      "1 ≤ k ≤ n",
+      "1 ≤ الوزن والقيمة ≤ 1,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 <= n <= 20",
+      "1 <= W <= 1,000",
+      "1 <= k <= n",
+      "1 <= weight and value <= 1,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 400,
+    "samples": [
+      {
+        "input": "3 5 2\n2 10\n3 12\n4 1\n",
+        "output": "22\n",
+        "explanation_ar": "(2,10) و(3,12) وزنهم 5 وقيمتهم 22.",
+        "explanation_en": "(2,10) and (3,12) weigh 5 and are worth 22."
+      },
+      {
+        "input": "2 1 2\n5 10\n5 20\n",
+        "output": "-1\n",
+        "explanation_ar": "مستحيل تختار عنصرين في وزن 1.",
+        "explanation_en": "Two items cannot fit in capacity 1."
+      }
+    ],
+    "tests": [
+      {
+        "input": "3 5 2\n2 10\n3 12\n4 1\n",
+        "is_sample": true
+      },
+      {
+        "input": "2 1 2\n5 10\n5 20\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 10 1\n3 7\n"
+      },
+      {
+        "input": "2 10 2\n5 5\n5 6\n"
+      },
+      {
+        "input": "4 10 2\n1 1\n2 2\n3 3\n4 4\n"
+      },
+      {
+        "input": "3 6 1\n2 5\n4 100\n6 1\n"
+      },
+      {
+        "input": "5 20 5\n4 1\n4 2\n4 3\n4 4\n4 5\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "حالة ثنائية",
+        "text": "dp[j][w] = أعلى قيمة باختيار j عنصر ووزن w."
+      },
+      {
+        "level": 10,
+        "title": "الانتقال",
+        "text": "لكل عنصر: يا تاخده (j+1 و w+weight) يا تسيبه."
+      },
+      {
+        "level": 20,
+        "title": "الجواب",
+        "text": "أعلى قيمة عند j = k و w ≤ W."
+      }
+    ],
+    "solution": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst [n, W, k] = lines[0].trim().split(/\\s+/).map(Number);\nconst items = [];\nfor (let i = 0; i < n; i += 1) {\n  const [w, v] = lines[1 + i].trim().split(/\\s+/).map(Number);\n  items.push([w, v]);\n}\nconst dp = Array.from({ length: k + 1 }, () => new Array(W + 1).fill(-Infinity));\ndp[0][0] = 0;\nfor (const [w, v] of items) {\n  for (let j = k - 1; j >= 0; j -= 1) {\n    for (let cap = W - w; cap >= 0; cap -= 1) {\n      if (dp[j][cap] === -Infinity) continue;\n      const value = dp[j][cap] + v;\n      if (value > dp[j + 1][cap + w]) dp[j + 1][cap + w] = value;\n    }\n  }\n}\nlet best = -1;\nfor (let cap = 0; cap <= W; cap += 1) if (dp[k][cap] > best) best = dp[k][cap];\nconsole.log(best === -Infinity ? -1 : best);",
+    "brute": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst [n, W, k] = lines[0].trim().split(/\\s+/).map(Number);\nconst items = [];\nfor (let i = 0; i < n; i += 1) {\n  const [w, v] = lines[1 + i].trim().split(/\\s+/).map(Number);\n  items.push([w, v]);\n}\nlet best = -1;\nfor (let mask = 0; mask < 1 << n; mask += 1) {\n  let count = 0;\n  let weight = 0;\n  let value = 0;\n  for (let i = 0; i < n; i += 1) {\n    if (((mask >>> i) & 1) === 1) {\n      count += 1;\n      weight += items[i][0];\n      value += items[i][1];\n    }\n  }\n  if (count === k && weight <= W && value > best) best = value;\n}\nconsole.log(best);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "DP"
+    ]
+  },
+  {
+    "slug": "b2-dp-boolean-parenthesization",
+    "code": "A",
+    "title": "عدد أقواس التعبير",
+    "title_en": "Boolean Parenthesisation",
+    "topic": "DP",
+    "difficulty": "Hard",
+    "statement_ar": "## المسألة\n\nمعاك تعبير منطقي فيه قيم T و F وعمليات AND و OR و XOR، مكتوب بالترتيب من غير أقواس. عايز عدد الطرق المختلفة لوضع الأقواس بحيث النتيجة النهائية T.\n\nمثال: T|F|T، الأقواس (T|F)|T وT|(F|T) الاتنين نتيجتهم T، فالجواب 2.",
+    "statement_en": "## Problem\n\nYou are given a boolean expression of T and F values joined by AND, OR and XOR, written in order with no parentheses. Count the distinct ways to parenthesise it so the final value is T.\n\nExample: T|F|T gives T both as (T|F)|T and as T|(F|T), so the answer is 2.",
+    "input_format": "السطر الأول فيه نص التعبير: قيم T وF مفصولة بعمليات & و| و^. عدد القيم فردي.",
+    "input_format_en": "The first line holds the expression: T and F values separated by &, | and ^ operators. The value count is odd.",
+    "output_format": "اطبع عدد صحيح واحد: عدد الطرق اللي بتطلع T.",
+    "output_format_en": "Print one integer: how many ways evaluate to T.",
+    "constraints": [
+      "1 ≤ عدد القيم ≤ 12",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 <= number of values <= 12",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 400,
+    "samples": [
+      {
+        "input": "T|F|T\n",
+        "output": "2\n",
+        "explanation_ar": "الطريقتين نتيجتهم T.",
+        "explanation_en": "Both ways give T."
+      },
+      {
+        "input": "T&T\n",
+        "output": "1\n",
+        "explanation_ar": "طريقة واحدة بس.",
+        "explanation_en": "Only one way exists."
+      }
+    ],
+    "tests": [
+      {
+        "input": "T|F|T\n",
+        "is_sample": true
+      },
+      {
+        "input": "T&T\n",
+        "is_sample": true
+      },
+      {
+        "input": "T\n"
+      },
+      {
+        "input": "F\n"
+      },
+      {
+        "input": "T^F\n"
+      },
+      {
+        "input": "T&F|T\n"
+      },
+      {
+        "input": "F|F|F\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "فترات",
+        "text": "كل تعبير جزئي بيتحدد بالفهرس الأول والأخير."
+      },
+      {
+        "level": 10,
+        "title": "الانتقال",
+        "text": "جرّب كل عملية كآخر عملية، واضرب عدد طرق الطرفين."
+      },
+      {
+        "level": 20,
+        "title": "الحساب",
+        "text": "AND و OR و XOR لكل منهم قاعدة مختلفة لعدد طرق T و F."
+      }
+    ],
+    "solution": "const s = require('fs').readFileSync(0, 'utf8').trim();\nconst values = [];\nconst ops = [];\nfor (const ch of s) {\n  if (ch === 'T' || ch === 'F') values.push(ch === 'T' ? 1 : 0);\n  else ops.push(ch);\n}\nconst n = values.length;\nconst trueWays = Array.from({ length: n }, () => new Array(n).fill(0));\nconst falseWays = Array.from({ length: n }, () => new Array(n).fill(0));\nfor (let i = 0; i < n; i += 1) {\n  if (values[i] === 1) trueWays[i][i] = 1;\n  else falseWays[i][i] = 1;\n}\nfor (let len = 2; len <= n; len += 1) {\n  for (let i = 0; i + len - 1 < n; i += 1) {\n    const j = i + len - 1;\n    for (let k = i; k < j; k += 1) {\n      const op = ops[k];\n      const lt = trueWays[i][k];\n      const lf = falseWays[i][k];\n      const rt = trueWays[k + 1][j];\n      const rf = falseWays[k + 1][j];\n      if (op === '&') {\n        trueWays[i][j] += lt * rt;\n        falseWays[i][j] += lt * rf + lf * rt + lf * rf;\n      } else if (op === '|') {\n        trueWays[i][j] += lt * rt + lt * rf + lf * rt;\n        falseWays[i][j] += lf * rf;\n      } else {\n        trueWays[i][j] += lt * rf + lf * rt;\n        falseWays[i][j] += lt * rt + lf * rf;\n      }\n    }\n  }\n}\nconsole.log(trueWays[0][n - 1]);",
+    "brute": "const s = require('fs').readFileSync(0, 'utf8').trim();\nconst values = [];\nconst ops = [];\nfor (const ch of s) {\n  if (ch === 'T' || ch === 'F') values.push(ch === 'T' ? 1 : 0);\n  else ops.push(ch);\n}\nconst memo = new Map();\nconst count = (i, j) => {\n  const key = `${i},${j}`;\n  if (memo.has(key)) return memo.get(key);\n  if (i === j) {\n    const result = values[i] === 1 ? [1, 0] : [0, 1];\n    memo.set(key, result);\n    return result;\n  }\n  let totalTrue = 0;\n  let totalFalse = 0;\n  for (let k = i; k < j; k += 1) {\n    const [lt, lf] = count(i, k);\n    const [rt, rf] = count(k + 1, j);\n    const op = ops[k];\n    if (op === '&') {\n      totalTrue += lt * rt;\n      totalFalse += lt * rf + lf * rt + lf * rf;\n    } else if (op === '|') {\n      totalTrue += lt * rt + lt * rf + lf * rt;\n      totalFalse += lf * rf;\n    } else {\n      totalTrue += lt * rf + lf * rt;\n      totalFalse += lt * rt + lf * rf;\n    }\n  }\n  const result = [totalTrue, totalFalse];\n  memo.set(key, result);\n  return result;\n};\nconsole.log(count(0, values.length - 1)[0]);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "DP"
+    ]
+  },
+  {
+    "slug": "b2-dp-palindrome-min-cuts",
+    "code": "A",
+    "title": "أقل قطع للنص المتناظر",
+    "title_en": "Minimum Palindrome Cuts",
+    "topic": "DP",
+    "difficulty": "Hard",
+    "statement_ar": "## المسألة\n\nمعاك نص. عايز تقسمه لأجزاء بحيث كل جزء متناظر، وبأقل عدد قطع ممكن. عدد القطع = عدد الأجزاء ناقص واحد.\n\nمثال: aab فيه جزء واحد متناظر؟ لأ، aab مش متناظر. أفضل تقسيم a | ab؟ ab مش متناظر. التقسيم الصح aa | b، فالجواب قطعة واحدة.",
+    "statement_en": "## Problem\n\nYou are given a string. Split it into pieces that are each a palindrome using as few cuts as possible. The number of cuts is the number of pieces minus one.\n\nExample: aab splits as aa | b, so the answer is one cut. The string aba needs no cut at all.",
+    "input_format": "سطر واحد فيه نص من حروف إنجليزية صغيرة.",
+    "input_format_en": "One line with a string of lowercase English letters.",
+    "output_format": "اطبع عدد صحيح واحد: أقل عدد قطع.",
+    "output_format_en": "Print one integer: the fewest cuts.",
+    "constraints": [
+      "1 ≤ طول النص ≤ 200",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 <= length of the string <= 200",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 400,
+    "samples": [
+      {
+        "input": "aab\n",
+        "output": "1\n",
+        "explanation_ar": "aa | b قطعة واحدة.",
+        "explanation_en": "aa | b needs one cut."
+      },
+      {
+        "input": "aba\n",
+        "output": "0\n",
+        "explanation_ar": "النص كله متناظر.",
+        "explanation_en": "The whole string is a palindrome."
+      }
+    ],
+    "tests": [
+      {
+        "input": "aab\n",
+        "is_sample": true
+      },
+      {
+        "input": "aba\n",
+        "is_sample": true
+      },
+      {
+        "input": "a\n"
+      },
+      {
+        "input": "abc\n"
+      },
+      {
+        "input": "aabb\n"
+      },
+      {
+        "input": "racecar\n"
+      },
+      {
+        "input": "ababbbabbababa\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "جدول التناظر",
+        "text": "حدد كل الأجزاء المتناظرة الأول."
+      },
+      {
+        "level": 10,
+        "title": "dp",
+        "text": "cuts[i] = أقل قطع للنص من البداية لـ i."
+      },
+      {
+        "level": 20,
+        "title": "الانتقال",
+        "text": "لو الجزء من j لـ i متناظر، cuts[i] = min(cuts[i], cuts[j-1] + 1)."
+      }
+    ],
+    "solution": "const s = require('fs').readFileSync(0, 'utf8').trim();\nconst n = s.length;\nconst isPal = Array.from({ length: n }, () => new Array(n).fill(false));\nfor (let len = 1; len <= n; len += 1) {\n  for (let i = 0; i + len - 1 < n; i += 1) {\n    const j = i + len - 1;\n    if (len === 1) isPal[i][j] = true;\n    else if (len === 2) isPal[i][j] = s[i] === s[j];\n    else isPal[i][j] = s[i] === s[j] && isPal[i + 1][j - 1];\n  }\n}\nconst cuts = new Array(n).fill(Infinity);\nfor (let i = 0; i < n; i += 1) {\n  if (isPal[0][i]) {\n    cuts[i] = 0;\n    continue;\n  }\n  for (let j = 1; j <= i; j += 1) {\n    if (isPal[j][i] && cuts[j - 1] + 1 < cuts[i]) cuts[i] = cuts[j - 1] + 1;\n  }\n}\nconsole.log(cuts[n - 1]);",
+    "brute": "const s = require('fs').readFileSync(0, 'utf8').trim();\nconst isPal = (i, j) => {\n  while (i < j) {\n    if (s[i] !== s[j]) return false;\n    i += 1;\n    j -= 1;\n  }\n  return true;\n};\nconst memo = new Map();\nconst solve = (i) => {\n  if (i >= s.length) return -1;\n  if (memo.has(i)) return memo.get(i);\n  let best = Infinity;\n  for (let j = i; j < s.length; j += 1) {\n    if (!isPal(i, j)) continue;\n    const result = 1 + solve(j + 1);\n    if (result < best) best = result;\n  }\n  memo.set(i, best);\n  return best;\n};\nconsole.log(solve(0));",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "DP",
+      "Strings"
+    ]
+  },
+  {
+    "slug": "b2-dp-word-break-count",
+    "code": "A",
+    "title": "عدد طرق تقطيع النص",
+    "title_en": "Count Sentence Splits",
+    "topic": "DP",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nمعاك نص وقاموس كلمات. عايز عدد الطرق المختلفة لتقطيع النص لكلمات كلها موجودة في القاموس، وترتيب الكلمات هو نفسه ترتيب النص.\n\nمثال: النص abc والقاموس a وb وc وabc، الطرق: a|b|c وabc، فالجواب 2. لو فيه كلمة مش موجودة، الطرق بتقل.",
+    "statement_en": "## Problem\n\nYou are given a string and a dictionary of words. Count the distinct ways to split the string into dictionary words, keeping the original order.\n\nExample: the string abc with the words a, b, c and abc splits as a|b|c and as abc, so the answer is 2.",
+    "input_format": "السطر الأول فيه النص. السطر التاني فيه عدد الكلمات k، وبعده سطر فيه k كلمة مفصولة بمسافات.",
+    "input_format_en": "The first line holds the string. The second line has the word count k, followed by a line with k words separated by spaces.",
+    "output_format": "اطبع عدد صحيح واحد: عدد الطرق.",
+    "output_format_en": "Print one integer: the number of ways.",
+    "constraints": [
+      "1 ≤ طول النص ≤ 30",
+      "1 ≤ k ≤ 20",
+      "كل الكلمات حروف إنجليزية صغيرة",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 <= length of the string <= 30",
+      "1 <= k <= 20",
+      "Every word uses lowercase English letters",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "abc\n4\na b c abc\n",
+        "output": "2\n",
+        "explanation_ar": "a|b|c وabc.",
+        "explanation_en": "a|b|c and abc."
+      },
+      {
+        "input": "abc\n2\na b\n",
+        "output": "0\n",
+        "explanation_ar": "مفيش طريقة تغطي كل النص.",
+        "explanation_en": "No split covers the whole string."
+      }
+    ],
+    "tests": [
+      {
+        "input": "abc\n4\na b c abc\n",
+        "is_sample": true
+      },
+      {
+        "input": "abc\n2\na b\n",
+        "is_sample": true
+      },
+      {
+        "input": "a\n1\na\n"
+      },
+      {
+        "input": "aaaa\n2\na aa\n"
+      },
+      {
+        "input": "abc\n3\nab bc c\n"
+      },
+      {
+        "input": "ab\n1\nab\n"
+      },
+      {
+        "input": "aaa\n2\na aa\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "dp",
+        "text": "ways[i] = عدد طرق تقطيع أول i حرف."
+      },
+      {
+        "level": 10,
+        "title": "الانتقال",
+        "text": "لكل كلمة، لو النص بينتهي بيها عند i، ways[i] += ways[i - len]."
+      },
+      {
+        "level": 20,
+        "title": "البداية",
+        "text": "ways[0] = 1 للنص الفاضي."
+      }
+    ],
+    "solution": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst text = lines[0].trim();\nconst k = Number(lines[1].trim());\nconst words = lines[2].trim().split(/\\s+/).slice(0, k);\nconst n = text.length;\nconst ways = new Array(n + 1).fill(0);\nways[0] = 1;\nfor (let i = 1; i <= n; i += 1) {\n  for (const word of words) {\n    if (word.length <= i && text.slice(i - word.length, i) === word) {\n      ways[i] += ways[i - word.length];\n    }\n  }\n}\nconsole.log(ways[n]);",
+    "brute": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst text = lines[0].trim();\nconst k = Number(lines[1].trim());\nconst words = lines[2].trim().split(/\\s+/).slice(0, k);\nlet count = 0;\nconst walk = (index) => {\n  if (index === text.length) {\n    count += 1;\n    return;\n  }\n  for (const word of words) {\n    if (text.startsWith(word, index)) walk(index + word.length);\n  }\n};\nwalk(0);\nconsole.log(count);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "DP",
+      "Strings"
+    ]
+  },
+  {
+    "slug": "b2-dp-lcs-of-three",
+    "code": "A",
+    "title": "أطول مشترك بين تلات نصوص",
+    "title_en": "Longest Common Subsequence of Three",
+    "topic": "DP",
+    "difficulty": "Hard",
+    "statement_ar": "## المسألة\n\nمعاك تلات نصوص. عايز طول أطول متتالية مشتركة بينهم كلهم، والمتتالية بتحافظ على ترتيب حروفها في كل نص.\n\nمثال: abc وac وbac، أطول مشترك هو ac طوله 2، لأن الحروف التلاتة لازم تظهر بنفس الترتيب في كل نص. ولو مفيش حرف مشترك بين التلاتة، الجواب 0.",
+    "statement_en": "## Problem\n\nYou are given three strings. Find the length of the longest subsequence shared by all three, keeping the character order inside each string.\n\nExample: abc, ac and bac share ac, so the answer is 2. When no character appears in all three, the answer is 0.",
+    "input_format": "تلات سطور، كل سطر فيه نص من حروف إنجليزية صغيرة.",
+    "input_format_en": "Three lines, each with a string of lowercase English letters.",
+    "output_format": "اطبع عدد صحيح واحد: الطول.",
+    "output_format_en": "Print one integer: the length.",
+    "constraints": [
+      "1 ≤ طول كل نص ≤ 20",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 <= length of each string <= 20",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 400,
+    "samples": [
+      {
+        "input": "abc\nac\nbac\n",
+        "output": "2\n",
+        "explanation_ar": "المشترك ac.",
+        "explanation_en": "The shared part is ac."
+      },
+      {
+        "input": "abc\ndef\nghi\n",
+        "output": "0\n",
+        "explanation_ar": "مفيش حرف مشترك.",
+        "explanation_en": "No character is shared."
+      }
+    ],
+    "tests": [
+      {
+        "input": "abc\nac\nbac\n",
+        "is_sample": true
+      },
+      {
+        "input": "abc\ndef\nghi\n",
+        "is_sample": true
+      },
+      {
+        "input": "a\na\na\n"
+      },
+      {
+        "input": "abc\nabc\nabc\n"
+      },
+      {
+        "input": "abcd\ndcba\nab\n"
+      },
+      {
+        "input": "xyz\nxz\nyz\n"
+      },
+      {
+        "input": "aaaa\naa\na\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "جدول ثلاثي",
+        "text": "dp[i][j][k] = أطول مشترك بين البدايات التلاتة."
+      },
+      {
+        "level": 10,
+        "title": "التطابق",
+        "text": "لو الحروف التلاتة متساوية، +1 وامشي في التلاتة."
+      },
+      {
+        "level": 20,
+        "title": "غير كده",
+        "text": "خد أكبر قيمة من تقليل كل مؤشر لوحده."
+      }
+    ],
+    "solution": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst a = lines[0].trim();\nconst b = lines[1].trim();\nconst c = lines[2].trim();\nconst dp = Array.from({ length: a.length + 1 }, () =>\n  Array.from({ length: b.length + 1 }, () => new Array(c.length + 1).fill(0)));\nfor (let i = 1; i <= a.length; i += 1) {\n  for (let j = 1; j <= b.length; j += 1) {\n    for (let k = 1; k <= c.length; k += 1) {\n      if (a[i - 1] === b[j - 1] && b[j - 1] === c[k - 1]) {\n        dp[i][j][k] = dp[i - 1][j - 1][k - 1] + 1;\n      } else {\n        dp[i][j][k] = Math.max(dp[i - 1][j][k], dp[i][j - 1][k], dp[i][j][k - 1]);\n      }\n    }\n  }\n}\nconsole.log(dp[a.length][b.length][c.length]);",
+    "brute": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst a = lines[0].trim();\nconst b = lines[1].trim();\nconst c = lines[2].trim();\nconst memo = new Map();\nconst solve = (i, j, k) => {\n  if (i === a.length || j === b.length || k === c.length) return 0;\n  const key = `${i},${j},${k}`;\n  if (memo.has(key)) return memo.get(key);\n  let best;\n  if (a[i] === b[j] && b[j] === c[k]) {\n    best = 1 + solve(i + 1, j + 1, k + 1);\n  } else {\n    best = Math.max(solve(i + 1, j, k), solve(i, j + 1, k), solve(i, j, k + 1));\n  }\n  memo.set(key, best);\n  return best;\n};\nconsole.log(solve(0, 0, 0));",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "DP",
+      "Strings"
+    ]
+  },
+  {
+    "slug": "b2-dp-longest-repeating-subsequence",
+    "code": "A",
+    "title": "أطول متتالية مكررة",
+    "title_en": "Longest Repeating Subsequence",
+    "topic": "DP",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nمعاك نص. عايز أطول متتالية بتظهر مرتين في النص على مواضع مختلفة، بشرط إن الحروف في الظهورين ما تشتركش في نفس الموضع.\n\nمثال: aabcaab، أطول متتالية مكررة aab طولها 3. والنص abc مفيهوش تكرار، فالجواب 0.",
+    "statement_en": "## Problem\n\nYou are given a string. Find the longest subsequence that appears twice at different positions, with the two copies never using the same character position.\n\nExample: aabcaab repeats aab, so the answer is 3. The string abc has no repetition, so the answer is 0.",
+    "input_format": "سطر واحد فيه نص من حروف إنجليزية صغيرة.",
+    "input_format_en": "One line with a string of lowercase English letters.",
+    "output_format": "اطبع عدد صحيح واحد: الطول.",
+    "output_format_en": "Print one integer: the length.",
+    "constraints": [
+      "1 ≤ طول النص ≤ 100",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 <= length of the string <= 100",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "aabcaab\n",
+        "output": "3\n",
+        "explanation_ar": "المتتالية aab ظهرت مرتين على مواضع مختلفة.",
+        "explanation_en": "The subsequence aab appears twice at different positions."
+      },
+      {
+        "input": "abc\n",
+        "output": "0\n",
+        "explanation_ar": "مفيش حرف متكرر.",
+        "explanation_en": "No character repeats."
+      }
+    ],
+    "tests": [
+      {
+        "input": "aabcaab\n",
+        "is_sample": true
+      },
+      {
+        "input": "abc\n",
+        "is_sample": true
+      },
+      {
+        "input": "a\n"
+      },
+      {
+        "input": "aa\n"
+      },
+      {
+        "input": "abab\n"
+      },
+      {
+        "input": "aaaa\n"
+      },
+      {
+        "input": "abcabc\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "مثل LCS",
+        "text": "المشكلة زي أطول مشترك بين النص ونفسه."
+      },
+      {
+        "level": 10,
+        "title": "الشرط",
+        "text": "ممنوع تختار نفس الفهرس مرتين."
+      },
+      {
+        "level": 20,
+        "title": "الانتقال",
+        "text": "لو الحرفين متساويين والفهرسين مختلفين، +1، وإلا خد الأكبر من حالتين."
+      }
+    ],
+    "solution": "const s = require('fs').readFileSync(0, 'utf8').trim();\nconst n = s.length;\nconst dp = Array.from({ length: n + 1 }, () => new Array(n + 1).fill(0));\nfor (let i = 1; i <= n; i += 1) {\n  for (let j = 1; j <= n; j += 1) {\n    if (s[i - 1] === s[j - 1] && i !== j) {\n      dp[i][j] = dp[i - 1][j - 1] + 1;\n    } else {\n      dp[i][j] = Math.max(dp[i - 1][j], dp[i][j - 1]);\n    }\n  }\n}\nconsole.log(dp[n][n]);",
+    "brute": "const s = require('fs').readFileSync(0, 'utf8').trim();\nconst memo = new Map();\nconst solve = (i, j) => {\n  if (i === s.length || j === s.length) return 0;\n  const key = `${i},${j}`;\n  if (memo.has(key)) return memo.get(key);\n  let best;\n  if (s[i] === s[j] && i !== j) best = 1 + solve(i + 1, j + 1);\n  else best = Math.max(solve(i + 1, j), solve(i, j + 1));\n  memo.set(key, best);\n  return best;\n};\nconsole.log(solve(0, 1));",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "DP",
+      "Strings"
+    ]
+  },
+  {
+    "slug": "b2-dp-max-sum-with-gap",
+    "code": "A",
+    "title": "أعلى مجموع بمسافة بين العناصر",
+    "title_en": "Best Sum With a Gap",
+    "topic": "DP",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nمعاك مصفوفة أعداد. عايز أعلى مجموع لمجموعة عناصر بشرط إن أي عنصرين مختارين بينهم مسافة k على الأقل في الفهارس.\n\nمثال: 3 2 5 10 7 و k = 2، أفضل اختيار 3 و5 و7 في الفهارس 0 و2 و4 بمجموع 15. ولو k = 2 يبقى ممنوع تختار عنصرين متجاورين، لأن المسافة بينهم لازم تكون 2 على الأقل.",
+    "statement_en": "## Problem\n\nYou are given an array of numbers. Find the highest sum of a chosen set where any two chosen positions are at least k indices apart.\n\nExample: 3, 2, 5, 10, 7 with k = 2 gives the best pick 3 and 10 for 13. With k = 1 two chosen positions may not be adjacent.",
+    "input_format": "السطر الأول فيه n و k. السطر التاني فيه n عدد صحيح.",
+    "input_format_en": "The first line has n and k. The second line has n integers.",
+    "output_format": "اطبع عدد صحيح واحد: أعلى مجموع.",
+    "output_format_en": "Print one integer: the highest sum.",
+    "constraints": [
+      "1 ≤ n ≤ 15",
+      "1 ≤ k ≤ n",
+      "-1,000 ≤ كل قيمة ≤ 1,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 <= n <= 15",
+      "1 <= k <= n",
+      "-1,000 <= every value <= 1,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "5 2\n3 2 5 10 7\n",
+        "output": "15\n",
+        "explanation_ar": "3 و5 و7 في الفهارس 0 و2 و4، والمسافة بين كل اتنين 2.",
+        "explanation_en": "3, 5 and 7 sit at indices 0, 2 and 4, each pair two apart."
+      },
+      {
+        "input": "3 2\n5 1 5\n",
+        "output": "10\n",
+        "explanation_ar": "5 و5 في الطرفين، والمسافة بينهم 2 وهو المطلوب.",
+        "explanation_en": "The two 5s sit at distance 2, which is enough."
+      }
+    ],
+    "tests": [
+      {
+        "input": "5 2\n3 2 5 10 7\n",
+        "is_sample": true
+      },
+      {
+        "input": "3 2\n5 1 5\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 1\n7\n"
+      },
+      {
+        "input": "2 2\n5 6\n"
+      },
+      {
+        "input": "4 2\n1 2 3 4\n"
+      },
+      {
+        "input": "5 1\n1 2 3 4 5\n"
+      },
+      {
+        "input": "3 3\n-5 -1 -2\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "dp",
+        "text": "best[i] = أعلى مجموع لحد الفهرس i."
+      },
+      {
+        "level": 10,
+        "title": "الاختيار",
+        "text": "يا تاخد العنصر i وتضيف best[i-k]، يا تسيبه وتاخد best[i-1]."
+      },
+      {
+        "level": 20,
+        "title": "الحالة الأساسية",
+        "text": "أول k عناصر مفيش بينهم تعارض."
+      }
+    ],
+    "solution": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst [n, k] = lines[0].trim().split(/\\s+/).map(Number);\nconst a = lines[1].trim().split(/\\s+/).map(Number).slice(0, n);\nconst best = new Array(n).fill(0);\nfor (let i = 0; i < n; i += 1) {\n  const take = a[i] + (i - k >= 0 ? best[i - k] : 0);\n  const skip = i > 0 ? best[i - 1] : 0;\n  best[i] = Math.max(take, skip);\n}\nconsole.log(best[n - 1]);",
+    "brute": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst [n, k] = lines[0].trim().split(/\\s+/).map(Number);\nconst a = lines[1].trim().split(/\\s+/).map(Number).slice(0, n);\nlet best = -Infinity;\nfor (let mask = 0; mask < 1 << n; mask += 1) {\n  const picked = [];\n  for (let i = 0; i < n; i += 1) if (((mask >>> i) & 1) === 1) picked.push(i);\n  let ok = true;\n  for (let i = 1; i < picked.length; i += 1) if (picked[i] - picked[i - 1] < k) ok = false;\n  if (!ok) continue;\n  let sum = 0;\n  for (const i of picked) sum += a[i];\n  if (sum > best) best = sum;\n}\nconsole.log(best);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "DP"
+    ]
+  },
+  {
+    "slug": "b2-dp-binary-strings-k-ones",
+    "code": "A",
+    "title": "نصوص ثنائية بعدد محدد من الآحاد",
+    "title_en": "Binary Strings With k Ones",
+    "topic": "DP",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nمعاك طول n وعدد k. عايز عدد النصوص الثنائية (أصفار وآحاد) اللي طولها n وفيها k واحد بالظبط، ومفيش اتنين آحاد جنب بعض.\n\nمثال: n = 3 و k = 2، النصوص الممكنة 101 بس، فالجواب 1. الصيغة المقفولة هي C(n - k + 1, k).",
+    "statement_en": "## Problem\n\nYou are given a length n and a count k. Count the binary strings of length n holding exactly k ones with no two ones adjacent.\n\nExample: n = 3 and k = 2 leave only 101, so the answer is 1. The closed form is C(n - k + 1, k).",
+    "input_format": "سطر واحد فيه عددين صحيحين n و k.",
+    "input_format_en": "One line with two integers n and k.",
+    "output_format": "اطبع عدد صحيح واحد: عدد النصوص.",
+    "output_format_en": "Print one integer: the number of strings.",
+    "constraints": [
+      "1 ≤ n ≤ 20",
+      "0 ≤ k ≤ n",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 <= n <= 20",
+      "0 <= k <= n",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "3 2\n",
+        "output": "1\n",
+        "explanation_ar": "101 هو الوحيد.",
+        "explanation_en": "Only 101 works."
+      },
+      {
+        "input": "4 2\n",
+        "output": "3\n",
+        "explanation_ar": "1010 و1001 و0101.",
+        "explanation_en": "1010, 1001 and 0101."
+      }
+    ],
+    "tests": [
+      {
+        "input": "3 2\n",
+        "is_sample": true
+      },
+      {
+        "input": "4 2\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 0\n"
+      },
+      {
+        "input": "1 1\n"
+      },
+      {
+        "input": "5 3\n"
+      },
+      {
+        "input": "6 0\n"
+      },
+      {
+        "input": "5 4\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "الصيغة",
+        "text": "حط الآحاد وبينهم صفر على الأقل، والباقي أصفار حرة."
+      },
+      {
+        "level": 10,
+        "title": "التوافيق",
+        "text": "الجواب C(n-k+1, k)."
+      },
+      {
+        "level": 20,
+        "title": "الحالة المستحيلة",
+        "text": "لو k أكبر من (n+1)/2، الجواب 0."
+      }
+    ],
+    "solution": "const [n, k] = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst choose = (a, b) => {\n  if (b < 0 || b > a) return 0;\n  let result = 1;\n  for (let i = 0; i < b; i += 1) result = (result * (a - i)) / (i + 1);\n  return Math.round(result);\n};\nconsole.log(choose(n - k + 1, k));",
+    "brute": "const [n, k] = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nlet count = 0;\nfor (let mask = 0; mask < 1 << n; mask += 1) {\n  let ones = 0;\n  let ok = true;\n  let previous = 0;\n  for (let i = 0; i < n; i += 1) {\n    const bit = (mask >>> i) & 1;\n    if (bit === 1) {\n      ones += 1;\n      if (previous === 1) ok = false;\n    }\n    previous = bit;\n  }\n  if (ok && ones === k) count += 1;\n}\nconsole.log(count);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "DP",
+      "Combinatorics"
+    ]
+  }
+]

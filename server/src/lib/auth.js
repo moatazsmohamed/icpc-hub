@@ -63,6 +63,9 @@ async function resolveUser(token) {
   return {
     id: profile.id,
     email: data.user.email,
+    // Supabase بيقول إن الإيميل اتأكد ولا لأ — بنمرّره للواجهة كبادج،
+    // مش كحاجز: أي حساب مسجّل بيستخدم المنصة عادي.
+    email_confirmed: Boolean(data.user.email_confirmed_at || data.user.confirmed_at),
     handle: profile.handle,
     name: profile.name,
     role: profile.role,

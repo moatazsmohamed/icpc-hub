@@ -1,0 +1,1007 @@
+[
+  {
+    "slug": "b2-graph-count-isolated-nodes",
+    "code": "A",
+    "title": "عدد العقد المعزولة",
+    "title_en": "Isolated Nodes",
+    "topic": "Graphs",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nمعاك رسم غير موجه فيه n عقدة و m ضلع. العقدة المعزولة هي اللي درجة انتمائها صفر، يعني مفيش أي ضلع متوصل بيها.\n\nعايز عدد العقد المعزولة في الرسم. مثال: 4 عقد وضلع واحد بين 0 و1، فالعقدتين 2 و3 معزولتين والجواب 2.",
+    "statement_en": "## Problem\n\nYou are given an undirected graph with n nodes and m edges. An isolated node has degree zero, meaning no edge touches it.\n\nCount the isolated nodes. Example: with 4 nodes and one edge between 0 and 1, nodes 2 and 3 are isolated, so the answer is 2.",
+    "input_format": "السطر الأول فيه n و m. بعدهم m سطر، كل سطر فيه u و v يمثلان ضلع.",
+    "input_format_en": "The first line has n and m. Then m lines follow, each with u and v describing an edge.",
+    "output_format": "اطبع عدد صحيح واحد: عدد العقد المعزولة.",
+    "output_format_en": "Print one integer: the number of isolated nodes.",
+    "constraints": [
+      "1 ≤ n ≤ 100,000",
+      "0 ≤ m ≤ 100,000",
+      "العقد مرقمة من 0 لـ n-1",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 <= n <= 100,000",
+      "0 <= m <= 100,000",
+      "Nodes are numbered from 0 to n-1",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "4 1\n0 1\n",
+        "output": "2\n",
+        "explanation_ar": "العقد 2 و3 مفيش ضلع متوصل بيهم.",
+        "explanation_en": "Nodes 2 and 3 have no edge touching them."
+      },
+      {
+        "input": "3 2\n0 1\n1 2\n",
+        "output": "0\n",
+        "explanation_ar": "كل العقد متوصلة بضلع.",
+        "explanation_en": "Every node touches an edge."
+      }
+    ],
+    "tests": [
+      {
+        "input": "4 1\n0 1\n",
+        "is_sample": true
+      },
+      {
+        "input": "3 2\n0 1\n1 2\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 0\n"
+      },
+      {
+        "input": "5 0\n"
+      },
+      {
+        "input": "3 3\n0 0\n1 1\n2 2\n"
+      },
+      {
+        "input": "6 5\n0 1\n1 2\n2 3\n3 4\n4 5\n"
+      },
+      {
+        "input": "2 1\n0 0\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "عدّ الدرجات",
+        "text": "لكل ضلع زوّد درجة الطرفين."
+      },
+      {
+        "level": 10,
+        "title": "الحلقات",
+        "text": "لو الضلع من عقدة لنفسها، فهي مش معزولة برضه."
+      },
+      {
+        "level": 20,
+        "title": "عدّ الأصفار",
+        "text": "العقد اللي درجتها صفر هي المعزولة."
+      }
+    ],
+    "solution": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst [n, m] = lines[0].trim().split(/\\s+/).map(Number);\nconst degree = new Array(n).fill(0);\nfor (let i = 0; i < m; i += 1) {\n  const [u, v] = lines[1 + i].trim().split(/\\s+/).map(Number);\n  degree[u] += 1;\n  degree[v] += 1;\n}\nlet count = 0;\nfor (const d of degree) if (d === 0) count += 1;\nconsole.log(count);",
+    "brute": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst [n, m] = lines[0].trim().split(/\\s+/).map(Number);\nconst touched = new Array(n).fill(false);\nfor (let i = 0; i < m; i += 1) {\n  const [u, v] = lines[1 + i].trim().split(/\\s+/).map(Number);\n  touched[u] = true;\n  touched[v] = true;\n}\nlet count = 0;\nfor (let i = 0; i < n; i += 1) if (!touched[i]) count += 1;\nconsole.log(count);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Graphs"
+    ]
+  },
+  {
+    "slug": "b2-graph-count-odd-degree-nodes",
+    "code": "A",
+    "title": "عدد العقد بدرجة فردية",
+    "title_en": "Nodes With Odd Degree",
+    "topic": "Graphs",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nمعاك رسم غير موجه. درجة العقدة هي عدد الأضلاع المتوصلة بيها، والحلقة من عقدة لنفسها بتحسب مرتين في الدرجة.\n\nعايز عدد العقد اللي درجتها فردية. مثال: مثلث فيه 3 عقد كل واحدة درجتها 2، فالجواب 0. ومسار 0-1-2 فيه درجتين فرديتين.",
+    "statement_en": "## Problem\n\nYou are given an undirected graph. The degree of a node is the number of edges touching it, and a self loop counts twice toward the degree.\n\nCount the nodes with an odd degree. Example: a triangle has three nodes of degree 2, so the answer is 0. The path 0-1-2 has two nodes of odd degree.",
+    "input_format": "السطر الأول فيه n و m. بعدهم m سطر، كل سطر فيه u و v يمثلان ضلع.",
+    "input_format_en": "The first line has n and m. Then m lines follow, each with u and v describing an edge.",
+    "output_format": "اطبع عدد صحيح واحد: عدد العقد بدرجة فردية.",
+    "output_format_en": "Print one integer: how many nodes have an odd degree.",
+    "constraints": [
+      "1 ≤ n ≤ 100,000",
+      "0 ≤ m ≤ 100,000",
+      "العقد مرقمة من 0 لـ n-1",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 <= n <= 100,000",
+      "0 <= m <= 100,000",
+      "Nodes are numbered from 0 to n-1",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "3 3\n0 1\n1 2\n0 2\n",
+        "output": "0\n",
+        "explanation_ar": "كل درجة 2، وهو زوجي.",
+        "explanation_en": "Every degree is 2, which is even."
+      },
+      {
+        "input": "3 2\n0 1\n1 2\n",
+        "output": "2\n",
+        "explanation_ar": "العقد 0 و2 درجتهم 1، والعقدة 1 درجتها 2.",
+        "explanation_en": "Nodes 0 and 2 have degree 1, and node 1 has degree 2."
+      }
+    ],
+    "tests": [
+      {
+        "input": "3 3\n0 1\n1 2\n0 2\n",
+        "is_sample": true
+      },
+      {
+        "input": "3 2\n0 1\n1 2\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 0\n"
+      },
+      {
+        "input": "2 1\n0 0\n"
+      },
+      {
+        "input": "4 2\n0 1\n2 3\n"
+      },
+      {
+        "input": "5 5\n0 1\n1 2\n2 3\n3 4\n4 0\n"
+      },
+      {
+        "input": "3 2\n0 0\n1 1\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "الدرجات",
+        "text": "زوّد درجة الطرفين لكل ضلع."
+      },
+      {
+        "level": 10,
+        "title": "الحلقة",
+        "text": "لو u = v، زوّد الدرجة مرتين."
+      },
+      {
+        "level": 20,
+        "title": "الفحص",
+        "text": "عدّ العقد اللي درجتها % 2 = 1."
+      }
+    ],
+    "solution": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst [n, m] = lines[0].trim().split(/\\s+/).map(Number);\nconst degree = new Array(n).fill(0);\nfor (let i = 0; i < m; i += 1) {\n  const [u, v] = lines[1 + i].trim().split(/\\s+/).map(Number);\n  degree[u] += 1;\n  degree[v] += 1;\n}\nlet count = 0;\nfor (const d of degree) if (d % 2 === 1) count += 1;\nconsole.log(count);",
+    "brute": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst [n, m] = lines[0].trim().split(/\\s+/).map(Number);\nconst degree = new Array(n).fill(0);\nfor (let i = 0; i < m; i += 1) {\n  const parts = lines[1 + i].trim().split(/\\s+/).map(Number);\n  for (const node of parts) degree[node] += 1;\n}\nconsole.log(degree.filter((d) => d % 2 === 1).length);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Graphs"
+    ]
+  },
+  {
+    "slug": "b2-graph-self-loops-count",
+    "code": "A",
+    "title": "عدد الحلقات الذاتية",
+    "title_en": "Self Loops",
+    "topic": "Graphs",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nالحلقة الذاتية هي ضلع بيوصل العقدة بنفسها، يعني u = v. في الرسم غير الموجه بتحسب ضلع واحد بدرجة مرتين.\n\nمعاك رسم، اطبع عدد الحلقات الذاتية فيه. مثال: الأضلاع (0,0) و(0,1) و(1,1)، فيه حلقتين، فالجواب 2.",
+    "statement_en": "## Problem\n\nA self loop is an edge joining a node to itself, where u = v. In an undirected graph it counts as one edge and adds two to the degree.\n\nGiven a graph, print the number of self loops. Example: the edges (0,0), (0,1) and (1,1) hold two self loops, so the answer is 2.",
+    "input_format": "السطر الأول فيه n و m. بعدهم m سطر، كل سطر فيه u و v يمثلان ضلع.",
+    "input_format_en": "The first line has n and m. Then m lines follow, each with u and v describing an edge.",
+    "output_format": "اطبع عدد صحيح واحد: عدد الحلقات الذاتية.",
+    "output_format_en": "Print one integer: the number of self loops.",
+    "constraints": [
+      "1 ≤ n ≤ 100,000",
+      "0 ≤ m ≤ 100,000",
+      "العقد مرقمة من 0 لـ n-1",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 <= n <= 100,000",
+      "0 <= m <= 100,000",
+      "Nodes are numbered from 0 to n-1",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "3 3\n0 0\n0 1\n1 1\n",
+        "output": "2\n",
+        "explanation_ar": "الحلقتان (0,0) و(1,1).",
+        "explanation_en": "The loops (0,0) and (1,1)."
+      },
+      {
+        "input": "2 1\n0 1\n",
+        "output": "0\n",
+        "explanation_ar": "الضلع بين عقدتين مختلفتين.",
+        "explanation_en": "The edge joins two different nodes."
+      }
+    ],
+    "tests": [
+      {
+        "input": "3 3\n0 0\n0 1\n1 1\n",
+        "is_sample": true
+      },
+      {
+        "input": "2 1\n0 1\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 0\n"
+      },
+      {
+        "input": "2 2\n0 0\n1 1\n"
+      },
+      {
+        "input": "5 4\n0 0\n0 0\n1 2\n3 3\n"
+      },
+      {
+        "input": "4 1\n2 2\n"
+      },
+      {
+        "input": "3 3\n0 1\n1 2\n0 2\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "قارن الطرفين",
+        "text": "الضلع حلقة لو طرفيه متساويين."
+      },
+      {
+        "level": 10,
+        "title": "لفة واحدة",
+        "text": "مرة واحدة على الأضلاع كفاية."
+      },
+      {
+        "level": 20,
+        "title": "مش كل ضلع مكرر",
+        "text": "الضلع المكرر بين عقدتين مختلفتين مش حلقة."
+      }
+    ],
+    "solution": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst [n, m] = lines[0].trim().split(/\\s+/).map(Number);\nlet count = 0;\nfor (let i = 0; i < m; i += 1) {\n  const [u, v] = lines[1 + i].trim().split(/\\s+/).map(Number);\n  if (u === v) count += 1;\n}\nconsole.log(count);",
+    "brute": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst [n, m] = lines[0].trim().split(/\\s+/).map(Number);\nconst loops = [];\nfor (let i = 0; i < m; i += 1) {\n  const edge = lines[1 + i].trim().split(/\\s+/).map(Number);\n  if (edge[0] === edge[1]) loops.push(edge[0]);\n}\nconsole.log(loops.length);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Graphs"
+    ]
+  },
+  {
+    "slug": "b2-graph-degree-of-node",
+    "code": "A",
+    "title": "درجة عقدة",
+    "title_en": "Degree of a Node",
+    "topic": "Graphs",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nمعاك رسم غير موجه وعقدة معينة x. عايز درجة العقدة x، يعني عدد الأضلاع المتوصلة بيها، والحلقة الذاتية بتحسب مرتين.\n\nمثال: أضلاع (0,1) و(1,2) و(1,1)، درجة العقدة 1 هي 4: ضلع لـ 0 وضلع لـ 2 وحلقة بتحسب 2.",
+    "statement_en": "## Problem\n\nYou are given an undirected graph and a node x. Find the degree of x: the number of edges touching it, with a self loop counting twice.\n\nExample: with edges (0,1), (1,2) and (1,1), node 1 has degree 4: one edge to 0, one to 2, and a loop counting 2.",
+    "input_format": "السطر الأول فيه n و m و x. بعدهم m سطر، كل سطر فيه u و v يمثلان ضلع.",
+    "input_format_en": "The first line has n, m and x. Then m lines follow, each with u and v describing an edge.",
+    "output_format": "اطبع عدد صحيح واحد: درجة العقدة x.",
+    "output_format_en": "Print one integer: the degree of node x.",
+    "constraints": [
+      "1 ≤ n ≤ 100,000",
+      "0 ≤ m ≤ 100,000",
+      "0 ≤ x < n",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 <= n <= 100,000",
+      "0 <= m <= 100,000",
+      "0 <= x < n",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "3 3 1\n0 1\n1 2\n1 1\n",
+        "output": "4\n",
+        "explanation_ar": "ضلعان عاديان وحلقة، فالدرجة 4.",
+        "explanation_en": "Two ordinary edges and a loop give degree 4."
+      },
+      {
+        "input": "2 0 0\n",
+        "output": "0\n",
+        "explanation_ar": "مفيش أضلاع، فالدرجة صفر.",
+        "explanation_en": "No edges, so the degree is zero."
+      }
+    ],
+    "tests": [
+      {
+        "input": "3 3 1\n0 1\n1 2\n1 1\n",
+        "is_sample": true
+      },
+      {
+        "input": "2 0 0\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 0 0\n"
+      },
+      {
+        "input": "2 1 1\n0 1\n"
+      },
+      {
+        "input": "4 4 2\n0 1\n1 2\n2 2\n3 2\n"
+      },
+      {
+        "input": "3 2 0\n0 0\n0 0\n"
+      },
+      {
+        "input": "5 3 4\n0 1\n1 2\n2 3\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "لفة على الأضلاع",
+        "text": "لو العقدة طرف في الضلع، زوّد الدرجة."
+      },
+      {
+        "level": 10,
+        "title": "الحلقة",
+        "text": "لو الطرفين نفس العقدة، زوّد مرتين."
+      },
+      {
+        "level": 20,
+        "title": "الدقة",
+        "text": "اتأكد إنك بتقارن بكل طرف على حدة."
+      }
+    ],
+    "solution": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst [n, m, x] = lines[0].trim().split(/\\s+/).map(Number);\nlet degree = 0;\nfor (let i = 0; i < m; i += 1) {\n  const [u, v] = lines[1 + i].trim().split(/\\s+/).map(Number);\n  if (u === x) degree += 1;\n  if (v === x) degree += 1;\n}\nconsole.log(degree);",
+    "brute": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst [n, m, x] = lines[0].trim().split(/\\s+/).map(Number);\nconst neighbours = [];\nfor (let i = 0; i < m; i += 1) {\n  const [u, v] = lines[1 + i].trim().split(/\\s+/).map(Number);\n  if (u === x) neighbours.push(v);\n  if (v === x) neighbours.push(u);\n}\nconsole.log(neighbours.length);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Graphs"
+    ]
+  },
+  {
+    "slug": "b2-graph-transpose-edges",
+    "code": "A",
+    "title": "قلب اتجاه الأضلاع",
+    "title_en": "Transpose Edges",
+    "topic": "Graphs",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nمعاك رسم موجه. عايز تقلب اتجاه كل ضلع: الضلع من u لـ v يبقى من v لـ u.\n\nاطبع الأضلاع بعد القلب، كل ضلع في سطر بالصيغة v u، مرتبة تصاعديًا حسب v وبعدين u. مثال: الضلع 0 1 بيطلع 1 0. والترتيب مهم عشان الناتج يبقى واحد مهما كان ترتيب المدخلات.",
+    "statement_en": "## Problem\n\nYou are given a directed graph. Reverse the direction of every edge: an edge from u to v becomes an edge from v to u.\n\nPrint the reversed edges, one per line as v u, sorted ascending by v and then by u. Example: the edge 0 1 becomes 1 0.",
+    "input_format": "السطر الأول فيه n و m. بعدهم m سطر، كل سطر فيه u و v يمثلان ضلع من u لـ v.",
+    "input_format_en": "The first line has n and m. Then m lines follow, each with u and v describing an edge from u to v.",
+    "output_format": "اطبع m سطر: الأضلاع بعد القلب مرتبة.",
+    "output_format_en": "Print m lines: the reversed edges in sorted order.",
+    "constraints": [
+      "1 ≤ n ≤ 100,000",
+      "0 ≤ m ≤ 100,000",
+      "العقد مرقمة من 0 لـ n-1",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 <= n <= 100,000",
+      "0 <= m <= 100,000",
+      "Nodes are numbered from 0 to n-1",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "3 2\n0 1\n1 2\n",
+        "output": "1 0\n2 1\n",
+        "explanation_ar": "كل ضلع اتحول لاتجاه معاكس، والترتيب حسب الطرف الأول.",
+        "explanation_en": "Each edge reversed, sorted by its first endpoint."
+      },
+      {
+        "input": "2 1\n1 0\n",
+        "output": "0 1\n",
+        "explanation_ar": "الضلع 1 0 بقى 0 1.",
+        "explanation_en": "The edge 1 0 became 0 1."
+      }
+    ],
+    "tests": [
+      {
+        "input": "3 2\n0 1\n1 2\n",
+        "is_sample": true
+      },
+      {
+        "input": "2 1\n1 0\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 0\n"
+      },
+      {
+        "input": "3 3\n0 1\n1 2\n2 0\n"
+      },
+      {
+        "input": "4 2\n3 3\n2 2\n"
+      },
+      {
+        "input": "5 4\n4 3\n3 2\n2 1\n1 0\n"
+      },
+      {
+        "input": "2 2\n0 1\n0 1\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "اقلب",
+        "text": "لكل ضلع، اطبع v بعدين u."
+      },
+      {
+        "level": 10,
+        "title": "الترتيب",
+        "text": "رتّب الأضلاع الناتجة حسب الطرف الأول وبعدين التاني."
+      },
+      {
+        "level": 20,
+        "title": "الحلقات",
+        "text": "الضلع من عقدة لنفسها بيفضل زي ما هو."
+      }
+    ],
+    "solution": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst [n, m] = lines[0].trim().split(/\\s+/).map(Number);\nconst edges = [];\nfor (let i = 0; i < m; i += 1) {\n  const [u, v] = lines[1 + i].trim().split(/\\s+/).map(Number);\n  edges.push([v, u]);\n}\nedges.sort((a, b) => a[0] - b[0] || a[1] - b[1]);\nconsole.log(edges.map((e) => `${e[0]} ${e[1]}`).join('\\n'));",
+    "brute": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst [n, m] = lines[0].trim().split(/\\s+/).map(Number);\nconst buckets = Array.from({ length: n }, () => []);\nfor (let i = 0; i < m; i += 1) {\n  const [u, v] = lines[1 + i].trim().split(/\\s+/).map(Number);\n  buckets[v].push(u);\n}\nconst out = [];\nfor (let v = 0; v < n; v += 1) {\n  buckets[v].sort((a, b) => a - b);\n  for (const u of buckets[v]) out.push(`${v} ${u}`);\n}\nconsole.log(out.join('\\n'));",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Graphs"
+    ]
+  },
+  {
+    "slug": "b2-graph-count-triangles",
+    "code": "A",
+    "title": "عدد المثلثات",
+    "title_en": "Count Triangles",
+    "topic": "Graphs",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nالمثلث في رسم غير موجه هو تلات عقد كل واحدة متوصلة بالتانية بضلع.\n\nمعاك رسم بعدد عقد صغير، اطبع عدد المثلثات. مثال: مربع فيه قطر واحد (0-1، 1-2، 2-3، 3-0، 0-2) فيه مثلثين: (0,1,2) و(0,2,3).",
+    "statement_en": "## Problem\n\nA triangle in an undirected graph is a set of three nodes with an edge between every pair.\n\nGiven a small graph, print the number of triangles. Example: a square with one diagonal (0-1, 1-2, 2-3, 3-0, 0-2) holds two triangles: (0,1,2) and (0,2,3).",
+    "input_format": "السطر الأول فيه n و m. بعدهم m سطر، كل سطر فيه u و v يمثلان ضلع.",
+    "input_format_en": "The first line has n and m. Then m lines follow, each with u and v describing an edge.",
+    "output_format": "اطبع عدد صحيح واحد: عدد المثلثات.",
+    "output_format_en": "Print one integer: the number of triangles.",
+    "constraints": [
+      "1 ≤ n ≤ 200",
+      "0 ≤ m ≤ 19,900",
+      "العقد مرقمة من 0 لـ n-1",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 <= n <= 200",
+      "0 <= m <= 19,900",
+      "Nodes are numbered from 0 to n-1",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "4 5\n0 1\n1 2\n2 3\n3 0\n0 2\n",
+        "output": "2\n",
+        "explanation_ar": "(0,1,2) و(0,2,3).",
+        "explanation_en": "(0,1,2) and (0,2,3)."
+      },
+      {
+        "input": "3 3\n0 1\n1 2\n0 2\n",
+        "output": "1\n",
+        "explanation_ar": "المثلث الوحيد هو العقد التلاتة.",
+        "explanation_en": "The single triangle is the three nodes."
+      }
+    ],
+    "tests": [
+      {
+        "input": "4 5\n0 1\n1 2\n2 3\n3 0\n0 2\n",
+        "is_sample": true
+      },
+      {
+        "input": "3 3\n0 1\n1 2\n0 2\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 0\n"
+      },
+      {
+        "input": "2 1\n0 1\n"
+      },
+      {
+        "input": "4 6\n0 1\n0 2\n0 3\n1 2\n1 3\n2 3\n"
+      },
+      {
+        "input": "5 4\n0 1\n1 2\n2 3\n3 4\n"
+      },
+      {
+        "input": "3 2\n0 1\n1 2\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "جرّب التلاتات",
+        "text": "لكل تلات عقد، افحص هل التلات أضلاع موجودة."
+      },
+      {
+        "level": 10,
+        "title": "مصفوفة التجاور",
+        "text": "مصفوفة n×n بتخلي فحص الضلع في خطوة واحدة."
+      },
+      {
+        "level": 20,
+        "title": "الترتيب",
+        "text": "خد i < j < k عشان كل مثلث يتعد مرة واحدة."
+      }
+    ],
+    "solution": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst [n, m] = lines[0].trim().split(/\\s+/).map(Number);\nconst linked = Array.from({ length: n }, () => new Uint8Array(n));\nfor (let i = 0; i < m; i += 1) {\n  const [u, v] = lines[1 + i].trim().split(/\\s+/).map(Number);\n  linked[u][v] = 1;\n  linked[v][u] = 1;\n}\nlet count = 0;\nfor (let i = 0; i < n; i += 1) {\n  for (let j = i + 1; j < n; j += 1) {\n    if (!linked[i][j]) continue;\n    for (let k = j + 1; k < n; k += 1) {\n      if (linked[i][k] && linked[j][k]) count += 1;\n    }\n  }\n}\nconsole.log(count);",
+    "brute": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst [n, m] = lines[0].trim().split(/\\s+/).map(Number);\nconst edges = new Set();\nfor (let i = 0; i < m; i += 1) {\n  const [u, v] = lines[1 + i].trim().split(/\\s+/).map(Number);\n  edges.add(`${u}-${v}`);\n  edges.add(`${v}-${u}`);\n}\nlet count = 0;\nfor (let i = 0; i < n; i += 1) {\n  for (let j = i + 1; j < n; j += 1) {\n    for (let k = j + 1; k < n; k += 1) {\n      if (edges.has(`${i}-${j}`) && edges.has(`${j}-${k}`) && edges.has(`${i}-${k}`)) count += 1;\n    }\n  }\n}\nconsole.log(count);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Graphs"
+    ]
+  },
+  {
+    "slug": "b2-graph-reachable-count",
+    "code": "A",
+    "title": "عدد العقد اللي توصلها",
+    "title_en": "Reachable Nodes",
+    "topic": "Graphs",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nمعاك رسم موجه وعقدة بداية s. عايز عدد العقد اللي ممكن توصلها من s بمشي على الأضلاع في اتجاهها، شامل s نفسها.\n\nمثال: أضلاع 0→1 و1→2، من 0 توصل لـ 0 و1 و2، فالجواب 3. ولو فيه ضلع 2→0، برضه الجواب 3.",
+    "statement_en": "## Problem\n\nYou are given a directed graph and a start node s. Count the nodes reachable from s by following edges in their direction, including s itself.\n\nExample: with edges 0->1 and 1->2, starting at 0 reaches 0, 1 and 2, so the answer is 3.",
+    "input_format": "السطر الأول فيه n و m و s. بعدهم m سطر، كل سطر فيه u و v يمثلان ضلع من u لـ v.",
+    "input_format_en": "The first line has n, m and s. Then m lines follow, each with u and v describing an edge from u to v.",
+    "output_format": "اطبع عدد صحيح واحد: عدد العقد اللي ممكن توصلها من s.",
+    "output_format_en": "Print one integer: how many nodes are reachable from s.",
+    "constraints": [
+      "1 ≤ n ≤ 100,000",
+      "0 ≤ m ≤ 100,000",
+      "0 ≤ s < n",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 <= n <= 100,000",
+      "0 <= m <= 100,000",
+      "0 <= s < n",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "3 2 0\n0 1\n1 2\n",
+        "output": "3\n",
+        "explanation_ar": "من 0 توصل لـ 0 و1 و2.",
+        "explanation_en": "From 0 you reach 0, 1 and 2."
+      },
+      {
+        "input": "3 2 0\n1 2\n2 0\n",
+        "output": "1\n",
+        "explanation_ar": "مفيش ضلع خارج من 0، فالعقدة الوحيدة هي نفسها.",
+        "explanation_en": "No edge leaves 0, so only 0 itself."
+      }
+    ],
+    "tests": [
+      {
+        "input": "3 2 0\n0 1\n1 2\n",
+        "is_sample": true
+      },
+      {
+        "input": "3 2 0\n1 2\n2 0\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 0 0\n"
+      },
+      {
+        "input": "4 3 2\n0 1\n1 2\n2 3\n"
+      },
+      {
+        "input": "4 4 0\n0 1\n2 3\n3 2\n1 0\n"
+      },
+      {
+        "input": "5 4 1\n1 2\n2 3\n3 4\n4 0\n"
+      },
+      {
+        "input": "2 1 0\n1 0\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "بحث بالعرض أو العمق",
+        "text": "ابدأ من s وامشي على الأضلاع اللي خارج منها."
+      },
+      {
+        "level": 10,
+        "title": "تجنب التكرار",
+        "text": "علّم كل عقدة زرتها عشان ما تلفش في دايرة."
+      },
+      {
+        "level": 20,
+        "title": "العدّ",
+        "text": "عدد العقد المعلّمة هو الجواب."
+      }
+    ],
+    "solution": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst [n, m, s] = lines[0].trim().split(/\\s+/).map(Number);\nconst adj = Array.from({ length: n }, () => []);\nfor (let i = 0; i < m; i += 1) {\n  const [u, v] = lines[1 + i].trim().split(/\\s+/).map(Number);\n  adj[u].push(v);\n}\nconst seen = new Uint8Array(n);\nconst stack = [s];\nseen[s] = 1;\nlet count = 0;\nwhile (stack.length) {\n  const node = stack.pop();\n  count += 1;\n  for (const next of adj[node]) {\n    if (!seen[next]) {\n      seen[next] = 1;\n      stack.push(next);\n    }\n  }\n}\nconsole.log(count);",
+    "brute": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst [n, m, s] = lines[0].trim().split(/\\s+/).map(Number);\nconst adj = Array.from({ length: n }, () => []);\nfor (let i = 0; i < m; i += 1) {\n  const [u, v] = lines[1 + i].trim().split(/\\s+/).map(Number);\n  adj[u].push(v);\n}\nconst seen = new Array(n).fill(false);\nlet count = 0;\nconst visit = (node) => {\n  if (seen[node]) return;\n  seen[node] = true;\n  count += 1;\n  for (const next of adj[node]) visit(next);\n};\nvisit(s);\nconsole.log(count);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Graphs"
+    ]
+  },
+  {
+    "slug": "b2-graph-nodes-at-distance-k",
+    "code": "A",
+    "title": "عقد على مسافة k",
+    "title_en": "Nodes at Distance K",
+    "topic": "Graphs",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nمعاك رسم غير موجه وعقدة بداية s وعدد k. عايز عدد العقد اللي أقصر مسافة (بعدد الأضلاع) بينها وبين s تساوي k بالظبط.\n\nمثال: مسار 0-1-2-3 و k = 2، من 0 المسافة لـ 2 هي 2، فالجواب 1. العقد اللي مسافتها أصغر أو أكبر من k مش بتتحسب، وكذلك اللي مش متوصلة أصلًا.",
+    "statement_en": "## Problem\n\nYou are given an undirected graph, a start node s and a number k. Count the nodes whose shortest distance (in edges) from s equals k exactly.\n\nExample: the path 0-1-2-3 with k = 2 has one node at distance 2 from 0, namely 2, so the answer is 1.",
+    "input_format": "السطر الأول فيه n و m و s و k. بعدهم m سطر، كل سطر فيه u و v يمثلان ضلع.",
+    "input_format_en": "The first line has n, m, s and k. Then m lines follow, each with u and v describing an edge.",
+    "output_format": "اطبع عدد صحيح واحد: عدد العقد على المسافة k.",
+    "output_format_en": "Print one integer: the number of nodes at distance k.",
+    "constraints": [
+      "1 ≤ n ≤ 100,000",
+      "0 ≤ m ≤ 100,000",
+      "0 ≤ s < n",
+      "0 ≤ k ≤ n",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 <= n <= 100,000",
+      "0 <= m <= 100,000",
+      "0 <= s < n",
+      "0 <= k <= n",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "4 3 0 2\n0 1\n1 2\n2 3\n",
+        "output": "1\n",
+        "explanation_ar": "العقدة 2 على مسافة 2 من 0.",
+        "explanation_en": "Node 2 sits at distance 2 from 0."
+      },
+      {
+        "input": "3 2 0 0\n0 1\n1 2\n",
+        "output": "1\n",
+        "explanation_ar": "المسافة صفر للعقدة نفسها بس.",
+        "explanation_en": "Distance zero holds only for the start node."
+      }
+    ],
+    "tests": [
+      {
+        "input": "4 3 0 2\n0 1\n1 2\n2 3\n",
+        "is_sample": true
+      },
+      {
+        "input": "3 2 0 0\n0 1\n1 2\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 0 0 1\n"
+      },
+      {
+        "input": "5 5 0 1\n0 1\n0 2\n1 2\n2 3\n3 4\n"
+      },
+      {
+        "input": "4 4 1 2\n0 1\n1 2\n2 3\n3 0\n"
+      },
+      {
+        "input": "2 1 0 1\n0 1\n"
+      },
+      {
+        "input": "6 5 0 3\n0 1\n1 2\n2 3\n3 4\n4 5\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "BFS",
+        "text": "البحث بالعرض بيدي المسافات بترتيب الطبقات."
+      },
+      {
+        "level": 10,
+        "title": "الطبقات",
+        "text": "كل مستوى في BFS هو مسافة واحدة."
+      },
+      {
+        "level": 20,
+        "title": "العدّ",
+        "text": "عدّ العقد في المستوى رقم k."
+      }
+    ],
+    "solution": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst [n, m, s, k] = lines[0].trim().split(/\\s+/).map(Number);\nconst adj = Array.from({ length: n }, () => []);\nfor (let i = 0; i < m; i += 1) {\n  const [u, v] = lines[1 + i].trim().split(/\\s+/).map(Number);\n  adj[u].push(v);\n  adj[v].push(u);\n}\nconst dist = new Array(n).fill(-1);\ndist[s] = 0;\nconst queue = [s];\nfor (let head = 0; head < queue.length; head += 1) {\n  const node = queue[head];\n  for (const next of adj[node]) {\n    if (dist[next] === -1) {\n      dist[next] = dist[node] + 1;\n      queue.push(next);\n    }\n  }\n}\nconsole.log(dist.filter((d) => d === k).length);",
+    "brute": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst [n, m, s, k] = lines[0].trim().split(/\\s+/).map(Number);\nconst adj = Array.from({ length: n }, () => []);\nfor (let i = 0; i < m; i += 1) {\n  const [u, v] = lines[1 + i].trim().split(/\\s+/).map(Number);\n  adj[u].push(v);\n  adj[v].push(u);\n}\nlet frontier = [s];\nconst seen = new Array(n).fill(false);\nseen[s] = true;\nfor (let step = 0; step < k; step += 1) {\n  const next = [];\n  for (const node of frontier) {\n    for (const other of adj[node]) {\n      if (!seen[other]) {\n        seen[other] = true;\n        next.push(other);\n      }\n    }\n  }\n  frontier = next;\n}\nconsole.log(frontier.length);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Graphs"
+    ]
+  },
+  {
+    "slug": "b2-graph-sum-of-distances",
+    "code": "A",
+    "title": "مجموع المسافات",
+    "title_en": "Sum of Distances",
+    "topic": "Graphs",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nمعاك رسم غير موجه وعقدة بداية s. عايز مجموع أقصر المسافات (بعدد الأضلاع) من s لكل العقد اللي ممكن توصلها، شامل s بمسافة صفر.\n\nمثال: مسار 0-1-2، من 0 المسافات 0 و1 و2، فالمجموع 3. العقد اللي مش متوصلة بتتجاهل.",
+    "statement_en": "## Problem\n\nYou are given an undirected graph and a start node s. Sum the shortest distances (in edges) from s to every node reachable from it, including s at distance zero.\n\nExample: for the path 0-1-2 the distances from 0 are 0, 1 and 2, so the total is 3. Unreachable nodes are ignored.",
+    "input_format": "السطر الأول فيه n و m و s. بعدهم m سطر، كل سطر فيه u و v يمثلان ضلع.",
+    "input_format_en": "The first line has n, m and s. Then m lines follow, each with u and v describing an edge.",
+    "output_format": "اطبع عدد صحيح واحد: مجموع المسافات.",
+    "output_format_en": "Print one integer: the sum of the distances.",
+    "constraints": [
+      "1 ≤ n ≤ 100,000",
+      "0 ≤ m ≤ 100,000",
+      "0 ≤ s < n",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 <= n <= 100,000",
+      "0 <= m <= 100,000",
+      "0 <= s < n",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "3 2 0\n0 1\n1 2\n",
+        "output": "3\n",
+        "explanation_ar": "0 + 1 + 2 = 3.",
+        "explanation_en": "0 + 1 + 2 = 3."
+      },
+      {
+        "input": "3 1 0\n0 1\n",
+        "output": "1\n",
+        "explanation_ar": "المسافات 0 و1، والعقدة 2 مش متوصلة.",
+        "explanation_en": "The distances are 0 and 1, and node 2 is unreachable."
+      }
+    ],
+    "tests": [
+      {
+        "input": "3 2 0\n0 1\n1 2\n",
+        "is_sample": true
+      },
+      {
+        "input": "3 1 0\n0 1\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 0 0\n"
+      },
+      {
+        "input": "4 4 0\n0 1\n1 2\n2 3\n3 0\n"
+      },
+      {
+        "input": "5 4 2\n0 1\n1 2\n2 3\n3 4\n"
+      },
+      {
+        "input": "2 1 0\n0 1\n"
+      },
+      {
+        "input": "6 6 0\n0 1\n0 2\n0 3\n1 2\n2 3\n4 5\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "BFS",
+        "text": "المسافات بتتحسب بالبحث بالعرض."
+      },
+      {
+        "level": 10,
+        "title": "اجمع",
+        "text": "اجمع كل مسافة وصلت لها."
+      },
+      {
+        "level": 20,
+        "title": "غير المتوصل",
+        "text": "العقد اللي مسافتها ما اتحددتش بتتجاهل."
+      }
+    ],
+    "solution": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst [n, m, s] = lines[0].trim().split(/\\s+/).map(Number);\nconst adj = Array.from({ length: n }, () => []);\nfor (let i = 0; i < m; i += 1) {\n  const [u, v] = lines[1 + i].trim().split(/\\s+/).map(Number);\n  adj[u].push(v);\n  adj[v].push(u);\n}\nconst dist = new Array(n).fill(-1);\ndist[s] = 0;\nconst queue = [s];\nlet total = 0;\nfor (let head = 0; head < queue.length; head += 1) {\n  const node = queue[head];\n  total += dist[node];\n  for (const next of adj[node]) {\n    if (dist[next] === -1) {\n      dist[next] = dist[node] + 1;\n      queue.push(next);\n    }\n  }\n}\nconsole.log(total);",
+    "brute": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst [n, m, s] = lines[0].trim().split(/\\s+/).map(Number);\nconst adj = Array.from({ length: n }, () => []);\nfor (let i = 0; i < m; i += 1) {\n  const [u, v] = lines[1 + i].trim().split(/\\s+/).map(Number);\n  adj[u].push(v);\n  adj[v].push(u);\n}\nlet total = 0;\nlet frontier = [s];\nconst seen = new Array(n).fill(false);\nseen[s] = true;\nlet level = 0;\nwhile (frontier.length) {\n  total += frontier.length * level;\n  const next = [];\n  for (const node of frontier) {\n    for (const other of adj[node]) {\n      if (!seen[other]) {\n        seen[other] = true;\n        next.push(other);\n      }\n    }\n  }\n  frontier = next;\n  level += 1;\n}\nconsole.log(total);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Graphs"
+    ]
+  },
+  {
+    "slug": "b2-graph-tree-leaves-count",
+    "code": "A",
+    "title": "عدد أوراق الشجرة",
+    "title_en": "Leaves of a Tree",
+    "topic": "Graphs",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nالشجرة رسم متصل بدون دواير فيه n عقدة و n-1 ضلع. الورقة هي عقدة درجتها 1، ولو الشجرة عقدة واحدة فهي ورقية.\n\nمعاك شجرة، اطبع عدد الأوراق. مثال: 1-2-3 فيها ورقتين: 1 و3، لأن كل واحدة منهم درجتها 1. والعقدة اللي في النص درجتها 2 فمش ورقة.",
+    "statement_en": "## Problem\n\nA tree is a connected graph with no cycles, holding n nodes and n-1 edges. A leaf is a node of degree 1, and a single-node tree counts as a leaf.\n\nGiven a tree, print the number of leaves. Example: 1-2-3 has two leaves, 1 and 3.",
+    "input_format": "السطر الأول فيه n (وممكن يبقى فيه عدد الأضلاع بعدها). بعدهم n-1 سطر، كل سطر فيه u و v يمثلان ضلع.",
+    "input_format_en": "The first line has n, optionally followed by the edge count. Then n-1 lines follow, each with u and v describing an edge.",
+    "output_format": "اطبع عدد صحيح واحد: عدد الأوراق.",
+    "output_format_en": "Print one integer: the number of leaves.",
+    "constraints": [
+      "1 ≤ n ≤ 100,000",
+      "العقد مرقمة من 0 لـ n-1",
+      "المدخلات شجرة صحيحة",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 <= n <= 100,000",
+      "Nodes are numbered from 0 to n-1",
+      "The input is a valid tree",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "3 2\n0 1\n1 2\n",
+        "output": "2\n",
+        "explanation_ar": "العقد 0 و2 درجتهم 1.",
+        "explanation_en": "Nodes 0 and 2 have degree 1."
+      },
+      {
+        "input": "1 0\n",
+        "output": "1\n",
+        "explanation_ar": "شجرة بعقدة واحدة، فهي ورقية.",
+        "explanation_en": "A single-node tree is a leaf."
+      }
+    ],
+    "tests": [
+      {
+        "input": "3 2\n0 1\n1 2\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 0\n",
+        "is_sample": true
+      },
+      {
+        "input": "2 1\n0 1\n"
+      },
+      {
+        "input": "4 3\n0 1\n1 2\n2 3\n"
+      },
+      {
+        "input": "5 4\n0 1\n0 2\n0 3\n0 4\n"
+      },
+      {
+        "input": "3 2\n0 1\n0 2\n"
+      },
+      {
+        "input": "6 5\n0 1\n1 2\n2 3\n3 4\n4 5\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "الدرجات",
+        "text": "الورقة درجتها 1."
+      },
+      {
+        "level": 10,
+        "title": "حالة العقدة الواحدة",
+        "text": "الشجرة بعقدة واحدة مالهاش أضلاع، لكنها ورقية."
+      },
+      {
+        "level": 20,
+        "title": "عدّ",
+        "text": "عدّ العقد اللي درجتها 1."
+      }
+    ],
+    "solution": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst n = Number(lines[0].trim().split(/\\s+/)[0]);\nif (n === 1) {\n  console.log(1);\n} else {\n  const degree = new Array(n).fill(0);\n  for (let i = 0; i < n - 1; i += 1) {\n    const [u, v] = lines[1 + i].trim().split(/\\s+/).map(Number);\n    degree[u] += 1;\n    degree[v] += 1;\n  }\n  let leaves = 0;\n  for (const d of degree) if (d === 1) leaves += 1;\n  console.log(leaves);\n}",
+    "brute": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst n = Number(lines[0].trim().split(/\\s+/)[0]);\nconst adj = Array.from({ length: n }, () => []);\nfor (let i = 0; i < n - 1; i += 1) {\n  const [u, v] = lines[1 + i].trim().split(/\\s+/).map(Number);\n  adj[u].push(v);\n  adj[v].push(u);\n}\nlet leaves = 0;\nfor (let i = 0; i < n; i += 1) if (adj[i].length <= 1) leaves += 1;\nconsole.log(leaves);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Graphs",
+      "Trees"
+    ]
+  },
+  {
+    "slug": "b2-graph-tree-height",
+    "code": "A",
+    "title": "ارتفاع الشجرة",
+    "title_en": "Height of a Tree",
+    "topic": "Graphs",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nمعاك شجرة جذرها العقدة 0. ارتفاع الشجرة هو أكبر عدد أضلاع على مسار من الجذر لأي ورقة.\n\nمثال: 0-1 و0-2 و2-3، أعمق مسار من 0 هو 0-2-3 فيه ضلعين، فالجواب 2. ولو الشجرة عقدة واحدة، الارتفاع 0.",
+    "statement_en": "## Problem\n\nYou are given a tree rooted at node 0. Its height is the largest number of edges on a path from the root to any leaf.\n\nExample: with edges 0-1, 0-2 and 2-3 the deepest path from 0 is 0-2-3 with two edges, so the answer is 2. A single-node tree has height 0.",
+    "input_format": "السطر الأول فيه n (وممكن يبقى فيه عدد الأضلاع بعدها). بعدهم n-1 سطر، كل سطر فيه u و v يمثلان ضلع.",
+    "input_format_en": "The first line has n, optionally followed by the edge count. Then n-1 lines follow, each with u and v describing an edge.",
+    "output_format": "اطبع عدد صحيح واحد: الارتفاع.",
+    "output_format_en": "Print one integer: the height.",
+    "constraints": [
+      "1 ≤ n ≤ 100,000",
+      "العقد مرقمة من 0 لـ n-1",
+      "المدخلات شجرة صحيحة",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 <= n <= 100,000",
+      "Nodes are numbered from 0 to n-1",
+      "The input is a valid tree",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "4 3\n0 1\n0 2\n2 3\n",
+        "output": "2\n",
+        "explanation_ar": "المسار 0-2-3 فيه ضلعين.",
+        "explanation_en": "The path 0-2-3 has two edges."
+      },
+      {
+        "input": "1 0\n",
+        "output": "0\n",
+        "explanation_ar": "عقدة واحدة، فمفيش أضلاع.",
+        "explanation_en": "A single node means no edges."
+      }
+    ],
+    "tests": [
+      {
+        "input": "4 3\n0 1\n0 2\n2 3\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 0\n",
+        "is_sample": true
+      },
+      {
+        "input": "2 1\n0 1\n"
+      },
+      {
+        "input": "5 4\n0 1\n1 2\n2 3\n3 4\n"
+      },
+      {
+        "input": "5 4\n0 1\n0 2\n0 3\n0 4\n"
+      },
+      {
+        "input": "3 2\n0 1\n1 2\n"
+      },
+      {
+        "input": "7 6\n0 1\n1 2\n1 3\n3 4\n3 5\n5 6\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "BFS من الجذر",
+        "text": "احسب العمق لكل عقدة من الجذر."
+      },
+      {
+        "level": 10,
+        "title": "الأب",
+        "text": "علّم العقدة اللي جيت منها عشان ما ترجعش."
+      },
+      {
+        "level": 20,
+        "title": "الأقصى",
+        "text": "أكبر عمق هو الارتفاع."
+      }
+    ],
+    "solution": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst n = Number(lines[0].trim().split(/\\s+/)[0]);\nconst adj = Array.from({ length: n }, () => []);\nfor (let i = 0; i < n - 1; i += 1) {\n  const [u, v] = lines[1 + i].trim().split(/\\s+/).map(Number);\n  adj[u].push(v);\n  adj[v].push(u);\n}\nconst depth = new Array(n).fill(-1);\ndepth[0] = 0;\nconst stack = [0];\nlet best = 0;\nwhile (stack.length) {\n  const node = stack.pop();\n  if (depth[node] > best) best = depth[node];\n  for (const next of adj[node]) {\n    if (depth[next] === -1) {\n      depth[next] = depth[node] + 1;\n      stack.push(next);\n    }\n  }\n}\nconsole.log(best);",
+    "brute": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst n = Number(lines[0].trim().split(/\\s+/)[0]);\nconst adj = Array.from({ length: n }, () => []);\nfor (let i = 0; i < n - 1; i += 1) {\n  const [u, v] = lines[1 + i].trim().split(/\\s+/).map(Number);\n  adj[u].push(v);\n  adj[v].push(u);\n}\nlet best = 0;\nconst walk = (node, parent, level) => {\n  if (level > best) best = level;\n  for (const next of adj[node]) {\n    if (next !== parent) walk(next, node, level + 1);\n  }\n};\nwalk(0, -1, 0);\nconsole.log(best);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Graphs",
+      "Trees"
+    ]
+  }
+]

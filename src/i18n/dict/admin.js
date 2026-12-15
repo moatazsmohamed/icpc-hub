@@ -147,4 +147,52 @@ export default {
     'Unusual submission rate',
   'إشارة':
     'Signal',
+  'إيميل غير مؤكد': 'Email unconfirmed',
+  'أكّد الإيميل': 'Confirm email',
+  'الإيميل اتأكد': 'Email confirmed',
+  'كشف الغش': 'Integrity check',
+  'البالونات':
+    'Balloons',
+  'كل بالون = أول قبول لفريق على مسألة. اللون ثابت لكل مسألة عشان اللي بيوزّع في القاعة يلاقيها بسرعة.':
+    'Each balloon is a team first solve on a problem. The color is fixed per problem so whoever hands them out in the room finds it fast.',
+  'مستحق':
+    'Pending',
+  'اتسلّم':
+    'Delivered',
+  'إجمالي':
+    'Total',
+  'مفيش بالونات مستحقة دلوقتي.':
+    'No pending balloons right now.',
+  'اختار مسابقة عشان تظهر البالونات.':
+    'Pick a contest to show the balloons.',
+  'لوحة القائد':
+    'Captain board',
+  'مين واقف على إيه دلوقتي، فين المسألة المصيدة، وإزاي توزّع الشغل من جديد.':
+    'Who is on what right now, where the trap problem is, and how to redistribute the work.',
+  'رجوع لتدريب الفريق':
+    'Back to team training',
+  'رقم المسابقة':
+    'Contest ID',
+  'الصق رقم المسابقة':
+    'Paste the contest ID',
+  'محتاج تكون في فريق عشان اللوحة تفتح.':
+    'You need to be on a team to open the board.',
+  'شغال':
+    'Active',
+  'واقف':
+    'Idle',
+  'على مسألة':
+    'on problem',
+  'مش على مسألة':
+    'not on a problem',
+  'دقيقة ساكت':
+    'min idle',
+  'مقبول':
+    'accepted',
+  'محاولة':
+    'attempts',
+  'المسألة المصيدة':
+    'Trap problem',
+  'نسبة الحل':
+    'solve rate',
 };

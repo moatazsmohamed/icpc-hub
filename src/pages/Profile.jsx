@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import AppShell from '../components/AppShell';
 import Stat from '../components/Stat';
@@ -15,7 +15,9 @@ import {
   communityAnnouncements,
   listContests,
   requestCoachRole,
+  resendConfirmation,
 } from '../lib/endpoints.js';
+import { markCoachPending } from '../lib/coachPending.js';
 import { currentUser } from '../lib/session.js';
 
 import { useResource } from '../lib/hooks.js';
@@ -60,6 +62,9 @@ async function loadProfile() {
   ]);
   return {
     ...profileFromApi({ profile: profile.user, mine, list, board, team }),
+    // الإيميل وحالته من نفس نداء /me — الحساب شغال عادي في الحالتين.
+    email: profile.user?.email ?? null,
+    email_confirmed: profile.email_confirmed !== false,
     announcements: announcements?.items ?? [],
     contests: (contests?.items ?? []).slice(0, 3),
   };
@@ -69,7 +74,21 @@ export default function Profile() {
   const t = useT();
   const { data, loading, error } = useResource(loadProfile);
   const [coachReq, setCoachReq] = useState({ busy: false, done: false, error: null });
+  // حالة تأكيد الإيميل: الحساب شغال عادي، والتأكيد بيظهر كبادج بس.
+  const [emailState, setEmailState] = useState({ busy: false, note: '', error: '', cooldown: 0 });
+  // العدّاد التنازلي لزرار إعادة الإرسال (60 ثانية).
+  useEffect(() => {
+    if (emailState.cooldown <= 0) return undefined;
+    const id = setInterval(() => {
+      setEmailState((prev) => ({ ...prev, cooldown: Math.max(0, prev.cooldown - 1) }));
+    }, 1000);
+    return () => clearInterval(id);
+  }, [emailState.cooldown]);
+
   const sessionUser = currentUser();
+  const emailAddr = data?.email ?? sessionUser?.email ?? '';
+  // الحساب شغال عادي سواء الإيميل متأكد أو لأ — ده بادج مش حاجز.
+  const emailConfirmed = data?.email_confirmed !== false;
 
   // زائر: رسالة دخول واضحة بدل خطأ توكن خام
   if (!sessionUser) {
@@ -85,11 +104,35 @@ export default function Profile() {
     );
   }
 
+  // إعادة إرسال رسالة التأكيد: cooldown 60 ثانية، ورسالة واضحة لو فشلت.
+  const resendConfirmEmail = async () => {
+    if (emailState.busy || emailState.cooldown > 0) return;
+    setEmailState((prev) => ({ ...prev, busy: true, note: '', error: '' }));
+    try {
+      await resendConfirmation(emailAddr);
+      setEmailState({
+        busy: false,
+        note: 'بعتنالك رسالة تأكيد جديدة. بص على البريد (وكمان الـspam).',
+        error: '',
+        cooldown: 60,
+      });
+    } catch (err) {
+      setEmailState({
+        busy: false,
+        note: '',
+        error: err?.message || 'مش قادر أبعت الرسالة دلوقتي. جرّب تاني بعد شوية أو كلّم الأدمن.',
+        cooldown: 0,
+      });
+    }
+  };
+
   const submitCoachRequest = async () => {
     if (coachReq.busy || coachReq.done) return;
     setCoachReq({ busy: true, done: false, error: null });
     try {
       await requestCoachRole();
+      // التنبيه في التنقّل يظهر فورًا بدل ما الطالب يستنى إعادة تحميل.
+      markCoachPending(true);
       setCoachReq({ busy: false, done: true, error: null });
     } catch (err) {
       setCoachReq({ busy: false, done: false, error: err?.message || t('مش قادر أبعت الطلب دلوقتي') });
@@ -238,6 +281,55 @@ export default function Profile() {
               </div>
             ))}
           </div>
+        </div>
+      </div>
+
+      <div className="card">
+        <div className="card__head">
+          <div>
+            <div className="card__title">{t('تأكيد الإيميل')}</div>
+            <div className="card__hint">
+              {emailConfirmed
+                ? t('إيميلك متأكد. مفيش حاجة مطلوبة منك.')
+                : t('حسابك شغال عادي بالإيميل ده — التأكيد اختياري، وبيظهر كبادج بس.')}
+            </div>
+          </div>
+        </div>
+        <div className="card__body">
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+            <span className="num" dir="ltr" style={{ fontSize: 13.5 }}>{emailAddr || '—'}</span>
+            {emailConfirmed ? (
+              <span className="badge badge--ok">{t('متأكد')}</span>
+            ) : (
+              <span className="badge badge--warn">{t('غير مؤكد')}</span>
+            )}
+          </div>
+          {!emailConfirmed && (
+            <div style={{ marginTop: 10 }}>
+              <button
+                type="button"
+                className="btn btn--secondary btn--sm"
+                onClick={resendConfirmEmail}
+                disabled={emailState.busy || emailState.cooldown > 0}
+              >
+                {emailState.busy
+                  ? t('بيتبعت…')
+                  : emailState.cooldown > 0
+                    ? t('ابعت تاني بعد {s} ثانية', { s: emailState.cooldown })
+                    : t('ابعتلي رسالة تأكيد')}
+              </button>
+            </div>
+          )}
+          {emailState.note && (
+            <p role="status" style={{ margin: '10px 0 0', color: 'var(--accent)', fontSize: 13 }}>
+              {t(emailState.note)}
+            </p>
+          )}
+          {emailState.error && (
+            <p role="alert" style={{ margin: '10px 0 0', color: 'var(--hard)', fontSize: 13 }}>
+              {t(emailState.error)}
+            </p>
+          )}
         </div>
       </div>
 

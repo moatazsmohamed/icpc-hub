@@ -34,10 +34,11 @@ test('مواعيد مش صالحة مبتكسرش الخطة', () => {
   assert.equal(plan.open.length, 0);
 });
 
-test('المسابقة بتفتح لوحدها أول ما تبدأ', () => {
+test('مسابقة خاصة بتبدأ مبتتنشرش لوحدها — بتفضل خاصة', () => {
   const plan = planSync({ contests: [CONTEST], now: T('2026-12-16T16:00:30.000Z') });
-  assert.equal(plan.open.length, 1);
-  assert.equal(plan.open[0].id, 'c1');
+  assert.equal(plan.open.length, 0);
+  assert.equal(plan.skipped.length, 1);
+  assert.match(plan.skipped[0].reason, /خاصة/);
 });
 
 test('مسابقة منشورة أصلًا مش بتتفتح تاني', () => {

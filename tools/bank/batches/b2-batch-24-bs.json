@@ -1,0 +1,995 @@
+[
+  {
+    "slug": "b2-bs-basic-index",
+    "code": "A",
+    "title": "البحث في مصفوفة مرتبة",
+    "title_en": "Searching a Sorted Array",
+    "topic": "Binary Search",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nمعاك مصفوفة أعداد صحيحة مرتبة تصاعديًا وكل قيمها مختلفة، وعندك قيمة عايز تدوّر عليها. لو القيمة موجودة اطبع رقم موضعها، ولو مش موجودة اطبع 1- .\n\nمثال: المصفوفة 1 و3 و5 و7 و9 والقيمة 7 موجودة في الموضع 3. لكن القيمة 4 مش موجودة فالجواب 1- . عايز حل سريع ما يمرش على كل العناصر.",
+    "statement_en": "## Problem\n\nYou are given an array of integers sorted in increasing order with all values distinct, plus a value to look up. Print the index of the value, or -1 when it is absent.\n\nExample: in 1, 3, 5, 7, 9 the value 7 sits at index 3, while 4 is missing and the answer is -1. The solution should be fast and not scan every element.",
+    "input_format": "السطر الأول فيه n والقيمة المطلوبة. السطر التاني فيه n عدد صحيح مرتب تصاعديًا.",
+    "input_format_en": "The first line has n and the value to find. The second line has n integers in increasing order.",
+    "output_format": "اطبع رقم الموضع، أو 1- لو القيمة مش موجودة.",
+    "output_format_en": "Print the index, or -1 when the value is absent.",
+    "constraints": [
+      "1 ≤ n ≤ 100,000",
+      "-1,000,000 ≤ كل قيمة ≤ 1,000,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 <= n <= 100,000",
+      "-1,000,000 <= every value <= 1,000,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "5 7\n1 3 5 7 9\n",
+        "output": "3\n",
+        "explanation_ar": "القيمة 7 في الموضع الرابع، ورقمه 3.",
+        "explanation_en": "The value 7 sits in the fourth cell, index 3."
+      },
+      {
+        "input": "5 4\n1 3 5 7 9\n",
+        "output": "-1\n",
+        "explanation_ar": "القيمة 4 مش موجودة خالص.",
+        "explanation_en": "The value 4 never appears."
+      }
+    ],
+    "tests": [
+      {
+        "input": "5 7\n1 3 5 7 9\n",
+        "is_sample": true
+      },
+      {
+        "input": "5 4\n1 3 5 7 9\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 5\n5\n"
+      },
+      {
+        "input": "1 4\n5\n"
+      },
+      {
+        "input": "3 1\n1 2 3\n"
+      },
+      {
+        "input": "6 6\n1 2 3 4 5 6\n"
+      },
+      {
+        "input": "4 -2\n-3 -2 0 1\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "النطاق",
+        "text": "خلي عندك نطاق بحث من أول المصفوفة لآخرها."
+      },
+      {
+        "level": 10,
+        "title": "المنتصف",
+        "text": "قارن القيمة المطلوبة بالعنصر اللي في نص النطاق."
+      },
+      {
+        "level": 20,
+        "title": "التضييق",
+        "text": "لو العنصر أصغر، النطاق يبقى النص اليمين، ولو أكبر يبقى النص الشمال."
+      }
+    ],
+    "solution": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst [n, target] = lines[0].trim().split(/\\s+/).map(Number);\nconst a = lines[1].trim().split(/\\s+/).map(Number).slice(0, n);\nlet lo = 0;\nlet hi = n - 1;\nlet answer = -1;\nwhile (lo <= hi) {\n  const mid = Math.floor((lo + hi) / 2);\n  if (a[mid] === target) {\n    answer = mid;\n    break;\n  }\n  if (a[mid] < target) lo = mid + 1;\n  else hi = mid - 1;\n}\nconsole.log(answer);",
+    "brute": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst [n, target] = lines[0].trim().split(/\\s+/).map(Number);\nconst a = lines[1].trim().split(/\\s+/).map(Number).slice(0, n);\nlet answer = -1;\nfor (let i = 0; i < n; i += 1) {\n  if (a[i] === target) {\n    answer = i;\n    break;\n  }\n}\nconsole.log(answer);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Binary Search",
+      "Arrays"
+    ]
+  },
+  {
+    "slug": "b2-bs-lower-bound",
+    "code": "A",
+    "title": "أول عنصر لا يقل عن القيمة",
+    "title_en": "First Element at Least the Value",
+    "topic": "Binary Search",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nمعاك مصفوفة مرتبة تصاعديًا فيها قيم متكررة، وعندك قيمة. عايز أول موضع فيه عنصر أكبر من القيمة أو يساويها.\n\nلو كل العناصر أصغر من القيمة، اطبع عدد العناصر n. مثال: المصفوفة 1 و2 و2 و2 و4 والقيمة 2، أول موضع فيه عنصر لا يقل عن 2 هو الموضع 1. لكن القيمة 5 أكبر من كل العناصر فالجواب 5.",
+    "statement_en": "## Problem\n\nYou are given a sorted array with repeated values and a target value. Find the first index holding an element greater than or equal to the target.\n\nWhen every element is smaller than the target, print the array length n. Example: 1, 2, 2, 2, 4 with target 2 answers 1, while target 5 answers 5.",
+    "input_format": "السطر الأول فيه n والقيمة. السطر التاني فيه n عدد صحيح مرتب تصاعديًا.",
+    "input_format_en": "The first line has n and the value. The second line has n integers in increasing order.",
+    "output_format": "اطبع رقم أول موضع مطابق، أو n لو مفيش.",
+    "output_format_en": "Print the first matching index, or n when none exists.",
+    "constraints": [
+      "1 ≤ n ≤ 100,000",
+      "-1,000,000 ≤ كل قيمة ≤ 1,000,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 <= n <= 100,000",
+      "-1,000,000 <= every value <= 1,000,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "5 2\n1 2 2 2 4\n",
+        "output": "1\n",
+        "explanation_ar": "أول عنصر لا يقل عن 2 هو اللي في الموضع 1.",
+        "explanation_en": "The first element at least 2 sits at index 1."
+      },
+      {
+        "input": "5 5\n1 2 2 2 4\n",
+        "output": "5\n",
+        "explanation_ar": "كل العناصر أصغر من 5 فالجواب طول المصفوفة.",
+        "explanation_en": "Every element is below 5, so the answer is the length."
+      }
+    ],
+    "tests": [
+      {
+        "input": "5 2\n1 2 2 2 4\n",
+        "is_sample": true
+      },
+      {
+        "input": "5 5\n1 2 2 2 4\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 1\n1\n"
+      },
+      {
+        "input": "1 2\n1\n"
+      },
+      {
+        "input": "3 0\n-5 -1 2\n"
+      },
+      {
+        "input": "4 3\n3 3 3 3\n"
+      },
+      {
+        "input": "2 100\n1 2\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "الفكرة",
+        "text": "عايز أول موضع يحقق شرط معين، والقيم مرتبة فتقدر تستخدم بحث ثنائي."
+      },
+      {
+        "level": 10,
+        "title": "الشرط",
+        "text": "لو العنصر في المنتصف أكبر من أو يساوي القيمة، يبقى الجواب في النص الشمال أو هو نفسه."
+      },
+      {
+        "level": 20,
+        "title": "الحد",
+        "text": "لو العنصر أصغر، الجواب أكيد بعديه."
+      }
+    ],
+    "solution": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst [n, target] = lines[0].trim().split(/\\s+/).map(Number);\nconst a = lines[1].trim().split(/\\s+/).map(Number).slice(0, n);\nlet lo = 0;\nlet hi = n;\nwhile (lo < hi) {\n  const mid = Math.floor((lo + hi) / 2);\n  if (a[mid] >= target) hi = mid;\n  else lo = mid + 1;\n}\nconsole.log(lo);",
+    "brute": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst [n, target] = lines[0].trim().split(/\\s+/).map(Number);\nconst a = lines[1].trim().split(/\\s+/).map(Number).slice(0, n);\nlet answer = n;\nfor (let i = 0; i < n; i += 1) {\n  if (a[i] >= target) {\n    answer = i;\n    break;\n  }\n}\nconsole.log(answer);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Binary Search",
+      "Arrays"
+    ]
+  },
+  {
+    "slug": "b2-bs-upper-bound",
+    "code": "A",
+    "title": "أول عنصر أكبر من القيمة",
+    "title_en": "First Element Above the Value",
+    "topic": "Binary Search",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nمعاك مصفوفة مرتبة تصاعديًا فيها قيم متكررة، وعندك قيمة. عايز أول موضع فيه عنصر أكبر من القيمة بشكل صارم، مش يساويها.\n\nلو كل العناصر أصغر من القيمة أو تساويها، اطبع عدد العناصر n. مثال: المصفوفة 1 و2 و2 و2 و4 والقيمة 2، أول عنصر أكبر من 2 هو 4 في الموضع 4. لكن القيمة 4 مفيش بعدها عنصر أكبر فالجواب 5.",
+    "statement_en": "## Problem\n\nYou are given a sorted array with repeated values and a target. Find the first index holding an element strictly greater than the target.\n\nWhen no element is greater, print the array length n. Example: 1, 2, 2, 2, 4 with target 2 answers 4, while target 4 answers 5.",
+    "input_format": "السطر الأول فيه n والقيمة. السطر التاني فيه n عدد صحيح مرتب تصاعديًا.",
+    "input_format_en": "The first line has n and the value. The second line has n integers in increasing order.",
+    "output_format": "اطبع رقم أول موضع أكبر من القيمة، أو n لو مفيش.",
+    "output_format_en": "Print the first index above the value, or n when none exists.",
+    "constraints": [
+      "1 ≤ n ≤ 100,000",
+      "-1,000,000 ≤ كل قيمة ≤ 1,000,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 <= n <= 100,000",
+      "-1,000,000 <= every value <= 1,000,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "5 2\n1 2 2 2 4\n",
+        "output": "4\n",
+        "explanation_ar": "أول عنصر أكبر من 2 بشكل صارم هو 4 في الموضع 4.",
+        "explanation_en": "The first element strictly above 2 is the 4 at index 4."
+      },
+      {
+        "input": "5 4\n1 2 2 2 4\n",
+        "output": "5\n",
+        "explanation_ar": "مفيش عنصر أكبر من 4 فالجواب طول المصفوفة.",
+        "explanation_en": "Nothing exceeds 4, so the answer is the length."
+      }
+    ],
+    "tests": [
+      {
+        "input": "5 2\n1 2 2 2 4\n",
+        "is_sample": true
+      },
+      {
+        "input": "5 4\n1 2 2 2 4\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 0\n1\n"
+      },
+      {
+        "input": "1 1\n1\n"
+      },
+      {
+        "input": "3 5\n1 2 3\n"
+      },
+      {
+        "input": "4 -1\n-3 -1 0 2\n"
+      },
+      {
+        "input": "2 3\n3 4\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "الشرط",
+        "text": "الفرق الوحيد عن البحث العادي إن الشرط أكبر بشكل صارم."
+      },
+      {
+        "level": 10,
+        "title": "النطاق",
+        "text": "لو المنتصف أكبر من القيمة، الجواب هو أو قبله، وإلا الجواب بعده."
+      },
+      {
+        "level": 20,
+        "title": "الحد",
+        "text": "لو مفيش عنصر أكبر، الجواب بيبقى طول المصفوفة."
+      }
+    ],
+    "solution": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst [n, target] = lines[0].trim().split(/\\s+/).map(Number);\nconst a = lines[1].trim().split(/\\s+/).map(Number).slice(0, n);\nlet lo = 0;\nlet hi = n;\nwhile (lo < hi) {\n  const mid = Math.floor((lo + hi) / 2);\n  if (a[mid] > target) hi = mid;\n  else lo = mid + 1;\n}\nconsole.log(lo);",
+    "brute": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst [n, target] = lines[0].trim().split(/\\s+/).map(Number);\nconst a = lines[1].trim().split(/\\s+/).map(Number).slice(0, n);\nlet answer = n;\nfor (let i = 0; i < n; i += 1) {\n  if (a[i] > target) {\n    answer = i;\n    break;\n  }\n}\nconsole.log(answer);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Binary Search",
+      "Arrays"
+    ]
+  },
+  {
+    "slug": "b2-bs-count-occurrences",
+    "code": "A",
+    "title": "عدد تكرارات قيمة",
+    "title_en": "Counting Occurrences",
+    "topic": "Binary Search",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nمعاك مصفوفة مرتبة تصاعديًا فيها قيم متكررة، وعندك قيمة. عايز تعرف القيمة دي ظهرت كام مرة في المصفوفة.\n\nمثال: المصفوفة 1 و2 و2 و2 و4 والقيمة 2، ظهرت 3 مرات. ولو القيمة 5، ظهرت صفر مرة فالجواب 0. عايز حل أسرع من المرور على المصفوفة كلها.",
+    "statement_en": "## Problem\n\nYou are given a sorted array with repeated values and a target. Count how many times the target appears.\n\nExample: 1, 2, 2, 2, 4 with target 2 answers 3, while target 5 answers 0. The solution should be faster than scanning the whole array.",
+    "input_format": "السطر الأول فيه n والقيمة. السطر التاني فيه n عدد صحيح مرتب تصاعديًا.",
+    "input_format_en": "The first line has n and the value. The second line has n integers in increasing order.",
+    "output_format": "اطبع عدد صحيح واحد: عدد التكرارات.",
+    "output_format_en": "Print one integer: the number of occurrences.",
+    "constraints": [
+      "1 ≤ n ≤ 100,000",
+      "-1,000,000 ≤ كل قيمة ≤ 1,000,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 <= n <= 100,000",
+      "-1,000,000 <= every value <= 1,000,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "5 2\n1 2 2 2 4\n",
+        "output": "3\n",
+        "explanation_ar": "القيمة 2 بتظهر في تلات مواضع متتالية.",
+        "explanation_en": "The value 2 fills three consecutive cells."
+      },
+      {
+        "input": "5 5\n1 2 2 2 4\n",
+        "output": "0\n",
+        "explanation_ar": "القيمة 5 مش موجودة فالجواب صفر.",
+        "explanation_en": "The value 5 never appears, so the answer is zero."
+      }
+    ],
+    "tests": [
+      {
+        "input": "5 2\n1 2 2 2 4\n",
+        "is_sample": true
+      },
+      {
+        "input": "5 5\n1 2 2 2 4\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 7\n7\n"
+      },
+      {
+        "input": "1 7\n8\n"
+      },
+      {
+        "input": "4 3\n3 3 3 3\n"
+      },
+      {
+        "input": "6 1\n1 1 2 3 3 3\n"
+      },
+      {
+        "input": "3 -5\n-5 -5 -4\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "البداية",
+        "text": "دوّر على أول موضع فيه القيمة."
+      },
+      {
+        "level": 10,
+        "title": "النهاية",
+        "text": "دوّر على أول موضع فيه قيمة أكبر من القيمة المطلوبة."
+      },
+      {
+        "level": 20,
+        "title": "الفرق",
+        "text": "الفرق بين الموضعين هو عدد التكرارات."
+      }
+    ],
+    "solution": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst [n, target] = lines[0].trim().split(/\\s+/).map(Number);\nconst a = lines[1].trim().split(/\\s+/).map(Number).slice(0, n);\nconst bound = (strict) => {\n  let lo = 0;\n  let hi = n;\n  while (lo < hi) {\n    const mid = Math.floor((lo + hi) / 2);\n    const ok = strict ? a[mid] > target : a[mid] >= target;\n    if (ok) hi = mid;\n    else lo = mid + 1;\n  }\n  return lo;\n};\nconsole.log(bound(false) === bound(true) ? 0 : bound(true) - bound(false));",
+    "brute": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst [n, target] = lines[0].trim().split(/\\s+/).map(Number);\nconst a = lines[1].trim().split(/\\s+/).map(Number).slice(0, n);\nlet count = 0;\nfor (let i = 0; i < n; i += 1) if (a[i] === target) count += 1;\nconsole.log(count);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Binary Search",
+      "Arrays"
+    ]
+  },
+  {
+    "slug": "b2-bs-nearest-value",
+    "code": "A",
+    "title": "أقرب قيمة للهدف",
+    "title_en": "Closest Value to the Target",
+    "topic": "Binary Search",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nمعاك مصفوفة أعداد صحيحة مرتبة تصاعديًا، وعندك قيمة هدف. عايز العنصر اللي أقرب للهدف من ناحية الفرق المطلق.\n\nلو فيه عنصرين بنفس المسافة، اطبع الأصغر فيهم. مثال: المصفوفة 1 و4 و8 والقيمة 6، الأقرب 4 لأن فرقه 2، و8 فرقه 2 كمان، فبنطبع الأصغر وهو 4.",
+    "statement_en": "## Problem\n\nYou are given a sorted array of integers and a target. Find the element closest to the target by absolute difference.\n\nWhen two elements are equally close, print the smaller one. Example: 1, 4, 8 with target 6 answers 4, since both 4 and 8 are two away.",
+    "input_format": "السطر الأول فيه n والقيمة الهدف. السطر التاني فيه n عدد صحيح مرتب تصاعديًا.",
+    "input_format_en": "The first line has n and the target. The second line has n integers in increasing order.",
+    "output_format": "اطبع عدد صحيح واحد: أقرب قيمة.",
+    "output_format_en": "Print one integer: the closest value.",
+    "constraints": [
+      "1 ≤ n ≤ 100,000",
+      "-1,000,000 ≤ كل قيمة ≤ 1,000,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 <= n <= 100,000",
+      "-1,000,000 <= every value <= 1,000,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "3 6\n1 4 8\n",
+        "output": "4\n",
+        "explanation_ar": "الفرق للاتنين 2 فبنطبع الأصغر.",
+        "explanation_en": "Both differ by two, so the smaller value wins."
+      },
+      {
+        "input": "4 0\n-10 -3 2 9\n",
+        "output": "2\n",
+        "explanation_ar": "أقرب قيمة للصفر هي 2 بفرق 2.",
+        "explanation_en": "The value 2 is two away from zero."
+      }
+    ],
+    "tests": [
+      {
+        "input": "3 6\n1 4 8\n",
+        "is_sample": true
+      },
+      {
+        "input": "4 0\n-10 -3 2 9\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 5\n7\n"
+      },
+      {
+        "input": "2 5\n1 2\n"
+      },
+      {
+        "input": "5 3\n1 2 3 4 5\n"
+      },
+      {
+        "input": "3 -7\n-8 -6 -1\n"
+      },
+      {
+        "input": "4 100\n1 2 3 4\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "البحث",
+        "text": "دوّر على أقرب موضع للهدف بالبحث الثنائي."
+      },
+      {
+        "level": 10,
+        "title": "المقارنة",
+        "text": "قارن العنصر اللي وقفت عنده مع جيرانه."
+      },
+      {
+        "level": 20,
+        "title": "التعادل",
+        "text": "لو الفرق متساوي، اختار الأصغر."
+      }
+    ],
+    "solution": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst [n, target] = lines[0].trim().split(/\\s+/).map(Number);\nconst a = lines[1].trim().split(/\\s+/).map(Number).slice(0, n);\nlet lo = 0;\nlet hi = n - 1;\nlet best = a[0];\nwhile (lo <= hi) {\n  const mid = Math.floor((lo + hi) / 2);\n  if (Math.abs(a[mid] - target) < Math.abs(best - target) ||\n      (Math.abs(a[mid] - target) === Math.abs(best - target) && a[mid] < best)) {\n    best = a[mid];\n  }\n  if (a[mid] < target) lo = mid + 1;\n  else if (a[mid] > target) hi = mid - 1;\n  else break;\n}\nconsole.log(best);",
+    "brute": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst [n, target] = lines[0].trim().split(/\\s+/).map(Number);\nconst a = lines[1].trim().split(/\\s+/).map(Number).slice(0, n);\nlet best = a[0];\nfor (let i = 1; i < n; i += 1) {\n  const d = Math.abs(a[i] - target);\n  const bd = Math.abs(best - target);\n  if (d < bd || (d === bd && a[i] < best)) best = a[i];\n}\nconsole.log(best);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Binary Search",
+      "Arrays"
+    ]
+  },
+  {
+    "slug": "b2-bs-integer-sqrt",
+    "code": "A",
+    "title": "الجذر التربيعي الصحيح",
+    "title_en": "Integer Square Root",
+    "topic": "Binary Search",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nمعاك عدد صحيح غير سالب n. عايز أكبر عدد صحيح r بحيث r × r ما يعديش n، يعني الجزء الصحيح من الجذر التربيعي.\n\nمثال: لو n = 16 فالجواب 4 بالظبط. ولو n = 15 فالجواب 3 لأن 4 × 4 = 16 أكبر من 15. ولو n = 0 فالجواب 0. عايز حل ما يعديش حدود الأعداد الصحيحة العادية.",
+    "statement_en": "## Problem\n\nYou are given a non-negative integer n. Find the largest integer r whose square does not exceed n, the integer part of the square root.\n\nExample: n = 16 answers 4, n = 15 answers 3 because 16 is too large, and n = 0 answers 0.",
+    "input_format": "سطر واحد فيه العدد n.",
+    "input_format_en": "One line with the integer n.",
+    "output_format": "اطبع عدد صحيح واحد: الجذر الصحيح.",
+    "output_format_en": "Print one integer: the integer square root.",
+    "constraints": [
+      "0 ≤ n ≤ 1,000,000,000,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "0 <= n <= 1,000,000,000,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "16\n",
+        "output": "4\n",
+        "explanation_ar": "أربعة في أربعة بيساوي 16 بالظبط.",
+        "explanation_en": "Four times four is exactly 16."
+      },
+      {
+        "input": "15\n",
+        "output": "3\n",
+        "explanation_ar": "أربعة في أربعة أكبر من 15 فبناخد 3.",
+        "explanation_en": "Four squared exceeds 15, so the answer is 3."
+      }
+    ],
+    "tests": [
+      {
+        "input": "16\n",
+        "is_sample": true
+      },
+      {
+        "input": "15\n",
+        "is_sample": true
+      },
+      {
+        "input": "0\n"
+      },
+      {
+        "input": "1\n"
+      },
+      {
+        "input": "2\n"
+      },
+      {
+        "input": "999999999999\n"
+      },
+      {
+        "input": "1000000\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "النطاق",
+        "text": "الجواب بين 0 و n، فتقدر تبحث في النطاق ده."
+      },
+      {
+        "level": 10,
+        "title": "المقارنة",
+        "text": "لو مربع المنتصف أصغر من أو يساوي n، يبقى الجواب هو أو أكبر."
+      },
+      {
+        "level": 20,
+        "title": "الضرب",
+        "text": "خد بالك من حجم الأرقام وقت الضرب."
+      }
+    ],
+    "solution": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nlet lo = 0;\nlet hi = n;\nlet answer = 0;\nwhile (lo <= hi) {\n  const mid = Math.floor((lo + hi) / 2);\n  if (mid * mid <= n) {\n    answer = mid;\n    lo = mid + 1;\n  } else {\n    hi = mid - 1;\n  }\n}\nconsole.log(answer);",
+    "brute": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nlet r = Math.floor(Math.sqrt(n));\nwhile ((r + 1) * (r + 1) <= n) r += 1;\nwhile (r * r > n) r -= 1;\nconsole.log(r);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Binary Search",
+      "Math"
+    ]
+  },
+  {
+    "slug": "b2-bs-min-diff-pair",
+    "code": "A",
+    "title": "أصغر فرق بين قيمتين",
+    "title_en": "Smallest Gap Between Two Values",
+    "topic": "Binary Search",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nمعاك مصفوفة أعداد صحيحة، وعايز أصغر فرق مطلق بين أي قيمتين مختلفتين في الموضع جوه المصفوفة.\n\nمثال: القيم 4 و9 و1 و32، الفروق بينها 5 و3 و28، فأصغر فرق 3 بين 4 و1. لو المصفوفة فيها قيمتين بس 10 و10، فالفرق صفر.",
+    "statement_en": "## Problem\n\nYou are given an array of integers. Find the smallest absolute difference between any two values at different positions.\n\nExample: 4, 9, 1, 32 gives 3, the gap between 4 and 1. An array of two equal values gives zero.",
+    "input_format": "السطر الأول فيه n. السطر التاني فيه n عدد صحيح.",
+    "input_format_en": "The first line has n. The second line has n integers.",
+    "output_format": "اطبع عدد صحيح واحد: أصغر فرق.",
+    "output_format_en": "Print one integer: the smallest gap.",
+    "constraints": [
+      "2 ≤ n ≤ 100,000",
+      "-1,000,000 ≤ كل قيمة ≤ 1,000,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "2 <= n <= 100,000",
+      "-1,000,000 <= every value <= 1,000,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "4\n4 9 1 32\n",
+        "output": "3\n",
+        "explanation_ar": "أقرب قيمتين هما 4 و1 والفرق 3.",
+        "explanation_en": "The closest pair is 4 and 1, a gap of 3."
+      },
+      {
+        "input": "2\n10 10\n",
+        "output": "0\n",
+        "explanation_ar": "القيمتين متساويتين فالفرق صفر.",
+        "explanation_en": "Both values match, so the gap is zero."
+      }
+    ],
+    "tests": [
+      {
+        "input": "4\n4 9 1 32\n",
+        "is_sample": true
+      },
+      {
+        "input": "2\n10 10\n",
+        "is_sample": true
+      },
+      {
+        "input": "2\n1 2\n"
+      },
+      {
+        "input": "3\n5 5 9\n"
+      },
+      {
+        "input": "5\n-5 0 5 10 15\n"
+      },
+      {
+        "input": "4\n100 100 100 100\n"
+      },
+      {
+        "input": "3\n7 1 14\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "الترتيب",
+        "text": "لو رتّبت المصفوفة، أقرب قيمتين لبعض بيبقوا جنب بعض."
+      },
+      {
+        "level": 10,
+        "title": "المرور",
+        "text": "بعد الترتيب، الفرق بين كل عنصر واللي قبله هو المرشح."
+      },
+      {
+        "level": 20,
+        "title": "النتيجة",
+        "text": "أصغر فرق بين عنصرين متجاورين هو الجواب."
+      }
+    ],
+    "solution": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst n = Number(lines[0].trim());\nconst a = lines[1].trim().split(/\\s+/).map(Number).slice(0, n).sort((x, y) => x - y);\nlet best = Infinity;\nfor (let i = 1; i < n; i += 1) {\n  const gap = a[i] - a[i - 1];\n  if (gap < best) best = gap;\n}\nconsole.log(best);",
+    "brute": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst n = Number(lines[0].trim());\nconst a = lines[1].trim().split(/\\s+/).map(Number).slice(0, n);\nlet best = Infinity;\nfor (let i = 0; i < n; i += 1) {\n  for (let j = i + 1; j < n; j += 1) {\n    const gap = Math.abs(a[i] - a[j]);\n    if (gap < best) best = gap;\n  }\n}\nconsole.log(best);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Binary Search",
+      "Sorting"
+    ]
+  },
+  {
+    "slug": "b2-bs-mountain-peak",
+    "code": "A",
+    "title": "قمة الجبل",
+    "title_en": "The Mountain Peak",
+    "topic": "Binary Search",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nمعاك مصفوفة بتمثل جبل: القيم بتزيد لحد قمة واحدة وبعدها بتقل. القمة هي العنصر اللي أكبر من اللي قبله وأكبر من اللي بعده.\n\nعايز رقم موضع القمة. مثال: 1 و3 و7 و5 و2، القمة 7 في الموضع 2. ولو المصفوفة 1 و2 و3 و4، القمة 4 في الموضع 3 لأنها آخر عنصر.",
+    "statement_en": "## Problem\n\nYou are given an array shaped like a mountain: values climb to a single peak and then fall. The peak is the element larger than the one before it and larger than the one after it.\n\nPrint the index of the peak. Example: 1, 3, 7, 5, 2 peaks at index 2, while 1, 2, 3, 4 peaks at the last index.",
+    "input_format": "السطر الأول فيه n. السطر التاني فيه n عدد صحيح بيمثلوا الجبل.",
+    "input_format_en": "The first line has n. The second line has n integers describing the mountain.",
+    "output_format": "اطبع عدد صحيح واحد: موضع القمة.",
+    "output_format_en": "Print one integer: the peak index.",
+    "constraints": [
+      "1 ≤ n ≤ 100,000",
+      "-1,000,000 ≤ كل قيمة ≤ 1,000,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 <= n <= 100,000",
+      "-1,000,000 <= every value <= 1,000,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "5\n1 3 7 5 2\n",
+        "output": "2\n",
+        "explanation_ar": "القمة 7 في الموضع 2.",
+        "explanation_en": "The peak 7 sits at index 2."
+      },
+      {
+        "input": "4\n1 2 3 4\n",
+        "output": "3\n",
+        "explanation_ar": "المصفوفة بتزيد للآخر فالقمة آخر عنصر.",
+        "explanation_en": "The array keeps climbing, so the last index is the peak."
+      }
+    ],
+    "tests": [
+      {
+        "input": "5\n1 3 7 5 2\n",
+        "is_sample": true
+      },
+      {
+        "input": "4\n1 2 3 4\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n5\n"
+      },
+      {
+        "input": "2\n1 2\n"
+      },
+      {
+        "input": "3\n3 2 1\n"
+      },
+      {
+        "input": "6\n1 2 5 4 3 2\n"
+      },
+      {
+        "input": "4\n10 20 15 5\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "المقارنة",
+        "text": "قارن المنتصف بالعنصر اللي بعده."
+      },
+      {
+        "level": 10,
+        "title": "الاتجاه",
+        "text": "لو المنتصف أصغر من اللي بعده، القمة على اليمين، وإلا القمة على الشمال أو هو نفسه."
+      },
+      {
+        "level": 20,
+        "title": "الحد",
+        "text": "لما النطاق يبقى عنصر واحد، ده موضع القمة."
+      }
+    ],
+    "solution": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst n = Number(lines[0].trim());\nconst a = lines[1].trim().split(/\\s+/).map(Number).slice(0, n);\nlet lo = 0;\nlet hi = n - 1;\nwhile (lo < hi) {\n  const mid = Math.floor((lo + hi) / 2);\n  if (a[mid] < a[mid + 1]) lo = mid + 1;\n  else hi = mid;\n}\nconsole.log(lo);",
+    "brute": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst n = Number(lines[0].trim());\nconst a = lines[1].trim().split(/\\s+/).map(Number).slice(0, n);\nlet peak = 0;\nfor (let i = 1; i < n; i += 1) if (a[i] > a[peak]) peak = i;\nconsole.log(peak);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Binary Search",
+      "Arrays"
+    ]
+  },
+  {
+    "slug": "b2-bs-rotated-search",
+    "code": "A",
+    "title": "البحث في مصفوفة مدوّرة",
+    "title_en": "Searching a Rotated Array",
+    "topic": "Binary Search",
+    "difficulty": "Hard",
+    "statement_ar": "## المسألة\n\nمصفوفة مرتبة تصاعديًا بقيم مختلفة اتدوّرت عند نقطة مجهولة، يعني آخر جزء منها اتنقل للأول. معاك قيمة عايز تدوّر عليها وترجّع موضعها، أو 1- لو مش موجودة.\n\nمثال: 4 و5 و6 و7 و0 و1 و2، والقيمة 0 في الموضع 4. لكن القيمة 3 مش موجودة فالجواب 1- . عايز حل لوغاريتمي.",
+    "statement_en": "## Problem\n\nA sorted array of distinct values was rotated at an unknown pivot, moving a suffix to the front. Find the index of a target value, or -1 when it is absent.\n\nExample: 4, 5, 6, 7, 0, 1, 2 holds 0 at index 4, while 3 is absent and the answer is -1. The solution should be logarithmic.",
+    "input_format": "السطر الأول فيه n والقيمة المطلوبة. السطر التاني فيه n عدد صحيح بعد التدوير.",
+    "input_format_en": "The first line has n and the target. The second line has n integers after the rotation.",
+    "output_format": "اطبع رقم الموضع، أو 1- لو القيمة مش موجودة.",
+    "output_format_en": "Print the index, or -1 when the value is absent.",
+    "constraints": [
+      "1 ≤ n ≤ 100,000",
+      "-1,000,000 ≤ كل قيمة ≤ 1,000,000",
+      "كل القيم مختلفة",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 <= n <= 100,000",
+      "-1,000,000 <= every value <= 1,000,000",
+      "all values are distinct",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 400,
+    "samples": [
+      {
+        "input": "7 0\n4 5 6 7 0 1 2\n",
+        "output": "4\n",
+        "explanation_ar": "الصفر بعد القفزة مباشرة في الموضع 4.",
+        "explanation_en": "Zero sits right after the drop, at index 4."
+      },
+      {
+        "input": "7 3\n4 5 6 7 0 1 2\n",
+        "output": "-1\n",
+        "explanation_ar": "القيمة 3 مش موجودة خالص.",
+        "explanation_en": "The value 3 never appears."
+      }
+    ],
+    "tests": [
+      {
+        "input": "7 0\n4 5 6 7 0 1 2\n",
+        "is_sample": true
+      },
+      {
+        "input": "7 3\n4 5 6 7 0 1 2\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 5\n5\n"
+      },
+      {
+        "input": "2 1\n2 1\n"
+      },
+      {
+        "input": "3 3\n3 1 2\n"
+      },
+      {
+        "input": "5 5\n6 7 1 2 5\n"
+      },
+      {
+        "input": "4 2\n3 4 1 2\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "الخاصية",
+        "text": "على الأقل نص المصفوفة مرتب فعلاً في كل خطوة."
+      },
+      {
+        "level": 10,
+        "title": "التحديد",
+        "text": "قارن طرف النطاق بالمنتصف عشان تعرف أي نص مرتب."
+      },
+      {
+        "level": 20,
+        "title": "القرار",
+        "text": "لو الهدف جوه النص المرتب، ابحث فيه، وإلا ابحث في النص التاني."
+      }
+    ],
+    "solution": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst [n, target] = lines[0].trim().split(/\\s+/).map(Number);\nconst a = lines[1].trim().split(/\\s+/).map(Number).slice(0, n);\nlet lo = 0;\nlet hi = n - 1;\nlet answer = -1;\nwhile (lo <= hi) {\n  const mid = Math.floor((lo + hi) / 2);\n  if (a[mid] === target) {\n    answer = mid;\n    break;\n  }\n  if (a[lo] <= a[mid]) {\n    if (a[lo] <= target && target < a[mid]) hi = mid - 1;\n    else lo = mid + 1;\n  } else {\n    if (a[mid] < target && target <= a[hi]) lo = mid + 1;\n    else hi = mid - 1;\n  }\n}\nconsole.log(answer);",
+    "brute": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst [n, target] = lines[0].trim().split(/\\s+/).map(Number);\nconst a = lines[1].trim().split(/\\s+/).map(Number).slice(0, n);\nlet answer = -1;\nfor (let i = 0; i < n; i += 1) {\n  if (a[i] === target) {\n    answer = i;\n    break;\n  }\n}\nconsole.log(answer);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Binary Search",
+      "Arrays"
+    ]
+  },
+  {
+    "slug": "b2-bs-rotated-min",
+    "code": "A",
+    "title": "أصغر قيمة في مصفوفة مدوّرة",
+    "title_en": "Smallest Value in a Rotated Array",
+    "topic": "Binary Search",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nمصفوفة مرتبة تصاعديًا بقيم مختلفة اتدوّرت عند نقطة مجهولة. عايز أصغر قيمة فيها.\n\nمثال: 4 و5 و6 و7 و0 و1 و2، أصغر قيمة 0. ولو المصفوفة ما اتدوّرتش خالص زي 1 و2 و3، فالقيمة الأولى هي الأصغر. عايز حل لوغاريتمي مش مرور على كل العناصر.",
+    "statement_en": "## Problem\n\nA sorted array of distinct values was rotated at an unknown pivot. Find its smallest value.\n\nExample: 4, 5, 6, 7, 0, 1, 2 answers 0, while an unrotated array such as 1, 2, 3 answers its first element. The solution should be logarithmic.",
+    "input_format": "السطر الأول فيه n. السطر التاني فيه n عدد صحيح بعد التدوير.",
+    "input_format_en": "The first line has n. The second line has n integers after the rotation.",
+    "output_format": "اطبع عدد صحيح واحد: أصغر قيمة.",
+    "output_format_en": "Print one integer: the smallest value.",
+    "constraints": [
+      "1 ≤ n ≤ 100,000",
+      "-1,000,000 ≤ كل قيمة ≤ 1,000,000",
+      "كل القيم مختلفة",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 <= n <= 100,000",
+      "-1,000,000 <= every value <= 1,000,000",
+      "all values are distinct",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "7\n4 5 6 7 0 1 2\n",
+        "output": "0\n",
+        "explanation_ar": "القفزة بين 7 و0، فالصفر هو الأصغر.",
+        "explanation_en": "The drop sits between 7 and 0, so zero is smallest."
+      },
+      {
+        "input": "3\n1 2 3\n",
+        "output": "1\n",
+        "explanation_ar": "المصفوفة مرتبة عادي فأول عنصر هو الأصغر.",
+        "explanation_en": "The array is not rotated, so the first value is smallest."
+      }
+    ],
+    "tests": [
+      {
+        "input": "7\n4 5 6 7 0 1 2\n",
+        "is_sample": true
+      },
+      {
+        "input": "3\n1 2 3\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n5\n"
+      },
+      {
+        "input": "2\n2 1\n"
+      },
+      {
+        "input": "3\n3 1 2\n"
+      },
+      {
+        "input": "5\n2 3 4 5 1\n"
+      },
+      {
+        "input": "4\n1 2 3 4\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "المقارنة",
+        "text": "قارن المنتصف بآخر عنصر في النطاق."
+      },
+      {
+        "level": 10,
+        "title": "الاستنتاج",
+        "text": "لو المنتصف أكبر من الأخير، أصغر قيمة على اليمين، وإلا فهي في الشمال أو المنتصف."
+      },
+      {
+        "level": 20,
+        "title": "الحد",
+        "text": "لما النطاق يبقى عنصر واحد، ده أصغر قيمة."
+      }
+    ],
+    "solution": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst n = Number(lines[0].trim());\nconst a = lines[1].trim().split(/\\s+/).map(Number).slice(0, n);\nlet lo = 0;\nlet hi = n - 1;\nwhile (lo < hi) {\n  const mid = Math.floor((lo + hi) / 2);\n  if (a[mid] > a[hi]) lo = mid + 1;\n  else hi = mid;\n}\nconsole.log(a[lo]);",
+    "brute": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst n = Number(lines[0].trim());\nconst a = lines[1].trim().split(/\\s+/).map(Number).slice(0, n);\nlet best = a[0];\nfor (let i = 1; i < n; i += 1) if (a[i] < best) best = a[i];\nconsole.log(best);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Binary Search",
+      "Arrays"
+    ]
+  },
+  {
+    "slug": "b2-bs-two-sum-sorted",
+    "code": "A",
+    "title": "زوجين مجموعهم هدف",
+    "title_en": "Two Values Adding to a Target",
+    "topic": "Binary Search",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nمعاك مصفوفة مرتبة تصاعديًا وقيمة هدف. عايز موضعين مختلفين في المصفوفة مجموع قيمتهم يساوي الهدف بالظبط.\n\nلو فيه حل، اطبع رقمي الموضعين بترتيب تصاعدي والترقيم يبدأ من 1. لو مفيش حل اطبع 1- و1- . مثال: 2 و7 و11 و15 والهدف 9، الحل الموضعين 1 و2 لأن 2 + 7 = 9.",
+    "statement_en": "## Problem\n\nYou are given a sorted array and a target. Find two different positions whose values add up to exactly the target.\n\nWhen a pair exists, print both indices in increasing order using 1-based numbering, otherwise print -1 and -1. Example: 2, 7, 11, 15 with target 9 answers 1 and 2.",
+    "input_format": "السطر الأول فيه n والهدف. السطر التاني فيه n عدد صحيح مرتب تصاعديًا.",
+    "input_format_en": "The first line has n and the target. The second line has n integers in increasing order.",
+    "output_format": "اطبع رقمي الموضعين مفصولين بمسافة، أو 1- و1- لو مفيش حل.",
+    "output_format_en": "Print both indices separated by a space, or -1 and -1 when no pair exists.",
+    "constraints": [
+      "2 ≤ n ≤ 100,000",
+      "-1,000,000 ≤ كل قيمة ≤ 1,000,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "2 <= n <= 100,000",
+      "-1,000,000 <= every value <= 1,000,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "4 9\n2 7 11 15\n",
+        "output": "1 2\n",
+        "explanation_ar": "2 + 7 = 9 فالموضعين 1 و2.",
+        "explanation_en": "The values 2 and 7 add to 9 at indices 1 and 2."
+      },
+      {
+        "input": "4 100\n2 7 11 15\n",
+        "output": "-1 -1\n",
+        "explanation_ar": "أكبر مجموع ممكن 26 فمفيش حل.",
+        "explanation_en": "The largest possible sum is 26, so no pair fits."
+      }
+    ],
+    "tests": [
+      {
+        "input": "4 9\n2 7 11 15\n",
+        "is_sample": true
+      },
+      {
+        "input": "4 100\n2 7 11 15\n",
+        "is_sample": true
+      },
+      {
+        "input": "2 3\n1 2\n"
+      },
+      {
+        "input": "2 5\n2 3\n"
+      },
+      {
+        "input": "5 9\n1 2 3 4 5\n"
+      },
+      {
+        "input": "3 -5\n-10 5 6\n"
+      },
+      {
+        "input": "4 0\n-4 -1 1 4\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "المؤشرين",
+        "text": "ابدأ بمؤشر على أول المصفوفة ومؤشر على آخرها."
+      },
+      {
+        "level": 10,
+        "title": "المجموع",
+        "text": "لو المجموع أصغر من الهدف، حرّك المؤشر الشمال، ولو أكبر حرّك اليمين."
+      },
+      {
+        "level": 20,
+        "title": "النتيجة",
+        "text": "لو المجموع يساوي الهدف، لقيت الزوج."
+      }
+    ],
+    "solution": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst [n, target] = lines[0].trim().split(/\\s+/).map(Number);\nconst a = lines[1].trim().split(/\\s+/).map(Number).slice(0, n);\nlet left = 0;\nlet right = n - 1;\nlet answer = '-1 -1';\nwhile (left < right) {\n  const sum = a[left] + a[right];\n  if (sum === target) {\n    answer = (left + 1) + ' ' + (right + 1);\n    break;\n  }\n  if (sum < target) left += 1;\n  else right -= 1;\n}\nconsole.log(answer);",
+    "brute": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst [n, target] = lines[0].trim().split(/\\s+/).map(Number);\nconst a = lines[1].trim().split(/\\s+/).map(Number).slice(0, n);\nlet answer = '-1 -1';\nfor (let i = 0; i < n; i += 1) {\n  for (let j = i + 1; j < n; j += 1) {\n    if (a[i] + a[j] === target) {\n      answer = (i + 1) + ' ' + (j + 1);\n      i = n;\n      break;\n    }\n  }\n}\nconsole.log(answer);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Binary Search",
+      "Two Pointers",
+      "Arrays"
+    ]
+  }
+]

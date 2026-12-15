@@ -25,6 +25,7 @@ import { isServerlessEnv } from '../lib/runtime.js';
 import { judgingEnabled } from '../judge/policy.js';
 import { config } from '../config.js';
 import { generateReview } from '../lib/codereview.js';
+import { createCoach } from '../lib/coach.js';
 import { canAccessContest } from '../lib/contestAccess.js';
 import { SEALED_MESSAGE, loadSealedProblemIds, problemSealDecision } from '../lib/contestSeal.js';
 import { loadOpenedLevel } from '../lib/hintAccess.js';
@@ -59,7 +60,7 @@ submissionsRouter.post('/', requireAuth, submissionLimiter, async (req, res, nex
     // من برّه البنك (لينك قديم، تبويب مفتوح، أو مسابقة شافها). من غير الفحص
     // ده كان أي حد يقدر يبعت ويستنتج من عدد الاختبارات اللي عدّت.
     if (!isAdmin(req.user)) {
-      const sealedIds = await loadSealedProblemIds(supabaseAdmin);
+      const sealedIds = await loadSealedProblemIds(supabaseAdmin, { userId: req.user.id });
       if (problemSealDecision({ problemId: problem.id, sealedIds }).sealed) {
         await securityEvent('problem.sealed_submission', {
           user_id: req.user.id,
@@ -72,7 +73,7 @@ submissionsRouter.post('/', requireAuth, submissionLimiter, async (req, res, nex
     if (body.contest_id) {
       const { data: contest } = await supabaseAdmin
         .from('contests')
-        .select('id, start_time, end_time, is_public, created_by')
+        .select('id, start_time, end_time, is_public, created_by, team_id')
         .eq('id', body.contest_id)
         .maybeSingle();
       if (!contest) throw notFound('المسابقة مش موجودة');
@@ -315,7 +316,11 @@ submissionsRouter.patch('/:id/sharing', requireAuth, async (req, res, next) => {
 submissionsRouter.post('/:id/review', requireAuth, async (req, res, next) => {
   try {
     if (!config.AI_REVIEW_ENABLED) {
-      throw forbidden('مراجعة الكود مقفولة على السيرفر ده (AI_REVIEW_ENABLED=0)');
+      // مش 403: مفيش صلاحية ناقصة، الميزة نفسها مش متظبطة على السيرفر ده.
+      throw unavailable(
+        'feature_disabled',
+        'مراجعة الكود مش مفعّلة على السيرفر ده. لو أنت مسؤول المنصة: شغّلها بـ AI_REVIEW_ENABLED=1.',
+      );
     }
 
     const { data: submission, error } = await supabaseAdmin
@@ -340,6 +345,44 @@ submissionsRouter.post('/:id/review', requireAuth, async (req, res, next) => {
     });
 
     res.json({ submission_id: submission.id, ...review });
+  } catch (err) {
+    next(err);
+  }
+});
+
+/**
+ * GET /api/submissions/:id/coach — المدرب الذكي بعد التسليم.
+ *
+ * بيشرح ليه الحل وقع، وموضوع يراجعه، وخطوة جاية. **مفيش أي بيانات تستات**:
+ * المدخلات أعداد مجمّعة (عدّى كام من كام) والموضوع واللغة بس.
+ * الصلاحية: صاحب التسليم أو أدمن — 404 لو مش بتاعه (نفس منطق الـIDOR).
+ */
+submissionsRouter.get('/:id/coach', requireAuth, async (req, res, next) => {
+  try {
+    const { data: submission, error } = await supabaseAdmin
+      .from('submissions')
+      .select('id, user_id, language, verdict, tests_passed, tests_total, problem_id, problems(topic, difficulty)')
+      .eq('id', req.params.id)
+      .maybeSingle();
+    if (error) throw error;
+    if (!submission) throw notFound('التسليم مش موجود');
+    if (submission.user_id !== req.user.id && !isAdmin(req.user)) throw notFound('التسليم مش موجود');
+
+    const coach = createCoach({
+      provider: config.COACH_PROVIDER,
+      apiKey: config.COACH_PROVIDER === 'gemini' ? config.GEMINI_API_KEY ?? '' : config.GROQ_API_KEY ?? '',
+      model: config.COACH_MODEL ?? '',
+    });
+    const feedback = await coach.coach({
+      verdict: submission.verdict,
+      testsPassed: submission.tests_passed,
+      testsTotal: submission.tests_total,
+      topic: submission.problems?.topic ?? '',
+      difficulty: submission.problems?.difficulty ?? '',
+      language: submission.language,
+    });
+
+    res.json({ submission_id: submission.id, ...feedback });
   } catch (err) {
     next(err);
   }

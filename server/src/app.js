@@ -17,6 +17,8 @@ import { submissionsRouter } from './routes/submissions.js';
 import { contestsRouter } from './routes/contests.js';
 import { contestFeedRouter } from './routes/contestFeed.js';
 import { teamsRouter } from './routes/teams.js';
+import { duelsRouter } from './routes/duels.js';
+import { teamContestsRouter } from './routes/teamContests.js';
 import { reviewsRouter } from './routes/reviews.js';
 import { communityRouter } from './routes/community.js';
 import { featuresRouter } from './routes/features.js';
@@ -29,6 +31,7 @@ import { graphRouter } from './routes/graph.js';
 import { metricsMiddleware } from './lib/metricsMiddleware.js';
 import { adminRouter } from './routes/admin.js';
 import { internalRouter } from './routes/internal.js';
+import { analysisRouter } from './routes/analysis.js';
 
 /**
  * الميثودز المسموحة في CORS. لازم تشمل كل ميثود بيستخدمها العميل فعلاً،
@@ -180,7 +183,12 @@ export function createApp() {
   app.use('/api/submissions', submissionsRouter);
   app.use('/api/contests', contestFeedRouter);
   app.use('/api/contests', contestsRouter);
+  // تحليل المهارات: /api/contests/:slug/analysis و /api/me/skill-map
+  app.use('/api', analysisRouter);
+  // وضع الفريق قبل teamsRouter: مساراته /contests مش هيتفسّر كـ /:id.
+  app.use('/api/teams', teamContestsRouter);
   app.use('/api/teams', teamsRouter);
+  app.use('/api/duels', duelsRouter);
   app.use('/api/reviews', reviewsRouter);
   app.use('/api/community', communityRouter);
   app.use('/api/leaderboard', leaderboardRouter);

@@ -224,7 +224,7 @@ export default function ProblemBank() {
               className={`chip ${topic === 'الكل' ? 'chip--active' : ''}`}
               onClick={() => setTopic('الكل')}
             >
-              {t('الكل')} <span className="chip__count">{items.length}</span>
+              {t('الكل')} <span className="chip__count">{data?.total ?? items.length}</span>
             </button>
             {topics.map((t) => (
               <button

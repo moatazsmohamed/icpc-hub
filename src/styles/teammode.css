@@ -1,0 +1,446 @@
+/* ============================================================
+   وضع الفريق — مسابقة داخلية بين أعضاء فريق واحد.
+   إضاءة هادية: الأسطح هي نفس أسطح الكروت، والتيل بيتحط للناجح بس.
+   مفيش أي animation بيلمع أو يومض.
+   ============================================================ */
+
+.tm-note {
+  margin: 8px 0 0;
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.tm-note--foot {
+  margin-top: 18px;
+  color: var(--muted-2);
+}
+
+/* ---------- حالات الصفحة ---------- */
+
+.tm-skeleton {
+  display: grid;
+  gap: 10px;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.tm-skeleton span {
+  display: block;
+  height: 12px;
+  border-radius: 6px;
+  background: var(--surface-3);
+}
+
+.tm-skeleton span:nth-child(1) { width: 42%; }
+.tm-skeleton span:nth-child(2) { width: 68%; }
+.tm-skeleton span:nth-child(3) { width: 54%; }
+
+.tm-error {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 14px 16px;
+  border: 1px solid rgba(242, 100, 90, 0.32);
+  border-radius: var(--radius-lg);
+  background: rgba(242, 100, 90, 0.08);
+  color: var(--text);
+}
+
+.tm-error strong { display: block; margin-bottom: 4px; }
+.tm-error p { margin: 0 0 10px; font-size: 13px; color: var(--text-dim); }
+
+.tm-empty {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 18px;
+}
+
+.tm-empty strong { display: block; margin-bottom: 4px; }
+.tm-empty p { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.7; }
+
+.tm-empty--soft { background: var(--bg-soft); }
+
+.tm-empty__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+/* ---------- شريط الفريق ---------- */
+
+.tm-team {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  margin-bottom: 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.tm-team__label {
+  display: block;
+  font-size: 11px;
+  color: var(--muted-2);
+}
+
+.tm-team__name { font-size: 15px; }
+
+.tm-team__cta { margin-inline-start: auto; }
+
+/* ---------- فورم المسابقة ---------- */
+
+.tm-form { margin-bottom: 16px; }
+
+.tm-form__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 12px;
+}
+
+.tm-form__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.tm-formerror {
+  margin: 12px 0 0;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  background: rgba(242, 100, 90, 0.1);
+  border: 1px solid rgba(242, 100, 90, 0.3);
+  color: var(--text);
+  font-size: 12.5px;
+}
+
+/* اختيار المسائل */
+
+.tm-picker {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.tm-picker__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.tm-picker__count { font-size: 11.5px; color: var(--muted-2); }
+
+.tm-chosen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.tm-chosen__chip {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tm-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-soft);
+  color: var(--muted-2);
+}
+
+.tm-search .input {
+  border: 0;
+  background: transparent;
+  padding-inline: 0;
+}
+
+.tm-results {
+  display: grid;
+  gap: 6px;
+  max-height: 260px;
+  overflow-y: auto;
+  margin-top: 10px;
+  padding-inline-end: 4px;
+}
+
+.tm-result {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-soft);
+  color: var(--text);
+  text-align: start;
+  cursor: pointer;
+}
+
+.tm-result:hover { border-color: var(--border-strong); }
+
+.tm-result--picked {
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
+}
+
+.tm-result__title {
+  font-size: 13px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tm-result__meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11.5px;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+
+/* ---------- قايمة المسابقات ---------- */
+
+.tm-list {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.tm-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  color: var(--text);
+  text-align: start;
+  cursor: pointer;
+}
+
+.tm-item:hover { border-color: var(--border-strong); }
+
+.tm-item--active {
+  border-color: var(--accent-line);
+  background: var(--surface-2);
+}
+
+.tm-item__main { display: grid; gap: 3px; min-width: 0; }
+.tm-item__name { font-size: 14px; }
+
+.tm-item__meta {
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+/* ---------- تفاصيل المسابقة ---------- */
+
+.tm-detail {
+  display: grid;
+  gap: 14px;
+}
+
+.tm-detail__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px;
+}
+
+.tm-detail__top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.tm-detail__meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 8px 0 0;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.tm-detail__left {
+  margin-inline-start: 6px;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.tm-detail__mine {
+  margin: 8px 0 0;
+  font-size: 12.5px;
+  color: var(--text-dim);
+}
+
+.tm-sealed {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 16px;
+  border-style: dashed;
+}
+
+.tm-sealed strong { display: block; margin-bottom: 4px; }
+.tm-sealed p { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.7; }
+
+.tm-problems {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 8px;
+}
+
+.tm-problem {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-soft);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.tm-problem:hover { border-color: var(--accent-line); }
+
+.tm-problem__code {
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  border-radius: 7px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+.tm-problem__body { display: grid; gap: 4px; min-width: 0; }
+
+.tm-problem__title {
+  font-size: 13px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tm-problem__meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+/* ---------- الجداول ---------- */
+
+.tm-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.tm-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+
+.tm-table th,
+.tm-table td {
+  padding: 8px 10px;
+  text-align: start;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.tm-table th {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted-2);
+  background: var(--bg-soft);
+}
+
+.tm-table__name { font-weight: 600; }
+
+.tm-table__name .badge { margin-inline-start: 6px; }
+
+.tm-table__me { background: var(--accent-soft); }
+
+.tm-table--topics th,
+.tm-table--topics td { white-space: normal; }
+
+.tm-cell {
+  font-variant-numeric: tabular-nums;
+  color: var(--muted-2);
+}
+
+.tm-cell--solved {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.tm-cell--tried { color: var(--warn); }
+
+/* ---------- محاولاتي ---------- */
+
+.tm-mine {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.tm-mine li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12.5px;
+}
+
+.tm-mine .tm-note { margin: 0; }
+
+/* ---------- الموبايل ---------- */
+
+@media (max-width: 760px) {
+  .tm-form__grid { grid-template-columns: 1fr; }
+  .tm-team { flex-wrap: wrap; }
+  .tm-team__cta { margin-inline-start: 0; }
+  .tm-detail__head { flex-direction: column; }
+  .tm-problems { grid-template-columns: 1fr; }
+}
+
+/* إلغاء المسابقة: زرارين جانب بعض (تأكيد + رجوع) */
+.tm-cancel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}

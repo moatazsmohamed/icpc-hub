@@ -1,0 +1,801 @@
+[
+  {
+    "slug": "b2-nt-twin-primes-count",
+    "code": "A",
+    "title": "عدد الأزواج التوأم",
+    "title_en": "Count Twin Prime Pairs",
+    "topic": "Number Theory",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nالأعداد الأولية التوأم هي زوجين من الأعداد الأولية بيفرق بينهم 2، زي 3 و5، و11 و13، و29 و31.\n\nمعاك n، عايز عدد الأزواج التوأم اللي أكبر عدد فيها أصغر من أو يساوي n. يعني الزوج (p, p+2) بيتحسب لو الاتنين أوليين و p+2 ≤ n.",
+    "statement_en": "## Problem\n\nTwin primes are two prime numbers that differ by 2, such as 3 and 5, 11 and 13, or 29 and 31.\n\nGiven n, count the twin prime pairs whose larger member is at most n. A pair (p, p+2) counts when both are prime and p+2 <= n.",
+    "input_format": "سطر واحد فيه عدد صحيح n.",
+    "input_format_en": "One line with a single integer n.",
+    "output_format": "اطبع عدد صحيح واحد: عدد أزواج الأعداد الأولية التوأم.",
+    "output_format_en": "Print one integer: the number of twin prime pairs.",
+    "constraints": [
+      "1 ≤ n ≤ 1,000,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 <= n <= 1,000,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "13\n",
+        "output": "3\n",
+        "explanation_ar": "الأزواج (3,5) و(5,7) و(11,13) كلهم جوه المدى.",
+        "explanation_en": "The pairs (3,5), (5,7) and (11,13) all fit in the range."
+      },
+      {
+        "input": "6\n",
+        "output": "1\n",
+        "explanation_ar": "الزوج الوحيد هو (3,5) لأن 3 و5 أوليين والفرق بينهم 2.",
+        "explanation_en": "The only pair is (3,5), since 3 and 5 are prime and differ by 2."
+      }
+    ],
+    "tests": [
+      {
+        "input": "13\n",
+        "is_sample": true
+      },
+      {
+        "input": "6\n",
+        "is_sample": true
+      },
+      {
+        "input": "6\n"
+      },
+      {
+        "input": "100\n"
+      },
+      {
+        "input": "1000000\n"
+      },
+      {
+        "input": "5\n"
+      },
+      {
+        "input": "1000\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "اعمل غربال",
+        "text": "الغربال بيحدد كل الأعداد الأولية لحد n في وقت قصير."
+      },
+      {
+        "level": 10,
+        "title": "بعدها عدّ",
+        "text": "لكل p أولي، افحص هل p+2 أولي كمان."
+      },
+      {
+        "level": 20,
+        "title": "أو فحص مباشر",
+        "text": "ممكن تفحص كل عدد لوحده بالقسمة على الجذور، وده أبطأ بس أبسط."
+      }
+    ],
+    "solution": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nconst isPrime = new Uint8Array(n + 3).fill(1);\nisPrime[0] = 0;\nisPrime[1] = 0;\nfor (let i = 2; i * i <= n + 2; i += 1) {\n  if (isPrime[i]) {\n    for (let j = i * i; j <= n + 2; j += i) isPrime[j] = 0;\n  }\n}\nlet count = 0;\nfor (let p = 3; p + 2 <= n; p += 1) {\n  if (isPrime[p] && isPrime[p + 2]) count += 1;\n}\nconsole.log(count);",
+    "brute": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nconst prime = (x) => {\n  if (x < 2) return false;\n  for (let d = 2; d * d <= x; d += 1) {\n    if (x % d === 0) return false;\n  }\n  return true;\n};\nlet count = 0;\nfor (let p = 2; p + 2 <= n; p += 1) {\n  if (prime(p) && prime(p + 2)) count += 1;\n}\nconsole.log(count);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Number Theory",
+      "Primes"
+    ]
+  },
+  {
+    "slug": "b2-nt-gcd-of-range",
+    "code": "A",
+    "title": "قاسم مشترك لمدى متصل",
+    "title_en": "GCD of a Consecutive Range",
+    "topic": "Number Theory",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nمعاك مدى من a لـ b. عايز القاسم المشترك الأكبر لكل الأعداد الصحيحة في المدى.\n\nفيه ملاحظة مهمة: أي عددين متتاليين أوليين نسبيًا، فلو المدى فيه أكتر من عدد، القاسم المشترك الأكبر لازم يكون 1. لو المدى عدد واحد بس، فالجواب هو العدد نفسه.",
+    "statement_en": "## Problem\n\nYou are given a range from a to b. Find the greatest common divisor of every integer in the range.\n\nThere is an important observation: any two consecutive numbers are coprime, so a range holding more than one number must have gcd 1. When the range holds a single number, the answer is that number.",
+    "input_format": "سطر واحد فيه عددين صحيحين a و b، مع a ≤ b.",
+    "input_format_en": "One line with two integers a and b, with a <= b.",
+    "output_format": "اطبع عدد صحيح واحد: القاسم المشترك الأكبر لكل الأعداد في المدى.",
+    "output_format_en": "Print one integer: the gcd of all the numbers in the range.",
+    "constraints": [
+      "1 ≤ a ≤ b ≤ 1,000,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 <= a <= b <= 1,000,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "5 9\n",
+        "output": "1\n",
+        "explanation_ar": "المدى فيه أكتر من عدد، و5 و6 أوليين نسبيًا فالقاسم 1.",
+        "explanation_en": "The range holds more than one number, and 5 and 6 are coprime, so the gcd is 1."
+      },
+      {
+        "input": "12 12\n",
+        "output": "12\n",
+        "explanation_ar": "عدد واحد بس في المدى، فالقاسم هو نفسه.",
+        "explanation_en": "A single number in the range, so the gcd is itself."
+      }
+    ],
+    "tests": [
+      {
+        "input": "5 9\n",
+        "is_sample": true
+      },
+      {
+        "input": "12 12\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 2\n"
+      },
+      {
+        "input": "7 7\n"
+      },
+      {
+        "input": "1 1000000\n"
+      },
+      {
+        "input": "1000000 1000000\n"
+      },
+      {
+        "input": "14 15\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "عددين متتاليين",
+        "text": "gcd(x, x+1) = 1 دايمًا."
+      },
+      {
+        "level": 10,
+        "title": "كل المدى",
+        "text": "gcd لكل الأعداد = gcd(gcd(a, a+1), a+2) وهكذا، وأول خطوة بتحسم الموضوع."
+      },
+      {
+        "level": 20,
+        "title": "حالة العدد الواحد",
+        "text": "لو a = b اطبع a."
+      }
+    ],
+    "solution": "const [a, b] = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconsole.log(a === b ? a : 1);",
+    "brute": "const [a, b] = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst gcd = (x, y) => (y === 0 ? x : gcd(y, x % y));\nlet g = a;\nfor (let x = a + 1; x <= b; x += 1) {\n  g = gcd(g, x);\n  if (g === 1) break;\n}\nconsole.log(g);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Number Theory",
+      "GCD"
+    ]
+  },
+  {
+    "slug": "b2-nt-nth-prime",
+    "code": "A",
+    "title": "العدد الأولي رقم k",
+    "title_en": "The k-th Prime",
+    "topic": "Number Theory",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nمعاك k، عايز العدد الأولي رقم k في ترتيب الأعداد الأولية. الأعداد الأولية بتبدأ 2، 3، 5، 7، 11، 13، ... فالعدد الأولي رقم 1 هو 2، ورقم 6 هو 13.\n\nالعدد الأولي رقم 10,000 هو 104,729، فمحتاج طريقة سريعة للفحص.",
+    "statement_en": "## Problem\n\nGiven k, find the k-th prime in order. The primes start 2, 3, 5, 7, 11, 13, ... so the 1st prime is 2 and the 6th is 13.\n\nThe 10,000th prime is 104,729, so the checking has to be fast.",
+    "input_format": "سطر واحد فيه عدد صحيح k.",
+    "input_format_en": "One line with a single integer k.",
+    "output_format": "اطبع عدد صحيح واحد: العدد الأولي رقم k.",
+    "output_format_en": "Print one integer: the k-th prime.",
+    "constraints": [
+      "1 ≤ k ≤ 10,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 <= k <= 10,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "6\n",
+        "output": "13\n",
+        "explanation_ar": "الأعداد الأولية: 2، 3، 5، 7، 11، 13.",
+        "explanation_en": "The primes are 2, 3, 5, 7, 11, 13."
+      },
+      {
+        "input": "1\n",
+        "output": "2\n",
+        "explanation_ar": "أول عدد أولي هو 2.",
+        "explanation_en": "The first prime is 2."
+      }
+    ],
+    "tests": [
+      {
+        "input": "6\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n",
+        "is_sample": true
+      },
+      {
+        "input": "2\n"
+      },
+      {
+        "input": "3\n"
+      },
+      {
+        "input": "10000\n"
+      },
+      {
+        "input": "100\n"
+      },
+      {
+        "input": "5000\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "حد أعلى للغربال",
+        "text": "العدد الأولي رقم 10,000 أصغر من 200,000، فالغربال لحد الرقم ده كفاية."
+      },
+      {
+        "level": 10,
+        "title": "عدّ واقف",
+        "text": "امشي على الغربال بالترتيب وعدّ الأوليات لحد ما توصل لـ k."
+      },
+      {
+        "level": 20,
+        "title": "أو فحص فردي",
+        "text": "ممكن تفحص كل عدد بالقسمة على جذره وتعدّ، وده أبطأ بس مش محتاج ذاكرة."
+      }
+    ],
+    "solution": "const k = Number(require('fs').readFileSync(0, 'utf8').trim());\nconst LIMIT = 200000;\nconst isPrime = new Uint8Array(LIMIT + 1).fill(1);\nisPrime[0] = 0;\nisPrime[1] = 0;\nfor (let i = 2; i * i <= LIMIT; i += 1) {\n  if (isPrime[i]) {\n    for (let j = i * i; j <= LIMIT; j += i) isPrime[j] = 0;\n  }\n}\nlet seen = 0;\nfor (let x = 2; x <= LIMIT; x += 1) {\n  if (isPrime[x]) {\n    seen += 1;\n    if (seen === k) {\n      console.log(x);\n      break;\n    }\n  }\n}",
+    "brute": "const k = Number(require('fs').readFileSync(0, 'utf8').trim());\nconst prime = (x) => {\n  if (x < 2) return false;\n  for (let d = 2; d * d <= x; d += 1) if (x % d === 0) return false;\n  return true;\n};\nlet seen = 0;\nlet x = 1;\nwhile (seen < k) {\n  x += 1;\n  if (prime(x)) seen += 1;\n}\nconsole.log(x);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Number Theory",
+      "Primes"
+    ]
+  },
+  {
+    "slug": "b2-nt-semiprime-check",
+    "code": "A",
+    "title": "هل العدد شبه أولي؟",
+    "title_en": "Is It a Semiprime?",
+    "topic": "Number Theory",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nالعدد شبه الأولي هو عدد بيطلع من ضرب عددين أوليين، ممكن يكونوا نفس العدد. يعني 6 = 2×3 و9 = 3×3 و35 = 5×7 كلهم شبه أوليين، لكن 12 و8 و1 مش كده.\n\nمعاك n، اطبع YES لو شبه أولي وNO لو مش كده.",
+    "statement_en": "## Problem\n\nA semiprime is a number that is the product of two primes, possibly the same prime twice. So 6 = 2x3, 9 = 3x3 and 35 = 5x7 are semiprimes, while 12, 8 and 1 are not.\n\nGiven n, print YES when it is a semiprime and NO otherwise.",
+    "input_format": "سطر واحد فيه عدد صحيح n.",
+    "input_format_en": "One line with a single integer n.",
+    "output_format": "اطبع YES أو NO.",
+    "output_format_en": "Print YES or NO.",
+    "constraints": [
+      "1 ≤ n ≤ 1,000,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 <= n <= 1,000,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "6\n",
+        "output": "YES\n",
+        "explanation_ar": "6 = 2 × 3، عددين أوليين.",
+        "explanation_en": "6 = 2 x 3, two primes."
+      },
+      {
+        "input": "12\n",
+        "output": "NO\n",
+        "explanation_ar": "12 = 2 × 2 × 3، تلات عوامل أولية.",
+        "explanation_en": "12 = 2 x 2 x 3, three prime factors."
+      }
+    ],
+    "tests": [
+      {
+        "input": "6\n",
+        "is_sample": true
+      },
+      {
+        "input": "12\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n"
+      },
+      {
+        "input": "4\n"
+      },
+      {
+        "input": "9\n"
+      },
+      {
+        "input": "999983\n"
+      },
+      {
+        "input": "1000000\n"
+      },
+      {
+        "input": "35\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "عدّ العوامل الأولية",
+        "text": "حلل n لعوامله الأولية بالتكرار، ولو العدد الكلي 2 يبقى شبه أولي."
+      },
+      {
+        "level": 10,
+        "title": "التحليل بالقسمة",
+        "text": "اقسم على 2 بعدين على الأعداد الفردية لحد ما العدد يخلص."
+      },
+      {
+        "level": 20,
+        "title": "أو جرّب الأزواج",
+        "text": "لف على p لحد جذر n، ولو n % p = 0 افحص هل p و n/p أوليين."
+      }
+    ],
+    "solution": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nlet rest = n;\nlet factors = 0;\nlet d = 2;\nwhile (d * d <= rest) {\n  while (rest % d === 0) {\n    factors += 1;\n    rest /= d;\n    if (factors > 2) break;\n  }\n  if (factors > 2) break;\n  d += d === 2 ? 1 : 2;\n}\nif (rest > 1) factors += 1;\nconsole.log(factors === 2 ? 'YES' : 'NO');",
+    "brute": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nconst prime = (x) => {\n  if (x < 2) return false;\n  for (let d = 2; d * d <= x; d += 1) if (x % d === 0) return false;\n  return true;\n};\nlet ok = false;\nfor (let p = 2; p * p <= n; p += 1) {\n  if (n % p === 0 && prime(p) && prime(n / p)) {\n    ok = true;\n    break;\n  }\n}\nconsole.log(ok ? 'YES' : 'NO');",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Number Theory",
+      "Primes"
+    ]
+  },
+  {
+    "slug": "b2-nt-count-coprime-pairs",
+    "code": "A",
+    "title": "أزواج أولية نسبيًا",
+    "title_en": "Coprime Pairs",
+    "topic": "Number Theory",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nمعاك n. عايز عدد الأزواج (i, j) بحيث 1 ≤ i < j ≤ n والقاسم المشترك الأكبر بينهم 1.\n\nمثال: n = 4، الأزواج الستة كلها أولية نسبيًا ما عدا (2,4)، فالجواب 5. فيه صيغة بتقول إن الجواب هو مجموع دالة أويلر phi(i) لكل i من 2 لـ n.",
+    "statement_en": "## Problem\n\nGiven n, count the pairs (i, j) with 1 <= i < j <= n whose greatest common divisor is 1.\n\nExample: for n = 4 all six pairs are coprime except (2,4), so the answer is 5. A known identity says the answer is the sum of Euler phi(i) for i from 2 to n.",
+    "input_format": "سطر واحد فيه عدد صحيح n.",
+    "input_format_en": "One line with a single integer n.",
+    "output_format": "اطبع عدد صحيح واحد: عدد الأزواج الأولية نسبيًا.",
+    "output_format_en": "Print one integer: the number of coprime pairs.",
+    "constraints": [
+      "2 ≤ n ≤ 2,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "2 <= n <= 2,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "4\n",
+        "output": "5\n",
+        "explanation_ar": "كل الأزواج ما عدا (2,4) أولية نسبيًا.",
+        "explanation_en": "Every pair except (2,4) is coprime."
+      },
+      {
+        "input": "2\n",
+        "output": "1\n",
+        "explanation_ar": "الزوج الوحيد هو (1,2) وقاسمه 1.",
+        "explanation_en": "The only pair is (1,2) with gcd 1."
+      }
+    ],
+    "tests": [
+      {
+        "input": "4\n",
+        "is_sample": true
+      },
+      {
+        "input": "2\n",
+        "is_sample": true
+      },
+      {
+        "input": "3\n"
+      },
+      {
+        "input": "5\n"
+      },
+      {
+        "input": "10\n"
+      },
+      {
+        "input": "2000\n"
+      },
+      {
+        "input": "100\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "دالة أويلر",
+        "text": "phi(i) هو عدد الأعداد من 1 لـ i الأولية نسبيًا مع i."
+      },
+      {
+        "level": 10,
+        "title": "اجمع",
+        "text": "الجواب = phi(2) + phi(3) + ... + phi(n)."
+      },
+      {
+        "level": 20,
+        "title": "أو عدّ الأزواج",
+        "text": "ممكن تلف على كل الأزواج وتحسب gcd، وده مقبول لـ n = 2000."
+      }
+    ],
+    "solution": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nconst phi = new Array(n + 1);\nfor (let i = 0; i <= n; i += 1) phi[i] = i;\nfor (let p = 2; p <= n; p += 1) {\n  if (phi[p] === p) {\n    for (let j = p; j <= n; j += p) phi[j] -= phi[j] / p;\n  }\n}\nlet total = 0;\nfor (let i = 2; i <= n; i += 1) total += phi[i];\nconsole.log(total);",
+    "brute": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nconst gcd = (x, y) => (y === 0 ? x : gcd(y, x % y));\nlet count = 0;\nfor (let i = 1; i <= n; i += 1) {\n  for (let j = i + 1; j <= n; j += 1) {\n    if (gcd(i, j) === 1) count += 1;\n  }\n}\nconsole.log(count);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Number Theory",
+      "Euler Phi"
+    ]
+  },
+  {
+    "slug": "b2-nt-square-divisors-count",
+    "code": "A",
+    "title": "قواسم مربعة",
+    "title_en": "Square Divisors",
+    "topic": "Number Theory",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nمعاك n. عايز عدد قواسم n اللي هي أعداد مربعة كاملة، زي 1 و4 و9.\n\nمثال: 36 قواسمه المربعة 1 و4 و9 و36، يعني 4. ولو كتبت n = p1^e1 × p2^e2 × ...، فعدد القواسم المربعة = (floor(e1/2)+1) × (floor(e2/2)+1) × ...",
+    "statement_en": "## Problem\n\nGiven n, count the divisors of n that are perfect squares, such as 1, 4 and 9.\n\nExample: the square divisors of 36 are 1, 4, 9 and 36, so the answer is 4. Writing n = p1^e1 x p2^e2 x ..., the count of square divisors is (floor(e1/2)+1) x (floor(e2/2)+1) x ...",
+    "input_format": "سطر واحد فيه عدد صحيح n.",
+    "input_format_en": "One line with a single integer n.",
+    "output_format": "اطبع عدد صحيح واحد: عدد القواسم المربعة.",
+    "output_format_en": "Print one integer: the number of square divisors.",
+    "constraints": [
+      "1 ≤ n ≤ 1,000,000,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 <= n <= 1,000,000,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "36\n",
+        "output": "4\n",
+        "explanation_ar": "1 و4 و9 و36.",
+        "explanation_en": "1, 4, 9 and 36."
+      },
+      {
+        "input": "7\n",
+        "output": "1\n",
+        "explanation_ar": "7 أولي، فقاسمه المربع الوحيد هو 1.",
+        "explanation_en": "7 is prime, so its only square divisor is 1."
+      }
+    ],
+    "tests": [
+      {
+        "input": "36\n",
+        "is_sample": true
+      },
+      {
+        "input": "7\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n"
+      },
+      {
+        "input": "16\n"
+      },
+      {
+        "input": "72\n"
+      },
+      {
+        "input": "999999937\n"
+      },
+      {
+        "input": "1000000000\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "حلّل العدد",
+        "text": "قواسم n المربعة بتيجي من أُسّات العوامل الأولية."
+      },
+      {
+        "level": 10,
+        "title": "الأس الزوجي",
+        "text": "لكل عامل أولي بأس e، عدد الاختيارات الزوجية هو floor(e/2) + 1."
+      },
+      {
+        "level": 20,
+        "title": "اضرب",
+        "text": "اضرب الاختيارات كلها، والناتج مش هيكبر كتير."
+      }
+    ],
+    "solution": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nlet rest = n;\nlet total = 1;\nlet d = 2;\nwhile (d * d <= rest) {\n  if (rest % d === 0) {\n    let e = 0;\n    while (rest % d === 0) {\n      rest /= d;\n      e += 1;\n    }\n    total *= Math.floor(e / 2) + 1;\n  }\n  d += d === 2 ? 1 : 2;\n}\nif (rest > 1) total *= 1;\nconsole.log(total);",
+    "brute": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nconst isSquare = (x) => {\n  const root = Math.round(Math.sqrt(x));\n  return root * root === x;\n};\nlet count = 0;\nfor (let d = 1; d * d <= n; d += 1) {\n  if (n % d === 0) {\n    if (isSquare(d)) count += 1;\n    const other = n / d;\n    if (other !== d && isSquare(other)) count += 1;\n  }\n}\nconsole.log(count);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Number Theory",
+      "Divisors"
+    ]
+  },
+  {
+    "slug": "b2-nt-modular-inverse-general",
+    "code": "A",
+    "title": "المعكوس الضربي",
+    "title_en": "Modular Inverse",
+    "topic": "Number Theory",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nمعاك a و m. عايز أصغر عدد صحيح x في المدى من 0 لـ m-1 بحيث a × x ≡ 1 (mod m).\n\nالمعكوس موجود بس لو gcd(a, m) = 1. لو مش موجود اطبع -1. مثال: a = 3 و m = 11، المعكوس 4 لأن 3 × 4 = 12 و 12 mod 11 = 1.",
+    "statement_en": "## Problem\n\nGiven a and m, find the smallest integer x in the range 0 to m-1 with a x x = 1 (mod m).\n\nThe inverse exists only when gcd(a, m) = 1. When it does not exist, print -1. Example: a = 3 and m = 11 gives the inverse 4, because 3 x 4 = 12 and 12 mod 11 = 1.",
+    "input_format": "سطر واحد فيه عددين صحيحين a و m.",
+    "input_format_en": "One line with two integers a and m.",
+    "output_format": "اطبع عدد صحيح واحد: المعكوس الضربي، أو -1 لو مش موجود.",
+    "output_format_en": "Print one integer: the modular inverse, or -1 when it does not exist.",
+    "constraints": [
+      "1 ≤ a ≤ 10,000",
+      "2 ≤ m ≤ 10,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 <= a <= 10,000",
+      "2 <= m <= 10,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "3 11\n",
+        "output": "4\n",
+        "explanation_ar": "3 × 4 = 12 و 12 mod 11 = 1.",
+        "explanation_en": "3 x 4 = 12 and 12 mod 11 = 1."
+      },
+      {
+        "input": "4 8\n",
+        "output": "-1\n",
+        "explanation_ar": "gcd(4,8) = 4، فمفيش معكوس.",
+        "explanation_en": "gcd(4,8) = 4, so there is no inverse."
+      }
+    ],
+    "tests": [
+      {
+        "input": "3 11\n",
+        "is_sample": true
+      },
+      {
+        "input": "4 8\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 5\n"
+      },
+      {
+        "input": "2 4\n"
+      },
+      {
+        "input": "7 10\n"
+      },
+      {
+        "input": "9999 10000\n"
+      },
+      {
+        "input": "5 2\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "خوارزمية إقليدس الممتدة",
+        "text": "خوارزمية إقليدس الممتدة بتطلع معاملات بيزيه اللي فيها المعكوس."
+      },
+      {
+        "level": 10,
+        "title": "إقليدس العادي",
+        "text": "gcd(a, m) لازم يساوي 1، وإلا اطبع -1."
+      },
+      {
+        "level": 20,
+        "title": "تصحيح الإشارة",
+        "text": "المعكوس ممكن يطلع سالب، فخده modulo m عشان يبقى في المدى."
+      }
+    ],
+    "solution": "const [a, m] = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst egcd = (x, y) => {\n  if (y === 0) return [x, 1, 0];\n  const [g, p, q] = egcd(y, x % y);\n  return [g, q, p - Math.floor(x / y) * q];\n};\nconst [g, x] = egcd(a, m);\nif (g !== 1) console.log(-1);\nelse console.log(((x % m) + m) % m);",
+    "brute": "const [a, m] = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nlet found = -1;\nfor (let x = 0; x < m; x += 1) {\n  if ((a * x) % m === 1) {\n    found = x;\n    break;\n  }\n}\nconsole.log(found);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Number Theory",
+      "Modular Arithmetic"
+    ]
+  },
+  {
+    "slug": "b2-nt-count-primes-in-range",
+    "code": "A",
+    "title": "عدد الأوليات في مدى",
+    "title_en": "Primes in a Range",
+    "topic": "Number Theory",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nمعاك مدى من a لـ b. عايز عدد الأعداد الأولية اللي في المدى، شامل الطرفين.\n\nمثال: المدى من 10 لـ 20 فيه أوليات 11 و13 و17 و19، يعني 4 أعداد. والعدد 1 مش أولي، وأي عدد بيقبل القسمة على عدد تاني غير 1 ونفسه مش أولي.",
+    "statement_en": "## Problem\n\nYou are given a range from a to b. Count the prime numbers inside it, including both ends.\n\nExample: the range 10 to 20 holds the primes 11, 13, 17 and 19, so four numbers. The number 1 is not prime, and a number divisible by anything other than 1 and itself is not prime.",
+    "input_format": "سطر واحد فيه عددين صحيحين a و b، مع a ≤ b.",
+    "input_format_en": "One line with two integers a and b, with a <= b.",
+    "output_format": "اطبع عدد صحيح واحد: عدد الأوليات في المدى.",
+    "output_format_en": "Print one integer: how many primes lie in the range.",
+    "constraints": [
+      "1 ≤ a ≤ b ≤ 1,000,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 <= a <= b <= 1,000,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "10 20\n",
+        "output": "4\n",
+        "explanation_ar": "11 و13 و17 و19.",
+        "explanation_en": "11, 13, 17 and 19."
+      },
+      {
+        "input": "1 2\n",
+        "output": "1\n",
+        "explanation_ar": "العدد 2 أولي، والعدد 1 مش أولي.",
+        "explanation_en": "2 is prime and 1 is not."
+      }
+    ],
+    "tests": [
+      {
+        "input": "10 20\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 2\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 1\n"
+      },
+      {
+        "input": "999900 1000000\n"
+      },
+      {
+        "input": "2 2\n"
+      },
+      {
+        "input": "100 200\n"
+      },
+      {
+        "input": "1 1000000\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "غربال للمدى كله",
+        "text": "الغربال بيحدد الأوليات لحد b، وبعدها تعد في المدى."
+      },
+      {
+        "level": 10,
+        "title": "مجموع تراكمي",
+        "text": "ممكن تعمل مصفوفة فيها عدد الأوليات لحد كل رقم، والجواب فرق قيمتين."
+      },
+      {
+        "level": 20,
+        "title": "أو فحص فردي",
+        "text": "لكل عدد في المدى افحص بالقسمة على جذره، وده أبسط وأبطأ."
+      }
+    ],
+    "solution": "const [a, b] = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst isPrime = new Uint8Array(b + 1).fill(1);\nisPrime[0] = 0;\nif (b >= 1) isPrime[1] = 0;\nfor (let i = 2; i * i <= b; i += 1) {\n  if (isPrime[i]) {\n    for (let j = i * i; j <= b; j += i) isPrime[j] = 0;\n  }\n}\nlet count = 0;\nfor (let x = a; x <= b; x += 1) if (isPrime[x]) count += 1;\nconsole.log(count);",
+    "brute": "const [a, b] = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst prime = (x) => {\n  if (x < 2) return false;\n  for (let d = 2; d * d <= x; d += 1) if (x % d === 0) return false;\n  return true;\n};\nlet count = 0;\nfor (let x = a; x <= b; x += 1) if (prime(x)) count += 1;\nconsole.log(count);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Number Theory",
+      "Primes"
+    ]
+  },
+  {
+    "slug": "b2-nt-goldbach-pair",
+    "code": "A",
+    "title": "زوج جولدباخ",
+    "title_en": "Goldbach Pair",
+    "topic": "Number Theory",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nحدسية جولدباخ بتقول إن أي عدد زوجي أكبر من 2 ممكن يتكتب مجموع عددين أوليين. معاك عدد زوجي n، عايز أصغر عدد أولي p بحيث n - p كمان عدد أولي.\n\nمثال: n = 10، أصغر p هو 3 لأن 10 - 3 = 7 و7 أولي. و n = 4، الجواب 2 لأن 4 - 2 = 2.",
+    "statement_en": "## Problem\n\nGoldbach conjectures that every even number greater than 2 is the sum of two primes. Given an even n, find the smallest prime p such that n - p is also prime.\n\nExample: for n = 10 the smallest p is 3, since 10 - 3 = 7 is prime. For n = 4 the answer is 2, since 4 - 2 = 2.",
+    "input_format": "سطر واحد فيه عدد صحيح زوجي n.",
+    "input_format_en": "One line with an even integer n.",
+    "output_format": "اطبع عدد صحيح واحد: أصغر p مناسب.",
+    "output_format_en": "Print one integer: the smallest suitable p.",
+    "constraints": [
+      "4 ≤ n ≤ 100,000",
+      "n عدد زوجي",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "4 <= n <= 100,000",
+      "n is even",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "10\n",
+        "output": "3\n",
+        "explanation_ar": "3 + 7 = 10 والاتنين أوليين.",
+        "explanation_en": "3 + 7 = 10 and both are prime."
+      },
+      {
+        "input": "4\n",
+        "output": "2\n",
+        "explanation_ar": "2 + 2 = 4.",
+        "explanation_en": "2 + 2 = 4."
+      }
+    ],
+    "tests": [
+      {
+        "input": "10\n",
+        "is_sample": true
+      },
+      {
+        "input": "4\n",
+        "is_sample": true
+      },
+      {
+        "input": "6\n"
+      },
+      {
+        "input": "100\n"
+      },
+      {
+        "input": "100000\n"
+      },
+      {
+        "input": "1000\n"
+      },
+      {
+        "input": "18\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "ابدأ من أصغر أولي",
+        "text": "جرّب p = 2، 3، 5، ... وأول واحد ينجح هو الجواب."
+      },
+      {
+        "level": 10,
+        "title": "افحص الباقي",
+        "text": "لكل p افحص هل n - p أولي."
+      },
+      {
+        "level": 20,
+        "title": "غربال",
+        "text": "لو عملت غربال لحد n، الفحص بيبقى في خطوة واحدة."
+      }
+    ],
+    "solution": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nconst isPrime = new Uint8Array(n + 1).fill(1);\nisPrime[0] = 0;\nisPrime[1] = 0;\nfor (let i = 2; i * i <= n; i += 1) {\n  if (isPrime[i]) {\n    for (let j = i * i; j <= n; j += i) isPrime[j] = 0;\n  }\n}\nfor (let p = 2; p <= n; p += 1) {\n  if (isPrime[p] && isPrime[n - p]) {\n    console.log(p);\n    break;\n  }\n}",
+    "brute": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nconst prime = (x) => {\n  if (x < 2) return false;\n  for (let d = 2; d * d <= x; d += 1) if (x % d === 0) return false;\n  return true;\n};\nlet p = 2;\nwhile (!(prime(p) && prime(n - p))) p += 1;\nconsole.log(p);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Number Theory",
+      "Primes"
+    ]
+  }
+]

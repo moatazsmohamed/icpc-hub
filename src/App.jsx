@@ -12,11 +12,17 @@ const ProblemBank = lazyWithRetry(() => import('./pages/ProblemBank'));
 const ProblemSolve = lazyWithRetry(() => import('./pages/ProblemSolve'));
 const CoachDashboard = lazyWithRetry(() => import('./pages/CoachDashboard'));
 const LiveContest = lazyWithRetry(() => import('./pages/LiveContest'));
+const Duel = lazyWithRetry(() => import('./pages/Duel'));
+const DuelRoom = lazyWithRetry(() => import('./pages/DuelRoom'));
 const Practice = lazyWithRetry(() => import('./pages/Practice'));
+const Review = lazyWithRetry(() => import('./pages/Review'));
 const PostMortem = lazyWithRetry(() => import('./pages/PostMortem'));
 const CfPostMortem = lazyWithRetry(() => import('./pages/CfPostMortem'));
 const TeamTraining = lazyWithRetry(() => import('./pages/TeamTraining'));
+const TeamMode = lazyWithRetry(() => import('./pages/TeamMode'));
 const AdminIntegrity = lazyWithRetry(() => import('./pages/AdminIntegrity'));
+const AdminBalloons = lazyWithRetry(() => import('./pages/AdminBalloons'));
+const TeamLive = lazyWithRetry(() => import('./pages/TeamLive'));
 const Profile = lazyWithRetry(() => import('./pages/Profile'));
 const Leaderboard = lazyWithRetry(() => import('./pages/Leaderboard'));
 const Start = lazyWithRetry(() => import('./pages/Start'));
@@ -31,6 +37,8 @@ const ResetPassword = lazyWithRetry(() => import('./pages/ResetPassword'));
 const Terms = lazyWithRetry(() => import('./pages/Terms'));
 const Privacy = lazyWithRetry(() => import('./pages/Privacy'));
 const Security = lazyWithRetry(() => import('./pages/Security'));
+const SkillMap = lazyWithRetry(() => import('./pages/SkillMap'));
+const Numbers = lazyWithRetry(() => import('./pages/Numbers'));
 
 /**
  * رابط الاستعادة ممكن يرجع على أي مسار حسب Site URL في Supabase، والتوكنات
@@ -41,7 +49,11 @@ const Security = lazyWithRetry(() => import('./pages/Security'));
  * عشان المستخدم يعرف إن جلسته خلصت بدل ما يقابل أخطاء غامضة. الصفحات
  * العامة (اللاندنج والبنك والقانوني) مش بتتحوّل — الجلسة مش لازمة ليها.
  */
-const PUBLIC_PATHS = new Set(['/', '/login', '/forgot-password', '/reset-password', '/terms', '/privacy', '/problems', '/contest', '/leaderboard', '/start', '/practice', '/security']);
+const PUBLIC_PATHS = new Set([
+  '/', '/login', '/forgot-password', '/reset-password', '/terms', '/privacy',
+  '/problems', '/contest', '/leaderboard', '/start', '/practice', '/security',
+  '/review', '/numbers',
+]);
 
 function SessionExpiryRedirect() {
   const navigate = useNavigate();
@@ -109,10 +121,16 @@ export default function App() {
       <Route path="/problem/:id" element={<ProblemSolve />} />
       <Route path="/coach" element={<CoachDashboard />} />
       <Route path="/contest" element={<LiveContest />} />
+      <Route path="/duel" element={<Duel />} />
+      <Route path="/duel/:id" element={<DuelRoom />} />
       <Route path="/practice" element={<Practice />} />
+      <Route path="/review" element={<Review />} />
       <Route path="/post-mortem" element={<PostMortem />} />
+      <Route path="/skills" element={<SkillMap />} />
+      <Route path="/numbers" element={<Numbers />} />
       <Route path="/cf-postmortem" element={<CfPostMortem />} />
       <Route path="/team" element={<TeamTraining />} />
+      <Route path="/team-mode" element={<TeamMode />} />
       <Route path="/profile" element={<Profile />} />
       <Route path="/leaderboard" element={<Leaderboard />} />
       <Route path="/u/:handle" element={<PublicProfile />} />
@@ -138,6 +156,15 @@ export default function App() {
           </AdminRoute>
         }
       />
+      <Route
+        path="/admin/balloons"
+        element={
+          <AdminRoute>
+            <AdminBalloons />
+          </AdminRoute>
+        }
+      />
+      <Route path="/team/live" element={<TeamLive />} />
       <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
       </Suspense>

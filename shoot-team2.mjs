@@ -1,0 +1,14 @@
+import puppeteer from 'puppeteer-core';
+const browser = await puppeteer.launch({ executablePath: '/usr/bin/google-chrome', headless: true, args: ['--no-sandbox'] });
+const page = await browser.newPage();
+await page.setViewport({ width: 1280, height: 1000 });
+await page.goto('http://localhost:5199/team', { waitUntil: 'networkidle2' });
+await new Promise((r) => setTimeout(r, 1000));
+const inputs = await page.$$('.tt-member input');
+await inputs[0].type('Himeno'); await inputs[1].type('HimenoTowa');
+await inputs[2].type('Vflower'); await inputs[3].type('vflower');
+await (await page.$('.tt-form input[inputmode="numeric"]')).type('1900');
+await page.click('.tt-form button[type="submit"]');
+await new Promise((r) => setTimeout(r, 22000));
+await page.screenshot({ path: '/tmp/shot/team.png', fullPage: true });
+await browser.close();

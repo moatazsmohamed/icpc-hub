@@ -10,7 +10,7 @@ import { conflict, forbidden, notFound } from '../lib/errors.js';
 import { optionalAuth, requireAuth, isAdmin } from '../lib/auth.js';
 import { submissionLimiter } from '../lib/rateLimit.js';
 import { clientIp, searchTerm } from '../lib/sanitize.js';
-import { SEALED_MESSAGE, loadSealedProblemIds, problemSealDecision, sealedFilterValue } from '../lib/contestSeal.js';
+import { SEALED_MESSAGE, loadSealedProblemIds, problemSealDecision } from '../lib/contestSeal.js';
 import { log } from '../lib/logger.js';
 import { remember } from '../lib/microCache.js';
 import { createHash } from 'node:crypto';
@@ -31,19 +31,22 @@ problemsRouter.get('/', optionalAuth, async (req, res, next) => {
   try {
     const query = parse(problemFilterSchema, req.query);
 
-    // مسائل مسابقة لسه مابدأتش مش بتظهر في البنك لحد غير الأدمن. بنستثنيها في
-    // الاستعلام نفسه مش بعد الصفحة، عشان العدّ (total) والترقيم يفضلوا مضبوطين:
-    // الفلترة بعد range كانت بتخلي total أكبر من عدد المسائل اللي بتتعرض،
-    // وصفحة كاملة تطلع فيها أقل من limit مسألة.
-    const sealedIds = isAdmin(req.user) ? new Set() : await loadSealedProblemIds(supabaseAdmin);
-    const sealedFilter = sealedFilterValue(sealedIds);
+    // مسائل مسابقة لسه مابدأتش: بتظهر في البنك **ومحسوبة في الإجمالي**، لكن
+    // متعلّمة `sealed: true` عشان الواجهة تقول «مقفولة لحد بداية المسابقة».
+    // القرار (معتز): رقم واحد موحّد في كل مكان؛ مسألة موجودة في القاعدة مايصحّ
+    // تختفي من العد. النص والتلميحات والتستات تفضل مقفولة زي ما هي —
+    // القفل الحقيقي في مسار المسألة نفسه (problemSealDecision).
+    // القفل بيتحسب لكل مستخدم (وضع الفريق بيفتح مسائل لفريقه)، والقرار:
+    // المقفولة بتظهر في البنك متعلّمة `sealed` ومحسوبة في الإجمالي.
+    const sealedIds = await loadSealedProblemIds(supabaseAdmin, {
+      userId: req.user?.id ?? null,
+      isAdminUser: isAdmin(req.user),
+    });
 
     let builder = supabaseAdmin
       .from('problems')
       .select(LIST_COLUMNS, { count: 'exact' })
       .eq('is_published', true);
-
-    if (sealedFilter) builder = builder.not('id', 'in', sealedFilter);
 
     builder = builder
       // الترتيب لازم يكون حتمي: كود المسألة (A، B، …) متكرر على عشرات المسائل،
@@ -108,6 +111,9 @@ problemsRouter.get('/', optionalAuth, async (req, res, next) => {
       const entry = totals.get(p.id) ?? { attempts: 0, accepted: 0 };
       return {
         ...p,
+        // مقفولة = مسألة مسابقة لسه مابدأتش. بتظهر في القايمة وبتتحسب،
+        // وبس فتحها بيرجّع رسالة القفل.
+        sealed: sealedIds.has(p.id),
         solved: solvedIds.has(p.id),
         attempts: entry.attempts,
         accepted: entry.accepted,
@@ -137,7 +143,7 @@ problemsRouter.get('/:slug', optionalAuth, async (req, res, next) => {
 
     // مسألة مسابقة لسه مابدأتش: مفيش نص ولا أمثلة ولا تلميحات لحد غير الأدمن.
     const [sealedIds, samplesAndHints] = await Promise.all([
-      isAdmin(req.user) ? Promise.resolve(new Set()) : loadSealedProblemIds(supabaseAdmin),
+      loadSealedProblemIds(supabaseAdmin, { userId: req.user?.id ?? null, isAdminUser: isAdmin(req.user) }),
       Promise.all([
         supabaseAdmin
           .from('problem_tests')
@@ -208,7 +214,7 @@ problemsRouter.get('/:slug/stats', optionalAuth, async (req, res, next) => {
     // مايطلعش إحصاؤها كمان. من غير الفحص ده المسار (من غير تسجيل دخول)
     // كان يأكد وجود المسألة ويرجّع الـid الداخلي وعدد المحاولات والقبول.
     if (!isAdmin(req.user)) {
-      const sealedIds = await loadSealedProblemIds(supabaseAdmin);
+      const sealedIds = await loadSealedProblemIds(supabaseAdmin, { userId: req.user?.id ?? null });
       if (problemSealDecision({ problemId: problem.id, sealedIds }).sealed) {
         throw forbidden(SEALED_MESSAGE);
       }
@@ -254,7 +260,7 @@ problemsRouter.post('/:slug/hints', requireAuth, submissionLimiter, async (req, 
     // مسألة مسابقة لسه مابدأتش: التلميحات زي النص بالظبط — مقفولة لحد
     // البداية (كان أي مسجّل يقدر يفتح تلميحاتها من هنا من غير القفل ده).
     if (!isAdmin(req.user)) {
-      const sealedIds = await loadSealedProblemIds(supabaseAdmin);
+      const sealedIds = await loadSealedProblemIds(supabaseAdmin, { userId: req.user?.id ?? null });
       if (problemSealDecision({ problemId: problem.id, sealedIds }).sealed) {
         throw forbidden(SEALED_MESSAGE);
       }
@@ -310,7 +316,7 @@ problemsRouter.get('/:slug/solution', requireAuth, async (req, res, next) => {
 
     // نفس قفل المسابقة: حل مسألة لسه مابدأتش مايظهرش حتى للي حلّها في البنك
     if (!isAdmin(req.user)) {
-      const sealedIds = await loadSealedProblemIds(supabaseAdmin);
+      const sealedIds = await loadSealedProblemIds(supabaseAdmin, { userId: req.user?.id ?? null });
       if (problemSealDecision({ problemId: problem.id, sealedIds }).sealed) {
         throw forbidden(SEALED_MESSAGE);
       }

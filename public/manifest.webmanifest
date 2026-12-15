@@ -1,0 +1,49 @@
+{
+  "id": "/",
+  "name": "ICPC Hub — منصة تدريب ومسابقات ICPC",
+  "short_name": "ICPC Hub",
+  "description": "منصة واحدة من أول تدريب لحد المسابقة: بنك مسائل، تلميحات تدريجية، محاكاة حية، ولوحة مدرب.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0B0F14",
+  "theme_color": "#0B0F14",
+  "categories": ["education", "productivity"],
+  "icons": [
+    {
+      "src": "/favicon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/favicon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "بنك المسائل",
+      "short_name": "المسائل",
+      "url": "/problems",
+      "icons": [{ "src": "/favicon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "مراجعة اليوم",
+      "short_name": "المراجعة",
+      "url": "/review",
+      "icons": [{ "src": "/favicon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}

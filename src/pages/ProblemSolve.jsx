@@ -32,7 +32,11 @@ import { problemFromApiDetail, verdictKey } from '../lib/adapters.js';
 import { pollUntil, useResource } from '../lib/hooks.js';
 import { IconArrow, IconCheck, IconLock, IconPlay, IconSend, IconSpark } from '../components/Icons';
 import { currentUser } from '../lib/session.js';
+import { isOnline } from '../lib/pwa.js';
+import { recordAttempt } from '../lib/reviewQueue.js';
 import { useT, useLanguage, setLanguage as setUiLanguage } from '../i18n/index.js';
+
+const STORAGE = typeof window === 'undefined' ? null : window.localStorage;
 
 /** علامة داخلية: الـ slug مش موجود في وضع الديمو. */
 
@@ -101,6 +105,8 @@ export default function ProblemSolve() {
   const [review, setReview] = useState(null);
   const [reviewing, setReviewing] = useState(false);
   const [reviewError, setReviewError] = useState(null);
+  // نتيجة تسجيل المحاولة في مراجعة اليوم: 'scheduled' أو 'closed' أو null.
+  const [reviewNote, setReviewNote] = useState(null);
 
   const code = codes[language] ?? '';
 
@@ -117,6 +123,7 @@ export default function ProblemSolve() {
     setSubmitError(null);
     setReview(null);
     setReviewError(null);
+    setReviewNote(null);
     setHintError(null);
   }, [id]);
 
@@ -175,6 +182,7 @@ export default function ProblemSolve() {
     setSubmitError(null);
     setReview(null);
     setReviewError(null);
+    setReviewNote(null);
 
     try {
       // مفيش hint_level هنا: السيرفر بيقرا المستوى من سجل فتح التلميحات
@@ -215,8 +223,29 @@ export default function ProblemSolve() {
         points: result.points,
         id: result.id,
       });
+
+      // مراجعة اليوم: الغلطة بتدخل قائمة المراجعة، والحل الصحيح بيخرجها.
+      // الحساب كله على الجهاز من سجل التسليمات — مفيش أي كتابة على السيرفر.
+      const recorded = recordAttempt(STORAGE, {
+        submissionId: result.id,
+        problem: {
+          id: problem.id,
+          slug: problem.slug,
+          title: problem.title,
+          topic: problem.topic,
+          difficulty: problem.difficulty,
+        },
+        verdict: result.verdict,
+        at: result.created_at ?? Date.now(),
+      });
+      setReviewNote(recorded.kind === 'ignored' ? null : recorded.kind);
     } catch (err) {
-      setSubmitError(err?.message || t('التسليم فشل'));
+      // أوفلاين: الرسالة لازم تقول إن الحل نفسه مش ضايع وإن التسليم محتاج نت.
+      setSubmitError(
+        isOnline()
+          ? err?.message || t('التسليم فشل')
+          : t('مفيش نت دلوقتي — التسليم محتاج اتصال. الكود بتاعك لسه في المحرر، سلّمه أول ما النت يرجع.'),
+      );
     } finally {
       setJudging(false);
     }
@@ -236,19 +265,22 @@ export default function ProblemSolve() {
   };
 
   if (!problem) {
+    const offline = Boolean(loadError) && !isOnline();
     return (
       <AppShell
-        title={loading ? t('حل مسألة') : t('المسألة مش موجودة')}
+        title={loading ? t('حل مسألة') : loadError ? t('مش قادر أفتح المسألة') : t('المسألة مش موجودة')}
         crumb="بنك المسائل / مسألة مش موجودة"
       >
         {loading ? (
           <div className="card empty">{t('جاري تحميل المسألة…')}</div>
         ) : (
           <NotFound
-            title={t('المسألة مش موجودة')}
+            title={loadError ? t('مش قادر أفتح المسألة') : t('المسألة مش موجودة')}
             message={
               loadError
-                ? t('حصل خطأ وإحنا بنجيب المسألة. جرّب تحدّث الصفحة أو ارجع لبنك المسائل.')
+                ? offline
+                  ? t('مفيش نت والمسألة دي مش محفوظة على جهازك. أي مسألة فتحتها قبل كده بتتفتح أوفلاين.')
+                  : t('حصل خطأ وإحنا بنجيب المسألة. جرّب تحدّث الصفحة أو ارجع لبنك المسائل.')
                 : t('مفيش مسألة بالمعرّف «{id}». يمكن اللينك قديم أو فيه غلطة في الكتابة.', { id })
             }
           />
@@ -304,8 +336,8 @@ export default function ProblemSolve() {
           <div className="statement__head">
             <div className="statement__meta">
               <span className="problem-card__code">{problem.code}</span>
-              <span className="badge badge--muted">{t('الزمن {n}s', { n: Math.round((problem.timeLimitMs ?? 2000) / 1000) })}</span>
-              <span className="badge badge--muted">{t('الذاكرة {n}MB', { n: problem.memoryLimitMb ?? 256 })}</span>
+              <span className="badge badge--muted">{t('الزمن {n} ثانية', { n: Math.round((problem.timeLimitMs ?? 2000) / 1000) })}</span>
+              <span className="badge badge--muted">{t('الذاكرة {n} ميجابايت', { n: problem.memoryLimitMb ?? 256 })}</span>
               <span className="badge badge--muted">Standard I/O</span>
             </div>
             <h2 className="statement__title">{problem.title}</h2>
@@ -545,6 +577,16 @@ export default function ProblemSolve() {
                         <strong>{t('اعمل إيه:')}</strong> {t(verdictHelp(verdict.status).next)}
                       </p>
                     </div>
+                  )}
+                  {reviewNote && (
+                    <p className="console__review-note" role="status">
+                      {reviewNote === 'scheduled'
+                        ? t(
+                            'المسألة دي دخلت مراجعتك: هترجعلك بعد يوم، وبعد ٧ أيام، وبعد ٣٠ يوم لحد ما تحلها صح.',
+                          )
+                        : t('حليتها صح — خرجت من مراجعتك.')}{' '}
+                      <Link to="/review">{t('مراجعة اليوم')}</Link>
+                    </p>
                   )}
                   <div className="console__row">
                     <span>{t('زمن التنفيذ')}</span>

@@ -1,0 +1,363 @@
+/* ============================================================
+   التحدي المباشر — إضاءة هادية، من غير وميض.
+
+   قاعدة التصميم هنا: مفيش أي animation ولا نبض ولا وميض في الصفحة كلها.
+   الحالة بتتفرّق باللون والنص بس، والتايمر بيتغيّر رقمه كل ثانية (ده مش
+   وميض). الألوان كلها من توكنز الهوية في tokens.css عشان الوضع الفاتح
+   يشتغل من غير كود زيادة.
+   ============================================================ */
+
+.duel-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.duel-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 22px;
+  margin: 0 0 6px;
+}
+
+.duel-sub {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  max-width: 58ch;
+  line-height: 1.7;
+}
+
+.duel-head__stats {
+  display: flex;
+  gap: 10px;
+}
+
+.duel-stat {
+  min-width: 96px;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: rgba(var(--tint), 0.03);
+}
+
+.duel-stat__label {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 2px;
+}
+
+.duel-stat__value {
+  font-size: 20px;
+  font-variant-numeric: tabular-nums;
+}
+
+.duel-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .duel-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------------- الفورم ---------------- */
+
+.duel-form {
+  display: grid;
+  gap: 14px;
+}
+
+.duel-picked {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--accent-line);
+  border-radius: var(--radius-md);
+  background: var(--accent-soft);
+}
+
+.duel-results {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--surface-2);
+}
+
+.duel-results__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  text-align: start;
+  cursor: pointer;
+}
+
+.duel-results__item:hover,
+.duel-results__item:focus-visible {
+  background: rgba(var(--tint), 0.06);
+}
+
+.duel-results li:last-child .duel-results__item {
+  border-bottom: 0;
+}
+
+/* ---------------- القوايم ---------------- */
+
+.duel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.duel-list__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: rgba(var(--tint), 0.02);
+}
+
+.duel-list__main {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.duel-list__main strong {
+  font-size: 14px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.duel-list__main .muted {
+  font-size: 12px;
+}
+
+/* ---------------- لوحة المتصدرين ---------------- */
+
+.duel-board {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.duel-board th {
+  text-align: start;
+  font-weight: 600;
+  color: var(--muted);
+  font-size: 11px;
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.duel-board td {
+  padding: 8px;
+  border-bottom: 1px solid var(--border);
+  font-variant-numeric: tabular-nums;
+}
+
+.duel-board tr:last-child td {
+  border-bottom: 0;
+}
+
+.duel-board__rank {
+  color: var(--muted);
+  width: 28px;
+}
+
+/* ---------------- الغرفة ---------------- */
+
+.duel-timer {
+  display: grid;
+  gap: 2px;
+  justify-items: end;
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: rgba(var(--tint), 0.03);
+}
+
+.duel-timer__label {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.duel-timer__value {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 24px;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+
+/* آخر دقيقة: لون تحذيري بس — مفيش نبض ولا وميض */
+.duel-timer__value--low {
+  color: var(--warn);
+}
+
+.duel-progress {
+  height: 4px;
+  border-radius: var(--radius-pill);
+  background: rgba(var(--tint), 0.08);
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+.duel-progress > span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  opacity: 0.7;
+}
+
+.duel-players {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+@media (max-width: 720px) {
+  .duel-players {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.duel-player {
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  display: grid;
+  gap: 10px;
+}
+
+/* الفايز: إطار تيل هادي، من غير أي حركة */
+.duel-player--winner {
+  border-color: var(--accent-line);
+  background: linear-gradient(180deg, var(--accent-soft), transparent 70%), var(--surface);
+}
+
+.duel-player--empty {
+  border-style: dashed;
+  justify-items: center;
+  align-content: center;
+  min-height: 118px;
+  text-align: center;
+}
+
+.duel-player__head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.duel-player__name {
+  display: block;
+  font-weight: 600;
+  color: inherit;
+  text-decoration: none;
+}
+
+.duel-player__handle {
+  font-size: 12px;
+}
+
+.duel-player__crown {
+  margin-inline-start: auto;
+  color: var(--accent);
+  display: inline-flex;
+}
+
+.duel-player__state {
+  font-size: 13px;
+  color: var(--text-dim);
+}
+
+.duel-player__meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  color: var(--muted);
+  flex-wrap: wrap;
+}
+
+.duel-player__time {
+  margin-inline-start: auto;
+  font-family: var(--font-mono);
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.duel-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.duel-result {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: rgba(var(--tint), 0.03);
+  font-size: 14px;
+}
+
+.duel-result--win {
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
+}
+
+.duel-result--loss {
+  border-color: rgba(242, 100, 90, 0.35);
+  background: rgba(242, 100, 90, 0.1);
+}
+
+.duel-foot {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  line-height: 1.7;
+  margin: 6px 0 0;
+}

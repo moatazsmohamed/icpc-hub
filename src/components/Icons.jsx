@@ -117,6 +117,16 @@ export const IconClock = (p) => (
   </svg>
 );
 
+/** دورة/تكرار — رابط «مراجعة اليوم» (المراجعة المتباعدة). */
+export const IconRepeat = (p) => (
+  <svg {...base} {...p}>
+    <path d="M4 9.5A5.5 5.5 0 0 1 9.5 4H18" />
+    <path d="m15.5 1.8 2.7 2.2-2.7 2.2" />
+    <path d="M20 14.5A5.5 5.5 0 0 1 14.5 20H6" />
+    <path d="m8.5 22.2-2.7-2.2 2.7-2.2" />
+  </svg>
+);
+
 export const IconArrow = (p) => (
   <svg {...base} {...p}>
     <path d="M19 12H5" />

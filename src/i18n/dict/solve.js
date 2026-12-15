@@ -109,4 +109,6 @@ export default {
   '{n} حلّوها معاها': '{n} solved both',
   'مصادر عربية': 'Arabic resources',
   'مصادر إنجليزية': 'English resources',
+  'الزمن {n} ثانية': 'Time {n}s',
+  'الذاكرة {n} ميجابايت': 'Memory {n} MB',
 };

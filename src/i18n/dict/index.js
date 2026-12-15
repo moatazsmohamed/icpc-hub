@@ -20,6 +20,11 @@ import path from './path.js';
 import postmortem from './postmortem.js';
 import cfpostmortem from './cfpostmortem.js';
 import teamtraining from './teamtraining.js';
+import duel from './duel.js';
+import numbers from './numbers.js';
+import skillmap from './skillmap.js';
+import spacedReview from './spacedReview.js';
+import teammode from './teammode.js';
 
 // كل القاموس: المفتاح هو النص العربي الأصلي كما هو في الكود، والقيمة الإنجليزي.
-export const EN_DICT = Object.assign({}, shell, landing, login, reset, problembank, coach, profile, live, solve, data, admin, community, submissions, start, legal, people, reviews, practice, path, postmortem, cfpostmortem, teamtraining);
+export const EN_DICT = Object.assign({}, admin, cfpostmortem, coach, community, data, duel, landing, legal, live, login, numbers, path, people, postmortem, practice, problembank, profile, reset, reviews, shell, skillmap, solve, spacedReview, start, submissions, teammode, teamtraining);

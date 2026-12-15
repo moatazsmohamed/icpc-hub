@@ -48,4 +48,6 @@ export default {
   'الترتيب بعدد المسائل المحلولة ثم مجموع الجزاء · مفيش تجميد في المسابقة دي':
     'Ranked by problems solved, then total penalty · no freeze in this contest',
   'من غير تجميد': 'No freeze',
+  'فيه {n} تسليم على مسائل المسابقة اتعمل من بنك المسائل ومش محسوب في الترتيب — الترتيب بيحسب التسليمات اللي جوه المسابقة بس.':
+    "{n} submissions on this contest's problems were made from the problem bank and are not counted in the standings - the standings only count submissions made inside the contest.",
 };

@@ -1,0 +1,255 @@
+/* مراجعة اليوم: ملخص، كروت المسائل المستحقة، المفاهيم، واللي جاي. */
+
+.rv-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 6px;
+}
+
+.rv-stat {
+  display: grid;
+  gap: 4px;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.rv-stat__num {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--accent);
+}
+
+.rv-stat__label {
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.rv-h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0 0 12px;
+  color: var(--text);
+}
+
+.rv-due,
+.rv-concepts,
+.rv-upcoming,
+.rv-how {
+  margin-top: 24px;
+}
+
+.rv-card {
+  display: grid;
+  gap: 10px;
+  padding: 16px 18px;
+  border: 1px solid var(--border);
+  border-inline-start: 3px solid var(--accent);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.rv-card + .rv-card {
+  margin-top: 12px;
+}
+
+.rv-card__head {
+  display: grid;
+  gap: 6px;
+}
+
+.rv-card__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.rv-card__title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.rv-card__title a:hover {
+  color: var(--accent);
+}
+
+.rv-card__status {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--warn);
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  background: rgba(232, 178, 74, 0.12);
+}
+
+.rv-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.rv-card__attempts {
+  color: var(--muted-2);
+}
+
+.rv-card__related {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.rv-card__related a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.rv-card__related a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.rv-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.rv-concept-list,
+.rv-upcoming__list,
+.rv-how__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.rv-concept {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+}
+
+.rv-concept__name {
+  font-weight: 600;
+  font-size: 13.5px;
+}
+
+.rv-concept__count {
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.rv-upcoming__list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+  font-size: 13px;
+}
+
+.rv-upcoming__title {
+  font-weight: 600;
+}
+
+.rv-upcoming__title a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.rv-upcoming__title a:hover {
+  color: var(--accent);
+}
+
+.rv-upcoming__when {
+  margin-inline-start: auto;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.rv-link-btn {
+  border: 0;
+  background: none;
+  padding: 0;
+  font: inherit;
+  font-size: 12.5px;
+  color: var(--accent);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.rv-how {
+  padding: 18px 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.rv-how__list li {
+  position: relative;
+  padding-inline-start: 18px;
+  font-size: 13px;
+  line-height: 1.9;
+  color: var(--text-dim);
+}
+
+.rv-how__list li::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  top: 10px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.rv-note {
+  margin: 12px 0 0;
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+@media (max-width: 640px) {
+  .rv-stats {
+    gap: 8px;
+  }
+
+  .rv-stat {
+    padding: 12px;
+  }
+
+  .rv-stat__num {
+    font-size: 18px;
+  }
+
+  .rv-card {
+    padding: 14px;
+  }
+}

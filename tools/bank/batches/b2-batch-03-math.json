@@ -1,0 +1,1234 @@
+[
+  {
+    "slug": "b2-math-rectangles-in-grid",
+    "code": "A",
+    "title": "عدد المستطيلات في شبكة",
+    "title_en": "Rectangles in a Grid",
+    "topic": "Math",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nعندك شبكة من الخلايا بحجم n صف و m عمود. عايز تحسب عدد المستطيلات اللي ممكن ترسمها على خطوط الشبكة، بأي حجم، وكل مستطيل بيتحدد بأربع خطوط: خطين رأسيين وخطين أفقيين.\n\nمثال: شبكة 2×2 فيها 9 مستطيلات: 4 خلايا صغيرة، 2 أفقيين، 2 رأسيين، والمربع الكبير. والجواب بيكبر بسرعة، فاستخدم حساب دقيق.",
+    "statement_en": "## Problem\n\nA grid of cells has n rows and m columns. Count the rectangles you can draw along the grid lines of any size. Every rectangle is determined by four lines: two vertical and two horizontal.\n\nExample: a 2x2 grid has 9 rectangles: 4 single cells, 2 horizontal pairs, 2 vertical pairs and the big square. The answer grows fast, so use exact arithmetic.",
+    "input_format": "سطر واحد فيه عددين صحيحين n و m.",
+    "input_format_en": "One line with two integers n and m.",
+    "output_format": "اطبع عدد صحيح واحد: عدد المستطيلات.",
+    "output_format_en": "Print one integer: the number of rectangles.",
+    "constraints": [
+      "1 ≤ n, m ≤ 100,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 ≤ n, m ≤ 100,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "2 2\n",
+        "output": "9\n",
+        "explanation_ar": "أربع خلايا وتلاتة أكبر منهم.",
+        "explanation_en": "Four cells plus three larger ones."
+      },
+      {
+        "input": "1 3\n",
+        "output": "6\n",
+        "explanation_ar": "صف واحد فيه 3 خلايا، وكل مدى متصل مستطيل: 3 + 2 + 1 = 6.",
+        "explanation_en": "One row with 3 cells; every contiguous span is a rectangle: 3 + 2 + 1 = 6."
+      }
+    ],
+    "tests": [
+      {
+        "input": "2 2\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 3\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 1\n"
+      },
+      {
+        "input": "3 4\n"
+      },
+      {
+        "input": "100000 100000\n"
+      },
+      {
+        "input": "2 5\n"
+      },
+      {
+        "input": "10 10\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "اختار خطين من كل اتجاه",
+        "text": "عدد الخطوط الرأسية n+1 والأفقية m+1."
+      },
+      {
+        "level": 10,
+        "title": "التوافيق",
+        "text": "عدد أزواج الخطوط الرأسية C(n+1, 2) والأفقية C(m+1, 2)."
+      },
+      {
+        "level": 20,
+        "title": "اضربهم",
+        "text": "الجواب = C(n+1,2) × C(m+1,2)، وبيكبر جدًا فاستخدم BigInt."
+      }
+    ],
+    "solution": "const [n, m] = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map((x) => BigInt(x));\nconst vertical = (n * (n + 1n)) / 2n;\nconst horizontal = (m * (m + 1n)) / 2n;\nconsole.log((vertical * horizontal).toString());",
+    "brute": "const [n, m] = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map((x) => BigInt(x));\nlet vertical = 0n;\nfor (let i = 1n; i <= n; i += 1n) vertical += i;\nlet horizontal = 0n;\nfor (let j = 1n; j <= m; j += 1n) horizontal += j;\nconsole.log((vertical * horizontal).toString());",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Math",
+      "Counting"
+    ]
+  },
+  {
+    "slug": "b2-math-handshakes",
+    "code": "A",
+    "title": "عدد المصافحات",
+    "title_en": "Number of Handshakes",
+    "topic": "Math",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nفي اجتماع فيه n شخص، وكل شخص صافح كل شخص تاني مرة واحدة بالظبط. عايز عدد المصافحات كلها.\n\nمثال: 4 أشخاص بيدوا 6 مصافحات، لأن كل واحد بيصافح 3 وكل مصافحة بتتحسب مرتين. يعني الجواب n(n-1)/2.",
+    "statement_en": "## Problem\n\nIn a meeting with n people, every person shakes hands with every other person exactly once. Count all the handshakes.\n\nExample: 4 people give 6 handshakes, because each shakes 3 hands and every handshake is counted twice. So the answer is n(n-1)/2.",
+    "input_format": "سطر واحد فيه عدد صحيح n.",
+    "input_format_en": "One line with a single integer n.",
+    "output_format": "اطبع عدد صحيح واحد: عدد المصافحات.",
+    "output_format_en": "Print one integer: the number of handshakes.",
+    "constraints": [
+      "1 ≤ n ≤ 1,000,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 ≤ n ≤ 1,000,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "4\n",
+        "output": "6\n",
+        "explanation_ar": "كل واحد بيصافح 3، والمجموع 12 مقسوم على 2.",
+        "explanation_en": "Each person shakes 3 hands, and 12 divided by 2 is 6."
+      },
+      {
+        "input": "1\n",
+        "output": "0\n",
+        "explanation_ar": "شخص واحد لوحده مفيش مصافحات.",
+        "explanation_en": "One person alone gives no handshakes."
+      }
+    ],
+    "tests": [
+      {
+        "input": "4\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n",
+        "is_sample": true
+      },
+      {
+        "input": "2\n"
+      },
+      {
+        "input": "3\n"
+      },
+      {
+        "input": "1000000\n"
+      },
+      {
+        "input": "10\n"
+      },
+      {
+        "input": "999999\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "كل شخص مع كل واحد",
+        "text": "كل شخص بيصافح n-1 شخص."
+      },
+      {
+        "level": 10,
+        "title": "العد المزدوج",
+        "text": "لو جمعت n(n-1) كل مصافحة اتعدت مرتين."
+      },
+      {
+        "level": 20,
+        "title": "اقسم على 2",
+        "text": "الجواب n(n-1)/2."
+      }
+    ],
+    "solution": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nconsole.log((n * (n - 1)) / 2);",
+    "brute": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nlet total = 0;\nfor (let i = 1; i < n; i += 1) total += i;\nconsole.log(total);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Math",
+      "Counting"
+    ]
+  },
+  {
+    "slug": "b2-math-triangle-validity",
+    "code": "A",
+    "title": "هل الأطوال تكوّن مثلث؟",
+    "title_en": "Do the Lengths Form a Triangle?",
+    "topic": "Math",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nمعاك تلات أطوال بأعداد صحيحة. عايز تعرف لو ممكن يكوّنوا مثلث ولا لأ. الشرط إن مجموع أي ضلعين أكبر من الضلع التالت، والشرط ده بيكفي لو اتأكدت منه على أصغر ضلعين.\n\nاطبع YES لو المثلث ممكن، وNO لو مستحيل. والأطوال الصفرية أو السالبة مش مسموحة في المدخلات.",
+    "statement_en": "## Problem\n\nYou are given three integer lengths. Decide whether they can form a triangle. The condition is that the sum of any two sides is greater than the third, and it is enough to check the two smallest sides.\n\nPrint YES when the triangle is possible, and NO when it is not. Zero or negative lengths do not appear in the input.",
+    "input_format": "سطر واحد فيه تلات أعداد صحيحة a و b و c.",
+    "input_format_en": "One line with three integers a, b and c.",
+    "output_format": "اطبع YES أو NO.",
+    "output_format_en": "Print YES or NO.",
+    "constraints": [
+      "1 ≤ a, b, c ≤ 1,000,000,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 ≤ a, b, c ≤ 1,000,000,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "3 4 5\n",
+        "output": "YES\n",
+        "explanation_ar": "3 + 4 أكبر من 5، فهو مثلث.",
+        "explanation_en": "3 + 4 is greater than 5, so it is a triangle."
+      },
+      {
+        "input": "1 1 2\n",
+        "output": "NO\n",
+        "explanation_ar": "1 + 1 = 2 بالظبط، فالخط مستقيم مش مثلث.",
+        "explanation_en": "1 + 1 = 2 exactly, so the shape is flat, not a triangle."
+      }
+    ],
+    "tests": [
+      {
+        "input": "3 4 5\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 1 2\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 1 1\n"
+      },
+      {
+        "input": "1000000000 1000000000 1\n"
+      },
+      {
+        "input": "5 5 9\n"
+      },
+      {
+        "input": "2 3 4\n"
+      },
+      {
+        "input": "7 7 14\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "الشرط الأساسي",
+        "text": "مجموع الضلعين الصغيرين لازم يبقى أكبر من الكبير."
+      },
+      {
+        "level": 10,
+        "title": "رتّب الأول",
+        "text": "بعد الترتيب، اتأكد من a + b > c."
+      },
+      {
+        "level": 20,
+        "title": "المساواة مش كفاية",
+        "text": "لو a + b = c بالظبط، النقط على خط واحد ومفيش مثلث."
+      }
+    ],
+    "solution": "const v = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst [a, b, c] = v.slice().sort((x, y) => x - y);\nconsole.log(a + b > c ? 'YES' : 'NO');",
+    "brute": "const v = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst [a, b, c] = v;\nconst ok = a + b > c && a + c > b && b + c > a;\nconsole.log(ok ? 'YES' : 'NO');",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Math",
+      "Geometry"
+    ]
+  },
+  {
+    "slug": "b2-math-angle-sum-polygon",
+    "code": "A",
+    "title": "مجموع زوايا المضلع",
+    "title_en": "Angle Sum of a Polygon",
+    "topic": "Math",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nمجموع الزوايا الداخلية لأي مضلع بسيط فيه n ضلع بيساوي (n - 2) × 180 درجة. القاعدة دي صح للمضلع المحدب وغير المحدب.\n\nمعاك عدد أضلاع المضلع n، اطبع مجموع زواياه الداخلية بالدرجات. القاعدة دي بتستخدم في الرسم بالكمبيوتر وفي رسم الخرائط، لأنها بتديك مجموع الزوايا من غير ما تحسب كل زاوية لوحدها.",
+    "statement_en": "## Problem\n\nThe interior angles of any simple polygon with n sides add up to (n - 2) x 180 degrees. The rule holds for both convex and concave polygons.\n\nGiven the number of sides n, print the sum of the interior angles in degrees.",
+    "input_format": "سطر واحد فيه عدد صحيح n.",
+    "input_format_en": "One line with a single integer n.",
+    "output_format": "اطبع عدد صحيح واحد: مجموع الزوايا بالدرجات.",
+    "output_format_en": "Print one integer: the sum of the angles in degrees.",
+    "constraints": [
+      "3 ≤ n ≤ 1,000,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "3 ≤ n ≤ 1,000,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "4\n",
+        "output": "360\n",
+        "explanation_ar": "المربع مجموع زواياه 360.",
+        "explanation_en": "A square has angle sum 360."
+      },
+      {
+        "input": "3\n",
+        "output": "180\n",
+        "explanation_ar": "المثلث مجموع زواياه 180.",
+        "explanation_en": "A triangle has angle sum 180."
+      }
+    ],
+    "tests": [
+      {
+        "input": "4\n",
+        "is_sample": true
+      },
+      {
+        "input": "3\n",
+        "is_sample": true
+      },
+      {
+        "input": "5\n"
+      },
+      {
+        "input": "6\n"
+      },
+      {
+        "input": "1000000\n"
+      },
+      {
+        "input": "100\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "قسّم لمثلثات",
+        "text": "أي مضلع فيه n ضلع بيتقسم لـ n-2 مثلث من رأس واحد."
+      },
+      {
+        "level": 10,
+        "title": "كل مثلث 180",
+        "text": "مجموع زوايا كل مثلث 180 درجة."
+      },
+      {
+        "level": 20,
+        "title": "اضرب",
+        "text": "(n-2) × 180."
+      }
+    ],
+    "solution": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nconsole.log((n - 2) * 180);",
+    "brute": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nlet total = 0;\nfor (let i = 0; i < n - 2; i += 1) total += 180;\nconsole.log(total);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Math",
+      "Geometry"
+    ]
+  },
+  {
+    "slug": "b2-math-second-largest-distinct",
+    "code": "A",
+    "title": "تاني أكبر قيمة مختلفة",
+    "title_en": "Second Largest Distinct Value",
+    "topic": "Math",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nمعاك مصفوفة أعداد صحيحة، عايز تاني أكبر قيمة مختلفة فيها. لو كل القيم متساوية، أو المصفوفة فيها قيمة واحدة بس، اطبع -1.\n\nمثال: المصفوفة 5 1 5 3 فيها أكبر قيمة 5 وتاني أكبر قيمة 3، فالناتج 3. القيمة المكررة بتتحسب مرة واحدة.",
+    "statement_en": "## Problem\n\nGiven an array of integers, find the second largest distinct value in it. If all values are equal, or the array holds a single distinct value, print -1.\n\nExample: the array 5 1 5 3 has largest value 5 and second largest value 3, so the answer is 3. Repeated values count once.",
+    "input_format": "السطر الأول فيه n، والسطر التاني فيه n عدد صحيح.",
+    "input_format_en": "The first line has n, and the second line has n integers.",
+    "output_format": "اطبع عدد صحيح واحد: تاني أكبر قيمة مختلفة، أو -1.",
+    "output_format_en": "Print one integer: the second largest distinct value, or -1.",
+    "constraints": [
+      "1 ≤ n ≤ 100,000",
+      "-1,000,000,000 ≤ كل قيمة ≤ 1,000,000,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 ≤ n ≤ 100,000",
+      "-1,000,000,000 ≤ every value ≤ 1,000,000,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "4\n5 1 5 3\n",
+        "output": "3\n",
+        "explanation_ar": "أكبر قيمة 5 وتاني أكبر قيمة 3.",
+        "explanation_en": "The largest value is 5 and the second largest is 3."
+      },
+      {
+        "input": "3\n7 7 7\n",
+        "output": "-1\n",
+        "explanation_ar": "كل القيم واحدة، فمفيش تاني أكبر.",
+        "explanation_en": "All values are the same, so there is no second largest."
+      }
+    ],
+    "tests": [
+      {
+        "input": "4\n5 1 5 3\n",
+        "is_sample": true
+      },
+      {
+        "input": "3\n7 7 7\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n42\n"
+      },
+      {
+        "input": "5\n-1 -2 -3 -4 -5\n"
+      },
+      {
+        "input": "6\n10 20 30 30 20 10\n"
+      },
+      {
+        "input": "2\n1 2\n"
+      },
+      {
+        "input": "3\n0 0 1\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "أكبر قيمتين",
+        "text": "تابع أكبر قيمة وتاني أكبر قيمة وانت بتقرا."
+      },
+      {
+        "level": 10,
+        "title": "القيم المختلفة بس",
+        "text": "لو القيمة الحالية ساوت أكبر قيمة، اتجاهلها."
+      },
+      {
+        "level": 20,
+        "title": "أو رتّب",
+        "text": "رتّب المصفوفة ونزّل من الآخر لحد ما تلاقي قيمة أصغر من الأكبر."
+      }
+    ],
+    "solution": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst n = Number(lines[0].trim());\nconst a = lines[1].trim().split(/\\s+/).map(Number).slice(0, n);\nlet best = -Infinity;\nlet second = -Infinity;\nfor (const x of a) {\n  if (x > best) {\n    second = best;\n    best = x;\n  } else if (x < best && x > second) {\n    second = x;\n  }\n}\nconsole.log(second === -Infinity ? -1 : second);",
+    "brute": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst n = Number(lines[0].trim());\nconst a = lines[1].trim().split(/\\s+/).map(Number).slice(0, n);\nconst distinct = [...new Set(a)].sort((x, y) => y - x);\nconsole.log(distinct.length >= 2 ? distinct[1] : -1);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Math",
+      "Arrays"
+    ]
+  },
+  {
+    "slug": "b2-math-median-of-three",
+    "code": "A",
+    "title": "الوسيط بين تلاتة",
+    "title_en": "Median of Three",
+    "topic": "Math",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nمعاك تلات أعداد صحيحة. الوسيط هو الرقم اللي في النص لما ترتب التلاتة: مش الأصغر ومش الأكبر.\n\nمثال: 7 2 5، الترتيب 2 5 7، فالوسيط 5. الوسيط مفيد لأنه مش بيتأثر بالقيم الشاذة زي المتوسط، وبيستخدم في مسائل التصويت وفي تلخيص القياسات.",
+    "statement_en": "## Problem\n\nYou are given three integers. The median is the middle value when the three are sorted: neither the smallest nor the largest.\n\nExample: for 7 2 5 the sorted order is 2 5 7, so the median is 5. The median is useful because extreme values do not pull it around like an average.",
+    "input_format": "سطر واحد فيه تلات أعداد صحيحة a و b و c.",
+    "input_format_en": "One line with three integers a, b and c.",
+    "output_format": "اطبع عدد صحيح واحد: الوسيط.",
+    "output_format_en": "Print one integer: the median.",
+    "constraints": [
+      "-1,000,000,000 ≤ a, b, c ≤ 1,000,000,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "-1,000,000,000 ≤ a, b, c ≤ 1,000,000,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "7 2 5\n",
+        "output": "5\n",
+        "explanation_ar": "بعد الترتيب 2 5 7، فالوسيط 5.",
+        "explanation_en": "Sorted as 2 5 7, the median is 5."
+      },
+      {
+        "input": "1 1 1\n",
+        "output": "1\n",
+        "explanation_ar": "كلهم نفس الرقم.",
+        "explanation_en": "All three are the same."
+      }
+    ],
+    "tests": [
+      {
+        "input": "7 2 5\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 1 1\n",
+        "is_sample": true
+      },
+      {
+        "input": "-5 0 5\n"
+      },
+      {
+        "input": "1000000000 1 -1000000000\n"
+      },
+      {
+        "input": "3 1 2\n"
+      },
+      {
+        "input": "9 9 1\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "مجموع ناقص الأطراف",
+        "text": "الوسيط = المجموع - الأصغر - الأكبر."
+      },
+      {
+        "level": 10,
+        "title": "أو رتّب التلاتة",
+        "text": "بعد الترتيب خد العنصر اللي في النص."
+      },
+      {
+        "level": 20,
+        "title": "مقارنات",
+        "text": "ممكن تحدد الوسيط بمقارنات مباشرة: اللي مش أصغر ومش أكبر."
+      }
+    ],
+    "solution": "const [a, b, c] = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconsole.log(a + b + c - Math.min(a, b, c) - Math.max(a, b, c));",
+    "brute": "const v = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst s = v.slice().sort((x, y) => x - y);\nconsole.log(s[1]);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Math"
+    ]
+  },
+  {
+    "slug": "b2-math-range-of-array",
+    "code": "A",
+    "title": "مدى المصفوفة",
+    "title_en": "Range of an Array",
+    "topic": "Math",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nمعاك مصفوفة أعداد صحيحة. المدى هو الفرق بين أكبر قيمة وأصغر قيمة فيها.\n\nمثال: المصفوفة 4 9 1 7 مداها 9 - 1 = 8. المدى بيقيس انتشار البيانات، ولو كل القيم متساوية المدى صفر. ولو المصفوفة فيها قيمة واحدة، المدى كمان صفر لأن الأكبر والأصغر نفس العنصر.",
+    "statement_en": "## Problem\n\nGiven an array of integers, the range is the difference between its largest and smallest value.\n\nExample: the array 4 9 1 7 has range 9 - 1 = 8. The range measures how spread out the data is, and it is zero when all values are equal.",
+    "input_format": "السطر الأول فيه n، والسطر التاني فيه n عدد صحيح.",
+    "input_format_en": "The first line has n, and the second line has n integers.",
+    "output_format": "اطبع عدد صحيح واحد: المدى.",
+    "output_format_en": "Print one integer: the range.",
+    "constraints": [
+      "1 ≤ n ≤ 100,000",
+      "-1,000,000,000 ≤ كل قيمة ≤ 1,000,000,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 ≤ n ≤ 100,000",
+      "-1,000,000,000 ≤ every value ≤ 1,000,000,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "4\n4 9 1 7\n",
+        "output": "8\n",
+        "explanation_ar": "الأكبر 9 والأصغر 1، فالفرق 8.",
+        "explanation_en": "The largest is 9 and the smallest is 1, so the difference is 8."
+      },
+      {
+        "input": "3\n5 5 5\n",
+        "output": "0\n",
+        "explanation_ar": "كل القيم متساوية.",
+        "explanation_en": "All values are equal."
+      }
+    ],
+    "tests": [
+      {
+        "input": "4\n4 9 1 7\n",
+        "is_sample": true
+      },
+      {
+        "input": "3\n5 5 5\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n-7\n"
+      },
+      {
+        "input": "5\n-10 -20 -30 -40 -50\n"
+      },
+      {
+        "input": "6\n0 0 0 0 0 100\n"
+      },
+      {
+        "input": "2\n1 2\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "أكبر وأصغر",
+        "text": "لفة واحدة على المصفوفة كفاية لو تابعت الأكبر والأصغر."
+      },
+      {
+        "level": 10,
+        "title": "ابدأ بقيمة موجودة",
+        "text": "ابدأ بأول عنصر بدل ما تبدأ من أطراف وهمية."
+      },
+      {
+        "level": 20,
+        "title": "اطرح",
+        "text": "المدى = الأكبر - الأصغر."
+      }
+    ],
+    "solution": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst n = Number(lines[0].trim());\nconst a = lines[1].trim().split(/\\s+/).map(Number).slice(0, n);\nlet lo = a[0];\nlet hi = a[0];\nfor (const x of a) {\n  if (x < lo) lo = x;\n  if (x > hi) hi = x;\n}\nconsole.log(hi - lo);",
+    "brute": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst n = Number(lines[0].trim());\nconst a = lines[1].trim().split(/\\s+/).map(Number).slice(0, n);\nconst sorted = a.slice().sort((x, y) => x - y);\nconsole.log(sorted[n - 1] - sorted[0]);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Math",
+      "Arrays"
+    ]
+  },
+  {
+    "slug": "b2-math-count-local-maxima",
+    "code": "A",
+    "title": "عدد القمم المحلية",
+    "title_en": "Count Local Maxima",
+    "topic": "Math",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nمعاك مصفوفة أعداد. العنصر بيعتبر قمة محلية لو أكبر من العنصر اللي قبله وأكبر من العنصر اللي بعده. العنصر الأول والأخير مش بيتحسبوا لأن مفيش عنصر على طرف واحد منهم.\n\nمثال: 1 3 2 5 4 فيها قمتين محليتين: 3 و5.",
+    "statement_en": "## Problem\n\nGiven an array of numbers, an element is a local maximum when it is strictly greater than both its neighbours. The first and last elements never count because one side is missing.\n\nExample: 1 3 2 5 4 has two local maxima: 3 and 5.",
+    "input_format": "السطر الأول فيه n، والسطر التاني فيه n عدد صحيح.",
+    "input_format_en": "The first line has n, and the second line has n integers.",
+    "output_format": "اطبع عدد صحيح واحد: عدد القمم المحلية.",
+    "output_format_en": "Print one integer: the number of local maxima.",
+    "constraints": [
+      "1 ≤ n ≤ 100,000",
+      "-1,000,000,000 ≤ كل قيمة ≤ 1,000,000,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 ≤ n ≤ 100,000",
+      "-1,000,000,000 ≤ every value ≤ 1,000,000,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "5\n1 3 2 5 4\n",
+        "output": "2\n",
+        "explanation_ar": "3 أكبر من 1 و2، و5 أكبر من 2 و4.",
+        "explanation_en": "3 is greater than 1 and 2, and 5 is greater than 2 and 4."
+      },
+      {
+        "input": "3\n1 2 3\n",
+        "output": "0\n",
+        "explanation_ar": "المصفوفة بتزيد، فمفيش قمة في النص.",
+        "explanation_en": "The array increases, so there is no peak in the middle."
+      }
+    ],
+    "tests": [
+      {
+        "input": "5\n1 3 2 5 4\n",
+        "is_sample": true
+      },
+      {
+        "input": "3\n1 2 3\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n5\n"
+      },
+      {
+        "input": "2\n5 1\n"
+      },
+      {
+        "input": "6\n3 1 3 1 3 1\n"
+      },
+      {
+        "input": "4\n2 2 2 2\n"
+      },
+      {
+        "input": "7\n-5 -1 -3 -1 -4 -2 -6\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "لفة من التاني للأخير قبل الأخير",
+        "text": "العناصر المفيدة من الفهرس 1 لحد n-2."
+      },
+      {
+        "level": 10,
+        "title": "مقارنة صارمة",
+        "text": "لازم أكبر من الاتنين، والمساواة مش قمة."
+      },
+      {
+        "level": 20,
+        "title": "عدّاد",
+        "text": "زوّد العدّاد كل ما الشرط يتحقق."
+      }
+    ],
+    "solution": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst n = Number(lines[0].trim());\nconst a = lines[1].trim().split(/\\s+/).map(Number).slice(0, n);\nlet count = 0;\nfor (let i = 1; i < n - 1; i += 1) {\n  if (a[i] > a[i - 1] && a[i] > a[i + 1]) count += 1;\n}\nconsole.log(count);",
+    "brute": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst n = Number(lines[0].trim());\nconst a = lines[1].trim().split(/\\s+/).map(Number).slice(0, n);\nlet count = 0;\nfor (let i = 0; i + 2 < n; i += 1) {\n  const window = [a[i], a[i + 1], a[i + 2]];\n  const mid = window[1];\n  const rest = [window[0], window[2]];\n  if (rest.every((x) => mid - x > 0)) count += 1;\n}\nconsole.log(count);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Math",
+      "Arrays"
+    ]
+  },
+  {
+    "slug": "b2-math-average-floor",
+    "code": "A",
+    "title": "متوسط مقرّب لتحت",
+    "title_en": "Average Rounded Down",
+    "topic": "Math",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nمعاك مصفوفة أعداد صحيحة غير سالبة. عايز متوسطها مقرّب لتحت، يعني floor(المجموع / n) بالقسمة الصحيحة.\n\nمثال: 1 2 4 مجموعها 7، و7 / 3 = 2.33، فالناتج 2. لاحظ إننا بنقرّب لتحت مش لأقرب عدد صحيح.",
+    "statement_en": "## Problem\n\nGiven an array of non-negative integers, compute its average rounded down, that is floor(sum / n) with integer division.\n\nExample: 1 2 4 sums to 7, and 7 / 3 = 2.33, so the answer is 2. Note that we round down, not to the nearest integer.",
+    "input_format": "السطر الأول فيه n، والسطر التاني فيه n عدد صحيح غير سالب.",
+    "input_format_en": "The first line has n, and the second line has n non-negative integers.",
+    "output_format": "اطبع عدد صحيح واحد: المتوسط مقرّب لتحت.",
+    "output_format_en": "Print one integer: the average rounded down.",
+    "constraints": [
+      "1 ≤ n ≤ 100,000",
+      "0 ≤ كل قيمة ≤ 1,000,000,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 ≤ n ≤ 100,000",
+      "0 ≤ every value ≤ 1,000,000,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "3\n1 2 4\n",
+        "output": "2\n",
+        "explanation_ar": "7 / 3 = 2.33 فيقرّب لـ 2.",
+        "explanation_en": "7 / 3 = 2.33, rounded down to 2."
+      },
+      {
+        "input": "2\n5 6\n",
+        "output": "5\n",
+        "explanation_ar": "11 / 2 = 5.5 فيقرّب لـ 5.",
+        "explanation_en": "11 / 2 = 5.5, rounded down to 5."
+      }
+    ],
+    "tests": [
+      {
+        "input": "3\n1 2 4\n",
+        "is_sample": true
+      },
+      {
+        "input": "2\n5 6\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n0\n"
+      },
+      {
+        "input": "4\n0 0 0 0\n"
+      },
+      {
+        "input": "3\n1000000000 1000000000 1000000000\n"
+      },
+      {
+        "input": "5\n1 1 1 1 10\n"
+      },
+      {
+        "input": "2\n1 2\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "اجمع الأول",
+        "text": "المجموع ممكن يوصل 10^14، وده لسه في مدى الأرقام الصحيحة بدقة في JS."
+      },
+      {
+        "level": 10,
+        "title": "اقسم على n",
+        "text": "القسمة العادية بترجع كسر، فاستخدم Math.floor."
+      },
+      {
+        "level": 20,
+        "title": "أو Math.trunc",
+        "text": "الأعداد غير سالبة، فـ Math.trunc بيدي نفس النتيجة."
+      }
+    ],
+    "solution": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst n = Number(lines[0].trim());\nconst a = lines[1].trim().split(/\\s+/).map(Number).slice(0, n);\nlet sum = 0;\nfor (const x of a) sum += x;\nconsole.log(Math.floor(sum / n));",
+    "brute": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst n = Number(lines[0].trim());\nconst a = lines[1].trim().split(/\\s+/).map(Number).slice(0, n);\nconst sum = a.reduce((acc, x) => acc + x, 0);\nconsole.log((sum - (sum % n)) / n);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Math",
+      "Arrays"
+    ]
+  },
+  {
+    "slug": "b2-math-binomial-coefficient",
+    "code": "A",
+    "title": "التوافيق",
+    "title_en": "Binomial Coefficient",
+    "topic": "Math",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nمعاك n و k. عايز C(n, k)، يعني عدد طرق اختيار k عنصر من n عنصر من غير ترتيب ومن غير تكرار.\n\nمثال: C(5, 2) = 10. القيمة بتكبر بسرعة: C(40, 20) = 137846528820، وده أكبر من اللي بيتخزن بدقة في الأرقام العادية، فالحل لازم يكون دقيق.",
+    "statement_en": "## Problem\n\nGiven n and k, compute C(n, k): the number of ways to choose k items out of n, without order and without repetition.\n\nExample: C(5, 2) = 10. The value grows fast: C(40, 20) = 137846528820, which is larger than ordinary floating point integers hold exactly, so the solution must be exact.",
+    "input_format": "سطر واحد فيه عددين صحيحين n و k.",
+    "input_format_en": "One line with two integers n and k.",
+    "output_format": "اطبع عدد صحيح واحد: C(n, k).",
+    "output_format_en": "Print one integer: C(n, k).",
+    "constraints": [
+      "0 ≤ k ≤ n ≤ 40",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "0 ≤ k <= n <= 40",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "5 2\n",
+        "output": "10\n",
+        "explanation_ar": "C(5,2) = 5×4/2 = 10.",
+        "explanation_en": "C(5,2) = 5x4/2 = 10."
+      },
+      {
+        "input": "6 0\n",
+        "output": "1\n",
+        "explanation_ar": "اختيار صفر عنصر طريقة واحدة: تسيب كل حاجة.",
+        "explanation_en": "Choosing zero items has one way: take nothing."
+      }
+    ],
+    "tests": [
+      {
+        "input": "5 2\n",
+        "is_sample": true
+      },
+      {
+        "input": "6 0\n",
+        "is_sample": true
+      },
+      {
+        "input": "40 20\n"
+      },
+      {
+        "input": "10 5\n"
+      },
+      {
+        "input": "7 7\n"
+      },
+      {
+        "input": "30 15\n"
+      },
+      {
+        "input": "20 1\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "التوافيق متماثلة",
+        "text": "C(n, k) = C(n, n-k)، فخد أصغر k عشان تحسب أسرع."
+      },
+      {
+        "level": 10,
+        "title": "الصيغة الضربية",
+        "text": "C(n,k) = n/1 × (n-1)/2 × ... × (n-k+1)/k، والضرب ده بيطلع عدد صحيح في كل خطوة لو قسمته صح."
+      },
+      {
+        "level": 20,
+        "title": "دقة",
+        "text": "استخدم BigInt عشان القيم الكبيرة زي C(40,20) تطلع صح."
+      }
+    ],
+    "solution": "const [n, k] = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map((x) => BigInt(x));\nconst kk = k < n - k ? k : n - k;\nlet result = 1n;\nfor (let i = 1n; i <= kk; i += 1n) {\n  result = (result * (n - kk + i)) / i;\n}\nconsole.log(result.toString());",
+    "brute": "const [n, k] = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map((x) => BigInt(x));\nconst rows = [];\nfor (let i = 0n; i <= n; i += 1n) {\n  const row = [1n];\n  for (let j = 1n; j < i; j += 1n) row.push(rows[Number(i - 1n)][Number(j - 1n)] + rows[Number(i - 1n)][Number(j)]);\n  if (i > 0n) row.push(1n);\n  rows.push(row);\n}\nconsole.log(rows[Number(n)][Number(k)].toString());",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Math",
+      "Combinatorics"
+    ]
+  },
+  {
+    "slug": "b2-math-percentage-floor",
+    "code": "A",
+    "title": "النسبة المئوية لتحت",
+    "title_en": "Percentage Rounded Down",
+    "topic": "Math",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nمعاك عددين a و b، وعايز النسبة a من b بالنسبة المئوية مقرّبة لتحت، يعني floor(a × 100 / b).\n\nمثال: a = 3 و b = 8، النسبة 37.5%، فالناتج 37. لو a أكبر من b النسبة ممكن تعدّي 100، وده مسموح.",
+    "statement_en": "## Problem\n\nGiven two integers a and b, compute the percentage that a is of b, rounded down: floor(a x 100 / b).\n\nExample: a = 3 and b = 8 gives 37.5%, so the answer is 37. When a is larger than b the percentage can exceed 100, and that is allowed.",
+    "input_format": "سطر واحد فيه عددين صحيحين a و b.",
+    "input_format_en": "One line with two integers a and b.",
+    "output_format": "اطبع عدد صحيح واحد: النسبة المئوية مقرّبة لتحت.",
+    "output_format_en": "Print one integer: the percentage rounded down.",
+    "constraints": [
+      "0 ≤ a ≤ 1,000,000,000",
+      "1 ≤ b ≤ 1,000,000,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "0 ≤ a ≤ 1,000,000,000",
+      "1 ≤ b ≤ 1,000,000,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "3 8\n",
+        "output": "37\n",
+        "explanation_ar": "3/8 = 37.5% فيقرّب لـ 37.",
+        "explanation_en": "3/8 = 37.5%, rounded down to 37."
+      },
+      {
+        "input": "5 5\n",
+        "output": "100\n",
+        "explanation_ar": "5 من 5 يعني 100%.",
+        "explanation_en": "5 out of 5 is 100%."
+      }
+    ],
+    "tests": [
+      {
+        "input": "3 8\n",
+        "is_sample": true
+      },
+      {
+        "input": "5 5\n",
+        "is_sample": true
+      },
+      {
+        "input": "0 7\n"
+      },
+      {
+        "input": "10 4\n"
+      },
+      {
+        "input": "999999999 1000000000\n"
+      },
+      {
+        "input": "1 3\n"
+      },
+      {
+        "input": "200 100\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "اضرب الأول",
+        "text": "اضرب a في 100 قبل القسمة عشان تحافظ على الخانات العشرية."
+      },
+      {
+        "level": 10,
+        "title": "القسمة الصحيحة",
+        "text": "floor((a × 100) / b) بيدي النسبة لتحت."
+      },
+      {
+        "level": 20,
+        "title": "حد الأرقام",
+        "text": "a × 100 ممكن يوصل 10^11، وده لسه في مدى الدقة."
+      }
+    ],
+    "solution": "const [a, b] = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconsole.log(Math.floor((a * 100) / b));",
+    "brute": "const [a, b] = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst scaled = a * 100;\nlet count = 0;\nwhile ((count + 1) * b <= scaled) count += 1;\nconsole.log(count);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Math"
+    ]
+  },
+  {
+    "slug": "b2-math-last-digit-power",
+    "code": "A",
+    "title": "آخر رقم في القوة",
+    "title_en": "Last Digit of a Power",
+    "topic": "Math",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nمعاك a و b، عايز آخر رقم في a^b في النظام العشري، يعني a^b mod 10.\n\nمثال: 2^10 = 1024 فآخر رقم 4. والأرقام الكبيرة مش مشكلة: آخر رقم بيعتمد على آخر رقم في a وعلى باقي القسمة، فمش محتاج تحسب القوة كاملة.",
+    "statement_en": "## Problem\n\nGiven a and b, find the last digit of a^b in decimal, that is a^b mod 10.\n\nExample: 2^10 = 1024 so the last digit is 4. Large values are no problem: the last digit depends only on the last digit of a and the exponent, so the full power never has to be computed.",
+    "input_format": "سطر واحد فيه عددين صحيحين a و b.",
+    "input_format_en": "One line with two integers a and b.",
+    "output_format": "اطبع عدد صحيح واحد من 0 لـ 9: آخر رقم في a^b.",
+    "output_format_en": "Print one integer from 0 to 9: the last digit of a^b.",
+    "constraints": [
+      "0 ≤ a ≤ 1,000,000,000",
+      "0 ≤ b ≤ 1,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "0 ≤ a ≤ 1,000,000,000",
+      "0 ≤ b ≤ 1,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "2 10\n",
+        "output": "4\n",
+        "explanation_ar": "2^10 = 1024 فآخر رقم 4.",
+        "explanation_en": "2^10 = 1024, so the last digit is 4."
+      },
+      {
+        "input": "7 0\n",
+        "output": "1\n",
+        "explanation_ar": "أي عدد أس صفر بيساوي 1، فآخر رقم 1.",
+        "explanation_en": "Any number to the power zero is 1, so the last digit is 1."
+      }
+    ],
+    "tests": [
+      {
+        "input": "2 10\n",
+        "is_sample": true
+      },
+      {
+        "input": "7 0\n",
+        "is_sample": true
+      },
+      {
+        "input": "5 3\n"
+      },
+      {
+        "input": "10 5\n"
+      },
+      {
+        "input": "3 4\n"
+      },
+      {
+        "input": "999999999 2\n"
+      },
+      {
+        "input": "0 5\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "الضرب modulo 10",
+        "text": "في كل خطوة خد باقي القسمة على 10، الرقم بيفضل صغير."
+      },
+      {
+        "level": 10,
+        "title": "القوة السريعة",
+        "text": "a^b = (a^(b/2))² لو b زوجي، و a × a^(b-1) لو فردي."
+      },
+      {
+        "level": 20,
+        "title": "أو لفة بسيطة",
+        "text": "b صغير هنا، فممكن تضرب b مرة وتاخد الباقي كل مرة."
+      }
+    ],
+    "solution": "const [a, b] = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst power = (base, exp) => {\n  let result = 1;\n  let x = base % 10;\n  let e = exp;\n  while (e > 0) {\n    if (e % 2 === 1) result = (result * x) % 10;\n    x = (x * x) % 10;\n    e = Math.floor(e / 2);\n  }\n  return result;\n};\nconsole.log(power(a, b));",
+    "brute": "const [a, b] = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nlet last = 1;\nfor (let i = 0; i < b; i += 1) last = (last * (a % 10)) % 10;\nconsole.log(last);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Math",
+      "Number Theory"
+    ]
+  },
+  {
+    "slug": "b2-math-sum-digits-factorial",
+    "code": "A",
+    "title": "مجموع أرقام المضروب",
+    "title_en": "Digit Sum of a Factorial",
+    "topic": "Math",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nمعاك n، عايز مجموع أرقام n! في النظام العشري. المضروب بيكبر بسرعة كبيرة: 20! = 2432902008176640000، وده أكبر من أي نوع بيانات صحيح عادي.\n\nمثال: 5! = 120 ومجموع أرقامه 1 + 2 + 0 = 3. ولو n = 0 فالمضروب بيساوي 1، ومجموع أرقامه 1.",
+    "statement_en": "## Problem\n\nGiven n, compute the sum of the decimal digits of n!. The factorial grows fast: 20! = 2432902008176640000, which is larger than any ordinary integer type holds.\n\nExample: 5! = 120 and its digits sum to 1 + 2 + 0 = 3.",
+    "input_format": "سطر واحد فيه عدد صحيح n.",
+    "input_format_en": "One line with a single integer n.",
+    "output_format": "اطبع عدد صحيح واحد: مجموع أرقام n!.",
+    "output_format_en": "Print one integer: the sum of the digits of n!.",
+    "constraints": [
+      "0 ≤ n ≤ 20",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "0 ≤ n <= 20",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "5\n",
+        "output": "3\n",
+        "explanation_ar": "5! = 120 ومجموع الأرقام 3.",
+        "explanation_en": "5! = 120 and the digits sum to 3."
+      },
+      {
+        "input": "0\n",
+        "output": "1\n",
+        "explanation_ar": "0! = 1 فالمجموع 1.",
+        "explanation_en": "0! = 1, so the sum is 1."
+      }
+    ],
+    "tests": [
+      {
+        "input": "5\n",
+        "is_sample": true
+      },
+      {
+        "input": "0\n",
+        "is_sample": true
+      },
+      {
+        "input": "10\n"
+      },
+      {
+        "input": "20\n"
+      },
+      {
+        "input": "15\n"
+      },
+      {
+        "input": "3\n"
+      },
+      {
+        "input": "1\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "احسب المضروب بدقة",
+        "text": "المضروب عند 20 أكبر من مدى الأعداد العادية."
+      },
+      {
+        "level": 10,
+        "title": "BigInt",
+        "text": "JS فيها BigInt بيحسب بدقة، وبعدها حوّل الناتج لنص."
+      },
+      {
+        "level": 20,
+        "title": "اجمع الأرقام",
+        "text": "لف على حروف النص واجمع قيمتها الرقمية."
+      }
+    ],
+    "solution": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nlet fact = 1n;\nfor (let i = 2n; i <= BigInt(n); i += 1n) fact *= i;\nlet sum = 0;\nfor (const ch of fact.toString()) sum += Number(ch);\nconsole.log(sum);",
+    "brute": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nlet digits = [1];\nfor (let k = 2; k <= n; k += 1) {\n  let carry = 0;\n  for (let i = 0; i < digits.length; i += 1) {\n    const value = digits[i] * k + carry;\n    digits[i] = value % 10;\n    carry = Math.floor(value / 10);\n  }\n  while (carry > 0) {\n    digits.push(carry % 10);\n    carry = Math.floor(carry / 10);\n  }\n}\nlet sum = 0;\nfor (const d of digits) sum += d;\nconsole.log(sum);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Math",
+      "BigInt"
+    ]
+  },
+  {
+    "slug": "b2-math-matrix-trace",
+    "code": "A",
+    "title": "أثر المصفوفة",
+    "title_en": "Matrix Trace",
+    "topic": "Math",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nأثر المصفوفة المربعة هو مجموع عناصر القطر الرئيسي، يعني العناصر اللي رقم صفها بيساوي رقم عمودها.\n\nمعاك مصفوفة n×n، اطبع أثرها. مثال: مصفوفة 2×2 عناصرها 1 2 / 3 4، أثرها 1 + 4 = 5. والأثر بيساوي مجموع القيم الذاتية للمصفوفة، لكن هنا مش محتاج تحسب أي حاجة غير الجمع.",
+    "statement_en": "## Problem\n\nThe trace of a square matrix is the sum of the elements on the main diagonal, where the row index equals the column index.\n\nGiven an n x n matrix, print its trace. Example: the 2x2 matrix with rows 1 2 and 3 4 has trace 1 + 4 = 5.",
+    "input_format": "السطر الأول فيه n. بعدهم n سطر، كل سطر فيه n عدد صحيح.",
+    "input_format_en": "The first line has n. Then n lines follow, each with n integers.",
+    "output_format": "اطبع عدد صحيح واحد: أثر المصفوفة.",
+    "output_format_en": "Print one integer: the trace of the matrix.",
+    "constraints": [
+      "1 ≤ n ≤ 1,000",
+      "-1,000,000 ≤ كل عنصر ≤ 1,000,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 ≤ n <= 1,000",
+      "-1,000,000 ≤ every element ≤ 1,000,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "2\n1 2\n3 4\n",
+        "output": "5\n",
+        "explanation_ar": "1 + 4 = 5.",
+        "explanation_en": "1 + 4 = 5."
+      },
+      {
+        "input": "1\n7\n",
+        "output": "7\n",
+        "explanation_ar": "مصفوفة 1×1 أثرها العنصر نفسه.",
+        "explanation_en": "A 1x1 matrix has trace equal to its only element."
+      }
+    ],
+    "tests": [
+      {
+        "input": "2\n1 2\n3 4\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n7\n",
+        "is_sample": true
+      },
+      {
+        "input": "3\n1 2 3\n4 5 6\n7 8 9\n"
+      },
+      {
+        "input": "3\n0 1 1\n1 0 1\n1 1 0\n"
+      },
+      {
+        "input": "2\n-5 9\n8 -3\n"
+      },
+      {
+        "input": "3\n1000000 0 0\n0 1000000 0\n0 0 1000000\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "اقرا الصفوف",
+        "text": "العنصر اللي محتاجه في الصف i هو العمود i."
+      },
+      {
+        "level": 10,
+        "title": "اجمع القطر",
+        "text": "اجمع a[i][i] لكل i."
+      },
+      {
+        "level": 20,
+        "title": "مش محتاج تخزن المصفوفة",
+        "text": "تقدر تجمع وانت بتقرا لو عرفت مكان العمود."
+      }
+    ],
+    "solution": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst n = Number(lines[0].trim());\nlet total = 0;\nfor (let i = 0; i < n; i += 1) {\n  const row = lines[1 + i].trim().split(/\\s+/).map(Number);\n  total += row[i];\n}\nconsole.log(total);",
+    "brute": "const data = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = data[0];\nlet total = 0;\nfor (let i = 0; i < n; i += 1) {\n  total += data[1 + i * n + i];\n}\nconsole.log(total);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Math",
+      "Matrix"
+    ]
+  }
+]

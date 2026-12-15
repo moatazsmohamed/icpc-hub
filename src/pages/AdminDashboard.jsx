@@ -11,6 +11,7 @@ import {
   adminListUsers,
   adminSetContestProblems,
   adminSetUserRole,
+  adminVerifyUserEmail,
   adminUpdateContest,
   adminUpdateProblem,
 } from '../lib/endpoints.js';
@@ -273,6 +274,10 @@ export default function AdminDashboard() {
           {t('المستخدمون')}
           {users.pending > 0 && <span className="chip__count">({users.pending})</span>}
         </button>
+        {/* كشف الغش كان موجود في الكود بس مفيش أي حاجة بتوصله من اللايف. */}
+        <Link to="/admin/integrity" className="admin-tab" style={{ textDecoration: 'none' }}>
+          {t('كشف الغش')}
+        </Link>
       </div>
 
       {tab === 'problems' && (
@@ -745,9 +750,25 @@ export default function AdminDashboard() {
                         {u.id === meId && <div className="admin-slug">{t('ده حسابك — الدور بيتغيّر لحساب تاني بس')}</div>}
                       </td>
                       <td>
-                        {u.coach_requested && u.role === 'student' ? (
-                          <span className="badge badge--warn">{t('طلب مدرب معلّق')}</span>
-                        ) : (
+                        {u.email_confirmed === false && (
+                          <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+                            <span className="badge badge--warn">{t('إيميل غير مؤكد')}</span>
+                            <button
+                              type="button"
+                              className="btn btn--ghost btn--sm"
+                              disabled={busy}
+                              onClick={() => run(() => adminVerifyUserEmail(u.id), t('الإيميل اتأكد'))}
+                            >
+                              {t('أكّد الإيميل')}
+                            </button>
+                          </div>
+                        )}
+                        {u.coach_requested && u.role === 'student' && (
+                          <span className="badge badge--warn" style={{ marginInlineStart: 8 }}>
+                            {t('طلب مدرب معلّق')}
+                          </span>
+                        )}
+                        {u.email_confirmed !== false && !(u.coach_requested && u.role === 'student') && (
                           <span style={{ color: 'var(--muted-2)' }}>—</span>
                         )}
                       </td>

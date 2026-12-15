@@ -1,0 +1,2350 @@
+[
+ {
+  "slug": "count-palindromic-subsequences",
+  "code": "A",
+  "title": "عدد التسلسلات المتناظرة",
+  "title_en": "Palindromic Subsequences",
+  "topic": "Strings",
+  "difficulty": "Hard",
+  "statement_ar": "## المسألة\n\nعندك نص مكوّن من حروف إنجليزي صغيرة، ومطلوب عدد التسلسلات المختلفة اللي بتتقري زي ما هي من الاتجاهين.\nالتسلسل بيطلع بحذف حروف مع الحفاظ على ترتيب الباقي، والتسلسل الفاضي مش بيتحسب.\nالتسلسلين اللي ليهم نفس الحروف بيتحسبوا مرة واحدة.",
+  "input_format": "سطر واحد فيه نص مكوّن من حروف إنجليزي صغيرة.",
+  "output_format": "اطبع عدد صحيح واحد: عدد التسلسلات المتناظرة المختلفة.",
+  "constraints": [
+   "1 ≤ طول النص ≤ 200",
+   "النص حروف إنجليزي صغيرة بس",
+   "الزمن المتاح: 1 ثانية",
+   "الذاكرة المتاحة: 256 ميجابايت"
+  ],
+  "points": 400,
+  "samples": [
+   {
+    "input": "aaa\n",
+    "output": "3\n"
+   },
+   {
+    "input": "abc\n",
+    "output": "3\n"
+   }
+  ],
+  "tests": [
+   {
+    "input": "aaa\n",
+    "is_sample": true
+   },
+   {
+    "input": "abc\n",
+    "is_sample": true
+   },
+   {
+    "input": "bbababaaba\n",
+    "is_sample": false
+   },
+   {
+    "input": "baabba\n",
+    "is_sample": false
+   },
+   {
+    "input": "abab\n",
+    "is_sample": false
+   },
+   {
+    "input": "baaaba\n",
+    "is_sample": false
+   },
+   {
+    "input": "b\n",
+    "is_sample": false
+   },
+   {
+    "input": "ab\n",
+    "is_sample": false
+   }
+  ],
+  "hints": [
+   {
+    "level": 1,
+    "title": "توجيه عام",
+    "text": "المشكلة في التكرار: نفس الحروف ممكن تطلع من مسارات مختلفة."
+   },
+   {
+    "level": 2,
+    "title": "أقرب للحل",
+    "text": "أسهل طريقة مضمونة للنص الصغير: ولّد كل التسلسلات المتصلة وحطها في set."
+   },
+   {
+    "level": 3,
+    "title": "شبه الحل",
+    "text": "بما إن الطول ≤ 200، استخدم set للتسلسلات المتناظرة المتصلة أو طريقة النقطتين مع set للنتايج."
+   }
+  ],
+  "solution": "const s = require('fs').readFileSync(0, 'utf8').trim();\nconst seen = new Set();\nfor (let i = 0; i < s.length; i += 1) {\n  for (const start of [i, i + 1]) {\n    let l = i, r = start;\n    while (l >= 0 && r < s.length && s[l] === s[r]) { seen.add(s.slice(l, r + 1)); l -= 1; r += 1; }\n  }\n}\nconsole.log(seen.size);\n",
+  "brute": "const s = require('fs').readFileSync(0, 'utf8').trim();\nconst seen = new Set();\nfor (let i = 0; i < s.length; i += 1) for (let j = i; j < s.length; j += 1) {\n  const t = s.slice(i, j + 1);\n  if (t === t.split('').reverse().join('')) seen.add(t);\n}\nconsole.log(seen.size);\n",
+  "statement_en": "## Problem\n\nYou are given a string of lowercase English letters and need the number of distinct subsequences that read the same in both directions.\nA subsequence comes from deleting letters while keeping the rest in order, and the empty one does not count.\nTwo subsequences with the same text count once.",
+  "input_format_en": "A single line holding a string of lowercase English letters.",
+  "output_format_en": "Print a single integer: the number of distinct palindromic subsequences.",
+  "constraints_en": [
+   "1 ≤ length of the string ≤ 200",
+   "The string holds lowercase English letters only",
+   "Time limit: 1 second",
+   "Memory limit: 256 megabytes"
+  ]
+ },
+ {
+  "slug": "simple-regex-match",
+  "code": "A",
+  "title": "مطابقة نمط بسيط",
+  "title_en": "Simple Pattern Match",
+  "topic": "Strings",
+  "difficulty": "Hard",
+  "statement_ar": "## المسألة\n\nعندك نص ونمط، والنمط ممكن يكون فيه حروف عادية وعلامة ? وعلامة *.\nعلامة ? بتطابق أي حرف واحد بالظبط، وعلامة * بتطابق أي عدد من الحروف حتى صفر.\nاطبع YES لو النمط بيطابق النص كله من الأول للآخر، و NO لو مش بيطابق.",
+  "input_format": "السطر الأول فيه النص. السطر الثاني فيه النمط.",
+  "output_format": "اطبع YES أو NO.",
+  "constraints": [
+   "1 ≤ طول النص والنمط ≤ 300",
+   "النمط فيه حروف إنجليزي صغيرة و ? و * بس",
+   "الزمن المتاح: 1 ثانية",
+   "الذاكرة المتاحة: 256 ميجابايت"
+  ],
+  "points": 400,
+  "samples": [
+   {
+    "input": "abc\n?b*\n",
+    "output": "YES\n"
+   },
+   {
+    "input": "abc\nab\n",
+    "output": "NO\n"
+   }
+  ],
+  "tests": [
+   {
+    "input": "abc\n?b*\n",
+    "is_sample": true
+   },
+   {
+    "input": "abc\nab\n",
+    "is_sample": true
+   },
+   {
+    "input": "baa\n?bab\n",
+    "is_sample": false
+   },
+   {
+    "input": "ab\n?a\n",
+    "is_sample": false
+   },
+   {
+    "input": "baa\n*\n",
+    "is_sample": false
+   },
+   {
+    "input": "b\nb*?\n",
+    "is_sample": false
+   },
+   {
+    "input": "a\n?a*b\n",
+    "is_sample": false
+   },
+   {
+    "input": "babb\nbaa?\n",
+    "is_sample": false
+   }
+  ],
+  "hints": [
+   {
+    "level": 1,
+    "title": "توجيه عام",
+    "text": "كل حرف في النمط بيستهلك جزء من النص، و * ممكن يستهلك أي طول."
+   },
+   {
+    "level": 2,
+    "title": "أقرب للحل",
+    "text": "dp[i][j] يعني أول i حرف من النص يطابق أول j حرف من النمط."
+   },
+   {
+    "level": 3,
+    "title": "شبه الحل",
+    "text": "لو النمط * فـ dp[i][j] = dp[i][j-1] أو dp[i-1][j]، ولو ? أو حرف متساوي dp[i][j] = dp[i-1][j-1]."
+   }
+  ],
+  "solution": "const raw = require('fs').readFileSync(0, 'utf8').trim().split('\\n').map((l) => l.trim());\nconst s = raw[0], p = raw[1];\nconst n = s.length, m = p.length;\nconst dp = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(false));\ndp[0][0] = true;\nfor (let j = 1; j <= m; j += 1) if (p[j - 1] === '*') dp[0][j] = dp[0][j - 1];\nfor (let i = 1; i <= n; i += 1) for (let j = 1; j <= m; j += 1) {\n  const pc = p[j - 1];\n  if (pc === '*') dp[i][j] = dp[i][j - 1] || dp[i - 1][j];\n  else if (pc === '?' || pc === s[i - 1]) dp[i][j] = dp[i - 1][j - 1];\n}\nconsole.log(dp[n][m] ? 'YES' : 'NO');\n",
+  "brute": "const raw = require('fs').readFileSync(0, 'utf8').trim().split('\\n').map((l) => l.trim());\nconst s = raw[0], p = raw[1];\nconst rec = (i, j) => {\n  if (j === p.length) return i === s.length;\n  if (p[j] === '*') {\n    for (let k = i; k <= s.length; k += 1) if (rec(k, j + 1)) return true;\n    return false;\n  }\n  if (i === s.length) return false;\n  if (p[j] === '?' || p[j] === s[i]) return rec(i + 1, j + 1);\n  return false;\n};\nconsole.log(rec(0, 0) ? 'YES' : 'NO');\n",
+  "statement_en": "## Problem\n\nYou are given a string and a pattern, and the pattern may hold normal letters plus ? and *.\nThe mark ? matches exactly one character, and * matches any number of characters including none.\nPrint YES when the pattern matches the whole string from start to end and NO otherwise.",
+  "input_format_en": "The first line holds the string. The second line holds the pattern.",
+  "output_format_en": "Print YES or NO.",
+  "constraints_en": [
+   "1 ≤ length of the string and pattern ≤ 300",
+   "The pattern holds lowercase letters plus ? and * only",
+   "Time limit: 1 second",
+   "Memory limit: 256 megabytes"
+  ]
+ },
+ {
+  "slug": "can-be-palindrome-by-deleting-one",
+  "code": "A",
+  "title": "ينفع متناظر بحذف حرف؟",
+  "title_en": "Palindrome After One Deletion",
+  "topic": "Strings",
+  "difficulty": "Medium",
+  "statement_ar": "## المسألة\n\nعندك نص مكوّن من حروف إنجليزي صغيرة، ومطلوب تعرف إذا كان ينفع يبقى متناظر بحذف حرف واحد على الأكثر.\nمسموح تحذف حرف واحد أو ولا حرف خالص، ومش مسموح تغير ترتيب الباقي.\nاطبع YES لو ينفع، و NO لو مش ينفع.",
+  "input_format": "سطر واحد فيه نص مكوّن من حروف إنجليزي صغيرة.",
+  "output_format": "اطبع YES أو NO.",
+  "constraints": [
+   "1 ≤ طول النص ≤ 2000",
+   "النص حروف إنجليزي صغيرة بس",
+   "الزمن المتاح: 1 ثانية",
+   "الذاكرة المتاحة: 256 ميجابايت"
+  ],
+  "points": 200,
+  "samples": [
+   {
+    "input": "abca\n",
+    "output": "YES\n"
+   },
+   {
+    "input": "abc\n",
+    "output": "NO\n"
+   }
+  ],
+  "tests": [
+   {
+    "input": "abca\n",
+    "is_sample": true
+   },
+   {
+    "input": "abc\n",
+    "is_sample": true
+   },
+   {
+    "input": "abca\n",
+    "is_sample": false
+   },
+   {
+    "input": "baaccc\n",
+    "is_sample": false
+   },
+   {
+    "input": "b\n",
+    "is_sample": false
+   },
+   {
+    "input": "ab\n",
+    "is_sample": false
+   },
+   {
+    "input": "bacbbbc\n",
+    "is_sample": false
+   },
+   {
+    "input": "a\n",
+    "is_sample": false
+   }
+  ],
+  "hints": [
+   {
+    "level": 1,
+    "title": "توجيه عام",
+    "text": "قارن الحروف من الطرفين، وأول اختلاف هو المكان اللي فيه الحذف."
+   },
+   {
+    "level": 2,
+    "title": "أقرب للحل",
+    "text": "عند أول اختلاف، جرب تحذف من الشمال أو من اليمين وشوف الباقي متناظر ولا لأ."
+   },
+   {
+    "level": 3,
+    "title": "شبه الحل",
+    "text": "لو الطرفين متساويين كمّل للداخل، ولو مختلفين جرب الطريقين مرة واحدة."
+   }
+  ],
+  "solution": "const s = require('fs').readFileSync(0, 'utf8').trim();\nconst isPal = (t) => { let i = 0, j = t.length - 1; while (i < j) { if (t[i] !== t[j]) return false; i += 1; j -= 1; } return true; };\nlet ans = 'YES';\nfor (let i = 0; i < s.length; i += 1) {\n  const t = s.slice(0, i) + s.slice(i + 1);\n  if (isPal(t)) { ans = 'YES'; break; }\n  ans = 'NO';\n}\nconsole.log(isPal(s) ? 'YES' : ans);\n",
+  "brute": "const s = require('fs').readFileSync(0, 'utf8').trim();\nconst isPal = (t) => t === t.split('').reverse().join('');\nlet ok = isPal(s);\nfor (let i = 0; i < s.length; i += 1) if (isPal(s.slice(0, i) + s.slice(i + 1))) ok = true;\nconsole.log(ok ? 'YES' : 'NO');\n",
+  "statement_en": "## Problem\n\nYou are given a string of lowercase English letters and must decide whether it can become a palindrome by deleting at most one letter.\nYou may delete one letter or none, and the order of the rest may not change.\nPrint YES when it is possible and NO otherwise.",
+  "input_format_en": "A single line holding a string of lowercase English letters.",
+  "output_format_en": "Print YES or NO.",
+  "constraints_en": [
+   "1 ≤ length of the string ≤ 2000",
+   "The string holds lowercase English letters only",
+   "Time limit: 1 second",
+   "Memory limit: 256 megabytes"
+  ]
+ },
+ {
+  "slug": "count-anagram-pairs",
+  "code": "A",
+  "title": "عدد أزواج الأناجرام",
+  "title_en": "Anagram Pairs",
+  "topic": "Strings",
+  "difficulty": "Medium",
+  "statement_ar": "## المسألة\n\nعندك n كلمة، ومطلوب عدد أزواج الكلمات اللي أناجرام لبعض.\nالزوج بيتحدد بموضعين مختلفين، فلو نفس الكلمة متكررة كل زوج منهم بيتحسب لوحده.\nاطبع عدد الأزواج، والعدد ممكن يكون كبير فاطبعه كعدد صحيح عادي.",
+  "input_format": "السطر الأول فيه n. بعد كده n سطر، كل سطر فيه كلمة.",
+  "output_format": "اطبع عدد صحيح واحد: عدد الأزواج.",
+  "constraints": [
+   "1 ≤ n ≤ 10^5",
+   "كل كلمة حروف إنجليزي صغيرة",
+   "الزمن المتاح: 1 ثانية",
+   "الذاكرة المتاحة: 256 ميجابايت"
+  ],
+  "points": 200,
+  "samples": [
+   {
+    "input": "4\nab\nba\nabc\nba\n",
+    "output": "3\n"
+   },
+   {
+    "input": "2\nab\ncd\n",
+    "output": "0\n"
+   }
+  ],
+  "tests": [
+   {
+    "input": "4\nab\nba\nabc\nba\n",
+    "is_sample": true
+   },
+   {
+    "input": "2\nab\ncd\n",
+    "is_sample": true
+   },
+   {
+    "input": "3\naa\naab\nab\n",
+    "is_sample": false
+   },
+   {
+    "input": "1\nab\n",
+    "is_sample": false
+   },
+   {
+    "input": "1\nb\n",
+    "is_sample": false
+   },
+   {
+    "input": "4\nab\nab\naab\nabb\n",
+    "is_sample": false
+   },
+   {
+    "input": "1\na\n",
+    "is_sample": false
+   },
+   {
+    "input": "3\nabb\nbb\nbbb\n",
+    "is_sample": false
+   }
+  ],
+  "hints": [
+   {
+    "level": 1,
+    "title": "توجيه عام",
+    "text": "المفتاح المشترك هو الحروف مرتبة."
+   },
+   {
+    "level": 2,
+    "title": "أقرب للحل",
+    "text": "عدّ الكلمات لكل مفتاح، وبعدها احسب التوافيق لكل مجموعة."
+   },
+   {
+    "level": 3,
+    "title": "شبه الحل",
+    "text": "لكل مفتاح بعدد c، زوّد الجواب بـ c*(c-1)/2."
+   }
+  ],
+  "solution": "const raw = require('fs').readFileSync(0, 'utf8').trim().split('\\n').map((l) => l.trim());\nconst n = Number(raw[0]);\nconst cnt = new Map();\nfor (let i = 1; i <= n; i += 1) {\n  const k = raw[i].split('').sort().join('');\n  cnt.set(k, (cnt.get(k) || 0) + 1);\n}\nlet ans = 0;\nfor (const c of cnt.values()) ans += (c * (c - 1)) / 2;\nconsole.log(ans);\n",
+  "brute": "const raw = require('fs').readFileSync(0, 'utf8').trim().split('\\n').map((l) => l.trim());\nconst n = Number(raw[0]);\nconst words = raw.slice(1, 1 + n).map((w) => w.split('').sort().join(''));\nlet ans = 0;\nfor (let i = 0; i < n; i += 1) for (let j = i + 1; j < n; j += 1) if (words[i] === words[j]) ans += 1;\nconsole.log(ans);\n",
+  "statement_en": "## Problem\n\nYou are given n words and need the number of pairs of words that are anagrams of each other.\nA pair is fixed by two different positions, so a repeated word gives a separate pair for each combination.\nPrint the number of pairs as a plain integer, since it can be large.",
+  "input_format_en": "The first line has n. Each of the next n lines holds one word.",
+  "output_format_en": "Print a single integer: the number of pairs.",
+  "constraints_en": [
+   "1 ≤ n ≤ 10^5",
+   "Every word holds lowercase English letters",
+   "Time limit: 1 second",
+   "Memory limit: 256 megabytes"
+  ]
+ },
+ {
+  "slug": "sort-words-by-length-then-alphabet",
+  "code": "A",
+  "title": "ترتيب الكلمات",
+  "title_en": "Sort Words",
+  "topic": "Strings",
+  "difficulty": "Easy",
+  "statement_ar": "## المسألة\n\nعندك سطر فيه كلمات إنجليزي مفصولة بمسافة واحدة، ومطلوب ترتبهم بطريقة محددة.\nالأقصر الأول، ولو كلمتين ليهم نفس الطول الأصغر أبجديًا بيجي الأول.\nاطبع الكلمات مرتبة بالشكل ده، ومفيش كلمات متكررة في السطر.",
+  "input_format": "سطر واحد فيه كلمات إنجليزي مفصولة بمسافات واحدة.",
+  "output_format": "اطبع الكلمات مرتبة بالطول ثم أبجديًا.",
+  "constraints": [
+   "1 ≤ طول السطر ≤ 10^5",
+   "الكلمات حروف إنجليزي صغيرة بس",
+   "الزمن المتاح: 1 ثانية",
+   "الذاكرة المتاحة: 256 ميجابايت"
+  ],
+  "points": 100,
+  "samples": [
+   {
+    "input": "bbb a cc\n",
+    "output": "a cc bbb\n"
+   },
+   {
+    "input": "solo\n",
+    "output": "solo\n"
+   }
+  ],
+  "tests": [
+   {
+    "input": "bbb a cc\n",
+    "is_sample": true
+   },
+   {
+    "input": "solo\n",
+    "is_sample": true
+   },
+   {
+    "input": "cbc\n",
+    "is_sample": false
+   },
+   {
+    "input": "b\n",
+    "is_sample": false
+   },
+   {
+    "input": "acbb caca b abb\n",
+    "is_sample": false
+   },
+   {
+    "input": "cc\n",
+    "is_sample": false
+   },
+   {
+    "input": "acb bbcb bac\n",
+    "is_sample": false
+   },
+   {
+    "input": "b cbb abc aacc\n",
+    "is_sample": false
+   }
+  ],
+  "hints": [
+   {
+    "level": 1,
+    "title": "توجيه عام",
+    "text": "مقارنة واحدة بتحتوي على شرطين."
+   },
+   {
+    "level": 2,
+    "title": "أقرب للحل",
+    "text": "الطول الأول، ولو متساوي قارن الحروف أبجديًا."
+   },
+   {
+    "level": 3,
+    "title": "شبه الحل",
+    "text": "sort بمقارنة (الطول ثم النص)."
+   }
+  ],
+  "solution": "const s = require('fs').readFileSync(0, 'utf8').trim();\nconst words = s.split(/\\s+/);\nwords.sort((a, b) => (a.length - b.length) || (a < b ? -1 : a > b ? 1 : 0));\nconsole.log(words.join(' '));\n",
+  "brute": "const s = require('fs').readFileSync(0, 'utf8').trim();\nconst words = s.split(' ');\nfor (let i = 0; i < words.length; i += 1) for (let j = i + 1; j < words.length; j += 1) {\n  const a = words[i], b = words[j];\n  const swap = a.length > b.length || (a.length === b.length && a > b);\n  if (swap) { words[i] = b; words[j] = a; }\n}\nconsole.log(words.join(' '));\n",
+  "statement_en": "## Problem\n\nYou are given a line of English words separated by single spaces and must order them in a specific way.\nThe shortest word comes first, and when two words share a length the alphabetically smaller one comes first.\nPrint the words in that order; the line holds no repeated words.",
+  "input_format_en": "A single line holding English words separated by single spaces.",
+  "output_format_en": "Print the words ordered by length, then alphabetically.",
+  "constraints_en": [
+   "1 ≤ length of the line ≤ 10^5",
+   "The words hold lowercase English letters only",
+   "Time limit: 1 second",
+   "Memory limit: 256 megabytes"
+  ]
+ },
+ {
+  "slug": "count-vowels-per-window",
+  "code": "A",
+  "title": "حروف العلة في كل نافذة",
+  "title_en": "Vowels in Every Window",
+  "topic": "Strings",
+  "difficulty": "Medium",
+  "statement_ar": "## المسألة\n\nعندك نص مكوّن من حروف إنجليزي صغيرة وعدد k، وعايز عدد حروف العلة في كل نافذة من k حرف متصل.\nحروف العلة هي a و e و i و o و u، وباقي الحروف مش بتتحسب.\nاطبع العدد لكل نافذة بالترتيب، وعدد النوافذ طول النص ناقص k زائد واحد.",
+  "input_format": "السطر الأول فيه k. السطر الثاني فيه النص.",
+  "output_format": "اطبع عدد حروف العلة لكل نافذة مفصولة بمسافات.",
+  "constraints": [
+   "1 ≤ k ≤ طول النص ≤ 10^5",
+   "النص حروف إنجليزي صغيرة بس",
+   "الزمن المتاح: 1 ثانية",
+   "الذاكرة المتاحة: 256 ميجابايت"
+  ],
+  "points": 200,
+  "samples": [
+   {
+    "input": "3\nbanana\n",
+    "output": "1 2 1 2\n"
+   },
+   {
+    "input": "1\nxyz\n",
+    "output": "0 0 0\n"
+   }
+  ],
+  "tests": [
+   {
+    "input": "3\nbanana\n",
+    "is_sample": true
+   },
+   {
+    "input": "1\nxyz\n",
+    "is_sample": true
+   },
+   {
+    "input": "1\noo\n",
+    "is_sample": false
+   },
+   {
+    "input": "4\neboioce\n",
+    "is_sample": false
+   },
+   {
+    "input": "1\nc\n",
+    "is_sample": false
+   },
+   {
+    "input": "5\niddab\n",
+    "is_sample": false
+   },
+   {
+    "input": "2\noddidbdo\n",
+    "is_sample": false
+   },
+   {
+    "input": "2\nccooiboo\n",
+    "is_sample": false
+   }
+  ],
+  "hints": [
+   {
+    "level": 1,
+    "title": "توجيه عام",
+    "text": "النوافذ المتتالية بتشترك في معظم حروفها."
+   },
+   {
+    "level": 2,
+    "title": "أقرب للحل",
+    "text": "احسب عدد أول نافذة، وبعدها اطرح الحرف الخارج وزوّد الداخل."
+   },
+   {
+    "level": 3,
+    "title": "شبه الحل",
+    "text": "لكل خطوة: cnt -= isVowel(خارج) و cnt += isVowel(داخل)، واطبع cnt."
+   }
+  ],
+  "solution": "const raw = require('fs').readFileSync(0, 'utf8').trim().split('\\n').map((l) => l.trim());\nconst k = Number(raw[0]);\nconst s = raw[1];\nconst isV = (ch) => 'aeiou'.includes(ch);\nlet cur = 0;\nfor (let i = 0; i < k; i += 1) if (isV(s[i])) cur += 1;\nconst out = [cur];\nfor (let i = k; i < s.length; i += 1) { if (isV(s[i - k])) cur -= 1; if (isV(s[i])) cur += 1; out.push(cur); }\nconsole.log(out.join(' '));\n",
+  "brute": "const raw = require('fs').readFileSync(0, 'utf8').trim().split('\\n').map((l) => l.trim());\nconst k = Number(raw[0]);\nconst s = raw[1];\nconst out = [];\nfor (let i = 0; i + k <= s.length; i += 1) {\n  let c = 0;\n  for (let j = i; j < i + k; j += 1) if ('aeiou'.includes(s[j])) c += 1;\n  out.push(c);\n}\nconsole.log(out.join(' '));\n",
+  "statement_en": "## Problem\n\nYou are given a string of lowercase English letters and a number k, and you need the vowel count of every window of k consecutive letters.\nThe vowels are a, e, i, o and u, and other letters do not count.\nPrint the count for every window in order; there are n - k + 1 windows.",
+  "input_format_en": "The first line holds k. The second line holds the string.",
+  "output_format_en": "Print the vowel count of every window, separated by spaces.",
+  "constraints_en": [
+   "1 ≤ k ≤ length of the string ≤ 10^5",
+   "The string holds lowercase English letters only",
+   "Time limit: 1 second",
+   "Memory limit: 256 megabytes"
+  ]
+ },
+ {
+  "slug": "first-unique-in-window",
+  "code": "A",
+  "title": "أول حرف مميز في نافذة",
+  "title_en": "First Unique in a Window",
+  "topic": "Strings",
+  "difficulty": "Medium",
+  "statement_ar": "## المسألة\n\nعندك نص مكوّن من حروف إنجليزي صغيرة وعدد k، ولكل نافذة من k حرف عايز أول حرف فيها بيظهر مرة واحدة جوه النافذة.\nالأول معناه الأقرب لبداية النافذة، والحرف المتكرر جوه النافذة مش بيتحسب.\nاطبع الحرف لكل نافذة، ولو مفيش حرف مميز في نافذة اطبع - لكل واحدة منهم.",
+  "input_format": "السطر الأول فيه k. السطر الثاني فيه النص.",
+  "output_format": "اطبع الحرف المطلوب لكل نافذة مفصولة بمسافات.",
+  "constraints": [
+   "1 ≤ k ≤ طول النص ≤ 2000",
+   "النص حروف إنجليزي صغيرة بس",
+   "الزمن المتاح: 1 ثانية",
+   "الذاكرة المتاحة: 256 ميجابايت"
+  ],
+  "points": 200,
+  "samples": [
+   {
+    "input": "3\nabadab\n",
+    "output": "b b d d\n"
+   },
+   {
+    "input": "1\nabc\n",
+    "output": "a b c\n"
+   }
+  ],
+  "tests": [
+   {
+    "input": "3\nabadab\n",
+    "is_sample": true
+   },
+   {
+    "input": "1\nabc\n",
+    "is_sample": true
+   },
+   {
+    "input": "4\nbdcdbaa\n",
+    "is_sample": false
+   },
+   {
+    "input": "1\na\n",
+    "is_sample": false
+   },
+   {
+    "input": "5\ncaddd\n",
+    "is_sample": false
+   },
+   {
+    "input": "2\ndcddcbcd\n",
+    "is_sample": false
+   },
+   {
+    "input": "2\nddcdddba\n",
+    "is_sample": false
+   },
+   {
+    "input": "3\nabcd\n",
+    "is_sample": false
+   }
+  ],
+  "hints": [
+   {
+    "level": 1,
+    "title": "توجيه عام",
+    "text": "كل نافذة محتاجة عدّ حروفها الخاص."
+   },
+   {
+    "level": 2,
+    "title": "أقرب للحل",
+    "text": "العدّ من الأول لكل نافذة مقبول هنا لأن الطول صغير."
+   },
+   {
+    "level": 3,
+    "title": "شبه الحل",
+    "text": "لكل نافذة، عدّ حروفها ثم ابحث عن أول حرف عدّه 1."
+   }
+  ],
+  "solution": "const raw = require('fs').readFileSync(0, 'utf8').trim().split('\\n').map((l) => l.trim());\nconst k = Number(raw[0]);\nconst s = raw[1];\nconst out = [];\nfor (let i = 0; i + k <= s.length; i += 1) {\n  const cnt = new Map();\n  for (let j = i; j < i + k; j += 1) cnt.set(s[j], (cnt.get(s[j]) || 0) + 1);\n  let ch = '-';\n  for (let j = i; j < i + k; j += 1) if (cnt.get(s[j]) === 1) { ch = s[j]; break; }\n  out.push(ch);\n}\nconsole.log(out.join(' '));\n",
+  "brute": "const raw = require('fs').readFileSync(0, 'utf8').trim().split('\\n').map((l) => l.trim());\nconst k = Number(raw[0]);\nconst s = raw[1];\nconst out = [];\nfor (let i = 0; i + k <= s.length; i += 1) {\n  const w = s.slice(i, i + k);\n  let ch = '-';\n  for (const c of w) {\n    let n = 0;\n    for (const d of w) if (d === c) n += 1;\n    if (n === 1) { ch = c; break; }\n  }\n  out.push(ch);\n}\nconsole.log(out.join(' '));\n",
+  "statement_en": "## Problem\n\nYou are given a string of lowercase English letters and a number k, and for every window of k letters you need the first letter appearing once inside that window.\nFirst means closest to the start of the window, and a letter repeated inside the window does not count.\nPrint the letter for every window, and print - for a window with no unique letter.",
+  "input_format_en": "The first line holds k. The second line holds the string.",
+  "output_format_en": "Print the required letter for every window, separated by spaces.",
+  "constraints_en": [
+   "1 ≤ k ≤ length of the string ≤ 2000",
+   "The string holds lowercase English letters only",
+   "Time limit: 1 second",
+   "Memory limit: 256 megabytes"
+  ]
+ },
+ {
+  "slug": "longest-word-from-letters",
+  "code": "A",
+  "title": "أطول كلمة من الحروف المتاحة",
+  "title_en": "Longest Word From Letters",
+  "topic": "Strings",
+  "difficulty": "Easy",
+  "statement_ar": "## المسألة\n\nعندك نص فيه حروف متاحة، وقائمة كلمات، ومطلوب أطول كلمة من القائمة ممكن تتكون من الحروف دي.\nالحرف المتاح بيتستخدم بعدد مرات ظهوره، فلو فيه حرف واحد بس متاح مش ممكن تاخده مرتين.\nاطبع أطول كلمة ممكنة، ولو فيه أكتر من كلمة بنفس الطول اطبع الأصغر أبجديًا، ولو مفيش كلمة اطبع سطر فاضي.",
+  "input_format": "السطر الأول فيه الحروف المتاحة. السطر التاني فيه عدد الكلمات m. بعدهم m سطر، كل سطر فيه كلمة.",
+  "output_format": "اطبع أطول كلمة ممكنة (ممكن يكون سطر فاضي).",
+  "constraints": [
+   "1 ≤ طول الحروف المتاحة ≤ 10^4",
+   "1 ≤ m ≤ 1000",
+   "كل الكلمات حروف إنجليزي صغيرة",
+   "الزمن المتاح: 1 ثانية",
+   "الذاكرة المتاحة: 256 ميجابايت"
+  ],
+  "points": 100,
+  "samples": [
+   {
+    "input": "abcde\n3\nab\nabc\nzzz\n",
+    "output": "abc\n"
+   },
+   {
+    "input": "aaa\n2\naa\nb\n",
+    "output": "aa\n"
+   }
+  ],
+  "tests": [
+   {
+    "input": "abcde\n3\nab\nabc\nzzz\n",
+    "is_sample": true
+   },
+   {
+    "input": "aaa\n2\naa\nb\n",
+    "is_sample": true
+   },
+   {
+    "input": "abbcbbbabc\n4\na\ncca\nca\ncac\n",
+    "is_sample": false
+   },
+   {
+    "input": "accbbbcbbc\n4\nccc\na\ncb\nc\n",
+    "is_sample": false
+   },
+   {
+    "input": "cbaabc\n4\nc\nbcc\nba\nacb\n",
+    "is_sample": false
+   },
+   {
+    "input": "baca\n1\nab\n",
+    "is_sample": false
+   },
+   {
+    "input": "acc\n4\nc\nccc\nc\ncb\n",
+    "is_sample": false
+   },
+   {
+    "input": "bbcbcaaaa\n2\naa\nac\n",
+    "is_sample": false
+   }
+  ],
+  "hints": [
+   {
+    "level": 1,
+    "title": "توجيه عام",
+    "text": "كل كلمة محتاجة فحص: هل حروفها متوفرة بعدد كافٍ؟"
+   },
+   {
+    "level": 2,
+    "title": "أقرب للحل",
+    "text": "عدّ الحروف المتاحة مرة واحدة، وقارن مع عدّ كل كلمة."
+   },
+   {
+    "level": 3,
+    "title": "شبه الحل",
+    "text": "لكل كلمة، احسب عدّ حروفها وقارنه بالمتاح، وخد الأطول ثم الأصغر أبجديًا."
+   }
+  ],
+  "solution": "const raw = require('fs').readFileSync(0, 'utf8').trim().split('\\n').map((l) => l.trim());\nconst avail = new Map();\nfor (const ch of raw[0]) avail.set(ch, (avail.get(ch) || 0) + 1);\nconst m = Number(raw[1]);\nconst words = raw.slice(2, 2 + m);\nlet best = '';\nfor (const w of words) {\n  const need = new Map();\n  for (const ch of w) need.set(ch, (need.get(ch) || 0) + 1);\n  let ok = true;\n  for (const [ch, c] of need) if ((avail.get(ch) || 0) < c) ok = false;\n  if (ok && (w.length > best.length || (w.length === best.length && w < best))) best = w;\n}\nconsole.log(best);\n",
+  "brute": "const raw = require('fs').readFileSync(0, 'utf8').trim().split('\\n').map((l) => l.trim());\nconst avail = raw[0];\nconst m = Number(raw[1]);\nconst words = raw.slice(2, 2 + m);\nlet best = '';\nfor (const w of words) {\n  const pool = avail.split('');\n  let ok = true;\n  for (const ch of w) {\n    const i = pool.indexOf(ch);\n    if (i === -1) ok = false; else pool.splice(i, 1);\n  }\n  if (ok && (w.length > best.length || (w.length === best.length && w < best))) best = w;\n}\nconsole.log(best);\n",
+  "statement_en": "## Problem\n\nYou are given a string of available letters and a list of words, and need the longest word from the list that can be built from those letters.\nAn available letter is used as many times as it appears, so one copy of a letter cannot be used twice.\nPrint the longest possible word; when several share the longest length print the alphabetically smallest, and print an empty line when no word fits.",
+  "input_format_en": "The first line holds the available letters. The second line holds the number of words m, and each of the next m lines holds one word.",
+  "output_format_en": "Print the longest possible word, which may be an empty line.",
+  "constraints_en": [
+   "1 ≤ length of the available letters ≤ 10^4",
+   "1 ≤ m ≤ 1000",
+   "Every word holds lowercase English letters",
+   "Time limit: 1 second",
+   "Memory limit: 256 megabytes"
+  ]
+ },
+ {
+  "slug": "word-with-all-vowels-in-order",
+  "code": "A",
+  "title": "كلمة فيها حروف العلة بالترتيب",
+  "title_en": "Vowels in Order",
+  "topic": "Strings",
+  "difficulty": "Easy",
+  "statement_ar": "## المسألة\n\nعندك نص مكوّن من حروف إنجليزي صغيرة، ومطلوب عدد الكلمات اللي فيها حروف العلة الخمسة بترتيبهم.\nحروف العلة هي a ثم e ثم i ثم o ثم u، ولازم يظهروا بنفس الترتيب ده في الكلمة.\nاطبع عدد الكلمات اللي تحقق الشرط، والحروف التانية مش مؤثرة.",
+  "input_format": "سطر واحد فيه كلمات إنجليزي مفصولة بمسافات واحدة.",
+  "output_format": "اطبع عدد صحيح واحد: عدد الكلمات.",
+  "constraints": [
+   "1 ≤ طول السطر ≤ 10^5",
+   "الكلمات حروف إنجليزي صغيرة بس",
+   "الزمن المتاح: 1 ثانية",
+   "الذاكرة المتاحة: 256 ميجابايت"
+  ],
+  "points": 100,
+  "samples": [
+   {
+    "input": "abcdeiou xaeiou aeiou\n",
+    "output": "3\n"
+   },
+   {
+    "input": "aeiou\n",
+    "output": "1\n"
+   }
+  ],
+  "tests": [
+   {
+    "input": "abcdeiou xaeiou aeiou\n",
+    "is_sample": true
+   },
+   {
+    "input": "aeiou\n",
+    "is_sample": true
+   },
+   {
+    "input": "c udcc iaddii udeida\n",
+    "is_sample": false
+   },
+   {
+    "input": "baiud cb\n",
+    "is_sample": false
+   },
+   {
+    "input": "aeeb\n",
+    "is_sample": false
+   },
+   {
+    "input": "de\n",
+    "is_sample": false
+   },
+   {
+    "input": "cuei e ue c\n",
+    "is_sample": false
+   },
+   {
+    "input": "cbd\n",
+    "is_sample": false
+   }
+  ],
+  "hints": [
+   {
+    "level": 1,
+    "title": "توجيه عام",
+    "text": "الترتيب مهم، فمش كفاية إن الحروف موجودة."
+   },
+   {
+    "level": 2,
+    "title": "أقرب للحل",
+    "text": "لكل كلمة، امشي على حروفها وطابق a ثم e ثم i ثم o ثم u بالترتيب."
+   },
+   {
+    "level": 3,
+    "title": "شبه الحل",
+    "text": "مؤشر على حرف العلة المطلوب: كل ما تلاقيه قدم المؤشر، ولو خلصت الخمسة الكلمة مقبولة."
+   }
+  ],
+  "solution": "const s = require('fs').readFileSync(0, 'utf8').trim();\nconst want = 'aeiou';\nlet c = 0;\nfor (const w of s.split(/\\s+/)) {\n  let k = 0;\n  for (const ch of w) if (k < 5 && ch === want[k]) k += 1;\n  if (k === 5) c += 1;\n}\nconsole.log(c);\n",
+  "brute": "const s = require('fs').readFileSync(0, 'utf8').trim();\nconst want = 'aeiou';\nlet c = 0;\nfor (const w of s.split(' ')) {\n  let pos = -1, ok = true;\n  for (const ch of want) {\n    const next = w.indexOf(ch, pos + 1);\n    if (next <= pos) ok = false; else pos = next;\n  }\n  if (ok) c += 1;\n}\nconsole.log(c);\n",
+  "statement_en": "## Problem\n\nYou are given a string of lowercase English letters and need how many words contain all five vowels in order.\nThe vowels are a then e then i then o then u, and they must appear in that order inside the word.\nPrint how many words satisfy the condition; other letters do not matter.",
+  "input_format_en": "A single line holding English words separated by single spaces.",
+  "output_format_en": "Print a single integer: the number of words.",
+  "constraints_en": [
+   "1 ≤ length of the line ≤ 10^5",
+   "The words hold lowercase English letters only",
+   "Time limit: 1 second",
+   "Memory limit: 256 megabytes"
+  ]
+ },
+ {
+  "slug": "longest-word-with-two-halves",
+  "code": "A",
+  "title": "أطول كلمة نصها يساوي نصها",
+  "title_en": "Longest Word With Equal Halves",
+  "topic": "Strings",
+  "difficulty": "Easy",
+  "statement_ar": "## المسألة\n\nعندك سطر فيه كلمات إنجليزي، ومطلوب أطول كلمة ممكن تتقسم نصين متساويين في الحروف.\nالكلمة لازم يكون طولها زوجي، ونصها الأول يساوي نصها التاني بالظبط.\nاطبع أطول كلمة كده، ولو مفيش اطبع سطر فاضي.",
+  "input_format": "سطر واحد فيه كلمات إنجليزي مفصولة بمسافات واحدة.",
+  "output_format": "اطبع أطول كلمة تحقق الشرط (ممكن يكون سطر فاضي).",
+  "constraints": [
+   "1 ≤ طول السطر ≤ 10^5",
+   "الكلمات حروف إنجليزي صغيرة بس",
+   "الزمن المتاح: 1 ثانية",
+   "الذاكرة المتاحة: 256 ميجابايت"
+  ],
+  "points": 100,
+  "samples": [
+   {
+    "input": "abcabc abab xyz\n",
+    "output": "abcabc\n"
+   },
+   {
+    "input": "aabb\n",
+    "output": "\n"
+   }
+  ],
+  "tests": [
+   {
+    "input": "abcabc abab xyz\n",
+    "is_sample": true
+   },
+   {
+    "input": "aabb\n",
+    "is_sample": true
+   },
+   {
+    "input": "cc a ccb\n",
+    "is_sample": false
+   },
+   {
+    "input": "bb\n",
+    "is_sample": false
+   },
+   {
+    "input": "aa c c cbac\n",
+    "is_sample": false
+   },
+   {
+    "input": "bbbb a a\n",
+    "is_sample": false
+   },
+   {
+    "input": "abcabc ccb abcb c\n",
+    "is_sample": false
+   },
+   {
+    "input": "bbcbbc b\n",
+    "is_sample": false
+   }
+  ],
+  "hints": [
+   {
+    "level": 1,
+    "title": "توجيه عام",
+    "text": "الطول الزوجي شرط أول."
+   },
+   {
+    "level": 2,
+    "title": "أقرب للحل",
+    "text": "بعد كده قارن النص الأول بالنص التاني."
+   },
+   {
+    "level": 3,
+    "title": "شبه الحل",
+    "text": "لكل كلمة بطول زوجي، قارن نصها الأول بنصها التاني وخد الأطول."
+   }
+  ],
+  "solution": "const s = require('fs').readFileSync(0, 'utf8').trim();\nlet best = '';\nfor (const w of s.split(/\\s+/)) {\n  if (w.length % 2 === 0 && w.slice(0, w.length / 2) === w.slice(w.length / 2) && w.length > best.length) best = w;\n}\nconsole.log(best);\n",
+  "brute": "const s = require('fs').readFileSync(0, 'utf8').trim();\nlet best = '';\nfor (const w of s.split(' ')) {\n  if (w.length % 2 !== 0) continue;\n  const h = w.length / 2;\n  let ok = true;\n  for (let i = 0; i < h; i += 1) if (w[i] !== w[h + i]) ok = false;\n  if (ok && w.length > best.length) best = w;\n}\nconsole.log(best);\n",
+  "statement_en": "## Problem\n\nYou are given a line of English words and need the longest word that splits into two equal halves with the same letters.\nThe word must have an even length, and its first half must equal its second half exactly.\nPrint the longest such word, and print an empty line when there is none.",
+  "input_format_en": "A single line holding English words separated by single spaces.",
+  "output_format_en": "Print the longest matching word, which may be an empty line.",
+  "constraints_en": [
+   "1 ≤ length of the line ≤ 10^5",
+   "The words hold lowercase English letters only",
+   "Time limit: 1 second",
+   "Memory limit: 256 megabytes"
+  ]
+ },
+ {
+  "slug": "count-one-letter",
+  "code": "A",
+  "title": "عدّ حرف معين",
+  "title_en": "Count One Letter",
+  "topic": "Strings",
+  "difficulty": "Easy",
+  "statement_ar": "## المسألة\n\nعندك نص مكوّن من حروف إنجليزي صغيرة وحرف واحد x، ومطلوب عدد مرات ظهور الحرف x في النص.\nالعدّ بيحسب كل موضع فيه الحرف x، والحروف التانية مش بتدخل في العدّ.\nاطبع عدد المرات، ولو الحرف مش موجود اطبع 0.",
+  "input_format": "السطر الأول فيه الحرف x. السطر الثاني فيه النص.",
+  "output_format": "اطبع عدد صحيح واحد: عدد مرات ظهور الحرف.",
+  "constraints": [
+   "1 ≤ طول النص ≤ 10^5",
+   "x حرف إنجليزي صغير",
+   "النص حروف إنجليزي صغيرة بس",
+   "الزمن المتاح: 1 ثانية",
+   "الذاكرة المتاحة: 256 ميجابايت"
+  ],
+  "points": 100,
+  "samples": [
+   {
+    "input": "a\nbanana\n",
+    "output": "3\n"
+   },
+   {
+    "input": "z\nabc\n",
+    "output": "0\n"
+   }
+  ],
+  "tests": [
+   {
+    "input": "a\nbanana\n",
+    "is_sample": true
+   },
+   {
+    "input": "z\nabc\n",
+    "is_sample": true
+   },
+   {
+    "input": "b\ncbcaccbaacaabccc\n",
+    "is_sample": false
+   },
+   {
+    "input": "c\ncbbaabbacbbcacccac\n",
+    "is_sample": false
+   },
+   {
+    "input": "a\ncaaccbcc\n",
+    "is_sample": false
+   },
+   {
+    "input": "a\nbcbaacc\n",
+    "is_sample": false
+   },
+   {
+    "input": "a\ncbccbcacccaabcbcaca\n",
+    "is_sample": false
+   },
+   {
+    "input": "b\nabcabcbcccaccabac\n",
+    "is_sample": false
+   }
+  ],
+  "hints": [
+   {
+    "level": 1,
+    "title": "توجيه عام",
+    "text": "محتاج تمرة واحدة على النص."
+   },
+   {
+    "level": 2,
+    "title": "أقرب للحل",
+    "text": "قارن كل حرف بالحرف المطلوب."
+   },
+   {
+    "level": 3,
+    "title": "شبه الحل",
+    "text": "عدّاد يزيد كل ما الحرف يساوي x، وبعد اللفة اطبعه."
+   }
+  ],
+  "solution": "const raw = require('fs').readFileSync(0, 'utf8').trim().split('\\n').map((l) => l.trim());\nconst x = raw[0];\nconst s = raw[1];\nlet c = 0;\nfor (const ch of s) if (ch === x) c += 1;\nconsole.log(c);\n",
+  "brute": "const raw = require('fs').readFileSync(0, 'utf8').trim().split('\\n').map((l) => l.trim());\nconst x = raw[0];\nconst s = raw[1];\nconsole.log(s.split('').filter((ch) => ch === x).length);\n",
+  "statement_en": "## Problem\n\nYou are given a string of lowercase English letters and one letter x, and you need how many times x appears in the string.\nEvery position holding x counts, and other letters are ignored.\nPrint the count, and print 0 when the letter never appears.",
+  "input_format_en": "The first line holds the letter x. The second line holds the string.",
+  "output_format_en": "Print a single integer: how many times the letter appears.",
+  "constraints_en": [
+   "1 ≤ length of the string ≤ 10^5",
+   "x is one lowercase English letter",
+   "The string holds lowercase English letters only",
+   "Time limit: 1 second",
+   "Memory limit: 256 megabytes"
+  ]
+ },
+ {
+  "slug": "count-distinct-letters",
+  "code": "A",
+  "title": "عدد الحروف المختلفة",
+  "title_en": "Distinct Letters",
+  "topic": "Strings",
+  "difficulty": "Easy",
+  "statement_ar": "## المسألة\n\nعندك نص مكوّن من حروف إنجليزي صغيرة، ومطلوب عدد الحروف المختلفة اللي فيه.\nالحرف اللي بيتكرر أكتر من مرة بيتحسب مرة واحدة بس، والحروف كلها من a لـ z.\nاطبع عدد الحروف المختلفة. والنص ممكن يكون حرف واحد بس.",
+  "input_format": "سطر واحد فيه نص مكوّن من حروف إنجليزي صغيرة.",
+  "output_format": "اطبع عدد صحيح واحد: عدد الحروف المختلفة.",
+  "constraints": [
+   "1 ≤ طول النص ≤ 10^5",
+   "النص حروف إنجليزي صغيرة بس",
+   "الزمن المتاح: 1 ثانية",
+   "الذاكرة المتاحة: 256 ميجابايت"
+  ],
+  "points": 100,
+  "samples": [
+   {
+    "input": "banana\n",
+    "output": "3\n"
+   },
+   {
+    "input": "a\n",
+    "output": "1\n"
+   }
+  ],
+  "tests": [
+   {
+    "input": "banana\n",
+    "is_sample": true
+   },
+   {
+    "input": "a\n",
+    "is_sample": true
+   },
+   {
+    "input": "ddbaddbdcaabbaacdd\n",
+    "is_sample": false
+   },
+   {
+    "input": "bb\n",
+    "is_sample": false
+   },
+   {
+    "input": "bddab\n",
+    "is_sample": false
+   },
+   {
+    "input": "dcbbbd\n",
+    "is_sample": false
+   },
+   {
+    "input": "bcbddaacaccdbd\n",
+    "is_sample": false
+   },
+   {
+    "input": "ccddcadbcabdcdabc\n",
+    "is_sample": false
+   }
+  ],
+  "hints": [
+   {
+    "level": 1,
+    "title": "توجيه عام",
+    "text": "التكرار مش بيزود العدد."
+   },
+   {
+    "level": 2,
+    "title": "أقرب للحل",
+    "text": "مجموعة الحروف بتخليك تعرف المختلف بسرعة."
+   },
+   {
+    "level": 3,
+    "title": "شبه الحل",
+    "text": "ضيف كل حرف في set، وحجمه هو الجواب."
+   }
+  ],
+  "solution": "const s = require('fs').readFileSync(0, 'utf8').trim();\nconsole.log(new Set(s).size);\n",
+  "brute": "const s = require('fs').readFileSync(0, 'utf8').trim();\nconst seen = [];\nfor (const ch of s) if (!seen.includes(ch)) seen.push(ch);\nconsole.log(seen.length);\n",
+  "statement_en": "## Problem\n\nYou are given a string of lowercase English letters and need the number of distinct letters in it.\nA letter that repeats counts only once, and the letters come from a to z.\nPrint how many distinct letters there are. The string may hold a single letter.",
+  "input_format_en": "A single line holding a string of lowercase English letters.",
+  "output_format_en": "Print a single integer: the number of distinct letters.",
+  "constraints_en": [
+   "1 ≤ length of the string ≤ 10^5",
+   "The string holds lowercase English letters only",
+   "Time limit: 1 second",
+   "Memory limit: 256 megabytes"
+  ]
+ },
+ {
+  "slug": "most-frequent-letter",
+  "code": "A",
+  "title": "أكثر حرف تكرارًا",
+  "title_en": "Most Frequent Letter",
+  "topic": "Strings",
+  "difficulty": "Easy",
+  "statement_ar": "## المسألة\n\nعندك نص مكوّن من حروف إنجليزي صغيرة، ومطلوب الحرف اللي بيتكرر أكتر من غيره.\nلو أكتر من حرف عندهم نفس أعلى عدد تكرار، اطبع أصغرهم أبجديًا.\nاطبع الحرف نفسه مش عدد تكراره. والنص مش فاضي، فدايما فيه حرف أكثر تكرارا.",
+  "input_format": "سطر واحد فيه نص مكوّن من حروف إنجليزي صغيرة.",
+  "output_format": "اطبع الحرف الأكثر تكرارًا (وأصغرهم أبجديًا عند التعادل).",
+  "constraints": [
+   "1 ≤ طول النص ≤ 10^5",
+   "النص حروف إنجليزي صغيرة بس",
+   "الزمن المتاح: 1 ثانية",
+   "الذاكرة المتاحة: 256 ميجابايت"
+  ],
+  "points": 100,
+  "samples": [
+   {
+    "input": "aabbbcc\n",
+    "output": "b\n"
+   },
+   {
+    "input": "zyz\n",
+    "output": "z\n"
+   }
+  ],
+  "tests": [
+   {
+    "input": "aabbbcc\n",
+    "is_sample": true
+   },
+   {
+    "input": "zyz\n",
+    "is_sample": true
+   },
+   {
+    "input": "ac\n",
+    "is_sample": false
+   },
+   {
+    "input": "abcba\n",
+    "is_sample": false
+   },
+   {
+    "input": "ccbccb\n",
+    "is_sample": false
+   },
+   {
+    "input": "cabcabcbcccacc\n",
+    "is_sample": false
+   },
+   {
+    "input": "bcbcbbbacbcacbaac\n",
+    "is_sample": false
+   },
+   {
+    "input": "abbbcb\n",
+    "is_sample": false
+   }
+  ],
+  "hints": [
+   {
+    "level": 1,
+    "title": "توجيه عام",
+    "text": "محتاج تعدّ كل حرف على حدة."
+   },
+   {
+    "level": 2,
+    "title": "أقرب للحل",
+    "text": "بعد العدّ، اختار الأعلى تكرار والأصغر أبجديًا عند التعادل."
+   },
+   {
+    "level": 3,
+    "title": "شبه الحل",
+    "text": "خريطة للعدّ ثم مقارنة بـ (العدد تنازلي، الحرف تصاعدي)."
+   }
+  ],
+  "solution": "const s = require('fs').readFileSync(0, 'utf8').trim();\nconst cnt = new Map();\nfor (const ch of s) cnt.set(ch, (cnt.get(ch) || 0) + 1);\nlet best = null, bestC = -1;\nfor (const [ch, c] of cnt) if (c > bestC || (c === bestC && ch < best)) { best = ch; bestC = c; }\nconsole.log(best);\n",
+  "brute": "const s = require('fs').readFileSync(0, 'utf8').trim();\nlet best = null, bestC = -1;\nfor (const ch of s) {\n  let c = 0;\n  for (const other of s) if (other === ch) c += 1;\n  if (c > bestC || (c === bestC && ch < best)) { best = ch; bestC = c; }\n}\nconsole.log(best);\n",
+  "statement_en": "## Problem\n\nYou are given a string of lowercase English letters and need the letter that appears more often than any other.\nWhen several letters share the highest count, print the alphabetically smallest of them.\nPrint the letter itself, not its count. The string is never empty, so a most frequent letter always exists.",
+  "input_format_en": "A single line holding a string of lowercase English letters.",
+  "output_format_en": "Print the most frequent letter, the alphabetically smallest one when there is a tie.",
+  "constraints_en": [
+   "1 ≤ length of the string ≤ 10^5",
+   "The string holds lowercase English letters only",
+   "Time limit: 1 second",
+   "Memory limit: 256 megabytes"
+  ]
+ },
+ {
+  "slug": "longest-word-in-line",
+  "code": "A",
+  "title": "أطول كلمة",
+  "title_en": "Longest Word",
+  "topic": "Strings",
+  "difficulty": "Easy",
+  "statement_ar": "## المسألة\n\nعندك سطر فيه كلمات إنجليزي مفصولة بمسافات، ومطلوب أطول كلمة فيه.\nلو أكتر من كلمة بنفس الطول، اطبع أول واحدة منهم من الشمال.\nاطبع الكلمة نفسها، ومفيش علامات ترقيم في السطر. والسطر فيه كلمة واحدة على الأقل.",
+  "input_format": "سطر واحد فيه كلمات إنجليزي مفصولة بمسافات.",
+  "output_format": "اطبع أطول كلمة في السطر.",
+  "constraints": [
+   "1 ≤ طول السطر ≤ 10^5",
+   "الكلمات حروف إنجليزي صغيرة بس",
+   "الزمن المتاح: 1 ثانية",
+   "الذاكرة المتاحة: 256 ميجابايت"
+  ],
+  "points": 100,
+  "samples": [
+   {
+    "input": "icpc hub competition\n",
+    "output": "competition\n"
+   },
+   {
+    "input": "aa b\n",
+    "output": "aa\n"
+   }
+  ],
+  "tests": [
+   {
+    "input": "icpc hub competition\n",
+    "is_sample": true
+   },
+   {
+    "input": "aa b\n",
+    "is_sample": true
+   },
+   {
+    "input": "bc aacc\n",
+    "is_sample": false
+   },
+   {
+    "input": "cbccb accca\n",
+    "is_sample": false
+   },
+   {
+    "input": "abcab bcccac abacc cccbbb\n",
+    "is_sample": false
+   },
+   {
+    "input": "cbc bbac cacb a bcbbcc\n",
+    "is_sample": false
+   },
+   {
+    "input": "bb cba\n",
+    "is_sample": false
+   },
+   {
+    "input": "aaa\n",
+    "is_sample": false
+   }
+  ],
+  "hints": [
+   {
+    "level": 1,
+    "title": "توجيه عام",
+    "text": "قسّم السطر لكلمات الأول."
+   },
+   {
+    "level": 2,
+    "title": "أقرب للحل",
+    "text": "قارن أطوال الكلمات وخد الأطول، مع الاحتفاظ بالأول عند التعادل."
+   },
+   {
+    "level": 3,
+    "title": "شبه الحل",
+    "text": "split على المسافات، وبعدها احتفظ بأول كلمة طولها أكبر من الأطول الحالي."
+   }
+  ],
+  "solution": "const s = require('fs').readFileSync(0, 'utf8').trim();\nconst words = s.split(/\\s+/);\nlet best = words[0];\nfor (const w of words) if (w.length > best.length) best = w;\nconsole.log(best);\n",
+  "brute": "const s = require('fs').readFileSync(0, 'utf8').trim();\nconst words = s.split(' ').filter((w) => w.length > 0);\nlet best = words[0];\nfor (let i = 1; i < words.length; i += 1) if (words[i].length > best.length) best = words[i];\nconsole.log(best);\n",
+  "statement_en": "## Problem\n\nYou are given a line of English words separated by spaces and need the longest word.\nWhen several words share the longest length, print the leftmost one.\nPrint the word itself; the line holds no punctuation. The line holds at least one word.",
+  "input_format_en": "A single line holding English words separated by spaces.",
+  "output_format_en": "Print the longest word in the line.",
+  "constraints_en": [
+   "1 ≤ length of the line ≤ 10^5",
+   "The words hold lowercase English letters only",
+   "Time limit: 1 second",
+   "Memory limit: 256 megabytes"
+  ]
+ },
+ {
+  "slug": "capitalize-each-word",
+  "code": "A",
+  "title": "كبّر أول حرف من كل كلمة",
+  "title_en": "Capitalize Every Word",
+  "topic": "Strings",
+  "difficulty": "Easy",
+  "statement_ar": "## المسألة\n\nعندك سطر فيه كلمات إنجليزي صغيرة مفصولة بمسافة واحدة، ومطلوب تكبّر أول حرف من كل كلمة.\nباقي حروف الكلمة بتفضل صغيرة زي ما هي، والمسافات بين الكلمات بتفضل مسافة واحدة.\nاطبع السطر بعد التعديل.",
+  "input_format": "سطر واحد فيه كلمات إنجليزي مفصولة بمسافات واحدة.",
+  "output_format": "اطبع السطر بعد تكبير أول حرف من كل كلمة.",
+  "constraints": [
+   "1 ≤ طول السطر ≤ 10^5",
+   "الكلمات حروف إنجليزي صغيرة بس",
+   "الزمن المتاح: 1 ثانية",
+   "الذاكرة المتاحة: 256 ميجابايت"
+  ],
+  "points": 100,
+  "samples": [
+   {
+    "input": "icpc hub\n",
+    "output": "Icpc Hub\n"
+   },
+   {
+    "input": "a b c\n",
+    "output": "A B C\n"
+   }
+  ],
+  "tests": [
+   {
+    "input": "icpc hub\n",
+    "is_sample": true
+   },
+   {
+    "input": "a b c\n",
+    "is_sample": true
+   },
+   {
+    "input": "cbccb accca\n",
+    "is_sample": false
+   },
+   {
+    "input": "abcab bcccac abacc cccbbb\n",
+    "is_sample": false
+   },
+   {
+    "input": "cbc bbac cacb a bcbbcc\n",
+    "is_sample": false
+   },
+   {
+    "input": "bb cba\n",
+    "is_sample": false
+   },
+   {
+    "input": "aaa\n",
+    "is_sample": false
+   },
+   {
+    "input": "a babccb bbc ac aba\n",
+    "is_sample": false
+   }
+  ],
+  "hints": [
+   {
+    "level": 1,
+    "title": "توجيه عام",
+    "text": "كل كلمة محتاجة تعديل واحد بس على أول حرف."
+   },
+   {
+    "level": 2,
+    "title": "أقرب للحل",
+    "text": "قسّم السطر لكلمات وعدّل كل واحدة لوحدها."
+   },
+   {
+    "level": 3,
+    "title": "شبه الحل",
+    "text": "لكل كلمة: الحرف الأول uppercase والباقي زي ما هو، وبعدها اطبعهم بمسافة بينهم."
+   }
+  ],
+  "solution": "const s = require('fs').readFileSync(0, 'utf8').trim();\nconsole.log(s.split(/\\s+/).map((w) => w[0].toUpperCase() + w.slice(1)).join(' '));\n",
+  "brute": "const s = require('fs').readFileSync(0, 'utf8').trim();\nconst words = s.split(' ');\nconst out = [];\nfor (const w of words) {\n  let word2 = '';\n  for (let i = 0; i < w.length; i += 1) word2 += i === 0 ? w[i].toUpperCase() : w[i];\n  out.push(word2);\n}\nconsole.log(out.join(' '));\n",
+  "statement_en": "## Problem\n\nYou are given a line of lowercase English words separated by single spaces, and you must capitalise the first letter of every word.\nThe other letters stay lowercase and the spaces between words stay single.\nPrint the modified line.",
+  "input_format_en": "A single line holding English words separated by single spaces.",
+  "output_format_en": "Print the line after capitalising the first letter of each word.",
+  "constraints_en": [
+   "1 ≤ length of the line ≤ 10^5",
+   "The words hold lowercase English letters only",
+   "Time limit: 1 second",
+   "Memory limit: 256 megabytes"
+  ]
+ },
+ {
+  "slug": "letter-frequency-table",
+  "code": "A",
+  "title": "جدول تكرار الحروف",
+  "title_en": "Letter Frequency Table",
+  "topic": "Strings",
+  "difficulty": "Easy",
+  "statement_ar": "## المسألة\n\nعندك نص مكوّن من حروف إنجليزي صغيرة، ومطلوب عدد مرات ظهور كل حرف من a لـ z.\nالحروف اللي مش موجودة في النص عددها صفر، والترتيب ثابت من a لـ z.\nاطبع 26 عدد صحيح مفصولة بمسافات، أول عدد للحرف a وآخر عدد للحرف z.",
+  "input_format": "سطر واحد فيه نص مكوّن من حروف إنجليزي صغيرة.",
+  "output_format": "اطبع 26 عدد صحيح: تكرار كل حرف بالترتيب الأبجدي.",
+  "constraints": [
+   "1 ≤ طول النص ≤ 10^5",
+   "النص حروف إنجليزي صغيرة بس",
+   "الزمن المتاح: 1 ثانية",
+   "الذاكرة المتاحة: 256 ميجابايت"
+  ],
+  "points": 100,
+  "samples": [
+   {
+    "input": "abca\n",
+    "output": "2 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n"
+   },
+   {
+    "input": "z\n",
+    "output": "0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1\n"
+   }
+  ],
+  "tests": [
+   {
+    "input": "abca\n",
+    "is_sample": true
+   },
+   {
+    "input": "z\n",
+    "is_sample": true
+   },
+   {
+    "input": "caddbcadb\n",
+    "is_sample": false
+   },
+   {
+    "input": "dabcb\n",
+    "is_sample": false
+   },
+   {
+    "input": "bddabbaccabddddbcba\n",
+    "is_sample": false
+   },
+   {
+    "input": "dabacbd\n",
+    "is_sample": false
+   },
+   {
+    "input": "dcacaabcbcaaab\n",
+    "is_sample": false
+   },
+   {
+    "input": "a\n",
+    "is_sample": false
+   }
+  ],
+  "hints": [
+   {
+    "level": 1,
+    "title": "توجيه عام",
+    "text": "الترتيب الأبجدي ثابت، فمحتاج مصفوفة 26 خانة."
+   },
+   {
+    "level": 2,
+    "title": "أقرب للحل",
+    "text": "كل حرف بيتحول لرقم من 0 لـ 25 بطرح كود a."
+   },
+   {
+    "level": 3,
+    "title": "شبه الحل",
+    "text": "arr[ch.charCodeAt(0) - 97]++ لكل حرف، وبعدها اطبع المصفوفة."
+   }
+  ],
+  "solution": "const s = require('fs').readFileSync(0, 'utf8').trim();\nconst arr = new Array(26).fill(0);\nfor (const ch of s) arr[ch.charCodeAt(0) - 97] += 1;\nconsole.log(arr.join(' '));\n",
+  "brute": "const s = require('fs').readFileSync(0, 'utf8').trim();\nconst out = [];\nfor (let c = 97; c <= 122; c += 1) {\n  let n = 0;\n  for (const ch of s) if (ch.charCodeAt(0) === c) n += 1;\n  out.push(n);\n}\nconsole.log(out.join(' '));\n",
+  "statement_en": "## Problem\n\nYou are given a string of lowercase English letters and need how many times each letter from a to z appears.\nLetters missing from the string count as zero, and the order is fixed from a to z.\nPrint 26 integers separated by spaces, the first for a and the last for z.",
+  "input_format_en": "A single line holding a string of lowercase English letters.",
+  "output_format_en": "Print 26 integers: the count of every letter in alphabetical order.",
+  "constraints_en": [
+   "1 ≤ length of the string ≤ 10^5",
+   "The string holds lowercase English letters only",
+   "Time limit: 1 second",
+   "Memory limit: 256 megabytes"
+  ]
+ },
+ {
+  "slug": "remove-one-letter",
+  "code": "A",
+  "title": "شيل حرف من النص",
+  "title_en": "Remove One Letter",
+  "topic": "Strings",
+  "difficulty": "Easy",
+  "statement_ar": "## المسألة\n\nعندك نص مكوّن من حروف إنجليزي صغيرة وحرف x، ومطلوب تشيل كل ظهور للحرف x من النص.\nباقي الحروف بتفضل بترتيبها زي ما هو، والمسافات مش موجودة في النص.\nاطبع النص بعد الحذف، ولو النص فضل فاضي اطبع سطر فاضي.",
+  "input_format": "السطر الأول فيه الحرف x. السطر الثاني فيه النص.",
+  "output_format": "اطبع النص بعد حذف الحرف (ممكن يكون سطر فاضي).",
+  "constraints": [
+   "1 ≤ طول النص ≤ 10^5",
+   "النص حروف إنجليزي صغيرة بس",
+   "x حرف إنجليزي صغير",
+   "الزمن المتاح: 1 ثانية",
+   "الذاكرة المتاحة: 256 ميجابايت"
+  ],
+  "points": 100,
+  "samples": [
+   {
+    "input": "a\nbanana\n",
+    "output": "bnn\n"
+   },
+   {
+    "input": "b\nabc\n",
+    "output": "ac\n"
+   }
+  ],
+  "tests": [
+   {
+    "input": "a\nbanana\n",
+    "is_sample": true
+   },
+   {
+    "input": "b\nabc\n",
+    "is_sample": true
+   },
+   {
+    "input": "c\ncbaca\n",
+    "is_sample": false
+   },
+   {
+    "input": "c\ncbbaaa\n",
+    "is_sample": false
+   },
+   {
+    "input": "a\naaaccbababcbacc\n",
+    "is_sample": false
+   },
+   {
+    "input": "b\nbabccaaacbacba\n",
+    "is_sample": false
+   },
+   {
+    "input": "a\nb\n",
+    "is_sample": false
+   },
+   {
+    "input": "b\nc\n",
+    "is_sample": false
+   }
+  ],
+  "hints": [
+   {
+    "level": 1,
+    "title": "توجيه عام",
+    "text": "الحذف مش بيأثر على ترتيب باقي الحروف."
+   },
+   {
+    "level": 2,
+    "title": "أقرب للحل",
+    "text": "ممكن تبني نص جديد بالحروف اللي مش x."
+   },
+   {
+    "level": 3,
+    "title": "شبه الحل",
+    "text": "لف على النص وضيف كل حرف لا يساوي x في نص الناتج."
+   }
+  ],
+  "solution": "const raw = require('fs').readFileSync(0, 'utf8').trim().split('\\n').map((l) => l.trim());\nconst x = raw[0];\nconst s = raw[1];\nconsole.log(s.split('').filter((ch) => ch !== x).join(''));\n",
+  "brute": "const raw = require('fs').readFileSync(0, 'utf8').trim().split('\\n').map((l) => l.trim());\nconst x = raw[0];\nconst s = raw[1];\nlet out = '';\nfor (let i = 0; i < s.length; i += 1) if (s[i] !== x) out += s[i];\nconsole.log(out);\n",
+  "statement_en": "## Problem\n\nYou are given a string of lowercase English letters and one letter x, and you must remove every occurrence of x.\nThe other letters keep their order, and the string holds no spaces.\nPrint the string after the removal, and print an empty line when nothing is left.",
+  "input_format_en": "The first line holds the letter x. The second line holds the string.",
+  "output_format_en": "Print the string after the removal, which may be an empty line.",
+  "constraints_en": [
+   "1 ≤ length of the string ≤ 10^5",
+   "The string holds lowercase English letters only",
+   "x is one lowercase English letter",
+   "Time limit: 1 second",
+   "Memory limit: 256 megabytes"
+  ]
+ },
+ {
+  "slug": "replace-one-letter",
+  "code": "A",
+  "title": "بدّل حرف بحرف",
+  "title_en": "Replace One Letter",
+  "topic": "Strings",
+  "difficulty": "Easy",
+  "statement_ar": "## المسألة\n\nعندك نص مكوّن من حروف إنجليزي صغيرة وحرفين x و y، ومطلوب تبدل كل ظهور للحرف x بالحرف y.\nالحروف التانية بتفضل زي ما هي، وطول النص مش بيتغير بعد التبديل.\nاطبع النص بعد التبديل. والحرفين ممكن يكونوا نفس الحرف، وساعتها النص مش بيتغير.",
+  "input_format": "السطر الأول فيه الحرفين x و y مفصولين بمسافة. السطر الثاني فيه النص.",
+  "output_format": "اطبع النص بعد التبديل.",
+  "constraints": [
+   "1 ≤ طول النص ≤ 10^5",
+   "النص حروف إنجليزي صغيرة بس",
+   "x و y حروف إنجليزي صغيرة",
+   "الزمن المتاح: 1 ثانية",
+   "الذاكرة المتاحة: 256 ميجابايت"
+  ],
+  "points": 100,
+  "samples": [
+   {
+    "input": "a b\nbanana\n",
+    "output": "bbnbnb\n"
+   },
+   {
+    "input": "z a\nabc\n",
+    "output": "abc\n"
+   }
+  ],
+  "tests": [
+   {
+    "input": "a b\nbanana\n",
+    "is_sample": true
+   },
+   {
+    "input": "z a\nabc\n",
+    "is_sample": true
+   },
+   {
+    "input": "c a\nbaaaabbaabbbcb\n",
+    "is_sample": false
+   },
+   {
+    "input": "a b\naacc\n",
+    "is_sample": false
+   },
+   {
+    "input": "b c\nbabccaaacbacba\n",
+    "is_sample": false
+   },
+   {
+    "input": "a a\naaababcabcc\n",
+    "is_sample": false
+   },
+   {
+    "input": "b a\naaacbcbbcbbbb\n",
+    "is_sample": false
+   },
+   {
+    "input": "c c\nbb\n",
+    "is_sample": false
+   }
+  ],
+  "hints": [
+   {
+    "level": 1,
+    "title": "توجيه عام",
+    "text": "التبديل بيحصل لكل ظهور، مش أول واحد بس."
+   },
+   {
+    "level": 2,
+    "title": "أقرب للحل",
+    "text": "ممكن تبني نص جديد حرف بحرف."
+   },
+   {
+    "level": 3,
+    "title": "شبه الحل",
+    "text": "لكل حرف: لو يساوي x حط y، غير كده حط الحرف زي ما هو."
+   }
+  ],
+  "solution": "const raw = require('fs').readFileSync(0, 'utf8').trim().split('\\n').map((l) => l.trim());\nconst [x, y] = raw[0].split(/\\s+/);\nconst s = raw[1];\nconsole.log(s.split('').map((ch) => (ch === x ? y : ch)).join(''));\n",
+  "brute": "const raw = require('fs').readFileSync(0, 'utf8').trim().split('\\n').map((l) => l.trim());\nconst [x, y] = raw[0].split(/\\s+/);\nconst s = raw[1];\nlet out = '';\nfor (let i = 0; i < s.length; i += 1) out += s[i] === x ? y : s[i];\nconsole.log(out);\n",
+  "statement_en": "## Problem\n\nYou are given a string of lowercase English letters and two letters x and y, and you must replace every occurrence of x with y.\nOther letters stay unchanged, and the length of the string does not change.\nPrint the string after the replacement. The two letters may be the same, and then the string does not change.",
+  "input_format_en": "The first line holds the letters x and y separated by a space. The second line holds the string.",
+  "output_format_en": "Print the string after the replacement.",
+  "constraints_en": [
+   "1 ≤ length of the string ≤ 10^5",
+   "The string holds lowercase English letters only",
+   "x and y are lowercase English letters",
+   "Time limit: 1 second",
+   "Memory limit: 256 megabytes"
+  ]
+ },
+ {
+  "slug": "consonant-count-in-text",
+  "code": "A",
+  "title": "عدّ الحروف الساكنة",
+  "title_en": "Count Consonants",
+  "topic": "Strings",
+  "difficulty": "Easy",
+  "statement_ar": "## المسألة\n\nعندك نص مكوّن من حروف إنجليزي صغيرة، ومطلوب عدد الحروف الساكنة فيه.\nالحروف الساكنة هي كل الحروف ما عدا a و e و i و o و u.\nاطبع عدد الحروف الساكنة. والنص ممكن يكون كله حروف علة، وساعتها الجواب صفر.",
+  "input_format": "سطر واحد فيه نص مكوّن من حروف إنجليزي صغيرة.",
+  "output_format": "اطبع عدد صحيح واحد: عدد الحروف الساكنة.",
+  "constraints": [
+   "1 ≤ طول النص ≤ 10^5",
+   "النص حروف إنجليزي صغيرة بس",
+   "الزمن المتاح: 1 ثانية",
+   "الذاكرة المتاحة: 256 ميجابايت"
+  ],
+  "points": 100,
+  "samples": [
+   {
+    "input": "banana\n",
+    "output": "3\n"
+   },
+   {
+    "input": "aeiou\n",
+    "output": "0\n"
+   }
+  ],
+  "tests": [
+   {
+    "input": "banana\n",
+    "is_sample": true
+   },
+   {
+    "input": "aeiou\n",
+    "is_sample": true
+   },
+   {
+    "input": "ubcaedo\n",
+    "is_sample": false
+   },
+   {
+    "input": "oiaiabcecebabd\n",
+    "is_sample": false
+   },
+   {
+    "input": "a\n",
+    "is_sample": false
+   },
+   {
+    "input": "aoadduuueieeoui\n",
+    "is_sample": false
+   },
+   {
+    "input": "uo\n",
+    "is_sample": false
+   },
+   {
+    "input": "aobdeb\n",
+    "is_sample": false
+   }
+  ],
+  "hints": [
+   {
+    "level": 1,
+    "title": "توجيه عام",
+    "text": "الساكن هو اللي مش حرف علة."
+   },
+   {
+    "level": 2,
+    "title": "أقرب للحل",
+    "text": "ممكن تعدّ حروف العلة وتطرحهم من الطول."
+   },
+   {
+    "level": 3,
+    "title": "شبه الحل",
+    "text": "c = length - عدد حروف العلة."
+   }
+  ],
+  "solution": "const s = require('fs').readFileSync(0, 'utf8').trim();\nlet vowels = 0;\nfor (const ch of s) if ('aeiou'.includes(ch)) vowels += 1;\nconsole.log(s.length - vowels);\n",
+  "brute": "const s = require('fs').readFileSync(0, 'utf8').trim();\nlet c = 0;\nfor (const ch of s) {\n  let isVowel = false;\n  for (const v of ['a', 'e', 'i', 'o', 'u']) if (ch === v) isVowel = true;\n  if (!isVowel) c += 1;\n}\nconsole.log(c);\n",
+  "statement_en": "## Problem\n\nYou are given a string of lowercase English letters and need the number of consonants in it.\nConsonants are every letter except a, e, i, o and u.\nPrint how many consonants the string holds. The string may be all vowels, and then the answer is zero.",
+  "input_format_en": "A single line holding a string of lowercase English letters.",
+  "output_format_en": "Print a single integer: the number of consonants.",
+  "constraints_en": [
+   "1 ≤ length of the string ≤ 10^5",
+   "The string holds lowercase English letters only",
+   "Time limit: 1 second",
+   "Memory limit: 256 megabytes"
+  ]
+ },
+ {
+  "slug": "count-pattern-occurrences",
+  "code": "A",
+  "title": "عدّ ظهور نمط",
+  "title_en": "Count Pattern Occurrences",
+  "topic": "Strings",
+  "difficulty": "Easy",
+  "statement_ar": "## المسألة\n\nعندك نص طويل ونمط قصير، ومطلوب عدد مرات ظهور النمط جوه النص.\nالظهور بيتحسب في كل موضع ممكن، والظهورات ممكن تتداخل مع بعض، فمثلا \"aa\" في \"aaa\" بتظهر مرتين.\nاطبع عدد الظهورات. والنمط ممكن يكون أطول من النص في بعض الحالات؟ لأ، طوله مش أكبر من النص.",
+  "input_format": "السطر الأول فيه النص. السطر الثاني فيه النمط.",
+  "output_format": "اطبع عدد صحيح واحد: عدد ظهورات النمط.",
+  "constraints": [
+   "1 ≤ طول النمط ≤ طول النص ≤ 10^5",
+   "النص حروف إنجليزي صغيرة بس",
+   "الزمن المتاح: 1 ثانية",
+   "الذاكرة المتاحة: 256 ميجابايت"
+  ],
+  "points": 100,
+  "samples": [
+   {
+    "input": "aaa\naa\n",
+    "output": "2\n"
+   },
+   {
+    "input": "abc\nz\n",
+    "output": "0\n"
+   }
+  ],
+  "tests": [
+   {
+    "input": "aaa\naa\n",
+    "is_sample": true
+   },
+   {
+    "input": "abc\nz\n",
+    "is_sample": true
+   },
+   {
+    "input": "bbabaaababaaaa\naabbabbabbab\n",
+    "is_sample": false
+   },
+   {
+    "input": "b\na\n",
+    "is_sample": false
+   },
+   {
+    "input": "baaabbbbbbbbbba\na\n",
+    "is_sample": false
+   },
+   {
+    "input": "bb\nab\n",
+    "is_sample": false
+   },
+   {
+    "input": "baabab\na\n",
+    "is_sample": false
+   },
+   {
+    "input": "abbabbabababbab\naabaabbba\n",
+    "is_sample": false
+   }
+  ],
+  "hints": [
+   {
+    "level": 1,
+    "title": "توجيه عام",
+    "text": "الظهور ممكن يتداخل، فمش صح تقفز بطول النمط بعد كل تطابق."
+   },
+   {
+    "level": 2,
+    "title": "أقرب للحل",
+    "text": "جرب كل موضع بداية ممكن واقارن الحروف."
+   },
+   {
+    "level": 3,
+    "title": "شبه الحل",
+    "text": "لكل i من 0 لـ n-m: قارن النص من i بطول m بالنمط، ولو تطابق زوّد العدّاد."
+   }
+  ],
+  "solution": "const raw = require('fs').readFileSync(0, 'utf8').trim().split('\\n').map((l) => l.trim());\nconst s = raw[0], p = raw[1];\nlet c = 0;\nfor (let i = 0; i + p.length <= s.length; i += 1) if (s.slice(i, i + p.length) === p) c += 1;\nconsole.log(c);\n",
+  "brute": "const raw = require('fs').readFileSync(0, 'utf8').trim().split('\\n').map((l) => l.trim());\nconst s = raw[0], p = raw[1];\nlet c = 0;\nfor (let i = 0; i + p.length <= s.length; i += 1) {\n  let ok = true;\n  for (let j = 0; j < p.length; j += 1) if (s[i + j] !== p[j]) ok = false;\n  if (ok) c += 1;\n}\nconsole.log(c);\n",
+  "statement_en": "## Problem\n\nYou are given a long string and a short pattern, and you need how many times the pattern appears inside the string.\nEvery possible starting position counts, and occurrences may overlap, so \"aa\" appears twice inside \"aaa\".\nPrint the number of occurrences. The pattern is never longer than the string.",
+  "input_format_en": "The first line holds the string. The second line holds the pattern.",
+  "output_format_en": "Print a single integer: how many times the pattern appears.",
+  "constraints_en": [
+   "1 ≤ pattern length ≤ string length ≤ 10^5",
+   "The string holds lowercase English letters only",
+   "Time limit: 1 second",
+   "Memory limit: 256 megabytes"
+  ]
+ },
+ {
+  "slug": "prefix-of-two-words",
+  "code": "A",
+  "title": "بادئة مشتركة",
+  "title_en": "Common Prefix",
+  "topic": "Strings",
+  "difficulty": "Easy",
+  "statement_ar": "## المسألة\n\nعندك كلمتين من حروف إنجليزي صغيرة، ومطلوب أطول بادئة مشتركة بينهم.\nالبادئة هي أول جزء من الكلمة، ولو أول حرف مختلف فالبادئة المشتركة فاضية.\nاطبع البادئة المشتركة، ولو مفيش اطبع سطر فاضي. والكلمتين ممكن يكونوا متساويين، وساعتها البادئة هي الكلمة كلها.",
+  "input_format": "السطر الأول فيه الكلمة الأولى. السطر الثاني فيه الكلمة التانية.",
+  "output_format": "اطبع البادئة المشتركة (ممكن تكون سطر فاضي).",
+  "constraints": [
+   "1 ≤ طول كل كلمة ≤ 10^5",
+   "النص حروف إنجليزي صغيرة بس",
+   "الزمن المتاح: 1 ثانية",
+   "الذاكرة المتاحة: 256 ميجابايت"
+  ],
+  "points": 100,
+  "samples": [
+   {
+    "input": "interview\ninternet\n",
+    "output": "inter\n"
+   },
+   {
+    "input": "abc\nxyz\n",
+    "output": "\n"
+   }
+  ],
+  "tests": [
+   {
+    "input": "interview\ninternet\n",
+    "is_sample": true
+   },
+   {
+    "input": "abc\nxyz\n",
+    "is_sample": true
+   },
+   {
+    "input": "aaa\nab\n",
+    "is_sample": false
+   },
+   {
+    "input": "acbaa\nacbabbbb\n",
+    "is_sample": false
+   },
+   {
+    "input": "bbab\nbbba\n",
+    "is_sample": false
+   },
+   {
+    "input": "acbaab\nac\n",
+    "is_sample": false
+   },
+   {
+    "input": "ccabbabb\nccab\n",
+    "is_sample": false
+   },
+   {
+    "input": "babbbab\nbabbba\n",
+    "is_sample": false
+   }
+  ],
+  "hints": [
+   {
+    "level": 1,
+    "title": "توجيه عام",
+    "text": "البادئة لازم تبدأ من أول حرف في الكلمتين."
+   },
+   {
+    "level": 2,
+    "title": "أقرب للحل",
+    "text": "قارن الحروف موضع بموضع واقف عند أول اختلاف."
+   },
+   {
+    "level": 3,
+    "title": "شبه الحل",
+    "text": "امشي i من 0 لحد min(len) وأول ما تلاقي اختلاف اقف، واطبع الجزء اللي اتطابق."
+   }
+  ],
+  "solution": "const raw = require('fs').readFileSync(0, 'utf8').trim().split('\\n').map((l) => l.trim());\nconst a = raw[0], b = raw[1];\nlet i = 0;\nwhile (i < a.length && i < b.length && a[i] === b[i]) i += 1;\nconsole.log(a.slice(0, i));\n",
+  "brute": "const raw = require('fs').readFileSync(0, 'utf8').trim().split('\\n').map((l) => l.trim());\nconst a = raw[0], b = raw[1];\nlet best = '';\nfor (let i = 1; i <= Math.min(a.length, b.length); i += 1) if (a.slice(0, i) === b.slice(0, i)) best = a.slice(0, i);\nconsole.log(best);\n",
+  "statement_en": "## Problem\n\nYou are given two words of lowercase English letters and need their longest common prefix.\nA prefix is the first part of a word, and when the first letters differ the common prefix is empty.\nPrint the common prefix, and print an empty line when there is none. The words may be equal, and then the prefix is the whole word.",
+  "input_format_en": "The first line holds the first word. The second line holds the second word.",
+  "output_format_en": "Print the common prefix, which may be an empty line.",
+  "constraints_en": [
+   "1 ≤ length of each word ≤ 10^5",
+   "The string holds lowercase English letters only",
+   "Time limit: 1 second",
+   "Memory limit: 256 megabytes"
+  ]
+ },
+ {
+  "slug": "is-prefix-of-text",
+  "code": "A",
+  "title": "النص يبدأ بكذا؟",
+  "title_en": "Starts With",
+  "topic": "Strings",
+  "difficulty": "Easy",
+  "statement_ar": "## المسألة\n\nعندك نص طويل ونص قصير، ومطلوب تعرف إذا كان النص الطويل بيبدأ بالنص القصير ولا لأ.\nالبداية لازم تكون من أول حرف بالظبط، ومش مهم إذا كان النص القصير موجود في مكان تاني.\nاطبع YES لو بيبدأ بيه، و NO لو مش بيبدأ بيه.",
+  "input_format": "السطر الأول فيه النص الطويل. السطر الثاني فيه النص القصير.",
+  "output_format": "اطبع YES أو NO.",
+  "constraints": [
+   "1 ≤ طول النص القصير ≤ طول النص الطويل ≤ 10^5",
+   "النص حروف إنجليزي صغيرة بس",
+   "الزمن المتاح: 1 ثانية",
+   "الذاكرة المتاحة: 256 ميجابايت"
+  ],
+  "points": 100,
+  "samples": [
+   {
+    "input": "icpchub\nicpc\n",
+    "output": "YES\n"
+   },
+   {
+    "input": "abc\nbc\n",
+    "output": "NO\n"
+   }
+  ],
+  "tests": [
+   {
+    "input": "icpchub\nicpc\n",
+    "is_sample": true
+   },
+   {
+    "input": "abc\nbc\n",
+    "is_sample": true
+   },
+   {
+    "input": "baaabbbb\nb\n",
+    "is_sample": false
+   },
+   {
+    "input": "abbbabbbbaba\naabbbbabbab\n",
+    "is_sample": false
+   },
+   {
+    "input": "baa\nb\n",
+    "is_sample": false
+   },
+   {
+    "input": "bbabbaba\nba\n",
+    "is_sample": false
+   },
+   {
+    "input": "abbba\nbbbb\n",
+    "is_sample": false
+   },
+   {
+    "input": "baaabbabaaaaba\nbbbababbaaaa\n",
+    "is_sample": false
+   }
+  ],
+  "hints": [
+   {
+    "level": 1,
+    "title": "توجيه عام",
+    "text": "المقارنة على أول جزء بس."
+   },
+   {
+    "level": 2,
+    "title": "أقرب للحل",
+    "text": "لو طول النص القصير أكبر من الطويل الإجابة NO على طول."
+   },
+   {
+    "level": 3,
+    "title": "شبه الحل",
+    "text": "قارن النص الطويل من 0 بطول القصير بالنص القصير."
+   }
+  ],
+  "solution": "const raw = require('fs').readFileSync(0, 'utf8').trim().split('\\n').map((l) => l.trim());\nconst s = raw[0], p = raw[1];\nconsole.log(s.startsWith(p) ? 'YES' : 'NO');\n",
+  "brute": "const raw = require('fs').readFileSync(0, 'utf8').trim().split('\\n').map((l) => l.trim());\nconst s = raw[0], p = raw[1];\nlet ok = true;\nfor (let i = 0; i < p.length; i += 1) if (s[i] !== p[i]) ok = false;\nconsole.log(ok ? 'YES' : 'NO');\n",
+  "statement_en": "## Problem\n\nYou are given a long string and a short one, and must decide whether the long string starts with the short one.\nThe match must begin at the very first character, and it does not matter if the short string appears elsewhere.\nPrint YES when it starts with it, and NO otherwise.",
+  "input_format_en": "The first line holds the long string. The second line holds the short string.",
+  "output_format_en": "Print YES or NO.",
+  "constraints_en": [
+   "1 ≤ short length ≤ long length ≤ 10^5",
+   "The string holds lowercase English letters only",
+   "Time limit: 1 second",
+   "Memory limit: 256 megabytes"
+  ]
+ },
+ {
+  "slug": "reverse-the-word-order",
+  "code": "A",
+  "title": "اعكس ترتيب الكلمات",
+  "title_en": "Reverse Word Order",
+  "topic": "Strings",
+  "difficulty": "Easy",
+  "statement_ar": "## المسألة\n\nعندك سطر فيه كلمات إنجليزي مفصولة بمسافة واحدة، ومطلوب تعكس ترتيب الكلمات.\nالكلمات نفسها بتفضل زي ما هي، اللي بيتغير هو ترتيبهم بس.\nاطبع السطر بعد العكس. وعدد الكلمات ممكن يكون واحد، وساعتها السطر مش بيتغير.",
+  "input_format": "سطر واحد فيه كلمات إنجليزي مفصولة بمسافات واحدة.",
+  "output_format": "اطبع الكلمات بترتيب معكوس مفصولة بمسافة واحدة.",
+  "constraints": [
+   "1 ≤ طول السطر ≤ 10^5",
+   "الكلمات حروف إنجليزي صغيرة بس",
+   "الزمن المتاح: 1 ثانية",
+   "الذاكرة المتاحة: 256 ميجابايت"
+  ],
+  "points": 100,
+  "samples": [
+   {
+    "input": "icpc hub is fun\n",
+    "output": "fun is hub icpc\n"
+   },
+   {
+    "input": "solo\n",
+    "output": "solo\n"
+   }
+  ],
+  "tests": [
+   {
+    "input": "icpc hub is fun\n",
+    "is_sample": true
+   },
+   {
+    "input": "solo\n",
+    "is_sample": true
+   },
+   {
+    "input": "bbac\n",
+    "is_sample": false
+   },
+   {
+    "input": "c ccbca\n",
+    "is_sample": false
+   },
+   {
+    "input": "cabcb b acc cca\n",
+    "is_sample": false
+   },
+   {
+    "input": "abcb cac bcbb\n",
+    "is_sample": false
+   },
+   {
+    "input": "aa bca acc aacac\n",
+    "is_sample": false
+   },
+   {
+    "input": "cb\n",
+    "is_sample": false
+   }
+  ],
+  "hints": [
+   {
+    "level": 1,
+    "title": "توجيه عام",
+    "text": "الترتيب هو اللي بيتغير، مش الحروف جوه الكلمة."
+   },
+   {
+    "level": 2,
+    "title": "أقرب للحل",
+    "text": "قسّم السطر لكلمات واعكس المصفوفة."
+   },
+   {
+    "level": 3,
+    "title": "شبه الحل",
+    "text": "split على المسافات ثم reverse ثم join بمسافة."
+   }
+  ],
+  "solution": "const s = require('fs').readFileSync(0, 'utf8').trim();\nconsole.log(s.split(/\\s+/).reverse().join(' '));\n",
+  "brute": "const s = require('fs').readFileSync(0, 'utf8').trim();\nconst words = s.split(' ');\nconst out = [];\nfor (let i = words.length - 1; i >= 0; i -= 1) out.push(words[i]);\nconsole.log(out.join(' '));\n",
+  "statement_en": "## Problem\n\nYou are given a line of English words separated by single spaces and must reverse the order of the words.\nThe words themselves stay unchanged; only their order changes.\nPrint the line after reversing. The line may hold a single word, and then it does not change.",
+  "input_format_en": "A single line holding English words separated by single spaces.",
+  "output_format_en": "Print the words in reversed order separated by single spaces.",
+  "constraints_en": [
+   "1 ≤ length of the line ≤ 10^5",
+   "The words hold lowercase English letters only",
+   "Time limit: 1 second",
+   "Memory limit: 256 megabytes"
+  ]
+ },
+ {
+  "slug": "letters-in-order-check",
+  "code": "A",
+  "title": "حروف النص مرتبة؟",
+  "title_en": "Are the Letters Sorted?",
+  "topic": "Strings",
+  "difficulty": "Easy",
+  "statement_ar": "## المسألة\n\nعندك نص مكوّن من حروف إنجليزي صغيرة، ومطلوب تعرف إذا كانت حروفه مرتبة أبجديًا تصاعديًا ولا لأ.\nالترتيب بيسمح بالحروف المتساوية جنب بعض، فالنص aabbcc مرتب.\nاطبع YES لو مرتب، و NO لو فيه حرف أكبر من اللي بعده.",
+  "input_format": "سطر واحد فيه نص مكوّن من حروف إنجليزي صغيرة.",
+  "output_format": "اطبع YES أو NO.",
+  "constraints": [
+   "1 ≤ طول النص ≤ 10^5",
+   "النص حروف إنجليزي صغيرة بس",
+   "الزمن المتاح: 1 ثانية",
+   "الذاكرة المتاحة: 256 ميجابايت"
+  ],
+  "points": 100,
+  "samples": [
+   {
+    "input": "aabbcc\n",
+    "output": "YES\n"
+   },
+   {
+    "input": "abca\n",
+    "output": "NO\n"
+   }
+  ],
+  "tests": [
+   {
+    "input": "aabbcc\n",
+    "is_sample": true
+   },
+   {
+    "input": "abca\n",
+    "is_sample": true
+   },
+   {
+    "input": "acc\n",
+    "is_sample": false
+   },
+   {
+    "input": "ccabcbab\n",
+    "is_sample": false
+   },
+   {
+    "input": "babcb\n",
+    "is_sample": false
+   },
+   {
+    "input": "baaabbcabacc\n",
+    "is_sample": false
+   },
+   {
+    "input": "caacbaccbbbb\n",
+    "is_sample": false
+   },
+   {
+    "input": "accbacbbaa\n",
+    "is_sample": false
+   }
+  ],
+  "hints": [
+   {
+    "level": 1,
+    "title": "توجيه عام",
+    "text": "مقارنة كل حرف باللي بعده كفاية."
+   },
+   {
+    "level": 2,
+    "title": "أقرب للحل",
+    "text": "أول تعارض بيحدد الإجابة."
+   },
+   {
+    "level": 3,
+    "title": "شبه الحل",
+    "text": "لف من 0 لـ n-2: لو s[i] > s[i+1] اطبع NO، وفي الآخر YES."
+   }
+  ],
+  "solution": "const s = require('fs').readFileSync(0, 'utf8').trim();\nlet ok = true;\nfor (let i = 0; i + 1 < s.length; i += 1) if (s[i] > s[i + 1]) ok = false;\nconsole.log(ok ? 'YES' : 'NO');\n",
+  "brute": "const s = require('fs').readFileSync(0, 'utf8').trim();\nconst sorted = s.split('').sort().join('');\nconsole.log(sorted === s ? 'YES' : 'NO');\n",
+  "statement_en": "## Problem\n\nYou are given a string of lowercase English letters and must decide whether its letters are in non-decreasing alphabetical order.\nEqual neighbours are allowed, so aabbcc is sorted.\nPrint YES when it is sorted, and NO when some letter is greater than the one after it.",
+  "input_format_en": "A single line holding a string of lowercase English letters.",
+  "output_format_en": "Print YES or NO.",
+  "constraints_en": [
+   "1 ≤ length of the string ≤ 10^5",
+   "The string holds lowercase English letters only",
+   "Time limit: 1 second",
+   "Memory limit: 256 megabytes"
+  ]
+ },
+ {
+  "slug": "swap-adjacent-letters",
+  "code": "A",
+  "title": "بدّل كل حرفين متجاورين",
+  "title_en": "Swap Adjacent Letters",
+  "topic": "Strings",
+  "difficulty": "Easy",
+  "statement_ar": "## المسألة\n\nعندك نص مكوّن من حروف إنجليزي صغيرة، ومطلوب تبدل كل حرفين متجاورين في مكانهم.\nلو طول النص فردي، آخر حرف بيفضل في مكانه زي ما هو.\nاطبع النص بعد التبديل، وطول النص مش بيتغير. والنص ممكن يكون حرف واحد، وساعتها مش بيتغير حاجة.",
+  "input_format": "سطر واحد فيه نص مكوّن من حروف إنجليزي صغيرة.",
+  "output_format": "اطبع النص بعد التبديل.",
+  "constraints": [
+   "1 ≤ طول النص ≤ 10^5",
+   "النص حروف إنجليزي صغيرة بس",
+   "الزمن المتاح: 1 ثانية",
+   "الذاكرة المتاحة: 256 ميجابايت"
+  ],
+  "points": 100,
+  "samples": [
+   {
+    "input": "abcdef\n",
+    "output": "badcfe\n"
+   },
+   {
+    "input": "abcde\n",
+    "output": "badce\n"
+   }
+  ],
+  "tests": [
+   {
+    "input": "abcdef\n",
+    "is_sample": true
+   },
+   {
+    "input": "abcde\n",
+    "is_sample": true
+   },
+   {
+    "input": "dbcedcfbe\n",
+    "is_sample": false
+   },
+   {
+    "input": "babccebcbfefeb\n",
+    "is_sample": false
+   },
+   {
+    "input": "beca\n",
+    "is_sample": false
+   },
+   {
+    "input": "bffdaedcaacebbccbff\n",
+    "is_sample": false
+   },
+   {
+    "input": "beaffabcbbbfeafeaa\n",
+    "is_sample": false
+   },
+   {
+    "input": "dcad\n",
+    "is_sample": false
+   }
+  ],
+  "hints": [
+   {
+    "level": 1,
+    "title": "توجيه عام",
+    "text": "التبديل بيتم على أزواج المواضع (0,1) و(2,3) وهكذا."
+   },
+   {
+    "level": 2,
+    "title": "أقرب للحل",
+    "text": "مش تبديل كل حرف مع اللي بعده بالترتيب المتغير، الأزواج ثابتة."
+   },
+   {
+    "level": 3,
+    "title": "شبه الحل",
+    "text": "امشي i بخطوة 2، ولو i+1 موجود بدّل الحرفين، غير كده سيب الحرف الأخير."
+   }
+  ],
+  "solution": "const s = require('fs').readFileSync(0, 'utf8').trim();\nconst a = s.split('');\nfor (let i = 0; i + 1 < a.length; i += 2) { const t = a[i]; a[i] = a[i + 1]; a[i + 1] = t; }\nconsole.log(a.join(''));\n",
+  "brute": "const s = require('fs').readFileSync(0, 'utf8').trim();\nlet out = '';\nfor (let i = 0; i < s.length; i += 2) out += i + 1 < s.length ? s[i + 1] + s[i] : s[i];\nconsole.log(out);\n",
+  "statement_en": "## Problem\n\nYou are given a string of lowercase English letters and must swap every two adjacent letters.\nWhen the length is odd, the last letter stays where it is.\nPrint the string after the swaps; its length does not change. The string may hold a single letter, and then nothing changes.",
+  "input_format_en": "A single line holding a string of lowercase English letters.",
+  "output_format_en": "Print the string after the swaps.",
+  "constraints_en": [
+   "1 ≤ length of the string ≤ 10^5",
+   "The string holds lowercase English letters only",
+   "Time limit: 1 second",
+   "Memory limit: 256 megabytes"
+  ]
+ },
+ {
+  "slug": "remove-repeated-letters",
+  "code": "A",
+  "title": "شيل الحروف المكررة",
+  "title_en": "Remove Repeated Letters",
+  "topic": "Strings",
+  "difficulty": "Easy",
+  "statement_ar": "## المسألة\n\nعندك نص مكوّن من حروف إنجليزي صغيرة، ومطلوب تشيل كل حرف بيتكرر وتسيب أول ظهور له بس.\nترتيب الحروف في الناتج هو ترتيب أول ظهور كل حرف في النص الأصلي.\nاطبع النص بعد إزالة التكرار، ومش مهم عدد الحروف اللي اتشالت.",
+  "input_format": "سطر واحد فيه نص مكوّن من حروف إنجليزي صغيرة.",
+  "output_format": "اطبع النص بعد إزالة الحروف المكررة.",
+  "constraints": [
+   "1 ≤ طول النص ≤ 10^5",
+   "النص حروف إنجليزي صغيرة بس",
+   "الزمن المتاح: 1 ثانية",
+   "الذاكرة المتاحة: 256 ميجابايت"
+  ],
+  "points": 100,
+  "samples": [
+   {
+    "input": "banana\n",
+    "output": "ban\n"
+   },
+   {
+    "input": "aabbcc\n",
+    "output": "abc\n"
+   }
+  ],
+  "tests": [
+   {
+    "input": "banana\n",
+    "is_sample": true
+   },
+   {
+    "input": "aabbcc\n",
+    "is_sample": true
+   },
+   {
+    "input": "babccbcbbbbcbd\n",
+    "is_sample": false
+   },
+   {
+    "input": "bcad\n",
+    "is_sample": false
+   },
+   {
+    "input": "bdadcaacbbccbdcbbad\n",
+    "is_sample": false
+   },
+   {
+    "input": "baabcbbbaaaabbddba\n",
+    "is_sample": false
+   },
+   {
+    "input": "dcad\n",
+    "is_sample": false
+   },
+   {
+    "input": "dc\n",
+    "is_sample": false
+   }
+  ],
+  "hints": [
+   {
+    "level": 1,
+    "title": "توجيه عام",
+    "text": "الترتيب هنا ترتيب أول ظهور، مش ترتيب أبجدي."
+   },
+   {
+    "level": 2,
+    "title": "أقرب للحل",
+    "text": "محتاج تعرف بسرعة إذا كان الحرف ظهر قبل كده."
+   },
+   {
+    "level": 3,
+    "title": "شبه الحل",
+    "text": "لف على الحروف، ولو الحرف مش في set ضيفه للـ set وللناتج."
+   }
+  ],
+  "solution": "const s = require('fs').readFileSync(0, 'utf8').trim();\nconst seen = new Set();\nlet out = '';\nfor (const ch of s) if (!seen.has(ch)) { seen.add(ch); out += ch; }\nconsole.log(out);\n",
+  "brute": "const s = require('fs').readFileSync(0, 'utf8').trim();\nlet out = '';\nfor (let i = 0; i < s.length; i += 1) {\n  let before = false;\n  for (let j = 0; j < i; j += 1) if (s[j] === s[i]) before = true;\n  if (!before) out += s[i];\n}\nconsole.log(out);\n",
+  "statement_en": "## Problem\n\nYou are given a string of lowercase English letters and must drop every repeated letter, keeping only its first appearance.\nThe output order is the order in which each letter first appears.\nPrint the string after removing repeats; the number of removed letters does not matter.",
+  "input_format_en": "A single line holding a string of lowercase English letters.",
+  "output_format_en": "Print the string after removing repeated letters.",
+  "constraints_en": [
+   "1 ≤ length of the string ≤ 10^5",
+   "The string holds lowercase English letters only",
+   "Time limit: 1 second",
+   "Memory limit: 256 megabytes"
+  ]
+ }
+]

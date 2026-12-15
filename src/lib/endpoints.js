@@ -28,6 +28,10 @@ export async function getStudyResources(topic, lang = 'en') {
   return api.get(`/api/resources?${query}`, { auth: false });
 }
 
+/** إعادة إرسال رسالة تأكيد الإيميل (بعد رسالة «أكد إيميلك الأول»). */
+export const resendConfirmation = (email) =>
+  api.post('/api/auth/resend-confirmation', { email }, { auth: Boolean(getSession()?.user) });
+
 export async function login({ email, password, remember = true }) {
   const data = await api.post('/api/auth/login', { email, password }, { auth: false });
   const profile = await withToken(data.session.access_token, () => api.get('/api/auth/me'));
@@ -140,8 +144,9 @@ export async function deleteAccount({ password, confirm }) {
 }
 
 /**
- * كل مسائل البنك (500) — الـ API بيرجّع 100 في الصفحة، فبنقرأ الباقي عشان
- * أي صفحة محتاجة أسماء المسائل تلاقيها كلها مش أول 100 بس.
+ * كل مسائل البنك — الـ API بيرجّع 100 في الصفحة، فبنقرأ الباقي عشان أي
+ * صفحة محتاجة أسماء المسائل تلاقيها كلها مش أول 100 بس. العدد نفسه بييجي
+ * من `total` بتاع السيرفر (مصدر واحد)، مش مكتوب هنا.
  */
 export async function listAllProblems(params = {}) {
   const first = await listProblems({ limit: 100, offset: 0, ...params });
@@ -196,6 +201,15 @@ export const myTeam = () => api.get('/api/teams/mine');
 export const createTeam = (payload) => api.post('/api/teams', payload);
 export const joinTeam = (inviteCode) => api.post('/api/teams/join', { invite_code: inviteCode });
 
+/* ============ وضع الفريق: مسابقات داخلية ============ */
+
+// مسابقات فريقي (مدرب أو عضو). الترتيب والمواضيع بتيجي من getTeamContest.
+export const myTeamContests = () => api.get('/api/teams/contests');
+export const createTeamContest = (payload) => api.post('/api/teams/contests', payload);
+export const getTeamContest = (id) => api.get(`/api/teams/contests/${encodeURIComponent(id)}`);
+export const cancelTeamContest = (id) =>
+  api.post(`/api/teams/contests/${encodeURIComponent(id)}/cancel`, {});
+
 export const leaderboard = () => api.get('/api/leaderboard');
 
 /* الترتيب العام والبروفايل العام — من غير تسجيل دخول. */
@@ -219,6 +233,14 @@ export const adminListContests = () => api.get('/api/admin/contests');
 export const adminIntegrityReport = (contestId) =>
   api.get(`/api/admin/integrity/contests/${contestId}`);
 
+/** بالونات المسابقة — أدمن. */
+export const adminContestBalloons = (contestId) =>
+  api.get(`/api/admin/contests/${contestId}/balloons`);
+
+/** لوحة القائد الحية لفريق في مسابقة — أعضاء الفريق بس. */
+export const teamLive = (teamId, contestId) =>
+  api.get(`/api/teams/${teamId}/live?contest=${encodeURIComponent(contestId)}`);
+
 export const adminCreateContest = (payload) => api.post('/api/admin/contests', payload);
 
 export const adminUpdateContest = (id, patch) =>
@@ -228,6 +250,10 @@ export const adminSetContestProblems = (id, problemIds) =>
   api.put(`/api/admin/contests/${encodeURIComponent(id)}/problems`, { problem_ids: problemIds });
 
 export const adminListUsers = () => api.get('/api/admin/users');
+
+/** تأكيد إيميل مستخدم يدويًا — أدمن بس، ومسجّل في audit_log. */
+export const adminVerifyUserEmail = (id) =>
+  api.post(`/api/admin/users/${encodeURIComponent(id)}/verify-email`, {});
 export const adminSetUserRole = (id, role) =>
   api.patch(`/api/admin/users/${encodeURIComponent(id)}/role`, { role });
 
@@ -269,3 +295,44 @@ export const listReviews = (submissionId, { limit = 20, offset = 0 } = {}) =>
 
 export const createReview = ({ submissionId, rating, comment }) =>
   api.post('/api/reviews', { submission_id: submissionId, rating, comment });
+
+/* 
+
+==== خريطة المهارات ============ */
+
+/** تحليل مسابقة كاملة: لكل متسابق خريطة مهارات وخطة من البنك. */
+export const getContestAnalysis = (slug) => api.get(`/api/contests/${encodeURIComponent(slug)}/analysis`);
+
+/** خريطتي من كل تسليماتي (مش مسابقة واحدة). */
+export const mySkillMap = () => api.get('/api/me/skill-map');
+
+/* ============ أرقام المنصة ============ */
+
+/** أرقام المنصة العامة (مسائل/تسليمات/متوسط زمن التصحيح) — مسار عام. */
+export const platformNumbers = () => api.get('/api/stats/platform', { auth: false });
+
+/* ============ التحدي المباشر ============ */
+
+/**
+ * التحدي المباشر: اتنين على نفس المسألة، وأول قبول بيكسب.
+ * `scope`: open (مفتوحة لأي حد) / active (شغالة) / mine (بتاعتي) / finished.
+ */
+export const listDuels = ({ scope = 'open', limit = 20 } = {}) =>
+  api.get(`/api/duels?scope=${encodeURIComponent(scope)}&limit=${limit}`);
+
+/** تحدي واحد بحالته اللحظية — نفس النداء اللي الصفحة بتـpoll عليه. */
+export const getDuel = (id) => api.get(`/api/duels/${encodeURIComponent(id)}`);
+
+export const createDuel = ({ problemId, durationSeconds, opponentHandle }) =>
+  api.post('/api/duels', {
+    problem_id: problemId,
+    duration_seconds: durationSeconds,
+    ...(opponentHandle ? { opponent_handle: opponentHandle } : {}),
+  });
+
+export const joinDuel = (id) => api.post(`/api/duels/${encodeURIComponent(id)}/join`, {});
+export const cancelDuel = (id) => api.post(`/api/duels/${encodeURIComponent(id)}/cancel`, {});
+export const forfeitDuel = (id) => api.post(`/api/duels/${encodeURIComponent(id)}/forfeit`, {});
+
+/** ترتيب المتصدرين — محسوب من التحديات المخلّصة على السيرفر. */
+export const duelLeaderboard = () => api.get('/api/duels/leaderboard');

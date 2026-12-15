@@ -197,3 +197,46 @@ export const adminContestPatchSchema = z
 export const adminContestProblemsSchema = z.strictObject({
   problem_ids: z.array(z.string().uuid()).max(100),
 });
+
+/* ============ التحدي المباشر ============ */
+
+/**
+ * إنشاء تحدي: المسألة + المدة (3 دقايق لحد ساعة) + خصم اختياري بالـ handle.
+ * strictObject: أي حقل زيادة (فايز، نتيجة، وقت بداية…) بيترفض 400 بدل ما
+ * يتشال بصمت — الفايز بيتحدد في السيرفر من التسليمات، مش من الطلب.
+ */
+export const createDuelSchema = z.strictObject({
+  problem_id: z.string().uuid(),
+  duration_seconds: z.coerce.number().int().min(180).max(3600).optional(),
+  opponent_handle: z
+    .string()
+    .trim()
+    .regex(/^[a-zA-Z0-9_]{3,32}$/, 'الـ handle بحروف إنجليزي وأرقام و _ بس')
+    .optional(),
+});
+
+/** قايمة التحديات: النطاق + العدد. */
+export const duelListSchema = z.object({
+  scope: z.enum(['open', 'active', 'mine', 'finished']).default('open'),
+  limit: z.coerce.number().int().min(1).max(50).default(20),
+});
+
+/* ============ وضع الفريق ============ */
+
+/**
+ * إنشاء مسابقة داخلية للفريق.
+ *
+ * المدرب بيختار الاسم والبداية والمدة، والمسائل بترتيبها. النهاية بتتحسب
+ * من المدة (مش وقت نهاية يكتبه)، لأن مسابقة داخلية بتبدأ وتخلص في نفس
+ * الجلسة، و«ساعتين من البداية» أوضح من تاريخين لازم يتطابقوا.
+ * strictObject: is_public و team_id و created_by مش من العميل خالص.
+ */
+export const teamContestSchema = z.strictObject({
+  name: z.string().trim().min(3, 'اسم المسابقة 3 حروف على الأقل').max(80),
+  start_time: isoDate,
+  duration_minutes: z.coerce.number().int().min(10, 'المدة 10 دقايق على الأقل').max(300, 'المدة 5 ساعات كحد أقصى'),
+  problem_ids: z
+    .array(z.string().uuid())
+    .min(1, 'اختار مسألة واحدة على الأقل')
+    .max(12, 'مسابقة الفريق 12 مسألة كحد أقصى'),
+});

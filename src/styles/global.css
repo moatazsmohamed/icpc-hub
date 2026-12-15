@@ -112,6 +112,10 @@ button {
   top: 0;
   align-self: start;
   height: 100vh;
+  /* السايدبار بيسكرول جوّاه: على شاشات قصيرة (1600×808) «ملفي الشخصي» و«تسجيل
+     الخروج» كانوا بيقعوا تحت الشاشة ومش بيوصلهم. */
+  overflow-y: auto;
+  overscroll-behavior: contain;
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -1040,6 +1044,15 @@ button {
   letter-spacing: 0.06em;
 }
 
+.problem-card__sealed {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  color: var(--warn, #b45309);
+  background: color-mix(in srgb, var(--warn, #b45309) 14%, transparent);
+}
+
 .problem-card__solved {
   margin-inline-start: auto;
   color: var(--accent);
@@ -1778,6 +1791,15 @@ button {
   color: var(--accent);
 }
 
+.scoreboard__note {
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.8;
+  text-align: center;
+  padding: 10px 12px;
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+}
+
 .scoreboard__team {
   display: flex;
   align-items: center;
@@ -2382,6 +2404,9 @@ button {
 .mnav__panel {
   width: min(320px, 86vw);
   height: 100%;
+  /* الدرج بيسكرول جوّاه — زرار الخروج كان بيطلع برّه الشاشة (844 مقابل 872). */
+  overflow-y: auto;
+  overscroll-behavior: contain;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -3521,3 +3546,53 @@ button {
 .resources__group { display: grid; gap: 8px; }
 .resources__group + .resources__group { margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.08); }
 .resources__group-title { font-size: 12px; font-weight: 700; opacity: 0.7; letter-spacing: 0.02em; }
+
+/* ---------- شريط الأوفلاين (PWA) ---------- */
+/* بيظهر فوق الشريط العلوي لما النت يقطع، بلون التحذير عشان يبان من غير ما يزعج. */
+.offline-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 18px;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--text);
+  background: rgba(232, 178, 74, 0.14);
+  border-bottom: 1px solid rgba(232, 178, 74, 0.32);
+}
+
+.offline-bar__dot {
+  flex: 0 0 auto;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--warn);
+}
+
+:root[data-theme='light'] .offline-bar {
+  background: rgba(232, 178, 74, 0.22);
+  border-bottom-color: rgba(180, 130, 30, 0.35);
+}
+
+/* سطر المراجعة تحت نتيجة التسليم (مراجعة اليوم) */
+.console__review-note {
+  margin: 10px 0 0;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-line);
+  font-size: 12.5px;
+  line-height: 1.8;
+  color: var(--text-dim);
+}
+
+.console__review-note a {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.console__review-note a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

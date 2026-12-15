@@ -5,7 +5,9 @@ supabase/
 ├── migrations/
 │   ├── 0001_schema.sql     # الجداول والفهارس والأنواع
 │   ├── 0002_rls.sql        # الصلاحيات + RLS على كل جدول
-│   └── 0003_submission_hints.sql  # عمود hint_level على التسليمات
+│   ├── 0003_submission_hints.sql  # عمود hint_level على التسليمات
+│   ├── 0011_duels.sql     # التحدي المباشر 1 ضد 1
+│   └── 0012_team_mode.sql # وضع الفريق: مسابقات داخلية + team_id على المسابقات
 ├── seed/
 │   ├── 0001_dev_seed.sql      # مسألة تجريبية
 │   └── 0002_demo_contest.sql  # مسابقة ديمو شغالة "دلوقتي" بـ 5 مسائل

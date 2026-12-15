@@ -9,6 +9,7 @@ import {
   contestFromApi,
   teamFromApi,
   minutesToClock,
+  contestClock,
 } from './adapters.js';
 
 /**
@@ -358,4 +359,15 @@ test('problemFromApiDetail بيرجع للعربي لو الترجمة لسه م
   assert.equal(p.title, problemDetail.title);
   assert.match(p.statement.input, /N و M/);
   assert.match(p.statement.samples[0].note, /أرخص مسار/);
+});
+
+test('contestClock بيقرا بتوقيت القاهرة مهما كان توقيت الجهاز', () => {
+  // 16:00 UTC = 18:00 في القاهرة، وده وقت بداية محاكاة الهاكاثون.
+  assert.equal(contestClock('2026-12-16T16:00:00+00:00'), '6:00 م');
+  assert.equal(contestClock('2026-12-16T16:00:00Z'), '6:00 م');
+  // 05:30 UTC = 07:30 ص في القاهرة (صيف/شتا مصر +02:00).
+  assert.equal(contestClock('2026-12-16T05:30:00Z'), '7:30 ص');
+  // نص مش تاريخ → شرطة، مش Invalid Date.
+  assert.equal(contestClock('مش تاريخ'), '—');
+  assert.equal(contestClock(null), '—');
 });

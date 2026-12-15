@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import AppShell from '../components/AppShell';
 import { listContests, getContest, getScoreboard, getContestFeed, myTeam } from '../lib/endpoints.js';
 import { getSession } from '../lib/session.js';
-import { contestFromApi, minutesToClock } from '../lib/adapters.js';
+import { contestFromApi, contestClock, minutesToClock } from '../lib/adapters.js';
 import { useResource } from '../lib/hooks.js';
 import { problemLinkInContest } from '../lib/contestContext.js';
 import { IconClock, IconUsers, IconTrophy, IconBolt } from '../components/Icons';
@@ -100,7 +100,7 @@ export default function LiveContest() {
   const s = left % 60;
 
   const freezeMinutes = Math.max(0, Math.round(contest.durationMinutes - contest.freezeAfterMinutes));
-  const startLabel = `${pad(new Date(contest.startAt).getHours())}:${pad(new Date(contest.startAt).getMinutes())}`;
+  const startLabel = contestClock(contest.startAt);
   const myRow = contest.rows.find((r) => r.me);
   const first = Object.fromEntries(
     contest.problemList.filter((p) => p.first).map((p) => [p.code, p.first]),
@@ -149,7 +149,9 @@ export default function LiveContest() {
           </h1>
           <div className="contest-head__meta">
             <span>
-              <IconClock width={14} height={14} /> {t('بدأت {start} · مدة {h} ساعات', { start: startLabel, h: Math.round(contest.durationMinutes / 60) })}
+              <IconClock width={14} height={14} /> {notStarted
+                ? t('تبدأ {start} بتوقيت القاهرة · مدة {h} ساعات', { start: startLabel, h: Math.round(contest.durationMinutes / 60) })
+                : t('بدأت {start} بتوقيت القاهرة · مدة {h} ساعات', { start: startLabel, h: Math.round(contest.durationMinutes / 60) })}
             </span>
             <span>
               <IconUsers width={14} height={14} /> {t('فريقك')}: {myRow?.team ?? t('من غير فريق')}

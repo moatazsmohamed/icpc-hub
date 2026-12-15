@@ -1,0 +1,71 @@
+/**
+ * /api/graph — جراف المعرفة: «اللي حل X جرّب Y» ومسار التعلّم.
+ *
+ * قراءة بس، وبيانات المنصة العامة (مسائل وحلول مجمّعة، من غير أسماء مستخدمين).
+ * المصدر: جراف Postgres في الذاكرة، أو Memgraph لو `MEMGRAPH_URI` متظبط.
+ */
+import { Router } from 'express';
+import { supabaseAdmin } from '../lib/supabase.js';
+import { config } from '../config.js';
+import { badRequest, notFound } from '../lib/errors.js';
+import { requireAuth } from '../lib/auth.js';
+import { createGraphCache, loadGraphFromDb } from '../lib/graphStore.js';
+import { learningPath, nextProblems, prerequisitesOf } from '../lib/knowledgeGraph.js';
+
+export const graphRouter = Router();
+
+const cache = createGraphCache();
+
+async function graph() {
+  return loadGraphFromDb({ supabase: supabaseAdmin, cache });
+}
+
+/** بيدور على المسألة بالـid أو الـslug (الواجهة بتبعت الـslug عادةً). */
+function findProblem(g, key) {
+  if (!key) return null;
+  for (const node of g.nodes.values()) {
+    if (node.id === key || node.slug === key) return node;
+  }
+  return null;
+}
+
+graphRouter.get('/next', async (req, res, next) => {
+  try {
+    const key = String(req.query.problem ?? '').trim();
+    if (!key) return next(badRequest('محتاج رقم المسألة أو اسمها في اللينك'));
+    const g = await graph();
+    const node = findProblem(g, key);
+    if (!node) return next(notFound('المسألة مش موجودة'));
+    const limit = Math.min(5, Math.max(1, Number(req.query.limit) || 3));
+    return res.json({
+      problem: { id: node.id, slug: node.slug, title: node.title, topic: node.topic, difficulty: node.difficulty },
+      next: nextProblems(g, node.id, { limit }),
+      prerequisites: prerequisitesOf(g, node.id, { limit }),
+      source: config.MEMGRAPH_URI ? 'memgraph-ready' : 'postgres',
+    });
+  } catch (err) {
+    return next(err);
+  }
+});
+
+graphRouter.get('/path', requireAuth, async (req, res, next) => {
+  try {
+    const g = await graph();
+    const { data, error } = await supabaseAdmin
+      .from('submissions')
+      .select('problem_id')
+      .eq('user_id', req.user.id)
+      .eq('verdict', 'accepted');
+    if (error) throw error;
+    const solvedIds = [...new Set((data ?? []).map((row) => row.problem_id))];
+    const path = learningPath(g, solvedIds, { limit: 3 });
+    return res.json({
+      solved: solvedIds.length,
+      total: g.problemCount,
+      ...path,
+      source: config.MEMGRAPH_URI ? 'memgraph-ready' : 'postgres',
+    });
+  } catch (err) {
+    return next(err);
+  }
+});

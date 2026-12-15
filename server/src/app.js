@@ -25,6 +25,7 @@ import { leaderboardRouter } from './routes/leaderboard.js';
 import { usersRouter } from './routes/users.js';
 import { healthRouter } from './routes/health.js';
 import { resourcesRouter } from './routes/resources.js';
+import { graphRouter } from './routes/graph.js';
 import { adminRouter } from './routes/admin.js';
 import { internalRouter } from './routes/internal.js';
 
@@ -171,6 +172,7 @@ export function createApp() {
   app.use('/api/features', featuresRouter);
   app.use('/api/stats', statsRouter);
   app.use('/api/resources', resourcesRouter);
+  app.use('/api/graph', graphRouter);
   app.use('/api/auth', authRouter);
   app.use('/api/problems', problemsRouter);
   app.use('/api/submissions', submissionsRouter);

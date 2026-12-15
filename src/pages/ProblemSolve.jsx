@@ -269,7 +269,11 @@ export default function ProblemSolve() {
     return (
       <AppShell
         title={loading ? t('حل مسألة') : loadError ? t('مش قادر أفتح المسألة') : t('المسألة مش موجودة')}
-        crumb="بنك المسائل / مسألة مش موجودة"
+        crumb={
+          loading || loadError
+            ? t('بنك المسائل')
+            : t('بنك المسائل / مسألة مش موجودة')
+        }
       >
         {loading ? (
           <div className="card empty">{t('جاري تحميل المسألة…')}</div>

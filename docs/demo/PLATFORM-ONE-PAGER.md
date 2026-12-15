@@ -3,7 +3,7 @@
 ## بالعربي
 
 **إيه هي؟** منصة تدريب وإدارة مسابقات ICPC، عربية أولًا (RTL)، بتبنيها من
-أجل هاكاثون JudgeCraft 2026. الفكرة إن فريق الجامعة يقدر يتدرّب، والمدرب
+أجل هاكاثون Judge Hackathon 2026. الفكرة إن فريق الجامعة يقدر يتدرّب، والمدرب
 يشوف تقدم كل عضو، والمسابقة تشتغل من نفس المنصة.
 
 **الوحدات الأربعة:**
@@ -32,7 +32,7 @@ Vercel (استضافة)، محرك تصحيح Docker منفصل بيتكلم HTT
 ## English
 
 **What it is.** An Arabic-first (RTL) ICPC training and contest platform, built
-for the JudgeCraft 2026 hackathon. A university team trains, a coach sees each
+for Judge Hackathon 2026. A university team trains, a coach sees each
 member's progress, and a contest runs end to end from the same place.
 
 **The four units.**

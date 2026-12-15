@@ -8,6 +8,14 @@ import { saveSession, clearSession, getSession } from './session.js';
 
 /* ============ المصادقة ============ */
 
+/**
+ * مصادر مذاكرة للموضوع — السيرفر بينادي SerpApi ويخزّن النتيجة في كاش.
+ * مسار عام (مفيش بيانات مستخدمين)، فبيتبعت من غير توكن.
+ */
+export async function getStudyResources(topic) {
+  return api.get(`/api/resources?topic=${encodeURIComponent(topic)}`, { auth: false });
+}
+
 export async function login({ email, password, remember = true }) {
   const data = await api.post('/api/auth/login', { email, password }, { auth: false });
   const profile = await withToken(data.session.access_token, () => api.get('/api/auth/me'));

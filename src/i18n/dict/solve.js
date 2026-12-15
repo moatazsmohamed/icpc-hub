@@ -100,4 +100,6 @@ export default {
   'التسليم محفوظ في سجلك — ابعت تاني بعد شوية.': 'The submission is saved in your history — send it again in a while.',
   'الحكم مش معروف للواجهة.': 'The interface does not recognise this verdict.',
   'افتح سجل التسليمات وشوف تفاصيل التسليمة.': 'Open the submission history and read the details.',
+  'مصادر مذاكرة للموضوع': 'Study resources for this topic',
+  'شروحات ومراجع عن {topic} — مش حلول للمسألة.': 'Guides and references on {topic} — not solutions to the problem.',
 };

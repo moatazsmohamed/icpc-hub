@@ -5,6 +5,7 @@ import NotFound from '../components/NotFound';
 import { languages } from '../lib/languages.js';
 import DifficultyBadge from '../components/DifficultyBadge';
 import ProblemDiscussion from '../components/ProblemDiscussion';
+import StudyResources from '../components/StudyResources';
 import '../styles/community.css';
 import PracticeTicker from '../components/PracticeTicker';
 import { freshCodeBuffers } from '../lib/uiMaps.js';
@@ -706,6 +707,8 @@ export default function ProblemSolve() {
               </div>
             </div>
           </div>
+
+          <StudyResources topic={problem?.topic} />
         </div>
 
         {problem?.id && <ProblemDiscussion problemId={problem.id} />}

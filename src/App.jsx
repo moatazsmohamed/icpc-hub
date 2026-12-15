@@ -28,6 +28,7 @@ const ForgotPassword = lazyWithRetry(() => import('./pages/ForgotPassword'));
 const ResetPassword = lazyWithRetry(() => import('./pages/ResetPassword'));
 const Terms = lazyWithRetry(() => import('./pages/Terms'));
 const Privacy = lazyWithRetry(() => import('./pages/Privacy'));
+const Security = lazyWithRetry(() => import('./pages/Security'));
 
 /**
  * رابط الاستعادة ممكن يرجع على أي مسار حسب Site URL في Supabase، والتوكنات
@@ -38,7 +39,7 @@ const Privacy = lazyWithRetry(() => import('./pages/Privacy'));
  * عشان المستخدم يعرف إن جلسته خلصت بدل ما يقابل أخطاء غامضة. الصفحات
  * العامة (اللاندنج والبنك والقانوني) مش بتتحوّل — الجلسة مش لازمة ليها.
  */
-const PUBLIC_PATHS = new Set(['/', '/login', '/forgot-password', '/reset-password', '/terms', '/privacy', '/problems', '/contest', '/leaderboard', '/start', '/practice']);
+const PUBLIC_PATHS = new Set(['/', '/login', '/forgot-password', '/reset-password', '/terms', '/privacy', '/problems', '/contest', '/leaderboard', '/start', '/practice', '/security']);
 
 function SessionExpiryRedirect() {
   const navigate = useNavigate();
@@ -114,6 +115,7 @@ export default function App() {
       <Route path="/u/:handle" element={<PublicProfile />} />
       <Route path="/terms" element={<Terms />} />
       <Route path="/privacy" element={<Privacy />} />
+      <Route path="/security" element={<Security />} />
       <Route path="/community" element={<Community />} />
       <Route path="/submissions" element={<Submissions />} />
       <Route path="/submissions/:id" element={<SubmissionReview />} />

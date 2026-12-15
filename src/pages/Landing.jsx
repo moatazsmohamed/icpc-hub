@@ -624,6 +624,7 @@ export default function Landing() {
               <h3>{t('قانوني')}</h3>
               <Link to="/terms">{t('الشروط')}</Link>
               <Link to="/privacy">{t('الخصوصية')}</Link>
+              <Link to="/security">{t('الأمان')}</Link>
             </nav>
           </div>
 

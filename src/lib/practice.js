@@ -19,10 +19,24 @@ export const COUNTS = [3, 4, 5];
 /** المستويات المتاحة للجولة: منوّع (أي حاجة) أو مستوى واحد بس. */
 export const MIXES = ['mixed', 'Easy', 'Medium', 'Hard'];
 
+/**
+ * «محاكاة التجربة الأخيرة»: جولة كاملة بنفس شكل المسابقة الحقيقية — ١٢ مسألة
+ * بتوزيع جولة ICPC (٣ سهل · ٥ متوسط · ٤ صعب) في ٥ ساعات.
+ */
+export const REHEARSAL = {
+  durationMinutes: 300,
+  count: 12,
+  spread: { Easy: 3, Medium: 5, Hard: 4 },
+};
+
+const LEVEL_ORDER = ['Easy', 'Medium', 'Hard'];
+const LEVEL_RANK = { Easy: 0, Medium: 1, Hard: 2 };
+
 /** الجولة بتفضل في المتصفح يوم كامل بعد ما تخلص عشان الملخص ما يضيعش. */
 export const SESSION_TTL_MS = 24 * 60 * 60 * 1000;
 
-const LETTERS = 'ABCDEFGH';
+// لحد N عشان «التجربة الأخيرة» بتنزّل ١٢ مسألة (A–L).
+const LETTERS = 'ABCDEFGHIJKLMN';
 
 export function problemCode(index) {
   return LETTERS[index] ?? String(index + 1);
@@ -97,10 +111,11 @@ export function pickPracticeProblems(
 }
 
 /** جولة جديدة — الأوقات كلها بالميلي ثانية عشان الحساب يبقى واضح. */
-export function createPracticeSession({ problems, durationMinutes = 90, now = Date.now() } = {}) {
+export function createPracticeSession({ problems, durationMinutes = 90, now = Date.now(), mode = 'custom' } = {}) {
   const minutes = Math.max(5, Number(durationMinutes) || 90);
   return {
     id: `pr-${now}-${(problems ?? []).length}`,
+    mode,
     startedAt: now,
     endsAt: now + minutes * 60 * 1000,
     durationMinutes: minutes,
@@ -194,6 +209,7 @@ export function scorePractice({ session, submissions = [] } = {}) {
     slug: problem.slug,
     title: problem.title,
     difficulty: problem.difficulty,
+    topic: problem.topic ?? null,
     status: 'untried',
     attempts: 0,
     solveMinutes: null,
@@ -244,4 +260,84 @@ export function scorePractice({ session, submissions = [] } = {}) {
 export function isPracticeFinished(session, now = Date.now()) {
   if (!session) return false;
   return Boolean(session.finishedAt) || remainingSeconds(session, now) === 0;
+}
+
+/**
+ * اختيار مسائل «التجربة الأخيرة»: حصة ثابتة من كل مستوى (٣ سهل · ٥ متوسط ·
+ * ٤ صعب) مع تنويع المواضيع — مسألتين من نفس المستوى ما ياخدوش نفس الموضوع
+ * إلا لو البنك مضيّق. لو مستوى معيّن ناقص في البنك، بنكمّل من الباقي بدل ما
+ * الجولة تطلع أقصر من ١٢.
+ */
+export function pickRehearsalProblems(problems, { seed = 1 } = {}) {
+  const pool = (problems ?? []).filter((p) => p && (p.id !== undefined || p.slug));
+  const wanted = REHEARSAL.count;
+  if (!pool.length) return [];
+
+  const rng = mulberry32(hashSeed(`${seed}:rehearsal`));
+  const used = new Set();
+  const picked = [];
+
+  // التنويع جوه المستوى نفسه: مسألتين من نفس المستوى ما ياخدوش نفس الموضوع
+  // لحد ما المواضيع تخلص. التكرار بين المستويات طبيعي في جولة ICPC.
+  const takeFrom = (list, howMany) => {
+    let left = howMany;
+    if (left <= 0) return;
+    const shuffled = shuffle(list, rng);
+    const levelTopics = new Set();
+    for (const skipUsedTopics of [true, false]) {
+      for (const problem of shuffled) {
+        if (left <= 0) return;
+        const key = problem.id ?? problem.slug;
+        if (used.has(key)) continue;
+        const topic = problem.topic ?? '';
+        if (skipUsedTopics && levelTopics.has(topic)) continue;
+        used.add(key);
+        levelTopics.add(topic);
+        picked.push(problem);
+        left -= 1;
+      }
+    }
+  };
+
+  for (const level of LEVEL_ORDER) {
+    takeFrom(
+      pool.filter((p) => p.difficulty === level),
+      REHEARSAL.spread[level] ?? 0,
+    );
+  }
+  if (picked.length < wanted) {
+    takeFrom(pool, wanted - picked.length);
+  }
+
+  return picked
+    .slice(0, wanted)
+    .sort((a, b) => (LEVEL_RANK[a.difficulty] ?? 1) - (LEVEL_RANK[b.difficulty] ?? 1))
+    .map((problem, index) => ({ ...slimProblem(problem), code: problemCode(index) }));
+}
+
+/**
+ * تحليل الجولة بعد ما تخلص: أداء لكل مستوى ولكل موضوع، والمسائل اللي محتاجة
+ * شغل. كله محسوب من صفوف النتيجة، فمفيش أي حاجة بتتبعت للسيرفر.
+ */
+export function practiceBreakdown(rows = []) {
+  const group = (field) => {
+    const map = new Map();
+    for (const row of rows) {
+      const name = row?.[field] ?? '—';
+      const entry = map.get(name) ?? { key: name, total: 0, solved: 0, attempted: 0 };
+      entry.total += 1;
+      if (row.status === 'solved') entry.solved += 1;
+      else if (row.status === 'attempted') entry.attempted += 1;
+      map.set(name, entry);
+    }
+    return [...map.values()].sort((a, b) => b.total - a.total || String(a.key).localeCompare(String(b.key)));
+  };
+
+  return {
+    byDifficulty: group('difficulty').sort(
+      (a, b) => (LEVEL_RANK[a.key] ?? 9) - (LEVEL_RANK[b.key] ?? 9),
+    ),
+    byTopic: group('topic'),
+    unsolved: rows.filter((row) => row.status !== 'solved'),
+  };
 }

@@ -9,10 +9,13 @@ import {
   COUNTS,
   DURATIONS,
   MIXES,
+  REHEARSAL,
   clearPracticeSession,
   createPracticeSession,
   formatClock,
   pickPracticeProblems,
+  pickRehearsalProblems,
+  practiceBreakdown,
   readPracticeSession,
   remainingSeconds,
   savePracticeSession,
@@ -79,6 +82,40 @@ export default function Practice() {
     () => scorePractice({ session, submissions: mine?.items ?? [] }),
     [session, mine],
   );
+
+  const breakdown = useMemo(
+    () => (session?.mode === 'rehearsal' ? practiceBreakdown(score.rows) : null),
+    [session?.mode, score.rows],
+  );
+
+  // «محاكاة التجربة الأخيرة»: جولة كاملة بنفس شكل المسابقة الحقيقية — مسائل
+  // بتوزيع جولة ICPC من البنك نفسه، وتايمر ٥ ساعات، والنتيجة من التسليمات
+  // الحقيقية بنفس قواعد المسابقة.
+  async function startRehearsal() {
+    setStarting(true);
+    setStartError(null);
+    try {
+      const bank = await listAllProblems();
+      const problems = pickRehearsalProblems(bank?.items ?? [], { seed: Date.now() });
+      if (problems.length < REHEARSAL.count) {
+        setStartError(t('البنك مش فيه مسائل كفاية للتجربة الأخيرة دلوقتي.'));
+        return;
+      }
+      const created = createPracticeSession({
+        problems,
+        durationMinutes: REHEARSAL.durationMinutes,
+        now: Date.now(),
+        mode: 'rehearsal',
+      });
+      setStored(savePracticeSession(STORAGE, created));
+      setSession(created);
+      setNow(Date.now());
+    } catch {
+      setStartError(t('البنك مش متاح دلوقتي. جرّب تاني.'));
+    } finally {
+      setStarting(false);
+    }
+  }
 
   async function start() {
     setStarting(true);
@@ -158,6 +195,31 @@ export default function Practice() {
   return (
     <AppShell title={t('محاكاة تدريبية')} crumb="محاكاة تدريبية">
       {head}
+
+      {!session && (
+        <section className="pr-rehearsal" aria-labelledby="pr-rehearsal-title">
+          <div className="pr-rehearsal__text">
+            <h2 className="pr-h2" id="pr-rehearsal-title">
+              <IconTrophy width={17} height={17} />
+              {t('محاكاة التجربة الأخيرة')}
+            </h2>
+            <p className="pr-rehearsal__sub">
+              {t(
+                'جولة كاملة بنفس شكل المسابقة: ١٢ مسألة بتوزيع جولة ICPC (٣ سهل · ٥ متوسط · ٤ صعب) في ٥ ساعات، والنتيجة بنفس قواعد الترتيب.',
+              )}
+            </p>
+          </div>
+          <button
+            type="button"
+            className="btn btn--primary btn--sm"
+            onClick={startRehearsal}
+            disabled={starting}
+          >
+            <IconBolt width={15} height={15} />
+            {starting ? t('جاري تجهيز الجولة…') : t('ابدأ التجربة الأخيرة')}
+          </button>
+        </section>
+      )}
 
       {!session && (
         <section className="pr-setup" aria-labelledby="pr-setup-title">
@@ -263,6 +325,7 @@ export default function Practice() {
               </strong>
             </div>
             <div className="pr-run__stats">
+              {session.mode === 'rehearsal' && <span className="pr-badge">{t('تجربة أخيرة')}</span>}
               <span>
                 {t('حليت {s} من {n}', { s: score.solved, n: score.total })}
               </span>
@@ -350,6 +413,62 @@ export default function Practice() {
                   {t('سجل التسليمات')}
                 </Link>
               </div>
+            </section>
+          )}
+
+          {finished && breakdown && (
+            <section className="pr-breakdown" aria-labelledby="pr-breakdown-title">
+              <h2 className="pr-h2" id="pr-breakdown-title">
+                <IconTarget width={17} height={17} />
+                {t('تحليل بعد الجولة')}
+              </h2>
+              <div className="pr-breakdown__grid">
+                <div>
+                  <h3 className="pr-breakdown__h3">{t('بالمستوى')}</h3>
+                  <ul className="pr-breakdown__list">
+                    {breakdown.byDifficulty.map((item) => (
+                      <li key={'lvl-' + item.key}>
+                        <span>{t(difficultyAr[item.key] ?? item.key)}</span>
+                        <span className="pr-breakdown__num">
+                          {t('{s} من {n}', { s: item.solved, n: item.total })}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div>
+                  <h3 className="pr-breakdown__h3">{t('بالموضوع')}</h3>
+                  <ul className="pr-breakdown__list">
+                    {breakdown.byTopic.map((item) => (
+                      <li key={'topic-' + item.key}>
+                        <span>{item.key}</span>
+                        <span className="pr-breakdown__num">
+                          {t('{s} من {n}', { s: item.solved, n: item.total })}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+              {breakdown.unsolved.length > 0 && (
+                <div className="pr-breakdown__next">
+                  <h3 className="pr-breakdown__h3">{t('مسائل محتاجة شغل')}</h3>
+                  <ul className="pr-breakdown__list">
+                    {breakdown.unsolved.map((row) => (
+                      <li key={'un-' + row.code}>
+                        <span className="pr-row__code">{row.code}</span>
+                        <span className="pr-row__title">{row.title}</span>
+                        {row.slug ? (
+                          <Link to={`/problem/${row.slug}`} className="pr-open">
+                            {t('افتح المسألة')}
+                          </Link>
+                        ) : null}
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="pr-note">{t('تحت كل مسألة من دول فيه مصادر للتعلم وكارت «اللي بعدها».')}</p>
+                </div>
+              )}
             </section>
           )}
 

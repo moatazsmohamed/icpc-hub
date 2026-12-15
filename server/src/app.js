@@ -26,6 +26,7 @@ import { usersRouter } from './routes/users.js';
 import { healthRouter } from './routes/health.js';
 import { resourcesRouter } from './routes/resources.js';
 import { graphRouter } from './routes/graph.js';
+import { metricsMiddleware } from './lib/metricsMiddleware.js';
 import { adminRouter } from './routes/admin.js';
 import { internalRouter } from './routes/internal.js';
 
@@ -168,6 +169,7 @@ export function createApp() {
   // ---------------------------------------------------------------------------
   // 7) المسارات
   // ---------------------------------------------------------------------------
+  app.use(metricsMiddleware);
   app.use('/healthz', healthRouter);
   app.use('/api/features', featuresRouter);
   app.use('/api/stats', statsRouter);

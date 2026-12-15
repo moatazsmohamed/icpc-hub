@@ -8,7 +8,7 @@ import { Router } from 'express';
 import { supabaseAdmin } from '../lib/supabase.js';
 import { notFound } from '../lib/errors.js';
 import { optionalAuth, requireAuth, isAdmin } from '../lib/auth.js';
-import { computeScoreboard, formatMinutes } from '../lib/scoreboard.js';
+import { computeScoreboard, formatMinutes, freezeActive } from '../lib/scoreboard.js';
 import { remember } from '../lib/microCache.js';
 import { canAccessContest, onlyParticipatingTeams } from '../lib/contestAccess.js';
 import { SEALED_MESSAGE, isContestSealed } from '../lib/contestSeal.js';
@@ -176,7 +176,7 @@ contestsRouter.get('/:slug/scoreboard', optionalAuth, async (req, res, next) => 
             ),
           };
         }),
-        frozen: !viewerIsAdmin && live,
+        frozen: freezeActive({ contest }),
       };
     });
 

@@ -117,6 +117,10 @@ const schema = z
     // فين بيتخزن عدّاد حدود الاستخدام: db = جدول في قاعدة البيانات (الافتراضي
     // عشان يبقى عدّاد واحد على كل النسخ)، memory = ذاكرة العملية (للتطوير).
     RATE_LIMIT_STORE: z.enum(['db', 'memory']).default('db'),
+    // فين بتتخزن التحديات المباشرة: db = جدول duels (الافتراضي)، memory =
+    // ذاكرة العملية. لو الجدول مش موجود بننزل للذاكرة تلقائيًا مع تحذير في
+    // اللوج، فالميزة ما بتكسرش على بيئة لسه ما اشتغّلتش عليها الـ migration.
+    DUEL_STORE: z.enum(['db', 'memory']).default('db'),
     REGISTER_RATE_LIMIT: z.coerce.number().int().min(1).max(100).default(5),
     REGISTER_RATE_WINDOW_MS: z.coerce.number().int().min(1000).default(60 * 60 * 1000),
     REFRESH_RATE_LIMIT: z.coerce.number().int().min(1).max(1000).default(120),

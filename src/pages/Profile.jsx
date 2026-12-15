@@ -16,6 +16,7 @@ import {
   listContests,
   requestCoachRole,
 } from '../lib/endpoints.js';
+import { markCoachPending } from '../lib/coachPending.js';
 import { currentUser } from '../lib/session.js';
 
 import { useResource } from '../lib/hooks.js';
@@ -90,6 +91,8 @@ export default function Profile() {
     setCoachReq({ busy: true, done: false, error: null });
     try {
       await requestCoachRole();
+      // التنبيه في التنقّل يظهر فورًا بدل ما الطالب يستنى إعادة تحميل.
+      markCoachPending(true);
       setCoachReq({ busy: false, done: true, error: null });
     } catch (err) {
       setCoachReq({ busy: false, done: false, error: err?.message || t('مش قادر أبعت الطلب دلوقتي') });

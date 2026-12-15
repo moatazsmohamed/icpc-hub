@@ -27,7 +27,16 @@ export default function PostMortem() {
 
   const contests = useResource(() => listContests(), { enabled: signedIn, deps: [signedIn] });
   const contestList = contests.data?.items ?? [];
-  const activeSlug = slug ?? contestList[0]?.slug ?? null;
+  // الافتراضي: آخر مسابقة **خلصت**. القايمة جاية مرتبة بالأحدث بداية، فاللي
+  // جاي بكرة كان بيتحط افتراضيًا، ومسائله لسه مقفولة، فالصفحة تطلع فاضية
+  // من غير ما تقول ليه.
+  const defaultContest =
+    contestList.find((item) => Date.parse(item.end_time ?? '') <= Date.now()) ?? contestList[0] ?? null;
+  const activeSlug = slug ?? defaultContest?.slug ?? null;
+  const activeContest = contestList.find((item) => item.slug === activeSlug) ?? null;
+  const contestNotStarted = Boolean(
+    activeContest && Date.parse(activeContest.start_time ?? '') > Date.now(),
+  );
 
   const detail = useResource(
     () => (activeSlug && source === 'contest' ? getContest(activeSlug) : Promise.resolve(null)),
@@ -120,7 +129,9 @@ export default function PostMortem() {
         <p className="pr-note">
           {source === 'practice'
             ? t('مفيش جولة محاكاة محفوظة. ابدأ جولة من صفحة المحاكاة وهتلاقي تحليلها هنا.')
-            : t('مفيش مسابقة متاحة للتحليل دلوقتي.')}
+            : contestNotStarted
+              ? t('الجولة دي لسه مابدأتش — مسائلها مقفولة، والتحليل بيظهر بعد ما تبدأ.')
+              : t('مفيش مسابقة متاحة للتحليل دلوقتي.')}
         </p>
       )}
 

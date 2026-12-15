@@ -167,22 +167,28 @@ function problemFromApi(p) {
     solveRate: p.acceptance_rate ?? 0,
     attempts,
     solved: Boolean(p.solved),
+    // مسألة مسابقة لسه مابدأتش: بتظهر في البنك ومحسوبة في الإجمالي،
+    // وبس فتحها بيرجّع رسالة القفل.
+    sealed: Boolean(p.sealed),
   };
 }
 
 export function problemListFromApi({ list, mine, board }) {
   const items = (list.items ?? []).map(problemFromApi);
-  return { items, topics: TOPICS, difficulties: DIFFICULTIES, stats: statsFrom(mine, board, items) };
+  // الإجمالي من السيرفر مش من عدد الصفحة: البنك بيتبعت صفحة صفحة، و«محلول
+  // من 60» غلط لما البنك فيه 1000 مسألة.
+  const total = Number.isFinite(list.total) ? list.total : items.length;
+  return { items, total, topics: TOPICS, difficulties: DIFFICULTIES, stats: statsFrom(mine, board, items, total) };
 }
 
 /** إحصائيات الطالب من تسليماته الفعلية (مفيش أرقام مخترعة). */
-export function statsFrom(mine, board, items = []) {
+export function statsFrom(mine, board, items = [], total = null) {
   const subs = mine?.items ?? [];
   const accepted = subs.filter((s) => s.verdict === 'accepted');
   const solvedIds = new Set(accepted.map((s) => s.problem_id));
   return {
     solved: solvedIds.size,
-    total: items.length,
+    total: total ?? items.length,
     acceptance: subs.length ? Math.round((accepted.length / subs.length) * 100) : 0,
     attempts: subs.length,
     streak: streakFrom(subs),
@@ -339,6 +345,8 @@ export function contestFromApi({ detail, board, feed, myTeamId }) {
     // الفلاجز دي بتفرّق بين "مفيش بيانات" و"مش مسجّل" في الحالة الفاضية.
     boardAvailable: Boolean(board),
     feedAvailable: Boolean(feed),
+    // تسليمات على مسائل المسابقة اتعملت من بنك المسائل ومش محسوبة في الترتيب.
+    unattributed: board?.unattributed ?? 0,
     teams: rows.length,
     problems: columns,
     problemList,

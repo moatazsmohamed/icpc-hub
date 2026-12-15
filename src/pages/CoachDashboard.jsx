@@ -200,12 +200,15 @@ export default function CoachDashboard() {
 
   const [memberId, setMemberId] = useState(null);
   const signedIn = Boolean(getSession()?.user);
+  // أي مستخدم مسجّل بيعمل فريقه — كان مدرب/أدمن بس وده كان بيقفل الميزة على الطلبة.
+  const isCoachRole = ['coach', 'admin'].includes(currentUser()?.role);
+  const pageTitle = isCoachRole ? 'لوحة المدرب' : 'فريقي';
 
   // زائر مش مسجل: مفيش بيانات نجيبها، ورسالة الخطأ "محتاج تسجيل دخول" كانت
   // بتتقري كعطل. بنقوله المطلوب منه بدل كده.
   if (!signedIn) {
     return (
-      <AppShell title={t('لوحة المدرب')} crumb="لوحة المدرب">
+      <AppShell title={t(pageTitle)} crumb={t(pageTitle)}>
         <div className="card empty">
           <p style={{ margin: '0 0 12px', lineHeight: 1.8 }}>
             {t('لوحة المدرب بتبان بعد تسجيل الدخول — سجّل دخول بحساب المدرب وهتشوف تقدم كل عضو على حدة.')}
@@ -221,11 +224,11 @@ export default function CoachDashboard() {
 
   if (!data || data.empty) {
     return (
-      <AppShell title={t('لوحة المدرب')} crumb="لوحة المدرب">
+      <AppShell title={t(pageTitle)} crumb={t(pageTitle)}>
         <TeamOnboarding
           loading={loading}
           error={data?.empty ? null : error}
-          canCreate={['coach', 'admin'].includes(currentUser()?.role)}
+          canCreate={signedIn}
           onDone={reload}
         />
       </AppShell>
@@ -264,7 +267,7 @@ export default function CoachDashboard() {
   }`;
 
   return (
-    <AppShell title={t('لوحة المدرب')} crumb="لوحة المدرب">
+    <AppShell title={t(pageTitle)} crumb={t(pageTitle)}>
       <div className="page-head">
         <div className="page-head__text">
           <h1 className="page-title">{t('لوحة المدرب')}</h1>

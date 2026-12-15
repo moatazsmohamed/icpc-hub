@@ -1040,6 +1040,15 @@ button {
   letter-spacing: 0.06em;
 }
 
+.problem-card__sealed {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  color: var(--warn, #b45309);
+  background: color-mix(in srgb, var(--warn, #b45309) 14%, transparent);
+}
+
 .problem-card__solved {
   margin-inline-start: auto;
   color: var(--accent);
@@ -1776,6 +1785,15 @@ button {
 
 .scoreboard__rank--top {
   color: var(--accent);
+}
+
+.scoreboard__note {
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.8;
+  text-align: center;
+  padding: 10px 12px;
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
 }
 
 .scoreboard__team {

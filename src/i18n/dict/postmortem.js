@@ -12,6 +12,8 @@ export default {
   'مسابقة': 'Contest',
   'مفيش جولة محاكاة محفوظة. ابدأ جولة من صفحة المحاكاة وهتلاقي تحليلها هنا.':
     'No saved practice round. Start one from the practice page and its analysis will show up here.',
+  'الجولة دي لسه مابدأتش — مسائلها مقفولة، والتحليل بيظهر بعد ما تبدأ.':
+    "This round hasn't started yet - its problems are sealed, and the analysis appears once it starts.",
   'مفيش مسابقة متاحة للتحليل دلوقتي.': 'No contest is available to analyse right now.',
   'نسبة الإنجاز': 'Completion',
   'الخلاصة': 'What happened',

@@ -7,6 +7,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
+import { readFileSync } from 'node:fs';
 import { requireRole } from '../src/lib/auth.js';
 import { createTeamSchema, parse } from '../src/lib/validate.js';
 
@@ -18,14 +19,14 @@ function runMiddleware(mw, req) {
   return captured;
 }
 
-test('إنشاء فريق: المدرب والأدمن بيعدّوا، الطالب بيترفض 403', () => {
-  const guard = requireRole('coach', 'admin');
-  assert.equal(runMiddleware(guard, { user: { id: 'c1', role: 'coach' } }), 'passed');
-  assert.equal(runMiddleware(guard, { user: { id: 'a1', role: 'admin' } }), 'passed');
-
-  const err = runMiddleware(guard, { user: { id: 's1', role: 'student' } });
-  assert.equal(err.status, 403);
-  assert.equal(err.code, 'forbidden');
+test('إنشاء فريق: المسار محمي بـrequireAuth بس — مش بدور معيّن', () => {
+  // القرار: الطالب بيعمل فريقه بنفسه. الحراسة على الراوت لازم تفضل requireAuth
+  // من غير requireRole، وإلا الطالب يرجع 403 زي الأول.
+  const src = readFileSync(new URL('../src/routes/teams.js', import.meta.url), 'utf8');
+  const line = src.split('\n').find((l) => l.includes("teamsRouter.post('/'"));
+  assert.ok(line, 'لازم نلاقي تعريف راوت الإنشاء');
+  assert.match(line, /requireAuth/);
+  assert.ok(!line.includes('requireRole'), 'الإنشاء ممنوع يكون مربوط بدور');
 });
 
 test('إنشاء فريق: من غير جلسة 401', () => {

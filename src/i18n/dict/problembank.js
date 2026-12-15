@@ -44,4 +44,6 @@ export default {
   'السابق': 'Previous',
   'التالي': 'Next',
   'صفحات المسائل': 'Problem pages',
+  'مقفولة': 'Sealed',
+  'مقفولة لحد بداية المسابقة': 'Sealed until the contest starts',
 };

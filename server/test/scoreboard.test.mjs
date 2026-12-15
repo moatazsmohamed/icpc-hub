@@ -114,3 +114,41 @@ test('تنسيق الدقايق', () => {
   assert.equal(formatMinutes(125), '02:05');
   assert.equal(formatMinutes(null), null);
 });
+
+test('مشارك فردي (من غير فريق) بيظهر في الترتيب باسمه', () => {
+  const rows = computeScoreboard({
+    contest,
+    problems,
+    teams: [],
+    members: [],
+    submissions: [
+      { user_id: 'solo1', problem_id: 'p1', verdict: 'accepted', created_at: at(12) },
+      { user_id: 'solo1', problem_id: 'p2', verdict: 'wrong_answer', created_at: at(15) },
+    ],
+    users: [{ id: 'solo1', name: 'منة', handle: 'menna' }],
+    now: new Date('2026-12-17T01:00:00Z'),
+  });
+
+  assert.equal(rows.length, 1);
+  assert.equal(rows[0].team, 'منة');
+  assert.equal(rows[0].solo, true);
+  assert.equal(rows[0].solved, 1);
+  assert.equal(rows[0].cells.A.status, 'solved');
+});
+
+test('مشارك من غير اسم بيتسمى بـhandle، ومن غير الاتنين «مشارك فردي»', () => {
+  const rows = computeScoreboard({
+    contest,
+    problems,
+    teams: [],
+    members: [],
+    submissions: [
+      { user_id: 'u9', problem_id: 'p1', verdict: 'accepted', created_at: at(5) },
+      { user_id: 'u8', problem_id: 'p1', verdict: 'wrong_answer', created_at: at(6) },
+    ],
+    users: [{ id: 'u9', name: null, handle: 'nour' }],
+    now: new Date('2026-12-17T01:00:00Z'),
+  });
+  const names = rows.map((r) => r.team).sort();
+  assert.deepEqual(names, ['@nour', 'مشارك فردي'].sort());
+});

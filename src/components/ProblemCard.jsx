@@ -13,6 +13,11 @@ export default function ProblemCard({ problem }) {
       <div className="problem-card__top">
         <span className="problem-card__code">{problem.code}</span>
         <DifficultyBadge level={problem.difficulty} />
+        {problem.sealed && (
+          <span className="problem-card__sealed" title={t('مقفولة لحد بداية المسابقة')}>
+            {t('مقفولة')}
+          </span>
+        )}
         {problem.solved && (
           <span className="problem-card__solved">
             <IconCheck width={13} height={13} />

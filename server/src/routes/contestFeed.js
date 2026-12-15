@@ -50,12 +50,19 @@ contestFeedRouter.get('/:slug/feed', optionalAuth, async (req, res, next) => {
       supabaseAdmin.from('team_members').select('team_id, user_id'),
     ]);
 
+    const memberIds = new Set((members ?? []).map((m) => m.user_id));
+    const soloIds = [...new Set((submissions ?? []).map((s) => s.user_id))].filter((id) => !memberIds.has(id));
+    const { data: soloUsers } = soloIds.length
+      ? await supabaseAdmin.from('users').select('id, name, handle').in('id', soloIds)
+      : { data: [] };
+
     const { items } = buildFeedItems({
       contest,
       links: links ?? [],
       submissions: submissions ?? [],
       teams: teams ?? [],
       members: members ?? [],
+      users: soloUsers ?? [],
       isAdmin: isAdmin(req.user),
     });
 

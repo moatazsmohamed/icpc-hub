@@ -36,7 +36,8 @@ const AUTH_ONLY_PATHS = ['/coach', '/community', '/submissions', '/profile', '/p
 /**
  * روابط التنقّل للدور الحالي (التنقّل بيتكيّف مع الصلاحية، مش بس بيخفي):
  *   • زائر: الصفحات العامة بس.
- *   • طالب: من غير لوحة المدرب (بيوصل لبيانات فريقه الشخصية من ملفه).
+ *   • طالب: كل روابط الطالب، و/coach عنده اسمه «فريقي» — الطالب هو اللي
+ *     بيعمل فريقه وبيوزّع كود الدعوة، مش المدرب بس.
  *   • مدرب: كل روابط الطالب + لوحة المدرب.
  *   • أدمن: الكل + لوحة الإدارة.
  * الحماية الحقيقية في السيرفر والـ RLS — دي بس بتخفي وجهات مش متاحة.
@@ -44,7 +45,10 @@ const AUTH_ONLY_PATHS = ['/coach', '/community', '/submissions', '/profile', '/p
 export function navLinksFor(role) {
   let links = NAV_LINKS;
   if (!role) links = links.filter((l) => !AUTH_ONLY_PATHS.includes(l.to));
-  else if (role === 'student') links = links.filter((l) => l.to !== '/coach');
+  else if (role === 'student') {
+    // نفس الصفحة، اسم مختلف: الطالب بيدخلها يشوف فريقه مش يدير طلبة حد تاني.
+    links = links.map((l) => (l.to === '/coach' ? { ...l, label: 'فريقي' } : l));
+  }
   return role === 'admin' ? [...links, ...ADMIN_NAV_LINKS] : links;
 }
 

@@ -19,6 +19,9 @@ featuresRouter.get('/', (_req, res) => {
     judging_enabled: judgingEnabled(config.JUDGE_BACKEND),
     similarity: config.SIMILARITY_ENABLED,
     hints: 'authored',
+    // أسماء اللغات اللي POST /api/submissions بيقبلها بالحرف. الواجهة بتبعت
+    // 'cpp' مش 'cpp17' — أي اسم تاني بيرجع 400 validation_error.
+    languages: ['cpp', 'python', 'java'],
     max_code_bytes: config.MAX_CODE_BYTES,
     submission_rate_limit: `${config.SUBMISSION_RATE_LIMIT}/${Math.round(config.SUBMISSION_RATE_WINDOW_MS / 1000)}s`,
   });

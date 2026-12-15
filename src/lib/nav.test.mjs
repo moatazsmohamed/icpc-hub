@@ -38,8 +38,11 @@ test('navLinksFor بيكيّف الروابط مع الدور: الزائر وا
   assert.ok(!guest.includes('/profile'), 'الزائر مايشوفش ملفه');
   assert.ok(guest.includes('/problems') && guest.includes('/contest'), 'الزائر يشوف الصفحات العامة');
 
-  const student = tos(navLinksFor('student'));
-  assert.ok(!student.includes('/coach'), 'الطالب مايشوفش لوحة المدرب');
+  const studentLinks = navLinksFor('student');
+  const student = tos(studentLinks);
+  // الطالب بيعمل فريقه بنفسه، فالصفحة عنده اسمها «فريقي» مش «لوحة المدرب».
+  assert.ok(student.includes('/coach'), 'الطالب لازم يوصل لصفحة فريقه');
+  assert.equal(studentLinks.find((l) => l.to === '/coach').label, 'فريقي');
   assert.ok(student.includes('/profile') && student.includes('/community'), 'الطالب يشوف ملفه ومجتمعه');
   assert.ok(!student.includes('/admin'), 'الطالب مايشوفش لوحة الإدارة');
 

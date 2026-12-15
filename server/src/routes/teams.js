@@ -15,7 +15,7 @@ import { supabaseAdmin } from '../lib/supabase.js';
 import { createTeamSchema, joinTeamSchema, parse } from '../lib/validate.js';
 import { forbidden, notFound, conflict } from '../lib/errors.js';
 import { teamActionLimiter } from '../lib/rateLimit.js';
-import { requireAuth, requireRole, isAdmin } from '../lib/auth.js';
+import { requireAuth, isAdmin } from '../lib/auth.js';
 import { log } from '../lib/logger.js';
 import { buildTeamDashboard } from '../lib/teamStats.js';
 import { teamLeaderboard } from '../lib/ranking.js';
@@ -170,17 +170,19 @@ teamsRouter.get('/:id', requireAuth, async (req, res, next) => {
  * باب تصعيد. كل الكتابة بقت من هنا بمفتاح السيرفر، وكل واحد بيشيل نفسه بس.
  */
 /**
- * إنشاء فريق — مدرب أو أدمن بس.
+ * إنشاء فريق — أي مستخدم مسجّل (طالب أو مدرب أو أدمن).
  *
- * ليه المسار ده موجود: من غير ما المدرب يقدر يعمل فريق، حساب المدرب
- * الجديد مالوش أي استخدام — /api/teams/mine بيرجع 404 ومفيش كود دعوة
- * يوزّعه على طلابه. الإنشاء هنا بمفتاح السيرفر، والـ coach_id دايمًا
- * المستخدم نفسه (مفيش طريقة تعمل فريق باسم حد تاني).
+ * كان مدرب/أدمن بس، فأي طالب بيحاول يعمل فريق بياخد 403 — وده ميزة أساسية
+ * في الهاكاثون: الطالب هو اللي بيعمل فريقه وبيوزّع كود الدعوة على زمايله.
  *
- * قرار منتج: مدرب واحد = فريق واحد. الفريق التاني بيرجع 409 بدل ما
- * لوحة المدرب تبقى غامضة (بترجع أول فريق بس).
+ * اللي بيفضل زي ما هو:
+ *   • coach_id = المستخدم نفسه دايمًا (مفيش فريق باسم حد تاني).
+ *   • فريق واحد للفرد: مالك فريق أو عضو فيه، مش الاتنين. التاني بيرجع 409
+ *     عشان /teams/mine يفضل بيرجّع فريق واحد واضح.
+ *   • لو اللي أنشأ مش مدرب/أدمن، بيتسجل في team_members كـ captain، وإلا
+ *     الفريق يبقى من غير أعضاء ولوحة القائد تبقى فاضية.
  */
-teamsRouter.post('/', requireAuth, requireRole('coach', 'admin'), teamActionLimiter, async (req, res, next) => {
+teamsRouter.post('/', requireAuth, teamActionLimiter, async (req, res, next) => {
   try {
     const body = parse(createTeamSchema, req.body);
 
@@ -191,6 +193,15 @@ teamsRouter.post('/', requireAuth, requireRole('coach', 'admin'), teamActionLimi
       .limit(1)
       .maybeSingle();
     if (existing) throw conflict('عندك فريق بالفعل');
+
+    // عضو في فريق تاني؟ ما ينفعش يبقى مالك فريق وعضو في واحد تاني في نفس الوقت.
+    const { data: membership } = await supabaseAdmin
+      .from('team_members')
+      .select('team_id')
+      .eq('user_id', req.user.id)
+      .limit(1)
+      .maybeSingle();
+    if (membership) throw conflict('إنت عضو في فريق بالفعل — سيب فريقك الحالي الأول');
 
     const { data, error } = await supabaseAdmin
       .from('teams')
@@ -203,7 +214,16 @@ teamsRouter.post('/', requireAuth, requireRole('coach', 'admin'), teamActionLimi
       .maybeSingle();
     if (error) throw error;
 
-    log.info('team.created', { user_id: req.user.id, team_id: data.id });
+    // الطالب اللي عمل الفريق بيبقى قائده. المدرب/الأدمن مش بينضم كعضو —
+    // هو مدير الفريق من teams.coach_id، وعضويته كانت هتخلي الدور ملخبط.
+    if (!['coach', 'admin'].includes(req.user.role)) {
+      const { error: memberError } = await supabaseAdmin
+        .from('team_members')
+        .insert({ team_id: data.id, user_id: req.user.id, role: 'captain' });
+      if (memberError) throw memberError;
+    }
+
+    log.info('team.created', { user_id: req.user.id, team_id: data.id, role: req.user.role });
     res.status(201).json({ team: data });
   } catch (err) {
     next(err);

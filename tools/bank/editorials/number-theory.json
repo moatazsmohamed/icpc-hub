@@ -466,5 +466,59 @@
       "الاعتماد على إن الفحص يثبت الأولية (مش صحيح دايمًا)"
     ],
     "status": "draft"
+  },
+  {
+    "slug": "lattice-points-on-segment",
+    "title": "النقط الصحيحة على قطعة مستقيمة",
+    "topic": "Number Theory",
+    "difficulty": "Easy",
+    "idea": "النقط الصحيحة على القطعة بين نقطتين بتتوزع بخطوة (dx/g, dy/g) حيث g = gcd(|dx|, |dy|)، فعدد النقط = g + 1.",
+    "solution": "احسب g = gcd(|x2−x1|, |y2−y1|) واطبع g + 1.",
+    "complexity": {
+      "time": "O(log)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "نسيان النقطتين نفسهم (فتبقى g − 1)",
+      "استخدام الفرق بدون قيمة مطلقة",
+      "نسيان الحالة اللي النقطتين نفسها (g = 0 → 1)"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "lcm-of-two",
+    "title": "المضاعف المشترك الأصغر لعددين",
+    "topic": "Number Theory",
+    "difficulty": "Easy",
+    "idea": "LCM مرتبط بالـGCD: lcm = a/gcd·b، والقسمة الأول بتمنع التفييض.",
+    "solution": "g = gcd(a,b) بإقليدس؛ اطبع a/g·b بنوع 64-بت.",
+    "complexity": {
+      "time": "O(log min)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "حساب a·b/g فيفيض",
+      "الخلط بين LCM وGCD",
+      "نسيان إن LCM لعددين متساويين هو نفس العدد"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "b2-nt-gcd-of-factorials",
+    "title": "قاسم مشترك بين مضروبين",
+    "topic": "Number Theory",
+    "difficulty": "Medium",
+    "idea": "المضروب الأصغر بيقسم الأكبر بالظبط، فالقاسم المشترك الأكبر هو مضروب الأصغر — مفيش أي حساب للمضاريب الكبيرة.",
+    "solution": "اطبع min(n, m)! محسوبًا بنوع 64-بت (أو BigInt لو الحد كبير).",
+    "complexity": {
+      "time": "O(min(n,m))",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "حساب المضروبين كاملين",
+      "تجاوز 64-بت لو الحد كبير",
+      "نسيان 0! = 1"
+    ],
+    "status": "draft"
   }
 ]

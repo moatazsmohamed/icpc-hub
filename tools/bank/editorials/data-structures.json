@@ -987,5 +987,167 @@
       "تجاوز int"
     ],
     "status": "draft"
+  },
+  {
+    "slug": "count-prefixes-divisible",
+    "title": "بادئات تقبل القسمة",
+    "topic": "Data Structures",
+    "difficulty": "Easy",
+    "idea": "البادئة هي مجموع تراكمي، فبنحسب المجموع مرة واحدة وبنفحص باقي القسمة على k عند كل خطوة — مفيش داعي لجمع جديد كل مرة.",
+    "solution": "sum = 0 وcount = 0؛ لكل عنصر sum += a[i] ثم لو sum % k == 0 زوّد count. اطبع count.",
+    "complexity": {
+      "time": "O(n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "إعادة جمع البادئة من الأول لكل طول (O(n²))",
+      "تجاوز 64-بت في المجموع مع 10^5 × 10^9",
+      "نسيان البادئة اللي طولها n"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "count-repeated-values",
+    "title": "عدد القيم المتكررة",
+    "topic": "Data Structures",
+    "difficulty": "Easy",
+    "idea": "القيمة المتكررة بتتحسب مرة واحدة مهما تكررت، فالمطلوب عدّ القيم اللي تكرارها ≥ 2 مش عدد التكرارات.",
+    "solution": "map تكرارات. عُدّ عدد المفاتيح اللي تكرارها ≥ 2، واطبع العدّاد.",
+    "complexity": {
+      "time": "O(n)",
+      "memory": "O(n)"
+    },
+    "pitfalls": [
+      "عدّ التكرارات نفسها",
+      "عدّ القيم اللي ظهرت مرة",
+      "استخدام set فتفقد التكرار"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "count-signs-in-array",
+    "title": "عدّ السالب والموجب والصفر",
+    "topic": "Data Structures",
+    "difficulty": "Easy",
+    "idea": "كل عنصر بيقع في خانة واحدة بالظبط (سالب/صفر/موجب)، فمقارنة واحدة كفاية.",
+    "solution": "ثلاث عدّادات؛ لكل عنصر: لو < 0 سالب++، لو == 0 صفر++، وإلا موجب++. اطبع الثلاثة بالترتيب.",
+    "complexity": {
+      "time": "O(n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "حساب الصفر كموجب",
+      "الخلط في ترتيب الطباعة",
+      "استخدام القيمة المطلقة"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "count-subarrays-with-max-at-k",
+    "title": "قطع فرعية أكبر قيمة فيها k",
+    "topic": "Data Structures",
+    "difficulty": "Easy",
+    "idea": "القطعة مقبولة لو فيها k ومفيش فيها قيمة أكبر من k، فكل قطعة جوه مقطع بين عناصر > k بتتحسب لو احتوت k.",
+    "solution": "مع n = 2000، مرّ على كل بداية i واحسب max متزايد لحد النهاية j؛ كل ما max == k زوّد العدّاد، ولو max > k اقفل البداية دي (أي امتداد هيبقى أكبر). اطبع العدّاد.",
+    "complexity": {
+      "time": "O(n²)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "عدّ القطع اللي max ≥ k",
+      "نسيان إن القطعة لازم تحتوي k نفسها",
+      "الاستمرار بعد ما max يعدّي k"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "count-subarrays-with-sum-k",
+    "title": "عدد القطع الفرعية بمجموع k",
+    "topic": "Data Structures",
+    "difficulty": "Easy",
+    "idea": "مع وجود أعداد سالبة المؤشرات المنزلقة مش تنفع، لكن المجاميع التراكمية تنفع: قطعة [i+1..j] مجموعها k لما prefix[j] − prefix[i] = k.",
+    "solution": "مع n = 2000: لكل بداية احسب مجموع متزايد وعدّ اللي يساوي k. (أو prefix + map في O(n) للنسخة الكبيرة.)",
+    "complexity": {
+      "time": "O(n²) هنا، أو O(n) بالخريطة",
+      "memory": "O(1) أو O(n)"
+    },
+    "pitfalls": [
+      "استخدام نافذة منزلقة مع أعداد سالبة",
+      "عدّ القطعة الفاضية",
+      "نسيان القطع اللي بتبدأ من 0"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "count-pairs-with-sum",
+    "title": "عدد الأزواج بمجموع معين",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "idea": "لكل عنصر x الشريك هو T−x، فلو عدّينا تكرارات القيم اللي فاتت نقدر نضيف count[T−x] قبل ما نضيف x — وكل زوج بيتحسب مرة واحدة.",
+    "solution": "map تكرارات فاضي. لكل x: زوّد count[T−x] على الجواب، بعدها زوّد count[x]. اطبع الجواب بنوع 64-بت.",
+    "complexity": {
+      "time": "O(n)",
+      "memory": "O(n)"
+    },
+    "pitfalls": [
+      "إضافة العنصر للخريطة قبل العدّ (فيعدّ نفسه لو 2x = T)",
+      "عدّ الزوج مرتين",
+      "تجاوز int (الجواب ممكن يكون ~2·10^10)"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "count-pairs-with-sum-in-range",
+    "title": "أزواج مجموعها في نطاق",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "idea": "عدد الأزواج اللي مجموعها في [L, R] = عدد اللي ≤ R ناقص عدد اللي < L، وكل واحد منهم بيتحسب بمؤشرين على مصفوفة مرتبة.",
+    "solution": "رتّب. اكتب دالة countAtMost(b) = عدد الأزواج بمجموع ≤ b بمؤشرين (i من 0 وj من n−1). اطبع countAtMost(R) − countAtMost(L−1).",
+    "complexity": {
+      "time": "O(n log n)",
+      "memory": "O(1) إضافي"
+    },
+    "pitfalls": [
+      "نسيان إن الطرفين شاملين",
+      "عدّ الزوج مرتين",
+      "استخدام نافذة منزلقة بدل الترتيب"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "count-pairs-with-sum-less-than-k",
+    "title": "أزواج مجموعها أقل من k",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "idea": "بعد الترتيب، لو a[i] + a[j] < k يبقى كل الأزواج (i, i+1..j) صالحة — فبنزوّد (j−i) ونحرك i، وإلا نحرك j.",
+    "solution": "رتّب. i = 0 وj = n−1. طول ما i < j: لو a[i]+a[j] < k يبقى الجواب += j−i وi++؛ وإلا j−−. اطبع بنوع 64-بت.",
+    "complexity": {
+      "time": "O(n log n)",
+      "memory": "O(1) إضافي"
+    },
+    "pitfalls": [
+      "عدّ الأزواج واحدة واحدة (O(n²))",
+      "نسيان معامل (j−i)",
+      "تجاوز int"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "count-range-sums-in-bounds",
+    "title": "عدد القطع اللي مجموعها في نطاق",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "idea": "المجموع ممكن يكون سالب فالنافذة مش تنفع، لكن المجاميع التراكمية تنفع: القطعة [i+1..j] مجموعها بين lo وhi لما prefix[j] − prefix[i] في النطاق.",
+    "solution": "مع n = 2000: لكل بداية احسب مجموعًا متزايدًا وعدّ اللي بين lo وhi (شاملين). أو prefix + merge sort لعدّ الأزواج في O(n log n).",
+    "complexity": {
+      "time": "O(n²) هنا، أو O(n log n)",
+      "memory": "O(1) أو O(n)"
+    },
+    "pitfalls": [
+      "نسيان الشمول في الطرفين",
+      "عدّ القطعة الفاضية",
+      "استخدام نافذة منزلقة مع السوالب"
+    ],
+    "status": "draft"
   }
 ]

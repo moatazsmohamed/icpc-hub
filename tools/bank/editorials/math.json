@@ -842,5 +842,113 @@
       "استخدام a بدل a % 10 مع أعداد كبيرة"
     ],
     "status": "draft"
+  },
+  {
+    "slug": "b2-math-digit-count",
+    "title": "عدد الأرقام",
+    "topic": "Math",
+    "difficulty": "Easy",
+    "idea": "عدد الأرقام = عدد مرات القسمة على 10 لحد الصفر، والصفر حالته خاصة (رقم واحد).",
+    "solution": "لو n = 0 اطبع 1. وإلا c = 0؛ طول ما n > 0: n /= 10 وc++. اطبع c.",
+    "complexity": {
+      "time": "O(log n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "نسيان الصفر (لوغاريتم الصفر غير معرّف)",
+      "الاعتماد على log10 من غير تصحيح",
+      "تجاهل الأعداد الكبيرة"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "b2-math-first-digit",
+    "title": "أول رقم",
+    "topic": "Math",
+    "difficulty": "Easy",
+    "idea": "أول رقم من الشمال هو آخر رقم بيفضل بعد القسمة المتتالية على 10.",
+    "solution": "طول ما n ≥ 10: n /= 10. اطبع n.",
+    "complexity": {
+      "time": "O(log n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "أخذ آخر رقم بدل الأول",
+      "نسيان الأعداد اللي رقم واحد",
+      "استخدام النص مع أعداد كبيرة (ممكن)"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "b2-math-handshakes",
+    "title": "عدد المصافحات",
+    "topic": "Math",
+    "difficulty": "Easy",
+    "idea": "كل مصافحة بتجمع شخصين، فعدد المصافحات = عدد أزواج الأشخاص = C(n,2).",
+    "solution": "اطبع n·(n−1)/2.",
+    "complexity": {
+      "time": "O(1)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "حساب n² (فيعدّ كل مصافحة مرتين)",
+      "عدّ المصافحة مع النفس",
+      "تجاوز int مع n كبير"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "b2-math-rectangles-in-grid",
+    "title": "عدد المستطيلات في شبكة",
+    "topic": "Math",
+    "difficulty": "Medium",
+    "idea": "المستطيل بيتحدد بخطين رأسيين من (m+1) خط وخَطين أفقيين من (n+1) خط، فالجواب C(n+1,2)·C(m+1,2).",
+    "solution": "اطبع (n·(n+1)/2) · (m·(m+1)/2) بنوع 64-بت.",
+    "complexity": {
+      "time": "O(1)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "عدّ المربعات بدل كل المستطيلات",
+      "استخدام n وm بدل n+1 وm+1",
+      "تجاوز int"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "b2-math-sum-first-n-cubes",
+    "title": "مجموع أول n مكعب",
+    "topic": "Math",
+    "difficulty": "Medium",
+    "idea": "مجموع أول n مكعب = (مجموع أول n عدد)² = (n(n+1)/2)²، فمفيش أي حلقة مطلوبة.",
+    "solution": "s = n·(n+1)/2؛ اطبع s·s بنوع 64-بت.",
+    "complexity": {
+      "time": "O(1)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "حساب المجموع بحلقة (بطيء مع n كبير)",
+      "تجاوز 64-بت مع n كبير",
+      "نسيان التربيع"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "b2-math-sum-multiples-of-k",
+    "title": "مجموع مضاعفات عدد",
+    "topic": "Math",
+    "difficulty": "Medium",
+    "idea": "المضاعفات هي k·1، k·2، ...، k·m حيث m = n/k، فمجموعها = k·m·(m+1)/2.",
+    "solution": "m = n/k؛ اطبع k·m·(m+1)/2 بنوع 64-بت.",
+    "complexity": {
+      "time": "O(1)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "المرور على كل الأعداد لحد n",
+      "تضمين مضاعف أكبر من n",
+      "تجاوز int"
+    ],
+    "status": "draft"
   }
 ]

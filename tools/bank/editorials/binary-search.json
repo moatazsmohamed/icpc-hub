@@ -538,5 +538,77 @@
       "نسيان إن الصفوف مرتبة ومتصلة"
     ],
     "status": "draft"
+  },
+  {
+    "slug": "lower-bound-index",
+    "title": "أول عنصر أكبر من أو يساوي",
+    "topic": "Binary Search",
+    "difficulty": "Easy",
+    "idea": "lower_bound هو أول موضع قيمته ≥ x، والبحث الثنائي بيحافظ على إن كل اللي قبله أصغر منه.",
+    "solution": "left = 0 وright = n. طول ما left < right: mid = (left+right)/2؛ لو a[mid] < x يبقى left = mid+1، وإلا right = mid. اطبع left (ممكن يكون n).",
+    "complexity": {
+      "time": "O(log n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "استخدام ≤",
+      "حد right = n−1",
+      "نسيان إن الجواب ممكن n"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "search-insert-position",
+    "title": "موضع الإدخال في مصفوفة مرتبة",
+    "topic": "Binary Search",
+    "difficulty": "Easy",
+    "idea": "موضع الإدخال = lower_bound للقيمة، وبما إن العناصر مختلفة فلو القيمة موجودة lower_bound بيرجّع موضعها بالظبط.",
+    "solution": "بحث ثنائي على أول موضع a[mid] ≥ x؛ اطبع left + 1 (ترقيم من 1).",
+    "complexity": {
+      "time": "O(log n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "الطباعة بترقيم من 0",
+      "نسيان الحالة اللي x أكبر من كل العناصر (الجواب n+1)",
+      "استخدام الشرط الغلط"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "b2-bs-min-diff-pair",
+    "title": "أصغر فرق بين قيمتين",
+    "topic": "Binary Search",
+    "difficulty": "Medium",
+    "idea": "أصغر فرق مطلق بين أي قيمتين لازم يكون بين قيمتين متجاورتين بعد الترتيب، فالترتيب بيحوّل المشكلة لمرور واحد.",
+    "solution": "رتّب المصفوفة، واحسب الفرق بين كل زوج متجاور وخد الأصغر. اطبع الفرق.",
+    "complexity": {
+      "time": "O(n log n)",
+      "memory": "O(1) إضافي"
+    },
+    "pitfalls": [
+      "مقارنة كل الأزواج",
+      "الاعتماد على الترتيب الأصلي",
+      "نسيان حالة القيم المتساوية (فرق 0)"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "b2-bs-mountain-peak",
+    "title": "قمة الجبل",
+    "topic": "Binary Search",
+    "difficulty": "Medium",
+    "idea": "في مصفوفة بتزيد ثم تقل، مقارنة a[mid] بـa[mid+1] بتقولك القمة في أي نص — فبحث ثنائي في O(log n).",
+    "solution": "lo = 0 وhi = n−1. طول ما lo < hi: mid = (lo+hi)/2؛ لو a[mid] < a[mid+1] يبقى lo = mid+1، وإلا hi = mid. اطبع lo.",
+    "complexity": {
+      "time": "O(log n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "المرور الخطي",
+      "خطأ في شرط المقارنة",
+      "حدود المصفوفة عند mid+1"
+    ],
+    "status": "draft"
   }
 ]

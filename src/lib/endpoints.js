@@ -30,7 +30,7 @@ export async function getStudyResources(topic, lang = 'en') {
 
 /** إعادة إرسال رسالة تأكيد الإيميل (بعد رسالة «أكد إيميلك الأول»). */
 export const resendConfirmation = (email) =>
-  api.post('/api/auth/resend-confirmation', { email }, { auth: false });
+  api.post('/api/auth/resend-confirmation', { email }, { auth: Boolean(getSession()?.user) });
 
 export async function login({ email, password, remember = true }) {
   const data = await api.post('/api/auth/login', { email, password }, { auth: false });
@@ -232,6 +232,10 @@ export const adminSetContestProblems = (id, problemIds) =>
   api.put(`/api/admin/contests/${encodeURIComponent(id)}/problems`, { problem_ids: problemIds });
 
 export const adminListUsers = () => api.get('/api/admin/users');
+
+/** تأكيد إيميل مستخدم يدويًا — أدمن بس، ومسجّل في audit_log. */
+export const adminVerifyUserEmail = (id) =>
+  api.post(`/api/admin/users/${encodeURIComponent(id)}/verify-email`, {});
 export const adminSetUserRole = (id, role) =>
   api.patch(`/api/admin/users/${encodeURIComponent(id)}/role`, { role });
 

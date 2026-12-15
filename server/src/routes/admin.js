@@ -85,11 +85,30 @@ adminRouter.get('/users', async (_req, res, next) => {
     if (error) throw error;
     if (reqError) throw reqError;
 
+    // الإيميل متأكد ولا لأ؟ الحقيقة عند Supabase Auth مش عند جدول users،
+    // فبنجيبها من admin API مرة واحدة. لو النداء فشل بنكمل من غير الفلاج
+    // بدل ما نكسر صفحة الإدارة.
+    const confirmed = new Map();
+    try {
+      const { data: authUsers } = await supabaseAdmin.auth.admin.listUsers({ page: 1, perPage: 1000 });
+      for (const u of authUsers?.users ?? []) {
+        confirmed.set(u.id, Boolean(u.email_confirmed_at || u.confirmed_at));
+      }
+    } catch (err) {
+      log.warn('admin.users_email_state_unavailable', { reason: String(err?.message ?? err) });
+    }
+
     const requested = new Set((requests ?? []).map((r) => r.user_id));
-    const items = (users ?? []).map((u) => ({ ...u, coach_requested: requested.has(u.id) }));
+    const items = (users ?? []).map((u) => ({
+      ...u,
+      coach_requested: requested.has(u.id),
+      // null = مش عارفين (نداء Supabase فشل) — الواجهة مايعرضش زرار التأكيد ساعتها.
+      email_confirmed: confirmed.has(u.id) ? confirmed.get(u.id) : null,
+    }));
     res.json({
       items,
       pending_coach_requests: items.filter((u) => u.coach_requested && u.role === 'student').length,
+      pending_email_verifications: items.filter((u) => u.email_confirmed === false).length,
     });
   } catch (err) {
     next(err);
@@ -144,6 +163,44 @@ adminRouter.patch('/users/:id/role', async (req, res, next) => {
 
     await audit(req, 'admin.role_changed', id, { from_role: target.role, to_role: nextRole });
     res.json({ user: data, changed: true });
+  } catch (err) {
+    next(err);
+  }
+});
+
+/**
+ * تأكيد إيميل مستخدم يدويًا — أدمن بس.
+ *
+ * ليه: مزوّد البريد بيرفض عناوين نطاقها مش موجود (bounce)، فالحساب يفضل
+ * غير مؤكد. الأدمن بيأكد الإيميل من هنا بعد ما يتأكد إنه صح، والحساب بيشتغل
+ * عادي. كل تأكيد بيتسجل في audit_log باسم الأدمن.
+ */
+adminRouter.post('/users/:id/verify-email', async (req, res, next) => {
+  try {
+    const id = checkId(req.params.id, 'معرّف المستخدم');
+
+    const { data: target, error } = await supabaseAdmin
+      .from('users')
+      .select('id, handle, name, role')
+      .eq('id', id)
+      .maybeSingle();
+    if (error) throw error;
+    if (!target) throw notFound('المستخدم مش موجود');
+
+    const { data: authUser, error: authError } = await supabaseAdmin.auth.admin.getUserById(id);
+    if (authError) throw authError;
+    if (!authUser?.user) throw notFound('حساب الدخول مش موجود');
+    if (authUser.user.email_confirmed_at || authUser.user.confirmed_at) {
+      return res.json({ user: target, changed: false, email_confirmed: true });
+    }
+
+    const { error: confirmError } = await supabaseAdmin.auth.admin.updateUserById(id, {
+      email_confirm: true,
+    });
+    if (confirmError) throw confirmError;
+
+    await audit(req, 'admin.email_verified', id, { handle: target.handle });
+    res.json({ user: target, changed: true, email_confirmed: true });
   } catch (err) {
     next(err);
   }

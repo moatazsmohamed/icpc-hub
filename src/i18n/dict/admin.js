@@ -147,4 +147,7 @@ export default {
     'Unusual submission rate',
   'إشارة':
     'Signal',
+  'إيميل غير مؤكد': 'Email unconfirmed',
+  'أكّد الإيميل': 'Confirm email',
+  'الإيميل اتأكد': 'Email confirmed',
 };

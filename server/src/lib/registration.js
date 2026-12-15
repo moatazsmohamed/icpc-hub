@@ -7,13 +7,14 @@
  *      لـ coach/admin بأدمن بس ومسجلة في audit_log. Trigger
  *      handle_new_user بيفرض نفس القاعدة (خط دفاع تاني ضد أي تسجيل
  *      مباشر على GoTrue من غير ما يعدي على الـ API).
- *   2) email_confirm: false — الحساب مابيفتحش غير بعد تأكيد الإيميل. قبل كده
- *      كان true، يعني أي حد بيسجل بإيميل مش بتاعه بيدخل على طول.
+ *   2) email_confirm: true — الحساب بيفتح من أول لحظة (قرار معتز: أي بريد
+ *      بصيغة صحيحة يدخل عادي، وتأكيد البريد اختياري). بنبعت رسالة التأكيد
+ *      برضه، لكن الحساب مش مستنيها: الحالة بتظهر كبادج «غير مؤكد» بس.
  */
 import { cleanText } from './sanitize.js';
 
 export const REGISTER_ACCEPTED_MESSAGE =
-  'لو الإيميل ده مش مستخدم قبل كده، هنبعتلك رسالة تأكيد. الحساب مش هيفتح غير بعد ما تأكد الإيميل.';
+  'لو الإيميل ده مش مستخدم قبل كده، الحساب اتعمل وبقى شغال من دلوقتي. بعتنالك رسالة تأكيد — لو أكدت الإيميل هيختفي بادج «غير مؤكد» من حسابك.';
 
 /**
  * @param {{email:string,password:string,name:string,handle?:string,university?:string}} body
@@ -22,7 +23,8 @@ export function buildCreateUserPayload(body) {
   return {
     email: body.email,
     password: body.password,
-    email_confirm: false,
+    // الحساب شغال فورًا: التأكيد اختياري وبيظهر كبادج بس.
+    email_confirm: true,
     user_metadata: {
       name: cleanText(body.name, { max: 80, multiline: false }),
       handle: body.handle ?? null,

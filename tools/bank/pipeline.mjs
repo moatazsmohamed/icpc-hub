@@ -56,7 +56,11 @@ function runSolution(source, input, name) {
   const file = join(dir, `${name}.cjs`);
   writeFileSync(file, source);
   try {
-    return execFileSync(process.execPath, [file], { input, encoding: 'utf8', timeout: 5000 });
+    // مهلة الساذج أطول من مهلة الحل المرجعي عن قصد: ده فحص وقت التوليد،
+    // مش وقت التحكيم. الساذج بيتشغّل عشان نتأكد إنه *بيبطأ* على تستات الحد
+    // الأقصى (وده اللي بيخلي الحل الساذج يفشل وقت التحكيم)، فلو قطعناه بدري
+    // بنرفض مسألة سليمة. الحل المرجعي لازم يفضل سريع في كل الأحوال.
+    return execFileSync(process.execPath, [file], { input, encoding: 'utf8', timeout: 8000 });
   } catch (err) {
     throw new Error(`solution crashed: ${(err.stderr || err.message).toString().slice(0, 200)}`);
   }

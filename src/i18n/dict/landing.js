@@ -176,6 +176,7 @@ export default {
   'اللوحة بتعرض الحلول ونسبة القبول وآخر نشاط وإتقان كل عضو للموضوعات، من التسليمات الفعلية.': 'The dashboard shows solved problems, acceptance rate, recent activity, and each member’s topic mastery from real submissions.',
   'المسابقة بتحسب الترتيب إزاي؟': 'How are contest standings calculated?',
   'الترتيب بعدد المسائل المحلولة، ثم الجزاء الزمني؛ وكل محاولة خاطئة تضيف 20 دقيقة.': 'Teams rank by problems solved, then penalty time. Each wrong attempt adds 20 minutes.',
+  'الأمان': 'Security',
   'أقدر أقرأ وأشارك في المجتمع كزائر؟': 'Can I read and join the community as a guest?',
   'المجتمع للمسجلين: تقدر تتابع إعلانات الفريق وتشارك في نقاشات المسائل بعد تسجيل الدخول.': 'The community is for signed-in members: follow team announcements and join problem discussions after signing in.',
 };

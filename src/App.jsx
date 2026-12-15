@@ -13,6 +13,7 @@ const ProblemSolve = lazyWithRetry(() => import('./pages/ProblemSolve'));
 const CoachDashboard = lazyWithRetry(() => import('./pages/CoachDashboard'));
 const LiveContest = lazyWithRetry(() => import('./pages/LiveContest'));
 const Practice = lazyWithRetry(() => import('./pages/Practice'));
+const Review = lazyWithRetry(() => import('./pages/Review'));
 const PostMortem = lazyWithRetry(() => import('./pages/PostMortem'));
 const CfPostMortem = lazyWithRetry(() => import('./pages/CfPostMortem'));
 const TeamTraining = lazyWithRetry(() => import('./pages/TeamTraining'));
@@ -41,7 +42,7 @@ const Security = lazyWithRetry(() => import('./pages/Security'));
  * عشان المستخدم يعرف إن جلسته خلصت بدل ما يقابل أخطاء غامضة. الصفحات
  * العامة (اللاندنج والبنك والقانوني) مش بتتحوّل — الجلسة مش لازمة ليها.
  */
-const PUBLIC_PATHS = new Set(['/', '/login', '/forgot-password', '/reset-password', '/terms', '/privacy', '/problems', '/contest', '/leaderboard', '/start', '/practice', '/security']);
+const PUBLIC_PATHS = new Set(['/', '/login', '/forgot-password', '/reset-password', '/terms', '/privacy', '/problems', '/contest', '/leaderboard', '/start', '/practice', '/security', '/review']);
 
 function SessionExpiryRedirect() {
   const navigate = useNavigate();
@@ -110,6 +111,7 @@ export default function App() {
       <Route path="/coach" element={<CoachDashboard />} />
       <Route path="/contest" element={<LiveContest />} />
       <Route path="/practice" element={<Practice />} />
+      <Route path="/review" element={<Review />} />
       <Route path="/post-mortem" element={<PostMortem />} />
       <Route path="/cf-postmortem" element={<CfPostMortem />} />
       <Route path="/team" element={<TeamTraining />} />

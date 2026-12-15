@@ -7,6 +7,7 @@
 export const NAV_LINKS = [
   { to: '/start', label: 'ابدأ من هنا', icon: 'bolt' },
   { to: '/path', label: 'مسار التعلّم', icon: 'target' },
+  { to: '/review', label: 'مراجعة اليوم', icon: 'repeat' },
   { to: '/problems', label: 'بنك المسائل', icon: 'grid' },
   { to: '/contest', label: 'المحاكاة الحية', icon: 'trophy', live: true },
   { to: '/practice', label: 'محاكاة تدريبية', icon: 'bolt' },
@@ -31,7 +32,7 @@ export const NAV_LINKS = [
 export const ADMIN_NAV_LINKS = [{ to: '/admin', label: 'لوحة الإدارة', icon: 'shield' }];
 
 /** صفحات محتاجة تسجيل دخول — مش بتظهر للزائر أصلًا في التنقّل. */
-const AUTH_ONLY_PATHS = ['/coach', '/community', '/submissions', '/profile', '/practice', '/path'];
+const AUTH_ONLY_PATHS = ['/coach', '/community', '/submissions', '/profile', '/practice', '/path', '/review'];
 
 /**
  * روابط التنقّل للدور الحالي (التنقّل بيتكيّف مع الصلاحية، مش بس بيخفي):

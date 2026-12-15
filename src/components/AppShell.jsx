@@ -1,5 +1,6 @@
 import Sidebar from './Sidebar';
 import Topbar from './Topbar';
+import OfflineBanner from './OfflineBanner';
 import { useT } from '../i18n/index.js';
 
 export default function AppShell({ title, crumb, children }) {
@@ -14,6 +15,8 @@ export default function AppShell({ title, crumb, children }) {
       </a>
       <Sidebar />
       <div className="main">
+        {/* فوق كل حاجة: لو النت قطع، المستخدم يعرف على طول إيه اللي شغال. */}
+        <OfflineBanner />
         <Topbar title={title} crumb={crumb} />
         <main className="page" id="main-content" tabIndex={-1}>
           {children}

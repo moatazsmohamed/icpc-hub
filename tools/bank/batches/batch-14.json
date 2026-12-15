@@ -94,11 +94,15 @@
     "samples": [
       {
         "input": "3\n2 3 4\n",
-        "output": "24\n"
+        "output": "24\n",
+        "explanation_ar": "2 × 3 × 4 = 24 وأصغر من الباقي، فالجواب 24.",
+        "explanation_en": "2 x 3 x 4 = 24, already below the modulus."
       },
       {
         "input": "1\n1000000000\n",
-        "output": "1000000000\n"
+        "output": "1000000000\n",
+        "explanation_ar": "عنصر واحد، فحاصل الضرب هو نفسه بعد أخد الباقي.",
+        "explanation_en": "A single element, so the product is the element itself."
       }
     ],
     "tests": [

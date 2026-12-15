@@ -411,11 +411,15 @@
     "samples": [
       {
         "input": "3 3\n1 3 5\n2 4 6\n",
-        "output": "1 2 3 4 5 6\n"
+        "output": "1 2 3 4 5 6\n",
+        "explanation_ar": "الدمج بياخد الأصغر من رأس كل مصفوفة في كل خطوة.",
+        "explanation_en": "The merge always takes the smaller of the two heads."
       },
       {
         "input": "2 2\n1 2\n3 4\n",
-        "output": "1 2 3 4\n"
+        "output": "1 2 3 4\n",
+        "explanation_ar": "كل عناصر المصفوفة الأولى أصغر من التانية، فبتتكتب ورا بعض.",
+        "explanation_en": "Every element of the first array is smaller, so they come first."
       }
     ],
     "tests": [

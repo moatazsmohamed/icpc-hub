@@ -177,11 +177,15 @@
     "samples": [
       {
         "input": "3 3\n1 3 1\n1 5 1\n4 2 1\n",
-        "output": "7\n"
+        "output": "7\n",
+        "explanation_ar": "المسار 1 → 3 → 1 → 1 → 1 مجموعه 7 وهو الأقل.",
+        "explanation_en": "The path 1 -> 3 -> 1 -> 1 -> 1 sums to 7, the smallest possible."
       },
       {
         "input": "1 1\n5\n",
-        "output": "5\n"
+        "output": "5\n",
+        "explanation_ar": "شبكة 1×1، فالمسار هو الخانة الوحيدة وقيمتها 5.",
+        "explanation_en": "A 1x1 grid, so the path is the single cell with value 5."
       }
     ],
     "tests": [

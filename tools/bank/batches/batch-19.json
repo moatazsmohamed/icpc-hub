@@ -19,11 +19,15 @@
     "samples": [
       {
         "input": "5 3\n1 2 3 4 5\n1 3\n2 5\n4 4\n",
-        "output": "6\n14\n4\n"
+        "output": "6\n14\n4\n",
+        "explanation_ar": "الاستعلامات: [1,3] = 1+2+3 = 6، و[2,5] = 2+3+4+5 = 14، و[4,4] = 4.",
+        "explanation_en": "The queries give [1,3] = 6, [2,5] = 14 and [4,4] = 4."
       },
       {
         "input": "1 1\n-7\n1 1\n",
-        "output": "-7\n"
+        "output": "-7\n",
+        "explanation_ar": "المدى عنصر واحد بس قيمته −7.",
+        "explanation_en": "The range covers a single element, -7."
       }
     ],
     "tests": [
@@ -404,11 +408,15 @@
     "samples": [
       {
         "input": "3\n12 18 24\n",
-        "output": "6\n"
+        "output": "6\n",
+        "explanation_ar": "‏gcd(12, 18) = 6، وبعدها gcd(6, 24) = 6، فالجواب 6.",
+        "explanation_en": "gcd(12, 18) = 6, then gcd(6, 24) = 6, so the answer is 6."
       },
       {
         "input": "4\n7 7 7 7\n",
-        "output": "7\n"
+        "output": "7\n",
+        "explanation_ar": "كل الأعداد 7، فأكبر قاسم يقسمهم كلهم هو 7.",
+        "explanation_en": "All the numbers are 7, so the greatest common divisor is 7."
       }
     ],
     "tests": [

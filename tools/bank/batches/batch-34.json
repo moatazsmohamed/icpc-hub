@@ -95,11 +95,15 @@
     "samples": [
       {
         "input": "8\n",
-        "output": "2\n"
+        "output": "2\n",
+        "explanation_ar": "2×2 = 4 ≤ 8 و3×3 = 9 > 8، فأكبر y هو 2.",
+        "explanation_en": "2x2 = 4 <= 8 while 3x3 = 9 > 8, so the largest y is 2."
       },
       {
         "input": "16\n",
-        "output": "4\n"
+        "output": "4\n",
+        "explanation_ar": "4×4 = 16 بالظبط، فالجذر الصحيح 4.",
+        "explanation_en": "4x4 = 16 exactly, so the integer square root is 4."
       }
     ],
     "tests": [

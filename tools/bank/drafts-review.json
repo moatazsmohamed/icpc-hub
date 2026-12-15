@@ -1,0 +1,462 @@
+{
+  "generated_at": "2026-12-15",
+  "source": "tools/bank/batches/*.json مقابل المسائل المنشورة على /api/problems",
+  "summary": {
+    "drafts": 38,
+    "ready": 17,
+    "duplicates": 21,
+    "validation": "كل الـ38 عدّوا فحص خط الإنتاج (حل مرجعي = حل ساذج على كل التستات) والأمثلة مطابقة"
+  },
+  "drafts": [
+    {
+      "slug": "activity-selection",
+      "batch": "batch-03.json",
+      "topic": "Greedy",
+      "difficulty": "Easy",
+      "title": "أكبر عدد تدريبات بدون تعارض",
+      "verdict": "ready",
+      "note": "مسألة مستقلة؛ الفاليديشن والتستات سليمة"
+    },
+    {
+      "slug": "array-gcd",
+      "batch": "batch-19.json",
+      "topic": "Math",
+      "difficulty": "Easy",
+      "title": "القاسم المشترك الأكبر للمصفوفة",
+      "verdict": "duplicate",
+      "duplicate_of": [
+        "gcd-of-array"
+      ],
+      "similarity": 0.19,
+      "note": "نفس المسألة موجودة منشورة بالفعل — مش المفروض تتنشر تاني"
+    },
+    {
+      "slug": "array-is-sorted",
+      "batch": "batch-17.json",
+      "topic": "Data Structures",
+      "difficulty": "Easy",
+      "title": "هل المصفوفة مرتبة",
+      "verdict": "duplicate",
+      "duplicate_of": [
+        "check-sorted-array"
+      ],
+      "similarity": 0.53,
+      "note": "نفس المسألة موجودة منشورة بالفعل — مش المفروض تتنشر تاني"
+    },
+    {
+      "slug": "coin-change-min",
+      "batch": "batch-01.json",
+      "topic": "DP",
+      "difficulty": "Medium",
+      "title": "أقل عدد عملات",
+      "verdict": "duplicate",
+      "duplicate_of": [
+        "min-coins-greedy",
+        "min-coins-to-amount"
+      ],
+      "similarity": 0.16,
+      "note": "نفس المسألة موجودة منشورة بالفعل — مش المفروض تتنشر تاني"
+    },
+    {
+      "slug": "coin-change-ways",
+      "batch": "batch-05.json",
+      "topic": "DP",
+      "difficulty": "Medium",
+      "title": "عدد طرق تكوين المبلغ",
+      "verdict": "duplicate",
+      "duplicate_of": [
+        "coin-change-ways-count"
+      ],
+      "similarity": 0.26,
+      "note": "نفس المسألة موجودة منشورة بالفعل — مش المفروض تتنشر تاني"
+    },
+    {
+      "slug": "count-connected-components",
+      "batch": "batch-21.json",
+      "topic": "Graphs",
+      "difficulty": "Easy",
+      "title": "عدد المكوّنات المتصلة",
+      "verdict": "duplicate",
+      "duplicate_of": [
+        "connected-components-count"
+      ],
+      "similarity": 0.22,
+      "note": "نفس المسألة موجودة منشورة بالفعل — مش المفروض تتنشر تاني"
+    },
+    {
+      "slug": "count-divisors",
+      "batch": "batch-03.json",
+      "topic": "Math",
+      "difficulty": "Easy",
+      "title": "عدد قواسم العدد",
+      "verdict": "duplicate",
+      "duplicate_of": [
+        "count-divisors-of-number"
+      ],
+      "similarity": 0.1,
+      "note": "نفس المسألة موجودة منشورة بالفعل — مش المفروض تتنشر تاني"
+    },
+    {
+      "slug": "count-greater-than",
+      "batch": "batch-18.json",
+      "topic": "Binary Search",
+      "difficulty": "Easy",
+      "title": "عدد العناصر الأكبر من قيمة",
+      "verdict": "duplicate",
+      "duplicate_of": [
+        "count-elements-greater-than-k"
+      ],
+      "similarity": 0.22,
+      "note": "نفس المسألة موجودة منشورة بالفعل — مش المفروض تتنشر تاني"
+    },
+    {
+      "slug": "count-inversions",
+      "batch": "batch-04.json",
+      "topic": "Data Structures",
+      "difficulty": "Medium",
+      "title": "عدد الانقلابات",
+      "verdict": "duplicate",
+      "duplicate_of": [
+        "count-inversions-small"
+      ],
+      "similarity": 0.33,
+      "note": "نفس المسألة موجودة منشورة بالفعل — مش المفروض تتنشر تاني"
+    },
+    {
+      "slug": "count-islands",
+      "batch": "batch-08.json",
+      "topic": "Graphs",
+      "difficulty": "Medium",
+      "title": "عدد الجزر",
+      "verdict": "ready",
+      "note": "مسألة مستقلة؛ الفاليديشن والتستات سليمة",
+      "fixed": [
+        "نص المسألة اتظبط (المثال كان مكسور نحويًا)"
+      ]
+    },
+    {
+      "slug": "count-occurrences-sorted",
+      "batch": "batch-10.json",
+      "topic": "Binary Search",
+      "difficulty": "Easy",
+      "title": "عدد مرات ظهور قيمة",
+      "verdict": "duplicate",
+      "duplicate_of": [
+        "count-frequency-of-element"
+      ],
+      "similarity": 0.29,
+      "note": "نفس المسألة موجودة منشورة بالفعل — مش المفروض تتنشر تاني"
+    },
+    {
+      "slug": "count-pairs-with-difference",
+      "batch": "batch-03.json",
+      "topic": "Binary Search",
+      "difficulty": "Medium",
+      "title": "عدد الأزواج بفرق معين",
+      "verdict": "duplicate",
+      "duplicate_of": [
+        "count-pairs-with-given-difference"
+      ],
+      "similarity": 0.42,
+      "note": "نفس المسألة موجودة منشورة بالفعل — مش المفروض تتنشر تاني"
+    },
+    {
+      "slug": "count-primes-sieve",
+      "batch": "batch-01.json",
+      "topic": "Number Theory",
+      "difficulty": "Medium",
+      "title": "عدد الأعداد الأولية",
+      "verdict": "ready",
+      "note": "مسألة مستقلة؛ الفاليديشن والتستات سليمة"
+    },
+    {
+      "slug": "count-squares-in-range",
+      "batch": "batch-18.json",
+      "topic": "Number Theory",
+      "difficulty": "Medium",
+      "title": "عدد المربعات الكاملة في نطاق",
+      "verdict": "ready",
+      "note": "مسألة مستقلة؛ الفاليديشن والتستات سليمة",
+      "fixed": [
+        "شرح الأمثلة الناقص اتكتب (عربي + إنجليزي)",
+        "تلميح المستوى 10 كان غلط واتصلح"
+      ]
+    },
+    {
+      "slug": "count-vowels",
+      "batch": "batch-07.json",
+      "topic": "Strings",
+      "difficulty": "Easy",
+      "title": "عدد حروف العلة",
+      "verdict": "ready",
+      "note": "مسألة مستقلة؛ الفاليديشن والتستات سليمة"
+    },
+    {
+      "slug": "count-ways-stairs",
+      "batch": "batch-06.json",
+      "topic": "DP",
+      "difficulty": "Easy",
+      "title": "طرق طلوع السلم",
+      "verdict": "ready",
+      "note": "مسألة مستقلة؛ الفاليديشن والتستات سليمة"
+    },
+    {
+      "slug": "distinct-prime-factors",
+      "batch": "batch-05.json",
+      "topic": "Number Theory",
+      "difficulty": "Medium",
+      "title": "عدد العوامل الأولية المختلفة",
+      "verdict": "duplicate",
+      "duplicate_of": [
+        "distinct-prime-factors-count"
+      ],
+      "similarity": 0.23,
+      "note": "نفس المسألة موجودة منشورة بالفعل — مش المفروض تتنشر تاني"
+    },
+    {
+      "slug": "factorial-trailing-zeros",
+      "batch": "batch-03.json",
+      "topic": "Math",
+      "difficulty": "Easy",
+      "title": "أصفار نهاية المضروب",
+      "verdict": "duplicate",
+      "duplicate_of": [
+        "trailing-zeros-factorial"
+      ],
+      "similarity": 0.44,
+      "note": "نفس المسألة موجودة منشورة بالفعل — مش المفروض تتنشر تاني"
+    },
+    {
+      "slug": "grid-min-path-sum",
+      "batch": "batch-22.json",
+      "topic": "DP",
+      "difficulty": "Medium",
+      "title": "أقل مجموع مسار في شبكة",
+      "verdict": "duplicate",
+      "duplicate_of": [
+        "min-path-sum-grid"
+      ],
+      "similarity": 0.08,
+      "note": "نفس المسألة موجودة منشورة بالفعل — مش المفروض تتنشر تاني"
+    },
+    {
+      "slug": "house-robber-max-sum",
+      "batch": "batch-27.json",
+      "topic": "DP",
+      "difficulty": "Easy",
+      "title": "أكبر مبلغ من بيوت متجاورة",
+      "verdict": "duplicate",
+      "duplicate_of": [
+        "house-robber-max"
+      ],
+      "similarity": 0.2,
+      "note": "نفس المسألة موجودة منشورة بالفعل — مش المفروض تتنشر تاني"
+    },
+    {
+      "slug": "integer-sqrt-binary-search",
+      "batch": "batch-34.json",
+      "topic": "Binary Search",
+      "difficulty": "Medium",
+      "title": "الجذر التربيعي الصحيح",
+      "verdict": "duplicate",
+      "duplicate_of": [
+        "b2-bs-integer-sqrt",
+        "integer-sqrt-floor"
+      ],
+      "similarity": 0.38,
+      "note": "نفس المسألة موجودة منشورة بالفعل — مش المفروض تتنشر تاني"
+    },
+    {
+      "slug": "kth-largest-element",
+      "batch": "batch-08.json",
+      "topic": "Data Structures",
+      "difficulty": "Medium",
+      "title": "العنصر رقم k في الترتيب التنازلي",
+      "verdict": "ready",
+      "note": "مسألة مستقلة؛ الفاليديشن والتستات سليمة"
+    },
+    {
+      "slug": "longest-common-prefix",
+      "batch": "batch-02.json",
+      "topic": "Strings",
+      "difficulty": "Easy",
+      "title": "أطول بادئة مشتركة",
+      "verdict": "duplicate",
+      "duplicate_of": [
+        "longest-common-prefix-array"
+      ],
+      "similarity": 0.34,
+      "note": "نفس المسألة موجودة منشورة بالفعل — مش المفروض تتنشر تاني"
+    },
+    {
+      "slug": "longest-subarray-sum-at-most",
+      "batch": "batch-07.json",
+      "topic": "Greedy",
+      "difficulty": "Medium",
+      "title": "أطول مقطع بمجموع محدود",
+      "verdict": "ready",
+      "note": "مسألة مستقلة؛ الفاليديشن والتستات سليمة"
+    },
+    {
+      "slug": "longest-word",
+      "batch": "batch-12.json",
+      "topic": "Strings",
+      "difficulty": "Easy",
+      "title": "أطول كلمة في الجملة",
+      "verdict": "ready",
+      "note": "مسألة مستقلة؛ الفاليديشن والتستات سليمة",
+      "fixed": [
+        "شرح الأمثلة الناقص اتكتب (عربي + إنجليزي)"
+      ]
+    },
+    {
+      "slug": "max-difference-later",
+      "batch": "batch-06.json",
+      "topic": "Greedy",
+      "difficulty": "Medium",
+      "title": "أكبر ربح بشراء وبيع",
+      "verdict": "ready",
+      "note": "مسألة مستقلة؛ الفاليديشن والتستات سليمة"
+    },
+    {
+      "slug": "max-subarray-sum",
+      "batch": "batch-01.json",
+      "topic": "DP",
+      "difficulty": "Medium",
+      "title": "أكبر مجموع لمقطع متصل",
+      "verdict": "ready",
+      "note": "مسألة مستقلة؛ الفاليديشن والتستات سليمة"
+    },
+    {
+      "slug": "max-xor-pair",
+      "batch": "batch-09.json",
+      "topic": "Bitmask",
+      "difficulty": "Medium",
+      "title": "أكبر XOR بين عددين",
+      "verdict": "duplicate",
+      "duplicate_of": [
+        "max-xor-of-two-numbers"
+      ],
+      "similarity": 0.33,
+      "note": "نفس المسألة موجودة منشورة بالفعل — مش المفروض تتنشر تاني"
+    },
+    {
+      "slug": "merge-two-sorted-arrays",
+      "batch": "batch-30.json",
+      "topic": "Data Structures",
+      "difficulty": "Easy",
+      "title": "دمج مصفوفتين مرتبتين",
+      "verdict": "duplicate",
+      "duplicate_of": [
+        "merge-two-sorted-lists",
+        "merge-two-sorted"
+      ],
+      "similarity": 0.5,
+      "note": "نفس المسألة موجودة منشورة بالفعل — مش المفروض تتنشر تاني"
+    },
+    {
+      "slug": "missing-number",
+      "batch": "batch-08.json",
+      "topic": "Data Structures",
+      "difficulty": "Easy",
+      "title": "العدد الناقص",
+      "verdict": "ready",
+      "note": "مسألة مستقلة؛ الفاليديشن والتستات سليمة"
+    },
+    {
+      "slug": "power-mod",
+      "batch": "batch-02.json",
+      "topic": "Math",
+      "difficulty": "Medium",
+      "title": "القوة مع باقي القسمة",
+      "verdict": "ready",
+      "note": "مسألة مستقلة؛ الفاليديشن والتستات سليمة",
+      "fixed": [
+        "تلميح 0 كان بيقول b لحد 10^9 والقيود بتقول 200000"
+      ]
+    },
+    {
+      "slug": "product-mod",
+      "batch": "batch-14.json",
+      "topic": "Math",
+      "difficulty": "Easy",
+      "title": "حاصل ضرب المصفوفة بالباقي",
+      "verdict": "ready",
+      "note": "مسألة مستقلة؛ الفاليديشن والتستات سليمة",
+      "fixed": [
+        "شرح الأمثلة الناقص اتكتب (عربي + إنجليزي)"
+      ]
+    },
+    {
+      "slug": "reverse-array-in-place",
+      "batch": "batch-32.json",
+      "topic": "Data Structures",
+      "difficulty": "Easy",
+      "title": "عكس المصفوفة",
+      "verdict": "duplicate",
+      "duplicate_of": [
+        "reverse-array"
+      ],
+      "similarity": 0.28,
+      "note": "نفس المسألة موجودة منشورة بالفعل — مش المفروض تتنشر تاني"
+    },
+    {
+      "slug": "single-number-xor",
+      "batch": "batch-02.json",
+      "topic": "Bitmask",
+      "difficulty": "Easy",
+      "title": "العدد اللي مكررش",
+      "verdict": "ready",
+      "note": "مسألة مستقلة؛ الفاليديشن والتستات سليمة"
+    },
+    {
+      "slug": "sqrt-floor",
+      "batch": "batch-17.json",
+      "topic": "Binary Search",
+      "difficulty": "Easy",
+      "title": "الجذر التربيعي الصحيح",
+      "verdict": "duplicate",
+      "duplicate_of": [
+        "b2-bs-integer-sqrt",
+        "integer-sqrt-floor"
+      ],
+      "similarity": 0.44,
+      "note": "نفس المسألة موجودة منشورة بالفعل — مش المفروض تتنشر تاني"
+    },
+    {
+      "slug": "sum-of-range-queries",
+      "batch": "batch-19.json",
+      "topic": "Data Structures",
+      "difficulty": "Easy",
+      "title": "مجموع النطاق",
+      "verdict": "ready",
+      "note": "مسألة مستقلة؛ الفاليديشن والتستات سليمة",
+      "fixed": [
+        "شرح الأمثلة الناقص اتكتب (عربي + إنجليزي)"
+      ]
+    },
+    {
+      "slug": "two-sum-count-pairs",
+      "batch": "batch-06.json",
+      "topic": "Binary Search",
+      "difficulty": "Medium",
+      "title": "عدد الأزواج بمجموع معين",
+      "verdict": "duplicate",
+      "duplicate_of": [
+        "pairs-with-given-sum",
+        "count-pairs-with-sum"
+      ],
+      "similarity": 0.49,
+      "note": "نفس المسألة موجودة منشورة بالفعل — مش المفروض تتنشر تاني"
+    },
+    {
+      "slug": "word-frequency-top",
+      "batch": "batch-06.json",
+      "topic": "Strings",
+      "difficulty": "Medium",
+      "title": "أكثر كلمة متكررة",
+      "verdict": "ready",
+      "note": "مسألة مستقلة؛ الفاليديشن والتستات سليمة"
+    }
+  ]
+}

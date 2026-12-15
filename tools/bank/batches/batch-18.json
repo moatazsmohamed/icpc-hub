@@ -629,11 +629,15 @@
     "samples": [
       {
         "input": "5 3\n1 2 3 4 5\n",
-        "output": "2\n"
+        "output": "2\n",
+        "explanation_ar": "العناصر الأكبر من 3 بشكل صارم هما 4 و5، فالجواب 2.",
+        "explanation_en": "The elements strictly greater than 3 are 4 and 5, so the answer is 2."
       },
       {
         "input": "3 9\n1 2 3\n",
-        "output": "0\n"
+        "output": "0\n",
+        "explanation_ar": "كل العناصر أصغر من 9، فمفيش عنصر أكبر منها.",
+        "explanation_en": "Every element is smaller than 9, so none is greater."
       }
     ],
     "tests": [
@@ -779,11 +783,15 @@
     "samples": [
       {
         "input": "1 10\n",
-        "output": "3\n"
+        "output": "3\n",
+        "explanation_ar": "المربعات الكاملة في النطاق هي 1 و4 و9.",
+        "explanation_en": "The perfect squares in the range are 1, 4 and 9."
       },
       {
         "input": "10 10\n",
-        "output": "0\n"
+        "output": "0\n",
+        "explanation_ar": "10 مش مربع كامل، والنطاق فيه عدد واحد بس فالجواب 0.",
+        "explanation_en": "10 is not a perfect square, and it is the only number in the range."
       }
     ],
     "tests": [
@@ -817,7 +825,7 @@
       {
         "level": 10,
         "title": "أقرب للحل",
-        "text": "عدد المربعات لحد x هو floor(sqrt(x)) + 1 لو بدأت من صفر."
+        "text": "عدد المربعات الكاملة من 1 لـ x هو floor(√x)، فالجواب = floor(√b) − عدد المربعات الأصغر من a."
       },
       {
         "level": 20,

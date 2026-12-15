@@ -99,11 +99,15 @@
     "samples": [
       {
         "input": "5 2\n1 2\n4 5\n",
-        "output": "3\n"
+        "output": "3\n",
+        "explanation_ar": "{1,2} مكوّن، و{4,5} مكوّن، والرأس 3 لوحده فالمجموع 3.",
+        "explanation_en": "{1,2} is one component, {4,5} is another, and vertex 3 is alone, giving 3."
       },
       {
         "input": "3 3\n1 2\n2 3\n1 3\n",
-        "output": "1\n"
+        "output": "1\n",
+        "explanation_ar": "الأضلاع بتوصل التلات رؤوس ببعض، فمكوّن واحد بس.",
+        "explanation_en": "The edges connect all three vertices, so there is a single component."
       }
     ],
     "tests": [

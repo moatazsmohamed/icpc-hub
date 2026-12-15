@@ -11,10 +11,21 @@ import { badRequest, notFound } from '../lib/errors.js';
 import { requireAuth } from '../lib/auth.js';
 import { createGraphCache, loadGraphFromDb } from '../lib/graphStore.js';
 import { learningPath, nextProblems, prerequisitesOf } from '../lib/knowledgeGraph.js';
+import { memgraphConfig, createMemgraphClient, createGraphSource } from '../lib/memgraph.js';
 
 export const graphRouter = Router();
 
 const cache = createGraphCache();
+
+// مصدر الجراف: Memgraph لو متظبط وشغال، وإلا Postgres (knowledgeGraph).
+const memgraphClient = createMemgraphClient({
+  ...memgraphConfig({
+    MEMGRAPH_URI: config.MEMGRAPH_URI,
+    MEMGRAPH_USER: config.MEMGRAPH_USER,
+    MEMGRAPH_PASSWORD: config.MEMGRAPH_PASSWORD,
+  }),
+});
+const graphSource = createGraphSource({ memgraph: memgraphClient });
 
 async function graph() {
   return loadGraphFromDb({ supabase: supabaseAdmin, cache });
@@ -37,9 +48,16 @@ graphRouter.get('/next', async (req, res, next) => {
     const node = findProblem(g, key);
     if (!node) return next(notFound('المسألة مش موجودة'));
     const limit = Math.min(5, Math.max(1, Number(req.query.limit) || 3));
+    // Memgraph لو شغال، وإلا جراف Postgres — نفس الشكل للمستخدم.
+    const similar = await graphSource.similarProblems(
+      node.slug,
+      { limit },
+      async () => nextProblems(g, node.id, { limit }),
+    );
     return res.json({
       problem: { id: node.id, slug: node.slug, title: node.title, topic: node.topic, difficulty: node.difficulty },
-      next: nextProblems(g, node.id, { limit }),
+      next: similar.data,
+      source: similar.source,
       prerequisites: prerequisitesOf(g, node.id, { limit }),
       source: config.MEMGRAPH_URI ? 'memgraph-ready' : 'postgres',
     });

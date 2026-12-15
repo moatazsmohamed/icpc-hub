@@ -274,6 +274,10 @@ export default function AdminDashboard() {
           {t('المستخدمون')}
           {users.pending > 0 && <span className="chip__count">({users.pending})</span>}
         </button>
+        {/* كشف الغش كان موجود في الكود بس مفيش أي حاجة بتوصله من اللايف. */}
+        <Link to="/admin/integrity" className="admin-tab" style={{ textDecoration: 'none' }}>
+          {t('كشف الغش')}
+        </Link>
       </div>
 
       {tab === 'problems' && (

@@ -69,5 +69,9 @@ export function routeTag(req) {
   return String(base)
     .replace(/\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/gi, '/:id')
     .replace(/\/\d+/g, '/:n')
+    // تاجات Datadog بتتفصل بفاصلة، والسطر الجديد بيكسر التاج: مسار زي
+    // `/api/x,env:production` كان بيضيف تاجات من عند العميل. بنسيب المحارف
+    // الآمنة بس قبل ما التاج يوصل لـDatadog.
+    .replace(/[^a-zA-Z0-9/_.:-]/g, '_')
     .slice(0, 120);
 }

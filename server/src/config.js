@@ -132,6 +132,19 @@ const schema = z
     AI_REVIEW_ENABLED: bool(false),
 
     ALERT_WEBHOOK_URL: z.string().url().optional().or(z.literal('')),
+
+    // ---- Datadog (مونيتورنج الـAPI) ---------------------------------------
+    // اختياري بالكامل: من غير DD_API_KEY الـreporter مقفول ومفيش أي نداء خارجي.
+    // المتغيرات دي كانت مستخدمة في metricsMiddleware من غير ما تتعرّف هنا،
+    // والـschema بيرمي أي مفتاح مش معرّف — يعني المونيتورنج كان مقفول في
+    // الإنتاج مهما اتحط المفتاح في env، من غير أي رسالة.
+    DD_API_KEY: z.string().min(10).optional().or(z.literal('')),
+    DD_SITE: z
+      .string()
+      .regex(/^[a-z0-9.-]{3,80}$/i, 'DD_SITE لازم يكون دومين زي datadoghq.com')
+      .optional()
+      .or(z.literal('')),
+    DD_SAMPLE_RATE: z.coerce.number().min(0).max(1).default(0.1),
   })
   .superRefine((cfg, ctx) => {
     if (cfg.SUPABASE_SERVICE_ROLE_KEY === cfg.SUPABASE_ANON_KEY) {

@@ -9,7 +9,7 @@ import { parse, problemFilterSchema } from '../lib/validate.js';
 import { conflict, forbidden, notFound } from '../lib/errors.js';
 import { optionalAuth, requireAuth, isAdmin } from '../lib/auth.js';
 import { submissionLimiter } from '../lib/rateLimit.js';
-import { clientIp } from '../lib/sanitize.js';
+import { clientIp, searchTerm } from '../lib/sanitize.js';
 import { SEALED_MESSAGE, loadSealedProblemIds, problemSealDecision, sealedFilterValue } from '../lib/contestSeal.js';
 import { log } from '../lib/logger.js';
 import { remember } from '../lib/microCache.js';
@@ -57,7 +57,7 @@ problemsRouter.get('/', optionalAuth, async (req, res, next) => {
     if (query.difficulty) builder = builder.eq('difficulty', query.difficulty);
     // البحث بيغطي العنوان العربي والإنجليزي — الفريق الإنجليزي بيدوّر بالإنجليزي.
     if (query.q) {
-      const term = query.q.replace(/[%_\\,()]/g, '');
+      const term = searchTerm(query.q);
       if (term) builder = builder.or(`title.ilike.%${term}%,title_en.ilike.%${term}%`);
     }
 
@@ -193,7 +193,7 @@ problemsRouter.get('/:slug', optionalAuth, async (req, res, next) => {
   }
 });
 
-problemsRouter.get('/:slug/stats', async (req, res, next) => {
+problemsRouter.get('/:slug/stats', optionalAuth, async (req, res, next) => {
   try {
     const { data: problem, error } = await supabaseAdmin
       .from('problems')
@@ -203,6 +203,16 @@ problemsRouter.get('/:slug/stats', async (req, res, next) => {
       .maybeSingle();
     if (error) throw error;
     if (!problem) throw notFound('المسألة مش موجودة');
+
+    // نفس قفل المسابقة اللي على /:slug و/:slug/hints: مسألة لسه مابدأتش
+    // مايطلعش إحصاؤها كمان. من غير الفحص ده المسار (من غير تسجيل دخول)
+    // كان يأكد وجود المسألة ويرجّع الـid الداخلي وعدد المحاولات والقبول.
+    if (!isAdmin(req.user)) {
+      const sealedIds = await loadSealedProblemIds(supabaseAdmin);
+      if (problemSealDecision({ problemId: problem.id, sealedIds }).sealed) {
+        throw forbidden(SEALED_MESSAGE);
+      }
+    }
 
     const [{ count: attempts }, { count: accepted }] = await Promise.all([
       supabaseAdmin.from('submissions').select('id', { count: 'exact', head: true }).eq('problem_id', problem.id),

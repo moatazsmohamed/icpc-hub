@@ -54,3 +54,14 @@ test('routeTag: بيشيل الـids والـuuids عشان التاجات ما 
   assert.equal(routeTag({ path: '/api/contests/123' }), '/api/contests/:n');
   assert.equal(routeTag({ baseUrl: '/api/graph', route: { path: '/next' } }), '/api/graph/next');
 });
+
+test('routeTag: مسار فيه فاصلة أو سطر جديد مايقدرش يزوّد تاجات', () => {
+  // Datadog بتفصل التاجات بفاصلة: من غير التنضيف كان العميل يقدر يبعت
+  // مسار زي `/api/x,env:production` ويضيف تاجات من عنده للوحة.
+  const tag = routeTag({ path: '/api/x,env:production' });
+  assert.equal(tag.includes(','), false);
+  assert.equal(tag, '/api/x_env:production');
+  const nl = routeTag({ path: '/api/a\nb' });
+  assert.equal(nl.includes('\n'), false);
+  assert.equal(routeTag({ path: '/api/ok' }), '/api/ok');
+});

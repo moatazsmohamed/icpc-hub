@@ -16,6 +16,7 @@ const Practice = lazyWithRetry(() => import('./pages/Practice'));
 const PostMortem = lazyWithRetry(() => import('./pages/PostMortem'));
 const CfPostMortem = lazyWithRetry(() => import('./pages/CfPostMortem'));
 const TeamTraining = lazyWithRetry(() => import('./pages/TeamTraining'));
+const AdminIntegrity = lazyWithRetry(() => import('./pages/AdminIntegrity'));
 const Profile = lazyWithRetry(() => import('./pages/Profile'));
 const Leaderboard = lazyWithRetry(() => import('./pages/Leaderboard'));
 const Start = lazyWithRetry(() => import('./pages/Start'));
@@ -126,6 +127,14 @@ export default function App() {
         element={
           <AdminRoute>
             <AdminDashboard />
+          </AdminRoute>
+        }
+      />
+      <Route
+        path="/admin/integrity"
+        element={
+          <AdminRoute>
+            <AdminIntegrity />
           </AdminRoute>
         }
       />

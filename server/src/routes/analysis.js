@@ -13,9 +13,10 @@
  */
 import { Router } from 'express';
 import { supabaseAdmin } from '../lib/supabase.js';
-import { notFound } from '../lib/errors.js';
+import { forbidden, notFound } from '../lib/errors.js';
 import { requireAuth, isAdmin } from '../lib/auth.js';
 import { canAccessContest } from '../lib/contestAccess.js';
+import { SEALED_MESSAGE, sealedForViewer } from '../lib/contestSeal.js';
 import { buildContestAnalysis, buildLearningPlan, buildSkillMap, strongTopics, weakTopics } from '../lib/skillAnalysis.js';
 
 export const analysisRouter = Router();
@@ -48,6 +49,15 @@ analysisRouter.get('/contests/:slug/analysis', requireAuth, async (req, res, nex
     if (error) throw error;
     if (!contest) throw notFound('المسابقة مش موجودة');
     if (!(await canAccessContest(supabaseAdmin, req.user, contest))) throw notFound('المسابقة مش موجودة');
+
+    // مسابقة لسه مابدأتش: قايمة مسائلها نفسها سر — نفس اللي بيعمله
+    // /api/contests/:slug (problems: sealed ? [] : …) و/api/teams/contests/:id.
+    // التحليل بيرجّع لكل مسألة الـslug والعنوان والموضوع والصعوبة، فمن غير
+    // الفحص ده أي طالب مسجّل كان يقرا محتوى الجولة قبل بدايتها (والمسائل نفسها
+    // مقفولة في البنك). صاحب المسابقة والأدمن بيشوفوا عادي.
+    if (sealedForViewer({ contest, user: req.user, isAdminUser: isAdmin(req.user) })) {
+      throw forbidden(SEALED_MESSAGE);
+    }
 
     const viewerSeesAll = isAdmin(req.user) || contest.created_by === req.user.id;
 

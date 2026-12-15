@@ -66,6 +66,19 @@ export function sealedProblemIdsForViewer({
   return ids;
 }
 
+/**
+ * قرار نقي: محتوى المسابقة (قايمة المسائل/التحليل) يتقفل على المستخدم ده ولا لأ.
+ *
+ * نفس قاعدة /api/contests/:slug و/api/teams/contests/:id: المسابقة اللي لسه
+ * مابدأتش مقفولة لأي حد، ما عدا الأدمن وصاحب المسابقة نفسه (اللي بيبني الجولة).
+ */
+export function sealedForViewer({ contest, user, isAdminUser = false, now = Date.now() }) {
+  if (isAdminUser) return false;
+  const ownerId = contest?.created_by ?? null;
+  if (ownerId && user?.id && ownerId === user.id) return false;
+  return isContestSealed(contest, now);
+}
+
 /** قرار نقي: المسألة دي تتقفل على المستخدم ده ولا لأ. */
 export function problemSealDecision({ problemId, sealedIds, isAdminUser = false }) {
   if (isAdminUser) return { sealed: false };

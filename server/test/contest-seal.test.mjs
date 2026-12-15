@@ -9,13 +9,7 @@
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {
-  SEALED_MESSAGE,
-  isContestSealed,
-  problemSealDecision,
-  sealedFilterValue,
-  sealedProblemIds,
-} from '../src/lib/contestSeal.js';
+import { SEALED_MESSAGE, isContestSealed, problemSealDecision, sealedFilterValue, sealedProblemIds, sealedForViewer } from '../src/lib/contestSeal.js';
 
 const now = Date.parse('2026-12-10T12:00:00.000Z');
 const futureContest = { id: 'c-future', start_time: '2026-12-10T18:00:00.000Z' };
@@ -69,4 +63,20 @@ test('فلتر الاستثناء: مفيش مسائل مقفولة = مفيش �
 test('فلتر الاستثناء: بيطلع صيغة PostgREST بصيغة (id1,id2)', () => {
   assert.equal(sealedFilterValue(new Set(['a', 'b'])), '(a,b)');
   assert.equal(sealedFilterValue(['a']), '(a)');
+});
+
+test('sealedForViewer: قايمة مسائل الجولة مقفولة قبل البداية إلا للأدمن وصاحب المسابقة', () => {
+  const contest = { id: 'c1', start_time: '2026-12-10T18:00:00.000Z', created_by: 'coach-1' };
+  const student = { id: 's1' };
+  const coach = { id: 'coach-1' };
+  // قاعد دلوقتي: مقفولة للطالب
+  assert.equal(sealedForViewer({ contest, user: student, now }), true);
+  // صاحب المسابقة (المدرب اللي بيبني الجولة) بيشوفها
+  assert.equal(sealedForViewer({ contest, user: coach, now }), false);
+  // الأدمن بيشوف كل حاجة
+  assert.equal(sealedForViewer({ contest, user: student, isAdminUser: true, now }), false);
+  // بعد البداية مفتوحة للكل
+  assert.equal(sealedForViewer({ contest, user: student, now: Date.parse('2026-12-10T19:00:00.000Z') }), false);
+  // زائر من غير user
+  assert.equal(sealedForViewer({ contest, user: null, now }), true);
 });

@@ -180,3 +180,20 @@ export function profileSummary({ user, boardRows = [], recent = [] } = {}) {
     recent,
   };
 }
+
+/**
+ * اختيار الصف المطابق للـ handle بالظبط (بدون حساسية لحالة الحروف).
+ *
+ * ليه؟ البحث في `/api/users/:handle` بيمشي بـ `ilike`، و`_` عند Postgres
+ * معناها "أي محرف واحد". يعني طلب `/api/users/mtz_student_` كان بيطابق
+ * `mtz_student1` (بروفايل حد تاني)، ولو أكتر من صف طابق، `maybeSingle()`
+ * بيرمي خطأ → 500 + حدث Sentry، من مسار عام من غير تسجيل دخول.
+ * القاعدة: بنقبل الصف اللي الـhandle بتاعه يساوي المطلوب بالظبط، وأي تطابق
+ * بالـwildcard بس بيترجع null (يعني 404 زي أي handle مش موجود).
+ */
+export function pickHandleMatch(rows, handle) {
+  const want = String(handle ?? '').trim().toLowerCase();
+  if (!want) return null;
+  const list = Array.isArray(rows) ? rows : [];
+  return list.find((row) => String(row?.handle ?? '').toLowerCase() === want) ?? null;
+}

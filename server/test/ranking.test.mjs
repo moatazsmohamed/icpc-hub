@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { userLeaderboard, teamLeaderboard } from '../src/lib/ranking.js';
+import { userLeaderboard, teamLeaderboard, pickHandleMatch } from '../src/lib/ranking.js';
 
 test('ترتيب الطلاب: مسائل مختلفة مش عدد تسليمات', () => {
   const submissions = [
@@ -59,4 +59,15 @@ test('فريق من غير تسليمات بيظهر في الترتيب بآخ�
   });
   assert.equal(rank.rank_total, 2);
   assert.equal(rank.solved, 0);
+});
+
+test('pickHandleMatch: بياخد المطابق بالظبط بس، مش مطابق الـwildcard', () => {
+  const rows = [{ id: '1', handle: 'mtz_student1' }, { id: '2', handle: 'Mtz_Student1' }];
+  assert.equal(pickHandleMatch(rows, 'mtz_student1')?.id, '1');
+  assert.equal(pickHandleMatch(rows, 'MTZ_STUDENT1')?.id, '1');
+  // `_` في الطلب مش wildcard: مفيش تطابق بالظبط = null (404)، مش بروفايل حد تاني
+  assert.equal(pickHandleMatch(rows, 'mtz_student_'), null);
+  assert.equal(pickHandleMatch([], 'x'), null);
+  assert.equal(pickHandleMatch(null, 'x'), null);
+  assert.equal(pickHandleMatch(rows, ''), null);
 });

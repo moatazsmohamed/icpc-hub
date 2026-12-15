@@ -16,6 +16,7 @@ import legal from './legal.js';
 import people from './people.js';
 import reviews from './reviews.js';
 import practice from './practice.js';
+import postmortem from './postmortem.js';
 
 // كل القاموس: المفتاح هو النص العربي الأصلي كما هو في الكود، والقيمة الإنجليزي.
-export const EN_DICT = Object.assign({}, shell, landing, login, reset, problembank, coach, profile, live, solve, data, admin, community, submissions, start, legal, people, reviews, practice);
+export const EN_DICT = Object.assign({}, shell, landing, login, reset, problembank, coach, profile, live, solve, data, admin, community, submissions, start, legal, people, reviews, practice, postmortem);

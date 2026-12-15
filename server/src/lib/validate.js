@@ -197,3 +197,23 @@ export const adminContestPatchSchema = z
 export const adminContestProblemsSchema = z.strictObject({
   problem_ids: z.array(z.string().uuid()).max(100),
 });
+
+/* ============ وضع الفريق ============ */
+
+/**
+ * إنشاء مسابقة داخلية للفريق.
+ *
+ * المدرب بيختار الاسم والبداية والمدة، والمسائل بترتيبها. النهاية بتتحسب
+ * من المدة (مش وقت نهاية يكتبه)، لأن مسابقة داخلية بتبدأ وتخلص في نفس
+ * الجلسة، و«ساعتين من البداية» أوضح من تاريخين لازم يتطابقوا.
+ * strictObject: is_public و team_id و created_by مش من العميل خالص.
+ */
+export const teamContestSchema = z.strictObject({
+  name: z.string().trim().min(3, 'اسم المسابقة 3 حروف على الأقل').max(80),
+  start_time: isoDate,
+  duration_minutes: z.coerce.number().int().min(10, 'المدة 10 دقايق على الأقل').max(300, 'المدة 5 ساعات كحد أقصى'),
+  problem_ids: z
+    .array(z.string().uuid())
+    .min(1, 'اختار مسألة واحدة على الأقل')
+    .max(12, 'مسابقة الفريق 12 مسألة كحد أقصى'),
+});

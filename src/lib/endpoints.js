@@ -196,6 +196,15 @@ export const myTeam = () => api.get('/api/teams/mine');
 export const createTeam = (payload) => api.post('/api/teams', payload);
 export const joinTeam = (inviteCode) => api.post('/api/teams/join', { invite_code: inviteCode });
 
+/* ============ وضع الفريق: مسابقات داخلية ============ */
+
+// مسابقات فريقي (مدرب أو عضو). الترتيب والمواضيع بتيجي من getTeamContest.
+export const myTeamContests = () => api.get('/api/teams/contests');
+export const createTeamContest = (payload) => api.post('/api/teams/contests', payload);
+export const getTeamContest = (id) => api.get(`/api/teams/contests/${encodeURIComponent(id)}`);
+export const cancelTeamContest = (id) =>
+  api.post(`/api/teams/contests/${encodeURIComponent(id)}/cancel`, {});
+
 export const leaderboard = () => api.get('/api/leaderboard');
 
 /* الترتيب العام والبروفايل العام — من غير تسجيل دخول. */

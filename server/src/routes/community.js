@@ -28,7 +28,7 @@ const SELECT = 'id, kind, problem_id, parent_id, title, body, is_deleted, edited
 /** بيرمي 403 لو المسألة مقفولة على المستخدم ده. */
 async function assertProblemOpen(req, problemId) {
   if (!problemId) return;
-  const sealedIds = await loadSealedProblemIds(supabaseAdmin);
+  const sealedIds = await loadSealedProblemIds(supabaseAdmin, { userId: req.user?.id ?? null });
   if (sealedForUser({ problemId, sealedIds, user: req.user })) {
     await securityEvent('community.sealed_write_attempt', { user_id: req.user.id, problem_id: problemId });
     throw forbidden(SEALED_MESSAGE);
@@ -90,7 +90,7 @@ communityRouter.post('/announcements', requireAuth, postLimiter, async (req, res
 communityRouter.get('/posts', requireAuth, async (req, res, next) => {
   try {
     const { limit, offset } = parse(paginationSchema, req.query);
-    const sealedIds = await loadSealedProblemIds(supabaseAdmin);
+    const sealedIds = await loadSealedProblemIds(supabaseAdmin, { userId: req.user?.id ?? null });
     const fetchSize = Math.min(Math.max(limit * 3, limit), 200);
 
     const { data, error } = await supabaseAdmin

@@ -53,7 +53,7 @@ export function planSync({
       continue;
     }
 
-    if (phase === 'running' && contest.is_published !== true) {
+    if (phase === 'running' && contest.is_public !== true) {
       plan.open.push(contest);
     }
 
@@ -78,11 +78,12 @@ export function planSync({
 /** نص التذكير — عربي، من غير أرقام مخترعة. */
 export function reminderMessage(contest, { siteUrl = '' } = {}) {
   const start = new Date(contest.start_time);
+  const name = contest.name ?? contest.title ?? 'مسابقة';
   const when = start.toLocaleString('ar-EG', { timeZone: 'Africa/Cairo', dateStyle: 'short', timeStyle: 'short' });
   return {
-    subject: `فاضل شوية: ${contest.title} بتبدأ ${when}`,
+    subject: `فاضل شوية: ${name} بتبدأ ${when}`,
     text: [
-      `مسابقة «${contest.title}» بتبدأ ${when} بتوقيت القاهرة.`,
+      `مسابقة «${name}» بتبدأ ${when} بتوقيت القاهرة.`,
       '',
       'ادخل قبل الميعاد بدقيقتين، واتأكد إنك مسجّل في المسابقة.',
       siteUrl ? `المنصة: ${siteUrl}` : '',
@@ -97,9 +98,9 @@ export function reminderMessage(contest, { siteUrl = '' } = {}) {
 /** نص النتيجة. */
 export function resultMessage(contest, { siteUrl = '', scoreboardUrl = '' } = {}) {
   return {
-    subject: `خلصت: ${contest.title}`,
+    subject: `خلصت: ${contest.name ?? contest.title ?? 'مسابقة'}`,
     text: [
-      `مسابقة «${contest.title}» خلصت.`,
+      `مسابقة «${contest.name ?? contest.title ?? 'مسابقة'}» خلصت.`,
       '',
       'الترتيب النهائي وحلولك متاحة على المنصة.',
       scoreboardUrl || siteUrl ? `الترتيب: ${scoreboardUrl || siteUrl}` : '',

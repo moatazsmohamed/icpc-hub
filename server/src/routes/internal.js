@@ -69,7 +69,7 @@ internalRouter.all('/contest-cron', async (req, res, next) => {
 
     const { data: contests, error: contestsError } = await supabaseAdmin
       .from('contests')
-      .select('id, title, start_time, end_time, is_published, reminder_sent_at, result_sent_at')
+      .select('id, name, slug, start_time, end_time, is_public, reminder_sent_at, result_sent_at')
       .lte('start_time', windowEnd)
       .gte('end_time', windowStart)
       .order('start_time', { ascending: true });
@@ -94,9 +94,9 @@ internalRouter.all('/contest-cron', async (req, res, next) => {
     for (const contest of plan.open) {
       const { error } = await supabaseAdmin
         .from('contests')
-        .update({ is_published: true })
+        .update({ is_public: true })
         .eq('id', contest.id)
-        .eq('is_published', false);
+        .eq('is_public', false);
       if (!error) opened.push(contest.id);
     }
 

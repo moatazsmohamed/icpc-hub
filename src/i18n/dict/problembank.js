@@ -4,8 +4,8 @@ export default {
   'محلولة': 'Solved',
   'مش محلولة': 'Unsolved',
   'امسح الفلاتر ({n})': 'Clear filters ({n})',
-  '{n} مسألة مصنّفة بالموضوع والمستوى — من ECPC و ICPC القاهرة وتدريبات داخلية.':
-    '{n} problems sorted by topic and level — from ECPC, ICPC Cairo and internal training.',
+  '{n} مسألة مصنّفة بالموضوع والمستوى — كلها تأليف أصلي لفريق ICPC Hub.':
+    '{n} problems sorted by topic and level — all originally written by the ICPC Hub team.',
   'مسألة عشوائية': 'Random problem',
   'ترتيب المسائل': 'Sort problems',
   'الترتيب الافتراضي': 'Default order',

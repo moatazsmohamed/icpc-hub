@@ -62,6 +62,33 @@ export const minutesToClock = (minutes) => {
   return `${String(Math.floor(total / 60)).padStart(2, '0')}:${String(total % 60).padStart(2, '0')}`;
 };
 
+/**
+ * ساعة بداية المسابقة بتوقيت القاهرة، مش بتوقيت جهاز اللي بيتفرّج.
+ *
+ * ليه؟ العدّاد بيعدّ للّحظة نفسها، فلو الليبل اتحسب بتوقيت الجهاز، أي جهاز
+ * متظبّط على UTC (أو مسافر برّه مصر) هيشوف «4:00 م» قصاد عدّاد بيعدّ لـ«6:00 م»
+ * بتوقيت القاهرة — رقمين مختلفين لنفس اللحظة. تثبيت التوقيت على القاهرة بيخلّي
+ * الليبل والعدّاد متطابقين لأي حد، ومطابقين لإعلان الهاكاثون نفسه.
+ */
+export const CAIRO_TZ = 'Africa/Cairo';
+
+const cairoClock = new Intl.DateTimeFormat('en-GB', {
+  timeZone: CAIRO_TZ,
+  hour: '2-digit',
+  minute: '2-digit',
+  hour12: false,
+});
+
+export function contestClock(iso) {
+  if (!iso) return '—';
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return '—';
+  const parts = Object.fromEntries(cairoClock.formatToParts(date).map((p) => [p.type, p.value]));
+  const h24 = Number(parts.hour) % 24;
+  const h12 = h24 % 12 || 12;
+  return `${h12}:${parts.minute} ${h24 < 12 ? 'ص' : 'م'}`;
+}
+
 /** نصوص البيان بتيجي Markdown من الـ API — بنشيل العلامات ونقسّم لفقرات. */
 function plain(text) {
   return String(text ?? '')

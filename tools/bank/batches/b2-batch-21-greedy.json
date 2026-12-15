@@ -633,8 +633,8 @@
     "title_en": "Fewest Increments to Make Values Unique",
     "topic": "Greedy",
     "difficulty": "Medium",
-    "statement_ar": "## المسألة\n\nمعاك مصفوفة أعداد صحيحة. في كل خطوة تقدر تزوّد أي عنصر بواحد. عايز أقل عدد خطوات تخلي كل القيم في المصفوفة مختلفة.\n\nمثال: 3 2 1 2 1 7، بعد الترتيب 1 1 2 2 3 7، نحتاج 1 ثم 2 ثم 3 ثم 4، فالمجموع 1 + 2 + 3 + 1 = ... الحل الصحيح 6 خطوات.",
-    "statement_en": "## Problem\n\nYou are given an array of integers. Each move raises one element by one, and you want every value in the array to become distinct.\n\nFind the fewest moves. Example: 3, 2, 1, 2, 1, 7 sorted becomes 1, 1, 2, 2, 3, 7 and needs 6 moves in total to separate the repeats.",
+    "statement_ar": "## المسألة\n\nمعاك مصفوفة أعداد صحيحة. في كل خطوة تقدر تزوّد أي عنصر بواحد. عايز أقل عدد خطوات تخلي كل القيم في المصفوفة مختلفة.\n\nمثال: 3 2 1 2 1 7، بعد الترتيب بتبقى 1 1 2 2 3 7. بنرفع التكرارات: 1 → 2 (خطوة)، 2 → 3 (خطوة)، 2 → 4 (خطوتين)، 3 → 5 (خطوتين)، فالمجموع 1 + 1 + 2 + 2 = 6 خطوات.",
+    "statement_en": "## Problem\n\nYou are given an array of integers. In one step you may increase any element by one. Find the minimum number of steps that makes all values distinct.\n\nExample: 3 2 1 2 1 7 sorts to 1 1 2 2 3 7. Raising the duplicates gives 1 2 3 4 5 7: 1 -> 2 (1 step), 2 -> 3 (1 step), 2 -> 4 (2 steps), 3 -> 5 (2 steps), for 1 + 1 + 2 + 2 = 6 steps.",
     "input_format": "السطر الأول فيه n. السطر التاني فيه n عدد صحيح.",
     "input_format_en": "The first line has n. The second line has n integers.",
     "output_format": "اطبع عدد صحيح واحد: أقل عدد خطوات.",
@@ -656,14 +656,14 @@
       {
         "input": "6\n3 2 1 2 1 7\n",
         "output": "6\n",
-        "explanation_ar": "نرفع القيم المكررة لحد ما تبقى مختلفة.",
-        "explanation_en": "The repeated values are raised until all differ."
+        "explanation_ar": "بعد الترتيب 1 1 2 2 3 7، والرفع للمينيمم بياخد 1 + 1 + 2 + 2 = 6 خطوات.",
+        "explanation_en": "Sorted: 1 1 2 2 3 7; raising to the minimum distinct values takes 1 + 1 + 2 + 2 = 6 steps."
       },
       {
         "input": "3\n1 1 1\n",
         "output": "3\n",
-        "explanation_ar": "نخليهم 1 و2 و3، فالخطوات 0 + 1 + 2 = 3.",
-        "explanation_en": "They become 1, 2 and 3 for 0 + 1 + 2 = 3 moves."
+        "explanation_ar": "1 1 1 بتبقى 1 2 3، فالخطوات 1 + 2 = 3.",
+        "explanation_en": "1 1 1 becomes 1 2 3, which takes 1 + 2 = 3 steps."
       }
     ],
     "tests": [

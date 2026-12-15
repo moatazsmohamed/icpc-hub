@@ -468,11 +468,11 @@
     "title_en": "The Day of the Bouquets",
     "topic": "Binary Search",
     "difficulty": "Medium",
-    "statement_ar": "## المسألة\n\nفيه n زهرة في صف، الزهرة رقم i بتتفتح في اليوم bloom[i]. عايز تجمع m بوكيه، وكل بوكيه محتاج k زهرات متجاورين ومفتوحين، وكل زهرة تتحسب مرة واحدة بس.\n\nعايز أقل يوم تقدر تجمع فيه m بوكيه، ولو مش ممكن اطبع 1- . مثال: 1 و10 و3 و10 و2، مع m = 3 و k = 1، أقل يوم 3. ولو m = 2 و k = 2، الجواب 1- لأن مفيش زهرتين متجاورين بيفتحوا مع بعض.",
+    "statement_ar": "## المسألة\n\nفيه n زهرة في صف، الزهرة رقم i بتتفتح في اليوم bloom[i]. عايز تجمع m بوكيه، وكل بوكيه محتاج k زهرات متجاورين ومفتوحين، وكل زهرة تتحسب مرة واحدة بس.\n\nعايز أقل يوم تقدر تجمع فيه m بوكيه، ولو مش ممكن اطبع ‎-1 . مثال: 1 و10 و3 و10 و2، مع m = 3 و k = 1، أقل يوم 3. ولو m = 2 و k = 2، الجواب ‎-1 لأن مفيش زهرتين متجاورين بيفتحوا مع بعض.",
     "statement_en": "## Problem\n\nn flowers grow in a row, and flower i blooms on day bloom[i]. You want m bouquets, each needing k adjacent bloomed flowers, and each flower counts once.\n\nFind the earliest day that yields m bouquets, or print -1 when impossible. Example: 1, 10, 3, 10, 2 with m = 3 and k = 1 answers 3.",
     "input_format": "السطر الأول فيه n و m و k. السطر التاني فيه n عدد صحيح: يوم تفتح كل زهرة.",
     "input_format_en": "The first line has n, m and k. The second line has n integers with each bloom day.",
-    "output_format": "اطبع عدد صحيح واحد: أقل يوم، أو 1- لو مستحيل.",
+    "output_format": "اطبع عدد صحيح واحد: أقل يوم، أو ‎-1 لو مستحيل.",
     "output_format_en": "Print one integer: the earliest day, or -1 when impossible.",
     "constraints": [
       "1 ≤ n ≤ 10,000",

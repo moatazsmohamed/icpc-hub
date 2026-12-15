@@ -340,5 +340,77 @@
       "غربال لكل استعلام"
     ],
     "status": "draft"
+  },
+  {
+    "slug": "gcd-of-array",
+    "title": "القاسم المشترك الأكبر للمصفوفة",
+    "topic": "Number Theory",
+    "difficulty": "Easy",
+    "idea": "الـGCD تجميعي، فممكن نبدأ بأول عنصر غير صفري ونطبق إقليدس مع كل عنصر بعده — والأصفار مش بتغيّر الناتج.",
+    "solution": "g = 0؛ لكل عنصر g = gcd(g, a[i]). لو كل العناصر أصفار اطبع 0، وإلا اطبع g.",
+    "complexity": {
+      "time": "O(n log A)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "القسمة على صفر لما كل العناصر أصفار",
+      "البداية بأول عنصر حتى لو صفر",
+      "الخلط بين GCD وLCM"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "gcd-of-three",
+    "title": "القاسم المشترك الأكبر لتلات أعداد",
+    "topic": "Number Theory",
+    "difficulty": "Easy",
+    "idea": "الـGCD تجميعي على أي عدد من الأعداد: gcd(a,b,c) = gcd(gcd(a,b),c).",
+    "solution": "اطبع gcd(gcd(a,b),c) بإقليدس.",
+    "complexity": {
+      "time": "O(log min)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "حساب gcd(a,b,c) كأنه a+b+c",
+      "نسيان إقليدس واستخدام المرور على كل القواسم",
+      "الخلط مع LCM"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "b2-nt-even-divisors-count",
+    "title": "عدد القواسم الزوجية",
+    "topic": "Number Theory",
+    "difficulty": "Medium",
+    "idea": "لو n = 2^a · m (m فردي)، فكل قاسم زوجي لازم ياخد أس 2 من 1 لـ a، وباقي القاسم أي قاسم لـm — فالجواب a × عدد قواسم m.",
+    "solution": "لو n فردي اطبع 0. عدّ أُس 2 (a) بقسمة متتالية، وبعدها عُدّ قواسم الجزء الفردي بالمرور لحد جذره، واطبع a × d.",
+    "complexity": {
+      "time": "O(√n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "عدّ كل القواسم",
+      "نسيان إن العدد الفردي مالهوش قواسم زوجية",
+      "حساب الأس بطريقة غلط (2^a بدل a)"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "b2-nt-factorial-prime-exponent",
+    "title": "أس عدد أولي في المضروب",
+    "topic": "Number Theory",
+    "difficulty": "Medium",
+    "idea": "صيغة ليجاندر: الأس = ⌊n/p⌋ + ⌊n/p²⌋ + ⌊n/p³⌋ + ... لأن كل قوة لـp بتضيف مساهمة واحدة.",
+    "solution": "e = 0؛ q = p؛ طول ما q ≤ n: e += n/q؛ q *= p. اطبع e.",
+    "complexity": {
+      "time": "O(log_p n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "حساب n! ثم التحليل (تجاوز)",
+      "الوقوف عند n/p بس",
+      "تجاوز q في الضرب"
+    ],
+    "status": "draft"
   }
 ]

@@ -30,7 +30,7 @@ node scripts/shoot.mjs        # صور لكل الصفحات في /downloads
 
 | الصفحة | الـ endpoints |
 | --- | --- |
-| `/` (landing) | مفيش نداءات — أرقام ثابتة وصفحة تعريفية |
+| `/` (landing) | `GET /api/stats` (أرقام البنك) · `GET /api/features` (حالة التصحيح) · `GET /api/problems?limit=6` (معاينة المسائل) |
 | `/login` | `POST /api/auth/login` · `POST /api/auth/register` · `GET /api/auth/me` |
 | `/problems` | `GET /api/problems` + `GET /api/submissions/mine` + `GET /api/leaderboard` |
 | `/problem/:slug` | `GET /api/problems/:slug` (+ `POST /api/submissions` و`GET /api/submissions/:id` عند التسليم) |

@@ -9,7 +9,7 @@
 
 **منصة واحدة بتمشي مع المتسابق من أول تدريب لحد المسابقة.**
 
-[![JudgeCraft 2026](https://img.shields.io/badge/JudgeCraft-2026-6E56CF?style=flat-square)](#)
+[![Judge Hackathon 2026](https://img.shields.io/badge/Judge_Hackathon-2026-6E56CF?style=flat-square)](#)
 [![React 18](https://img.shields.io/badge/React-18-61DAFB?style=flat-square&logo=react&logoColor=white)](#)
 [![Vite 5](https://img.shields.io/badge/Vite-5-646CFF?style=flat-square&logo=vite&logoColor=white)](#)
 [![Node 20+](https://img.shields.io/badge/Node-%E2%89%A520-339933?style=flat-square&logo=node.js&logoColor=white)](#)
@@ -164,7 +164,7 @@ icpc-hub/
 
 </div>
 
-**ICPC Hub** is a single Arabic-first (RTL) platform that walks a competitor from the first practice problem to a live contest. It was built as the submission for **JudgeCraft 2026** (BATU ICPC community, 16 to 20 December 2026, online).
+**ICPC Hub** is a single Arabic-first (RTL) platform that walks a competitor from the first practice problem to a live contest. It was built as the submission for **Judge Hackathon 2026** (BATU ICPC community, 16 to 20 December 2026, online).
 
 ### The problem
 

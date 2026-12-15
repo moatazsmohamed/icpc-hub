@@ -1,0 +1,98 @@
+/* تدريب الفريق: إدخال الأعضاء، مصفوفة نقاط الضعف. */
+
+.tt-form {
+  align-items: flex-start;
+}
+
+.tt-members {
+  display: grid;
+  gap: 8px;
+  flex: 1 1 320px;
+}
+
+.tt-member {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tt-member__num {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 11.5px;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  flex: none;
+}
+
+.tt-member input {
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg, #0d1117);
+  color: var(--text);
+  font-size: 13px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.tt-matrix {
+  display: grid;
+  gap: 2px;
+  margin-top: 8px;
+  overflow-x: auto;
+}
+
+.tt-matrix__row {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(90px, 1fr);
+  align-items: center;
+  gap: 6px;
+  padding: 7px 8px;
+  border-radius: 10px;
+  font-size: 12.5px;
+}
+
+.tt-matrix__row--head {
+  color: var(--muted);
+  font-size: 11.5px;
+}
+
+.tt-matrix__topic {
+  font-weight: 600;
+}
+
+.tt-cell {
+  text-align: center;
+  padding: 3px 6px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  font-variant-numeric: tabular-nums;
+}
+
+.tt-cell--strong {
+  border-color: #2ee6a8;
+  color: #2ee6a8;
+}
+
+.tt-cell--mid {
+  border-color: #d79a3a;
+  color: #d79a3a;
+}
+
+.tt-cell--weak {
+  color: var(--muted);
+}
+
+/* جداول الفريق: عدد أعمدة مختلف عن جداول Codeforces */
+.tt-table--board .cf-tr {
+  grid-template-columns: minmax(110px, 1.4fr) 70px 70px 60px 70px minmax(120px, 1.2fr);
+}
+
+.tt-table--plan .cf-tr {
+  grid-template-columns: 40px minmax(120px, 1.6fr) 70px minmax(90px, 1fr) minmax(90px, 1fr) 80px;
+}

@@ -1,0 +1,977 @@
+[
+  {
+    "slug": "b2-nt-sum-primes-in-range",
+    "code": "A",
+    "title": "مجموع الأوليات في مدى",
+    "title_en": "Sum of Primes in a Range",
+    "topic": "Number Theory",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nمعاك مدى من a لـ b. عايز مجموع كل الأعداد الأولية اللي في المدى، شامل الطرفين.\n\nمثال: المدى من 10 لـ 20، الأوليات 11 و13 و17 و19 ومجموعهم 60. لو المدى مفيهوش ولا عدد أولي، المجموع 0. والمجموع ممكن يوصل لرقم كبير، لكنه لسه في مدى الأرقام الصحيحة العادية.",
+    "statement_en": "## Problem\n\nYou are given a range from a to b. Sum every prime number inside it, including both ends.\n\nExample: the range 10 to 20 holds 11, 13, 17 and 19, which sum to 60. When the range holds no primes, the sum is 0.",
+    "input_format": "سطر واحد فيه عددين صحيحين a و b، مع a ≤ b.",
+    "input_format_en": "One line with two integers a and b, with a <= b.",
+    "output_format": "اطبع عدد صحيح واحد: مجموع الأوليات في المدى.",
+    "output_format_en": "Print one integer: the sum of the primes in the range.",
+    "constraints": [
+      "1 ≤ a ≤ b ≤ 1,000,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 <= a <= b <= 1,000,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "10 20\n",
+        "output": "60\n",
+        "explanation_ar": "11 + 13 + 17 + 19 = 60.",
+        "explanation_en": "11 + 13 + 17 + 19 = 60."
+      },
+      {
+        "input": "8 10\n",
+        "output": "0\n",
+        "explanation_ar": "المدى فيه 8 و9 و10، ومفيش ولا واحد فيهم أولي.",
+        "explanation_en": "The range holds 8, 9 and 10, none of them prime."
+      }
+    ],
+    "tests": [
+      {
+        "input": "10 20\n",
+        "is_sample": true
+      },
+      {
+        "input": "8 10\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 1\n"
+      },
+      {
+        "input": "2 2\n"
+      },
+      {
+        "input": "1 1000000\n"
+      },
+      {
+        "input": "999900 1000000\n"
+      },
+      {
+        "input": "14 16\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "غربال",
+        "text": "الغربال بيحدد الأوليات لحد b."
+      },
+      {
+        "level": 10,
+        "title": "اجمع",
+        "text": "بعد الغربال، اجمع كل x في المدى أولي."
+      },
+      {
+        "level": 20,
+        "title": "أو فحص فردي",
+        "text": "لكل عدد في المدى افحص بالقسمة على جذره."
+      }
+    ],
+    "solution": "const [a, b] = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst isPrime = new Uint8Array(b + 1).fill(1);\nisPrime[0] = 0;\nif (b >= 1) isPrime[1] = 0;\nfor (let i = 2; i * i <= b; i += 1) {\n  if (isPrime[i]) {\n    for (let j = i * i; j <= b; j += i) isPrime[j] = 0;\n  }\n}\nlet total = 0;\nfor (let x = a; x <= b; x += 1) if (isPrime[x]) total += x;\nconsole.log(total);",
+    "brute": "const [a, b] = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst prime = (x) => {\n  if (x < 2) return false;\n  for (let d = 2; d * d <= x; d += 1) if (x % d === 0) return false;\n  return true;\n};\nlet total = 0;\nfor (let x = a; x <= b; x += 1) if (prime(x)) total += x;\nconsole.log(total);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Number Theory",
+      "Primes"
+    ]
+  },
+  {
+    "slug": "b2-nt-divisor-product-mod",
+    "code": "A",
+    "title": "حاصل ضرب القواسم",
+    "title_en": "Product of Divisors",
+    "topic": "Number Theory",
+    "difficulty": "Hard",
+    "statement_ar": "## المسألة\n\nمعاك n. عايز حاصل ضرب كل قواسمه modulo 1,000,000,007.\n\nفيه صيغة معروفة: حاصل ضرب القواسم = n مرفوع لأس (عدد القواسم / 2). لو عدد القواسم فردي، فـ n مربع كامل والجذر بيبقى قاسم في النص بيتحسب مرة واحدة.\n\nمثال: قواسم 12 هي 1 و2 و3 و4 و6 و12، وحاصل ضربهم 1728 = 12³.",
+    "statement_en": "## Problem\n\nGiven n, compute the product of all its divisors modulo 1,000,000,007.\n\nA known identity says the product of the divisors equals n raised to the power (number of divisors / 2). When the divisor count is odd, n is a perfect square and the middle divisor is the root, counted once.\n\nExample: the divisors of 12 are 1, 2, 3, 4, 6 and 12, and their product is 1728 = 12^3.",
+    "input_format": "سطر واحد فيه عدد صحيح n.",
+    "input_format_en": "One line with a single integer n.",
+    "output_format": "اطبع عدد صحيح واحد: حاصل ضرب القواسم modulo 1,000,000,007.",
+    "output_format_en": "Print one integer: the product of the divisors modulo 1,000,000,007.",
+    "constraints": [
+      "1 ≤ n ≤ 1,000,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 <= n <= 1,000,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 400,
+    "samples": [
+      {
+        "input": "12\n",
+        "output": "1728\n",
+        "explanation_ar": "1 × 2 × 3 × 4 × 6 × 12 = 1728.",
+        "explanation_en": "1 x 2 x 3 x 4 x 6 x 12 = 1728."
+      },
+      {
+        "input": "4\n",
+        "output": "8\n",
+        "explanation_ar": "القواسم 1 و2 و4 وحاصل ضربهم 8.",
+        "explanation_en": "The divisors 1, 2 and 4 multiply to 8."
+      }
+    ],
+    "tests": [
+      {
+        "input": "12\n",
+        "is_sample": true
+      },
+      {
+        "input": "4\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n"
+      },
+      {
+        "input": "2\n"
+      },
+      {
+        "input": "36\n"
+      },
+      {
+        "input": "1000000\n"
+      },
+      {
+        "input": "997\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "عدّ القواسم",
+        "text": "عدد القواسم d من التحليل: اضرب (e+1) لكل عامل أولي."
+      },
+      {
+        "level": 10,
+        "title": "الأس",
+        "text": "لو d زوجي، الأس d/2؛ ولو فردي، n مربع كامل والأس d/2 مع ضرب الجذر مرة."
+      },
+      {
+        "level": 20,
+        "title": "الأس السريع",
+        "text": "احسب n^(d/2) بالتربيع المتكرر modulo 1e9+7، وكل الضرب بـ BigInt."
+      }
+    ],
+    "solution": "const n = BigInt(require('fs').readFileSync(0, 'utf8').trim());\nconst MOD = 1000000007n;\nlet rest = n;\nlet divisors = 1n;\nlet d = 2n;\nwhile (d * d <= rest) {\n  if (rest % d === 0n) {\n    let e = 0n;\n    while (rest % d === 0n) {\n      rest /= d;\n      e += 1n;\n    }\n    divisors *= e + 1n;\n  }\n  d += 1n;\n}\nif (rest > 1n) divisors *= 2n;\nconst powMod = (base, exp) => {\n  let result = 1n;\n  let b = base % MOD;\n  let e = exp;\n  while (e > 0n) {\n    if (e % 2n === 1n) result = (result * b) % MOD;\n    b = (b * b) % MOD;\n    e /= 2n;\n  }\n  return result;\n};\nconst root = BigInt(Math.round(Math.sqrt(Number(n))));\nlet answer;\nif (divisors % 2n === 0n) {\n  answer = powMod(n, divisors / 2n);\n} else {\n  answer = (powMod(n, (divisors - 1n) / 2n) * root) % MOD;\n}\nconsole.log(answer.toString());",
+    "brute": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nconst MOD = 1000000007n;\nlet product = 1n;\nfor (let d = 1; d * d <= n; d += 1) {\n  if (n % d === 0) {\n    product = (product * BigInt(d)) % MOD;\n    const other = n / d;\n    if (other !== d) product = (product * BigInt(other)) % MOD;\n  }\n}\nconsole.log(product.toString());",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Number Theory",
+      "Divisors"
+    ]
+  },
+  {
+    "slug": "b2-nt-next-prime",
+    "code": "A",
+    "title": "أول عدد أولي بعد n",
+    "title_en": "Next Prime After N",
+    "topic": "Number Theory",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nمعاك عدد صحيح n. عايز أصغر عدد أولي أكبر من n بالظبط (مش يساويه).\n\nمثال: لو n = 10 فالجواب 11، ولو n = 11 فالجواب 13، ولو n = 1 فالجواب 2. الأعداد الأولية هي الأعداد الأكبر من 1 اللي مالهاش قاسم غير 1 ونفسها.",
+    "statement_en": "## Problem\n\nGiven an integer n, find the smallest prime that is strictly greater than n.\n\nExample: for n = 10 the answer is 11, for n = 11 it is 13, and for n = 1 it is 2. Primes are the integers above 1 whose only divisors are 1 and themselves.",
+    "input_format": "سطر واحد فيه عدد صحيح n.",
+    "input_format_en": "One line with a single integer n.",
+    "output_format": "اطبع عدد صحيح واحد: أصغر عدد أولي أكبر من n.",
+    "output_format_en": "Print one integer: the smallest prime greater than n.",
+    "constraints": [
+      "0 ≤ n ≤ 1,000,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "0 <= n <= 1,000,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "10\n",
+        "output": "11\n",
+        "explanation_ar": "11 أولي وأكبر من 10.",
+        "explanation_en": "11 is prime and greater than 10."
+      },
+      {
+        "input": "11\n",
+        "output": "13\n",
+        "explanation_ar": "11 نفسه أولي بس مش أكبر من نفسه، فالجواب 13.",
+        "explanation_en": "11 is prime but not greater than itself, so the answer is 13."
+      }
+    ],
+    "tests": [
+      {
+        "input": "10\n",
+        "is_sample": true
+      },
+      {
+        "input": "11\n",
+        "is_sample": true
+      },
+      {
+        "input": "0\n"
+      },
+      {
+        "input": "1\n"
+      },
+      {
+        "input": "999983\n"
+      },
+      {
+        "input": "1000000\n"
+      },
+      {
+        "input": "2\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "ابدأ من n+1",
+        "text": "جرب الأعداد بالترتيب لحد ما تلاقي أولي."
+      },
+      {
+        "level": 10,
+        "title": "فحص الأولية",
+        "text": "العدد x أولي لو مفيش قاسم من 2 لجذر x."
+      },
+      {
+        "level": 20,
+        "title": "الزمن",
+        "text": "المسافة بين الأوليات صغيرة، فمش هتفحص أعداد كتير."
+      }
+    ],
+    "solution": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nconst prime = (x) => {\n  if (x < 2) return false;\n  for (let d = 2; d * d <= x; d += 1) if (x % d === 0) return false;\n  return true;\n};\nlet x = n + 1;\nwhile (!prime(x)) x += 1;\nconsole.log(x);",
+    "brute": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nconst LIMIT = 1100000;\nconst isPrime = new Uint8Array(LIMIT + 1).fill(1);\nisPrime[0] = 0;\nisPrime[1] = 0;\nfor (let i = 2; i * i <= LIMIT; i += 1) {\n  if (isPrime[i]) for (let j = i * i; j <= LIMIT; j += i) isPrime[j] = 0;\n}\nlet x = n + 1;\nwhile (!isPrime[x]) x += 1;\nconsole.log(x);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Number Theory",
+      "Primes"
+    ]
+  },
+  {
+    "slug": "b2-nt-prime-power-check",
+    "code": "A",
+    "title": "قوة عدد أولي",
+    "title_en": "Prime Power Check",
+    "topic": "Number Theory",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nالعدد n قوة عدد أولي لو ممكن تكتبه على شكل p^k، بحيث p أولي و k عدد صحيح أكبر من أو يساوي 1.\n\nمثال: 8 = 2³ و9 = 3² و27 = 3³ كلهم قوى أولية، أما 12 و6 و1 مش كده. العدد 1 مش قوة أولية لأنه مش بيقبل القسمة على أي عدد أولي. معاك n، اطبع YES أو NO.",
+    "statement_en": "## Problem\n\nA number n is a prime power when it can be written as p^k, where p is prime and k is an integer of at least 1.\n\nExample: 8 = 2^3, 9 = 3^2 and 27 = 3^3 are all prime powers, while 12, 6 and 1 are not. Given n, print YES or NO.",
+    "input_format": "سطر واحد فيه عدد صحيح n.",
+    "input_format_en": "One line with a single integer n.",
+    "output_format": "اطبع YES أو NO.",
+    "output_format_en": "Print YES or NO.",
+    "constraints": [
+      "1 ≤ n ≤ 1,000,000,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 <= n <= 1,000,000,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "8\n",
+        "output": "YES\n",
+        "explanation_ar": "8 = 2³، فقوة أولية.",
+        "explanation_en": "8 = 2^3, a prime power."
+      },
+      {
+        "input": "12\n",
+        "output": "NO\n",
+        "explanation_ar": "12 = 2² × 3، فيه أكتر من عامل أولي.",
+        "explanation_en": "12 = 2^2 x 3, more than one prime factor."
+      }
+    ],
+    "tests": [
+      {
+        "input": "8\n",
+        "is_sample": true
+      },
+      {
+        "input": "12\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n"
+      },
+      {
+        "input": "2\n"
+      },
+      {
+        "input": "1000000000\n"
+      },
+      {
+        "input": "999999937\n"
+      },
+      {
+        "input": "49\n"
+      },
+      {
+        "input": "6\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "حلّل العدد",
+        "text": "التحليل لقوى العوامل الأولية بيبان منه كل حاجة."
+      },
+      {
+        "level": 10,
+        "title": "عامل واحد",
+        "text": "لو عدد العوامل الأولية المختلفة 1، يبقى قوة أولية."
+      },
+      {
+        "level": 20,
+        "title": "أو جرّب القوى",
+        "text": "لف على كل p أولي لحد جذر n، وشوف هل n قوة منه."
+      }
+    ],
+    "solution": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nif (n < 2) {\n  console.log('NO');\n} else {\n  let rest = n;\n  const primes = [];\n  let d = 2;\n  while (d * d <= rest) {\n    if (rest % d === 0) {\n      primes.push(d);\n      while (rest % d === 0) rest /= d;\n    }\n    d += d === 2 ? 1 : 2;\n  }\n  if (rest > 1) primes.push(rest);\n  console.log(primes.length === 1 ? 'YES' : 'NO');\n}",
+    "brute": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nconst prime = (x) => {\n  if (x < 2) return false;\n  for (let d = 2; d * d <= x; d += 1) if (x % d === 0) return false;\n  return true;\n};\nlet ok = false;\nfor (let p = 2; p * p <= n; p += 1) {\n  if (!prime(p)) continue;\n  let power = p;\n  while (power < n) power *= p;\n  if (power === n) {\n    ok = true;\n    break;\n  }\n}\nif (prime(n)) ok = true;\nconsole.log(ok ? 'YES' : 'NO');",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Number Theory",
+      "Primes"
+    ]
+  },
+  {
+    "slug": "b2-nt-factorial-prime-exponent",
+    "code": "A",
+    "title": "أس عدد أولي في المضروب",
+    "title_en": "Prime Exponent in a Factorial",
+    "topic": "Number Theory",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nمعاك n وعدد أولي p. عايز أعلى أس e بحيث p^e بيقسم n! بالظبط.\n\nمثال: في 10! = 3628800، العامل 2 بيظهر 8 مرات، لأن floor(10/2) + floor(10/4) + floor(10/8) = 5 + 2 + 1 = 8. الصيغة دي اسمها صيغة ليجاندر وبتشتغل لأي عدد أولي.",
+    "statement_en": "## Problem\n\nGiven n and a prime p, find the highest exponent e such that p^e divides n! exactly.\n\nExample: in 10! = 3628800 the factor 2 appears 8 times, because floor(10/2) + floor(10/4) + floor(10/8) = 5 + 2 + 1 = 8. This is Legendre's formula and it works for any prime.",
+    "input_format": "سطر واحد فيه عددين صحيحين n و p، و p عدد أولي.",
+    "input_format_en": "One line with two integers n and p, where p is prime.",
+    "output_format": "اطبع عدد صحيح واحد: الأس e.",
+    "output_format_en": "Print one integer: the exponent e.",
+    "constraints": [
+      "1 ≤ n ≤ 100,000",
+      "2 ≤ p ≤ 1,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 <= n <= 100,000",
+      "2 <= p <= 1,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "10 2\n",
+        "output": "8\n",
+        "explanation_ar": "5 + 2 + 1 = 8.",
+        "explanation_en": "5 + 2 + 1 = 8."
+      },
+      {
+        "input": "10 5\n",
+        "output": "2\n",
+        "explanation_ar": "floor(10/5) = 2، و25 أكبر من 10.",
+        "explanation_en": "floor(10/5) = 2, and 25 is above 10."
+      }
+    ],
+    "tests": [
+      {
+        "input": "10 2\n",
+        "is_sample": true
+      },
+      {
+        "input": "10 5\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 2\n"
+      },
+      {
+        "input": "100000 2\n"
+      },
+      {
+        "input": "100 3\n"
+      },
+      {
+        "input": "99991 997\n"
+      },
+      {
+        "input": "25 5\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "اقسم على p",
+        "text": "floor(n/p) بيعد مضاعفات p مرة واحدة."
+      },
+      {
+        "level": 10,
+        "title": "القوى الأعلى",
+        "text": "floor(n/p²) بيعد اللي بيحسبوا p مرتين."
+      },
+      {
+        "level": 20,
+        "title": "اجمع لحد ما p^i يعدي n",
+        "text": "المجموع هو الجواب، وعدد الخطوات لوغاريتمي."
+      }
+    ],
+    "solution": "const [n, p] = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nlet total = 0;\nlet power = p;\nwhile (power <= n) {\n  total += Math.floor(n / power);\n  power *= p;\n}\nconsole.log(total);",
+    "brute": "const [n, p] = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nlet total = 0;\nfor (let x = p; x <= n; x += 1) {\n  let v = x;\n  while (v % p === 0) {\n    total += 1;\n    v /= p;\n  }\n}\nconsole.log(total);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Number Theory",
+      "Factorials"
+    ]
+  },
+  {
+    "slug": "b2-nt-gcd-of-factorials",
+    "code": "A",
+    "title": "قاسم مشترك بين مضروبين",
+    "title_en": "GCD of Two Factorials",
+    "topic": "Number Theory",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nمعاك عددين n و m. عايز القاسم المشترك الأكبر بين n! و m!.\n\nلأن المضروب الأصغر بيقسم المضروب الأكبر بالظبط، فالقاسم المشترك الأكبر هو مضروب الأصغر. يعني gcd(n!, m!) = min(n, m)!. اطبع القيمة دي بالظبط، وهي بتكبر بسرعة فمحتاج حساب دقيق.",
+    "statement_en": "## Problem\n\nGiven two numbers n and m, find the greatest common divisor of n! and m!.\n\nSince the smaller factorial divides the larger one exactly, the gcd is the factorial of the smaller number: gcd(n!, m!) = min(n, m)!. Print that value exactly; it grows fast, so the arithmetic must be exact.",
+    "input_format": "سطر واحد فيه عددين صحيحين n و m.",
+    "input_format_en": "One line with two integers n and m.",
+    "output_format": "اطبع عدد صحيح واحد: القاسم المشترك الأكبر.",
+    "output_format_en": "Print one integer: the greatest common divisor.",
+    "constraints": [
+      "1 ≤ n, m ≤ 30",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 <= n, m <= 30",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "3 5\n",
+        "output": "6\n",
+        "explanation_ar": "gcd(6, 120) = 6، وده 3!.",
+        "explanation_en": "gcd(6, 120) = 6, which is 3!."
+      },
+      {
+        "input": "4 4\n",
+        "output": "24\n",
+        "explanation_ar": "gcd(24, 24) = 24.",
+        "explanation_en": "gcd(24, 24) = 24."
+      }
+    ],
+    "tests": [
+      {
+        "input": "3 5\n",
+        "is_sample": true
+      },
+      {
+        "input": "4 4\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 30\n"
+      },
+      {
+        "input": "30 1\n"
+      },
+      {
+        "input": "10 7\n"
+      },
+      {
+        "input": "20 20\n"
+      },
+      {
+        "input": "2 3\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "الأصغر بيقسم الأكبر",
+        "text": "كل عامل في المضروب الأصغر موجود في الأكبر."
+      },
+      {
+        "level": 10,
+        "title": "يعني",
+        "text": "القاسم = مضروب الأصغر."
+      },
+      {
+        "level": 20,
+        "title": "دقة",
+        "text": "مضروب 30 كبير، فاستخدم BigInt."
+      }
+    ],
+    "solution": "const [n, m] = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map((x) => BigInt(x));\nconst small = n < m ? n : m;\nlet fact = 1n;\nfor (let i = 2n; i <= small; i += 1n) fact *= i;\nconsole.log(fact.toString());",
+    "brute": "const [n, m] = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map((x) => BigInt(x));\nconst factOf = (x) => {\n  let result = 1n;\n  for (let i = 2n; i <= x; i += 1n) result *= i;\n  return result;\n};\nconst gcd = (a, b) => (b === 0n ? a : gcd(b, a % b));\nconsole.log(gcd(factOf(n), factOf(m)).toString());",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Number Theory",
+      "GCD"
+    ]
+  },
+  {
+    "slug": "b2-nt-sum-coprimes",
+    "code": "A",
+    "title": "مجموع الأعداد الأولية نسبيًا",
+    "title_en": "Sum of Coprimes",
+    "topic": "Number Theory",
+    "difficulty": "Hard",
+    "statement_ar": "## المسألة\n\nمعاك n. عايز مجموع كل الأعداد من 1 لـ n اللي القاسم المشترك الأكبر بينها وبين n يساوي 1.\n\nفيه صيغة: للأعداد الأكبر من 1، المجموع = n × phi(n) / 2، حيث phi هي دالة أويلر. الحالة الخاصة n = 1 مجموعها 1، لأن العدد 1 أولي نسبيًا مع نفسه.",
+    "statement_en": "## Problem\n\nGiven n, sum every integer from 1 to n whose greatest common divisor with n is 1.\n\nA known identity says that for n above 1 the sum is n x phi(n) / 2, where phi is Euler's totient. The special case n = 1 gives 1, since 1 is coprime with itself.",
+    "input_format": "سطر واحد فيه عدد صحيح n.",
+    "input_format_en": "One line with a single integer n.",
+    "output_format": "اطبع عدد صحيح واحد: مجموع الأعداد الأولية نسبيًا مع n.",
+    "output_format_en": "Print one integer: the sum of the numbers coprime to n.",
+    "constraints": [
+      "1 ≤ n ≤ 1,000,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 <= n <= 1,000,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 400,
+    "samples": [
+      {
+        "input": "9\n",
+        "output": "27\n",
+        "explanation_ar": "الأعداد 1 و2 و4 و5 و7 و8 مجموعها 27، و 9 × 6 / 2 = 27.",
+        "explanation_en": "The numbers 1, 2, 4, 5, 7 and 8 sum to 27, and 9 x 6 / 2 = 27."
+      },
+      {
+        "input": "1\n",
+        "output": "1\n",
+        "explanation_ar": "العدد 1 أولي نسبيًا مع نفسه.",
+        "explanation_en": "The number 1 is coprime with itself."
+      }
+    ],
+    "tests": [
+      {
+        "input": "9\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n",
+        "is_sample": true
+      },
+      {
+        "input": "2\n"
+      },
+      {
+        "input": "10\n"
+      },
+      {
+        "input": "1000000\n"
+      },
+      {
+        "input": "997\n"
+      },
+      {
+        "input": "12\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "حالة n = 1",
+        "text": "دي الحالة الوحيدة اللي الصيغة مش بتنفع فيها."
+      },
+      {
+        "level": 10,
+        "title": "دالة أويلر",
+        "text": "phi(n) = n × (1 - 1/p1) × ... لكل عامل أولي مختلف."
+      },
+      {
+        "level": 20,
+        "title": "الصيغة",
+        "text": "المجموع = n × phi(n) / 2، والأرقام في المدى الآمن."
+      }
+    ],
+    "solution": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nif (n === 1) {\n  console.log(1);\n} else {\n  let phi = n;\n  let rest = n;\n  let d = 2;\n  while (d * d <= rest) {\n    if (rest % d === 0) {\n      while (rest % d === 0) rest /= d;\n      phi -= phi / d;\n    }\n    d += d === 2 ? 1 : 2;\n  }\n  if (rest > 1) phi -= phi / rest;\n  console.log((n * phi) / 2);\n}",
+    "brute": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nconst gcd = (a, b) => (b === 0 ? a : gcd(b, a % b));\nlet total = 0;\nfor (let x = 1; x <= n; x += 1) {\n  if (gcd(x, n) === 1) total += x;\n}\nconsole.log(total);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Number Theory",
+      "Euler Phi"
+    ]
+  },
+  {
+    "slug": "b2-nt-max-prime-gap",
+    "code": "A",
+    "title": "أكبر فجوة بين أوليين",
+    "title_en": "Largest Prime Gap",
+    "topic": "Number Theory",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nالفجوة بين عددين أوليين متتاليين هي الفرق بينهم. معاك n، عايز أكبر فجوة بين أي عددين أوليين متتاليين أصغر من أو يساوي n.\n\nمثال: الأوليات لحد 20 هي 2، 3، 5، 7، 11، 13، 17، 19، وأكبر فجوة بينهم 4 (بين 13 و17). لو مفيش عددين أوليين في المدى، الفجوة 0.",
+    "statement_en": "## Problem\n\nThe gap between two consecutive primes is their difference. Given n, find the largest gap between consecutive primes that are at most n.\n\nExample: the primes up to 20 are 2, 3, 5, 7, 11, 13, 17, 19, and the largest gap is 4 (between 13 and 17). When fewer than two primes exist, the gap is 0.",
+    "input_format": "سطر واحد فيه عدد صحيح n.",
+    "input_format_en": "One line with a single integer n.",
+    "output_format": "اطبع عدد صحيح واحد: أكبر فجوة.",
+    "output_format_en": "Print one integer: the largest gap.",
+    "constraints": [
+      "2 ≤ n ≤ 1,000,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "2 <= n <= 1,000,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "20\n",
+        "output": "4\n",
+        "explanation_ar": "الفجوة بين 13 و17 هي 4، وهي الأكبر.",
+        "explanation_en": "The gap between 13 and 17 is 4, the largest one."
+      },
+      {
+        "input": "2\n",
+        "output": "0\n",
+        "explanation_ar": "عدد أولي واحد بس في المدى، فمفيش فجوة.",
+        "explanation_en": "Only one prime in the range, so there is no gap."
+      }
+    ],
+    "tests": [
+      {
+        "input": "20\n",
+        "is_sample": true
+      },
+      {
+        "input": "2\n",
+        "is_sample": true
+      },
+      {
+        "input": "3\n"
+      },
+      {
+        "input": "100\n"
+      },
+      {
+        "input": "1000000\n"
+      },
+      {
+        "input": "1000\n"
+      },
+      {
+        "input": "10\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "اجمع الأوليات",
+        "text": "اعمل غربال واجمع الأوليات بالترتيب."
+      },
+      {
+        "level": 10,
+        "title": "قارن المتتاليين",
+        "text": "لكل زوج متتالي احسب الفرق وخد الأكبر."
+      },
+      {
+        "level": 20,
+        "title": "حالة البداية",
+        "text": "لو الأوليات أقل من اتنين اطبع 0."
+      }
+    ],
+    "solution": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nconst isPrime = new Uint8Array(n + 1).fill(1);\nisPrime[0] = 0;\nif (n >= 1) isPrime[1] = 0;\nfor (let i = 2; i * i <= n; i += 1) {\n  if (isPrime[i]) for (let j = i * i; j <= n; j += i) isPrime[j] = 0;\n}\nlet prev = -1;\nlet best = 0;\nfor (let x = 2; x <= n; x += 1) {\n  if (!isPrime[x]) continue;\n  if (prev !== -1 && x - prev > best) best = x - prev;\n  prev = x;\n}\nconsole.log(best);",
+    "brute": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nconst prime = (x) => {\n  if (x < 2) return false;\n  for (let d = 2; d * d <= x; d += 1) if (x % d === 0) return false;\n  return true;\n};\nconst list = [];\nfor (let x = 2; x <= n; x += 1) if (prime(x)) list.push(x);\nlet best = 0;\nfor (let i = 1; i < list.length; i += 1) {\n  const gap = list[i] - list[i - 1];\n  if (gap > best) best = gap;\n}\nconsole.log(best);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Number Theory",
+      "Primes"
+    ]
+  },
+  {
+    "slug": "b2-nt-factorial-mod",
+    "code": "A",
+    "title": "مضروب modulo m",
+    "title_en": "Factorial Modulo M",
+    "topic": "Number Theory",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nمعاك n و m. عايز n! modulo m، يعني باقي قسمة مضروب n على m.\n\nمثال: 5! = 120 و 120 mod 7 = 1. المضروب بيكبر بسرعة، فبناخد الباقي في كل خطوة عشان الأرقام تفضل صغيرة، وده مايغيّرش النتيجة النهائية.",
+    "statement_en": "## Problem\n\nGiven n and m, compute n! modulo m: the remainder of n factorial divided by m.\n\nExample: 5! = 120 and 120 mod 7 = 1. The factorial grows fast, so the remainder is taken at every step to keep the numbers small, which does not change the final result.",
+    "input_format": "سطر واحد فيه عددين صحيحين n و m.",
+    "input_format_en": "One line with two integers n and m.",
+    "output_format": "اطبع عدد صحيح واحد: n! modulo m.",
+    "output_format_en": "Print one integer: n! modulo m.",
+    "constraints": [
+      "0 ≤ n ≤ 1,000,000",
+      "1 ≤ m ≤ 1,000,000,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "0 <= n <= 1,000,000",
+      "1 <= m <= 1,000,000,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "5 7\n",
+        "output": "1\n",
+        "explanation_ar": "120 mod 7 = 1.",
+        "explanation_en": "120 mod 7 = 1."
+      },
+      {
+        "input": "0 5\n",
+        "output": "1\n",
+        "explanation_ar": "0! = 1، و 1 mod 5 = 1.",
+        "explanation_en": "0! = 1, and 1 mod 5 = 1."
+      }
+    ],
+    "tests": [
+      {
+        "input": "5 7\n",
+        "is_sample": true
+      },
+      {
+        "input": "0 5\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 1\n"
+      },
+      {
+        "input": "10 1000\n"
+      },
+      {
+        "input": "1000000 1000000000\n"
+      },
+      {
+        "input": "20 100\n"
+      },
+      {
+        "input": "7 3\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "خد الباقي في كل خطوة",
+        "text": "الضرب والقسمة بيحافظوا على الباقي."
+      },
+      {
+        "level": 10,
+        "title": "حالة الصفر",
+        "text": "0! = 1 دايمًا."
+      },
+      {
+        "level": 20,
+        "title": "الحد الأقصى",
+        "text": "الباقي أصغر من 10^9 و n لحد 10^6، فالضرب في المدى الآمن."
+      }
+    ],
+    "solution": "const [n, m] = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nlet result = 1 % m;\nfor (let i = 2; i <= n; i += 1) result = (result * i) % m;\nconsole.log(result);",
+    "brute": "const [n, m] = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nlet result = 1 % m;\nfor (let i = 2; i <= n; i += 1) result = (result * (i % m)) % m;\nconsole.log(result);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Number Theory",
+      "Factorials"
+    ]
+  },
+  {
+    "slug": "b2-nt-divisor-count-of-factorial-mod",
+    "code": "A",
+    "title": "عدد قواسم المضروب",
+    "title_en": "Divisor Count of a Factorial",
+    "topic": "Number Theory",
+    "difficulty": "Hard",
+    "statement_ar": "## المسألة\n\nمعاك n. عايز عدد قواسم n! modulo 1,000,000,007.\n\nالطريقة: حلل n! لعوامله الأولية بصيغة ليجاندر، فأس كل عدد أولي p هو مجموع floor(n/p^i). وبعدها عدد القواسم = حاصل ضرب (e + 1) لكل عامل أولي. الرقم بيكبر جدًا، فبناخد الباقي modulo 1e9+7.",
+    "statement_en": "## Problem\n\nGiven n, compute the number of divisors of n! modulo 1,000,000,007.\n\nThe method: factor n! into primes with Legendre's formula, so the exponent of each prime p is the sum of floor(n/p^i). Then the divisor count is the product of (e + 1) over all primes. The value grows very fast, so it is taken modulo 1e9+7.",
+    "input_format": "سطر واحد فيه عدد صحيح n.",
+    "input_format_en": "One line with a single integer n.",
+    "output_format": "اطبع عدد صحيح واحد: عدد قواسم n! modulo 1,000,000,007.",
+    "output_format_en": "Print one integer: the number of divisors of n! modulo 1,000,000,007.",
+    "constraints": [
+      "1 ≤ n ≤ 1,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 <= n <= 1,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 400,
+    "samples": [
+      {
+        "input": "3\n",
+        "output": "4\n",
+        "explanation_ar": "3! = 6 وقواسمه 1 و2 و3 و6 يعني 4.",
+        "explanation_en": "3! = 6 with divisors 1, 2, 3 and 6, so 4."
+      },
+      {
+        "input": "5\n",
+        "output": "16\n",
+        "explanation_ar": "5! = 120 = 2³ × 3 × 5، فعدد القواسم 4 × 2 × 2 = 16.",
+        "explanation_en": "5! = 120 = 2^3 x 3 x 5, so the divisor count is 4 x 2 x 2 = 16."
+      }
+    ],
+    "tests": [
+      {
+        "input": "3\n",
+        "is_sample": true
+      },
+      {
+        "input": "5\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n"
+      },
+      {
+        "input": "10\n"
+      },
+      {
+        "input": "1000\n"
+      },
+      {
+        "input": "100\n"
+      },
+      {
+        "input": "2\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "غربال",
+        "text": "الأوليات لحد n بتيجي من غربال."
+      },
+      {
+        "level": 10,
+        "title": "ليجاندر",
+        "text": "أس كل أولي = مجموع floor(n/p^i) لحد ما p^i يعدي n."
+      },
+      {
+        "level": 20,
+        "title": "اضرب واخد الباقي",
+        "text": "اضرب (e+1) لكل أولي modulo 1e9+7."
+      }
+    ],
+    "solution": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nconst MOD = 1000000007n;\nconst isPrime = new Uint8Array(n + 1).fill(1);\nif (n >= 1) {\n  isPrime[0] = 0;\n  isPrime[1] = 0;\n}\nfor (let i = 2; i * i <= n; i += 1) {\n  if (isPrime[i]) for (let j = i * i; j <= n; j += i) isPrime[j] = 0;\n}\nlet answer = 1n;\nfor (let p = 2; p <= n; p += 1) {\n  if (!isPrime[p]) continue;\n  let e = 0n;\n  let power = BigInt(p);\n  const limit = BigInt(n);\n  while (power <= limit) {\n    e += limit / power;\n    power *= BigInt(p);\n  }\n  answer = (answer * ((e + 1n) % MOD)) % MOD;\n}\nconsole.log(answer.toString());",
+    "brute": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nconst MOD = 1000000007n;\nconst prime = (x) => {\n  if (x < 2) return false;\n  for (let d = 2; d * d <= x; d += 1) if (x % d === 0) return false;\n  return true;\n};\nlet answer = 1n;\nfor (let p = 2; p <= n; p += 1) {\n  if (!prime(p)) continue;\n  let e = 0;\n  for (let x = p; x <= n; x += 1) {\n    let v = x;\n    while (v % p === 0) {\n      e += 1;\n      v /= p;\n    }\n  }\n  answer = (answer * BigInt(e + 1)) % MOD;\n}\nconsole.log(answer.toString());",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Number Theory",
+      "Factorials"
+    ]
+  },
+  {
+    "slug": "b2-nt-sigma-sum-range",
+    "code": "A",
+    "title": "مجموع قواسم كل الأعداد",
+    "title_en": "Sum of Divisors From One to N",
+    "topic": "Number Theory",
+    "difficulty": "Hard",
+    "statement_ar": "## المسألة\n\nمعاك n. عايز مجموع sigma(i) لكل i من 1 لـ n، حيث sigma(i) هو مجموع قواسم i كلها بما فيها i نفسه.\n\nمثال: sigma(1) = 1، sigma(2) = 3، sigma(3) = 4، sigma(4) = 7، فالمجموع لحد 4 هو 15. فيه صيغة أسرع: مجموع d × floor(n/d) لكل d من 1 لـ n، لأن كل قاسم d بيظهر في floor(n/d) عدد.",
+    "statement_en": "## Problem\n\nGiven n, sum sigma(i) for every i from 1 to n, where sigma(i) is the sum of all divisors of i including i itself.\n\nExample: sigma(1) = 1, sigma(2) = 3, sigma(3) = 4 and sigma(4) = 7, so the total up to 4 is 15. A faster identity is the sum of d x floor(n/d) over d from 1 to n, because each divisor d appears in floor(n/d) numbers.",
+    "input_format": "سطر واحد فيه عدد صحيح n.",
+    "input_format_en": "One line with a single integer n.",
+    "output_format": "اطبع عدد صحيح واحد: المجموع.",
+    "output_format_en": "Print one integer: the total.",
+    "constraints": [
+      "1 ≤ n ≤ 1,000,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 <= n <= 1,000,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 400,
+    "samples": [
+      {
+        "input": "4\n",
+        "output": "15\n",
+        "explanation_ar": "1 + 3 + 4 + 7 = 15.",
+        "explanation_en": "1 + 3 + 4 + 7 = 15."
+      },
+      {
+        "input": "1\n",
+        "output": "1\n",
+        "explanation_ar": "قاسم 1 الوحيد هو 1.",
+        "explanation_en": "The only divisor of 1 is 1."
+      }
+    ],
+    "tests": [
+      {
+        "input": "4\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n",
+        "is_sample": true
+      },
+      {
+        "input": "2\n"
+      },
+      {
+        "input": "10\n"
+      },
+      {
+        "input": "1000000\n"
+      },
+      {
+        "input": "100\n"
+      },
+      {
+        "input": "999999\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "اقلب العد",
+        "text": "بدل ما تحسب قواسم كل عدد، احسب مساهمة كل قاسم d."
+      },
+      {
+        "level": 10,
+        "title": "مساهمة d",
+        "text": "d بيقسم floor(n/d) عدد من 1 لـ n، فمساهمته d × floor(n/d)."
+      },
+      {
+        "level": 20,
+        "title": "اجمع",
+        "text": "لف على d من 1 لـ n واجمع."
+      }
+    ],
+    "solution": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nlet total = 0;\nfor (let d = 1; d <= n; d += 1) total += d * Math.floor(n / d);\nconsole.log(total);",
+    "brute": "const n = Number(require('fs').readFileSync(0, 'utf8').trim());\nlet total = 0;\nfor (let d = 1; d <= n; d += 1) {\n  for (let multiple = d; multiple <= n; multiple += d) total += d;\n}\nconsole.log(total);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Number Theory",
+      "Divisors"
+    ]
+  }
+]

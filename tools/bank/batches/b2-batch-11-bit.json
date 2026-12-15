@@ -1,0 +1,990 @@
+[
+  {
+    "slug": "b2-bit-count-independent-sets",
+    "code": "A",
+    "title": "عدد المجموعات المستقلة",
+    "title_en": "Count Independent Sets",
+    "topic": "Bitmask",
+    "difficulty": "Hard",
+    "statement_ar": "## المسألة\n\nفي رسم غير موجه، مجموعة العقد مستقلة لو مفيش أي ضلع بين أي عقدتين فيها. المجموعة الفاضية ومجموعة العقدة الواحدة مستقلتين دايمًا.\n\nمعاك رسم بعدد عقد صغير، اطبع عدد المجموعات المستقلة فيه. مثال: مثلث فيه 3 عقد، المجموعات المستقلة: الفاضية، والتلاتة الفردية، يعني 4.",
+    "statement_en": "## Problem\n\nIn an undirected graph, a set of nodes is independent when no edge joins two nodes inside it. The empty set and any single node are always independent.\n\nGiven a small graph, print the number of independent sets. Example: a triangle with 3 nodes has the empty set and the three single nodes, so 4.",
+    "input_format": "السطر الأول فيه n و m. بعدهم m سطر، كل سطر فيه u و v يمثلان ضلع.",
+    "input_format_en": "The first line has n and m. Then m lines follow, each with u and v describing an edge.",
+    "output_format": "اطبع عدد صحيح واحد: عدد المجموعات المستقلة.",
+    "output_format_en": "Print one integer: the number of independent sets.",
+    "constraints": [
+      "1 ≤ n ≤ 15",
+      "0 ≤ m ≤ 105",
+      "العقد مرقمة من 0 لـ n-1",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 <= n <= 15",
+      "0 <= m <= 105",
+      "Nodes are numbered from 0 to n-1",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 400,
+    "samples": [
+      {
+        "input": "3 3\n0 1\n1 2\n0 2\n",
+        "output": "4\n",
+        "explanation_ar": "الفاضية و0 و1 و2.",
+        "explanation_en": "The empty set, 0, 1 and 2."
+      },
+      {
+        "input": "2 0\n",
+        "output": "4\n",
+        "explanation_ar": "مفيش ضلع، فكل المجموعات مستقلة: الفاضية و{0} و{1} و{0,1}.",
+        "explanation_en": "No edge, so every subset is independent: empty, {0}, {1} and {0,1}."
+      }
+    ],
+    "tests": [
+      {
+        "input": "3 3\n0 1\n1 2\n0 2\n",
+        "is_sample": true
+      },
+      {
+        "input": "2 0\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 0\n"
+      },
+      {
+        "input": "2 1\n0 1\n"
+      },
+      {
+        "input": "3 2\n0 1\n1 2\n"
+      },
+      {
+        "input": "4 6\n0 1\n0 2\n0 3\n1 2\n1 3\n2 3\n"
+      },
+      {
+        "input": "4 4\n0 1\n1 2\n2 3\n3 0\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "جرّب كل المجموعات",
+        "text": "عدد العقد صغير، فكل مجموعة ممكنة بتمثل بماسك."
+      },
+      {
+        "level": 10,
+        "title": "الفحص",
+        "text": "المجموعة مستقلة لو مفيش ضلع بين أي عقدتين فيها."
+      },
+      {
+        "level": 20,
+        "title": "برمجة ديناميكية",
+        "text": "ممكن تبني الحل: خد أقل عقدة في الماسك، وشوف هل جيرانها موجودين."
+      }
+    ],
+    "solution": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst [n, m] = lines[0].trim().split(/\\s+/).map(Number);\nconst neighbour = new Array(n).fill(0);\nfor (let i = 0; i < m; i += 1) {\n  const [u, v] = lines[1 + i].trim().split(/\\s+/).map(Number);\n  neighbour[u] |= 1 << v;\n  neighbour[v] |= 1 << u;\n}\nconst size = 1 << n;\nconst independent = new Uint8Array(size);\nindependent[0] = 1;\nlet count = 1;\nfor (let mask = 1; mask < size; mask += 1) {\n  const low = mask & -mask;\n  const v = 31 - Math.clz32(low);\n  const rest = mask ^ low;\n  if (independent[rest] && (neighbour[v] & rest) === 0) {\n    independent[mask] = 1;\n    count += 1;\n  }\n}\nconsole.log(count);",
+    "brute": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst [n, m] = lines[0].trim().split(/\\s+/).map(Number);\nconst edges = [];\nfor (let i = 0; i < m; i += 1) {\n  const [u, v] = lines[1 + i].trim().split(/\\s+/).map(Number);\n  edges.push([u, v]);\n}\nlet count = 0;\nfor (let mask = 0; mask < 1 << n; mask += 1) {\n  let ok = true;\n  for (const [u, v] of edges) {\n    if (((mask >>> u) & 1) === 1 && ((mask >>> v) & 1) === 1) {\n      ok = false;\n      break;\n    }\n  }\n  if (ok) count += 1;\n}\nconsole.log(count);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Bitmask",
+      "Graphs"
+    ]
+  },
+  {
+    "slug": "b2-bit-min-cost-assignment",
+    "code": "A",
+    "title": "توزيع المهام بأقل تكلفة",
+    "title_en": "Cheapest Assignment",
+    "topic": "Bitmask",
+    "difficulty": "Hard",
+    "statement_ar": "## المسألة\n\nعندك n موظف و n مهمة، وتكلفة إن الموظف i ياخد المهمة j موجودة في مصفوفة n×n. كل موظف بياخد مهمة واحدة، وكل مهمة بتتاخد مرة واحدة.\n\nعايز أقل تكلفة كلية ممكنة. مثال: تكاليف 1 2 / 3 4، التوزيع الأمثل 1 + 4 = 5 أو 2 + 3 = 5.",
+    "statement_en": "## Problem\n\nYou have n workers and n jobs, with the cost of worker i taking job j given in an n x n matrix. Each worker takes one job and each job is taken once.\n\nFind the smallest total cost. Example: with costs 1 2 / 3 4 the best assignments cost 1 + 4 = 5 or 2 + 3 = 5.",
+    "input_format": "السطر الأول فيه n. بعدهم n سطر، كل سطر فيه n عدد صحيح.",
+    "input_format_en": "The first line has n. Then n lines follow, each with n integers.",
+    "output_format": "اطبع عدد صحيح واحد: أقل تكلفة.",
+    "output_format_en": "Print one integer: the smallest total cost.",
+    "constraints": [
+      "1 ≤ n ≤ 8",
+      "0 ≤ التكلفة ≤ 1,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 <= n <= 8",
+      "0 <= cost <= 1,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 400,
+    "samples": [
+      {
+        "input": "2\n1 2\n3 4\n",
+        "output": "5\n",
+        "explanation_ar": "1 + 4 = 5 أو 2 + 3 = 5.",
+        "explanation_en": "1 + 4 = 5 or 2 + 3 = 5."
+      },
+      {
+        "input": "1\n7\n",
+        "output": "7\n",
+        "explanation_ar": "موظف واحد ومهمة واحدة.",
+        "explanation_en": "One worker and one job."
+      }
+    ],
+    "tests": [
+      {
+        "input": "2\n1 2\n3 4\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n7\n",
+        "is_sample": true
+      },
+      {
+        "input": "3\n1 1 1\n1 1 1\n1 1 1\n"
+      },
+      {
+        "input": "2\n5 9\n8 1\n"
+      },
+      {
+        "input": "3\n10 2 8\n9 7 5\n6 3 4\n"
+      },
+      {
+        "input": "4\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n"
+      },
+      {
+        "input": "3\n1 2 3\n4 5 6\n7 8 9\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "الحالة",
+        "text": "الماسك بيمثل المهام اللي اتوزعت، وعدد الموظفين اللي اتوزعوا هو عدد البتات."
+      },
+      {
+        "level": 10,
+        "title": "الانتقال",
+        "text": "dp[mask] = أقل تكلفة لتوزيع المهام في mask على أول popcount(mask) موظف."
+      },
+      {
+        "level": 20,
+        "title": "الاختيار",
+        "text": "الموظف التالي بياخد أي مهمة مش في الماسك."
+      }
+    ],
+    "solution": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst n = Number(lines[0].trim());\nconst cost = [];\nfor (let i = 0; i < n; i += 1) cost.push(lines[1 + i].trim().split(/\\s+/).map(Number));\nconst full = (1 << n) - 1;\nconst dp = new Array(full + 1).fill(Infinity);\ndp[0] = 0;\nfor (let mask = 0; mask <= full; mask += 1) {\n  if (dp[mask] === Infinity) continue;\n  let worker = 0;\n  let bits = mask;\n  while (bits > 0) {\n    bits &= bits - 1;\n    worker += 1;\n  }\n  if (worker === n) continue;\n  for (let job = 0; job < n; job += 1) {\n    if (((mask >>> job) & 1) === 1) continue;\n    const next = mask | (1 << job);\n    const value = dp[mask] + cost[worker][job];\n    if (value < dp[next]) dp[next] = value;\n  }\n}\nconsole.log(dp[full]);",
+    "brute": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst n = Number(lines[0].trim());\nconst cost = [];\nfor (let i = 0; i < n; i += 1) cost.push(lines[1 + i].trim().split(/\\s+/).map(Number));\nconst used = new Array(n).fill(false);\nlet best = Infinity;\nconst assign = (worker, total) => {\n  if (worker === n) {\n    if (total < best) best = total;\n    return;\n  }\n  for (let job = 0; job < n; job += 1) {\n    if (used[job]) continue;\n    used[job] = true;\n    assign(worker + 1, total + cost[worker][job]);\n    used[job] = false;\n  }\n};\nassign(0, 0);\nconsole.log(best);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Bitmask",
+      "DP"
+    ]
+  },
+  {
+    "slug": "b2-bit-count-perfect-matchings",
+    "code": "A",
+    "title": "عدد التطابقات الكاملة",
+    "title_en": "Count Perfect Matchings",
+    "topic": "Bitmask",
+    "difficulty": "Hard",
+    "statement_ar": "## المسألة\n\nالتطابق الكامل في رسم هو تقسيم العقد لأزواج بحيث كل زوج بينهم ضلع، وكل عقدة في زوج واحد بالظبط.\n\nمعاك رسم بعدد عقد زوجي، اطبع عدد التطابقات الكاملة. مثال: مربع 0-1-2-3-0 فيه تطابقين: (0,1) و(2,3)، أو (0,3) و(1,2).",
+    "statement_en": "## Problem\n\nA perfect matching in a graph pairs up the nodes so that every pair is joined by an edge and every node belongs to exactly one pair.\n\nGiven a graph with an even number of nodes, print the number of perfect matchings. Example: the square 0-1-2-3-0 has two: (0,1) with (2,3), or (0,3) with (1,2).",
+    "input_format": "السطر الأول فيه n و m. بعدهم m سطر، كل سطر فيه u و v يمثلان ضلع.",
+    "input_format_en": "The first line has n and m. Then m lines follow, each with u and v describing an edge.",
+    "output_format": "اطبع عدد صحيح واحد: عدد التطابقات الكاملة.",
+    "output_format_en": "Print one integer: the number of perfect matchings.",
+    "constraints": [
+      "2 ≤ n ≤ 12 و n زوجي",
+      "0 ≤ m ≤ 66",
+      "العقد مرقمة من 0 لـ n-1",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "2 <= n <= 12 and n is even",
+      "0 <= m <= 66",
+      "Nodes are numbered from 0 to n-1",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 400,
+    "samples": [
+      {
+        "input": "4 4\n0 1\n1 2\n2 3\n3 0\n",
+        "output": "2\n",
+        "explanation_ar": "(0,1)+(2,3) و(0,3)+(1,2).",
+        "explanation_en": "(0,1) with (2,3), and (0,3) with (1,2)."
+      },
+      {
+        "input": "2 0\n",
+        "output": "0\n",
+        "explanation_ar": "مفيش ضلع، فمفيش تطابق.",
+        "explanation_en": "No edge, so no matching."
+      }
+    ],
+    "tests": [
+      {
+        "input": "4 4\n0 1\n1 2\n2 3\n3 0\n",
+        "is_sample": true
+      },
+      {
+        "input": "2 0\n",
+        "is_sample": true
+      },
+      {
+        "input": "2 1\n0 1\n"
+      },
+      {
+        "input": "4 3\n0 1\n1 2\n2 3\n"
+      },
+      {
+        "input": "4 6\n0 1\n0 2\n0 3\n1 2\n1 3\n2 3\n"
+      },
+      {
+        "input": "6 3\n0 1\n2 3\n4 5\n"
+      },
+      {
+        "input": "6 6\n0 1\n1 2\n2 3\n3 4\n4 5\n5 0\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "أول عقدة حرة",
+        "text": "خد أصغر عقدة مش متطابقة، وجرب كل جار ليها."
+      },
+      {
+        "level": 10,
+        "title": "الماسك",
+        "text": "الماسك بيمثل العقد اللي اتطابقت."
+      },
+      {
+        "level": 20,
+        "title": "العدّ",
+        "text": "كل تطابق بيتحسب مرة واحدة لو بدأت دايمًا من أصغر عقدة حرة."
+      }
+    ],
+    "solution": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst [n, m] = lines[0].trim().split(/\\s+/).map(Number);\nconst adj = new Array(n).fill(0);\nfor (let i = 0; i < m; i += 1) {\n  const [u, v] = lines[1 + i].trim().split(/\\s+/).map(Number);\n  adj[u] |= 1 << v;\n  adj[v] |= 1 << u;\n}\nconst memo = new Map();\nconst solve = (mask) => {\n  if (mask === (1 << n) - 1) return 1;\n  if (memo.has(mask)) return memo.get(mask);\n  let v = 0;\n  while (((mask >>> v) & 1) === 1) v += 1;\n  let total = 0;\n  for (let u = 0; u < n; u += 1) {\n    if (((mask >>> u) & 1) === 1) continue;\n    if (((adj[v] >>> u) & 1) === 0) continue;\n    total += solve(mask | (1 << v) | (1 << u));\n  }\n  memo.set(mask, total);\n  return total;\n};\nconsole.log(solve(0));",
+    "brute": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst [n, m] = lines[0].trim().split(/\\s+/).map(Number);\nconst linked = Array.from({ length: n }, () => new Array(n).fill(false));\nfor (let i = 0; i < m; i += 1) {\n  const [u, v] = lines[1 + i].trim().split(/\\s+/).map(Number);\n  linked[u][v] = true;\n  linked[v][u] = true;\n}\nlet count = 0;\nconst pair = (remaining) => {\n  if (remaining.length === 0) {\n    count += 1;\n    return;\n  }\n  const first = remaining[0];\n  for (let i = 1; i < remaining.length; i += 1) {\n    const partner = remaining[i];\n    if (!linked[first][partner]) continue;\n    const rest = remaining.filter((x) => x !== first && x !== partner);\n    pair(rest);\n  }\n};\npair(Array.from({ length: n }, (_, i) => i));\nconsole.log(count);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Bitmask",
+      "Graphs"
+    ]
+  },
+  {
+    "slug": "b2-bit-sum-or-of-subsets",
+    "code": "A",
+    "title": "مجموع OR لكل المجموعات",
+    "title_en": "Sum of OR Over Subsets",
+    "topic": "Bitmask",
+    "difficulty": "Hard",
+    "statement_ar": "## المسألة\n\nمعاك مصفوفة أعداد غير سالبة. عايز مجموع قيمة OR لكل المجموعات الجزئية (2^n مجموعة)، والمجموعة الفاضية قيمتها صفر.\n\nمثال: 1 2، المجموعات {} و{1} و{2} و{1,2} وقيم OR هي 0 و1 و2 و3، فالمجموع 6. الحل السريع بيحسب لكل بت: عدد المجموعات اللي فيها البت = 2^n - 2^(n-c) حيث c عدد الأعداد اللي فيها البت.",
+    "statement_en": "## Problem\n\nGiven an array of non-negative integers, sum the OR value of every subset (2^n subsets), with the empty subset counting as zero.\n\nExample: for 1, 2 the subsets {}, {1}, {2} and {1,2} have OR values 0, 1, 2 and 3, so the total is 6. The fast solution works per bit: the number of subsets carrying that bit is 2^n - 2^(n-c), where c counts the numbers that have it.",
+    "input_format": "السطر الأول فيه n. السطر التاني فيه n عدد صحيح غير سالب.",
+    "input_format_en": "The first line has n. The second line has n non-negative integers.",
+    "output_format": "اطبع عدد صحيح واحد: المجموع.",
+    "output_format_en": "Print one integer: the total.",
+    "constraints": [
+      "1 ≤ n ≤ 20",
+      "0 ≤ كل قيمة ≤ 1,000,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 <= n <= 20",
+      "0 <= every value <= 1,000,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 400,
+    "samples": [
+      {
+        "input": "2\n1 2\n",
+        "output": "6\n",
+        "explanation_ar": "0 + 1 + 2 + 3 = 6.",
+        "explanation_en": "0 + 1 + 2 + 3 = 6."
+      },
+      {
+        "input": "1\n5\n",
+        "output": "5\n",
+        "explanation_ar": "المجموعة الفاضية صفر و{5} = 5.",
+        "explanation_en": "The empty subset is 0 and {5} is 5."
+      }
+    ],
+    "tests": [
+      {
+        "input": "2\n1 2\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n5\n",
+        "is_sample": true
+      },
+      {
+        "input": "2\n0 0\n"
+      },
+      {
+        "input": "3\n1 2 4\n"
+      },
+      {
+        "input": "4\n1 1 1 1\n"
+      },
+      {
+        "input": "5\n3 5 6 9 10\n"
+      },
+      {
+        "input": "2\n1000000 1000000\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "كل بت لوحده",
+        "text": "قيمة OR هي مجموع البتات المضبوطة، وكل بت بيتحسب لوحده."
+      },
+      {
+        "level": 10,
+        "title": "عدّ المجموعات",
+        "text": "لو c عدد فيه البت، فالمجموعات اللي مفيهاش البت هي 2^(n-c)."
+      },
+      {
+        "level": 20,
+        "title": "اطرح",
+        "text": "عدد المجموعات اللي فيها البت = 2^n - 2^(n-c)."
+      }
+    ],
+    "solution": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst n = Number(lines[0].trim());\nconst a = lines[1].trim().split(/\\s+/).map(Number).slice(0, n);\nconst total = 2 ** n;\nlet answer = 0;\nfor (let bit = 0; bit < 20; bit += 1) {\n  let count = 0;\n  for (const x of a) if (((x >>> bit) & 1) === 1) count += 1;\n  if (count === 0) continue;\n  const withBit = total - 2 ** (n - count);\n  answer += withBit * 2 ** bit;\n}\nconsole.log(answer);",
+    "brute": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst n = Number(lines[0].trim());\nconst a = lines[1].trim().split(/\\s+/).map(Number).slice(0, n);\nlet total = 0;\nfor (let mask = 0; mask < 1 << n; mask += 1) {\n  let value = 0;\n  for (let i = 0; i < n; i += 1) if (((mask >>> i) & 1) === 1) value |= a[i];\n  total += value;\n}\nconsole.log(total);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Bitmask",
+      "Subsets"
+    ]
+  },
+  {
+    "slug": "b2-bit-distinct-subset-xors",
+    "code": "A",
+    "title": "عدد قيم XOR المختلفة",
+    "title_en": "Distinct Subset XOR Values",
+    "topic": "Bitmask",
+    "difficulty": "Hard",
+    "statement_ar": "## المسألة\n\nمعاك مصفوفة أعداد غير سالبة. عايز عدد القيم المختلفة اللي ممكن تطلع من XOR مجموعة جزئية (بما فيها المجموعة الفاضية اللي قيمتها صفر).\n\nمثال: 1 2 3، القيم الممكنة 0 و1 و2 و3، يعني 4 قيم. لاحظ إن القيم الممكنة دايمًا قوة للاتنين، وبتتحسب من رتبة الأساس الخطي.",
+    "statement_en": "## Problem\n\nGiven an array of non-negative integers, count the distinct values achievable as the XOR of a subset, including the empty subset with value zero.\n\nExample: for 1, 2, 3 the reachable values are 0, 1, 2 and 3, so 4 values. The count is always a power of two, determined by the rank of the linear basis.",
+    "input_format": "السطر الأول فيه n. السطر التاني فيه n عدد صحيح غير سالب.",
+    "input_format_en": "The first line has n. The second line has n non-negative integers.",
+    "output_format": "اطبع عدد صحيح واحد: عدد القيم المختلفة.",
+    "output_format_en": "Print one integer: how many distinct values there are.",
+    "constraints": [
+      "1 ≤ n ≤ 20",
+      "0 ≤ كل قيمة ≤ 1,000,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 <= n <= 20",
+      "0 <= every value <= 1,000,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 400,
+    "samples": [
+      {
+        "input": "3\n1 2 3\n",
+        "output": "4\n",
+        "explanation_ar": "0 و1 و2 و3.",
+        "explanation_en": "0, 1, 2 and 3."
+      },
+      {
+        "input": "2\n5 5\n",
+        "output": "2\n",
+        "explanation_ar": "القيم 0 و5 بس.",
+        "explanation_en": "Only 0 and 5."
+      }
+    ],
+    "tests": [
+      {
+        "input": "3\n1 2 3\n",
+        "is_sample": true
+      },
+      {
+        "input": "2\n5 5\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n0\n"
+      },
+      {
+        "input": "2\n1 2\n"
+      },
+      {
+        "input": "4\n1 2 4 8\n"
+      },
+      {
+        "input": "3\n7 7 7\n"
+      },
+      {
+        "input": "4\n3 5 6 9\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "الأساس الخطي",
+        "text": "الأساس الخطي بيدي عدد البتات المستقلة."
+      },
+      {
+        "level": 10,
+        "title": "الرتبة",
+        "text": "لو الرتبة r، فعدد القيم المختلفة 2^r."
+      },
+      {
+        "level": 20,
+        "title": "أو جرّب الكل",
+        "text": "n صغيرة، فممكن تجرب كل المجموعات وتخزن القيم في set."
+      }
+    ],
+    "solution": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst n = Number(lines[0].trim());\nconst a = lines[1].trim().split(/\\s+/).map(Number).slice(0, n);\nconst basis = new Array(21).fill(0);\nlet rank = 0;\nfor (const x of a) {\n  let value = x;\n  for (let bit = 20; bit >= 0; bit -= 1) {\n    if (((value >>> bit) & 1) === 0) continue;\n    if (basis[bit] === 0) {\n      basis[bit] = value;\n      rank += 1;\n      break;\n    }\n    value ^= basis[bit];\n  }\n}\nconsole.log(2 ** rank);",
+    "brute": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst n = Number(lines[0].trim());\nconst a = lines[1].trim().split(/\\s+/).map(Number).slice(0, n);\nconst seen = new Set();\nfor (let mask = 0; mask < 1 << n; mask += 1) {\n  let value = 0;\n  for (let i = 0; i < n; i += 1) if (((mask >>> i) & 1) === 1) value ^= a[i];\n  seen.add(value);\n}\nconsole.log(seen.size);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Bitmask",
+      "Linear Basis"
+    ]
+  },
+  {
+    "slug": "b2-bit-max-and-subarray",
+    "code": "A",
+    "title": "أكبر AND لمصفوفة فرعية",
+    "title_en": "Maximum AND Subarray",
+    "topic": "Bitmask",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nمعاك مصفوفة أعداد غير سالبة. عايز أكبر قيمة AND ممكنة لأي مصفوفة فرعية متصلة غير فاضية.\n\nمثال: 7 3 2، المصفوفة الفرعية 7 و3 عندها AND = 3، و7 لوحدها 7، فأكبر قيمة 7. ولاحظ إن الـ AND بيقل أو بيفضل ثابت لما المصفوفة تكبر.",
+    "statement_en": "## Problem\n\nGiven an array of non-negative integers, find the largest AND value of any non-empty contiguous subarray.\n\nExample: for 7, 3, 2 the subarray 7 and 3 has AND 3, while 7 alone is 7, so the maximum is 7. Note that AND can only stay the same or shrink as the subarray grows.",
+    "input_format": "السطر الأول فيه n. السطر التاني فيه n عدد صحيح غير سالب.",
+    "input_format_en": "The first line has n. The second line has n non-negative integers.",
+    "output_format": "اطبع عدد صحيح واحد: أكبر AND.",
+    "output_format_en": "Print one integer: the maximum AND.",
+    "constraints": [
+      "1 ≤ n ≤ 5,000",
+      "0 ≤ كل قيمة ≤ 1,000,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 <= n <= 5,000",
+      "0 <= every value <= 1,000,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "3\n7 3 2\n",
+        "output": "7\n",
+        "explanation_ar": "7 لوحده أكبر من أي AND لمصفوفة أطول.",
+        "explanation_en": "7 alone beats the AND of any longer subarray."
+      },
+      {
+        "input": "4\n8 8 8 8\n",
+        "output": "8\n",
+        "explanation_ar": "كل المصفوفة AND بتاعها 8.",
+        "explanation_en": "The whole array has AND 8."
+      }
+    ],
+    "tests": [
+      {
+        "input": "3\n7 3 2\n",
+        "is_sample": true
+      },
+      {
+        "input": "4\n8 8 8 8\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n0\n"
+      },
+      {
+        "input": "2\n1 2\n"
+      },
+      {
+        "input": "4\n5 5 3 5\n"
+      },
+      {
+        "input": "3\n1000000 1000000 0\n"
+      },
+      {
+        "input": "5\n15 15 7 15 15\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "AND بيقل",
+        "text": "لو زوّدت عناصر لمصفوفة، الـ AND مابيزيدش أبدًا."
+      },
+      {
+        "level": 10,
+        "title": "جرّب البدايات",
+        "text": "لكل بداية امشي لليمين واحسب AND، واقف لما القيمة تبقى صفر."
+      },
+      {
+        "level": 20,
+        "title": "قيم قليلة",
+        "text": "عدد قيم AND المختلفة اللي بتنتهي عند موضع معين صغير جدًا."
+      }
+    ],
+    "solution": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst n = Number(lines[0].trim());\nconst a = lines[1].trim().split(/\\s+/).map(Number).slice(0, n);\nlet best = 0;\nfor (let i = 0; i < n; i += 1) {\n  let value = a[i];\n  if (value > best) best = value;\n  for (let j = i + 1; j < n; j += 1) {\n    value &= a[j];\n    if (value > best) best = value;\n    if (value === 0) break;\n  }\n}\nconsole.log(best);",
+    "brute": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst n = Number(lines[0].trim());\nconst a = lines[1].trim().split(/\\s+/).map(Number).slice(0, n);\nlet best = 0;\nfor (let i = 0; i < n; i += 1) {\n  for (let j = i; j < n; j += 1) {\n    let value = a[i];\n    for (let k = i + 1; k <= j; k += 1) value &= a[k];\n    if (value > best) best = value;\n  }\n}\nconsole.log(best);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Bitmask"
+    ]
+  },
+  {
+    "slug": "b2-bit-min-flips-alternating",
+    "code": "A",
+    "title": "أقل قلبات لبتات متبادلة",
+    "title_en": "Fewest Flips to Alternate",
+    "topic": "Bitmask",
+    "difficulty": "Easy",
+    "statement_ar": "## المسألة\n\nمعاك نص ثنائي (أصفار وآحاد). عايز أقل عدد بتات تقلبها عشان النص يبقى متبادل، يعني كل بتين متجاورين مختلفين: 0101... أو 1010...\n\nمثال: 0000، النمط 0101 محتاج قلبتين، والنمط 1010 محتاج قلبتين، فالجواب 2. ولو 0101 فالجواب 0.",
+    "statement_en": "## Problem\n\nYou are given a binary string of zeros and ones. Find the fewest bits to flip so the string alternates: every two neighbours differ, giving 0101... or 1010...\n\nExample: 0000 needs two flips for the 0101 pattern and two for 1010, so the answer is 2. For 0101 the answer is 0.",
+    "input_format": "سطر واحد فيه نص مكوّن من أصفار وآحاد.",
+    "input_format_en": "One line with a string of zeros and ones.",
+    "output_format": "اطبع عدد صحيح واحد: أقل عدد قلبات.",
+    "output_format_en": "Print one integer: the fewest flips.",
+    "constraints": [
+      "1 ≤ طول النص ≤ 100,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 <= length of the string <= 100,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 100,
+    "samples": [
+      {
+        "input": "0000\n",
+        "output": "2\n",
+        "explanation_ar": "نحوّلها لـ 0101 بقلبتين أو 1010 بقلبتين.",
+        "explanation_en": "Turning it into 0101 takes two flips, and 1010 also takes two."
+      },
+      {
+        "input": "0101\n",
+        "output": "0\n",
+        "explanation_ar": "النص متبادل أصلًا.",
+        "explanation_en": "The string already alternates."
+      }
+    ],
+    "tests": [
+      {
+        "input": "0000\n",
+        "is_sample": true
+      },
+      {
+        "input": "0101\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n"
+      },
+      {
+        "input": "0\n"
+      },
+      {
+        "input": "101010\n"
+      },
+      {
+        "input": "1111111\n"
+      },
+      {
+        "input": "0011\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "نمطين بس",
+        "text": "النص المتبادل إما يبدأ بصفر أو بواحد."
+      },
+      {
+        "level": 10,
+        "title": "عدّ الاختلافات",
+        "text": "قارن النص بكل نمط وعدّ الخانات المختلفة."
+      },
+      {
+        "level": 20,
+        "title": "الأصغر",
+        "text": "الجواب هو أصغر العدّين."
+      }
+    ],
+    "solution": "const s = require('fs').readFileSync(0, 'utf8').trim();\nlet startZero = 0;\nfor (let i = 0; i < s.length; i += 1) {\n  const expected = i % 2 === 0 ? '0' : '1';\n  if (s[i] !== expected) startZero += 1;\n}\nconst startOne = s.length - startZero;\nconsole.log(Math.min(startZero, startOne));",
+    "brute": "const s = require('fs').readFileSync(0, 'utf8').trim();\nlet best = s.length;\nfor (const first of ['0', '1']) {\n  let target = '';\n  for (let i = 0; i < s.length; i += 1) target += i % 2 === 0 ? first : first === '0' ? '1' : '0';\n  let diff = 0;\n  for (let i = 0; i < s.length; i += 1) if (s[i] !== target[i]) diff += 1;\n  if (diff < best) best = diff;\n}\nconsole.log(best);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Bitmask",
+      "Strings"
+    ]
+  },
+  {
+    "slug": "b2-bit-count-subsets-odd-sum",
+    "code": "A",
+    "title": "مجموعات مجموعها فردي",
+    "title_en": "Subsets With an Odd Sum",
+    "topic": "Bitmask",
+    "difficulty": "Medium",
+    "statement_ar": "## المسألة\n\nمعاك مصفوفة أعداد صحيحة موجبة. عايز عدد المجموعات الجزئية اللي مجموع عناصرها فردي.\n\nمثال: 1 2 3، المجموعات بمجموع فردي: {1} و{3} و{2,3} و{1,2}، يعني 4. القاعدة: لو فيه عنصر فردي واحد على الأقل، الجواب 2^(n-1).",
+    "statement_en": "## Problem\n\nGiven an array of positive integers, count the subsets whose element sum is odd.\n\nExample: for 1, 2, 3 the odd-sum subsets are {1}, {3}, {2,3} and {1,2}, so 4. The rule: when at least one odd element exists, the answer is 2^(n-1).",
+    "input_format": "السطر الأول فيه n. السطر التاني فيه n عدد صحيح موجب.",
+    "input_format_en": "The first line has n. The second line has n positive integers.",
+    "output_format": "اطبع عدد صحيح واحد: عدد المجموعات.",
+    "output_format_en": "Print one integer: the number of subsets.",
+    "constraints": [
+      "1 ≤ n ≤ 20",
+      "1 ≤ كل قيمة ≤ 1,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 <= n <= 20",
+      "1 <= every value <= 1,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 200,
+    "samples": [
+      {
+        "input": "3\n1 2 3\n",
+        "output": "4\n",
+        "explanation_ar": "{1} و{3} و{1,2} و{2,3}.",
+        "explanation_en": "{1}, {3}, {1,2} and {2,3}."
+      },
+      {
+        "input": "2\n2 4\n",
+        "output": "0\n",
+        "explanation_ar": "كل الأعداد زوجية، فكل المجاميع زوجية.",
+        "explanation_en": "All values are even, so every sum is even."
+      }
+    ],
+    "tests": [
+      {
+        "input": "3\n1 2 3\n",
+        "is_sample": true
+      },
+      {
+        "input": "2\n2 4\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n5\n"
+      },
+      {
+        "input": "1\n1 1\n"
+      },
+      {
+        "input": "4\n2 4 6 8\n"
+      },
+      {
+        "input": "5\n1 2 3 4 5\n"
+      },
+      {
+        "input": "3\n1 3 5\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "التماثل",
+        "text": "لو فيه عنصر فردي، فشطر المجموعات بيفصل بين مجموع فردي وزوجي."
+      },
+      {
+        "level": 10,
+        "title": "الصيغة",
+        "text": "الجواب 2^(n-1) لو فيه عنصر فردي واحد على الأقل."
+      },
+      {
+        "level": 20,
+        "title": "مفيش فردي",
+        "text": "لو كل العناصر زوجية، كل المجاميع زوجية والجواب 0."
+      }
+    ],
+    "solution": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst n = Number(lines[0].trim());\nconst a = lines[1].trim().split(/\\s+/).map(Number).slice(0, n);\nconst hasOdd = a.some((x) => x % 2 === 1);\nconsole.log(hasOdd ? 2 ** (n - 1) : 0);",
+    "brute": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst n = Number(lines[0].trim());\nconst a = lines[1].trim().split(/\\s+/).map(Number).slice(0, n);\nlet count = 0;\nfor (let mask = 0; mask < 1 << n; mask += 1) {\n  let sum = 0;\n  for (let i = 0; i < n; i += 1) if (((mask >>> i) & 1) === 1) sum += a[i];\n  if (sum % 2 === 1) count += 1;\n}\nconsole.log(count);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Bitmask",
+      "Subsets"
+    ]
+  },
+  {
+    "slug": "b2-bit-set-bits-of-range-sum",
+    "code": "A",
+    "title": "مجموع البتات المضبوطة في مدى",
+    "title_en": "Set Bits From a to B",
+    "topic": "Bitmask",
+    "difficulty": "Hard",
+    "statement_ar": "## المسألة\n\nمعاك مدى من a لـ b. عايز مجموع عدد البتات المضبوطة في التمثيل الثنائي لكل عدد في المدى، شامل الطرفين.\n\nمثال: من 2 لـ 5، الأعداد 2 (10) و3 (11) و4 (100) و5 (101) وعدد بتاتهم 1 و2 و1 و2، فالمجموع 6. الحل السريع بيحسب الدالة من 0 لـ n بصيغة لكل بت.",
+    "statement_en": "## Problem\n\nYou are given a range from a to b. Sum the number of set bits in the binary form of every number in the range, including both ends.\n\nExample: from 2 to 5 the numbers 2 (10), 3 (11), 4 (100) and 5 (101) have 1, 2, 1 and 2 set bits, so the total is 6. The fast solution counts from 0 to n with a per-bit formula.",
+    "input_format": "سطر واحد فيه عددين صحيحين a و b، مع a ≤ b.",
+    "input_format_en": "One line with two integers a and b, with a <= b.",
+    "output_format": "اطبع عدد صحيح واحد: مجموع البتات.",
+    "output_format_en": "Print one integer: the total number of set bits.",
+    "constraints": [
+      "0 ≤ a ≤ b ≤ 1,000,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "0 <= a <= b <= 1,000,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 400,
+    "samples": [
+      {
+        "input": "2 5\n",
+        "output": "6\n",
+        "explanation_ar": "1 + 2 + 1 + 2 = 6.",
+        "explanation_en": "1 + 2 + 1 + 2 = 6."
+      },
+      {
+        "input": "0 0\n",
+        "output": "0\n",
+        "explanation_ar": "الصفر مفيش فيه بتات مضبوطة.",
+        "explanation_en": "Zero has no set bits."
+      }
+    ],
+    "tests": [
+      {
+        "input": "2 5\n",
+        "is_sample": true
+      },
+      {
+        "input": "0 0\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 1\n"
+      },
+      {
+        "input": "0 7\n"
+      },
+      {
+        "input": "1 1000000\n"
+      },
+      {
+        "input": "100 200\n"
+      },
+      {
+        "input": "5 5\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "عدّ البتات",
+        "text": "لكل عدد في المدى احسب عدد بتاته."
+      },
+      {
+        "level": 10,
+        "title": "دالة تراكمية",
+        "text": "احسب المجموع من 0 لـ n مرة واحدة، والجواب فرق قيمتين."
+      },
+      {
+        "level": 20,
+        "title": "صيغة البت",
+        "text": "البت k بيتكرر كل 2^(k+1) عدد، وبيبقى مضبوط في النص التاني منهم."
+      }
+    ],
+    "solution": "const [a, b] = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst upto = (n) => {\n  if (n < 0) return 0;\n  const count = n + 1;\n  let total = 0;\n  for (let bit = 0; bit < 31; bit += 1) {\n    const cycle = 2 ** (bit + 1);\n    const full = Math.floor(count / cycle) * 2 ** bit;\n    const rest = Math.max(0, (count % cycle) - 2 ** bit);\n    total += full + rest;\n  }\n  return total;\n};\nconsole.log(upto(b) - upto(a - 1));",
+    "brute": "const [a, b] = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nlet total = 0;\nfor (let x = a; x <= b; x += 1) {\n  let v = x;\n  while (v > 0) {\n    v &= v - 1;\n    total += 1;\n  }\n}\nconsole.log(total);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Bitmask"
+    ]
+  },
+  {
+    "slug": "b2-bit-count-subsets-with-or-k",
+    "code": "A",
+    "title": "مجموعات OR بتاعها k",
+    "title_en": "Subsets With a Given OR",
+    "topic": "Bitmask",
+    "difficulty": "Hard",
+    "statement_ar": "## المسألة\n\nمعاك مصفوفة أعداد غير سالبة وهدف k. عايز عدد المجموعات الجزئية اللي OR بتاع عناصرها يساوي k بالظبط.\n\nمثال: 1 2 3 والهدف 3، المجموعات اللي OR بتاعها 3 هي {3} و{1,2} و{1,3} و{2,3} و{1,2,3}، يعني 5. المجموعة الفاضية OR بتاعها صفر، فمش بتتحسب إلا لو k = 0.",
+    "statement_en": "## Problem\n\nGiven an array of non-negative integers and a target k, count the subsets whose OR equals exactly k.\n\nExample: for 1, 2, 3 with target 3 the subsets are {3}, {1,2} and {1,2,3}, so 3. The empty subset has OR zero, so it counts only when k is zero.",
+    "input_format": "السطر الأول فيه n و k. السطر التاني فيه n عدد صحيح غير سالب.",
+    "input_format_en": "The first line has n and k. The second line has n non-negative integers.",
+    "output_format": "اطبع عدد صحيح واحد: عدد المجموعات.",
+    "output_format_en": "Print one integer: the number of subsets.",
+    "constraints": [
+      "1 ≤ n ≤ 15",
+      "0 ≤ كل قيمة ≤ 1,000,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "1 <= n <= 15",
+      "0 <= every value <= 1,000,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 400,
+    "samples": [
+      {
+        "input": "3 3\n1 2 3\n",
+        "output": "5\n",
+        "explanation_ar": "{3} و{1,2} و{1,3} و{2,3} و{1,2,3}.",
+        "explanation_en": "{3}, {1,2}, {1,3}, {2,3} and {1,2,3}."
+      },
+      {
+        "input": "2 0\n1 2\n",
+        "output": "1\n",
+        "explanation_ar": "المجموعة الفاضية بس.",
+        "explanation_en": "Only the empty subset."
+      }
+    ],
+    "tests": [
+      {
+        "input": "3 3\n1 2 3\n",
+        "is_sample": true
+      },
+      {
+        "input": "2 0\n1 2\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 1\n1\n"
+      },
+      {
+        "input": "2 3\n1 2\n"
+      },
+      {
+        "input": "3 7\n1 2 4\n"
+      },
+      {
+        "input": "4 0\n0 0 0 0\n"
+      },
+      {
+        "input": "3 5\n4 5 6\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "كل المجموعات",
+        "text": "n صغيرة، فممكن تجرب كل ماسك."
+      },
+      {
+        "level": 10,
+        "title": "OR تراكمي",
+        "text": "احسب OR لكل مجموعة وقارنه بالهدف."
+      },
+      {
+        "level": 20,
+        "title": "أو خريطة",
+        "text": "احتفظ بعدد المجموعات لكل قيمة OR وصلت لها وحدّثها عنصر عنصر."
+      }
+    ],
+    "solution": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst [n, k] = lines[0].trim().split(/\\s+/).map(Number);\nconst a = lines[1].trim().split(/\\s+/).map(Number).slice(0, n);\nconst counts = new Map();\ncounts.set(0, 1);\nfor (const x of a) {\n  const next = new Map(counts);\n  for (const [value, count] of counts) {\n    const target = value | x;\n    next.set(target, (next.get(target) ?? 0) + count);\n  }\n  counts.clear();\n  for (const [value, count] of next) counts.set(value, count);\n}\nconsole.log(counts.get(k) ?? 0);",
+    "brute": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst [n, k] = lines[0].trim().split(/\\s+/).map(Number);\nconst a = lines[1].trim().split(/\\s+/).map(Number).slice(0, n);\nlet count = 0;\nfor (let mask = 0; mask < 1 << n; mask += 1) {\n  let value = 0;\n  for (let i = 0; i < n; i += 1) if (((mask >>> i) & 1) === 1) value |= a[i];\n  if (value === k) count += 1;\n}\nconsole.log(count);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Bitmask",
+      "Subsets"
+    ]
+  },
+  {
+    "slug": "b2-bit-count-numbers-with-bit-pattern",
+    "code": "A",
+    "title": "أعداد فيها نمط بتات",
+    "title_en": "Numbers Matching a Bit Pattern",
+    "topic": "Bitmask",
+    "difficulty": "Hard",
+    "statement_ar": "## المسألة\n\nمعاك عدد n وقناع mask. عايز عدد الأعداد x في المدى من 0 لـ n اللي بتحقق الشرط (x & mask) == mask، يعني كل البتات المضبوطة في القناع لازم تكون مضبوطة في x.\n\nمثال: n = 10 و mask = 5 (101)، الأعداد اللي فيها البتات 0 و2 مضبوطة هي 5 (101) و7 (111)، يعني 2.",
+    "statement_en": "## Problem\n\nYou are given a number n and a mask. Count the numbers x from 0 to n satisfying (x & mask) == mask, meaning every bit set in the mask must also be set in x.\n\nExample: n = 10 and mask = 5 (101). The numbers with bits 0 and 2 set are 5 (101) and 7 (111), so the answer is 2.",
+    "input_format": "سطر واحد فيه عددين صحيحين n و mask.",
+    "input_format_en": "One line with two integers n and mask.",
+    "output_format": "اطبع عدد صحيح واحد: عدد الأعداد.",
+    "output_format_en": "Print one integer: how many such numbers there are.",
+    "constraints": [
+      "0 ≤ n ≤ 1,000,000",
+      "0 ≤ mask ≤ 1,000,000",
+      "الزمن المتاح: 1 ثانية",
+      "الذاكرة المتاحة: 256 ميجابايت"
+    ],
+    "constraints_en": [
+      "0 <= n <= 1,000,000",
+      "0 <= mask <= 1,000,000",
+      "Time limit: 1 second",
+      "Memory limit: 256 MB"
+    ],
+    "points": 400,
+    "samples": [
+      {
+        "input": "10 5\n",
+        "output": "2\n",
+        "explanation_ar": "5 = 101 و7 = 111.",
+        "explanation_en": "5 = 101 and 7 = 111."
+      },
+      {
+        "input": "5 0\n",
+        "output": "6\n",
+        "explanation_ar": "القناع صفر، فكل الأعداد من 0 لـ 5 مقبولة.",
+        "explanation_en": "The mask is zero, so all numbers from 0 to 5 qualify."
+      }
+    ],
+    "tests": [
+      {
+        "input": "10 5\n",
+        "is_sample": true
+      },
+      {
+        "input": "5 0\n",
+        "is_sample": true
+      },
+      {
+        "input": "0 0\n"
+      },
+      {
+        "input": "7 7\n"
+      },
+      {
+        "input": "1000000 1\n"
+      },
+      {
+        "input": "10 8\n"
+      },
+      {
+        "input": "20 4\n"
+      }
+    ],
+    "hints": [
+      {
+        "level": 0,
+        "title": "عدّ مباشر",
+        "text": "لكل عدد في المدى افحص الشرط."
+      },
+      {
+        "level": 10,
+        "title": "أو عدّ الأرقام الحرة",
+        "text": "البتات بره القناع حرة، فعدّ التوليفات اللي بتفضل ≤ n."
+      },
+      {
+        "level": 20,
+        "title": "حالة القناع صفر",
+        "text": "كل الأعداد بتحقق الشرط، فالجواب n + 1."
+      }
+    ],
+    "solution": "const [n, mask] = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nlet tight = 1;\nlet loose = 0;\nfor (let bit = 20; bit >= 0; bit -= 1) {\n  const nb = (n >>> bit) & 1;\n  const mb = (mask >>> bit) & 1;\n  let nextTight = 0;\n  let nextLoose = 0;\n  if (mb === 1) {\n    if (nb === 1) nextTight += tight;\n  } else if (nb === 1) {\n    nextTight += tight;\n    nextLoose += tight;\n  } else {\n    nextTight += tight;\n  }\n  nextLoose += loose * (mb === 1 ? 1 : 2);\n  tight = nextTight;\n  loose = nextLoose;\n}\nconsole.log(tight + loose);",
+    "brute": "const [n, mask] = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nlet count = 0;\nfor (let x = 0; x <= n; x += 1) {\n  if ((x & mask) === mask) count += 1;\n}\nconsole.log(count);",
+    "source": "ICPC Hub — تأليف أصلي",
+    "tags": [
+      "Bitmask",
+      "Digit DP"
+    ]
+  }
+]

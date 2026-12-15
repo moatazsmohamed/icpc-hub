@@ -57,6 +57,14 @@ export function visibleText(html) {
     .trim();
 }
 
+/**
+ * عناوين صفحات أخطاء معروفة. المتصفح بيفتح الصفحة، بس الصفحة نفسها صفحة خطأ
+ * (ويكيبيديا بترفض الكروم الـheadless، Cloudflare بيعرض «Just a moment»…).
+ * في الحالة دي اللينك مش ميت بالضرورة، فبنرجّعه «مش متأكدين» — ونحتفظ بعنوان
+ * نتيجة البحث بدل ما نعرض «Wikimedia Error» للطالب.
+ */
+const ERROR_PAGE_TITLE = /^(wikimedia error|just a moment\.\.\.|attention required!?|access denied|403 forbidden|error|error \d{3}|internal server error|service unavailable)$/i;
+
 /** فحص الـHTML اللي رجع: صفحة فاضية أو صفحة «مش موجودة» مش مصدر صالح. */
 export function inspectHtml(html) {
   const raw = String(html ?? '');
@@ -68,6 +76,7 @@ export function inspectHtml(html) {
   if (/(page not found|404 not found|404 -|not found \(404\)|لا يوجد|الصفحة غير موجودة|خطأ ٤٠٤)/i.test(head)) {
     return { ok: false, title, reason: 'not_found' };
   }
+  if (ERROR_PAGE_TITLE.test(title.trim())) return { ok: null, title: '', reason: 'error_page' };
   if (text.length < 200) return { ok: null, title, reason: 'thin' };
   return { ok: true, title, reason: 'ok' };
 }

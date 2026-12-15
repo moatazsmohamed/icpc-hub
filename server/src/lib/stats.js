@@ -24,15 +24,38 @@ export function createStatsCache(ttlMs = STATS_TTL_MS) {
 }
 
 /**
- * عدّ صفوف جدول. `apply` بتضيف فلتر على الاستعلام لو محتاجين.
+ * عدّ صفوف جدول. `apply` بتضيف فلتر على الاستعلام لو محتاجين، و`select`
+ * بتتغيّر لما نحتاج join داخلي (زي عدّ اختبارات المسائل المنشورة بس).
  * بيرمي الخطأ بدل ما يرجّع صفر، عشان الراوتر يقرر يرد إيه.
  */
-export async function countRows(client, table, apply) {
-  let query = client.from(table).select('id', { head: true, count: 'exact' });
+export async function countRows(client, table, apply, select = 'id') {
+  let query = client.from(table).select(select, { head: true, count: 'exact' });
   if (apply) query = apply(query);
   const { count, error } = await query;
   if (error) throw new Error(`${table}: ${error.message || error}`);
   return typeof count === 'number' ? count : 0;
+}
+
+/**
+ * اختبارات المسائل المنشورة بس.
+ *
+ * قبل كده كنا بنعد كل صفوف `problem_tests` من غير فلتر، فاللاندنج كانت بتحط
+ * رقم مسائل منشور (500) جنب رقم اختبارات شامل (3,635، منهم اختبارات مسودات
+ * مش منشورة). العدّ هنا عبر join داخلي على `problems` وبفلتر `is_published`.
+ * لو الـ join نفسه اترفض (نسخة PostgREST قديمة أو العلاقة مش متعرّفة) بنرجع
+ * للعدّ القديم بدل ما نكسّر الصفحة العامة.
+ */
+async function countPublishedTests(client) {
+  try {
+    return await countRows(
+      client,
+      'problem_tests',
+      (q) => q.eq('problems.is_published', true),
+      'id, problems!inner(is_published)',
+    );
+  } catch {
+    return countRows(client, 'problem_tests');
+  }
 }
 
 /**
@@ -45,7 +68,7 @@ export async function loadStats({ client, now = Date.now(), cache = null } = {})
 
   const [problems, tests, contests] = await Promise.all([
     countRows(client, 'problems', (q) => q.eq('is_published', true)),
-    countRows(client, 'problem_tests'),
+    countPublishedTests(client),
     countRows(client, 'contests', (q) => q.eq('is_public', true)),
   ]);
 

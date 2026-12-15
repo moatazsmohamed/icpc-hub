@@ -465,7 +465,7 @@ adminRouter.get('/integrity/contests/:id', async (req, res, next) => {
 
     const { data: contest, error: contestError } = await supabaseAdmin
       .from('contests')
-      .select('id, title, start_time, end_time')
+      .select('id, name, slug, start_time, end_time')
       .eq('id', id)
       .maybeSingle();
     if (contestError) throw contestError;

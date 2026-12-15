@@ -158,6 +158,12 @@ const schema = z
       .optional()
       .or(z.literal('')),
     DD_SAMPLE_RATE: z.coerce.number().min(0).max(1).default(0.1),
+
+    // ---- Memgraph (جراف المعرفة) ------------------------------------------
+    // اختياري بالكامل: من غير MEMGRAPH_URI الجراف بيتبني من Postgres زي ما هو.
+    MEMGRAPH_URI: z.string().min(6).optional().or(z.literal('')),
+    MEMGRAPH_USER: z.string().optional().or(z.literal('')),
+    MEMGRAPH_PASSWORD: z.string().optional().or(z.literal('')),
   })
   .superRefine((cfg, ctx) => {
     if (cfg.SUPABASE_SERVICE_ROLE_KEY === cfg.SUPABASE_ANON_KEY) {

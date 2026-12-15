@@ -26,7 +26,7 @@ contestFeedRouter.get('/:slug/feed', optionalAuth, async (req, res, next) => {
   try {
     const { data: contest, error } = await supabaseAdmin
       .from('contests')
-      .select('id, slug, start_time, end_time, freeze_minutes, is_public, created_by')
+      .select('id, slug, start_time, end_time, freeze_minutes, is_public, created_by, team_id')
       .eq('slug', req.params.slug)
       .maybeSingle();
     if (error) throw error;

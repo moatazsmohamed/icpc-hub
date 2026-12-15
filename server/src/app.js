@@ -18,6 +18,7 @@ import { contestsRouter } from './routes/contests.js';
 import { contestFeedRouter } from './routes/contestFeed.js';
 import { teamsRouter } from './routes/teams.js';
 import { duelsRouter } from './routes/duels.js';
+import { teamContestsRouter } from './routes/teamContests.js';
 import { reviewsRouter } from './routes/reviews.js';
 import { communityRouter } from './routes/community.js';
 import { featuresRouter } from './routes/features.js';
@@ -184,6 +185,8 @@ export function createApp() {
   app.use('/api/contests', contestsRouter);
   // تحليل المهارات: /api/contests/:slug/analysis و /api/me/skill-map
   app.use('/api', analysisRouter);
+  // وضع الفريق قبل teamsRouter: مساراته /contests مش هيتفسّر كـ /:id.
+  app.use('/api/teams', teamContestsRouter);
   app.use('/api/teams', teamsRouter);
   app.use('/api/duels', duelsRouter);
   app.use('/api/reviews', reviewsRouter);

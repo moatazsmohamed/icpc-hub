@@ -10,7 +10,10 @@
  *
  * القاعدة:
  *   • مسابقة عامة (is_public) → أي حد مسجل.
- *   • مسابقة خاصة → الأدمن، اللي أنشأها (المدرب)، وأعضاء فريقه بس.
+ *   • مسابقة فريق (team_id) → مدرب الفريق وأعضاؤه والأدمن بس. الفحص على
+ *     الفريق نفسه مش على اللي أنشأ، لأن الأدمن ممكن ينشئ المسابقة لفريق.
+ *   • مسابقة خاصة قديمة (من غير team_id) → الأدمن، اللي أنشأها (المدرب)،
+ *     وأعضاء فريقه بس.
  *   • الترتيب → الفرق اللي عندها تسليم فعلي في المسابقة دي بس.
  */
 import { isAdmin } from './auth.js';
@@ -24,12 +27,13 @@ export function contestAccessDecision({
   isAdminUser = false,
   isCreator = false,
   isCoachTeamMember = false,
+  isTeamMember = false,
 }) {
   if (!contest) return false;
   if (isAdminUser) return true;
   if (contest.is_public) return true;
   if (!user?.id) return false;
-  return Boolean(isCreator || isCoachTeamMember);
+  return Boolean(isCreator || isCoachTeamMember || isTeamMember);
 }
 
 /**
@@ -44,6 +48,28 @@ export async function canAccessContest(supabase, user, contest) {
 
   const isCreator = Boolean(contest.created_by) && contest.created_by === user.id;
   if (isCreator) return contestAccessDecision({ user, contest, isCreator: true });
+
+  // مسابقة فريق: العضوية في الفريق نفسه (أو كونه مدربه) هي الصلاحية.
+  if (contest.team_id) {
+    const { data: team, error: teamError } = await supabase
+      .from('teams')
+      .select('id, coach_id')
+      .eq('id', contest.team_id)
+      .maybeSingle();
+    if (teamError) throw teamError;
+    if (!team) return false;
+    if (team.coach_id === user.id) {
+      return contestAccessDecision({ user, contest, isCoachTeamMember: true });
+    }
+    const { data: membership, error: memberError } = await supabase
+      .from('team_members')
+      .select('team_id')
+      .eq('team_id', team.id)
+      .eq('user_id', user.id)
+      .maybeSingle();
+    if (memberError) throw memberError;
+    return contestAccessDecision({ user, contest, isTeamMember: Boolean(membership) });
+  }
 
   // مسابقة خاصة أنشأها مدرب = مسابقة فريقه: أعضاء الفريق بس.
   if (!contest.created_by) return false;

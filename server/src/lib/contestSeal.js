@@ -36,6 +36,36 @@ export function sealedProblemIds({ contests = [], contestProblems = [], now = Da
   return ids;
 }
 
+/**
+ * نفس الحساب لكن بمراعاة صاحب النظر.
+ *
+ * مسابقة الفريق (team_id) مش مسابقة على مستوى المنصة: قفل مسائلها عن كل
+ * الطلبة عشان فريق واحد عنده مسابقة داخلية بكرة مش منطقي — المسألة في بنك
+ * عام وناس تانية بتتدرب عليها. فمسائل مسابقة الفريق بتتقفل على أعضاء
+ * الفريق ده بس (مش مدربه)، وبتفضل مفتوحة للباقي.
+ *
+ * الزائر (userId = null) مايتقفلوش عليه مسائل فريق، لأنه مش عضو في أي فريق.
+ */
+export function sealedProblemIdsForViewer({
+  contests = [],
+  contestProblems = [],
+  viewerTeamIds = new Set(),
+  now = Date.now(),
+} = {}) {
+  const teams = viewerTeamIds instanceof Set ? viewerTeamIds : new Set(viewerTeamIds ?? []);
+  const sealedContests = new Set(
+    contests
+      .filter((contest) => isContestSealed(contest, now))
+      .filter((contest) => !contest.team_id || teams.has(contest.team_id))
+      .map((contest) => contest.id),
+  );
+  const ids = new Set();
+  for (const link of contestProblems) {
+    if (sealedContests.has(link.contest_id)) ids.add(link.problem_id);
+  }
+  return ids;
+}
+
 /** قرار نقي: المسألة دي تتقفل على المستخدم ده ولا لأ. */
 export function problemSealDecision({ problemId, sealedIds, isAdminUser = false }) {
   if (isAdminUser) return { sealed: false };
@@ -43,10 +73,15 @@ export function problemSealDecision({ problemId, sealedIds, isAdminUser = false 
 }
 
 /** نفس الحاجة لكن بجمع الحقائق من الداتابيز (service role). */
-export async function loadSealedProblemIds(supabase, now = Date.now()) {
+export async function loadSealedProblemIds(
+  supabase,
+  { now = Date.now(), userId = null, isAdminUser = false } = {},
+) {
+  if (isAdminUser) return new Set();
+
   const { data: contests, error } = await supabase
     .from('contests')
-    .select('id, start_time')
+    .select('id, start_time, team_id')
     .gt('start_time', new Date(now).toISOString());
   if (error) throw error;
   const ids = (contests ?? []).map((c) => c.id);
@@ -58,7 +93,26 @@ export async function loadSealedProblemIds(supabase, now = Date.now()) {
     .in('contest_id', ids);
   if (linkError) throw linkError;
 
-  return sealedProblemIds({ contests: contests ?? [], contestProblems: links ?? [], now });
+  // عضوية الفريق بتتقرا مرة واحدة بس لو فيه مسابقات فرق قادمة.
+  let viewerTeamIds = new Set();
+  const hasTeamContests = (contests ?? []).some((contest) => contest.team_id);
+  if (hasTeamContests && userId) {
+    const { data: memberships, error: memberError } = await supabase
+      .from('team_members')
+      .select('team_id')
+      .eq('user_id', userId);
+    if (memberError) throw memberError;
+    viewerTeamIds = new Set((memberships ?? []).map((row) => row.team_id));
+    // مدرب الفريق مش بيتقفل عليه: هو اللي بيختار المسائل ويدير الجولة ومحتاج
+    // يشوفها قبل البداية. القفل على اللاعبين بس (وده اللي بيحمي عدالة المسابقة).
+  }
+
+  return sealedProblemIdsForViewer({
+    contests: contests ?? [],
+    contestProblems: links ?? [],
+    viewerTeamIds,
+    now,
+  });
 }
 
 /**

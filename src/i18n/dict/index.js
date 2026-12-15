@@ -24,6 +24,7 @@ import duel from './duel.js';
 import numbers from './numbers.js';
 import skillmap from './skillmap.js';
 import spacedReview from './spacedReview.js';
+import teammode from './teammode.js';
 
 // كل القاموس: المفتاح هو النص العربي الأصلي كما هو في الكود، والقيمة الإنجليزي.
-export const EN_DICT = Object.assign({}, admin, cfpostmortem, coach, community, data, duel, landing, legal, live, login, numbers, path, people, postmortem, practice, problembank, profile, reset, reviews, shell, skillmap, solve, spacedReview, start, submissions, teamtraining);
+export const EN_DICT = Object.assign({}, admin, cfpostmortem, coach, community, data, duel, landing, legal, live, login, numbers, path, people, postmortem, practice, problembank, profile, reset, reviews, shell, skillmap, solve, spacedReview, start, submissions, teammode, teamtraining);

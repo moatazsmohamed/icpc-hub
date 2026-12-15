@@ -60,7 +60,7 @@ submissionsRouter.post('/', requireAuth, submissionLimiter, async (req, res, nex
     // من برّه البنك (لينك قديم، تبويب مفتوح، أو مسابقة شافها). من غير الفحص
     // ده كان أي حد يقدر يبعت ويستنتج من عدد الاختبارات اللي عدّت.
     if (!isAdmin(req.user)) {
-      const sealedIds = await loadSealedProblemIds(supabaseAdmin);
+      const sealedIds = await loadSealedProblemIds(supabaseAdmin, { userId: req.user.id });
       if (problemSealDecision({ problemId: problem.id, sealedIds }).sealed) {
         await securityEvent('problem.sealed_submission', {
           user_id: req.user.id,
@@ -73,7 +73,7 @@ submissionsRouter.post('/', requireAuth, submissionLimiter, async (req, res, nex
     if (body.contest_id) {
       const { data: contest } = await supabaseAdmin
         .from('contests')
-        .select('id, start_time, end_time, is_public, created_by')
+        .select('id, start_time, end_time, is_public, created_by, team_id')
         .eq('id', body.contest_id)
         .maybeSingle();
       if (!contest) throw notFound('المسابقة مش موجودة');

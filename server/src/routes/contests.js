@@ -20,6 +20,8 @@ contestsRouter.get('/', optionalAuth, async (req, res, next) => {
     let builder = supabaseAdmin
       .from('contests')
       .select('id, slug, name, start_time, end_time, freeze_minutes, is_public')
+      // مسابقات الفريق ليها صفحتها (/team-mode)، مش بتظهر في القايمة العامة.
+      .is('team_id', null)
       .order('start_time', { ascending: false })
       .limit(50);
     // العامة للكل، والخاصة لصاحبها (المدرب) والأدمن — عشان صاحب المسابقة
@@ -38,7 +40,7 @@ contestsRouter.get('/', optionalAuth, async (req, res, next) => {
 async function loadContest(slug) {
   const { data: contest, error } = await supabaseAdmin
     .from('contests')
-    .select('id, slug, name, start_time, end_time, freeze_minutes, is_public, created_by')
+    .select('id, slug, name, start_time, end_time, freeze_minutes, is_public, created_by, team_id')
     .eq('slug', slug)
     .maybeSingle();
   if (error) throw error;
@@ -72,8 +74,12 @@ contestsRouter.get('/:slug', optionalAuth, async (req, res, next) => {
     // لحد غير الأدمن — وده المسار المجهول اللي كان بيسرّب المسائل قبل البداية.
     const sealed = isContestSealed(contest) && !isAdmin(req.user);
 
+    // team_id معرّف داخلي للفريق، ومش محتاج يطلع في رد المسابقة — الأعضاء
+    // بيعرفوا فريقهم من /api/teams، والـ id نفسه مالوش لازمة هنا.
+    const { team_id: _teamId, ...contestView } = contest;
+
     res.json({
-      contest,
+      contest: contestView,
       problems: sealed ? [] : (links ?? []).map((l) => ({ code: l.code, ...l.problem })),
       my_submissions: sealed ? [] : mine,
       sealed,

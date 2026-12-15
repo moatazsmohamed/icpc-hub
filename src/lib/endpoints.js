@@ -140,8 +140,9 @@ export async function deleteAccount({ password, confirm }) {
 }
 
 /**
- * كل مسائل البنك (500) — الـ API بيرجّع 100 في الصفحة، فبنقرأ الباقي عشان
- * أي صفحة محتاجة أسماء المسائل تلاقيها كلها مش أول 100 بس.
+ * كل مسائل البنك — الـ API بيرجّع 100 في الصفحة، فبنقرأ الباقي عشان أي
+ * صفحة محتاجة أسماء المسائل تلاقيها كلها مش أول 100 بس. العدد نفسه بييجي
+ * من `total` بتاع السيرفر (مصدر واحد)، مش مكتوب هنا.
  */
 export async function listAllProblems(params = {}) {
   const first = await listProblems({ limit: 100, offset: 0, ...params });

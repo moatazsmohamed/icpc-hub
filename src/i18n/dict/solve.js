@@ -1,5 +1,14 @@
 // حل المسألة
 export default {
+  'الشرح': 'Editorial',
+  'الفكرة والحل الكامل — افتحه بعد ما تجرب بنفسك': 'The idea and the full solution — open it after you try on your own',
+  'افتح الشرح': 'Open editorial',
+  'اقفل الشرح': 'Close editorial',
+  'الفكرة': 'The idea',
+  'خطوات الحل': 'Solution steps',
+  'التعقيد': 'Complexity',
+  'الزمن': 'Time',
+  'أخطاء شائعة': 'Common pitfalls',
   // بيان المسألة بلغتين (عربي/إنجليزي)
   'لغة البيان': 'Statement language',
   'العربية': 'Arabic',

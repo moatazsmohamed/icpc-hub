@@ -166,6 +166,14 @@ problemsRouter.get('/:slug', optionalAuth, async (req, res, next) => {
     const openedLevel = req.user ? await loadOpenedLevel(supabaseAdmin, { userId: req.user.id, problemId: problem.id }) : 0;
     const visibleHints = openedHints(hints ?? [], openedLevel);
 
+    // الشرح: صف واحد لكل مسألة. المسألة المقفولة خرجت فوق بـ403، فالشرح
+    // مش بيسبق المسابقة. لو الجدول لسه مش موجود (داتابيز قديمة) بنرجّع null.
+    const { data: editorial } = await supabaseAdmin
+      .from('editorials')
+      .select('idea, solution, time_complexity, memory_complexity, pitfalls')
+      .eq('problem_id', problem.id)
+      .maybeSingle();
+
     // نسبة الحل من التسليمات الفعلية (مجاميع بس — مفيش أي بيانات تسليم)
     const [{ count: attempts }, { count: accepted }] = await Promise.all([
       supabaseAdmin.from('submissions').select('id', { count: 'exact', head: true }).eq('problem_id', problem.id),
@@ -193,6 +201,15 @@ problemsRouter.get('/:slug', optionalAuth, async (req, res, next) => {
       hints_total: (hints ?? []).length,
       hints_opened_level: openedLevel,
       hints_penalty_pct: hintPenaltyPct(hints ?? [], openedLevel),
+      editorial: editorial
+        ? {
+            idea: editorial.idea,
+            solution: editorial.solution,
+            time_complexity: editorial.time_complexity ?? null,
+            memory_complexity: editorial.memory_complexity ?? null,
+            pitfalls: Array.isArray(editorial.pitfalls) ? editorial.pitfalls : [],
+          }
+        : null,
     });
   } catch (err) {
     next(err);

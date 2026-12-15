@@ -567,10 +567,10 @@ export default function Landing() {
               <div className="lp-hack__intro">
                 <SectionLabel index="07">{t('الهاكاثون')}</SectionLabel>
                 <h2 className="lp-hack__title" id="lp-hack-title">
-                  {t('JudgeCraft 2026 — منصة ICPC Hub كمشروع تقديم')}
+                  {t('Judge Hackathon 2026 — منصة ICPC Hub كمشروع تقديم')}
                 </h2>
                 <p className="lp-hack__line">
-                  {t('المنصة دي هي مشروع التقديم لهاكاثون JudgeCraft 2026 اللي بينظّمه مجتمع BATU ICPC من 16 لـ 20 ديسمبر 2026.')}
+                  {t('المنصة دي هي مشروع التقديم لهاكاثون Judge Hackathon 2026 (المعروف في إعلان المنظمين باسم JudgeCraft) اللي بينظّمه مجتمع BATU ICPC من 16 لـ 20 ديسمبر 2026.')}
                 </p>
               </div>
               <dl className="lp-hack__rows">
@@ -628,7 +628,7 @@ export default function Landing() {
           </div>
 
           <div className="lp-footer__meta">
-            <span>{t('ICPC Hub · مشروع تقديم هاكاثون JudgeCraft 2026 · مجتمع BATU ICPC')}</span>
+            <span>{t('ICPC Hub · مشروع تقديم هاكاثون Judge Hackathon 2026 · مجتمع BATU ICPC')}</span>
             <span className="lp-footer__controls">
               <ThemeSwitch iconOnly />
               <LanguageSwitch />

@@ -12,8 +12,8 @@ export default {
   'المحتوى اللي بتبعته': 'The content you submit',
   'التصحيح والنتائج': 'Judging and results',
   'تغييرات وإيقاف': 'Changes and suspension',
-  'ICPC Hub منصة تدريب على مسائل البرمجة، بيديرها مجتمع BATU ICPC كمشروع تقديم هاكاثون JudgeCraft 2026. بنك المسائل والتلميحات والتصحيح والترتيب كلهم متاحين للاستخدام الشخصي في التدريب.':
-    'ICPC Hub is a training platform for competitive programming problems, run by the BATU ICPC community as the JudgeCraft 2026 hackathon submission. The problem bank, hints, judging and rank are all there for personal training use.',
+  'ICPC Hub منصة تدريب على مسائل البرمجة، بيديرها مجتمع BATU ICPC كمشروع تقديم هاكاثون Judge Hackathon 2026. بنك المسائل والتلميحات والتصحيح والترتيب كلهم متاحين للاستخدام الشخصي في التدريب.':
+    'ICPC Hub is a training platform for competitive programming problems, run by the BATU ICPC community as the Judge Hackathon 2026 hackathon submission. The problem bank, hints, judging and rank are all there for personal training use.',
   'انت مسؤول عن كلمة مرورك وعن أي نشاط بيحصل من حسابك. لازم تكون بيانات التسجيل صحيحة، ومتشاركش حسابك مع حد تاني. لو حسيت إن حد دخل على حسابك، غيّر كلمة المرور فورًا من صفحة "نسيت كلمة المرور".':
     'You are responsible for your password and for anything that happens from your account. Your registration details must be correct, and you must not share your account. If you think someone got into your account, change your password right away from the forgot-password page.',
   'ممنوع تحاول تخترق المنصة أو تعطّلها، أو تبعت كود ضار، أو تعمل حسابات متعددة عشان تزوّد نقاطك، أو تنشر كود حلول مسائل المسابقات الحالية عشان تفيد غيرك. في المسابقات الحية، الحل لازم يكون شغلك.':

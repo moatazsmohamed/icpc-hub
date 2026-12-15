@@ -32,6 +32,7 @@ import {
 import { clientIp } from '../lib/sanitize.js';
 import { log } from '../lib/logger.js';
 import { buildIntegrityReport } from '../lib/integrity.js';
+import { balloonQueue } from '../lib/contestLive.js';
 
 export const adminRouter = Router();
 
@@ -427,6 +428,45 @@ adminRouter.get('/integrity/contests/:id', async (req, res, next) => {
       'integrity report built',
     );
     res.json(report);
+  } catch (err) {
+    next(err);
+  }
+});
+
+
+// ---- بالونات المسابقة ------------------------------------------------------
+// أول قبول لكل فريق/مسألة = بالون مستحق. البالونات مش متخزنة في جدول: بتتحسب
+// من التسليمات نفسها، عشان ما يبقاش فيه مصدر تاني للحقيقة يتعارض مع الترتيب.
+adminRouter.get('/contests/:id/balloons', async (req, res, next) => {
+  try {
+    const id = String(req.params.id ?? '');
+    if (!UUID_RE.test(id)) throw badRequest('معرّف المسابقة مش صالح');
+
+    const { data: rows, error } = await supabaseAdmin
+      .from('contest_problems')
+      .select('problem_id, position')
+      .eq('contest_id', id)
+      .order('position', { ascending: true });
+    if (error) throw error;
+
+    const submissions = await selectAllRows(() =>
+      supabaseAdmin
+        .from('submissions')
+        .select('id, user_id, problem_id, verdict, created_at')
+        .eq('contest_id', id)
+        .eq('verdict', 'accepted')
+        .order('created_at', { ascending: true }),
+    );
+
+    const queue = balloonQueue(submissions, {
+      problemOrder: (rows ?? []).map((r) => r.problem_id),
+    });
+    res.json({
+      contest_id: id,
+      pending: queue.filter((b) => b.status === 'pending'),
+      delivered: queue.filter((b) => b.status === 'delivered'),
+      total: queue.length,
+    });
   } catch (err) {
     next(err);
   }

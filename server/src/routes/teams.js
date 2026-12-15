@@ -16,6 +16,7 @@ import { createTeamSchema, joinTeamSchema, parse } from '../lib/validate.js';
 import { forbidden, notFound, conflict } from '../lib/errors.js';
 import { teamActionLimiter } from '../lib/rateLimit.js';
 import { requireAuth, requireRole, isAdmin } from '../lib/auth.js';
+import { captainBoard } from '../lib/contestLive.js';
 import { log } from '../lib/logger.js';
 import { buildTeamDashboard } from '../lib/teamStats.js';
 import { teamLeaderboard } from '../lib/ranking.js';
@@ -138,6 +139,43 @@ teamsRouter.get('/mine', requireAuth, async (req, res, next) => {
     if (!team) throw notFound('إنت مش عضو في فريق');
 
     res.json(await loadDashboard(team, req.user));
+  } catch (err) {
+    next(err);
+  }
+});
+
+/**
+ * GET /api/teams/:id/live?contest=<id> — لوحة قائد الفريق أثناء المسابقة:
+ * مين واقف على إيه، المسألة المصيدة، واقتراح إعادة توزيع. أعضاء الفريق بس.
+ */
+teamsRouter.get('/:id/live', requireAuth, async (req, res, next) => {
+  try {
+    if (!(await canViewTeam(req.user, req.params.id))) throw forbidden('مش عضو في الفريق ده');
+    const contestId = String(req.query.contest ?? '').trim();
+    if (!contestId) throw badRequest('محتاج رقم المسابقة');
+
+    const { data: memberRows, error: membersError } = await supabaseAdmin
+      .from('team_members')
+      .select('user_id, users (id, name)')
+      .eq('team_id', req.params.id);
+    if (membersError) throw membersError;
+
+    const ids = (memberRows ?? []).map((m) => m.user_id);
+    if (!ids.length) return res.json({ members: [], trap: null, coverage: [], advice: ['الفريق لسه من غير أعضاء.'] });
+
+    const { data: subs, error: subsError } = await supabaseAdmin
+      .from('submissions')
+      .select('id, user_id, problem_id, verdict, created_at')
+      .eq('contest_id', contestId)
+      .in('user_id', ids)
+      .order('created_at', { ascending: false })
+      .limit(400);
+    if (subsError) throw subsError;
+
+    const board = captainBoard(subs ?? [], {
+      members: (memberRows ?? []).map((m) => ({ id: m.user_id, name: m.users?.name ?? m.user_id })),
+    });
+    res.json({ contest_id: contestId, ...board });
   } catch (err) {
     next(err);
   }

@@ -11,6 +11,7 @@ export const NAV_LINKS = [
   { to: '/contest', label: 'المحاكاة الحية', icon: 'trophy', live: true },
   { to: '/practice', label: 'محاكاة تدريبية', icon: 'bolt' },
   { to: '/post-mortem', label: 'تحليل بعد المسابقة', icon: 'clock' },
+  { to: '/skills', label: 'خريطة المهارات', icon: 'target' },
   { to: '/cf-postmortem', label: 'تحليل Codeforces', icon: 'trophy' },
   { to: '/team', label: 'تدريب الفريق', icon: 'users' },
   { to: '/leaderboard', label: 'الترتيب العام', icon: 'trophy' },
@@ -31,7 +32,7 @@ export const NAV_LINKS = [
 export const ADMIN_NAV_LINKS = [{ to: '/admin', label: 'لوحة الإدارة', icon: 'shield' }];
 
 /** صفحات محتاجة تسجيل دخول — مش بتظهر للزائر أصلًا في التنقّل. */
-const AUTH_ONLY_PATHS = ['/coach', '/community', '/submissions', '/profile', '/practice', '/path'];
+const AUTH_ONLY_PATHS = ['/coach', '/community', '/submissions', '/profile', '/practice', '/path', '/skills'];
 
 /**
  * روابط التنقّل للدور الحالي (التنقّل بيتكيّف مع الصلاحية، مش بس بيخفي):

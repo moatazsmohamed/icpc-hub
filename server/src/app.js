@@ -29,6 +29,7 @@ import { graphRouter } from './routes/graph.js';
 import { metricsMiddleware } from './lib/metricsMiddleware.js';
 import { adminRouter } from './routes/admin.js';
 import { internalRouter } from './routes/internal.js';
+import { analysisRouter } from './routes/analysis.js';
 
 /**
  * الميثودز المسموحة في CORS. لازم تشمل كل ميثود بيستخدمها العميل فعلاً،
@@ -180,6 +181,8 @@ export function createApp() {
   app.use('/api/submissions', submissionsRouter);
   app.use('/api/contests', contestFeedRouter);
   app.use('/api/contests', contestsRouter);
+  // تحليل المهارات: /api/contests/:slug/analysis و /api/me/skill-map
+  app.use('/api', analysisRouter);
   app.use('/api/teams', teamsRouter);
   app.use('/api/reviews', reviewsRouter);
   app.use('/api/community', communityRouter);

@@ -31,6 +31,7 @@ const ResetPassword = lazyWithRetry(() => import('./pages/ResetPassword'));
 const Terms = lazyWithRetry(() => import('./pages/Terms'));
 const Privacy = lazyWithRetry(() => import('./pages/Privacy'));
 const Security = lazyWithRetry(() => import('./pages/Security'));
+const SkillMap = lazyWithRetry(() => import('./pages/SkillMap'));
 
 /**
  * رابط الاستعادة ممكن يرجع على أي مسار حسب Site URL في Supabase، والتوكنات
@@ -111,6 +112,7 @@ export default function App() {
       <Route path="/contest" element={<LiveContest />} />
       <Route path="/practice" element={<Practice />} />
       <Route path="/post-mortem" element={<PostMortem />} />
+      <Route path="/skills" element={<SkillMap />} />
       <Route path="/cf-postmortem" element={<CfPostMortem />} />
       <Route path="/team" element={<TeamTraining />} />
       <Route path="/profile" element={<Profile />} />

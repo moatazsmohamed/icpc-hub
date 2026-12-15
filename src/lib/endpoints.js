@@ -269,3 +269,11 @@ export const listReviews = (submissionId, { limit = 20, offset = 0 } = {}) =>
 
 export const createReview = ({ submissionId, rating, comment }) =>
   api.post('/api/reviews', { submission_id: submissionId, rating, comment });
+
+/* ============ خريطة المهارات ============ */
+
+/** تحليل مسابقة كاملة: لكل متسابق خريطة مهارات وخطة من البنك. */
+export const getContestAnalysis = (slug) => api.get(`/api/contests/${encodeURIComponent(slug)}/analysis`);
+
+/** خريطتي من كل تسليماتي (مش مسابقة واحدة). */
+export const mySkillMap = () => api.get('/api/me/skill-map');

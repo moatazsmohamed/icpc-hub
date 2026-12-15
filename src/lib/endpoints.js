@@ -1,4 +1,12 @@
 /**
+ * «اللي بعدها» من جراف المعرفة: مسائل نفس الموضوع الأقرب صعوبةً، ومتطلبات
+ * سابقة. مسار عام، من غير توكن.
+ */
+export async function getGraphNext(slug) {
+  return api.get(`/api/graph/next?problem=${encodeURIComponent(slug)}`, { auth: false });
+}
+
+/**
  * نداءات الـ API بالاسم — الصفحات بتستعمل الدوال دي بدل ما تتعامل مع fetch.
  * كل دالة بترجع شكل الـ API زي ما هو؛ التحويل لشكل الصفحة في adapters.js.
  */
@@ -12,8 +20,9 @@ import { saveSession, clearSession, getSession } from './session.js';
  * مصادر مذاكرة للموضوع — السيرفر بينادي SerpApi ويخزّن النتيجة في كاش.
  * مسار عام (مفيش بيانات مستخدمين)، فبيتبعت من غير توكن.
  */
-export async function getStudyResources(topic) {
-  return api.get(`/api/resources?topic=${encodeURIComponent(topic)}`, { auth: false });
+export async function getStudyResources(topic, lang = 'en') {
+  const query = `topic=${encodeURIComponent(topic)}&lang=${encodeURIComponent(lang)}`;
+  return api.get(`/api/resources?${query}`, { auth: false });
 }
 
 export async function login({ email, password, remember = true }) {

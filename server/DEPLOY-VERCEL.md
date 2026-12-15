@@ -47,6 +47,8 @@
 | `JUDGE0_URL` | افتراضيًا `https://ce.judge0.com`. أي نسخة Judge0 بنفس الـ API تنفع |
 | `JUDGE0_TIMEOUT_MS` | افتراضيًا `45000` — سقف نداء واحد (الدفعة كلها جواه) |
 | `JUDGE0_MAX_CALLS` / `JUDGE0_WINDOW_MS` | ميزانية الدفعات (`600` في الساعة) — بعدها "التصحيح مش متاح" بدل ما نصحح على العمياني |
+| `MEMGRAPH_URI` | اختياري. لما يتظبط (Bolt، مثلًا `bolt://host:7687`) جراف المعرفة بياخد بياناته من Memgraph بدل جراف Postgres. من غيره الميزة شغالة بالكامل على Postgres |
+| `MEMGRAPH_USER` / `MEMGRAPH_PASSWORD` | بيانات الدخول لـMemgraph لو الـinstance محتاجها |
 | `BROWSERLESS_TOKEN` | اختياري. توكن Browserless للتحقق من لينكات «مصادر المذاكرة» بمتصفح حقيقي (بنشيل اللينك الميت ونستخدم عنوان الصفحة الحقيقي). من غيره التحقق بيتخطى والكارت شغال زي ما هو |
 | `BROWSERLESS_URL` | اختياري. عنوان خدمة Browserless لو مش `production-sfo` (مثلًا `https://production-lon.browserless.io`) |
 | `SERPAPI_KEY` | اختياري. مفتاح SerpApi لميزة «مصادر مذاكرة للموضوع» في صفحة المسألة. من غيره المسار بيرد `available:false` والكارت بيختفي. الكاش ٦ ساعات لكل موضوع، وفيه سقف نداءات داخلي (`SERPAPI_MAX_CALLS` غير مستخدم — السقف 200 في العملية) لأن الرصيد ألف بحث إجمالي |

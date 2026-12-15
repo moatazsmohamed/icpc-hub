@@ -25,6 +25,33 @@ export const TOPIC_QUERIES = {
 export const RESOURCE_TOPICS = Object.keys(TOPIC_QUERIES);
 
 /**
+ * كويري عربي لكل موضوع. الطالب المصري بيدرس عربي، والمصادر العربية بتوصل
+ * أسرع للفهم حتى لو الترميز الإنجليزي هو اللي في المسابقة. البحث العربي
+ * مش بديل عن الإنجليزي: الاتنين بيتعرضوا جنب بعض.
+ */
+export const TOPIC_QUERIES_AR = {
+  DP: 'البرمجة الديناميكية شرح مبسط أمثلة',
+  Graphs: 'خوارزميات الجراف BFS DFS شرح عربي',
+  Greedy: 'الخوارزميات الجشعة Greedy شرح أمثلة',
+  'Data Structures': 'هياكل البيانات شرح عربي مسابقات برمجة',
+  Strings: 'خوارزميات النصوص Strings شرح عربي',
+  Math: 'رياضيات البرمجة التنافسية نظرية الأعداد شرح عربي',
+  'Binary Search': 'البحث الثنائي Binary Search شرح عربي',
+  Geometry: 'الهندسة الحسابية شرح عربي مسابقات برمجة',
+};
+
+export const RESOURCE_LANGS = ['en', 'ar'];
+
+export function normalizeLang(value) {
+  const lang = String(value ?? '').trim().toLowerCase();
+  return RESOURCE_LANGS.includes(lang) ? lang : 'en';
+}
+
+function queryFor(topic, lang) {
+  return lang === 'ar' ? TOPIC_QUERIES_AR[topic] : TOPIC_QUERIES[topic];
+}
+
+/**
  * التحقق من لينكات المصادر (Browserless) — اختياري. لو مفيش توكن، الدالة
  * بترجّع نفس النتايج زي ما هي، فالمسار بيفضل شغال من غيره.
  */
@@ -134,13 +161,16 @@ export async function searchResources({
   now = Date.now(),
   limit = 4,
   timeoutMs = SERPAPI_TIMEOUT_MS,
+  lang = 'en',
   verify,
 }) {
-  const query = TOPIC_QUERIES[topic];
+  const normalized = normalizeLang(lang);
+  const query = queryFor(topic, normalized);
   if (!query) throw new ResourcesUnavailable('unknown_topic');
   if (!apiKey) throw new ResourcesUnavailable('not_configured');
 
-  const cached = cache?.get(topic, now);
+  const cacheKey = `${topic}:${normalized}`;
+  const cached = cache?.get(cacheKey, now);
   if (cached) return { items: cached, cached: true };
 
   if (budget && !budget.take()) throw new ResourcesUnavailable('quota_exhausted');
@@ -149,7 +179,8 @@ export async function searchResources({
   url.searchParams.set('engine', 'google');
   url.searchParams.set('q', query);
   url.searchParams.set('num', '10');
-  url.searchParams.set('hl', 'en');
+  url.searchParams.set('hl', normalized);
+  if (normalized === 'ar') url.searchParams.set('gl', 'eg');
   url.searchParams.set('api_key', apiKey);
 
   const controller = new AbortController();
@@ -177,6 +208,6 @@ export async function searchResources({
   // التحقق بمتصفح حقيقي قبل ما النتيجة تتحفظ في الكاش: لو اللينك ميت بنشيله،
   // ولو الصفحة عنوانها مختلف بنستخدم عنوانها الحقيقي.
   const items = verify ? await verify(parsed) : parsed;
-  if (items.length) cache?.set(topic, items, now);
+  if (items.length) cache?.set(cacheKey, items, now);
   return { items, cached: false };
 }

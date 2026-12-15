@@ -107,4 +107,6 @@ export default {
   'قبلها — أساسيات نفس الموضوع': 'Before it — the basics of the same topic',
   'جرّب بعدها': 'Try next',
   '{n} حلّوها معاها': '{n} solved both',
+  'مصادر عربية': 'Arabic resources',
+  'مصادر إنجليزية': 'English resources',
 };

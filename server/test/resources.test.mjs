@@ -5,6 +5,7 @@ import {
   createResourcesCache,
   parseSerpApi,
   ResourcesUnavailable,
+  SERPAPI_TIMEOUT_MS,
   searchResources,
   TOPIC_QUERIES,
 } from '../src/lib/resources.js';
@@ -135,4 +136,8 @@ test('مفيش مفتاح بيتسرب في رسالة الخطأ', async () => 
       }),
     (err) => !String(err.message).includes(secret),
   );
+});
+
+test('سقف وقت SerpApi ٢٥ ثانية (كان ٨ وبيقطع الردود البطيئة)', () => {
+  assert.equal(SERPAPI_TIMEOUT_MS, 25000);
 });

@@ -219,6 +219,14 @@ export const adminListContests = () => api.get('/api/admin/contests');
 export const adminIntegrityReport = (contestId) =>
   api.get(`/api/admin/integrity/contests/${contestId}`);
 
+/** بالونات المسابقة — أدمن. */
+export const adminContestBalloons = (contestId) =>
+  api.get(`/api/admin/contests/${contestId}/balloons`);
+
+/** لوحة القائد الحية لفريق في مسابقة — أعضاء الفريق بس. */
+export const teamLive = (teamId, contestId) =>
+  api.get(`/api/teams/${teamId}/live?contest=${encodeURIComponent(contestId)}`);
+
 export const adminCreateContest = (payload) => api.post('/api/admin/contests', payload);
 
 export const adminUpdateContest = (id, patch) =>

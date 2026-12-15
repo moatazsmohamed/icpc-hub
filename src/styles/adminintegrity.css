@@ -30,3 +30,7 @@
 @media (min-width: 720px) {
   .ai-summary { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
+
+.ai-balloon { width: 14px; height: 14px; border-radius: 50%; display: inline-block; }
+.ai-pill--on { border-color: #3ddc97; color: #3ddc97; }
+.ai-field input { padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border, #2a3341); background: var(--panel, #131a24); color: inherit; font: inherit; }

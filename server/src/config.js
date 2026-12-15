@@ -79,6 +79,10 @@ const schema = z
     JUDGE0_API_KEY: z.string().optional().or(z.literal('')),
     // SerpApi (بحث جوجل لمصادر المذاكرة). اختياري: من غيره الميزة بتختفي بهدوء.
     SERPAPI_KEY: z.string().min(10).optional().or(z.literal('')),
+    // Browserless: التحقق من لينكات مصادر المذاكرة بمتصفح حقيقي. اختياري:
+    // من غيره التحقق بيتخطى والكارت بيفضل شغال زي ما هو.
+    BROWSERLESS_TOKEN: z.string().min(10).optional().or(z.literal('')),
+    BROWSERLESS_URL: z.string().url().optional().or(z.literal('')),
     // سقف زمني لنداء واحد (الدفعة كلها بتستنى جوه النداء الواحد).
     JUDGE0_TIMEOUT_MS: z.coerce.number().int().min(1000).max(120000).default(45000),
     // مفتاح هروب صريح: يبعت التستات المخفية لخدمة عامة. معناه إن أسئلة

@@ -25,6 +25,12 @@ export const TOPIC_QUERIES = {
 export const RESOURCE_TOPICS = Object.keys(TOPIC_QUERIES);
 
 /**
+ * التحقق من لينكات المصادر (Browserless) — اختياري. لو مفيش توكن، الدالة
+ * بترجّع نفس النتايج زي ما هي، فالمسار بيفضل شغال من غيره.
+ */
+export { verifyItems } from './linkCheck.js';
+
+/**
  * سقف وقت نداء SerpApi. كان ٨ ثواني وده كان قليل: الخدمة بترد أحيانًا في ٦–٩
  * ثواني، فالنداء كان بيتقطع والمسار يرد 503 والكارت يختفي — والنداء المقطوع
  * بياخد بحث من الرصيد برضه. الدالة على فيرسال مسموح لها ٦٠ ثانية، فـ٢٥ ثانية
@@ -128,6 +134,7 @@ export async function searchResources({
   now = Date.now(),
   limit = 4,
   timeoutMs = SERPAPI_TIMEOUT_MS,
+  verify,
 }) {
   const query = TOPIC_QUERIES[topic];
   if (!query) throw new ResourcesUnavailable('unknown_topic');
@@ -166,7 +173,10 @@ export async function searchResources({
     throw new ResourcesUnavailable(/run out of searches|quota|plan/i.test(msg) ? 'quota_exhausted' : 'upstream');
   }
 
-  const items = parseSerpApi(payload, { limit });
+  const parsed = parseSerpApi(payload, { limit });
+  // التحقق بمتصفح حقيقي قبل ما النتيجة تتحفظ في الكاش: لو اللينك ميت بنشيله،
+  // ولو الصفحة عنوانها مختلف بنستخدم عنوانها الحقيقي.
+  const items = verify ? await verify(parsed) : parsed;
   if (items.length) cache?.set(topic, items, now);
   return { items, cached: false };
 }

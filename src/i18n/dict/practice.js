@@ -41,4 +41,20 @@ export default {
   'عايز جولة بتايمر من غير ما تستنى مسابقة؟': 'Want a timed round without waiting for a contest?',
   'محاكاة تدريبية على مسائل من البنك، بنفس ترتيب ICPC.': 'A practice simulation on problems from the bank, ICPC-scored.',
   'ابدأ محاكاة تدريبية': 'Start a practice simulation',
+  'محاكاة التجربة الأخيرة': 'Final rehearsal',
+  'جولة كاملة بنفس شكل المسابقة: ١٢ مسألة بتوزيع جولة ICPC (٣ سهل · ٥ متوسط · ٤ صعب) في ٥ ساعات، والنتيجة بنفس قواعد الترتيب.':
+    'A full round shaped like the real contest: 12 problems in an ICPC spread (3 easy · 5 medium · 4 hard) over 5 hours, scored by the same ranking rules.',
+  'جاري تجهيز الجولة…': 'Preparing the round…',
+  'ابدأ التجربة الأخيرة': 'Start the final rehearsal',
+  'البنك مش فيه مسائل كفاية للتجربة الأخيرة دلوقتي.':
+    'The bank does not have enough problems for the final rehearsal right now.',
+  'تجربة أخيرة': 'Final rehearsal',
+  'تحليل بعد الجولة': 'After the round',
+  '{s} من {n}': '{s} of {n}',
+  'بالمستوى': 'By level',
+  'بالموضوع': 'By topic',
+  'مسائل محتاجة شغل': 'Problems that need work',
+  'افتح المسألة': 'Open problem',
+  'تحت كل مسألة من دول فيه مصادر للتعلم وكارت «اللي بعدها».':
+    'Each of these problems has a study-resources card and a "what next" card below it.',
 };

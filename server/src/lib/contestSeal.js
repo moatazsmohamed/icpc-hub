@@ -136,3 +136,13 @@ export function sealedFilterValue(sealedIds) {
   const ids = [...(sealedIds ?? [])].filter(Boolean);
   return ids.length ? `(${ids.join(',')})` : null;
 }
+
+/**
+ * بيشيل المسائل المقفولة من أي قايمة عُقد (نتايج جراف، خطة تعلّم، متطلبات)
+ * قبل ما تطلع للعميل. العُقدة فيها `id` دايمًا؛ الـSet هو نفس sealedIds.
+ */
+export function dropSealedNodes(nodes, sealedIds) {
+  const list = Array.isArray(nodes) ? nodes : [];
+  if (!(sealedIds instanceof Set) || sealedIds.size === 0) return list;
+  return list.filter((node) => !sealedIds.has(node?.id));
+}

@@ -7,8 +7,9 @@
 import { Router } from 'express';
 import { supabaseAdmin } from '../lib/supabase.js';
 import { config } from '../config.js';
-import { badRequest, notFound } from '../lib/errors.js';
-import { requireAuth } from '../lib/auth.js';
+import { badRequest, forbidden, notFound } from '../lib/errors.js';
+import { optionalAuth, requireAuth, isAdmin } from '../lib/auth.js';
+import { SEALED_MESSAGE, dropSealedNodes, loadSealedProblemIds, problemSealDecision } from '../lib/contestSeal.js';
 import { createGraphCache, loadGraphFromDb } from '../lib/graphStore.js';
 import { learningPath, nextProblems, prerequisitesOf } from '../lib/knowledgeGraph.js';
 import { memgraphConfig, createMemgraphClient, createGraphSource } from '../lib/memgraph.js';
@@ -37,6 +38,17 @@ const graphSource = createGraphSource({ memgraph: memgraphClient });
 // لو المزامنة فشلت، بنعيد المحاولة في الطلب اللي بعده (مش كل طلب).
 let syncedToMemgraph = false;
 
+/**
+ * مسائل المسابقة اللي لسه مابدأتش: الجراف بيتبني من كل المسائل المنشورة،
+ * فمن غير الفلترة دي /api/graph/next كان بيرجّع مسائل الجولة في "اللي بعدها"
+ * وفي "المتطلبات" — بنفس الـslug والعنوان — والمسألة نفسها بتترفض من
+ * /api/problems/:slug بـ403. يعني القفل كان بيتخطى بسؤالين.
+ */
+async function sealedIdsFor(req) {
+  if (isAdmin(req.user)) return new Set();
+  return loadSealedProblemIds(supabaseAdmin, { userId: req.user?.id ?? null });
+}
+
 async function graph() {
   const g = await loadGraphFromDb({ supabase: supabaseAdmin, cache });
   if (!syncedToMemgraph && memgraphClient.enabled) {
@@ -61,13 +73,19 @@ function findProblem(g, key) {
   return null;
 }
 
-graphRouter.get('/next', async (req, res, next) => {
+graphRouter.get('/next', optionalAuth, async (req, res, next) => {
   try {
     const key = String(req.query.problem ?? '').trim();
     if (!key) return next(badRequest('محتاج رقم المسألة أو اسمها في اللينك'));
     const g = await graph();
     const node = findProblem(g, key);
     if (!node) return next(notFound('المسألة مش موجودة'));
+
+    // مسألة جولة لسه مابدأتش: نفس رد /api/problems/:slug بالظبط.
+    const sealedIds = await sealedIdsFor(req);
+    if (problemSealDecision({ problemId: node.id, sealedIds, isAdminUser: isAdmin(req.user) }).sealed) {
+      return next(forbidden(SEALED_MESSAGE));
+    }
     const limit = Math.min(5, Math.max(1, Number(req.query.limit) || 3));
     // Memgraph لو شغال، وإلا جراف Postgres — نفس الشكل للمستخدم.
     const similar = await graphSource.similarProblems(
@@ -85,9 +103,9 @@ graphRouter.get('/next', async (req, res, next) => {
         difficulty: node.difficulty,
       },
       // العنوان الإنجليزي كمان: صفحة الحل في وضع en كانت بتطبع عنوان عربي.
-      next: (similar.data ?? []).map(withTitleEn),
+      next: dropSealedNodes(similar.data, sealedIds).map(withTitleEn),
       source: similar.source,
-      prerequisites: prerequisitesOf(g, node.id, { limit }).map(withTitleEn),
+      prerequisites: dropSealedNodes(prerequisitesOf(g, node.id, { limit }), sealedIds).map(withTitleEn),
     });
   } catch (err) {
     return next(err);
@@ -104,7 +122,10 @@ graphRouter.get('/path', requireAuth, async (req, res, next) => {
       .eq('verdict', 'accepted');
     if (error) throw error;
     const solvedIds = [...new Set((data ?? []).map((row) => row.problem_id))];
+    const sealedIds = await sealedIdsFor(req);
     const path = learningPath(g, solvedIds, { limit: 3 });
+    // خطة التعلّم كمان مش بتقترح مسألة جولة لسه مابدأتش.
+    path.next = dropSealedNodes(path.next, sealedIds);
     return res.json({
       solved: solvedIds.length,
       total: g.problemCount,

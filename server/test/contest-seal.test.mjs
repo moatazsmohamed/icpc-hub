@@ -9,7 +9,7 @@
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { SEALED_MESSAGE, isContestSealed, problemSealDecision, sealedFilterValue, sealedProblemIds, sealedForViewer } from '../src/lib/contestSeal.js';
+import { SEALED_MESSAGE, isContestSealed, problemSealDecision, sealedFilterValue, sealedProblemIds, sealedForViewer, dropSealedNodes } from '../src/lib/contestSeal.js';
 
 const now = Date.parse('2026-12-10T12:00:00.000Z');
 const futureContest = { id: 'c-future', start_time: '2026-12-10T18:00:00.000Z' };
@@ -79,4 +79,18 @@ test('sealedForViewer: قايمة مسائل الجولة مقفولة قبل ا
   assert.equal(sealedForViewer({ contest, user: student, now: Date.parse('2026-12-10T19:00:00.000Z') }), false);
   // زائر من غير user
   assert.equal(sealedForViewer({ contest, user: null, now }), true);
+});
+
+test('dropSealedNodes: بتشيل عُقد المسائل المقفولة من نتايج الجراف/خطة التعلّم', () => {
+  const nodes = [
+    { id: 'p1', slug: 'open-problem' },
+    { id: 'p2', slug: 'primes-in-range' },
+  ];
+  const sealed = new Set(['p2']);
+  assert.deepEqual(dropSealedNodes(nodes, sealed).map((n) => n.id), ['p1']);
+  // من غير قفل: القايمة زي ما هي
+  assert.equal(dropSealedNodes(nodes, new Set()).length, 2);
+  // مدخلات غريبة ما تكسرش
+  assert.deepEqual(dropSealedNodes(null, sealed), []);
+  assert.deepEqual(dropSealedNodes([{ slug: 'x' }], sealed), [{ slug: 'x' }]);
 });

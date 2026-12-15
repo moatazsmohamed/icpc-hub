@@ -11,6 +11,7 @@ export const NAV_LINKS = [
   { to: '/contest', label: 'المحاكاة الحية', icon: 'trophy', live: true },
   { to: '/practice', label: 'محاكاة تدريبية', icon: 'bolt' },
   { to: '/post-mortem', label: 'تحليل بعد المسابقة', icon: 'clock' },
+  { to: '/cf-postmortem', label: 'تحليل Codeforces', icon: 'trophy' },
   { to: '/leaderboard', label: 'الترتيب العام', icon: 'trophy' },
   { to: '/coach', label: 'لوحة المدرب', icon: 'users' },
   { to: '/community', label: 'المجتمع', icon: 'send' },

@@ -29,6 +29,7 @@ export function buildFeedItems({
   submissions = [],
   teams = [],
   members = [],
+  users = [],
   isAdmin = false,
   now = new Date(),
   limit = 20,
@@ -39,6 +40,8 @@ export function buildFeedItems({
   const codeOf = new Map(links.map((link) => [link.problem_id, link.code]));
   const teamOfUser = new Map(members.map((m) => [m.user_id, m.team_id]));
   const teamName = new Map(teams.map((team) => [team.id, team.name]));
+  // المشارك الفردي بيظهر باسمه بدل «فريق» المبهم.
+  const userName = new Map(users.map((u) => [u.id, u.name || (u.handle ? `@${u.handle}` : 'مشارك فردي')]));
 
   // الأحدث الأول، وبعد فلتر الـ freeze — التسليمات بعد الـ cutoff مش موجودة
   // أصلًا بالنسبة لغير الأدمن.
@@ -59,7 +62,7 @@ export function buildFeedItems({
     .map((row) => {
       const minutes = Math.max(0, Math.round((new Date(row.created_at).getTime() - start) / 60000));
       return {
-        team: teamName.get(teamOfUser.get(row.user_id)) ?? 'فريق',
+        team: teamName.get(teamOfUser.get(row.user_id)) ?? userName.get(row.user_id) ?? 'فريق',
         code: codeOf.get(row.problem_id) ?? '?',
         verdict: row.verdict,
         minutes,

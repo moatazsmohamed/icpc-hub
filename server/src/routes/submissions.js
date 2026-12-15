@@ -315,7 +315,11 @@ submissionsRouter.patch('/:id/sharing', requireAuth, async (req, res, next) => {
 submissionsRouter.post('/:id/review', requireAuth, async (req, res, next) => {
   try {
     if (!config.AI_REVIEW_ENABLED) {
-      throw forbidden('مراجعة الكود مقفولة على السيرفر ده (AI_REVIEW_ENABLED=0)');
+      // مش 403: مفيش صلاحية ناقصة، الميزة نفسها مش متظبطة على السيرفر ده.
+      throw unavailable(
+        'feature_disabled',
+        'مراجعة الكود مش مفعّلة على السيرفر ده. لو أنت مسؤول المنصة: شغّلها بـ AI_REVIEW_ENABLED=1.',
+      );
     }
 
     const { data: submission, error } = await supabaseAdmin

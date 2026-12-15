@@ -120,12 +120,20 @@ contestsRouter.get('/:slug/scoreboard', optionalAuth, async (req, res, next) => 
         submissions: submissions ?? [],
       });
 
+      // أسماء المشاركين الأفراد — صفوف الـ scoreboard بتحتاجهم.
+      const memberIds = new Set((members ?? []).map((m) => m.user_id));
+      const soloIds = [...new Set((submissions ?? []).map((s) => s.user_id))].filter((id) => !memberIds.has(id));
+      const { data: soloUsers } = soloIds.length
+        ? await supabaseAdmin.from('users').select('id, name, handle').in('id', soloIds)
+        : { data: [] };
+
       const rows = computeScoreboard({
         contest,
         problems: (links ?? []).map((l) => ({ code: l.code, problem_id: l.problem_id })),
         teams: contestTeams,
         members: members ?? [],
         submissions: submissions ?? [],
+        users: soloUsers ?? [],
         isAdmin: viewerIsAdmin,
       });
 

@@ -135,7 +135,23 @@ teamsRouter.get('/mine', requireAuth, async (req, res, next) => {
       }
     }
 
-    if (!team) throw notFound('إنت مش عضو في فريق');
+    // 200 بقايمة فاضية بدل 404: «مفيش فريق» مش خطأ، والواجهة بتبني منه
+    // شاشة الإنشاء بدل ما تعرض رسالة عطل.
+    if (!team) {
+      return res.json({
+        empty: true,
+        viewer_role: 'member',
+        team: null,
+        members: [],
+        topics: [],
+        mastery: {},
+        alerts: [],
+        weeklyActivity: [],
+        stats: { solved: 0, total: 0, acceptance: 0, attempts: 0, streak: 0, rank: null },
+        topicStats: [],
+        totals: { solved: 0, total: 0, acceptance: 0, attempts: 0, streak: 0, rank: null, rank_total: null, team_solved: 0 },
+      });
+    }
 
     res.json(await loadDashboard(team, req.user));
   } catch (err) {

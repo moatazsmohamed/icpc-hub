@@ -682,5 +682,77 @@
       "نسيان الزوج المكرر (XOR = 0)"
     ],
     "status": "draft"
+  },
+  {
+    "slug": "parity-set-bits",
+    "title": "تكافؤ عدد البتات",
+    "topic": "Bitmask",
+    "difficulty": "Easy",
+    "idea": "المطلوب تكافؤ عدد الآحاد بس، فمش محتاج العدّ الكامل — كل خطوة n &= n−1 بتقلب التكافؤ.",
+    "solution": "parity = 0؛ طول ما n: parity ^= 1 وn &= n−1. اطبع ODD لو parity = 1 وإلا EVEN.",
+    "complexity": {
+      "time": "O(عدد الآحاد)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "الخلط بين التكافؤ وعدد الآحاد",
+      "نسيان إن الصفر زوجي",
+      "الاعتماد على تعليمات معالج غير متاحة"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "single-number-among-pairs",
+    "title": "الرقم الفردي بين الأزواج",
+    "topic": "Bitmask",
+    "difficulty": "Easy",
+    "idea": "كل رقم متكرر مرتين، وXOR بيلغي المتكرر (x^x = 0)، فالـXOR على المصفوفة كلها بيسيب الرقم الفردي.",
+    "solution": "ans = 0؛ لكل عنصر ans ^= a[i]. اطبع ans.",
+    "complexity": {
+      "time": "O(n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "استخدام خريطة تكرارات (صح بس ذاكرة زيادة)",
+      "نسيان إن XOR مش جمع",
+      "الاعتماد على ترتيب معين"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "b2-bit-subset-sum-exists",
+    "title": "هل فيه مجموعة بمجموع معين",
+    "topic": "Bitmask",
+    "difficulty": "Medium",
+    "idea": "دي مسألة مجموعة جزئية بمجموع هدف: dp[s] = هل ممكن نكوّن المجموع s، وكل عنصر بيتاخد مرة واحدة (المرور بالعكس).",
+    "solution": "dp[0] = true. لكل عنصر x: امشي s من k لـ x نازلًا وdp[s] |= dp[s−x]. اطبع YES لو dp[k] وإلا NO.",
+    "complexity": {
+      "time": "O(n · k)",
+      "memory": "O(k)"
+    },
+    "pitfalls": [
+      "المرور طالع فيسمح بتكرار العنصر",
+      "نسيان dp[0]",
+      "الأعداد الموجبة بس (مع السالب المشكلة مختلفة)"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "bitwise-and-range",
+    "title": "AND لكل الأعداد في نطاق",
+    "topic": "Bitmask",
+    "difficulty": "Medium",
+    "idea": "البتات اللي بتختلف بين l وr بتتصفّر في الـAND، فالنتيجة هي البادئة المشتركة بين l وr — بنزحزح الاتنين لحد ما يتساووا.",
+    "solution": "طول ما l < r: l >>= 1 وr >>= 1 وshift++. اطبع l << shift.",
+    "complexity": {
+      "time": "O(عدد البتات)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "المرور على كل الأعداد في النطاق",
+      "نسيان إرجاع الإزاحة",
+      "حدود 32 بت مع الأنواع الموقّعة"
+    ],
+    "status": "draft"
   }
 ]

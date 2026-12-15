@@ -520,5 +520,41 @@
       "نسيان 0! = 1"
     ],
     "status": "draft"
+  },
+  {
+    "slug": "sum-of-divisors",
+    "title": "مجموع قواسم العدد",
+    "topic": "Number Theory",
+    "difficulty": "Easy",
+    "idea": "القواسم بتيجي أزواج (d, n/d)، فالمرور لحد √n بيجمع الاتنين — مع تصحيح المربع الكامل عشان مايتحسبش مرتين.",
+    "solution": "sum = 0؛ لكل d من 1 لـ √n: لو n%d == 0 يبقى sum += d، ولو d ≠ n/d sum += n/d. اطبع sum بنوع 64-بت.",
+    "complexity": {
+      "time": "O(√n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "المرور لحد n",
+      "عدّ الجذر مرتين في المربع الكامل",
+      "تجاوز int"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "b2-nt-modular-inverse-general",
+    "title": "المعكوس الضربي",
+    "topic": "Number Theory",
+    "difficulty": "Medium",
+    "idea": "المعكوس موجود بس لو gcd(a,m) = 1، وبيتحسب بخوارزمية إقليدس الممتدة اللي بتلاقي x وy بحيث a·x + m·y = 1.",
+    "solution": "شغّل إقليدس الممتدة على (a, m)؛ لو gcd ≠ 1 اطبع -1، وإلا خد x mod m (مع تصحيح السالب) واطبعه.",
+    "complexity": {
+      "time": "O(log m)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "استخدام القوة a^(m−2) مع m غير أولي",
+      "نسيان تصحيح السالب",
+      "محاولة الحل لما gcd ≠ 1"
+    ],
+    "status": "draft"
   }
 ]

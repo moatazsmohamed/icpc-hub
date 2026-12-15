@@ -1149,5 +1149,167 @@
       "استخدام نافذة منزلقة مع السوالب"
     ],
     "status": "draft"
+  },
+  {
+    "slug": "count-values-above-mean",
+    "title": "عدد القيم فوق المتوسط",
+    "topic": "Data Structures",
+    "difficulty": "Easy",
+    "idea": "المتوسط ممكن يبقى كسر، فبدل القسمة نقارن بالضرب: a[i] > sum/n ⇔ a[i]·n > sum — مقارنة صحيحة من غير أي تقريب.",
+    "solution": "اجمع في 64-بت، ومرّ على العناصر وعُدّ اللي a[i]·n > sum. اطبع العدّاد.",
+    "complexity": {
+      "time": "O(n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "استخدام double والاعتماد على تقريب",
+      "الشرط ≥ بدل >",
+      "تجاوز int في a[i]·n"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "count-values-in-closed-range",
+    "title": "عدّ القيم بين حدين",
+    "topic": "Data Structures",
+    "difficulty": "Easy",
+    "idea": "النطاق مغلق، فالمقارنة شرطين شاملين — والحالة الفاضية (lo > hi) جوابها صفر.",
+    "solution": "مرّ على العناصر وزوّد العدّاد لكل lo ≤ a[i] ≤ hi، ثم اطبعه.",
+    "complexity": {
+      "time": "O(n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "استخدام < أو > فيضيع الحدين",
+      "نسيان الحالة lo > hi",
+      "عدّ القيم اللي برّه النطاق"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "count-zeros",
+    "title": "عدد الأصفار",
+    "topic": "Data Structures",
+    "difficulty": "Easy",
+    "idea": "الصفر قيمة واحدة محددة، فالمطلوب مساواة صريحة مش فحص إشارة.",
+    "solution": "مرّ على العناصر وزوّد العدّاد لكل a[i] == 0، ثم اطبعه.",
+    "complexity": {
+      "time": "O(n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "عدّ الأعداد السالبة",
+      "الاعتماد على !a[i] في لغات بتعتبر قيم تانية falsy",
+      "نسيان إن المصفوفة ممكن مالهاش أصفار"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "dedupe-keep-first-order",
+    "title": "شيل التكرار واسيب الترتيب",
+    "topic": "Data Structures",
+    "difficulty": "Easy",
+    "idea": "الاحتفاظ بترتيب أول ظهور معناه إننا بنمشي على المصفوفة مرة واحدة ونطبع القيمة أول مرة نشوفها بس.",
+    "solution": "set فاضي؛ لكل عنصر: لو مش في الـset اطبعه وضيفه.",
+    "complexity": {
+      "time": "O(n)",
+      "memory": "O(n)"
+    },
+    "pitfalls": [
+      "الترتيب بالمصفوفة بعد set (بيغيّر ترتيب الظهور)",
+      "نسيان تحديث الـset",
+      "طباعة القيمة المتكررة أول مرة وبعدين حذفها"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "evens-before-odds-stable",
+    "title": "الزوجي الأول",
+    "topic": "Data Structures",
+    "difficulty": "Easy",
+    "idea": "المطلوب ترتيب مستقر (الزوجي كله الأول بترتيبه، والفردي بعده بترتيبه)، فالحل الأنضف مرورين أو مصفوفة مساعدة.",
+    "solution": "مرّ أول مرة واطبع الزوجي بترتيبه، ومرّ تانية واطبع الفردي بترتيبه.",
+    "complexity": {
+      "time": "O(n)",
+      "memory": "O(1) إضافي"
+    },
+    "pitfalls": [
+      "استخدام sort فتفقد الاستقرار",
+      "حساب الصفر كفردي",
+      "طباعة عناصر ناقصة"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "count-subarrays-sum-divisible-by-k",
+    "title": "قطع فرعية مجموعها يقبل القسمة على k",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "idea": "القطعة مجموعها يقبل القسمة على k لما باقي المجموع التراكمي عند نهايتها يساوي باقيه عند بدايتها، فبنعدّ تكرار كل باقي.",
+    "solution": "count[0] = 1 وprefix = 0. لكل عنصر: prefix = (prefix + a[i]) % k (مع تصحيح السالب)، الجواب += count[prefix]، بعدها count[prefix]++. اطبع بنوع 64-بت.",
+    "complexity": {
+      "time": "O(n)",
+      "memory": "O(k)"
+    },
+    "pitfalls": [
+      "باقي سالب في لغات بتعطي إشارة المقسوم عليه",
+      "نسيان count[0] = 1",
+      "عدّ القطعة الفاضية"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "count-subarrays-with-equal-zeros-ones",
+    "title": "أجزاء فيها أصفار وواحدات بالتساوي",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "idea": "لو حوّلنا 0 لـ−1، فمساواة الأصفار والواحدات بتبقى مجموع صفر — يعني نفس مسألة القطع بمجموع صفر بخريطة مجاميع تراكمية.",
+    "solution": "count[0] = 1 وsum = 0. لكل عنصر: sum += (a[i] == 1 ? 1 : −1)؛ الجواب += count[sum]؛ count[sum]++. اطبع بنوع 64-بت.",
+    "complexity": {
+      "time": "O(n)",
+      "memory": "O(n)"
+    },
+    "pitfalls": [
+      "تحويل 1 لـ−1 بدل 0",
+      "نسيان count[0] = 1",
+      "عدّ الأجزاء اللي طولها فردي"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "count-subarrays-with-sum-in-range",
+    "title": "مقاطع مجموعها في نطاق",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "idea": "القيم غير سالبة، فالمجموع بيكبر مع الطول — مؤشرين بيحسبوا عدد المقاطع بمجموع ≤ حد في O(n)، والجواب فرق حدين.",
+    "solution": "اكتب دالة countAtMost(limit) بمؤشرين: لكل نهاية j وسّع البداية i لحد ما المجموع ≤ limit، وزوّد (j − i + 1). اطبع countAtMost(hi) − countAtMost(lo − 1).",
+    "complexity": {
+      "time": "O(n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "استخدام المؤشرين مع أعداد سالبة",
+      "نسيان طرح countAtMost(lo−1)",
+      "تجاوز int في الجواب"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "count-subarrays-with-zero-sum",
+    "title": "قطع فرعية مجموعها صفر",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "idea": "القطعة مجموعها صفر لما المجموع التراكمي عند نهايتها يساوي المجموع التراكمي عند بدايتها — فبنعدّ تكرار كل مجموع تراكمي.",
+    "solution": "count[0] = 1 وsum = 0. لكل عنصر: sum += a[i]؛ الجواب += count[sum]؛ count[sum]++. اطبع بنوع 64-بت.",
+    "complexity": {
+      "time": "O(n)",
+      "memory": "O(n)"
+    },
+    "pitfalls": [
+      "نسيان count[0] = 1",
+      "عدّ القطعة الفاضية",
+      "تجاوز int في الجواب"
+    ],
+    "status": "draft"
   }
 ]

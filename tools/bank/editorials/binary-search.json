@@ -610,5 +610,77 @@
       "حدود المصفوفة عند mid+1"
     ],
     "status": "draft"
+  },
+  {
+    "slug": "sqrt-floor",
+    "title": "الجذر التربيعي الصحيح",
+    "topic": "Binary Search",
+    "difficulty": "Easy",
+    "idea": "أكبر r بـr² ≤ n بيتحسب ببحث ثنائي على r في [0, n] من غير أي دالة عشري.",
+    "solution": "lo = 0 وhi = n وans = 0. لكل mid: لو mid·mid ≤ n يبقى ans = mid وlo = mid+1، وإلا hi = mid−1. اطبع ans.",
+    "complexity": {
+      "time": "O(log n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "mid·mid يتجاوز int",
+      "الاعتماد على sqrt العشرية",
+      "شرط < بدل ≤"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "upper-bound-index",
+    "title": "أول موضع أكبر من قيمة",
+    "topic": "Binary Search",
+    "difficulty": "Easy",
+    "idea": "upper_bound هو أول موضع قيمته > x (مش ≥)، فالمقارنة في البحث الثنائي لازم تكون ≤.",
+    "solution": "left = 0 وright = n. طول ما left < right: mid = (left+right)/2؛ لو a[mid] ≤ x يبقى left = mid+1، وإلا right = mid. اطبع left.",
+    "complexity": {
+      "time": "O(log n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "استخدام < فيرجّع lower_bound",
+      "حد right = n−1",
+      "نسيان إن الجواب ممكن n"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "b2-bs-nearest-value",
+    "title": "أقرب قيمة للهدف",
+    "topic": "Binary Search",
+    "difficulty": "Medium",
+    "idea": "أقرب قيمة لازم تكون واحدة من الجارتين حول موضع الإدخال (lower_bound)، فبنقارن الاتنين وبنتعادل لصالح الأصغر.",
+    "solution": "pos = lower_bound(x). رشّح a[pos] (لو pos < n) وa[pos−1] (لو pos > 0)، واطبع الأقرب؛ عند التعادل اطبع الأصغر.",
+    "complexity": {
+      "time": "O(log n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "الاعتماد على أول عنصر بس",
+      "نسيان حدود المصفوفة",
+      "التعادل بدون قاعدة"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "b2-bs-pairs-below-sum",
+    "title": "عدد الأزواج تحت حد معين",
+    "topic": "Binary Search",
+    "difficulty": "Medium",
+    "idea": "بعد الترتيب، لكل i عدد الـj اللي a[i] + a[j] < limit هو عدد العناصر < (limit − a[i]) — فمؤشرين بيكفوا.",
+    "solution": "رتّب. i = 0 وj = n−1. طول ما i < j: لو a[i] + a[j] < limit يبقى الجواب += j−i وi++؛ وإلا j−−. اطبع بنوع 64-بت.",
+    "complexity": {
+      "time": "O(n log n)",
+      "memory": "O(1) إضافي"
+    },
+    "pitfalls": [
+      "الشرط ≤ بدل <",
+      "عدّ الأزواج واحدة واحدة",
+      "تجاوز int"
+    ],
+    "status": "draft"
   }
 ]

@@ -2,6 +2,7 @@ import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import Brand from './Brand';
 import {IconUser, IconLogout} from './Icons';
 import { isNavActive, navLinksFor } from '../lib/nav.js';
+import { useCoachPending } from '../lib/coachPending.js';
 import { NAV_ICONS } from './navIcons.js';
 import { currentUser as sessionUser, initialsOf, clearSession } from '../lib/session.js';
 import { roleLabel } from '../lib/roles.js';
@@ -26,7 +27,11 @@ export default function Sidebar() {
     : { name: t('مستخدم'), initials: '', role: '', team: '' };
 
   // نفس روابط قائمة الموبايل — مصدرها lib/nav.js، وروابط الأدمن بتزيد للأدمن بس
-  const links = navLinksFor(session?.role).map((link) => ({ ...link, icon: NAV_ICONS[link.icon] }));
+  const coachPending = useCoachPending(Boolean(session?.role));
+  const links = navLinksFor(session?.role, { coachPending }).map((link) => ({
+    ...link,
+    icon: NAV_ICONS[link.icon],
+  }));
 
   const signOut = async () => {
     await logout();

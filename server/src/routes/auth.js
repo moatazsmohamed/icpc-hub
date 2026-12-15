@@ -255,19 +255,38 @@ authRouter.post('/coach-request', requireAuth, teamActionLimiter, async (req, re
   }
 });
 
-authRouter.get('/me', requireAuth, (req, res) => {
-  res.json({
-    user: {
-      id: req.user.id,
-      email: req.user.email,
-      handle: req.user.handle,
-      name: req.user.name,
-      role: req.user.role,
-      university: req.user.university,
-      faculty: req.user.faculty,
-      created_at: req.user.created_at,
-    },
-  });
+authRouter.get('/me', requireAuth, async (req, res, next) => {
+  try {
+    // طلب دور مدرب لسه مستني موافقة؟ التنقّل بيوري تنبيه، والملف الشخصي
+    // بيقول «الطلب اتبعت» — من غير الرقم ده الطالب يفضل يسأل هو طلب ولا لأ.
+    let coachRequestPending = false;
+    if (req.user.role === 'student') {
+      const { data } = await supabaseAdmin
+        .from('audit_log')
+        .select('id')
+        .eq('action', 'coach.requested')
+        .eq('user_id', req.user.id)
+        .limit(1)
+        .maybeSingle();
+      coachRequestPending = Boolean(data);
+    }
+
+    res.json({
+      user: {
+        id: req.user.id,
+        email: req.user.email,
+        handle: req.user.handle,
+        name: req.user.name,
+        role: req.user.role,
+        university: req.user.university,
+        faculty: req.user.faculty,
+        created_at: req.user.created_at,
+      },
+      coach_request_pending: coachRequestPending,
+    });
+  } catch (err) {
+    next(err);
+  }
 });
 
 /**

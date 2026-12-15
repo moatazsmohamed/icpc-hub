@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { isNavActive, navLinksFor } from '../lib/nav.js';
+import { useCoachPending } from '../lib/coachPending.js';
 import { currentUser, clearSession, initialsOf } from '../lib/session.js';
 import { roleLabel } from '../lib/roles.js';
 import { logout } from '../lib/endpoints.js';
@@ -25,6 +26,7 @@ export default function MobileNav({ open, onClose, triggerRef }) {
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const t = useT();
+  const coachPending = useCoachPending(Boolean(currentUser()?.role));
   // الجلسة الحقيقية: لو فيه مستخدم، الدرج بيوري البروفايل والخروج بس،
   // ومن غير مفاتيح العرض (اللغة والثيم موجودين في الهيدر أصلًا).
   const session = currentUser();
@@ -126,7 +128,7 @@ export default function MobileNav({ open, onClose, triggerRef }) {
         </div>
 
         <nav className="mnav__links" aria-label={t('روابط المنصة')}>
-          {navLinksFor(currentUser()?.role).map(({ to, label, icon, badge, live }) => {
+          {navLinksFor(currentUser()?.role, { coachPending }).map(({ to, label, icon, badge, live }) => {
             const Icon = NAV_ICONS[icon];
             return (
               <NavLink

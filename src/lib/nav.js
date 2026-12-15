@@ -42,12 +42,16 @@ const AUTH_ONLY_PATHS = ['/coach', '/community', '/submissions', '/profile', '/p
  *   • أدمن: الكل + لوحة الإدارة.
  * الحماية الحقيقية في السيرفر والـ RLS — دي بس بتخفي وجهات مش متاحة.
  */
-export function navLinksFor(role) {
+export function navLinksFor(role, { coachPending = false } = {}) {
   let links = NAV_LINKS;
   if (!role) links = links.filter((l) => !AUTH_ONLY_PATHS.includes(l.to));
   else if (role === 'student') {
     // نفس الصفحة، اسم مختلف: الطالب بيدخلها يشوف فريقه مش يدير طلبة حد تاني.
     links = links.map((l) => (l.to === '/coach' ? { ...l, label: 'فريقي' } : l));
+  }
+  // طلب دور مدرب مستني موافقة: تنبيه في التنقّل بدل ما الطالب يفضل يسأل.
+  if (coachPending && role) {
+    links = links.map((l) => (l.to === '/coach' ? { ...l, badge: 'طلب معلّق' } : l));
   }
   return role === 'admin' ? [...links, ...ADMIN_NAV_LINKS] : links;
 }

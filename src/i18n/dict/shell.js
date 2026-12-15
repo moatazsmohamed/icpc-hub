@@ -53,4 +53,5 @@ export default {
   'خطأ تنفيذ': 'Runtime error',
   'خطأ ترجمة': 'Compilation error',
   'خطأ في المحرّك': 'Internal error',
+  'طلب معلّق': 'Pending',
 };

@@ -250,5 +250,77 @@
       "حد أعلى غلط للبحث"
     ],
     "status": "draft"
+  },
+  {
+    "slug": "b2-bs-insert-position",
+    "title": "موضع الإدخال",
+    "topic": "Binary Search",
+    "difficulty": "Easy",
+    "idea": "موضع الإدخال هو أول عنصر ≥ القيمة (lower_bound)، والمصفوفة مرتبة فممكن نوصله في O(log n) من غير إدخال فعلي.",
+    "solution": "left = 0 وright = n. طول ما left < right: mid = (left + right) / 2؛ لو a[mid] < x يبقى left = mid + 1، غير كده right = mid. اطبع left.",
+    "complexity": {
+      "time": "O(log n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "استخدام ≤ فيضيع أول موضع مساوي",
+      "ضبط right = n−1 فمتقدرش تطبع n",
+      "حلقة لا نهائية بسبب تحديث حدود غلط"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "b2-bs-integer-sqrt",
+    "title": "الجذر التربيعي الصحيح",
+    "topic": "Binary Search",
+    "difficulty": "Easy",
+    "idea": "الدالة r ↦ r² متزايدة، فممكن بحث ثنائي على r في [0, n] وتلاقي أكبر r مربعه ≤ n من غير أي حساب عشري.",
+    "solution": "lo = 0 وhi = n وans = 0. طول ما lo ≤ hi: mid = (lo + hi) / 2؛ لو mid·mid ≤ n يبقى ans = mid وlo = mid + 1، غير كده hi = mid − 1. اطبع ans.",
+    "complexity": {
+      "time": "O(log n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "mid·mid يتجاوز int",
+      "الاعتماد على دالة جذر عشرية ودقتها",
+      "شرط < بدل ≤ فيضيع المربع الكامل"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "b2-bs-perfect-square",
+    "title": "هل العدد مربع كامل",
+    "topic": "Binary Search",
+    "difficulty": "Easy",
+    "idea": "الدالة r ↦ r² متزايدة، فممكن بحث ثنائي على r بين 0 وn وتشوف لو فيه r بيحقّق r² = n بالظبط.",
+    "solution": "lo = 0 وhi = n. طول ما lo ≤ hi: mid = (lo + hi) / 2؛ لو mid·mid = n اطبع YES؛ لو أقل lo = mid + 1؛ غير كده hi = mid − 1. لو الحلقة خلصت اطبع NO.",
+    "complexity": {
+      "time": "O(log n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "mid·mid يتجاوز int (n لحد 10^12)",
+      "الاعتماد على sqrt العشري ومقارنته",
+      "نسيان إن 0 مربع كامل"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "b2-bs-two-sum-sorted",
+    "title": "زوجين مجموعهم هدف",
+    "topic": "Binary Search",
+    "difficulty": "Easy",
+    "idea": "المصفوفة مرتبة، فمؤشرين من الطرفين بيكفوا: مجموع صغير يحرّك الشمال، ومجموع كبير يحرّك اليمين — O(n) من غير بحث ثنائي لكل عنصر.",
+    "solution": "i = 0 وj = n−1. طول ما i < j: sum = a[i] + a[j]؛ لو = الهدف اطبع i+1 وj+1 (بترقيم من 1)؛ لو أصغر زوّد i؛ لو أكبر قلّل j. لو خلصت اطبع -1 -1.",
+    "complexity": {
+      "time": "O(n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "طباعة المواضع بترقيم من 0",
+      "استخدام نفس العنصر مرتين",
+      "افتراض وجود حل واحد بس (المطلوب أي حل)"
+    ],
+    "status": "draft"
   }
 ]

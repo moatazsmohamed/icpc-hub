@@ -1,0 +1,45 @@
+# نداء دوري لجدولة المسابقات (فتح تلقائي + تذكير + نتيجة).
+# GitHub Actions بيسمح بحد أدنى ٥ دقايق، وده كفاية: التذكير نافذته ٣٠ دقيقة.
+#
+# التوكن بييجي من secrets الريبو (CONTEST_CRON_TOKEN) ومش موجود في الكود.
+# لو السيكرت مش متظبط، الـworkflow بينجح من غير ما يعمل حاجة — مش بيفشل.
+name: contest-cron
+
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: contest-cron
+  cancel-in-progress: false
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Call contest cron endpoint
+        env:
+          TOKEN: ${{ secrets.CONTEST_CRON_TOKEN }}
+          API: ${{ vars.ICPC_API_URL || 'https://icpc-hub-api.vercel.app' }}
+        run: |
+          if [ -z "$TOKEN" ]; then
+            echo "CONTEST_CRON_TOKEN مش متظبط — مفيش أي نداء."
+            exit 0
+          fi
+          code=$(curl -sS -o /tmp/out.json -w '%{http_code}' \
+            -X POST "$API/api/internal/contest-cron" \
+            -H "x-judge-sweep-token: $TOKEN" \
+            -H 'content-type: application/json' \
+            -d '{}')
+          echo "HTTP $code"
+          cat /tmp/out.json || true
+          # 404 معناه إن التوكن مش مطابق (المسار بيتخفى عن قصد).
+          if [ "$code" != "200" ]; then
+            echo "::error::contest-cron رجّع $code"
+            exit 1
+          fi

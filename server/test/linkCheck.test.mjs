@@ -98,7 +98,7 @@ test('searchResources: التحقق بيطبّق قبل تخزين الكاش', 
   const out = await searchResources({ topic: 'DP', apiKey: 'k'.repeat(20), fetchImpl, cache, verify });
   assert.equal(out.items.length, 1);
   assert.equal(out.items[0].link, 'https://keep.example/a');
-  assert.equal(cache.get('DP')?.length, 1);
+  assert.equal(cache.get('DP:en')?.length, 1);
 });
 
 test('searchResources: من غير verify النتايج زي ما هي (سلوك #148)', async () => {

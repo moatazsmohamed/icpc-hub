@@ -45,7 +45,9 @@ export default function AdminIntegrity() {
     adminListContests()
       .then((rows) => {
         if (!alive) return;
-        setContests(Array.isArray(rows) ? rows : rows?.contests ?? []);
+        // الـAPI بيرجّع {items: [...]} — بنقبل التلات أشكال عشان الصفحة ما تفضلش فاضية.
+        const list = Array.isArray(rows) ? rows : rows?.items ?? rows?.contests ?? [];
+        setContests(list);
       })
       .catch(() => alive && setError(t('حصل خطأ')));
     return () => {

@@ -24,6 +24,15 @@ export const TOPIC_QUERIES = {
 
 export const RESOURCE_TOPICS = Object.keys(TOPIC_QUERIES);
 
+/**
+ * سقف وقت نداء SerpApi. كان ٨ ثواني وده كان قليل: الخدمة بترد أحيانًا في ٦–٩
+ * ثواني، فالنداء كان بيتقطع والمسار يرد 503 والكارت يختفي — والنداء المقطوع
+ * بياخد بحث من الرصيد برضه. الدالة على فيرسال مسموح لها ٦٠ ثانية، فـ٢٥ ثانية
+ * بتغطي البطيء الطبيعي من غير ما نعلّق الطالب كتير. ومفيش retry عن قصد: كل
+ * محاولة تانية بتاكل بحث من الألف.
+ */
+export const SERPAPI_TIMEOUT_MS = 25000;
+
 /** نتايج شكلها حل/editorial بتتشال قبل ما توصل للطالب. */
 const SOLUTION_LOOKING = /(\bsolutions?\b|\beditorials?\b|\banswer key\b|\bwalkthrough of the problem\b|حل المسألة|الحل الكامل)/i;
 
@@ -118,7 +127,7 @@ export async function searchResources({
   budget,
   now = Date.now(),
   limit = 4,
-  timeoutMs = 8000,
+  timeoutMs = SERPAPI_TIMEOUT_MS,
 }) {
   const query = TOPIC_QUERIES[topic];
   if (!query) throw new ResourcesUnavailable('unknown_topic');

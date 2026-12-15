@@ -25,6 +25,7 @@ import { isServerlessEnv } from '../lib/runtime.js';
 import { judgingEnabled } from '../judge/policy.js';
 import { config } from '../config.js';
 import { generateReview } from '../lib/codereview.js';
+import { createCoach } from '../lib/coach.js';
 import { canAccessContest } from '../lib/contestAccess.js';
 import { SEALED_MESSAGE, loadSealedProblemIds, problemSealDecision } from '../lib/contestSeal.js';
 import { loadOpenedLevel } from '../lib/hintAccess.js';
@@ -340,6 +341,44 @@ submissionsRouter.post('/:id/review', requireAuth, async (req, res, next) => {
     });
 
     res.json({ submission_id: submission.id, ...review });
+  } catch (err) {
+    next(err);
+  }
+});
+
+/**
+ * GET /api/submissions/:id/coach — المدرب الذكي بعد التسليم.
+ *
+ * بيشرح ليه الحل وقع، وموضوع يراجعه، وخطوة جاية. **مفيش أي بيانات تستات**:
+ * المدخلات أعداد مجمّعة (عدّى كام من كام) والموضوع واللغة بس.
+ * الصلاحية: صاحب التسليم أو أدمن — 404 لو مش بتاعه (نفس منطق الـIDOR).
+ */
+submissionsRouter.get('/:id/coach', requireAuth, async (req, res, next) => {
+  try {
+    const { data: submission, error } = await supabaseAdmin
+      .from('submissions')
+      .select('id, user_id, language, verdict, tests_passed, tests_total, problem_id, problems(topic, difficulty)')
+      .eq('id', req.params.id)
+      .maybeSingle();
+    if (error) throw error;
+    if (!submission) throw notFound('التسليم مش موجود');
+    if (submission.user_id !== req.user.id && !isAdmin(req.user)) throw notFound('التسليم مش موجود');
+
+    const coach = createCoach({
+      provider: config.COACH_PROVIDER,
+      apiKey: config.COACH_PROVIDER === 'gemini' ? config.GEMINI_API_KEY ?? '' : config.GROQ_API_KEY ?? '',
+      model: config.COACH_MODEL ?? '',
+    });
+    const feedback = await coach.coach({
+      verdict: submission.verdict,
+      testsPassed: submission.tests_passed,
+      testsTotal: submission.tests_total,
+      topic: submission.problems?.topic ?? '',
+      difficulty: submission.problems?.difficulty ?? '',
+      language: submission.language,
+    });
+
+    res.json({ submission_id: submission.id, ...feedback });
   } catch (err) {
     next(err);
   }

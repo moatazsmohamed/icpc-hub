@@ -1,5 +1,23 @@
 [
   {
+    "slug": "aggressive-cows-spacing",
+    "title": "أكبر مسافة صغرى بين الأبقار",
+    "topic": "Binary Search",
+    "difficulty": "Medium",
+    "idea": "لو مسافة d ممكنة، فأي مسافة أصغر منها ممكنة كمان — الخاصية رتيبة، فممكن بحث ثنائي على d مع فحص جشع (حط بقرة أول ما المسافة تسمح).",
+    "solution": "رتّب المواضع. lo = 0 وhi = max−min. لكل mid: عدّ الأبقار اللي تنفع تحطها بجشع (خذ الأول، وبعدها كل موضع ≥ آخر موضع + mid). لو العدد ≥ k يبقى lo = mid+1 وans = mid، وإلا hi = mid−1. اطبع ans.",
+    "complexity": {
+      "time": "O(n log n + n log(maxDist))",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "تجربة كل المسافات",
+      "شرط ≥ بدل > في العدّ",
+      "نسيان ترتيب المواضع"
+    ],
+    "status": "draft"
+  },
+  {
     "slug": "b2-bs-basic-index",
     "title": "البحث الثنائي الأساسي",
     "topic": "Binary Search",
@@ -18,56 +36,38 @@
     "status": "draft"
   },
   {
-    "slug": "b2-bs-rotated-min",
-    "title": "أصغر قيمة في مصفوفة مدوّرة",
+    "slug": "b2-bs-bouquet-days",
+    "title": "يوم تجميع البوكيهات",
     "topic": "Binary Search",
     "difficulty": "Medium",
-    "idea": "المصفوفة المدوّرة بتتكون من جزئين مرتبين، وأصغر قيمة هي نقطة الدوران. مقارنة المنتصف بآخر عنصر في النطاق بتقولك أصغر قيمة في أي نص: لو المنتصف أكبر من الأخير، الدوران على اليمين؛ غير كده المنتصف نفسه مرشح أو الأصغر على الشمال.",
-    "solution": "left = 0، right = n−1. طول ما left < right: mid = (left+right)/2. لو a[mid] > a[right] يبقى left = mid + 1؛ غير كده right = mid. لما left = right، a[left] هو أصغر قيمة.",
+    "idea": "لو نقدر نجمّع m بوكيه في يوم d، فبنقدر في أي يوم أكبر — رتيبة، فبحث ثنائي على اليوم مع عدّ جشع للبوكيهات.",
+    "solution": "lo = 1 وhi = max(bloom). لكل mid: امشي على الزهور وعدّ المتتاليات المتجاورة اللي bloom[i] ≤ mid؛ كل k منهم بوكيه. لو العدد ≥ m يبقى hi = mid−1 وإلا lo = mid+1. لو مفيش يوم ينفع اطبع -1.",
     "complexity": {
-      "time": "O(log n)",
+      "time": "O(n log(maxDay))",
       "memory": "O(1)"
     },
     "pitfalls": [
-      "المقارنة بأول عنصر بدل آخر عنصر النطاق",
-      "استخدام left = mid بدل mid + 1 فالحلقة متقفلش",
-      "مصفوفة مش مدوّرة خالص — الحل لازم يرجع العنصر الأول من غير ما يلف"
+      "إعادة تصفير العدّاد في المكان الغلط",
+      "نسيان حالة الاستحالة (-1)",
+      "عدّ الزهور بدل البوكيهات"
     ],
     "status": "draft"
   },
   {
-    "slug": "b2-bs-rotated-search",
-    "title": "البحث في مصفوفة مدوّرة",
+    "slug": "b2-bs-closest-pair-sum",
+    "title": "أقرب مجموع زوج للهدف",
     "topic": "Binary Search",
-    "difficulty": "Hard",
-    "idea": "في أي خطوة، على الأقل نص واحد من النطاق مرتب فعلاً (الشمال أو اليمين). لو عرفت أي نص مرتب، تقدر تقرر بسهولة إذا كان الهدف جواه (بمقارنة الحدود) وتبحث فيه، وإلا تروح للنص التاني.",
-    "solution": "left = 0، right = n−1. لكل mid: لو a[mid] = الهدف اطبع mid. لو a[left] ≤ a[mid] (النص الشمال مرتب): لو الهدف بين a[left] وa[mid] يبقى right = mid−1، غير كده left = mid+1. وإلا (اليمين مرتب): لو الهدف بين a[mid] وa[right] يبقى left = mid+1، غير كده right = mid−1. لو خلص النطاق اطبع -1.",
+    "difficulty": "Medium",
+    "idea": "بعد الترتيب، مجموع أي زوج بيكبر لو حرّكنا المؤشر الشمال وبيصغر لو حرّكنا اليمين — فمؤشرين بيغطوا كل الأزواج المهمة في O(n).",
+    "solution": "رتّب. i = 0 وj = n−1 وbest = أول مجموع. طول ما i < j: sum = a[i]+a[j]؛ حدّث best لو |sum − target| أصغر؛ لو sum < target زوّد i، وإلا قلّل j. اطبع best.",
     "complexity": {
-      "time": "O(log n)",
+      "time": "O(n log n)",
       "memory": "O(1)"
     },
     "pitfalls": [
-      "افتراض إن المصفوفة مرتبة عادي والبحث المباشر",
-      "مقارنة الهدف بحدود النص الغلط",
-      "حدود المقارنة (≤ أو <) مع القيم المتساوية — القيم هنا مختلفة بس الحدود لسه بتفرق"
-    ],
-    "status": "draft"
-  },
-  {
-    "slug": "study-plan",
-    "title": "أقل عدد أيام لخطة مذاكرة",
-    "topic": "Binary Search",
-    "difficulty": "Easy",
-    "idea": "مجموع أول d أيام = d/2 × (2a + (d−1)d) — متزايد مع d. عشان كده تقدر تعمل بحث ثنائي على عدد الأيام: لو المجموع بعد d أيام أقل من T، محتاج أيام أكتر.",
-    "solution": "لو a = 0 وd = 0 يبقى مستحيل (المجموع دايمًا صفر) → −1. غير كده ابحث ثنائيًا على d من 0 لحد حد أعلى آمن: احسب المجموع بصيغة المتتابعة الحسابية مع 64-بت، ولو ≥ T قلّل الحد الأعلى، وإلا زوّد الحد الأدنى.",
-    "complexity": {
-      "time": "O(log T)",
-      "memory": "O(1)"
-    },
-    "pitfalls": [
-      "جمع الأيام واحد واحد — بطيء جدًا مع T = 10^18",
-      "الفيض في d×(2a+(d−1)d) مع أرقام 10^18 — لازم 64-بت أو فحص قبل الضرب",
-      "نسيان الحالة a = 0 وd = 0 (مستحيل)"
+      "مقارنة الفرق بدون قيمة مطلقة",
+      "استخدام نفس الموضع مرتين",
+      "توقف البحث بدري"
     ],
     "status": "draft"
   },
@@ -90,24 +90,6 @@
     "status": "draft"
   },
   {
-    "slug": "b2-bs-kth-largest",
-    "title": "العنصر رقم k تنازليًا",
-    "topic": "Binary Search",
-    "difficulty": "Hard",
-    "idea": "بدل الترتيب الكامل، فيه حل بالبحث الثنائي على القيمة: عدّ كام عنصر ≥ منتصف القيمة، وقرّب على القيمة اللي عندها العدّ بيساوي k على الأقل.",
-    "solution": "ابحث ثنائيًا على القيمة v في [0، أقصى قيمة]: احسب count = عدد العناصر ≥ v. لو count ≥ k يبقى الجواب ≥ v فحرّك الحد الأدنى، وإلا حرّك الأعلى. في الآخر اطبع أعلى v بيحقق الشرط. (أو استخدم heap بحجم k.)",
-    "complexity": {
-      "time": "O(n log(maxValue))",
-      "memory": "O(1)"
-    },
-    "pitfalls": [
-      "عدّ العناصر > v بدل ≥ v فبيغلط مع التكرار",
-      "حدود البحث الثنائي غلط (max value من المصفوفة)",
-      "الاعتماد على الترتيب الكامل مع n = 100000 (مقبول بس مش المطلوب)"
-    ],
-    "status": "draft"
-  },
-  {
     "slug": "b2-bs-count-occurrences",
     "title": "عدد مرات ظهور قيمة",
     "topic": "Binary Search",
@@ -126,20 +108,20 @@
     "status": "draft"
   },
   {
-    "slug": "count-in-range-queries",
-    "title": "عدد العناصر في مدى لكل استعلام",
+    "slug": "b2-bs-eating-speed",
+    "title": "سرعة أكل الموز",
     "topic": "Binary Search",
     "difficulty": "Medium",
-    "idea": "المصفوفة مرتبة، فكل استعلام بيتحول لطرحين: عدد العناصر ≤ hi ناقص عدد العناصر < lo. وكل واحد منهم بيتحسب ببحث ثنائي.",
-    "solution": "لكل استعلام: right = أول موضع قيمته > hi، left = أول موضع قيمته ≥ lo. الجواب right − left.",
+    "idea": "لو سرعة k كافية، فأي سرعة أكبر كافية كمان — رتيبة، فبحث ثنائي على k مع حساب الساعات: مجموع ceil(pile/k).",
+    "solution": "lo = 1 وhi = max(pile). لكل mid: hours = مجموع (pile + mid − 1)/mid. لو hours ≤ h يبقى ans = mid وhi = mid−1، وإلا lo = mid+1. اطبع ans.",
     "complexity": {
-      "time": "O(q log n)",
+      "time": "O(n log(maxPile))",
       "memory": "O(1)"
     },
     "pitfalls": [
-      "عدّ العناصر بمسح المصفوفة لكل استعلام — O(n·q)",
-      "حدود شاملة الطرفين: لازم ≤ hi و≥ lo بالظبط",
-      "نسيان حالة المدى الفاضي (الجواب 0)"
+      "استخدام القسمة العشرية بدل السقف",
+      "تجاوز int في مجموع الساعات",
+      "نسيان إن أقل سرعة ممكنة 1"
     ],
     "status": "draft"
   },
@@ -158,96 +140,6 @@
       "المرور الخطي مع n كبيرة",
       "نسيان حالة عدم وجود أي 1",
       "تحديث answer في كل مرة من غير تضييق النطاق"
-    ],
-    "status": "draft"
-  },
-  {
-    "slug": "min-in-rotated",
-    "title": "أصغر قيمة في مصفوفة مدورة",
-    "topic": "Binary Search",
-    "difficulty": "Easy",
-    "idea": "المصفوفة المدورة فيها نقطة دوران، وأصغر قيمة عندها. مقارنة المنتصف بآخر النطاق بتقولك أصغر قيمة في أي نص.",
-    "solution": "lo = 0، hi = n−1. طول ما lo < hi: mid؛ لو a[mid] > a[hi] يبقى lo = mid+1، غير كده hi = mid. الجواب a[lo].",
-    "complexity": {
-      "time": "O(log n)",
-      "memory": "O(1)"
-    },
-    "pitfalls": [
-      "المقارنة بأول عنصر بدل آخر النطاق",
-      "استخدام lo = mid فالحلقة متقفلش",
-      "مصفوفة غير مدورة — لازم ترجع العنصر الأول"
-    ],
-    "status": "draft"
-  },
-  {
-    "slug": "kth-smallest-sorted-matrix",
-    "title": "العنصر رقم k في مصفوفة مرتبة صفوفًا وأعمدة",
-    "topic": "Binary Search",
-    "difficulty": "Hard",
-    "idea": "بدل تجميع كل العناصر وترتيبها، ابحث ثنائيًا على القيمة: عدّ كام عنصر ≤ منتصف القيمة (العدّ بيمشي من أسفل-يسار وبيتحرك بذكاء في O(n))، وقرّب على أصغر قيمة عددها ≥ k.",
-    "solution": "lo = a[0][0]، hi = a[n−1][n−1]. طول ما lo < hi: mid؛ count = عدد العناصر ≤ mid (ابدأ من (n−1, 0) وحرّك لفوق أو يمين)؛ لو count < k يبقى lo = mid+1، غير كده hi = mid. اطبع lo.",
-    "complexity": {
-      "time": "O(n log(max−min))",
-      "memory": "O(1)"
-    },
-    "pitfalls": [
-      "عدّ العناصر بمسح المصفوفة كلها — O(n²) في كل خطوة",
-      "حدود البحث غلط",
-      "نسيان إن التكرار بيتحسب (k على العناصر مش على القيم المختلفة)"
-    ],
-    "status": "draft"
-  },
-  {
-    "slug": "b2-bs-kth-missing",
-    "title": "العدد المفقود رقم k",
-    "topic": "Binary Search",
-    "difficulty": "Medium",
-    "idea": "عند أي موضع i، عدد الأعداد المفقودة قبله = a[i] − (i+1) (لأن المفروض تكون i+1 عدد). الرقم ده متزايد، فممكن بحث ثنائي على أول موضع عدد المفقود قبله ≥ k.",
-    "solution": "بحث ثنائي: لو a[mid] − (mid+1) < k يبقى lo = mid+1، غير كده hi = mid. بعد الحلقة الجواب = lo + k (أو a[lo−1] + (k − missing قبل lo)).",
-    "complexity": {
-      "time": "O(log n)",
-      "memory": "O(1)"
-    },
-    "pitfalls": [
-      "نسيان إن الأعداد المفقودة ممكن تكون قبل أول عنصر (k = 1 → 1)",
-      "خطأ في صيغة a[i] − (i+1)",
-      "الاعتماد على إن المصفوفة بتبدأ من 1"
-    ],
-    "status": "draft"
-  },
-  {
-    "slug": "b2-bs-upper-bound",
-    "title": "أول عنصر أكبر من قيمة",
-    "topic": "Binary Search",
-    "difficulty": "Medium",
-    "idea": "upper bound = أول موضع قيمته أكبر بصراحة من x. لو كل العناصر ≤ x، الجواب n.",
-    "solution": "lo = 0، hi = n. طول ما lo < hi: mid؛ لو a[mid] ≤ x يبقى lo = mid+1، غير كده hi = mid. اطبع lo.",
-    "complexity": {
-      "time": "O(log n)",
-      "memory": "O(1)"
-    },
-    "pitfalls": [
-      "استخدام < بدل ≤ فالنتيجة بتبقى lower bound",
-      "نسيان إن الجواب ممكن يكون n",
-      "تعريف hi = n−1 بدل n"
-    ],
-    "status": "draft"
-  },
-  {
-    "slug": "kth-smallest-pair-distance",
-    "title": "الفرق رقم k بين أزواج",
-    "topic": "Binary Search",
-    "difficulty": "Medium",
-    "idea": "عدد الأزواج اللي فرقها ≤ d متزايد مع d، فممكن بحث ثنائي على قيمة الفرق. العدّ لكل d بيتم بمؤشرين على المصفوفة المرتبة في O(n).",
-    "solution": "رتّب المصفوفة. lo = 0، hi = a[n−1] − a[0]. لكل mid: عدّ الأزواج بفرق ≤ mid بمؤشرين (لكل j، حرّك i لحد a[j] − a[i] ≤ mid، وزوّد j−i). لو العدّ < k يبقى lo = mid+1، غير كده hi = mid. اطبع lo.",
-    "complexity": {
-      "time": "O(n log n + n log(maxDiff))",
-      "memory": "O(1)"
-    },
-    "pitfalls": [
-      "توليد كل الفروق وترتيبها — O(n² log n)",
-      "العدّ المزدوج للأزواج",
-      "حد أعلى غلط للبحث"
     ],
     "status": "draft"
   },
@@ -288,218 +180,74 @@
     "status": "draft"
   },
   {
-    "slug": "b2-bs-perfect-square",
-    "title": "هل العدد مربع كامل",
+    "slug": "b2-bs-kth-in-matrix",
+    "title": "العنصر رقم k في مصفوفة مرتبة",
     "topic": "Binary Search",
-    "difficulty": "Easy",
-    "idea": "الدالة r ↦ r² متزايدة، فممكن بحث ثنائي على r بين 0 وn وتشوف لو فيه r بيحقّق r² = n بالظبط.",
-    "solution": "lo = 0 وhi = n. طول ما lo ≤ hi: mid = (lo + hi) / 2؛ لو mid·mid = n اطبع YES؛ لو أقل lo = mid + 1؛ غير كده hi = mid − 1. لو الحلقة خلصت اطبع NO.",
+    "difficulty": "Hard",
+    "idea": "المصفوفة مرتبة في الصفوف والأعمدة، فعدد العناصر الأصغر من قيمة x بيتحسب بسرعة: لكل صف، بحث ثنائي على أول عنصر أكبر من x. وبكده نقدر نعمل بحث ثنائي على القيمة نفسها لحد ما نلاقي القيمة اللي عدد الأصغر منها أقل من k.",
+    "solution": "ابحث ثنائي على القيمة في المدى [أصغر عنصر, أكبر عنصر]: احسب count(x) = عدد العناصر ≤ x لكل صف (بحث ثنائي). لو count(x) < k، ارفع الحد الأدنى؛ وإلا نزّل الحد الأعلى. الجواب أصغر x فيه count(x) ≥ k.",
+    "complexity": {
+      "time": "O(n·log m·log(max−min))",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "الاعتماد على مصفوفة مسطحة مرتبة (مش صحيح دايمًا)",
+      "الخلط في اتجاه شرط count",
+      "حساب count بالمرور الكامل فبيبطأ"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "b2-bs-kth-largest",
+    "title": "العنصر رقم k تنازليًا",
+    "topic": "Binary Search",
+    "difficulty": "Hard",
+    "idea": "بدل الترتيب الكامل، فيه حل بالبحث الثنائي على القيمة: عدّ كام عنصر ≥ منتصف القيمة، وقرّب على القيمة اللي عندها العدّ بيساوي k على الأقل.",
+    "solution": "ابحث ثنائيًا على القيمة v في [0، أقصى قيمة]: احسب count = عدد العناصر ≥ v. لو count ≥ k يبقى الجواب ≥ v فحرّك الحد الأدنى، وإلا حرّك الأعلى. في الآخر اطبع أعلى v بيحقق الشرط. (أو استخدم heap بحجم k.)",
+    "complexity": {
+      "time": "O(n log(maxValue))",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "عدّ العناصر > v بدل ≥ v فبيغلط مع التكرار",
+      "حدود البحث الثنائي غلط (max value من المصفوفة)",
+      "الاعتماد على الترتيب الكامل مع n = 100000 (مقبول بس مش المطلوب)"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "b2-bs-kth-missing",
+    "title": "العدد المفقود رقم k",
+    "topic": "Binary Search",
+    "difficulty": "Medium",
+    "idea": "عند أي موضع i، عدد الأعداد المفقودة قبله = a[i] − (i+1) (لأن المفروض تكون i+1 عدد). الرقم ده متزايد، فممكن بحث ثنائي على أول موضع عدد المفقود قبله ≥ k.",
+    "solution": "بحث ثنائي: لو a[mid] − (mid+1) < k يبقى lo = mid+1، غير كده hi = mid. بعد الحلقة الجواب = lo + k (أو a[lo−1] + (k − missing قبل lo)).",
     "complexity": {
       "time": "O(log n)",
       "memory": "O(1)"
     },
     "pitfalls": [
-      "mid·mid يتجاوز int (n لحد 10^12)",
-      "الاعتماد على sqrt العشري ومقارنته",
-      "نسيان إن 0 مربع كامل"
+      "نسيان إن الأعداد المفقودة ممكن تكون قبل أول عنصر (k = 1 → 1)",
+      "خطأ في صيغة a[i] − (i+1)",
+      "الاعتماد على إن المصفوفة بتبدأ من 1"
     ],
     "status": "draft"
   },
   {
-    "slug": "b2-bs-two-sum-sorted",
-    "title": "زوجين مجموعهم هدف",
+    "slug": "b2-bs-kth-pair-sum",
+    "title": "مجموع الزوج رقم k",
     "topic": "Binary Search",
-    "difficulty": "Easy",
-    "idea": "المصفوفة مرتبة، فمؤشرين من الطرفين بيكفوا: مجموع صغير يحرّك الشمال، ومجموع كبير يحرّك اليمين — O(n) من غير بحث ثنائي لكل عنصر.",
-    "solution": "i = 0 وj = n−1. طول ما i < j: sum = a[i] + a[j]؛ لو = الهدف اطبع i+1 وj+1 (بترقيم من 1)؛ لو أصغر زوّد i؛ لو أكبر قلّل j. لو خلصت اطبع -1 -1.",
+    "difficulty": "Hard",
+    "idea": "عدد الأزواج اللي مجموعها ≤ x بيتحسب بمؤشرين في O(n) بعد الترتيب. وبما إن العدّ ده متزايد في x، نقدر نعمل بحث ثنائي على المجموع نفسه لحد ما نلاقي أصغر x عنده على الأقل k زوج.",
+    "solution": "رتّب المصفوفة. ابحث ثنائي على المجموع في [a[0]+a[1], a[n-1]+a[n-2]]: count(x) بمؤشرين (i من البداية، j من الآخر: لو a[i]+a[j] ≤ x، كل الأزواج من i لـj مع i صح، زوّد j−i وحرّك i). الجواب أصغر x فيه count(x) ≥ k.",
     "complexity": {
-      "time": "O(n)",
-      "memory": "O(1)"
+      "time": "O(n log n + n log(max))",
+      "memory": "O(1) زيادة عن الترتيب"
     },
     "pitfalls": [
-      "طباعة المواضع بترقيم من 0",
-      "استخدام نفس العنصر مرتين",
-      "افتراض وجود حل واحد بس (المطلوب أي حل)"
-    ],
-    "status": "draft"
-  },
-  {
-    "slug": "binary-search-first-occurrence",
-    "title": "أول ظهور في مصفوفة مرتبة",
-    "topic": "Binary Search",
-    "difficulty": "Easy",
-    "idea": "أول موضع لقيمة في مصفوفة مرتبة هو lower_bound، والمرور على المصفوفة لكل استعلام بطيء مع q كبير.",
-    "solution": "لكل استعلام x: left = 0 وright = n؛ طول ما left < right: mid = (left+right)/2؛ لو a[mid] < x → left = mid+1 وإلا right = mid. لو left < n وa[left] == x اطبع left+1، وإلا -1.",
-    "complexity": {
-      "time": "O(q log n)",
-      "memory": "O(1)"
-    },
-    "pitfalls": [
-      "الطباعة بترقيم من 0",
-      "استخدام شرط ≤ فيقفز عن أول ظهور",
-      "المرور الخطي لكل استعلام"
-    ],
-    "status": "draft"
-  },
-  {
-    "slug": "count-elements-greater-than-k",
-    "title": "عدد العناصر الأكبر من قيمة",
-    "topic": "Binary Search",
-    "difficulty": "Easy",
-    "idea": "عدد العناصر الأكبر من x = n − (أول موضع قيمته > x)، فالمطلوب upper_bound لكل استعلام.",
-    "solution": "لكل استعلام: بحث ثنائي على أول موضع a[mid] > x، ثم اطبع n − pos.",
-    "complexity": {
-      "time": "O(q log n)",
-      "memory": "O(1)"
-    },
-    "pitfalls": [
-      "استخدام lower_bound فيحسب المتساوي",
-      "عدّ العناصر الأصغر بالغلط",
-      "المرور الخطي"
-    ],
-    "status": "draft"
-  },
-  {
-    "slug": "aggressive-cows-spacing",
-    "title": "أكبر مسافة صغرى بين الأبقار",
-    "topic": "Binary Search",
-    "difficulty": "Medium",
-    "idea": "لو مسافة d ممكنة، فأي مسافة أصغر منها ممكنة كمان — الخاصية رتيبة، فممكن بحث ثنائي على d مع فحص جشع (حط بقرة أول ما المسافة تسمح).",
-    "solution": "رتّب المواضع. lo = 0 وhi = max−min. لكل mid: عدّ الأبقار اللي تنفع تحطها بجشع (خذ الأول، وبعدها كل موضع ≥ آخر موضع + mid). لو العدد ≥ k يبقى lo = mid+1 وans = mid، وإلا hi = mid−1. اطبع ans.",
-    "complexity": {
-      "time": "O(n log n + n log(maxDist))",
-      "memory": "O(1)"
-    },
-    "pitfalls": [
-      "تجربة كل المسافات",
-      "شرط ≥ بدل > في العدّ",
-      "نسيان ترتيب المواضع"
-    ],
-    "status": "draft"
-  },
-  {
-    "slug": "b2-bs-bouquet-days",
-    "title": "يوم تجميع البوكيهات",
-    "topic": "Binary Search",
-    "difficulty": "Medium",
-    "idea": "لو نقدر نجمّع m بوكيه في يوم d، فبنقدر في أي يوم أكبر — رتيبة، فبحث ثنائي على اليوم مع عدّ جشع للبوكيهات.",
-    "solution": "lo = 1 وhi = max(bloom). لكل mid: امشي على الزهور وعدّ المتتاليات المتجاورة اللي bloom[i] ≤ mid؛ كل k منهم بوكيه. لو العدد ≥ m يبقى hi = mid−1 وإلا lo = mid+1. لو مفيش يوم ينفع اطبع -1.",
-    "complexity": {
-      "time": "O(n log(maxDay))",
-      "memory": "O(1)"
-    },
-    "pitfalls": [
-      "إعادة تصفير العدّاد في المكان الغلط",
-      "نسيان حالة الاستحالة (-1)",
-      "عدّ الزهور بدل البوكيهات"
-    ],
-    "status": "draft"
-  },
-  {
-    "slug": "count-greater-than",
-    "title": "عدد العناصر الأكبر من قيمة",
-    "topic": "Binary Search",
-    "difficulty": "Easy",
-    "idea": "في مصفوفة مرتبة، عدد العناصر الأكبر من x = n − (أول موضع قيمته > x)، فمحتاج upper_bound واحد.",
-    "solution": "بحث ثنائي على أول موضع a[mid] > x؛ اطبع n − pos.",
-    "complexity": {
-      "time": "O(log n)",
-      "memory": "O(1)"
-    },
-    "pitfalls": [
-      "استخدام lower_bound فيحسب المتساوي",
-      "عدّ الأصغر بالغلط",
-      "المرور الخطي"
-    ],
-    "status": "draft"
-  },
-  {
-    "slug": "count-occurrences-sorted",
-    "title": "عدد مرات ظهور قيمة",
-    "topic": "Binary Search",
-    "difficulty": "Easy",
-    "idea": "في مصفوفة مرتبة كل تكرارات القيمة متجاورة، فعددها = upper_bound − lower_bound.",
-    "solution": "احسب lower_bound(x) وupper_bound(x) بالبحث الثنائي، واطبع الفرق (صفر لو مش موجودة).",
-    "complexity": {
-      "time": "O(log n)",
-      "memory": "O(1)"
-    },
-    "pitfalls": [
-      "عدّ الظهور بالمرور الخطي",
-      "نسيان إن الفرق ممكن يكون صفر",
-      "الخلط بين الحدين"
-    ],
-    "status": "draft"
-  },
-  {
-    "slug": "b2-bs-closest-pair-sum",
-    "title": "أقرب مجموع زوج للهدف",
-    "topic": "Binary Search",
-    "difficulty": "Medium",
-    "idea": "بعد الترتيب، مجموع أي زوج بيكبر لو حرّكنا المؤشر الشمال وبيصغر لو حرّكنا اليمين — فمؤشرين بيغطوا كل الأزواج المهمة في O(n).",
-    "solution": "رتّب. i = 0 وj = n−1 وbest = أول مجموع. طول ما i < j: sum = a[i]+a[j]؛ حدّث best لو |sum − target| أصغر؛ لو sum < target زوّد i، وإلا قلّل j. اطبع best.",
-    "complexity": {
-      "time": "O(n log n)",
-      "memory": "O(1)"
-    },
-    "pitfalls": [
-      "مقارنة الفرق بدون قيمة مطلقة",
-      "استخدام نفس الموضع مرتين",
-      "توقف البحث بدري"
-    ],
-    "status": "draft"
-  },
-  {
-    "slug": "b2-bs-eating-speed",
-    "title": "سرعة أكل الموز",
-    "topic": "Binary Search",
-    "difficulty": "Medium",
-    "idea": "لو سرعة k كافية، فأي سرعة أكبر كافية كمان — رتيبة، فبحث ثنائي على k مع حساب الساعات: مجموع ceil(pile/k).",
-    "solution": "lo = 1 وhi = max(pile). لكل mid: hours = مجموع (pile + mid − 1)/mid. لو hours ≤ h يبقى ans = mid وhi = mid−1، وإلا lo = mid+1. اطبع ans.",
-    "complexity": {
-      "time": "O(n log(maxPile))",
-      "memory": "O(1)"
-    },
-    "pitfalls": [
-      "استخدام القسمة العشرية بدل السقف",
-      "تجاوز int في مجموع الساعات",
-      "نسيان إن أقل سرعة ممكنة 1"
-    ],
-    "status": "draft"
-  },
-  {
-    "slug": "count-smaller-than",
-    "title": "عدد العناصر الأصغر من قيمة",
-    "topic": "Binary Search",
-    "difficulty": "Easy",
-    "idea": "مع استعلامات كتيرة، ترتيب المصفوفة مرة واحدة ثم lower_bound لكل استعلام بيدّي O(log n) للاستعلام.",
-    "solution": "رتّب المصفوفة. لكل استعلام x اطبع lower_bound(x) (أول موضع ≥ x = عدد الأصغر منه).",
-    "complexity": {
-      "time": "O(n log n + q log n)",
-      "memory": "O(1) إضافي"
-    },
-    "pitfalls": [
-      "استخدام upper_bound فيحسب المتساوي",
-      "عدم الترتيب قبل البحث",
-      "عدّ الأكبر بالغلط"
-    ],
-    "status": "draft"
-  },
-  {
-    "slug": "first-true-index",
-    "title": "أول موضع قيمته واحد",
-    "topic": "Binary Search",
-    "difficulty": "Easy",
-    "idea": "المصفوفة على شكل أصفار ثم واحدات، فالخاصية رتيبة ومكنبحث ثنائي على أول موضع قيمته 1.",
-    "solution": "left = 0 وright = n−1 وans = −1. طول ما left ≤ right: mid = (left+right)/2؛ لو a[mid] == 1 يبقى ans = mid وright = mid−1، وإلا left = mid+1. اطبع ans.",
-    "complexity": {
-      "time": "O(log n)",
-      "memory": "O(1)"
-    },
-    "pitfalls": [
-      "المرور الخطي",
-      "نسيان حالة كلها أصفار (−1)",
-      "التوقف عند أي واحد مش الأول"
+      "عدّ الزوج (i, i) وهو مش مسموح",
+      "اتجاه شرط البحث الثنائي",
+      "تجاهل الأزواج المتساوية في القيمة"
     ],
     "status": "draft"
   },
@@ -540,38 +288,20 @@
     "status": "draft"
   },
   {
-    "slug": "lower-bound-index",
-    "title": "أول عنصر أكبر من أو يساوي",
+    "slug": "b2-bs-max-min-gap",
+    "title": "أكبر مسافة صغرى",
     "topic": "Binary Search",
-    "difficulty": "Easy",
-    "idea": "lower_bound هو أول موضع قيمته ≥ x، والبحث الثنائي بيحافظ على إن كل اللي قبله أصغر منه.",
-    "solution": "left = 0 وright = n. طول ما left < right: mid = (left+right)/2؛ لو a[mid] < x يبقى left = mid+1، وإلا right = mid. اطبع left (ممكن يكون n).",
+    "difficulty": "Hard",
+    "idea": "لو عرفنا نتحقق بسرعة إن ممكن نحط m كرات بمسافة صغرى ≥ d (بجشع: حط أول كرة في أول موضع، وكل مرة تختار أول موضع بعيد بـd على الأقل)، يبقى نقدر نبحث ثنائي على أكبر d ممكنة.",
+    "solution": "رتّب المواضع. ابحث ثنائي على d في [0, آخر موضع − أول موضع]: لو عدد الكرات الممكن وضعها بمسافة d ≥ m، ارفع الحد الأدنى؛ وإلا نزّل الأعلى. الجواب أكبر d ناجحة.",
     "complexity": {
-      "time": "O(log n)",
-      "memory": "O(1)"
+      "time": "O(n log n + n log(maxGap))",
+      "memory": "O(1) زيادة عن الترتيب"
     },
     "pitfalls": [
-      "استخدام ≤",
-      "حد right = n−1",
-      "نسيان إن الجواب ممكن n"
-    ],
-    "status": "draft"
-  },
-  {
-    "slug": "search-insert-position",
-    "title": "موضع الإدخال في مصفوفة مرتبة",
-    "topic": "Binary Search",
-    "difficulty": "Easy",
-    "idea": "موضع الإدخال = lower_bound للقيمة، وبما إن العناصر مختلفة فلو القيمة موجودة lower_bound بيرجّع موضعها بالظبط.",
-    "solution": "بحث ثنائي على أول موضع a[mid] ≥ x؛ اطبع left + 1 (ترقيم من 1).",
-    "complexity": {
-      "time": "O(log n)",
-      "memory": "O(1)"
-    },
-    "pitfalls": [
-      "الطباعة بترقيم من 0",
-      "نسيان الحالة اللي x أكبر من كل العناصر (الجواب n+1)",
-      "استخدام الشرط الغلط"
+      "عدّ الكرات بمسافة > d بدل ≥ d",
+      "عدم ترتيب المواضع",
+      "حد أعلى للبحث أكبر من اللازم فبيبطأ"
     ],
     "status": "draft"
   },
@@ -612,42 +342,6 @@
     "status": "draft"
   },
   {
-    "slug": "sqrt-floor",
-    "title": "الجذر التربيعي الصحيح",
-    "topic": "Binary Search",
-    "difficulty": "Easy",
-    "idea": "أكبر r بـr² ≤ n بيتحسب ببحث ثنائي على r في [0, n] من غير أي دالة عشري.",
-    "solution": "lo = 0 وhi = n وans = 0. لكل mid: لو mid·mid ≤ n يبقى ans = mid وlo = mid+1، وإلا hi = mid−1. اطبع ans.",
-    "complexity": {
-      "time": "O(log n)",
-      "memory": "O(1)"
-    },
-    "pitfalls": [
-      "mid·mid يتجاوز int",
-      "الاعتماد على sqrt العشرية",
-      "شرط < بدل ≤"
-    ],
-    "status": "draft"
-  },
-  {
-    "slug": "upper-bound-index",
-    "title": "أول موضع أكبر من قيمة",
-    "topic": "Binary Search",
-    "difficulty": "Easy",
-    "idea": "upper_bound هو أول موضع قيمته > x (مش ≥)، فالمقارنة في البحث الثنائي لازم تكون ≤.",
-    "solution": "left = 0 وright = n. طول ما left < right: mid = (left+right)/2؛ لو a[mid] ≤ x يبقى left = mid+1، وإلا right = mid. اطبع left.",
-    "complexity": {
-      "time": "O(log n)",
-      "memory": "O(1)"
-    },
-    "pitfalls": [
-      "استخدام < فيرجّع lower_bound",
-      "حد right = n−1",
-      "نسيان إن الجواب ممكن n"
-    ],
-    "status": "draft"
-  },
-  {
     "slug": "b2-bs-nearest-value",
     "title": "أقرب قيمة للهدف",
     "topic": "Binary Search",
@@ -684,60 +378,6 @@
     "status": "draft"
   },
   {
-    "slug": "b2-bs-kth-in-matrix",
-    "title": "العنصر رقم k في مصفوفة مرتبة",
-    "topic": "Binary Search",
-    "difficulty": "Hard",
-    "idea": "المصفوفة مرتبة في الصفوف والأعمدة، فعدد العناصر الأصغر من قيمة x بيتحسب بسرعة: لكل صف، بحث ثنائي على أول عنصر أكبر من x. وبكده نقدر نعمل بحث ثنائي على القيمة نفسها لحد ما نلاقي القيمة اللي عدد الأصغر منها أقل من k.",
-    "solution": "ابحث ثنائي على القيمة في المدى [أصغر عنصر, أكبر عنصر]: احسب count(x) = عدد العناصر ≤ x لكل صف (بحث ثنائي). لو count(x) < k، ارفع الحد الأدنى؛ وإلا نزّل الحد الأعلى. الجواب أصغر x فيه count(x) ≥ k.",
-    "complexity": {
-      "time": "O(n·log m·log(max−min))",
-      "memory": "O(1)"
-    },
-    "pitfalls": [
-      "الاعتماد على مصفوفة مسطحة مرتبة (مش صحيح دايمًا)",
-      "الخلط في اتجاه شرط count",
-      "حساب count بالمرور الكامل فبيبطأ"
-    ],
-    "status": "draft"
-  },
-  {
-    "slug": "b2-bs-kth-pair-sum",
-    "title": "مجموع الزوج رقم k",
-    "topic": "Binary Search",
-    "difficulty": "Hard",
-    "idea": "عدد الأزواج اللي مجموعها ≤ x بيتحسب بمؤشرين في O(n) بعد الترتيب. وبما إن العدّ ده متزايد في x، نقدر نعمل بحث ثنائي على المجموع نفسه لحد ما نلاقي أصغر x عنده على الأقل k زوج.",
-    "solution": "رتّب المصفوفة. ابحث ثنائي على المجموع في [a[0]+a[1], a[n-1]+a[n-2]]: count(x) بمؤشرين (i من البداية، j من الآخر: لو a[i]+a[j] ≤ x، كل الأزواج من i لـj مع i صح، زوّد j−i وحرّك i). الجواب أصغر x فيه count(x) ≥ k.",
-    "complexity": {
-      "time": "O(n log n + n log(max))",
-      "memory": "O(1) زيادة عن الترتيب"
-    },
-    "pitfalls": [
-      "عدّ الزوج (i, i) وهو مش مسموح",
-      "اتجاه شرط البحث الثنائي",
-      "تجاهل الأزواج المتساوية في القيمة"
-    ],
-    "status": "draft"
-  },
-  {
-    "slug": "b2-bs-max-min-gap",
-    "title": "أكبر مسافة صغرى",
-    "topic": "Binary Search",
-    "difficulty": "Hard",
-    "idea": "لو عرفنا نتحقق بسرعة إن ممكن نحط m كرات بمسافة صغرى ≥ d (بجشع: حط أول كرة في أول موضع، وكل مرة تختار أول موضع بعيد بـd على الأقل)، يبقى نقدر نبحث ثنائي على أكبر d ممكنة.",
-    "solution": "رتّب المواضع. ابحث ثنائي على d في [0, آخر موضع − أول موضع]: لو عدد الكرات الممكن وضعها بمسافة d ≥ m، ارفع الحد الأدنى؛ وإلا نزّل الأعلى. الجواب أكبر d ناجحة.",
-    "complexity": {
-      "time": "O(n log n + n log(maxGap))",
-      "memory": "O(1) زيادة عن الترتيب"
-    },
-    "pitfalls": [
-      "عدّ الكرات بمسافة > d بدل ≥ d",
-      "عدم ترتيب المواضع",
-      "حد أعلى للبحث أكبر من اللازم فبيبطأ"
-    ],
-    "status": "draft"
-  },
-  {
     "slug": "b2-bs-pairs-equal-sum",
     "title": "عدد الأزواج بمجموع الهدف",
     "topic": "Binary Search",
@@ -752,6 +392,60 @@
       "عدّ الزوج مرتين",
       "عدّ العنصر نفسه كزوج (i مع نفسه)",
       "الاعتماد على قيم مختلفة بس مع وجود تكرار"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "b2-bs-perfect-square",
+    "title": "هل العدد مربع كامل",
+    "topic": "Binary Search",
+    "difficulty": "Easy",
+    "idea": "الدالة r ↦ r² متزايدة، فممكن بحث ثنائي على r بين 0 وn وتشوف لو فيه r بيحقّق r² = n بالظبط.",
+    "solution": "lo = 0 وhi = n. طول ما lo ≤ hi: mid = (lo + hi) / 2؛ لو mid·mid = n اطبع YES؛ لو أقل lo = mid + 1؛ غير كده hi = mid − 1. لو الحلقة خلصت اطبع NO.",
+    "complexity": {
+      "time": "O(log n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "mid·mid يتجاوز int (n لحد 10^12)",
+      "الاعتماد على sqrt العشري ومقارنته",
+      "نسيان إن 0 مربع كامل"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "b2-bs-rotated-min",
+    "title": "أصغر قيمة في مصفوفة مدوّرة",
+    "topic": "Binary Search",
+    "difficulty": "Medium",
+    "idea": "المصفوفة المدوّرة بتتكون من جزئين مرتبين، وأصغر قيمة هي نقطة الدوران. مقارنة المنتصف بآخر عنصر في النطاق بتقولك أصغر قيمة في أي نص: لو المنتصف أكبر من الأخير، الدوران على اليمين؛ غير كده المنتصف نفسه مرشح أو الأصغر على الشمال.",
+    "solution": "left = 0، right = n−1. طول ما left < right: mid = (left+right)/2. لو a[mid] > a[right] يبقى left = mid + 1؛ غير كده right = mid. لما left = right، a[left] هو أصغر قيمة.",
+    "complexity": {
+      "time": "O(log n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "المقارنة بأول عنصر بدل آخر عنصر النطاق",
+      "استخدام left = mid بدل mid + 1 فالحلقة متقفلش",
+      "مصفوفة مش مدوّرة خالص — الحل لازم يرجع العنصر الأول من غير ما يلف"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "b2-bs-rotated-search",
+    "title": "البحث في مصفوفة مدوّرة",
+    "topic": "Binary Search",
+    "difficulty": "Hard",
+    "idea": "في أي خطوة، على الأقل نص واحد من النطاق مرتب فعلاً (الشمال أو اليمين). لو عرفت أي نص مرتب، تقدر تقرر بسهولة إذا كان الهدف جواه (بمقارنة الحدود) وتبحث فيه، وإلا تروح للنص التاني.",
+    "solution": "left = 0، right = n−1. لكل mid: لو a[mid] = الهدف اطبع mid. لو a[left] ≤ a[mid] (النص الشمال مرتب): لو الهدف بين a[left] وa[mid] يبقى right = mid−1، غير كده left = mid+1. وإلا (اليمين مرتب): لو الهدف بين a[mid] وa[right] يبقى left = mid+1، غير كده right = mid−1. لو خلص النطاق اطبع -1.",
+    "complexity": {
+      "time": "O(log n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "افتراض إن المصفوفة مرتبة عادي والبحث المباشر",
+      "مقارنة الهدف بحدود النص الغلط",
+      "حدود المقارنة (≤ أو <) مع القيم المتساوية — القيم هنا مختلفة بس الحدود لسه بتفرق"
     ],
     "status": "draft"
   },
@@ -810,6 +504,42 @@
     "status": "draft"
   },
   {
+    "slug": "b2-bs-two-sum-sorted",
+    "title": "زوجين مجموعهم هدف",
+    "topic": "Binary Search",
+    "difficulty": "Easy",
+    "idea": "المصفوفة مرتبة، فمؤشرين من الطرفين بيكفوا: مجموع صغير يحرّك الشمال، ومجموع كبير يحرّك اليمين — O(n) من غير بحث ثنائي لكل عنصر.",
+    "solution": "i = 0 وj = n−1. طول ما i < j: sum = a[i] + a[j]؛ لو = الهدف اطبع i+1 وj+1 (بترقيم من 1)؛ لو أصغر زوّد i؛ لو أكبر قلّل j. لو خلصت اطبع -1 -1.",
+    "complexity": {
+      "time": "O(n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "طباعة المواضع بترقيم من 0",
+      "استخدام نفس العنصر مرتين",
+      "افتراض وجود حل واحد بس (المطلوب أي حل)"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "b2-bs-upper-bound",
+    "title": "أول عنصر أكبر من قيمة",
+    "topic": "Binary Search",
+    "difficulty": "Medium",
+    "idea": "upper bound = أول موضع قيمته أكبر بصراحة من x. لو كل العناصر ≤ x، الجواب n.",
+    "solution": "lo = 0، hi = n. طول ما lo < hi: mid؛ لو a[mid] ≤ x يبقى lo = mid+1، غير كده hi = mid. اطبع lo.",
+    "complexity": {
+      "time": "O(log n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "استخدام < بدل ≤ فالنتيجة بتبقى lower bound",
+      "نسيان إن الجواب ممكن يكون n",
+      "تعريف hi = n−1 بدل n"
+    ],
+    "status": "draft"
+  },
+  {
     "slug": "b2-bs-value-range",
     "title": "أول وآخر موضع لقيمة",
     "topic": "Binary Search",
@@ -846,6 +576,78 @@
     "status": "draft"
   },
   {
+    "slug": "binary-search-first-occurrence",
+    "title": "أول ظهور في مصفوفة مرتبة",
+    "topic": "Binary Search",
+    "difficulty": "Easy",
+    "idea": "أول موضع لقيمة في مصفوفة مرتبة هو lower_bound، والمرور على المصفوفة لكل استعلام بطيء مع q كبير.",
+    "solution": "لكل استعلام x: left = 0 وright = n؛ طول ما left < right: mid = (left+right)/2؛ لو a[mid] < x → left = mid+1 وإلا right = mid. لو left < n وa[left] == x اطبع left+1، وإلا -1.",
+    "complexity": {
+      "time": "O(q log n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "الطباعة بترقيم من 0",
+      "استخدام شرط ≤ فيقفز عن أول ظهور",
+      "المرور الخطي لكل استعلام"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "count-elements-greater-than-k",
+    "title": "عدد العناصر الأكبر من قيمة",
+    "topic": "Binary Search",
+    "difficulty": "Easy",
+    "idea": "عدد العناصر الأكبر من x = n − (أول موضع قيمته > x)، فالمطلوب upper_bound لكل استعلام.",
+    "solution": "لكل استعلام: بحث ثنائي على أول موضع a[mid] > x، ثم اطبع n − pos.",
+    "complexity": {
+      "time": "O(q log n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "استخدام lower_bound فيحسب المتساوي",
+      "عدّ العناصر الأصغر بالغلط",
+      "المرور الخطي"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "count-greater-than",
+    "title": "عدد العناصر الأكبر من قيمة",
+    "topic": "Binary Search",
+    "difficulty": "Easy",
+    "idea": "في مصفوفة مرتبة، عدد العناصر الأكبر من x = n − (أول موضع قيمته > x)، فمحتاج upper_bound واحد.",
+    "solution": "بحث ثنائي على أول موضع a[mid] > x؛ اطبع n − pos.",
+    "complexity": {
+      "time": "O(log n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "استخدام lower_bound فيحسب المتساوي",
+      "عدّ الأصغر بالغلط",
+      "المرور الخطي"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "count-in-range-queries",
+    "title": "عدد العناصر في مدى لكل استعلام",
+    "topic": "Binary Search",
+    "difficulty": "Medium",
+    "idea": "المصفوفة مرتبة، فكل استعلام بيتحول لطرحين: عدد العناصر ≤ hi ناقص عدد العناصر < lo. وكل واحد منهم بيتحسب ببحث ثنائي.",
+    "solution": "لكل استعلام: right = أول موضع قيمته > hi، left = أول موضع قيمته ≥ lo. الجواب right − left.",
+    "complexity": {
+      "time": "O(q log n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "عدّ العناصر بمسح المصفوفة لكل استعلام — O(n·q)",
+      "حدود شاملة الطرفين: لازم ≤ hi و≥ lo بالظبط",
+      "نسيان حالة المدى الفاضي (الجواب 0)"
+    ],
+    "status": "draft"
+  },
+  {
     "slug": "count-negatives-in-sorted-matrix",
     "title": "عدد الأعداد السالبة في مصفوفة مرتبة",
     "topic": "Binary Search",
@@ -860,6 +662,24 @@
       "الاعتماد على ترتيب الأعمدة بس",
       "عدّ الصفوف بدل العناصر",
       "نسيان الصفوف اللي مفيهاش سوالب"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "count-occurrences-sorted",
+    "title": "عدد مرات ظهور قيمة",
+    "topic": "Binary Search",
+    "difficulty": "Easy",
+    "idea": "في مصفوفة مرتبة كل تكرارات القيمة متجاورة، فعددها = upper_bound − lower_bound.",
+    "solution": "احسب lower_bound(x) وupper_bound(x) بالبحث الثنائي، واطبع الفرق (صفر لو مش موجودة).",
+    "complexity": {
+      "time": "O(log n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "عدّ الظهور بالمرور الخطي",
+      "نسيان إن الفرق ممكن يكون صفر",
+      "الخلط بين الحدين"
     ],
     "status": "draft"
   },
@@ -900,6 +720,24 @@
     "status": "draft"
   },
   {
+    "slug": "count-smaller-than",
+    "title": "عدد العناصر الأصغر من قيمة",
+    "topic": "Binary Search",
+    "difficulty": "Easy",
+    "idea": "مع استعلامات كتيرة، ترتيب المصفوفة مرة واحدة ثم lower_bound لكل استعلام بيدّي O(log n) للاستعلام.",
+    "solution": "رتّب المصفوفة. لكل استعلام x اطبع lower_bound(x) (أول موضع ≥ x = عدد الأصغر منه).",
+    "complexity": {
+      "time": "O(n log n + q log n)",
+      "memory": "O(1) إضافي"
+    },
+    "pitfalls": [
+      "استخدام upper_bound فيحسب المتساوي",
+      "عدم الترتيب قبل البحث",
+      "عدّ الأكبر بالغلط"
+    ],
+    "status": "draft"
+  },
+  {
     "slug": "first-last-occurrence",
     "title": "أول وآخر موضع لقيمة",
     "topic": "Binary Search",
@@ -914,6 +752,24 @@
       "بحث واحد بس",
       "نسيان عدم الوجود",
       "الترقيم من 1 بدل 0"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "first-true-index",
+    "title": "أول موضع قيمته واحد",
+    "topic": "Binary Search",
+    "difficulty": "Easy",
+    "idea": "المصفوفة على شكل أصفار ثم واحدات، فالخاصية رتيبة ومكنبحث ثنائي على أول موضع قيمته 1.",
+    "solution": "left = 0 وright = n−1 وans = −1. طول ما left ≤ right: mid = (left+right)/2؛ لو a[mid] == 1 يبقى ans = mid وright = mid−1، وإلا left = mid+1. اطبع ans.",
+    "complexity": {
+      "time": "O(log n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "المرور الخطي",
+      "نسيان حالة كلها أصفار (−1)",
+      "التوقف عند أي واحد مش الأول"
     ],
     "status": "draft"
   },
@@ -968,6 +824,312 @@
       "حساب الساعات بالقسمة الصحيحة بدل السقف",
       "حد أدنى صفر",
       "الاعتماد على مجموع الموز"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "kth-in-multiplication-table",
+    "title": "العنصر رقم k في جدول الضرب",
+    "topic": "Binary Search",
+    "difficulty": "Hard",
+    "idea": "جدول الضرب n×n، والمطلوب رقم k بالترتيب. البحث الثنائي على القيمة: عدد الأرقام ≤ x في الجدول = مجموع min(n, x/i) لكل صف.",
+    "solution": "lo=1، hi=n·n. بينما lo<hi: mid؛ count = مجموع min(n, mid/i) لكل i من 1 لـn؛ لو count ≥ k فـhi=mid وإلا lo=mid+1.",
+    "complexity": {
+      "time": "O(n log n²)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "الاعتماد على توليد الجدول",
+      "العدّ الغلط للصفوف",
+      "حدود البحث الثنائي"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "kth-smallest-pair-distance",
+    "title": "الفرق رقم k بين أزواج",
+    "topic": "Binary Search",
+    "difficulty": "Medium",
+    "idea": "عدد الأزواج اللي فرقها ≤ d متزايد مع d، فممكن بحث ثنائي على قيمة الفرق. العدّ لكل d بيتم بمؤشرين على المصفوفة المرتبة في O(n).",
+    "solution": "رتّب المصفوفة. lo = 0، hi = a[n−1] − a[0]. لكل mid: عدّ الأزواج بفرق ≤ mid بمؤشرين (لكل j، حرّك i لحد a[j] − a[i] ≤ mid، وزوّد j−i). لو العدّ < k يبقى lo = mid+1، غير كده hi = mid. اطبع lo.",
+    "complexity": {
+      "time": "O(n log n + n log(maxDiff))",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "توليد كل الفروق وترتيبها — O(n² log n)",
+      "العدّ المزدوج للأزواج",
+      "حد أعلى غلط للبحث"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "kth-smallest-sorted-matrix",
+    "title": "العنصر رقم k في مصفوفة مرتبة صفوفًا وأعمدة",
+    "topic": "Binary Search",
+    "difficulty": "Hard",
+    "idea": "بدل تجميع كل العناصر وترتيبها، ابحث ثنائيًا على القيمة: عدّ كام عنصر ≤ منتصف القيمة (العدّ بيمشي من أسفل-يسار وبيتحرك بذكاء في O(n))، وقرّب على أصغر قيمة عددها ≥ k.",
+    "solution": "lo = a[0][0]، hi = a[n−1][n−1]. طول ما lo < hi: mid؛ count = عدد العناصر ≤ mid (ابدأ من (n−1, 0) وحرّك لفوق أو يمين)؛ لو count < k يبقى lo = mid+1، غير كده hi = mid. اطبع lo.",
+    "complexity": {
+      "time": "O(n log(max−min))",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "عدّ العناصر بمسح المصفوفة كلها — O(n²) في كل خطوة",
+      "حدود البحث غلط",
+      "نسيان إن التكرار بيتحسب (k على العناصر مش على القيم المختلفة)"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "kth-two-sorted-arrays",
+    "title": "العنصر رقم k في مصفوفتين مرتبتين",
+    "topic": "Binary Search",
+    "difficulty": "Hard",
+    "idea": "بدل ما ندمج، بنقسّم: ناخد i عنصر من الأولى وj = k − i من التانية بحيث الحد الفاصل يبقى صحيح، والبحث الثنائي على i بيوصل للقسمة الصح.",
+    "solution": "بحث ثنائي على i في [max(0, k−m), min(k, n)]: تحقق إن a[i−1] ≤ b[j] وb[j−1] ≤ a[i]. الجواب = max(a[i−1], b[j−1]).",
+    "complexity": {
+      "time": "O(log min(n, m))",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "الدمج الكامل O(n+m)",
+      "الخروج من الحدود عند i=0 أو j=0",
+      "حدود البحث الثنائي"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "lower-bound-index",
+    "title": "أول عنصر أكبر من أو يساوي",
+    "topic": "Binary Search",
+    "difficulty": "Easy",
+    "idea": "lower_bound هو أول موضع قيمته ≥ x، والبحث الثنائي بيحافظ على إن كل اللي قبله أصغر منه.",
+    "solution": "left = 0 وright = n. طول ما left < right: mid = (left+right)/2؛ لو a[mid] < x يبقى left = mid+1، وإلا right = mid. اطبع left (ممكن يكون n).",
+    "complexity": {
+      "time": "O(log n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "استخدام ≤",
+      "حد right = n−1",
+      "نسيان إن الجواب ممكن n"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "median-of-two-sorted-arrays",
+    "title": "وسيط مصفوفتين مرتبتين",
+    "topic": "Binary Search",
+    "difficulty": "Hard",
+    "idea": "بنقسّم المصفوفتين بحيث الشمال فيه نصف العناصر، والحد الفاصل لازم يحقق maxLeft ≤ minRight. البحث الثنائي على القسمة في المصفوفة الأصغر.",
+    "solution": "بحث ثنائي على i في [0, n]: j = (n+m+1)/2 − i؛ تحقق من الحد الفاصل؛ الوسيط = max(left) أو متوسطه مع min(right) حسب الزوجية.",
+    "complexity": {
+      "time": "O(log min(n, m))",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "الدمج الكامل",
+      "الخروج من الحدود عند 0 وn",
+      "حساب الوسيط للحالة الزوجية"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "min-in-rotated",
+    "title": "أصغر قيمة في مصفوفة مدورة",
+    "topic": "Binary Search",
+    "difficulty": "Easy",
+    "idea": "المصفوفة المدورة فيها نقطة دوران، وأصغر قيمة عندها. مقارنة المنتصف بآخر النطاق بتقولك أصغر قيمة في أي نص.",
+    "solution": "lo = 0، hi = n−1. طول ما lo < hi: mid؛ لو a[mid] > a[hi] يبقى lo = mid+1، غير كده hi = mid. الجواب a[lo].",
+    "complexity": {
+      "time": "O(log n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "المقارنة بأول عنصر بدل آخر النطاق",
+      "استخدام lo = mid فالحلقة متقفلش",
+      "مصفوفة غير مدورة — لازم ترجع العنصر الأول"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "min-index-in-rotated",
+    "title": "أصغر عنصر في مصفوفة مدوّرة",
+    "topic": "Binary Search",
+    "difficulty": "Medium",
+    "idea": "نقطة التدوير هي المكان اللي بيحصل فيه الهبوط. البحث الثنائي: لو a[mid] > a[hi] فالنقطة على اليمين، وإلا على الشمال.",
+    "solution": "lo=0، hi=n-1. بينما lo<hi: mid؛ لو a[mid] > a[hi] فـlo=mid+1 وإلا hi=mid. اطبع a[lo].",
+    "complexity": {
+      "time": "O(log n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "البحث الخطي O(n)",
+      "مقارنة بـa[lo] بدل a[hi]",
+      "التكرارات في المصفوفة"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "min-ship-capacity-days",
+    "title": "أقل سعة سفينة في عدد أيام",
+    "topic": "Binary Search",
+    "difficulty": "Medium",
+    "idea": "السعة بين أكبر وزن والمجموع الكلي، ودالة «ينفع في d يوم؟» متزايدة، فالبحث الثنائي على أصغر سعة تنفع.",
+    "solution": "lo = max(w)، hi = sum(w). بينما lo<hi: mid؛ احسب الأيام؛ لو ≤ d فـhi=mid وإلا lo=mid+1.",
+    "complexity": {
+      "time": "O(n log S)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "حد أدنى أصغر من أكبر وزن",
+      "نسيان إن الطلب الواحد لازم يتحمل",
+      "حساب الأيام غلط"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "search-insert-position",
+    "title": "موضع الإدخال في مصفوفة مرتبة",
+    "topic": "Binary Search",
+    "difficulty": "Easy",
+    "idea": "موضع الإدخال = lower_bound للقيمة، وبما إن العناصر مختلفة فلو القيمة موجودة lower_bound بيرجّع موضعها بالظبط.",
+    "solution": "بحث ثنائي على أول موضع a[mid] ≥ x؛ اطبع left + 1 (ترقيم من 1).",
+    "complexity": {
+      "time": "O(log n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "الطباعة بترقيم من 0",
+      "نسيان الحالة اللي x أكبر من كل العناصر (الجواب n+1)",
+      "استخدام الشرط الغلط"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "search-rotated-array",
+    "title": "البحث في مصفوفة مدوّرة",
+    "topic": "Binary Search",
+    "difficulty": "Medium",
+    "idea": "المصفوفة مرتبة ومدوّرة، فنص واحد من النصين بعد المنتصف مرتب. بنعرف النص المرتب ونشوف لو الهدف جواه، وإلا نروح للنص التاني.",
+    "solution": "lo=0، hi=n-1. بينما lo≤hi: mid؛ لو a[lo]≤a[mid] (الشمال مرتب): لو الهدف بين a[lo] وa[mid] فـhi=mid-1 وإلا lo=mid+1؛ وإلا (اليمين مرتب) نفس المنطق بالعكس.",
+    "complexity": {
+      "time": "O(log n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "الاعتماد على البحث العادي",
+      "الخلط بين نص مرتب ونص غير مرتب",
+      "الخروج من الحدود"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "ship-capacity",
+    "title": "سعة السفينة المطلوبة",
+    "topic": "Binary Search",
+    "difficulty": "Medium",
+    "idea": "السعة المطلوبة بين أكبر وزن وأكبر مجموع، ودالة «ينفع في d يوم؟» متزايدة في السعة، فالبحث الثنائي على أصغر سعة تنفع.",
+    "solution": "lo = max(w)، hi = sum(w). بينما lo < hi: mid؛ احسب عدد الأيام بجمع الأوزان لحد ما تتعدى mid؛ لو الأيام ≤ d فـhi = mid، وإلا lo = mid+1.",
+    "complexity": {
+      "time": "O(n log S)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "حد أدنى أصغر من أكبر وزن",
+      "الاعتماد على القسمة بالتساوي",
+      "نسيان إن الطلب لازم يتحمل في يوم واحد"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "smallest-square-root-ceil",
+    "title": "أصغر جذر تربيعي صحيح أعلى من n",
+    "topic": "Binary Search",
+    "difficulty": "Medium",
+    "idea": "الجذر التربيعي دالة متزايدة، فالبحث الثنائي على القيمة اللي مربعها ≥ n بيلاقي أصغر عدد صحيح كده.",
+    "solution": "lo = 0، hi = n. بينما lo < hi: mid = (lo+hi)/2؛ لو mid·mid ≥ n فـhi = mid، وإلا lo = mid+1. اطبع lo.",
+    "complexity": {
+      "time": "O(log n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "استخدام sqrt مع التقريب",
+      "الاعتماد على الجذر المربع الكامل بس",
+      "حد hi أصغر من الجواب"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "sqrt-floor",
+    "title": "الجذر التربيعي الصحيح",
+    "topic": "Binary Search",
+    "difficulty": "Easy",
+    "idea": "أكبر r بـr² ≤ n بيتحسب ببحث ثنائي على r في [0, n] من غير أي دالة عشري.",
+    "solution": "lo = 0 وhi = n وans = 0. لكل mid: لو mid·mid ≤ n يبقى ans = mid وlo = mid+1، وإلا hi = mid−1. اطبع ans.",
+    "complexity": {
+      "time": "O(log n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "mid·mid يتجاوز int",
+      "الاعتماد على sqrt العشرية",
+      "شرط < بدل ≤"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "study-plan",
+    "title": "أقل عدد أيام لخطة مذاكرة",
+    "topic": "Binary Search",
+    "difficulty": "سهل",
+    "idea": "مجموع أول d أيام = d/2 × (2a + (d−1)d) — متزايد مع d. عشان كده تقدر تعمل بحث ثنائي على عدد الأيام: لو المجموع بعد d أيام أقل من T، محتاج أيام أكتر.",
+    "solution": "لو a = 0 وd = 0 يبقى مستحيل (المجموع دايمًا صفر) → −1. غير كده ابحث ثنائيًا على d من 0 لحد حد أعلى آمن: احسب المجموع بصيغة المتتابعة الحسابية مع 64-بت، ولو ≥ T قلّل الحد الأعلى، وإلا زوّد الحد الأدنى.",
+    "complexity": {
+      "time": "O(log T)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "جمع الأيام واحد واحد — بطيء جدًا مع T = 10^18",
+      "الفيض في d×(2a+(d−1)d) مع أرقام 10^18 — لازم 64-بت أو فحص قبل الضرب",
+      "نسيان الحالة a = 0 وd = 0 (مستحيل)"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "two-sum-count-pairs",
+    "title": "عدد الأزواج بمجموع معيّن",
+    "topic": "Binary Search",
+    "difficulty": "Medium",
+    "idea": "بنمر مرة واحدة وبنسأل عن (k − a[i]) في العدّاد، فكل زوج بيتحسب مرة واحدة بس — من غير تكرار.",
+    "solution": "عدّاد تكرارات. لكل عنصر: زوّد العدّاد على (k − a[i])، وبعدها زوّد تكرار a[i].",
+    "complexity": {
+      "time": "O(n)",
+      "memory": "O(n)"
+    },
+    "pitfalls": [
+      "عدّ الزوج مرتين",
+      "إضافة العنصر للعدّاد قبل السؤال",
+      "نسيان التكرارات المتساوية"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "upper-bound-index",
+    "title": "أول موضع أكبر من قيمة",
+    "topic": "Binary Search",
+    "difficulty": "Easy",
+    "idea": "upper_bound هو أول موضع قيمته > x (مش ≥)، فالمقارنة في البحث الثنائي لازم تكون ≤.",
+    "solution": "left = 0 وright = n. طول ما left < right: mid = (left+right)/2؛ لو a[mid] ≤ x يبقى left = mid+1، وإلا right = mid. اطبع left.",
+    "complexity": {
+      "time": "O(log n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "استخدام < فيرجّع lower_bound",
+      "حد right = n−1",
+      "نسيان إن الجواب ممكن n"
     ],
     "status": "draft"
   }

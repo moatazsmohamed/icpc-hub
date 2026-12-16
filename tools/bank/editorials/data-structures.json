@@ -2607,5 +2607,455 @@
       "نسيان القيم المتكررة (فرق 0)"
     ],
     "status": "draft"
+  },
+  {
+    "slug": "min-of-array",
+    "title": "أصغر قيمة في المصفوفة",
+    "topic": "Data Structures",
+    "difficulty": "Easy",
+    "idea": "أصغر قيمة بتتلاقى بمرور واحد، والأهم تهيّئها بأول عنصر مش بصفر — لأن كل القيم ممكن تكون موجبة أو كلها سالبة.",
+    "solution": "minVal = a[0]. لكل عنصر: لو أصغر، حدّث. اطبع minVal.",
+    "complexity": {
+      "time": "O(n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "التهيئة بصفر مع قيم موجبة",
+      "نسيان القيم السالبة",
+      "ترتيب المصفوفة بلا داعي"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "min-stack-operations",
+    "title": "أصغر قيمة في المكدس",
+    "topic": "Data Structures",
+    "difficulty": "Easy",
+    "idea": "محتاج min في أي لحظة مع push/pop. الحل مكدّس مساعد بيحتفظ بأصغر قيمة لحد كل مستوى، فالقمة بتديك الأصغر الحالي.",
+    "solution": "مكدّس رئيسي ومكدّس min. push: ضيف في الرئيسي، وضيف min(x, قمة min) في المساعد. pop: اسحب من الاتنين. min: قمة المساعد.",
+    "complexity": {
+      "time": "O(1) لكل عملية",
+      "memory": "O(n)"
+    },
+    "pitfalls": [
+      "حساب الأصغر بالمرور في كل مرة",
+      "نسيان السحب من المكدّس المساعد",
+      "عدم تحديث الأصغر عند pop"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "minimum-and-maximum-value",
+    "title": "أصغر وأكبر قيمة",
+    "topic": "Data Structures",
+    "difficulty": "Easy",
+    "idea": "الاتنين بيتحسبوا في مرور واحد بتهيئة من أول عنصر، والمقارنة بتحدّث الأصغر والأكبر مع بعض.",
+    "solution": "minVal = maxVal = a[0]. لكل عنصر: حدّث الاتنين. اطبع minVal و maxVal.",
+    "complexity": {
+      "time": "O(n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "التهيئة بصفر",
+      "الاعتماد على ترتيب المصفوفة",
+      "نسيان حالة كل القيم متساوية"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "minimum-index-sum-of-two-lists",
+    "title": "أقل مجموع مواضع لكلمات مشتركة",
+    "topic": "Data Structures",
+    "difficulty": "Easy",
+    "idea": "المطلوب الكلمة المشتركة بأقل مجموع مواضع، فبنحفظ موضع كل كلمة في القائمة الأولى، وبعدها لكل كلمة في التانية نحسب مجموع المواضع وناخد الأقل.",
+    "solution": "map من كلمة لموضعها في القائمة الأولى. لكل كلمة في التانية: لو موجودة، احسب الموضع + موضعها وحدّث الأفضل.",
+    "complexity": {
+      "time": "O(n + m)",
+      "memory": "O(n)"
+    },
+    "pitfalls": [
+      "عدّ الكلمات المكررة كأنها مختلفة",
+      "نسيان إن الموضع من 0",
+      "الاعتماد على ترتيب القوائم"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "minimum-of-a-queue",
+    "title": "أصغر قيمة في طابور",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "idea": "الطابور FIFO، فالسحب من الأول — وده اللي بيصعّب تتبع الأصغر. الحل deque بيحتفظ بالقيم بترتيب متزايد، فمقدمته أصغر قيمة حاليًا.",
+    "solution": "طابور عادي + deque للمينيمم: push: شيل من آخر الـdeque كل قيمة أكبر من الجديدة، وضيف الجديدة. pop: لو القيمة المسحوبة == مقدمة الـdeque، اسحبها. min: مقدمة الـdeque.",
+    "complexity": {
+      "time": "O(1) لكل عملية (بمتوسط)",
+      "memory": "O(n)"
+    },
+    "pitfalls": [
+      "حساب الأصغر بالمرور",
+      "نسيان سحب المينيمم لما القيمة تخرج",
+      "عدم الحفاظ على الترتيب المتزايد"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "minimum-operations-to-equalize",
+    "title": "أقل عمليات لتساوي العناصر",
+    "topic": "Data Structures",
+    "difficulty": "Easy",
+    "idea": "العملية بتزوّد عنصر واحد بواحد، فالتساوي الأمثل هو الوصول لأكبر عنصر (مش الأصغر) — لأن الزيادة بس. والعمليات = مجموع (max − a[i]).",
+    "solution": "maxVal = أكبر عنصر. اطبع مجموع (maxVal − a[i]).",
+    "complexity": {
+      "time": "O(n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "الاعتماد على أصغر عنصر",
+      "نسيان إن الزيادة بس",
+      "عدّ العناصر بدل الفروق"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "minimum-swaps-to-sort",
+    "title": "أقل تبديلات لترتيب تبديل",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "idea": "في تبديل من 1 لـn، أي دورة طولها L محتاجة L−1 تبديل. فالجواب = مجموع (طول الدورة − 1) على كل الدواير.",
+    "solution": "علّم المواضع المتزارة. لكل موضع غير متزار: امشي على الدورة (i → a[i]) واحسب طولها L، وزوّد L−1.",
+    "complexity": {
+      "time": "O(n)",
+      "memory": "O(n)"
+    },
+    "pitfalls": [
+      "عدّ الدورة كأنها محتاجة L تبديل",
+      "نسيان إن التبديل بيتحسب مرة لكل دورة",
+      "الاعتماد على قيم خارج 1..n"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "missing-number",
+    "title": "العدد الناقص",
+    "topic": "Data Structures",
+    "difficulty": "Easy",
+    "idea": "الأعداد من 1 لـn ومجموعها معروف، فالمجموع الكلي ناقص مجموع المصفوفة بيدي الناقص في خطوة.",
+    "solution": "total = n(n+1)/2، sum = مجموع المصفوفة. اطبع total − sum.",
+    "complexity": {
+      "time": "O(n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "استخدام صيغة غلط",
+      "overflow في الضرب",
+      "نسيان إن المصفوفة فيها n−1 عنصر"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "missing-number-in-sequence",
+    "title": "العدد الناقص في تسلسل",
+    "topic": "Data Structures",
+    "difficulty": "Easy",
+    "idea": "نفس فكرة المجموع: الأعداد من 1 لـn وواحد ناقص، فالمجموع الكلي ناقص مجموع الموجود هو الجواب.",
+    "solution": "اطبع n(n+1)/2 − مجموع المصفوفة.",
+    "complexity": {
+      "time": "O(n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "الاعتماد على ترتيب المصفوفة",
+      "overflow",
+      "الخلط بين n وطول المصفوفة"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "most-frequent-value",
+    "title": "القيمة الأكثر تكرارًا",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "idea": "القاموس بيدّي التكرارات، وعند التعادل المطلوب أصغر قيمة، فالتحديث بيحصل لما التكرار أكبر أو متساوي مع قيمة أصغر.",
+    "solution": "قاموس تكرارات. امشي على المفاتيح وحدّث الأفضل بالشرطين. اطبع الأفضل.",
+    "complexity": {
+      "time": "O(n)",
+      "memory": "O(n)"
+    },
+    "pitfalls": [
+      "تحديث الأفضل عند التعادل بدون مقارنة القيمة",
+      "الاعتماد على ترتيب المصفوفة",
+      "نسيان القيم السالبة"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "move-zeroes-end",
+    "title": "تحريك الأصفار للآخر",
+    "topic": "Data Structures",
+    "difficulty": "Easy",
+    "idea": "مؤشر كتابة بيتقدّم مع كل عنصر غير صفر، والأصفار بتتجاهل. بعد المرور، باقي المصفوفة بيتصفّر — والترتيب بيتحفظ تلقائيًا.",
+    "solution": "w = 0. لكل عنصر: لو ≠ 0، a[w] = العنصر و w++. بعدها املا من w لآخر المصفوفة بأصفار.",
+    "complexity": {
+      "time": "O(n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "الاعتماد على ترتيب بعد الفرز",
+      "عدم ملء الباقي بأصفار",
+      "نسيان إن الترتيب النسبي مهم"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "move-zeros-to-the-end",
+    "title": "تحريك الأصفار للنهاية",
+    "topic": "Data Structures",
+    "difficulty": "Easy",
+    "idea": "نفس الفكرة: مؤشر كتابة، ونقل العناصر غير الصفرية بالترتيب، وبعدها تصفير الباقي.",
+    "solution": "w = 0. لكل عنصر غير صفر: انقله لـw و w++. بعدها صفّر من w للنهاية.",
+    "complexity": {
+      "time": "O(n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "عدم ملء الباقي",
+      "الاعتماد على الفرز",
+      "نسيان الترتيب النسبي"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "next-greater-element",
+    "title": "العنصر الأكبر التالي",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "idea": "لكل عنصر محتاج أقرب أكبر على اليمين، فمكدّس تنازلي بيحل ده في مرور واحد: لما نلاقي عنصر أكبر من قمة المكدّس، القمة دي لقيت جوابها.",
+    "solution": "مكدّس مؤشرات. لكل i: بينما المكدّس مش فاضي وa[i] > a[قمة]، الجواب[قمة] = a[i] واسحب. ضيف i. الباقي في المكدّس جوابه -1.",
+    "complexity": {
+      "time": "O(n)",
+      "memory": "O(n)"
+    },
+    "pitfalls": [
+      "الاعتماد على أكبر عنصر عام",
+      "نسيان العناصر اللي ملهاش جواب (-1)",
+      "الاعتماد على O(n²)"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "next-greater-element-right",
+    "title": "أقرب أكبر على اليمين",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "idea": "المطلوب أقرب أكبر (مش أي أكبر)، فالمكدّس التنازلي بيمنع القيم الأصغر من حجب الأقرب: كل قمة بتلاقي أول أكبر منها على اليمين.",
+    "solution": "مكدّس. لكل i: بينما a[i] > a[قمة]، سجّل a[i] كجواب للقمة واسحب. ضيف i. الباقي -1.",
+    "complexity": {
+      "time": "O(n)",
+      "memory": "O(n)"
+    },
+    "pitfalls": [
+      "الاعتماد على أكبر قيمة في المصفوفة",
+      "الاعتماد على المسح للخلف لكل عنصر",
+      "نسيان العناصر اللي ملهاش جواب"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "pair-of-positions-summing-to-target",
+    "title": "موضعان مجموعهما الهدف",
+    "topic": "Data Structures",
+    "difficulty": "Easy",
+    "idea": "بنحفظ لكل قيمة الموضع اللي شفناه فيه، فلكل عنصر بنسأل لو (الهدف − القيمة) اتشافت قبل كده.",
+    "solution": "map من قيمة لموضعها (من 1). لكل عنصر: لو (k − a[i]) موجود، اطبع الموضعين واقف. وإلا خزّن موضع a[i].",
+    "complexity": {
+      "time": "O(n)",
+      "memory": "O(n)"
+    },
+    "pitfalls": [
+      "استخدام نفس الموضع مرتين",
+      "نسيان الترقيم من 1",
+      "الاعتماد على ترتيب المصفوفة"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "partition-labels-lengths",
+    "title": "أطوال أجزاء النص",
+    "topic": "Data Structures",
+    "difficulty": "Easy",
+    "idea": "كل جزء لازم يحتوي كل ظهور لحروفه، فآخر موضع لكل حرف بيحدد نهاية الجزء. بنمشي ونوسّع النهاية، ولما نوصلها نقفل الجزء.",
+    "solution": "آخر موضع لكل حرف. start = 0، end = 0. لكل i: end = max(end, last[s[i]])؛ لو i == end: ضيف الطول وابدأ من i+1.",
+    "complexity": {
+      "time": "O(n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "الاعتماد على أول ظهور",
+      "عدم توسيع النهاية",
+      "نسيان الجزء الأخير"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "point-update-range-sum",
+    "title": "تحديث نقطي واستعلام مجموع",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "idea": "تحديث عنصر بيغيّر كل المجاميع اللي بعده، فالمصفوفة العادية بتخلي الاستعلام O(n). شجرة فينويك (BIT) بتخلي التحديث والاستعلام O(log n).",
+    "solution": "BIT بحجم n. التحديث: زوّد الفرق (الجديد − القديم) على كل المواضع i += i & −i. الاستعلام: مجموع البادئة بجمع a[i] مع i −= i & −i، والمدى = prefix(r) − prefix(l−1).",
+    "complexity": {
+      "time": "O(log n) لكل عملية",
+      "memory": "O(n)"
+    },
+    "pitfalls": [
+      "تحديث المصفوفة فقط بدون BIT",
+      "نسيان l−1 في المدى",
+      "الترقيم من صفر مع BIT (بيبدأ من 1)"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "prefix-sum-range-query",
+    "title": "استعلام مجموع مدى",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "idea": "مجموع أي مدى = مجموع البادئة لحد r ناقص البادئة لحد l−1، فبعد حساب البادئات مرة واحدة كل استعلام O(1).",
+    "solution": "prefix[0] = 0، وprefix[i] = prefix[i-1] + a[i]. لكل استعلام: prefix[r] − prefix[l-1].",
+    "complexity": {
+      "time": "O(n + q)",
+      "memory": "O(n)"
+    },
+    "pitfalls": [
+      "حساب المجموع من الأول لكل استعلام",
+      "نسيان l−1",
+      "الترقيم من صفر بدل واحد"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "prefix-xor-queries",
+    "title": "استعلامات XOR لبادئة",
+    "topic": "Data Structures",
+    "difficulty": "Easy",
+    "idea": "XOR البادئة عنده نفس خاصية الطرح: XOR من l لـr = prefix[r] XOR prefix[l−1]، لأن القيم المشتركة بتتلغي.",
+    "solution": "prefix[i] = prefix[i-1] ^ a[i]. لكل استعلام: prefix[r] ^ prefix[l-1].",
+    "complexity": {
+      "time": "O(n + q)",
+      "memory": "O(n)"
+    },
+    "pitfalls": [
+      "استخدام الطرح بدل XOR",
+      "نسيان l−1",
+      "الترقيم من صفر"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "prefix-xor-range-query",
+    "title": "استعلام XOR لمدى",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "idea": "نفس خاصية البادئة: XOR المدى = XOR البادئة r مع البادئة l−1، لأن كل قيمة ظاهرة مرتين بتتلغي.",
+    "solution": "prefix[i] = prefix[i-1] ^ a[i]. لكل استعلام: prefix[r] ^ prefix[l-1].",
+    "complexity": {
+      "time": "O(n + q)",
+      "memory": "O(n)"
+    },
+    "pitfalls": [
+      "نسيان l−1",
+      "الاعتماد على الجمع",
+      "الترقيم من صفر"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "previous-smaller-element-left",
+    "title": "أقرب أصغر على الشمال",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "idea": "لكل عنصر عايز أقرب أصغر على الشمال، فمكدّس تصاعدي بيمشي من الشمال: بنسحب كل قيمة أكبر أو تساوي العنصر الحالي، والباقي في القمة هو أقرب أصغر.",
+    "solution": "مكدّس مؤشرات. لكل i: بينما المكدّس مش فاضي وa[قمة] ≥ a[i]، اسحب. الجواب[i] = قمة المكدّس أو -1، وبعدها ضيف i.",
+    "complexity": {
+      "time": "O(n)",
+      "memory": "O(n)"
+    },
+    "pitfalls": [
+      "استخدام > بدل ≥ فبيطلع قيمة مساوية",
+      "الاعتماد على المسح للخلف لكل عنصر",
+      "نسيان -1"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "product-of-others-per-position",
+    "title": "حاصل ضرب باقي العناصر",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "idea": "القسمة ممنوعة (وفيها أصفار)، فبنستخدم حاصل ضرب البادئات واللواحق: الناتج عند i = (حاصل ضرب اللي قبله) × (حاصل ضرب اللي بعده).",
+    "solution": "prefix[i] = حاصل ضرب أول i−1 عنصر، وsuffix[i] = حاصل ضرب العناصر بعد i. الجواب[i] = prefix[i] × suffix[i].",
+    "complexity": {
+      "time": "O(n)",
+      "memory": "O(n) أو O(1) بحساب اللواحق في مصفوفة الناتج"
+    },
+    "pitfalls": [
+      "القسمة على العنصر (بيفشل مع الأصفار)",
+      "نسيان العناصر الأولى والأخيرة",
+      "overflow لو الأرقام كبيرة"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "queue-simulate",
+    "title": "محاكاة طابور",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "idea": "الطابور FIFO، فبنستخدم deque: push في الآخر، pop من الأول، front بيقرأ الأول. كل العمليات O(1).",
+    "solution": "deque فاضي. لكل أمر: push → ضيف في الآخر؛ pop → اسحب من الأول؛ front → اطبع الأول.",
+    "complexity": {
+      "time": "O(q)",
+      "memory": "O(q)"
+    },
+    "pitfalls": [
+      "استخدام مكدّس (LIFO)",
+      "الخلط بين الأول والآخر",
+      "الوصول لطابور فاضي"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "queue-using-two-stacks",
+    "title": "طابور بمكدسين",
+    "topic": "Data Structures",
+    "difficulty": "Easy",
+    "idea": "مكدسين: واحد للدفع (in) وواحد للسحب (out). لما نحتاج سحب وout فاضي، ننقل كل العناصر من in لـout — كده ترتيبها بيتعكس وتبقى FIFO.",
+    "solution": "push: ضيف في in. pop: لو out فاضي، انقل كل in لـout؛ بعدها اسحب من out.",
+    "complexity": {
+      "time": "O(1) متوسط لكل عملية (النقل بيحصل مرة لكل عنصر)",
+      "memory": "O(n)"
+    },
+    "pitfalls": [
+      "النقل كل مرة بدل مرة واحدة",
+      "الاعتماد على مكدّس واحد",
+      "نسيان نقل العناصر المتبقية"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "queue-with-two-stacks",
+    "title": "طابور بمكدسين (نسخة تانية)",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "idea": "نفس الفكرة: in للسحب وout للدفع. كل عنصر بيتنقل مرة واحدة، فمتوسط التكلفة لكل عملية ثابت.",
+    "solution": "push في in. pop: لو out فاضي انقل كل عناصر in لـout، وبعدها اسحب من out واطبع.",
+    "complexity": {
+      "time": "O(1) متوسط",
+      "memory": "O(n)"
+    },
+    "pitfalls": [
+      "النقل في كل pop",
+      "نسيان الترتيب بعد النقل",
+      "الاعتماد على مكدّس واحد"
+    ],
+    "status": "draft"
   }
 ]

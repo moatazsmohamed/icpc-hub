@@ -1904,5 +1904,149 @@
       "نسيان إن المدى فيه n+1 عدد"
     ],
     "status": "draft"
+  },
+  {
+    "slug": "nth-fibonacci-mod",
+    "title": "فيبوناتشي بأس لوغاريتمي",
+    "topic": "Math",
+    "difficulty": "Hard",
+    "idea": "n كبير جدًا فالتكرار العادي مستحيل. الحل أُس المصفوفة: [[1,1],[1,0]]^n بيدي F(n+1) و F(n)، والأُس بيتم في O(log n).",
+    "solution": "استخدم الأُس السريع على المصفوفة 2×2 مع modulo 1e9+7. العنصر [0][1] من الناتج هو F(n).",
+    "complexity": {
+      "time": "O(log n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "عدم أخذ modulo في ضرب المصفوفات",
+      "الخلط بين ترتيب العناصر",
+      "نسيان الحالتين n = 0 و n = 1"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "pascal-triangle-row",
+    "title": "صف في مثلث باسكال",
+    "topic": "Math",
+    "difficulty": "Easy",
+    "idea": "كل صف بيتبني من اللي قبله، وعناصر الصف n هي معاملات (n−1 choose k). فممكن نبنيه بالجمع أو نحسب كل عنصر بالتوافيق.",
+    "solution": "row = [1]. لكل i من 1 لـ n−1: row = [1] + [row[k-1] + row[k] for k in 1..len-1] + [1]. اطبع الصف.",
+    "complexity": {
+      "time": "O(n²) بالبناء، وO(n) بمعاملات التوافيق",
+      "memory": "O(n)"
+    },
+    "pitfalls": [
+      "ترقيم الصفوف من صفر بدل واحد",
+      "نسيان الأطراف (1)",
+      "الاعتماد على int صغير فبيحصل overflow"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "perfect-square-check",
+    "title": "هل العدد مربع كامل",
+    "topic": "Math",
+    "difficulty": "Easy",
+    "idea": "المربع الكامل جذره التربيعي عدد صحيح، فبنحسب الجذر ونتحقق من الضرب الفعلي — الأهم إننا ما نعتمدش على الدقة العشرية لوحدها.",
+    "solution": "r = floor(sqrt(n)). اطبع YES لو r×r == n، وإلا NO. (الصفر مربع كامل.)",
+    "complexity": {
+      "time": "O(1)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "الاعتماد على sqrt العشرية بدون تحقق",
+      "نسيان الصفر",
+      "استخدام مرور على كل الأعداد لحد n"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "polygon-area-doubled",
+    "title": "مساحة المضلع مضروبة في 2",
+    "topic": "Math",
+    "difficulty": "Medium",
+    "idea": "صيغة الحذاء (Shoelace) بتحسب ضعف المساحة كمجموع تقاطعي بين كل رأس واللي بعده، والناتج عدد صحيح دايمًا مع الإحداثيات الصحيحة.",
+    "solution": "sum = Σ (x_i × y_{i+1} − x_{i+1} × y_i) لكل الأضلاع مع إغلاق المضلع. الجواب = |sum|.",
+    "complexity": {
+      "time": "O(n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "نسيان إغلاق المضلع (آخر رأس مع الأول)",
+      "قسمة الناتج على 2 (المطلوب الضعف)",
+      "نسيان القيمة المطلقة"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "power-mod",
+    "title": "الأس مع باقي القسمة",
+    "topic": "Math",
+    "difficulty": "Medium",
+    "idea": "الأس السريع بيبني a^b من نص الأس: لو b زوجي فـ(a^(b/2))²، ولو فردي فضرب a زيادة. كل خطوة بتاخد modulo فالأعداد تفضل صغيرة.",
+    "solution": "result = 1، base = a % m. بينما b > 0: لو b فردي result = result×base % m؛ base = base×base % m؛ b /= 2. اطبع result.",
+    "complexity": {
+      "time": "O(log b)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "الاعتماد على حساب a^b كامل",
+      "عدم أخذ modulo في كل خطوة",
+      "نسيان الحالة b = 0 (الجواب 1)"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "power-mod-fast",
+    "title": "الأس السريع",
+    "topic": "Math",
+    "difficulty": "Medium",
+    "idea": "نفس الأس السريع: كل بت في الأس بيتضاعف الأساس، فبنمر على بتات b من الأقل أهمية ونضرب في الناتج لما البت يبقى 1.",
+    "solution": "result = 1، base = a % m. بينما b > 0: لو (b & 1) result = result×base % m؛ base = base×base % m؛ b >>= 1. اطبع result.",
+    "complexity": {
+      "time": "O(log b)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "الاعتماد على pow المكتبية فبتفيض",
+      "عدم أخذ modulo",
+      "نسيان حالة m = 1 (الجواب 0)"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "product-mod",
+    "title": "حاصل الضرب مع باقي القسمة",
+    "topic": "Math",
+    "difficulty": "Easy",
+    "idea": "حاصل الضرب بيكبر بسرعة، فبناخد modulo بعد كل ضربة — وده صحيح لأن الباقي بيتوزع على الضرب.",
+    "solution": "result = 1. لكل عنصر: result = result × a[i] % 1e9+7. اطبع result.",
+    "complexity": {
+      "time": "O(n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "الاعتماد على حاصل الضرب كامل",
+      "بدء الناتج من صفر",
+      "نسيان المصفوفة الفاضية (حاصل الضرب 1)"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "product-of-array-elements",
+    "title": "حاصل ضرب عناصر المصفوفة",
+    "topic": "Math",
+    "difficulty": "Easy",
+    "idea": "نفس حاصل الضرب مع modulo في كل خطوة، والبداية من 1 لأنها العنصر المحايد في الضرب.",
+    "solution": "result = 1. لكل عنصر: result = result × a[i] % 1e9+7. اطبع result.",
+    "complexity": {
+      "time": "O(n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "البداية من 0",
+      "عدم أخذ modulo",
+      "الاعتماد على int صغير"
+    ],
+    "status": "draft"
   }
 ]

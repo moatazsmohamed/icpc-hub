@@ -1,17 +1,14 @@
 <div align="center">
 
-<!-- اللوجو الكامل (public/brand/icpc-hub-logo.png) بييجي مع PR الهوية #5.
-     لحد ما يتمرّج، بنستخدم علامة المشروع الموجودة في public/favicon-512.png.
-     بعد الدمج: استبدل السطر اللي تحت بـ public/brand/icpc-hub-logo.png -->
-<img src="public/favicon-512.png" alt="ICPC Hub" width="84" />
+<img src="public/brand/icpc-hub-logo.png" alt="ICPC Hub" width="120" />
 
 # ICPC Hub
 
 **منصة واحدة بتمشي مع المتسابق من أول تدريب لحد المسابقة.**
 
 [![Judge Hackathon 2026](https://img.shields.io/badge/Judge_Hackathon-2026-6E56CF?style=flat-square)](#)
-[![React 18](https://img.shields.io/badge/React-18-61DAFB?style=flat-square&logo=react&logoColor=white)](#)
-[![Vite 5](https://img.shields.io/badge/Vite-5-646CFF?style=flat-square&logo=vite&logoColor=white)](#)
+[![React 19](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=white)](#)
+[![Vite 8](https://img.shields.io/badge/Vite-8-646CFF?style=flat-square&logo=vite&logoColor=white)](#)
 [![Node 20+](https://img.shields.io/badge/Node-%E2%89%A520-339933?style=flat-square&logo=node.js&logoColor=white)](#)
 [![Express 4](https://img.shields.io/badge/Express-4-000000?style=flat-square&logo=express&logoColor=white)](#)
 [![Supabase](https://img.shields.io/badge/Supabase-Postgres_%2B_Auth-3ECF8E?style=flat-square&logo=supabase&logoColor=white)](#)
@@ -47,13 +44,13 @@ ICPC Hub منصة واحدة، عربي RTL، فيها الرحلة كاملة �
 | **تدريب** | بنك مسائل على 9 مواضيع بفلترة بالموضوع والمستوى وبحث ونسبة حل، وصفحة حل فيها البيان والعينات والقيود، محرر كود، وتلميحات 3 مستويات بخصم 0/10/20%، وتصحيح على تستات المسألة المنشورة. وبنك المسائل ثنائي اللغة (بيان ومدخلات ومخرجات وقيود وشرح لكل مثال) مع زرار تبديل عربي/إنجليزي في صفحة الحل. الأعداد الحقيقية من `GET /api/stats` | `src/pages/ProblemBank.jsx` · `src/pages/ProblemSolve.jsx` · `server/src/routes/problems.js` · `server/src/routes/submissions.js` |
 | **تحليل (فرق)** | لوحة المدرب: أعضاء نشطين، متوسط نسبة القبول، خريطة إتقان المواضيع لكل عضو، تنبيهات مولّدة من بيانات التدريب، نشاط الأسبوع، وترتيب الفريق | `src/pages/CoachDashboard.jsx` · `server/src/routes/teams.js` · `server/src/lib/` |
 | **محاكاة** | مسابقة بتايمر من وقت البداية والنهاية الحقيقيين، لوحة نتائج ICPC (+20 دقيقة لكل محاولة غلط، وتجميد آخر `freeze_minutes`)، تغذية آخر التسليمات كل 10 ثواني، وحالة كل مسألة | `src/pages/LiveContest.jsx` · `server/src/routes/contests.js` · `contestFeed.js` · `leaderboard.js` |
-| **مجتمع** | مراجعات بين الزملاء على الحلول. الـ API موجود، والشاشة لسه معلّمة «قريبًا» على اللاندنج | `server/src/routes/reviews.js` |
+| **مجتمع** | صفحة المجتمع (إعلانات المدرب وأسئلة المسائل) مرتبطة بالفيد والمراجعات، ومن غير «قريبًا». كل مساراتها محتاجة تسجيل دخول | `src/pages/Community.jsx` · `server/src/routes/community.js` · `server/src/routes/reviews.js` |
 
 ## الستاك
 
 | الطبقة | التقنية |
 | --- | --- |
-| الواجهة | React 18 · Vite 5 · React Router 6 · CodeMirror 6 (`@uiw/react-codemirror`) |
+| الواجهة | React 19 · Vite 8 · React Router 7 · CodeMirror 6 (`@uiw/react-codemirror`) |
 | الـ API | Node 20+ · Express 4 · zod للفاليديشن · helmet · express-rate-limit |
 | البيانات والمصادقة | Supabase: Postgres + Auth (إيميل وباسورد) + RLS على كل جدول |
 | التصحيح | خدمة judge مستقلة على Docker sandbox (C++17 · Python · Java). Piston مقفول افتراضيًا (`JUDGE_FALLBACK_TO_PISTON=0`) ومش بديل شغال |
@@ -91,7 +88,7 @@ cd server
 cp .env.example .env      # SUPABASE_URL · SUPABASE_ANON_KEY · SUPABASE_SERVICE_ROLE_KEY · JUDGE_SERVICE_TOKEN
 npm install
 npm run dev               # http://localhost:8787
-curl localhost:8787/healthz
+curl localhost:8787/api/health   # أو /healthz — نفس الرد: {"ok":true}
 npm test
 ```
 

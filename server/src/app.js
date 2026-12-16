@@ -173,7 +173,10 @@ export function createApp() {
   // 7) المسارات
   // ---------------------------------------------------------------------------
   app.use(metricsMiddleware);
+  // صحة الخدمة: /healthz و /api/health بنفس المعالج. التاني هو اللي مكتوب في
+  // وثائق التشغيل وفي إشارات المراقبة، والأول فضل زي ما هو عشان أي حد بيراقبه.
   app.use('/healthz', healthRouter);
+  app.use('/api/health', healthRouter);
   app.use('/api/features', featuresRouter);
   app.use('/api/stats', statsRouter);
   app.use('/api/resources', resourcesRouter);
@@ -204,6 +207,7 @@ export function createApp() {
       version: '0.1.0',
       endpoints: [
         '/healthz',
+        '/api/health',
         '/api/features',
         '/api/auth',
         '/api/problems',

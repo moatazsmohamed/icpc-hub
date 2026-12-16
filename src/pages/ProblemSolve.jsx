@@ -13,6 +13,7 @@ import { freshCodeBuffers } from '../lib/uiMaps.js';
 import { lazyWithRetry } from '../lib/lazyChunk.js';
 import { resolveSubmissionContest } from '../lib/contestContext.js';
 import { verdictHelp } from '../lib/verdictHelp.js';
+import { reportIssueUrl } from '../lib/reportProblem.js';
 
 // المحرر (CodeMirror + لغات) بيتحمّل لما الصفحة تكون ظاهرة: البيان والعدادات
 // بيظهروا فورًا، والمحرر بيلحقه. قبل كده كان بيقعد في نفس الحزمة (650KB).
@@ -323,6 +324,15 @@ export default function ProblemSolve() {
               {t(tag)}
             </span>
           ))}
+          <a
+            className="btn btn--ghost btn--sm"
+            href={reportIssueUrl({ slug: problem.slug ?? id, code: problem.code, title: problem.title })}
+            target="_blank"
+            rel="noopener noreferrer"
+            title={t('بلغ عن مسألة')}
+          >
+            {t('بلغ عن مسألة')}
+          </a>
         </div>
       </div>
 

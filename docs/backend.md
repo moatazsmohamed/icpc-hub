@@ -33,7 +33,7 @@ curl localhost:8787/healthz
 
 | المسار | الطريقة | مين | بيعمل إيه |
 | --- | --- | --- | --- |
-| `/healthz` | GET | أي حد | `{ok}` بس؛ تفاصيل الـ judge والطابور خلف `JUDGE_STATUS_TOKEN` |
+| `/healthz` · `/api/health` | GET | أي حد | نفس المعالج: 200 مع `{ok:true}` لو قاعدة البيانات ردّت، و503 مع `{ok:false}` لو وقعت. تفاصيل الـ judge والطابور خلف `JUDGE_STATUS_TOKEN` |
 | `/api/features` | GET | أي حد | أعلام التشغيل (مراجعة الكود، محرك الـ judge، حدود التسليم) — مفيش أي سر |
 | `/api/auth/register` | POST | أي حد | تسجيل `student` دايمًا + تأكيد إيميل؛ مفيش جلسة، ورد واحد لكل الحالات |
 | `/api/auth/login` | POST | أي حد | دخول + قفل بعد 5 محاولات فاشلة |

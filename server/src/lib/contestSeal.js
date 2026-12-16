@@ -146,3 +146,48 @@ export function dropSealedNodes(nodes, sealedIds) {
   if (!(sealedIds instanceof Set) || sealedIds.size === 0) return list;
   return list.filter((node) => !sealedIds.has(node?.id));
 }
+
+/**
+ * مسائل المسابقات الشغالة دلوقتي (بين البداية والنهاية).
+ *
+ * ليه؟ القفل بيحمي المسألة قبل البداية، بس الشرح (editorial) بيفضل ظاهر
+ * أثناء المسابقة الجارية: أي متسابق يفتح صفحة المسألة ويقرا الفكرة والحل
+ * خطوة بخطوة. التلميحات مقفولة بمستوى مفتوح، والشرح لازم يبقى مقفول طول
+ * ما المسابقة شغالة (وبيرجع بعد النهاية).
+ */
+export function runningContestProblemIds({ contests = [], contestProblems = [], now = Date.now() } = {}) {
+  const t = typeof now === 'number' ? now : new Date(now).getTime();
+  const running = new Set(
+    contests
+      .filter((contest) => {
+        const start = Date.parse(contest?.start_time ?? '');
+        const end = Date.parse(contest?.end_time ?? '');
+        return Number.isFinite(start) && Number.isFinite(end) && start <= t && t <= end;
+      })
+      .map((contest) => contest.id),
+  );
+  const ids = new Set();
+  for (const link of contestProblems) {
+    if (running.has(link.contest_id)) ids.add(link.problem_id);
+  }
+  return ids;
+}
+
+/** نفس الفكرة لكن بجمع الحقائق من الداتابيز (service role). */
+export async function loadRunningContestProblemIds(supabase, { now = Date.now() } = {}) {
+  const iso = new Date(now).toISOString();
+  const { data: contests, error } = await supabase
+    .from('contests')
+    .select('id, start_time, end_time')
+    .lte('start_time', iso)
+    .gte('end_time', iso);
+  if (error) throw error;
+  const ids = (contests ?? []).map((contest) => contest.id);
+  if (!ids.length) return new Set();
+  const { data: links, error: linkError } = await supabase
+    .from('contest_problems')
+    .select('contest_id, problem_id')
+    .in('contest_id', ids);
+  if (linkError) throw linkError;
+  return runningContestProblemIds({ contests: contests ?? [], contestProblems: links ?? [], now });
+}

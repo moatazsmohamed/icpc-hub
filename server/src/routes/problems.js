@@ -10,7 +10,7 @@ import { conflict, forbidden, notFound } from '../lib/errors.js';
 import { optionalAuth, requireAuth, isAdmin } from '../lib/auth.js';
 import { submissionLimiter } from '../lib/rateLimit.js';
 import { clientIp, searchTerm } from '../lib/sanitize.js';
-import { SEALED_MESSAGE, loadSealedProblemIds, problemSealDecision } from '../lib/contestSeal.js';
+import { SEALED_MESSAGE, loadRunningContestProblemIds, loadSealedProblemIds, problemSealDecision } from '../lib/contestSeal.js';
 import { log } from '../lib/logger.js';
 import { remember } from '../lib/microCache.js';
 import { createHash } from 'node:crypto';
@@ -142,8 +142,10 @@ problemsRouter.get('/:slug', optionalAuth, async (req, res, next) => {
     if (!problem || (!problem.is_published && !isAdmin(req.user))) throw notFound('المسألة مش موجودة');
 
     // مسألة مسابقة لسه مابدأتش: مفيش نص ولا أمثلة ولا تلميحات لحد غير الأدمن.
-    const [sealedIds, samplesAndHints] = await Promise.all([
+    const [sealedIds, runningIds, samplesAndHints] = await Promise.all([
       loadSealedProblemIds(supabaseAdmin, { userId: req.user?.id ?? null, isAdminUser: isAdmin(req.user) }),
+      // مسائل المسابقات الشغالة: الشرح بيتخفي عنها (شوف تحت).
+      isAdmin(req.user) ? Promise.resolve(new Set()) : loadRunningContestProblemIds(supabaseAdmin),
       Promise.all([
         supabaseAdmin
           .from('problem_tests')
@@ -201,7 +203,9 @@ problemsRouter.get('/:slug', optionalAuth, async (req, res, next) => {
       hints_total: (hints ?? []).length,
       hints_opened_level: openedLevel,
       hints_penalty_pct: hintPenaltyPct(hints ?? [], openedLevel),
-      editorial: editorial
+      // الشرح مايظهرش أثناء مسابقة جارية: الفكرة والحل خطوة بخطوة = تسريب
+      // للمتسابقين (نفس منطق قفل المسألة قبل البداية، والتلميحات بمستوى مفتوح).
+      editorial: editorial && !runningIds.has(problem.id)
         ? {
             idea: editorial.idea,
             solution: editorial.solution,

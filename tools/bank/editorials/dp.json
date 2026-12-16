@@ -1978,5 +1978,185 @@
       "ترتيب ملء الفواصل"
     ],
     "status": "draft"
+  },
+  {
+    "slug": "min-path-sum-grid",
+    "title": "أقل مجموع مسار في شبكة",
+    "topic": "DP",
+    "difficulty": "Medium",
+    "idea": "الحركة يمين أو تحت بس، فكل خلية بتوصلها من فوق أو من الشمال، وأقل مجموع = قيمة الخلية + الأصغر من الجارين.",
+    "solution": "dp[i][j] = a[i][j] + min(من فوق، من الشمال)، مع معالجة الصف الأول والعمود الأول.",
+    "complexity": {
+      "time": "O(r·c)",
+      "memory": "O(c)"
+    },
+    "pitfalls": [
+      "نسيان مجموع البداية",
+      "الاعتماد على الحركة في أربع اتجاهات",
+      "الخروج من الحدود"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "min-steps-to-one",
+    "title": "أقل خطوات للوصول لـ1",
+    "topic": "DP",
+    "difficulty": "Medium",
+    "idea": "من n ممكن تنقص 1، أو تقسم على 2 لو زوجي، أو على 3 لو يقبل القسمة. فالحل DP من 1 لـn بأقل عدد خطوات.",
+    "solution": "dp[1] = 0. لكل i: dp[i] = dp[i-1] + 1، ولو زوجي min مع dp[i/2] + 1، ولو يقبل القسمة على 3 min مع dp[i/3] + 1.",
+    "complexity": {
+      "time": "O(n)",
+      "memory": "O(n)"
+    },
+    "pitfalls": [
+      "الاعتماد على الجشع",
+      "نسيان الحالتين",
+      "نسيان n = 1 (الجواب 0)"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "minimum-cost-merge-stones",
+    "title": "أقل تكلفة لدمج الحجارة",
+    "topic": "DP",
+    "difficulty": "Hard",
+    "idea": "كل حركة بتدمج k كوم متتالية، فالحل interval DP مع مجموع بادئات، والدمج بيحصل على مراحل بفارق (k−1).",
+    "solution": "dp[i][i] = 0. لكل طول بزيادة (k−1): dp[i][j] = min(dp[i][m] + dp[m+1][j]) + sum(i..j) لو (الطول−1) يقبل القسمة على (k−1).",
+    "complexity": {
+      "time": "O(n³)",
+      "memory": "O(n²)"
+    },
+    "pitfalls": [
+      "نسيان شرط (الطول−1) % (k−1)",
+      "نسيان إضافة مجموع الفاصل",
+      "ترتيب الملء الغلط"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "partition-equal-subset",
+    "title": "تقسيم لمجموعتين متساويتين",
+    "topic": "DP",
+    "difficulty": "Medium",
+    "idea": "التقسيم ممكن لو المجموع زوجي وفيه مجموعة جزئية مجموعها نص المجموع، فالمسألة بقت subset sum على half.",
+    "solution": "لو المجموع فردي اطبع NO. dp[0] = true، ولكل عنصر: لكل x من half نازلًا: dp[x] |= dp[x−a].",
+    "complexity": {
+      "time": "O(n·sum)",
+      "memory": "O(sum)"
+    },
+    "pitfalls": [
+      "عدم التحقق من زوجية المجموع",
+      "المشي تصاعديًا",
+      "نسيان dp[0]"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "stairs-three-steps",
+    "title": "عدد طرق صعود السلم",
+    "topic": "DP",
+    "difficulty": "Medium",
+    "idea": "آخر حركة كانت درجة أو درجتين أو تلات، فعدد الطرق = مجموع الثلاثة اللي قبلها.",
+    "solution": "dp[0] = 1، dp[1] = 1، dp[2] = 2. لكل i ≥ 3: dp[i] = dp[i-1] + dp[i-2] + dp[i-3].",
+    "complexity": {
+      "time": "O(n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "نسيان الحالات الأساسية",
+      "حركتين بدل تلاتة",
+      "عدم أخذ modulo"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "stock-with-cooldown",
+    "title": "أعلى ربح بسهم مع تهدئة",
+    "topic": "DP",
+    "difficulty": "Hard",
+    "idea": "بعد البيع لازم يوم راحة، فالحالة محتاجة وضع (شراء/بيع/تهدئة)، وبنحسب لكل يوم أفضل ربح في كل وضع.",
+    "solution": "hold = -∞، sold = 0، rest = 0. لكل يوم: newHold = max(hold, rest − p)؛ newSold = hold + p؛ newRest = max(rest, sold). الجواب max(sold, rest).",
+    "complexity": {
+      "time": "O(n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "نسيان يوم التهدئة",
+      "الشراء والبيع في نفس اليوم",
+      "خلط الأوضاع"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "stone-game-winner",
+    "title": "الفايز في لعبة الحجارة",
+    "topic": "DP",
+    "difficulty": "Medium",
+    "idea": "كل لاعب بياخد من الطرف، فالحالة على الفاصل: أفضل فرق (لاعب − خصم) = max(الطرف − أفضل فرق للفاصل الباقي).",
+    "solution": "dp[l][r] = max(a[l] − dp[l+1][r], a[r] − dp[l][r-1])، و dp[i][i] = a[i]. اطبع YES لو dp[0][n-1] > 0.",
+    "complexity": {
+      "time": "O(n²)",
+      "memory": "O(n²)"
+    },
+    "pitfalls": [
+      "جمع الأكوام بدل الفرق",
+      "الاعتماد على الجشع",
+      "ترتيب الملء الغلط"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "subset-sum-count-ways",
+    "title": "عدد طرق تكوين مجموع",
+    "topic": "DP",
+    "difficulty": "Medium",
+    "idea": "كل عنصر إما يتاخد أو لأ، والمبلغ لازم يمشي من الآخر للأول عشان العنصر ما يتاخدش أكتر من مرة.",
+    "solution": "dp[0] = 1. لكل عنصر a: لكل x من S نازلًا لـa: dp[x] += dp[x−a].",
+    "complexity": {
+      "time": "O(n·S)",
+      "memory": "O(S)"
+    },
+    "pitfalls": [
+      "المشي تصاعديًا",
+      "نسيان dp[0] = 1",
+      "الاعتماد على الترتيب"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "subset-sum-exists",
+    "title": "هل فيه مجموعة جزئية بالهدف",
+    "topic": "DP",
+    "difficulty": "Medium",
+    "idea": "كل عنصر مرة واحدة، فبنحتفظ بإمكانية كل مجموع من 0 لـt ونحدّثها بالعكس.",
+    "solution": "dp[0] = true. لكل عنصر a: لكل x من t نازلًا: dp[x] |= dp[x−a]. اطبع YES لو dp[t].",
+    "complexity": {
+      "time": "O(n·t)",
+      "memory": "O(t)"
+    },
+    "pitfalls": [
+      "المشي تصاعديًا",
+      "نسيان dp[0]",
+      "استخدام العنصر أكتر من مرة"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "tiling-dominoes",
+    "title": "عدد طرق تبليط 2×n",
+    "topic": "DP",
+    "difficulty": "Medium",
+    "idea": "العمود الأخير إما دومينو رأسي (يشغل عمود) أو دومينو أفقي فوق وتحت (يشغل عمودين)، فالحالة بترجع لآخر عمود أو آخر عمودين، والنتيجة أعداد فيبوناتشي.",
+    "solution": "dp[0] = 1، dp[1] = 1. لكل i ≥ 2: dp[i] = dp[i-1] + dp[i-2]. اطبع dp[n].",
+    "complexity": {
+      "time": "O(n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "عدّ الترتيبات المختلفة للدومينو الأفقي",
+      "نسيان الحالات الأساسية",
+      "الاعتماد على n كبيرة فبيحصل overflow"
+    ],
+    "status": "draft"
   }
 ]

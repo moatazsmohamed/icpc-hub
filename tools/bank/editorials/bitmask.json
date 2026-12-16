@@ -808,5 +808,59 @@
       "نسيان احتساب الصفر لو القناع صفر"
     ],
     "status": "draft"
+  },
+  {
+    "slug": "b2-bit-count-subsets-even-xor",
+    "title": "عدد المجموعات بـ XOR صفر",
+    "topic": "Bitmask",
+    "difficulty": "Hard",
+    "idea": "لو أي عنصر اتكرر مرتين الـXOR بيتلغي. الحل DP على قيم الـXOR: dp[x] = عدد المجموعات اللي XORها x.",
+    "solution": "dp[0] = 1. لكل عنصر a: newDp[x ^ a] += dp[x] و newDp[x] += dp[x]. الجواب dp[0].",
+    "complexity": {
+      "time": "O(n·maxXor)",
+      "memory": "O(maxXor)"
+    },
+    "pitfalls": [
+      "الاعتماد على القيم الفريدة",
+      "نسيان المجموعة الفاضية",
+      "عدم أخذ modulo"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "b2-bit-count-subsets-sum-k",
+    "title": "عدد المجموعات بمجموع k",
+    "topic": "Bitmask",
+    "difficulty": "Hard",
+    "idea": "عدّ مجموعات جزئية بمجموع محدد؛ الـbitmask بيفيد لو عايزين نعدّ المجموعات نفسها أو القيم صغيرة. الحل العملي DP على المجموع.",
+    "solution": "dp[0] = 1. لكل عنصر: لكل x من k نازلًا: dp[x] += dp[x−a]. اطبع dp[k].",
+    "complexity": {
+      "time": "O(n·k)",
+      "memory": "O(k)"
+    },
+    "pitfalls": [
+      "المشي تصاعديًا",
+      "نسيان المجموعة الفاضية لما k = 0",
+      "الاعتماد على n وk كبار"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "b2-bit-count-subsets-with-or-k",
+    "title": "عدد المجموعات بـ OR يساوي k",
+    "topic": "Bitmask",
+    "difficulty": "Hard",
+    "idea": "OR مش بيقلّل القيم، فأي عنصر فيه بت مش موجود في k بيخرجه بره. فبنستخدم DP على قيمة الـOR.",
+    "solution": "dp[0] = 1. لكل عنصر a: لكل x، newDp[x | a] += dp[x]. الجواب dp[k]. (ممكن نستبعد العناصر اللي فيها بتات بره k.)",
+    "complexity": {
+      "time": "O(n·maxOr)",
+      "memory": "O(maxOr)"
+    },
+    "pitfalls": [
+      "عدّ المجموعات اللي ORها ≥ k",
+      "الاعتماد على XOR بدل OR",
+      "نسيان المجموعة الفاضية"
+    ],
+    "status": "draft"
   }
 ]

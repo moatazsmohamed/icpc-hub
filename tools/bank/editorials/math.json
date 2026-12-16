@@ -2048,5 +2048,149 @@
       "الاعتماد على int صغير"
     ],
     "status": "draft"
+  },
+  {
+    "slug": "reverse-integer-digits",
+    "title": "عكس أرقام العدد",
+    "topic": "Math",
+    "difficulty": "Easy",
+    "idea": "العكس بيتبني رقم رقم: خد آخر رقم وضيفه في الناتج ×10، والأصفار في آخر الناتج بتختفي تلقائيًا.",
+    "solution": "خذ إشارة n، وrev = 0. بينما n ≠ 0: rev = rev×10 + n%10، n /= 10. اطبع الإشارة × rev.",
+    "complexity": {
+      "time": "O(log n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "نسيان الإشارة السالبة",
+      "الاعتماد على القلب النصي",
+      "الاعتماد على int صغير"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "sign-of-number",
+    "title": "إشارة العدد",
+    "topic": "Math",
+    "difficulty": "Easy",
+    "idea": "المطلوب 1 أو -1 أو 0، فمقارنة واحدة بالصفر كفاية.",
+    "solution": "لو n > 0 اطبع 1، ولو n < 0 اطبع -1، وإلا 0.",
+    "complexity": {
+      "time": "O(1)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "اعتبار الصفر موجب",
+      "الاعتماد على القيمة المطلقة",
+      "نسيان الحالة السالبة"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "subarray-sum-divisible-by-k",
+    "title": "أجزاء مجموعها يقبل القسمة على k",
+    "topic": "Math",
+    "difficulty": "Medium",
+    "idea": "مجموع جزء يقبل القسمة على k لو باقي بادئته ونهايته متساويين. فبنعدّ تكرار كل باقي، وكل زوج من نفس الباقي بيكوّن جزءًا صالحًا.",
+    "solution": "count[0] = 1، prefix = 0، ans = 0. لكل عنصر: prefix = ((prefix + a[i]) % k + k) % k؛ ans += count[prefix]؛ count[prefix]++.",
+    "complexity": {
+      "time": "O(n)",
+      "memory": "O(k)"
+    },
+    "pitfalls": [
+      "عدم تعديل الباقي ليكون موجب مع القيم السالبة",
+      "عدّ الأجزاء واحد واحد",
+      "نسيان count[0] = 1"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "sum-even-odd",
+    "title": "مجموع الزوجي والفردي",
+    "topic": "Math",
+    "difficulty": "Easy",
+    "idea": "الأعداد الزوجية من 1 لـn عددها n/2 ومجموعها 2×(1+...+n/2)، والفردية = مجموع 1..n ناقص الزوجي.",
+    "solution": "m = n/2، حتى = 2 × m(m+1)/2، الفردي = n(n+1)/2 − حتى. اطبع الاتنين.",
+    "complexity": {
+      "time": "O(1)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "المرور على كل عدد",
+      "الخلط بين العدد والمجموع",
+      "نسيان n = 0"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "sum-multiples-3-5",
+    "title": "مجموع مضاعفات 3 أو 5",
+    "topic": "Math",
+    "difficulty": "Easy",
+    "idea": "مجموع مضاعفات 3 + مضاعفات 5 − مضاعفات 15، ومجموع مضاعفات d لحد n هو d × m(m+1)/2 حيث m = (n−1)/d.",
+    "solution": "احسب sum(3) + sum(5) − sum(15) بالصيغة.",
+    "complexity": {
+      "time": "O(1)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "نسيان طرح مضاعفات 15",
+      "المرور فبيبطأ",
+      "الخلط بين الأصغر من n والـ≤ n"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "sum-of-absolute-differences",
+    "title": "مجموع الفروق المطلقة",
+    "topic": "Math",
+    "difficulty": "Medium",
+    "idea": "بعد الترتيب، كل عنصر بيساهم بعدد معروف: بيتطرح (n−1−i) مرة وبيتضاف i مرة، فالمجموع = Σ a[i]×(2i − n + 1).",
+    "solution": "رتّب. ans = Σ a[i] × (2i − n + 1). اطبع ans.",
+    "complexity": {
+      "time": "O(n log n)",
+      "memory": "O(1) زيادة عن الترتيب"
+    },
+    "pitfalls": [
+      "تجريب كل الأزواج",
+      "الاعتماد على ترتيب تنازلي",
+      "int صغير فبيحصل overflow"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "sum-of-all-odd-length-subarrays",
+    "title": "مجموع الأجزاء الفردية الطول",
+    "topic": "Math",
+    "difficulty": "Medium",
+    "idea": "كل عنصر بيساهم في عدد الأجزاء الفردية الطول اللي بتحتويه، وده بيتحسب من عدد البدايات والنهايات.",
+    "solution": "لكل i: left = i+1، right = n−i، المساهمة = a[i] × ((left×right + 1) / 2). اجمع مع modulo.",
+    "complexity": {
+      "time": "O(n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "عدّ الأجزاء واحد واحد",
+      "الحساب الغلط للأطوال الفردية",
+      "عدم أخذ modulo"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "sum-of-cubes",
+    "title": "مجموع المكعبات",
+    "topic": "Math",
+    "difficulty": "Easy",
+    "idea": "مجموع المكعبات من 1 لـn = مربع مجموع الأعداد = (n(n+1)/2)².",
+    "solution": "s = n×(n+1)/2. اطبع s×s.",
+    "complexity": {
+      "time": "O(1)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "المرور على كل عدد",
+      "نسيان التربيع",
+      "int صغير فبيحصل overflow"
+    ],
+    "status": "draft"
   }
 ]

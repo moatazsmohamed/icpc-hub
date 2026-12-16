@@ -882,6 +882,24 @@
     "status": "draft"
   },
   {
+    "slug": "longest-wave",
+    "title": "أطول موجة",
+    "topic": "Greedy",
+    "difficulty": "متوسط",
+    "idea": "الموجة = تأرجح صعود/هبوط. الحل DP بحالتين: up[i] = أطول موجة بتنتهي صعودًا، down[i] بتنتهي هبوطًا، وكل عنصر بيوسّع الحالة العكسية.",
+    "solution": "up = down = 1. لكل i، لكل j < i: لو a[i] > a[j] فـup = max(up, down[j]+1)؛ لو a[i] < a[j] فـdown = max(down, up[j]+1). الجواب max(up, down).",
+    "complexity": {
+      "time": "O(n²)",
+      "memory": "O(n)"
+    },
+    "pitfalls": [
+      "الاعتماد على أطول تتابع متزايد",
+      "نسيان الحالتين",
+      "عدّ العناصر المتساوية"
+    ],
+    "status": "draft"
+  },
+  {
     "slug": "max-consecutive-ones",
     "title": "أطول سلسلة متتالية من الواحدات",
     "topic": "Greedy",

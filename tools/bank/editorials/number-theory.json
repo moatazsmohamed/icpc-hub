@@ -558,6 +558,24 @@
     "status": "draft"
   },
   {
+    "slug": "coprime-count",
+    "title": "عدد الأعداد الأولية للنسبة",
+    "topic": "Number Theory",
+    "difficulty": "متوسط",
+    "idea": "الأعداد من 1 لـn اللي gcd(i, n) = 1 عددها دالة أويلر φ(n)، وبتتحسب من تحليل n لعوامله الأولية: φ = n · Π(1 − 1/p).",
+    "solution": "حلّل n. phi = n. لكل عامل أولي p: phi -= phi / p. اطبع phi.",
+    "complexity": {
+      "time": "O(√n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "المرور على كل i وحساب gcd",
+      "نسيان العامل الأخير",
+      "نسيان إن φ(1) = 1"
+    ],
+    "status": "draft"
+  },
+  {
     "slug": "count-divisors-of-number",
     "title": "عدد قواسم العدد",
     "topic": "Number Theory",
@@ -950,6 +968,24 @@
       "فحص كل عدد لوحده O(n√n)",
       "نسيان الأعداد الأولية المتتالية بس",
       "حالة أقل من عددين أوليين"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "primes-in-range",
+    "title": "الأعداد الأولية في مدى",
+    "topic": "Number Theory",
+    "difficulty": "سهل",
+    "idea": "بدل ما نفحص كل عدد لوحده، غربال إراتوستينس بيعلّم مضاعفات كل عدد أولي مرة واحدة، وبعدها بنعدّ الأوليات في المدى.",
+    "solution": "غربال لحد r. عدّ الأوليات من l لـr.",
+    "complexity": {
+      "time": "O(r log log r)",
+      "memory": "O(r)"
+    },
+    "pitfalls": [
+      "فحص كل عدد لوحده O(r√r)",
+      "نسيان إن 0 و1 مش أوليين",
+      "الحد الأدنى للمدى"
     ],
     "status": "draft"
   },

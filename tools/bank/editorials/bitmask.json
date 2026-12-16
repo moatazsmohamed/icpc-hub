@@ -1188,6 +1188,24 @@
     "status": "draft"
   },
   {
+    "slug": "vault-xor",
+    "title": "XOR الخزنة",
+    "topic": "Bitmask",
+    "difficulty": "سهل",
+    "idea": "XOR بيشيل الأزواج: القيم اللي بتظهر مرتين بتتلغي، واللي بتظهر مرة واحدة بتفضل. فـXOR كل الأقفال بيدي المفتاح.",
+    "solution": "x = 0. لكل قيمة: x ^= v. اطبع x.",
+    "complexity": {
+      "time": "O(n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "استخدام الجمع بدل XOR",
+      "الاعتماد على الترتيب",
+      "نسيان إن التكرار مرتين"
+    ],
+    "status": "draft"
+  },
+  {
     "slug": "xor-from-one-to-n",
     "title": "XOR من 1 لـn",
     "topic": "Bitmask",

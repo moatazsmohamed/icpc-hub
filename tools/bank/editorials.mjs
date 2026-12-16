@@ -30,6 +30,20 @@ const DB_ONLY = new Set([
   'attendance-record',
   'palindrome-permutation',
   'cable-network',
+  'primes-in-range',
+  'pattern-occurrences',
+  'coprime-count',
+  'course-order',
+  'gear-knapsack',
+  'longest-wave',
+  'merge-piles',
+  'range-add-max',
+  'score-board-queries',
+  'shortest-road',
+  'split-tasks',
+  'student-groups',
+  'team-assignment',
+  'vault-xor',
 ]);
 
 function loadProblems() {

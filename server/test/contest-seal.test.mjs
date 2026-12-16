@@ -9,7 +9,7 @@
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { SEALED_MESSAGE, isContestSealed, problemSealDecision, sealedFilterValue, sealedProblemIds, sealedForViewer, dropSealedNodes } from '../src/lib/contestSeal.js';
+import { SEALED_MESSAGE, isContestSealed, problemSealDecision, sealedFilterValue, sealedProblemIds, sealedForViewer, dropSealedNodes, runningContestProblemIds } from '../src/lib/contestSeal.js';
 
 const now = Date.parse('2026-12-10T12:00:00.000Z');
 const futureContest = { id: 'c-future', start_time: '2026-12-10T18:00:00.000Z' };
@@ -93,4 +93,20 @@ test('dropSealedNodes: بتشيل عُقد المسائل المقفولة من 
   // مدخلات غريبة ما تكسرش
   assert.deepEqual(dropSealedNodes(null, sealed), []);
   assert.deepEqual(dropSealedNodes([{ slug: 'x' }], sealed), [{ slug: 'x' }]);
+});
+
+test('runningContestProblemIds: مسائل المسابقة الشغالة بس، لا اللي خلصت ولا اللي لسه', () => {
+  const t = Date.parse('2026-12-16T18:00:00.000Z');
+  const contests = [
+    { id: 'c-future', start_time: '2026-12-16T20:00:00.000Z', end_time: '2026-12-16T23:00:00.000Z' },
+    { id: 'c-running', start_time: '2026-12-16T16:00:00.000Z', end_time: '2026-12-20T22:00:00.000Z' },
+    { id: 'c-done', start_time: '2026-12-15T10:00:00.000Z', end_time: '2026-12-15T13:00:00.000Z' },
+  ];
+  const links = [
+    { contest_id: 'c-future', problem_id: 'p-future' },
+    { contest_id: 'c-running', problem_id: 'p-running' },
+    { contest_id: 'c-done', problem_id: 'p-done' },
+  ];
+  assert.deepEqual([...runningContestProblemIds({ contests, contestProblems: links, now: t })], ['p-running']);
+  assert.equal(runningContestProblemIds({ contests, contestProblems: links, now: Date.parse('2026-12-21T00:00:00.000Z') }).size, 0);
 });

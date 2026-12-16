@@ -1026,6 +1026,24 @@
     "status": "draft"
   },
   {
+    "slug": "partition-to-k-equal-subsets",
+    "title": "تقسيم المصفوفة لـk مجموعات متساوية",
+    "topic": "Bitmask",
+    "difficulty": "Hard",
+    "idea": "المجموع لازم يقبل القسمة على k. وبعدها تراجع على المجموعات: بنحط كل عنصر في مجموعة لحد ما كل المجموعات توصل للمجموع المستهدف.",
+    "solution": "لو sum % k ≠ 0 اطبع NO. رتّب تنازليًا. DFS بيوزّع العناصر على k مجموعة بمجموع مستهدف، مع تقليم العناصر الأكبر من الهدف.",
+    "complexity": {
+      "time": "O(k^n) مع تقليم",
+      "memory": "O(n)"
+    },
+    "pitfalls": [
+      "نسيان شرط القسمة",
+      "تجاهل العناصر الأكبر من الهدف",
+      "عدم الترتيب تنازليًا (بطء شديد)"
+    ],
+    "status": "draft"
+  },
+  {
     "slug": "power-of-two-check",
     "title": "هل العدد قوة للـ2",
     "topic": "Bitmask",
@@ -1170,6 +1188,24 @@
     "status": "draft"
   },
   {
+    "slug": "sum-of-xor-of-all-subarrays",
+    "title": "مجموع XOR كل المصفوفات الجزئية",
+    "topic": "Bitmask",
+    "difficulty": "Medium",
+    "idea": "كل بت مستقل: بنعدّ عدد المصفوفات الجزئية اللي البت فيها بيطلع 1. بعدد البادئات اللي البت فيها مضبوط (even/odd)، كل زوج بادئتين مختلفتين في الزوجية بيدي مصفوفة بـ1.",
+    "solution": "لكل بت: عدّ بادئات البت (زوجي/فردي)؛ عدد المصفوفات = even·odd؛ المساهمة = 2^bit × العدد.",
+    "complexity": {
+      "time": "O(n log A)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "تعداد كل المصفوفات O(n²)",
+      "عدّ البادئات غلط",
+      "نسيان البادئة صفر (زوجية)"
+    ],
+    "status": "draft"
+  },
+  {
     "slug": "sum-popcount-range",
     "title": "مجموع عدد البتات في مدى",
     "topic": "Bitmask",
@@ -1242,6 +1278,24 @@
     "status": "draft"
   },
   {
+    "slug": "tsp-tour-min-cost",
+    "title": "أقصر جولة تزور كل المدن",
+    "topic": "Bitmask",
+    "difficulty": "Hard",
+    "idea": "مسألة البائع المتجول: DP على الأقنعة — dp[mask][i] = أقل تكلفة لزيارة المدن في mask والانتهاء عند i.",
+    "solution": "dp[1<<0][0] = 0 والباقي ∞. لكل mask فيه المدينة 0، ولكل i في mask: لكل j مش في mask: dp[mask|1<<j][j] = min(…, dp[mask][i] + cost[i][j]). الجواب = min(dp[full][i] + cost[i][0]).",
+    "complexity": {
+      "time": "O(2^n · n²)",
+      "memory": "O(2^n · n)"
+    },
+    "pitfalls": [
+      "تعداد كل التباديل n!",
+      "نسيان الرجوع لمدينة البداية",
+      "الاعتماد على الجشع"
+    ],
+    "status": "draft"
+  },
+  {
     "slug": "vault-xor",
     "title": "XOR الخزنة",
     "topic": "Bitmask",
@@ -1310,6 +1364,24 @@
       "نسيان l−1",
       "استخدام الجمع بدل XOR",
       "الترقيم من صفر"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "xor-sum-of-all-pairs",
+    "title": "XOR لكل الأزواج",
+    "topic": "Bitmask",
+    "difficulty": "Medium",
+    "idea": "كل بت مستقل: لو البت مضبوط في c عنصر ومنطفئ في n−c، عدد الأزواج اللي بتديه 1 = c·(n−c)، ومساهمته = 2^bit × c·(n−c).",
+    "solution": "لكل بت: احسب c؛ زوّد 2^bit · c · (n−c) على المجموع.",
+    "complexity": {
+      "time": "O(n log A)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "تعداد كل الأزواج O(n²)",
+      "حساب المساهمة غلط",
+      "overflow"
     ],
     "status": "draft"
   }

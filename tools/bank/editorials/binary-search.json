@@ -936,6 +936,24 @@
     "status": "draft"
   },
   {
+    "slug": "matrix-median-sorted-rows",
+    "title": "وسيط مصفوفة صفوفها مرتبة",
+    "topic": "Binary Search",
+    "difficulty": "Hard",
+    "idea": "المطلوب الوسيط، فبنبحث ثنائيًا على القيمة: عدد العناصر ≤ x بيتحسب بالبحث الثنائي في كل صف. الوسيط هو أصغر قيمة عدد العناصر ≤ x بيعدي النصف.",
+    "solution": "lo = أصغر قيمة، hi = أكبر قيمة. بينما lo<hi: mid؛ count = مجموع upper_bound في كل صف؛ لو count ≥ نصف+1 فـhi=mid وإلا lo=mid+1.",
+    "complexity": {
+      "time": "O(r log c log A)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "جمع كل العناصر وترتيبها O(n log n)",
+      "عدّ العناصر غلط",
+      "حساب موضع الوسيط"
+    ],
+    "status": "draft"
+  },
+  {
     "slug": "median-of-two-sorted-arrays",
     "title": "وسيط مصفوفتين مرتبتين",
     "topic": "Binary Search",
@@ -1026,6 +1044,24 @@
     "status": "draft"
   },
   {
+    "slug": "search-in-2d-matrix",
+    "title": "البحث في مصفوفة مرتبة ثنائية",
+    "topic": "Binary Search",
+    "difficulty": "Medium",
+    "idea": "المصفوفة مرتبة صفًا وعمودًا، فبنبدأ من أعلى اليمين: لو الهدف أصغر ننزل شمال، ولو أكبر ننزل تحت — كل خطوة بتشيل صف أو عمود.",
+    "solution": "r=0، c=الأعمدة−1. بينما داخل الحدود: لو a[r][c]==target اطبع YES؛ لو أكبر فـc--؛ وإلا r++.",
+    "complexity": {
+      "time": "O(r + c)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "البحث الثنائي على كل صف O(r log c)",
+      "البداية من أعلى اليسار (مش بتشتغل)",
+      "الخروج من الحدود"
+    ],
+    "status": "draft"
+  },
+  {
     "slug": "search-insert-position",
     "title": "موضع الإدخال في مصفوفة مرتبة",
     "topic": "Binary Search",
@@ -1076,6 +1112,24 @@
       "حد أدنى أصغر من أكبر وزن",
       "الاعتماد على القسمة بالتساوي",
       "نسيان إن الطلب لازم يتحمل في يوم واحد"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "smallest-divisor-threshold",
+    "title": "أصغر قاسم تحت حد معيّن",
+    "topic": "Binary Search",
+    "difficulty": "Medium",
+    "idea": "المطلوب أصغر d بحيث مجموع ⌈a[i]/d⌉ ≤ threshold. الدالة تنازلية في d، فالبحث الثنائي على d بين 1 وأكبر عنصر.",
+    "solution": "lo=1، hi=max(a). بينما lo<hi: mid؛ احسب المجموع؛ لو ≤ threshold فـhi=mid وإلا lo=mid+1.",
+    "complexity": {
+      "time": "O(n log A)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "الاعتماد على القاسم الأكبر",
+      "نسيان التقريب لأعلى",
+      "حد أعلى غلط"
     ],
     "status": "draft"
   },

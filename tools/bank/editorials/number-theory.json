@@ -918,6 +918,24 @@
     "status": "draft"
   },
   {
+    "slug": "lcm-of-range-mod",
+    "title": "LCM لمدى أعداد بmod",
+    "topic": "Number Theory",
+    "difficulty": "Medium",
+    "idea": "LCM لمدى بيتحسب تدريجيًا: lcm(1..i) = lcm(1..i−1) · i / gcd(lcm, i). والقسمة قبل الضرب بتمنع overflow.",
+    "solution": "res=1. لكل i من 1 لـn: res = res / gcd(res, i) · i (بـmod بعد الضرب).",
+    "complexity": {
+      "time": "O(n log n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "ضرب الكل مرة واحدة",
+      "overflow قبل الـmod",
+      "نسيان القسمة على gcd"
+    ],
+    "status": "draft"
+  },
+  {
     "slug": "lcm-of-three",
     "title": "المضاعف المشترك الأصغر لثلاثة أعداد",
     "topic": "Number Theory",
@@ -950,6 +968,24 @@
       "حساب a·b/g فيفيض",
       "الخلط بين LCM وGCD",
       "نسيان إن LCM لعددين متساويين هو نفس العدد"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "linear-congruence-solutions",
+    "title": "عدد حلول معادلة خطية بmod",
+    "topic": "Number Theory",
+    "difficulty": "Medium",
+    "idea": "a·x ≡ b (mod m) ليها حلول لو gcd(a, m) بيقسم b، وعدد الحلول = gcd(a, m) في مدى [0, m).",
+    "solution": "g = gcd(a, m). لو b % g ≠ 0 اطبع 0، وإلا اطبع g.",
+    "complexity": {
+      "time": "O(log min(a, m))",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "نسيان شرط القسمة",
+      "الاعتماد على معكوس دايمًا موجود",
+      "عدّ الحلول غلط"
     ],
     "status": "draft"
   },
@@ -1026,6 +1062,24 @@
     "status": "draft"
   },
   {
+    "slug": "sum-floor-divisions",
+    "title": "مجموع القسمة الصحيحة لكل i",
+    "topic": "Number Theory",
+    "difficulty": "Medium",
+    "idea": "القيمة ⌊n/i⌋ ثابتة على فترات طويلة، فبنقفز: لكل قيمة، نحسب آخر i بيدي نفس الناتج ونضرب القيمة في طول الفترة.",
+    "solution": "i=1. بينما i ≤ n: q = n/i؛ last = n/q؛ sum += q·(last−i+1)؛ i = last+1.",
+    "complexity": {
+      "time": "O(√n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "المرور على كل i O(n)",
+      "حساب آخر موضع غلط",
+      "overflow في الضرب"
+    ],
+    "status": "draft"
+  },
+  {
     "slug": "sum-of-divisors",
     "title": "مجموع قواسم العدد",
     "topic": "Number Theory",
@@ -1062,6 +1116,24 @@
     "status": "draft"
   },
   {
+    "slug": "sum-of-pair-gcd",
+    "title": "مجموع gcd لكل الأزواج",
+    "topic": "Number Theory",
+    "difficulty": "Medium",
+    "idea": "تعداد كل الأزواج O(n²) مكلف. بدلًا منه بنعدّ مضاعفات كل قيمة: عدد الأزواج اللي gcd بتاعها من مضاعفات d، ونستخدم مبدأ التضمين من الأكبر للأصغر.",
+    "solution": "cnt[d] = عدد العناصر اللي d بيقسمها. g[d] = C(cnt[d], 2) − مجموع g[2d]، g[3d]... الجواب = مجموع d·g[d].",
+    "complexity": {
+      "time": "O(A log A)",
+      "memory": "O(A)"
+    },
+    "pitfalls": [
+      "تعداد كل الأزواج",
+      "نسيان طرح مضاعفات d",
+      "overflow في المجموع"
+    ],
+    "status": "draft"
+  },
+  {
     "slug": "sum-proper-divisors",
     "title": "مجموع القواسم الحقيقية",
     "topic": "Number Theory",
@@ -1076,6 +1148,24 @@
       "إضافة n نفسه كقاسم (لازم يتشال)",
       "إضافة القاسم المربع مرتين زي 36 مع d = 6",
       "n = 1: مفيش قواسم حقيقية، فالجواب 0 مش 1"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "totient-sum-prefix",
+    "title": "مجموع دالة أويلر من 1 لـn",
+    "topic": "Number Theory",
+    "difficulty": "Medium",
+    "idea": "φ(i) لكل i بيتحسب بغربال: نبدأ بـphi[i] = i، ولكل عدد أولي p نضرب كل مضاعفاته في (1 − 1/p). وبعدها مجموع بادئة.",
+    "solution": "phi[i]=i لكل i. لكل p أولي: لكل مضاعف m: phi[m] −= phi[m]/p. بعدها prefix sum.",
+    "complexity": {
+      "time": "O(n log log n)",
+      "memory": "O(n)"
+    },
+    "pitfalls": [
+      "حساب φ لكل عدد لوحده O(n√n)",
+      "نسيان إن φ(1)=1",
+      "المرور على كل الأعداد كأنها أولية"
     ],
     "status": "draft"
   }

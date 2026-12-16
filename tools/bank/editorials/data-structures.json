@@ -3059,6 +3059,78 @@
     "status": "draft"
   },
   {
+    "slug": "range-add-point-query",
+    "title": "إضافة على مدى واستعلام نقطي",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "idea": "شجرة فينويك على الفروق: إضافة x على [l, r] = زوّد x عند l و−x عند r+1، والاستعلام النقطي = مجموع البادئة لحد i.",
+    "solution": "BIT على الفروق. تحديث: add(l, +x) وadd(r+1, −x). الاستعلام: prefix(i).",
+    "complexity": {
+      "time": "O(log n) لكل عملية",
+      "memory": "O(n)"
+    },
+    "pitfalls": [
+      "تحديث كل عنصر O(n)",
+      "نسيان −x عند r+1",
+      "الخروج من الحدود لما r = n"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "range-add-range-max",
+    "title": "إضافة على مدى وأقصى قيمة",
+    "topic": "Data Structures",
+    "difficulty": "Hard",
+    "idea": "التحديث بيزوّد كل عناصر مدى، والاستعلام عايز أقصى قيمة. شجرة قطعة مع lazy propagation بتأجّل التحديث وتنزّله عند الحاجة.",
+    "solution": "شجرة قطعة، كل عقدة فيها max وlazy. تحديث مدى: زوّد max وlazy لو العقدة جوه المدى؛ وإلا نزّل الـlazy وكمّل. الاستعلام: أقصى على المدى.",
+    "complexity": {
+      "time": "O(log n) لكل عملية",
+      "memory": "O(n)"
+    },
+    "pitfalls": [
+      "تحديث كل عنصر O(n)",
+      "نسيان تنزيل الـlazy",
+      "تحديث max بدون lazy"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "range-gcd-queries",
+    "title": "استعلامات GCD لمدى",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "idea": "GCD عملية ترابطية، فجدول Sparse Table بيجاوب في O(1): gcd(l..r) = gcd(st[k][l], st[k][r−2^k+1]).",
+    "solution": "k = floor(log2(r−l+1)). الجواب = gcd(st[k][l], st[k][r−2^k+1]).",
+    "complexity": {
+      "time": "O(n log n) تحضير + O(1) لكل استعلام",
+      "memory": "O(n log n)"
+    },
+    "pitfalls": [
+      "حساب GCD لكل استعلام O(n)",
+      "خطأ في حساب الحد",
+      "الاعتماد على شجرة قطعة"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "range-maximum-queries",
+    "title": "استعلامات أكبر قيمة في مدى",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "idea": "نفس فكرة Sparse Table للأكبر: max(l..r) = max(st[k][l], st[k][r−2^k+1]).",
+    "solution": "k = floor(log2(r−l+1)). الجواب = max(st[k][l], st[k][r−2^k+1]).",
+    "complexity": {
+      "time": "O(n log n) تحضير + O(1) لكل استعلام",
+      "memory": "O(n log n)"
+    },
+    "pitfalls": [
+      "حساب الأكبر لكل استعلام",
+      "خطأ في حساب الحد",
+      "الاعتماد على شجرة قطعة"
+    ],
+    "status": "draft"
+  },
+  {
     "slug": "range-min-queries",
     "title": "استعلامات أصغر قيمة في مدى",
     "topic": "Data Structures",
@@ -3077,6 +3149,42 @@
     "status": "draft"
   },
   {
+    "slug": "range-minimum-queries",
+    "title": "استعلامات أصغر قيمة في مدى",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "idea": "Sparse Table بيدي أصغر قيمة في O(1) بعد تحضير O(n log n): min(l..r) = min(st[k][l], st[k][r−2^k+1]).",
+    "solution": "k = floor(log2(r−l+1)). الجواب = min(st[k][l], st[k][r−2^k+1]).",
+    "complexity": {
+      "time": "O(n log n) تحضير + O(1) لكل استعلام",
+      "memory": "O(n log n)"
+    },
+    "pitfalls": [
+      "حساب الأصغر لكل استعلام",
+      "خطأ في حساب الحد",
+      "الاعتماد على شجرة قطعة"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "range-sum-2d-query",
+    "title": "مجموع مستطيل في مصفوفة ثنائية",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "idea": "بادئات ثنائية: prefix[i][j] = مجموع المستطيل من (0,0) لـ(i,j). ومجموع أي مستطيل = أربع بادئات بإشارات.",
+    "solution": "prefix[i][j] = a[i][j] + prefix[i-1][j] + prefix[i][j-1] − prefix[i-1][j-1]. المستطيل = p[r2][c2] − p[r1-1][c2] − p[r2][c1-1] + p[r1-1][c1-1].",
+    "complexity": {
+      "time": "O(r·c + q)",
+      "memory": "O(r·c)"
+    },
+    "pitfalls": [
+      "الإشارات في الطرح المزدوج",
+      "نسيان الحدود r1−1 وc1−1",
+      "إعادة الحساب لكل استعلام"
+    ],
+    "status": "draft"
+  },
+  {
     "slug": "range-sum-queries",
     "title": "استعلامات مجموع المدى",
     "topic": "Data Structures",
@@ -3091,6 +3199,42 @@
       "حساب المجموع لكل استعلام",
       "نسيان l−1",
       "الترقيم من صفر"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "rank-transform-of-array",
+    "title": "تحويل القيم لرتب",
+    "topic": "Data Structures",
+    "difficulty": "Easy",
+    "idea": "المطلوب رتبة كل قيمة بين القيم المختلفة (الأصغر رتبته 1)، والقيم المتساوية بتاخد نفس الرتبة.",
+    "solution": "خد القيم المختلفة، رتّبها، واعمل map قيمة→رتبة. بعدها استبدل كل عنصر برتبته.",
+    "complexity": {
+      "time": "O(n log n)",
+      "memory": "O(n)"
+    },
+    "pitfalls": [
+      "ترتيب القيم المكررة كأنها مختلفة",
+      "الترقيم من صفر",
+      "نسيان إن المطلوب الرتبة مش الترتيب"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "remove-covered-intervals",
+    "title": "حذف الفترات المغطاة",
+    "topic": "Data Structures",
+    "difficulty": "Easy",
+    "idea": "الفترة اللي بتغطيها فترة تانية مش محتاجة. الترتيب بالبداية تصاعديًا والنهاية تنازليًا بيخلي الفترة الأوسع تيجي الأول، وبعدها نمر ونحتفظ بأكبر نهاية شفناها.",
+    "solution": "رتّب بـ(start asc, end desc). maxEnd = −∞. لكل فترة: لو end > maxEnd، احتفظ بيها وحدّث maxEnd.",
+    "complexity": {
+      "time": "O(n log n)",
+      "memory": "O(1) زيادة"
+    },
+    "pitfalls": [
+      "الترتيب بالنهاية بس",
+      "عدّ الفترة نفسها كمغطاة",
+      "التعادل في البداية"
     ],
     "status": "draft"
   },
@@ -3167,6 +3311,24 @@
     "status": "draft"
   },
   {
+    "slug": "reverse-array-values",
+    "title": "عكس قيم المصفوفة",
+    "topic": "Data Structures",
+    "difficulty": "Easy",
+    "idea": "بنبدّل الأطراف مع بعضها لحد المنتصف.",
+    "solution": "i=0، j=n−1. بينما i<j: بدّل a[i] وa[j]؛ i++، j--.",
+    "complexity": {
+      "time": "O(n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "إنشاء مصفوفة زيادة",
+      "نسيان العنصر الأوسط",
+      "الخروج من الحدود"
+    ],
+    "status": "draft"
+  },
+  {
     "slug": "rotate-array-left",
     "title": "تدوير المصفوفة يسارًا",
     "topic": "Data Structures",
@@ -3203,6 +3365,24 @@
     "status": "draft"
   },
   {
+    "slug": "rotate-left-by-steps",
+    "title": "تدوير يسارًا بعدد خطوات",
+    "topic": "Data Structures",
+    "difficulty": "Easy",
+    "idea": "التدوير يسار بـk معناه إن العنصر اللي مكانه k بيبقى الأول، والباقي بيلفه.",
+    "solution": "k %= n. اطبع a[k..n-1] ثم a[0..k-1].",
+    "complexity": {
+      "time": "O(n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "نسيان k % n",
+      "التدوير لليمين",
+      "k = 0"
+    ],
+    "status": "draft"
+  },
+  {
     "slug": "rotate-matrix-90",
     "title": "تدوير المصفوفة 90 درجة",
     "topic": "Data Structures",
@@ -3217,6 +3397,60 @@
       "عكس الأعمدة بدل الصفوف",
       "نسيان النقل",
       "التدوير عكس عقارب الساعة"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "rotate-matrix-clockwise",
+    "title": "تدوير المصفوفة مع عقارب الساعة",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "idea": "التدوير 90 درجة مع عقارب الساعة = نقل (transpose) ثم عكس كل صف.",
+    "solution": "بدّل a[i][j] مع a[j][i] لكل i<j، وبعدها اعكس كل صف.",
+    "complexity": {
+      "time": "O(n²)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "عكس الأعمدة",
+      "نسيان النقل",
+      "الاتجاه العكسي"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "running-maximum-prefix",
+    "title": "أقصى قيمة لحد كل موضع",
+    "topic": "Data Structures",
+    "difficulty": "Easy",
+    "idea": "بنمشي من الأول وبنحتفظ بأكبر قيمة شفناها، وكل موضع بياخد الأكبر لحد نفسه.",
+    "solution": "mx = a[0]. لكل i: mx = max(mx, a[i])؛ اطبع mx.",
+    "complexity": {
+      "time": "O(n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "حساب الأكبر لكل بادئة من الأول",
+      "نسيان أول عنصر",
+      "الاعتماد على الأكبر العام"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "running-median-after-each-insert",
+    "title": "الوسيط بعد كل إدخال",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "idea": "بنقسم الأرقام على كومتين: كومة عظمى للنص الأصغر وكومة صغرى للنص الأكبر. الوسيط من قممهم، وبنوازن الحجمين بعد كل إدخال.",
+    "solution": "max-heap للنص الأصغر، min-heap للنص الأكبر. الإدخال في الكومة المناسبة، وبعدها وازن الحجمين (فرق أقصى 1). الوسيط = قمة الأكبر، أو متوسط القمتين.",
+    "complexity": {
+      "time": "O(log n) لكل إدخال",
+      "memory": "O(n)"
+    },
+    "pitfalls": [
+      "ترتيب كل مرة O(n log n)",
+      "نسيان الموازنة",
+      "حساب الوسيط للحالة الزوجية"
     ],
     "status": "draft"
   },
@@ -3253,6 +3487,24 @@
       "عدّ التكرار كأنه قيمة مختلفة",
       "الفرز الكامل",
       "تهيئة بصفر مع قيم سالبة"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "second-largest-unique-value",
+    "title": "تاني أكبر قيمة فريدة",
+    "topic": "Data Structures",
+    "difficulty": "Easy",
+    "idea": "القيم اللي بتظهر مرة واحدة بس هي المرشحة. بنجمعهم، ونجيب تاني أكبر واحدة.",
+    "solution": "عدّ التكرارات، خد القيم بتكرار 1، ورتّبهم تنازليًا، واطبع التانية.",
+    "complexity": {
+      "time": "O(n + m log m)",
+      "memory": "O(m)"
+    },
+    "pitfalls": [
+      "عدّ التكرار كأنه فريد",
+      "نسيان حالة أقل من قيمتين فريدتين",
+      "الترتيب تصاعديًا"
     ],
     "status": "draft"
   },
@@ -3329,6 +3581,60 @@
     "status": "draft"
   },
   {
+    "slug": "sliding-window-minimum",
+    "title": "أصغر قيمة في نافذة منزلقة",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "idea": "deque تصاعدي بيحتفظ بمؤشرات النافذة: المقدمة أصغر قيمة، واللي بيخرج من النافذة بيتشال، والقيم الأكبر من الجديدة مش محتاجة.",
+    "solution": "deque مؤشرات. لكل i: شيل من المقدمة اللي خرج؛ شيل من الآخر كل قيمة ≥ a[i]؛ ضيف i. لما i ≥ k−1 سجّل a[المقدمة].",
+    "complexity": {
+      "time": "O(n)",
+      "memory": "O(k)"
+    },
+    "pitfalls": [
+      "حساب الأصغر لكل نافذة",
+      "نسيان إخراج العناصر القديمة",
+      "الاعتماد على multiset"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "smaller-counts-to-the-right",
+    "title": "عدد الأصغر على اليمين",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "idea": "لكل عنصر عايز عدد الأصغر منه على يمينه. بنمشي من اليمين للشمال بشجرة فينويك على القيم المضغوطة.",
+    "solution": "اضغط القيم. امشي من آخر عنصر: count = query(rank−1)؛ update(rank, +1).",
+    "complexity": {
+      "time": "O(n log n)",
+      "memory": "O(n)"
+    },
+    "pitfalls": [
+      "المسح O(n²)",
+      "نسيان ضغط القيم",
+      "الاتجاه غلط (شمال بدل يمين)"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "smaller-counts-using-bit",
+    "title": "عدد الأصغر على اليمين (بـBIT)",
+    "topic": "Data Structures",
+    "difficulty": "Easy",
+    "idea": "لكل عنصر عايز عدد العناصر الأصغر منه على يمينه. بنمشي من اليمين للشمال ونستخدم شجرة فينويك على القيم المضغوطة: عدد الأصغر = مجموع البادئة لحد قيمته − 1.",
+    "solution": "اضغط القيم لرتب. امشي من آخر عنصر: count = query(rank−1)؛ update(rank, +1).",
+    "complexity": {
+      "time": "O(n log n)",
+      "memory": "O(n)"
+    },
+    "pitfalls": [
+      "عدّ الأصغر بالمسح O(n²)",
+      "نسيان ضغط القيم",
+      "نسيان إن المطلوب على اليمين"
+    ],
+    "status": "draft"
+  },
+  {
     "slug": "smallest-missing-positive",
     "title": "أصغر عدد موجب ناقص",
     "topic": "Data Structures",
@@ -3343,6 +3649,24 @@
       "الترتيب (O(n log n))",
       "نسيان إن المطلوب موجب",
       "تجاهل الأعداد الكبيرة والسالبة"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "sort-by-frequency",
+    "title": "ترتيب حسب التكرار",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "idea": "العدّاد بيدي التكرارات، والترتيب بالتكرار تنازليًا، وعند التعادل بالقيمة تصاعديًا عشان الناتج يبقى ثابت.",
+    "solution": "عدّ التكرارات. رتّب بمفتاح (−count, value).",
+    "complexity": {
+      "time": "O(n + m log m)",
+      "memory": "O(m)"
+    },
+    "pitfalls": [
+      "نسيان التعادل",
+      "الاعتماد على ترتيب الظهور",
+      "الترتيب تصاعديًا بالتكرار"
     ],
     "status": "draft"
   },
@@ -3401,6 +3725,24 @@
     "status": "draft"
   },
   {
+    "slug": "sort-values-by-frequency",
+    "title": "ترتيب القيم حسب التكرار",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "idea": "العدّاد بيدي التكرارات، والترتيب بالتكرار تنازليًا مع كسر التعادل بالقيمة تصاعديًا.",
+    "solution": "عدّ التكرارات. رتّب بمفتاح (−count, value).",
+    "complexity": {
+      "time": "O(n + m log m)",
+      "memory": "O(m)"
+    },
+    "pitfalls": [
+      "نسيان التعادل",
+      "الاعتماد على ترتيب الظهور",
+      "الترتيب تصاعديًا"
+    ],
+    "status": "draft"
+  },
+  {
     "slug": "spiral-matrix-generate",
     "title": "توليد مصفوفة حلزونية",
     "topic": "Data Structures",
@@ -3419,12 +3761,48 @@
     "status": "draft"
   },
   {
+    "slug": "spiral-order-of-grid",
+    "title": "قراءة المصفوفة حلزونيًا",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "idea": "بنقرا الحدود بالترتيب: يمين، تحت، شمال، فوق، وبنضيّق الحدود بعد كل لفة لحد ما تخلص العناصر.",
+    "solution": "حدود top/bottom/left/right. كل لفة بتقرا صف أو عمود وبتضيّق الحد المناسب.",
+    "complexity": {
+      "time": "O(r·c)",
+      "memory": "O(1) زيادة عن الطباعة"
+    },
+    "pitfalls": [
+      "نسيان تضييق الحدود",
+      "قراءة عنصر مرتين في الصف الأخير",
+      "الخروج من الحدود"
+    ],
+    "status": "draft"
+  },
+  {
     "slug": "stack-min-operations",
     "title": "عمليات المكدس مع الأصغر",
     "topic": "Data Structures",
     "difficulty": "Medium",
     "idea": "محتاج push/pop وmin في نفس الوقت، فمكدّس مساعد بيحتفظ بأصغر قيمة لحد كل مستوى — القمة دي أصغر قيمة حاليًا.",
     "solution": "مكدّس رئيسي + مكدّس min. push: ضيف في الاتنين (الأصغر بين x وقمة min). pop: اسحب من الاتنين. min: قمة min.",
+    "complexity": {
+      "time": "O(1) لكل عملية",
+      "memory": "O(n)"
+    },
+    "pitfalls": [
+      "حساب الأصغر بالمرور",
+      "نسيان تحديث min عند pop",
+      "مكدّس min فاضي"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "stack-with-minimum-operations",
+    "title": "مكدس مع الأصغر",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "idea": "مكدّس مساعد بيحتفظ بأصغر قيمة لحد كل مستوى، فالقمة دي أصغر قيمة حاليًا، والعمليات كلها O(1).",
+    "solution": "مكدّس رئيسي + مكدّس min. push: ضيف الأصغر بين x وقمة min. pop: اسحب من الاتنين. min: قمة min.",
     "complexity": {
       "time": "O(1) لكل عملية",
       "memory": "O(n)"
@@ -3473,6 +3851,24 @@
     "status": "draft"
   },
   {
+    "slug": "subarrays-with-even-total",
+    "title": "مصفوفات جزئية مجموعها زوجي",
+    "topic": "Data Structures",
+    "difficulty": "Easy",
+    "idea": "الزوجية بتعتمد على زوجية البادئة: مجموع [l..r] زوجي لو بادئتين ليهم نفس الزوجية. فبنعدّ البادئات الزوجية والفردية.",
+    "solution": "even=1 (البادئة صفر)، odd=0. لكل عنصر: لو المجموع بقى زوجي ans+=even وeven++؛ وإلا ans+=odd وodd++.",
+    "complexity": {
+      "time": "O(n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "نسيان البادئة صفر",
+      "عدّ المصفوفات الفردية",
+      "الاعتماد على القيم نفسها بدل زوجيتها"
+    ],
+    "status": "draft"
+  },
+  {
     "slug": "subarrays-with-sum-k",
     "title": "عدد المصفوفات الجزئية بمجموع k",
     "topic": "Data Structures",
@@ -3491,6 +3887,42 @@
     "status": "draft"
   },
   {
+    "slug": "suffix-minimum-array",
+    "title": "أصغر قيمة من كل موضع للنهاية",
+    "topic": "Data Structures",
+    "difficulty": "Easy",
+    "idea": "بنمشي من الآخر للأول وبنحتفظ بأصغر قيمة شفناها، فكل موضع بياخد أصغر قيمة من نفسه للنهاية.",
+    "solution": "mn = a[n-1]. لكل i من n−1 لـ0: mn = min(mn, a[i])؛ اطبع mn.",
+    "complexity": {
+      "time": "O(n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "المرور من الأول",
+      "حساب الأصغر لكل لاحقة من الأول",
+      "نسيان آخر عنصر"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "sum-between-positions",
+    "title": "مجموع القيم بين موضعين",
+    "topic": "Data Structures",
+    "difficulty": "Easy",
+    "idea": "بنحدد الموضعين بالترتيب الصح (الأصغر أولًا) ونجمع القيم بينهم شاملين.",
+    "solution": "لو l > r بدّلهم. sum = مجموع a[l..r].",
+    "complexity": {
+      "time": "O(n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "عدم تبديل الموضعين",
+      "نسيان الحدود",
+      "الترقيم من صفر بدل واحد"
+    ],
+    "status": "draft"
+  },
+  {
     "slug": "sum-even-indices",
     "title": "مجموع العناصر في المواضع الزوجية",
     "topic": "Data Structures",
@@ -3505,6 +3937,24 @@
       "الترقيم من 0 بدل 1",
       "جمع المواضع الفردية",
       "الاعتماد على الترتيب"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "sum-of-absolute-values",
+    "title": "مجموع القيم المطلقة",
+    "topic": "Data Structures",
+    "difficulty": "Easy",
+    "idea": "بنمر مرة واحدة ونجمع |x| لكل عنصر.",
+    "solution": "sum=0. لكل x: sum += abs(x).",
+    "complexity": {
+      "time": "O(n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "نسيان القيم السالبة",
+      "الاعتماد على الترتيب",
+      "overflow في المجموع"
     ],
     "status": "draft"
   },
@@ -3545,6 +3995,42 @@
     "status": "draft"
   },
   {
+    "slug": "sum-of-distances-in-array",
+    "title": "مجموع المسافات لكل عنصر",
+    "topic": "Data Structures",
+    "difficulty": "Easy",
+    "idea": "المسافة لكل عنصر = مجموع |a[i] − a[j]|. لو المصفوفة مرتبة، مجموع المسافات لليسار بيتحسب تراكميًا في O(1) لكل عنصر.",
+    "solution": "رتّب المصفوفة مع المواضع. prefix sums: المسافة لليسار = i·a[i] − prefix[i]، ولليمين = (total − prefix[i]) − (n−i−1)·a[i].",
+    "complexity": {
+      "time": "O(n log n)",
+      "memory": "O(n)"
+    },
+    "pitfalls": [
+      "حساب كل زوج O(n²)",
+      "نسيان الترتيب",
+      "overflow في المجموع"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "sum-of-even-values",
+    "title": "مجموع القيم الزوجية",
+    "topic": "Data Structures",
+    "difficulty": "Easy",
+    "idea": "بنمر مرة واحدة ونجمع اللي بيقبل القسمة على 2 بس.",
+    "solution": "sum=0. لكل x: لو x%2==0 زوّد.",
+    "complexity": {
+      "time": "O(n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "عدّ الصفر (الصفر زوجي)",
+      "جمع الفردي",
+      "الأعداد السالبة (x%2 في لغات كتير بيدي -1)"
+    ],
+    "status": "draft"
+  },
+  {
     "slug": "sum-of-range-queries",
     "title": "استعلامات مجموع مدى",
     "topic": "Data Structures",
@@ -3559,6 +4045,24 @@
       "حساب المجموع لكل استعلام",
       "نسيان l−1",
       "الترقيم من صفر"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "sum-of-subarray-minimums",
+    "title": "مجموع أصغر عنصر في كل المصفوفات الجزئية",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "idea": "كل عنصر بيساهم في المصفوفات اللي هو أصغر عنصر فيها. حدود المساهمة = المسافة لأول أصغر منه على الشمال ولأول أصغر أو يساوي على اليمين.",
+    "solution": "مكدّس لحساب prev smaller وnext smaller-or-equal. المساهمة = a[i] × (i−prev) × (next−i).",
+    "complexity": {
+      "time": "O(n)",
+      "memory": "O(n)"
+    },
+    "pitfalls": [
+      "تعداد كل المصفوفات O(n²)",
+      "عدّ مزدوج في حالة التكرار",
+      "overflow"
     ],
     "status": "draft"
   },
@@ -3581,6 +4085,24 @@
     "status": "draft"
   },
   {
+    "slug": "sum-of-unique-values",
+    "title": "مجموع القيم الفريدة",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "idea": "القيمة بتتحسب لو ظهرت مرة واحدة بس. العدّاد بيحددهم والمجموع بيجمعهم.",
+    "solution": "عدّ التكرارات. اجمع كل قيمة تكرارها 1.",
+    "complexity": {
+      "time": "O(n)",
+      "memory": "O(n)"
+    },
+    "pitfalls": [
+      "جمع كل القيم",
+      "عدّ التكرار كأنه فريد",
+      "القيم السالبة"
+    ],
+    "status": "draft"
+  },
+  {
     "slug": "sum-positive-only",
     "title": "مجموع الأعداد الموجبة",
     "topic": "Data Structures",
@@ -3599,6 +4121,60 @@
     "status": "draft"
   },
   {
+    "slug": "swap-two-halves",
+    "title": "تبديل نصفي المصفوفة",
+    "topic": "Data Structures",
+    "difficulty": "Easy",
+    "idea": "النص الأول والنص التاني بيتبدلوا موضعًا. لو الطول فردي، العنصر الأوسط بيفضل في مكانه.",
+    "solution": "لكل i من 0 لـn/2−1: بدّل a[i] مع a[i + (n+1)/2].",
+    "complexity": {
+      "time": "O(n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "تبديل الأطراف بدل النصين",
+      "نسيان العنصر الأوسط",
+      "الخروج من الحدود"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "swaps-needed-to-order-array",
+    "title": "عدد التبديلات للترتيب",
+    "topic": "Data Structures",
+    "difficulty": "Easy",
+    "idea": "لو المصفوفة تبديل من قيم مرتبة، كل دورة طولها L محتاجة L−1 تبديل. والجواب مجموع (L−1).",
+    "solution": "رتّب القيم واعرف موضع كل قيمة. لكل موضع غير متزار: امشي على الدورة واحسب طولها L، وزوّد L−1.",
+    "complexity": {
+      "time": "O(n log n)",
+      "memory": "O(n)"
+    },
+    "pitfalls": [
+      "عدّ الدورة كأنها محتاجة L",
+      "نسيان إن التبديل بيتحسب مرة لكل دورة",
+      "قيم مكررة (لازم تعامل بحذر)"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "task-scheduler-min-time",
+    "title": "أقل وقت لجدولة المهام",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "idea": "المهمة الأكثر تكرارًا بتحدد الفواصل بين تكراراتها، والباقي بيتحشو في الفجوات. الجواب = max(المجموع، (maxCount−1)·(n+1) + عدد المهام اللي عندها maxCount).",
+    "solution": "عدّ التكرارات. احسب maxCount وties. اطبع max(المجموع، (maxCount−1)·(n+1) + ties).",
+    "complexity": {
+      "time": "O(m)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "نسيان الحالة اللي الفجوات مش كفاية",
+      "الاعتماد على عدد المهام",
+      "فاصل صفر"
+    ],
+    "status": "draft"
+  },
+  {
     "slug": "third-largest-distinct",
     "title": "تالت أكبر قيمة مختلفة",
     "topic": "Data Structures",
@@ -3613,6 +4189,78 @@
       "عدّ التكرارات كأنها قيم مختلفة",
       "الترتيب الكامل O(n log n)",
       "نسيان حالة أقل من 3 قيم مختلفة"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "top-k-frequent-elements",
+    "title": "أكثر k عنصر تكرارًا",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "idea": "العدّاد بيدي التكرارات، والترتيب بالتكرار تنازليًا بيدي أعلى k. لو التكرارات كبيرة، الترتيب بالجداول (bucket) بيدي O(n).",
+    "solution": "عدّ التكرارات. رتّب المفاتيح بالتكرار تنازليًا وخد أول k.",
+    "complexity": {
+      "time": "O(n + m log m)",
+      "memory": "O(m)"
+    },
+    "pitfalls": [
+      "الاعتماد على ترتيب الظهور",
+      "نسيان حالة k أكبر من عدد العناصر المختلفة",
+      "الاعتماد على القيم نفسها بدل التكرار"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "top-k-frequent-values",
+    "title": "أكثر k قيمة تكرارًا",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "idea": "العدّاد بيدي التكرارات، والترتيب بالتكرار تنازليًا بيدي أعلى k قيمة.",
+    "solution": "عدّ التكرارات. رتّب المفاتيح بالتكرار تنازليًا وخد أول k.",
+    "complexity": {
+      "time": "O(n + m log m)",
+      "memory": "O(m)"
+    },
+    "pitfalls": [
+      "الاعتماد على ترتيب الظهور",
+      "k أكبر من عدد القيم المختلفة",
+      "الاعتماد على القيمة بدل التكرار"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "trie-prefix-count",
+    "title": "عدد الكلمات ببادئة معيّنة",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "idea": "شجرة البادئات (trie) بتخزّن الكلمات حرف حرف، وكل عقدة بتحتفظ بعدد الكلمات اللي بتعدي منها — فالعدّ لبادئة = العداد عند آخر عقدة في البادئة.",
+    "solution": "كل عقدة فيها children وcount. الإضافة: لكل حرف زوّد count وانزل. الاستعلام: امشي على حروف البادئة، لو الطريق مقطوع اطبع 0، وإلا اطبع count.",
+    "complexity": {
+      "time": "O(L) لكل عملية",
+      "memory": "O(مجموع الأطوال)"
+    },
+    "pitfalls": [
+      "عدّ الكلمات اللي بتنتهي عند العقدة بس",
+      "الاعتماد على البحث الخطي",
+      "نسيان البادئة غير الموجودة"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "two-dimensional-prefix-sums",
+    "title": "البادئات ثنائية الأبعاد",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "idea": "prefix[i][j] = مجموع المستطيل من (0,0) لـ(i,j)، وبيتحسب من ثلاث خلايا. أي مجموع مستطيل بيتحسب منه في O(1).",
+    "solution": "prefix[i][j] = a[i][j] + p[i-1][j] + p[i][j-1] − p[i-1][j-1]. المستطيل = p[r2][c2] − p[r1-1][c2] − p[r2][c1-1] + p[r1-1][c1-1].",
+    "complexity": {
+      "time": "O(r·c) تحضير",
+      "memory": "O(r·c)"
+    },
+    "pitfalls": [
+      "الإشارات في الطرح المزدوج",
+      "نسيان الحدود",
+      "إعادة الحساب لكل استعلام"
     ],
     "status": "draft"
   },
@@ -3667,6 +4315,42 @@
       "قبول مصفوفة كلها صاعدة",
       "قبول مصفوفة طولها أقل من 3",
       "نسيان فحص إن الطلوع والنزول حقيقيين"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "water-between-columns",
+    "title": "ماء بين الأعمدة",
+    "topic": "Data Structures",
+    "difficulty": "Easy",
+    "idea": "كل عمود بيحتفظ بماء بقدر أصغر أكبر ارتفاع على يمينه وشماله ناقص ارتفاعه. فبنحسب أكبر ارتفاع من الشمال ومن اليمين مرة واحدة.",
+    "solution": "leftMax[i] وrightMax[i] بمرورين. الماء عند i = max(0, min(leftMax[i], rightMax[i]) − a[i]).",
+    "complexity": {
+      "time": "O(n)",
+      "memory": "O(n)"
+    },
+    "pitfalls": [
+      "الاعتماد على أعلى عمود عام",
+      "نسيان الحد الأقصى صفر",
+      "حساب الارتفاع من ناحية واحدة"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "window-maximum-deque",
+    "title": "أكبر قيمة في نافذة (deque)",
+    "topic": "Data Structures",
+    "difficulty": "Easy",
+    "idea": "deque تنازلي بيحتفظ بالمؤشرات: المقدمة أكبر قيمة في النافذة، واللي بيخرج منها بيتشال، والقيم الأصغر من الجديدة مش محتاجة.",
+    "solution": "deque مؤشرات. لكل i: شيل المقدمة لو خرجت من النافذة؛ شيل من الآخر كل قيمة ≤ a[i]؛ ضيف i. سجّل a[المقدمة] لما i ≥ k−1.",
+    "complexity": {
+      "time": "O(n)",
+      "memory": "O(k)"
+    },
+    "pitfalls": [
+      "حساب الأكبر لكل نافذة",
+      "نسيان إخراج العناصر القديمة",
+      "الاعتماد على multiset"
     ],
     "status": "draft"
   }

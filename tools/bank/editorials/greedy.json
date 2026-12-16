@@ -1296,6 +1296,24 @@
     "status": "draft"
   },
   {
+    "slug": "task-scheduler-min-interval",
+    "title": "أقل وقت لجدولة المهام بفاصل",
+    "topic": "Greedy",
+    "difficulty": "Medium",
+    "idea": "كل مهمة ليها تكرار وفاصل إجباري بين تكرارين لنفس المهمة. الترتيب: المهمة الأكثر تكرارًا بتحدد الفواصل، والجواب = max(عدد المهام، (maxCount−1)·(n+1) + عدد المهام اللي عندها maxCount).",
+    "solution": "عدّ تكرارات المهام. maxCount = الأكبر، ties = عدد المهام بيه. الجواب = max(المجموع، (maxCount−1)·(n+1) + ties).",
+    "complexity": {
+      "time": "O(m)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "نسيان الحالة اللي فيها مهام كتير (الجواب = المجموع)",
+      "الاعتماد على الترتيب بس",
+      "فاصل صفر"
+    ],
+    "status": "draft"
+  },
+  {
     "slug": "training-sessions",
     "title": "أكبر عدد جلسات بدون تعارض",
     "topic": "Greedy",

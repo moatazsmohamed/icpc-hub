@@ -790,5 +790,185 @@
       "الاعتماد على القسمة بالتساوي بدل التتابع"
     ],
     "status": "draft"
+  },
+  {
+    "slug": "b2-bs-split-largest-sum",
+    "title": "أقل أكبر مجموع للتقسيم",
+    "topic": "Binary Search",
+    "difficulty": "Hard",
+    "idea": "لو ممكن نقسم لـm أجزاء بحيث أكبر مجموع ≤ X، فده ممكن لأي X أكبر — فالشرط رتيب، والبحث الثنائي على X شغال.",
+    "solution": "ابحث ثنائي على X في [max(a), sum(a)]: احسب عدد الأجزاء المطلوب بجمع لحد ما تعدّي X. لو الأجزاء ≤ m، ارفع الحد الأعلى؛ وإلا نزّل الأدنى.",
+    "complexity": {
+      "time": "O(n log sum)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "حد أدنى أقل من أكبر عنصر",
+      "عدّ الأجزاء غلط",
+      "الاعتماد على التقسيم المتساوي"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "b2-bs-value-range",
+    "title": "أول وآخر موضع لقيمة",
+    "topic": "Binary Search",
+    "difficulty": "Medium",
+    "idea": "المصفوفة مرتبة، فبنبحث ثنائيًا عن أول موضع (lower bound) وآخر موضع (upper bound − 1) للقيمة في مرتين.",
+    "solution": "lower = أول موضع فيه a[i] ≥ x، و upper = أول موضع فيه a[i] > x. لو lower == n أو a[lower] ≠ x اطبع -1 -1، وإلا اطبع lower و upper−1.",
+    "complexity": {
+      "time": "O(log n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "الاعتماد على بحث واحد",
+      "نسيان حالة عدم الوجود",
+      "الخلط بين lower و upper"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "b2-bs-wood-cutter",
+    "title": "أعلى ارتفاع للمنشار",
+    "topic": "Binary Search",
+    "difficulty": "Medium",
+    "idea": "كل ما نرفع المنشار، كمية الخشب بتقل. فالمطلوب أعلى ارتفاع يجيب على الأقل m — شرط رتيب فالبحث الثنائي شغال.",
+    "solution": "ابحث ثنائي على h في [0, max(h)]: احسب مجموع (h[i] − H) لكل شجرة أطول من H. لو المجموع ≥ m ارفع الحد الأدنى، وإلا نزّل الأعلى.",
+    "complexity": {
+      "time": "O(n log maxH)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "جمع الأطوال السالبة",
+      "حد أعلى غلط",
+      "الاعتماد على مجموع كل الأطوال"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "count-negatives-in-sorted-matrix",
+    "title": "عدد الأعداد السالبة في مصفوفة مرتبة",
+    "topic": "Binary Search",
+    "difficulty": "Medium",
+    "idea": "كل صف مرتب تنازليًا، فعدد السوالب في الصف = عدد العناصر السالبة في نهايته، وبيتحسب ببحث ثنائي أو من اليمين.",
+    "solution": "لكل صف: ابحث ثنائيًا عن أول عنصر غير سالب، وعدد السوالب = موضعه. اجمع على كل الصفوف.",
+    "complexity": {
+      "time": "O(n log m)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "الاعتماد على ترتيب الأعمدة بس",
+      "عدّ الصفوف بدل العناصر",
+      "نسيان الصفوف اللي مفيهاش سوالب"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "count-pairs-with-difference",
+    "title": "عدد الأزواج بفرق محدد",
+    "topic": "Binary Search",
+    "difficulty": "Medium",
+    "idea": "الفرق المطلق = d معناها |a[i] − a[j]| = d. فبعد الترتيب، لكل عنصر بنبحث عن a[i] + d، وبنعدّ التكرارات.",
+    "solution": "رتّب. لكل i: ابحث عن أول وآخر موضع للقيمة a[i]+d بعد i، وزوّد العدّاد بعددهم. (أو استخدم قاموس تكرارات لحل O(n)).",
+    "complexity": {
+      "time": "O(n log n)",
+      "memory": "O(1) زيادة عن الترتيب"
+    },
+    "pitfalls": [
+      "عدّ الزوج مرتين",
+      "نسيان d = 0 (لازم أزواج مختلفة المواضع)",
+      "الاعتماد على القيم الموجبة"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "count-rotations-sorted",
+    "title": "عدد لفّات المصفوفة المرتبة",
+    "topic": "Binary Search",
+    "difficulty": "Medium",
+    "idea": "عدد اللفّات = موضع أصغر عنصر. المصفوفة مدوّرة، فالبحث الثنائي بمقارنة الوسط بالطرف الأيمن بيلاقي الموضع في O(log n).",
+    "solution": "lo = 0، hi = n−1. بينما lo < hi: mid؛ لو a[mid] > a[hi] فالأصغر على اليمين (lo = mid+1)، وإلا hi = mid. اطبع lo.",
+    "complexity": {
+      "time": "O(log n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "المقارنة بالطرف الشمال",
+      "نسيان الحالة غير المدوّرة (0)",
+      "الاعتماد على قيم مختلفة"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "first-last-occurrence",
+    "title": "أول وآخر موضع لقيمة",
+    "topic": "Binary Search",
+    "difficulty": "Medium",
+    "idea": "بحثين ثنائيين: الأول لأول موضع ≥ x، والتاني لأول موضع > x. الفرق بينهم هو عدد مرات الظهور.",
+    "solution": "lower = أول موضع a[i] ≥ x؛ upper = أول موضع a[i] > x. لو a[lower] ≠ x اطبع -1 -1، وإلا lower و upper−1.",
+    "complexity": {
+      "time": "O(log n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "بحث واحد بس",
+      "نسيان عدم الوجود",
+      "الترقيم من 1 بدل 0"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "integer-sqrt-binary-search",
+    "title": "الجذر التربيعي الصحيح",
+    "topic": "Binary Search",
+    "difficulty": "Medium",
+    "idea": "المطلوب أكبر y بحيث y² ≤ x، والشرط رتيب فالبحث الثنائي على y في [0, x] شغال.",
+    "solution": "lo = 0، hi = x. بينما lo ≤ hi: mid؛ لو mid×mid ≤ x خزّن الجواب و lo = mid+1، وإلا hi = mid−1. اطبع الجواب.",
+    "complexity": {
+      "time": "O(log x)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "الاعتماد على sqrt العشرية",
+      "overflow في mid×mid",
+      "نسيان x = 0"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "integer-sqrt-floor",
+    "title": "الجذر التربيعي المقطوع",
+    "topic": "Binary Search",
+    "difficulty": "Medium",
+    "idea": "نفس الجذر الصحيح: أكبر x بحيث x² ≤ n. ممكن كمان بحساب sqrt ثم تصحيح الناتج يدويًا.",
+    "solution": "بحث ثنائي على y في [0, n] مع الشرط y×y ≤ n.",
+    "complexity": {
+      "time": "O(log n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "الاعتماد على الدقة العشرية",
+      "overflow",
+      "نسيان n = 0"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "koko-eating-bananas",
+    "title": "أقل سرعة لأكل الموز",
+    "topic": "Binary Search",
+    "difficulty": "Medium",
+    "idea": "لو سرعة k كافية، أي سرعة أكبر كافية برضه — فالشرط رتيب. فبنبحث ثنائيًا على السرعة ونحسب الساعات المطلوبة لكل سرعة.",
+    "solution": "ابحث ثنائي على k في [1, max(piles)]: احسب Σ ceil(pile / k). لو الساعات ≤ h، ارفع الحد الأعلى؛ وإلا نزّل الأدنى.",
+    "complexity": {
+      "time": "O(n log maxPile)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "حساب الساعات بالقسمة الصحيحة بدل السقف",
+      "حد أدنى صفر",
+      "الاعتماد على مجموع الموز"
+    ],
+    "status": "draft"
   }
 ]

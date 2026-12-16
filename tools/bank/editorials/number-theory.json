@@ -664,5 +664,221 @@
       "الاعتماد على int صغير فبيحصل overflow"
     ],
     "status": "draft"
+  },
+  {
+    "slug": "b2-nt-smallest-pair-gcd-lcm",
+    "title": "أصغر زوج بـ gcd و lcm",
+    "topic": "Number Theory",
+    "difficulty": "Medium",
+    "idea": "لأي زوج، gcd × lcm = a × b، ولازم g يقسم l. أصغر زوج هو (g, l) نفسه — لأنه بيحقق الشرطين وأصغر ما يمكن في العنصر الأول.",
+    "solution": "لو l % g ≠ 0 اطبع -1. غير كده اطبع g و l.",
+    "complexity": {
+      "time": "O(1)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "نسيان شرط g | l",
+      "البحث عن زوج مختلف عن (g, l)",
+      "الاعتماد على ترتيب (a, b)"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "b2-nt-square-divisors-count",
+    "title": "عدد القواسم المربعة",
+    "topic": "Number Theory",
+    "difficulty": "Medium",
+    "idea": "القواسم المربعة بتيجي من كل مجموعة من العوامل بأسس زوجية. فلو n = ∏ p^e، عدد القواسم المربعة = ∏ (floor(e/2) + 1).",
+    "solution": "حلّل n لعوامله الأولية بأسسها. الجواب = ∏ (e/2 + 1).",
+    "complexity": {
+      "time": "O(√n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "عدّ القواسم كلها بدل المربعة",
+      "الاعتماد على المرور لحد n",
+      "نسيان القاسم 1"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "b2-nt-squarefree-count",
+    "title": "عدد الأعداد الخالية من المربعات",
+    "topic": "Number Theory",
+    "difficulty": "Medium",
+    "idea": "العدد خالي من المربعات لو مفيش مربع أكبر من 1 بيقسمه. عدّهم لحد n بيتحسب بمبدأ التضمين والاستبعاد على μ: المجموع = Σ μ(d) × floor(n/d²).",
+    "solution": "احسب μ بغربال لحد √n، واجمع μ(d) × (n / (d×d)) لكل d من 1 لـ √n.",
+    "complexity": {
+      "time": "O(√n log log n)",
+      "memory": "O(√n)"
+    },
+    "pitfalls": [
+      "الاعتماد على فحص كل عدد لوحده فبيبطأ",
+      "نسيان إشارة μ",
+      "الاعتماد على n كبيرة جدًا"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "b2-nt-sum-coprimes",
+    "title": "مجموع الأعداد الأولية فيما بينها مع n",
+    "topic": "Number Theory",
+    "difficulty": "Hard",
+    "idea": "الأعداد الأولية فيما بينها مع n بتيجي في أزواج (k, n−k) مجموع كل زوج n، وعددهم phi(n). فالمجموع = n × phi(n) / 2 (لـ n > 1).",
+    "solution": "احسب phi(n) من التحليل. لو n == 1 اطبع 1، وإلا اطبع n × phi(n) / 2.",
+    "complexity": {
+      "time": "O(√n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "نسيان الحالة n = 1",
+      "الاعتماد على المرور على كل عدد",
+      "القسمة على 2 قبل الضرب فبتضيع الكسر"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "b2-nt-sum-gcd-with-n",
+    "title": "مجموع gcd(i, n)",
+    "topic": "Number Theory",
+    "difficulty": "Hard",
+    "idea": "كل قاسم d لـ n بيساهم في phi(n/d) عدد i اللي gcd(i, n) = d. فالمجموع = Σ d × phi(n/d) على كل قواسم n.",
+    "solution": "حلّل n، وعدّد قواسمه. لكل قاسم d: احسب phi(n/d) بالتحليل، وزوّد d × phi(n/d).",
+    "complexity": {
+      "time": "O(√n · عدد القواسم)",
+      "memory": "O(√n)"
+    },
+    "pitfalls": [
+      "الاعتماد على حساب gcd لكل i",
+      "نسيان القاسم n نفسه",
+      "خطأ في حساب phi"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "b2-nt-sum-primes-in-range",
+    "title": "مجموع الأعداد الأولية في مدى",
+    "topic": "Number Theory",
+    "difficulty": "Medium",
+    "idea": "بنحتاج كل الأعداد الأولية لحد b، فغربال إراتوستينس لحد b بيجهزهم في O(b log log b)، وبعدها نجمع اللي في المدى.",
+    "solution": "غربال لحد b. اجمع الأعداد الأولية ≥ a. اطبع المجموع.",
+    "complexity": {
+      "time": "O(b log log b)",
+      "memory": "O(b)"
+    },
+    "pitfalls": [
+      "فحص كل عدد لوحده فبيبطأ",
+      "نسيان الحد الأدنى a",
+      "الاعتماد على b كبيرة جدًا"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "b2-nt-tau-sum-range",
+    "title": "مجموع عدد القواسم",
+    "topic": "Number Theory",
+    "difficulty": "Hard",
+    "idea": "بدل حساب عدد القواسم لكل عدد، بنعكس العدّ: كل d بيساهم بواحد في كل مضاعفاته. فالمجموع = Σ floor(n/d).",
+    "solution": "ans = 0. لكل d من 1 لـ n: ans += n / d. اطبع ans. (ممكن يتسارع بحساب المجموع على فترات متساوية القيمة).",
+    "complexity": {
+      "time": "O(n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "حساب عدد القواسم لكل عدد لوحده",
+      "نسيان إن كل d قاسم لمضاعفاته",
+      "الاعتماد على int صغير"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "b2-nt-twin-primes-count",
+    "title": "عدد الأزواج التوأم",
+    "topic": "Number Theory",
+    "difficulty": "Medium",
+    "idea": "الأزواج التوأم هي (p, p+2) اللي الاتنين أوليين. فبعد غربال لحد n، بنعدّ كل p أولي بحيث p+2 أولي كمان.",
+    "solution": "غربال لحد n. لكل p من 2 لـ n−2: لو p و p+2 أوليين، زوّد العدّاد.",
+    "complexity": {
+      "time": "O(n log log n)",
+      "memory": "O(n)"
+    },
+    "pitfalls": [
+      "عدّ الزوج مرتين",
+      "نسيان الحد الأعلى (n−2)",
+      "اعتبار (2,4) زوجًا توأمًا (4 مش أولي)"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "chinese-remainder-solve",
+    "title": "نظام معادلات التطابق",
+    "topic": "Number Theory",
+    "difficulty": "Hard",
+    "idea": "بما إن المعاملات أولية فيما بينها، الحل الوحيد موجود بمبرهنة الباقي الصيني: x = Σ a[i] × M[i] × inv(M[i]) mod m[i]، حيث M[i] = M/m[i].",
+    "solution": "M = حاصل ضرب كل m[i]. لكل i: M_i = M / m[i]؛ احسب معكوس M_i بالنسبة لـm[i] (بالأس أو إقليدس الممتد)؛ اجمع a[i]×M_i×inv. الجواب modulo M.",
+    "complexity": {
+      "time": "O(n log M)",
+      "memory": "O(n)"
+    },
+    "pitfalls": [
+      "نسيان modulo في الضرب فبيحصل overflow",
+      "عدم التحقق إن المعاملات أولية فيما بينها",
+      "الاعتماد على إقليدس الممتد بدون معالجة السالب"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "count-numbers-with-four-divisors",
+    "title": "عدد الأعداد بأربعة قواسم",
+    "topic": "Number Theory",
+    "difficulty": "Medium",
+    "idea": "العدد له 4 قواسم في حالتين بس: p³ (p أولي)، أو p×q (p و q أوليين مختلفين). فبنعدّ الحالتين لحد n بغربال.",
+    "solution": "غربال أولية لحد n. عدّ كل p³ ≤ n. وللحالة p×q: لكل p أولي ≤ √n، عدّ q أولي أكبر من p بحيث p×q ≤ n.",
+    "complexity": {
+      "time": "O(n log log n)",
+      "memory": "O(n)"
+    },
+    "pitfalls": [
+      "عدّ الأعداد اللي عدد قواسمها ≥ 4",
+      "الخلط بين p³ وp×q",
+      "عدّ الزوج مرتين"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "count-primes-sieve",
+    "title": "عدد الأعداد الأولية لحد n",
+    "topic": "Number Theory",
+    "difficulty": "Medium",
+    "idea": "غربال إراتوستينس: كل عدد أولي بشطب مضاعفاته، والباقي غير مشطوب أولي. ده أسرع بكتير من فحص كل عدد لوحده.",
+    "solution": "مصفوفة isPrime بحجم n+1 كلها true. لكل p من 2 لـ√n: لو أولي، اشطب p², p²+p, ... . عدّ الـtrue من 2 لـn.",
+    "complexity": {
+      "time": "O(n log log n)",
+      "memory": "O(n)"
+    },
+    "pitfalls": [
+      "الشطب من p بدل p²",
+      "فحص كل عدد لوحده فبيبطأ",
+      "نسيان إن 0 و1 مش أوليين"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "count-squares-in-range",
+    "title": "عدد المربعات الكاملة في نطاق",
+    "topic": "Number Theory",
+    "difficulty": "Medium",
+    "idea": "عدد المربعات الكاملة لحد x هو floor(√x)، فعدد المربعات في [a, b] = floor(√b) − floor(√(a−1)).",
+    "solution": "احسب الجذرين بقسمة صحيحة آمنة، واطبع الفرق.",
+    "complexity": {
+      "time": "O(1)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "المرور على النطاق فبيبطأ",
+      "أخطاء دقة في sqrt",
+      "نسيان إن 0 مربع كامل لو النطاق فيه 0"
+    ],
+    "status": "draft"
   }
 ]

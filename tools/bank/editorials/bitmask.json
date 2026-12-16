@@ -862,5 +862,221 @@
       "نسيان المجموعة الفاضية"
     ],
     "status": "draft"
+  },
+  {
+    "slug": "b2-bit-distinct-subset-xors",
+    "title": "عدد قيم XOR المختلفة",
+    "topic": "Bitmask",
+    "difficulty": "Hard",
+    "idea": "قيم XOR الممكنة من مجموعات جزئية بتكوّن فضاء خطي على GF(2)، وحجمه = 2^(رتبة الأساس). فبنبني أساس خطي (Gaussian elimination على البتات) ونحسب الرتبة.",
+    "solution": "لكل عدد: حاول تقليل بأعلى بت موجود في الأساس، ولو النتيجة مش صفر ضيفها كأساس جديد وزوّد الرتبة. الجواب 2^الرتبة.",
+    "complexity": {
+      "time": "O(n·B) حيث B عدد البتات",
+      "memory": "O(B)"
+    },
+    "pitfalls": [
+      "الاعتماد على 2^n فبيتخطى الوقت",
+      "عدم استخدام أعلى بت",
+      "نسيان المجموعة الفاضية (قيمة 0)"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "b2-bit-max-xor-subset",
+    "title": "أكبر XOR من مجموعة جزئية",
+    "topic": "Bitmask",
+    "difficulty": "Hard",
+    "idea": "أكبر XOR ممكن = أكبر قيمة في الفضاء الخطي الناتج عن الأعداد. فبنبني أساس خطي، وبعدها بنجرّب نبني أكبر قيمة بتبدأ من أعلى بت.",
+    "solution": "ابنِ أساسًا خطيًا (Gaussian elimination). ans = 0؛ لكل أساس بترتيب تنازلي للبتات: ans = max(ans, ans ^ basis[i]). اطبع ans.",
+    "complexity": {
+      "time": "O(n·B)",
+      "memory": "O(B)"
+    },
+    "pitfalls": [
+      "الاعتماد على أكبر عنصر بس",
+      "عدم تقليل الأساس لصيغة مُختزلة",
+      "الاعتماد على 2^n"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "b2-bit-min-cost-assignment",
+    "title": "أقل تكلفة توزيع مهام",
+    "topic": "Bitmask",
+    "difficulty": "Hard",
+    "idea": "كل موظف بياخد مهمة واحدة، فالحالة = (الموظف الحالي، مجموعة المهام المستخدمة). والقناع بيمثل المهام المستخدمة، فالحالة dp[mask] = أقل تكلفة لتوزيع أول popcount(mask) موظفين.",
+    "solution": "dp[0] = 0. لكل mask، i = عدد البتات في mask (الموظف التالي): لكل مهمة j مش في mask: dp[mask | (1<<j)] = min(dp[...], dp[mask] + cost[i][j]). الجواب dp[(1<<n)−1].",
+    "complexity": {
+      "time": "O(2ⁿ·n)",
+      "memory": "O(2ⁿ)"
+    },
+    "pitfalls": [
+      "الاعتماد على الجشع (مش مضمون)",
+      "الخلط بين الموظف والمهمة",
+      "الاعتماد على n كبيرة"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "b2-bit-min-subset-difference",
+    "title": "أقل فرق بين مجموعتين",
+    "topic": "Bitmask",
+    "difficulty": "Hard",
+    "idea": "المطلوب تقسيم لمجموعتين بأقل فرق، وده subset sum على نصف المجموع: نلاقي أكبر مجموع ممكن ≤ total/2، والفرق = total − 2×ده.",
+    "solution": "احسب total. dp على المجموع (bitset أو مصفوفة) لكل المجاميع الممكنة. اختر أكبر s ≤ total/2. اطبع total − 2s.",
+    "complexity": {
+      "time": "O(n·total/2)",
+      "memory": "O(total/2)"
+    },
+    "pitfalls": [
+      "الاعتماد على تقسيم متساوي الحجم",
+      "نسيان إن المجموعتين مش لازم متساويتين في الحجم",
+      "الاعتماد على total كبيرة جدًا"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "b2-bit-sum-or-of-subsets",
+    "title": "مجموع OR كل المجموعات",
+    "topic": "Bitmask",
+    "difficulty": "Hard",
+    "idea": "لكل بت، بنعدّ المجموعات اللي البت ده مضبوط فيها. العدد = (2^n − 2^(عدد العناصر اللي البت مش فيها))، فمساهمة البت = 2^بت × العدد.",
+    "solution": "لكل بت b: count = عدد العناصر اللي فيها البت b مضبوط. لو count > 0، المساهمة = 2^b × (2^n − 2^(n−count)). اجمع المساهمات.",
+    "complexity": {
+      "time": "O(n·B)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "عدّ المجموعات واحد واحد فبيتخطى الوقت",
+      "الخلط بين مضبوط ومطفي",
+      "عدم أخذ modulo"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "count-odd-xor-subarrays",
+    "title": "أجزاء XOR فردي",
+    "topic": "Bitmask",
+    "difficulty": "Medium",
+    "idea": "XOR جزء فردي لو أقل بت (بت 0) في بادئته ونهايته مختلفة. فبنعدّ البادئات اللي بتها الأول 0 واللي بتها 1، والجواب = حاصل ضربهم.",
+    "solution": "prefix = 0، even = 1 (البادئة الفاضية)، odd = 0. لكل عنصر: prefix ^= a[i]؛ لو (prefix & 1) == 0 زوّد even وإلا odd. الجواب = even × odd.",
+    "complexity": {
+      "time": "O(n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "حساب XOR كامل بدل البت الأول",
+      "نسيان البادئة الفاضية",
+      "عدّ الأجزاء واحد واحد"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "count-pairs-with-given-xor",
+    "title": "عدد الأزواج بـ XOR معين",
+    "topic": "Bitmask",
+    "difficulty": "Medium",
+    "idea": "a XOR b = k معناها b = a XOR k. فبنعدّ تكرارات القيم في قاموس، ولكل قيمة بنشوف كام مرة ظهرت a XOR k قبلها.",
+    "solution": "count = {}. ans = 0. لكل a[i]: ans += count.get(a[i] ^ k, 0)؛ count[a[i]] += 1. اطبع ans.",
+    "complexity": {
+      "time": "O(n)",
+      "memory": "O(n)"
+    },
+    "pitfalls": [
+      "عدّ الزوج مرتين",
+      "إضافة القيمة للقاموس قبل العدّ",
+      "الاعتماد على n² فبيتخطى الوقت"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "count-subsets-with-xor",
+    "title": "عدد المجموعات بـ XOR محدد",
+    "topic": "Bitmask",
+    "difficulty": "Medium",
+    "idea": "الحل DP على قيم الـXOR: dp[x] = عدد المجموعات اللي XORها x، وكل عنصر بيوسّع الحالات بضربها في (x ^ a).",
+    "solution": "dp[0] = 1. لكل عنصر a: newDp[x ^ a] += dp[x] و newDp[x] += dp[x]. الجواب dp[k].",
+    "complexity": {
+      "time": "O(n·maxXor)",
+      "memory": "O(maxXor)"
+    },
+    "pitfalls": [
+      "الاعتماد على 2^n",
+      "نسيان المجموعة الفاضية",
+      "عدم أخذ modulo"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "max-and-pair",
+    "title": "أكبر AND بين عددين",
+    "topic": "Bitmask",
+    "difficulty": "Medium",
+    "idea": "بنبني الناتج بت بتب: لكل بت من الأعلى للأقل، بنشوف لو فيه على الأقل عددين عندهم البت ده مضبوط وكمان كل البتات اللي اخترناها قبل كده — لو أيوه نضيفه.",
+    "solution": "candidate = 0. لكل بت b من الأعلى: cand = candidate | (1<<b)؛ عدّ الأعداد اللي (a[i] & cand) == cand. لو العدد ≥ 2، candidate = cand. اطبع candidate.",
+    "complexity": {
+      "time": "O(32·n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "عدّ الأعداد اللي فيها البت بس من غير التحقق من البتات السابقة",
+      "الاعتماد على أكبر عددين",
+      "نسيان الحالة اللي فيها عنصر واحد"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "max-xor-of-two-numbers",
+    "title": "أكبر XOR بين عددين",
+    "topic": "Bitmask",
+    "difficulty": "Hard",
+    "idea": "بنبني الناتج من الأعلى للأقل: لكل بت، نشوف لو ممكن نضيفه (يعني فيه زوج بادئاته مختلفة في البتات المختارة). الحل الأفضل بـTrie على البتات.",
+    "solution": "حل البتات: candidate = 0، ولكل بت من الأعلى: cand = candidate | (1<<b)، وحط بادئات كل الأعداد (a[i] >> b) في set؛ لو فيه x بحيث (x ^ cand) موجود، candidate = cand. الحل بـTrie: أدخل الأعداد بت بتب، ولكل عدد دوّر على العكس.",
+    "complexity": {
+      "time": "O(32·n) أو O(n·32) بالـTrie",
+      "memory": "O(n·32) بالـTrie"
+    },
+    "pitfalls": [
+      "الاعتماد على n²",
+      "عدم البدء من أعلى بت",
+      "نسيان التكرارات"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "max-xor-pair",
+    "title": "أكبر XOR بين زوج",
+    "topic": "Bitmask",
+    "difficulty": "Medium",
+    "idea": "نفس أكبر XOR: بنبني الناتج بت بتب مع التحقق إن فيه زوج بيحقق البتات المختارة.",
+    "solution": "candidate = 0. لكل بت b من الأعلى: cand = candidate | (1<<b)؛ set من (a[i] >> b)؛ لو فيه x و x^cand في الـset، candidate = cand. اطبع candidate.",
+    "complexity": {
+      "time": "O(32·n)",
+      "memory": "O(n)"
+    },
+    "pitfalls": [
+      "الاعتماد على n²",
+      "الاعتماد على أكبر عددين",
+      "نسيان التكرارات"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "max-xor-subarray",
+    "title": "أكبر XOR لمقطع",
+    "topic": "Bitmask",
+    "difficulty": "Hard",
+    "idea": "XOR المقطع = XOR بادئتين. فالمطلوب أكبر XOR بين أي بادئتين، وده بيتحل بـTrie على البادئات: لكل بادئة، دوّر على أعلى XOR ممكن مع البادئات السابقة.",
+    "solution": "ابنِ البادئات prefix[0..n]. Trie فاضي فيه 0. لكل بادئة: دوّر في الـTrie على أعلى XOR (اختار البت المعاكس لو موجود)، حدّث الأفضل، وأدخل البادئة في الـTrie.",
+    "complexity": {
+      "time": "O(n·32)",
+      "memory": "O(n·32)"
+    },
+    "pitfalls": [
+      "الاعتماد على n²",
+      "نسيان إدخال البادئة 0",
+      "الاعتماد على الأجزاء المتصلة فقط (المطلوب فعلاً كذلك)"
+    ],
+    "status": "draft"
   }
 ]

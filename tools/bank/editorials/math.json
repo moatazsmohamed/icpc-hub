@@ -2192,5 +2192,149 @@
       "int صغير فبيحصل overflow"
     ],
     "status": "draft"
+  },
+  {
+    "slug": "sum-of-digits-of-number",
+    "title": "مجموع أرقام العدد",
+    "topic": "Math",
+    "difficulty": "Easy",
+    "idea": "الرقم الأخير هو n % 10، وبعد شيله n /= 10، فالجمع رقم رقم لحد ما العدد يخلص.",
+    "solution": "sum = 0. بينما n > 0: sum += n % 10، n /= 10. اطبع sum.",
+    "complexity": {
+      "time": "O(log n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "نسيان إن الصفر مجموعه صفر",
+      "الاعتماد على نص",
+      "الخلط بين الرقم والقيمة"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "sum-of-digits-string",
+    "title": "مجموع أرقام عدد طويل",
+    "topic": "Math",
+    "difficulty": "Easy",
+    "idea": "العدد ممكن يكون أطول من أي نوع صحيح، فبنقراه كنص ونجمع قيم الأرقام. مفيش أي حاجة لتحويله لعدد.",
+    "solution": "sum = 0. لكل حرف رقم: sum += (c − '0'). اطبع sum.",
+    "complexity": {
+      "time": "O(n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "تحويل النص لعدد فبيحصل overflow",
+      "الاعتماد على طرح '0'",
+      "نسيان الأصفار"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "sum-of-even-digits",
+    "title": "مجموع الأرقام الزوجية",
+    "topic": "Math",
+    "difficulty": "Easy",
+    "idea": "بنمر على أرقام العدد، ونجمع اللي (رقم % 2 == 0) بس.",
+    "solution": "sum = 0. بينما n > 0: d = n % 10؛ لو d % 2 == 0 sum += d؛ n /= 10.",
+    "complexity": {
+      "time": "O(log n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "عدّ الأرقام الزوجية بدل جمعها",
+      "نسيان الصفر كرقم زوجي",
+      "الاعتماد على نص"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "sum-of-even-fibonacci",
+    "title": "مجموع أعداد فيبوناتشي الزوجية",
+    "topic": "Math",
+    "difficulty": "Medium",
+    "idea": "أعداد فيبوناتشي الزوجية بتيجي كل تالت حد، فبنولّد الحدود لحد n ونجمع الزوجي منها. الحل التكراري كفاية هنا.",
+    "solution": "a = 1، b = 1، sum = 0. بينما a ≤ n: لو a زوجي sum += a؛ (a, b) = (b, a+b). اطبع sum.",
+    "complexity": {
+      "time": "O(log n) (عدد الحدود)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "نسيان إن 1 و1 مش زوجيين",
+      "الاعتماد على حد أعلى غلط",
+      "الاعتماد على int صغير"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "sum-of-squares",
+    "title": "مجموع المربعات",
+    "topic": "Math",
+    "difficulty": "Easy",
+    "idea": "مجموع مربعات 1..n = n(n+1)(2n+1)/6، فالحساب في خطوة واحدة بدل المرور.",
+    "solution": "اطبع n×(n+1)×(2n+1)/6.",
+    "complexity": {
+      "time": "O(1)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "المرور على كل عدد",
+      "نسيان القسمة على 6",
+      "overflow في الضرب"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "sum-of-squares-of-digits",
+    "title": "مجموع مربعات الأرقام",
+    "topic": "Math",
+    "difficulty": "Easy",
+    "idea": "بنمر على الأرقام ونربّع كل واحد ونجمعه.",
+    "solution": "sum = 0. بينما n > 0: d = n % 10؛ sum += d×d؛ n /= 10.",
+    "complexity": {
+      "time": "O(log n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "جمع الأرقام بدل مربعاتها",
+      "نسيان الصفر",
+      "الاعتماد على نص"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "trailing-zeros-factorial",
+    "title": "أصفار نهاية المضروب",
+    "topic": "Math",
+    "difficulty": "Easy",
+    "idea": "الأصفار = عدد عوامل 5 في n!، لأن عوامل 2 أكتر. والعدد = n/5 + n/25 + n/125 + ...",
+    "solution": "count = 0، p = 5. بينما p ≤ n: count += n / p؛ p ×= 5.",
+    "complexity": {
+      "time": "O(log₅ n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "الاعتماد على n/5 بس",
+      "حساب المضروب فعليًا",
+      "نسيان n < 5 (الجواب 0)"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "trailing-zeros-in-base",
+    "title": "أصفار المضروب بأساس معين",
+    "topic": "Math",
+    "difficulty": "Medium",
+    "idea": "الصفر في النهاية معناه قسمة على b، فعدد الأصفار = أقل عدد مرات نقدر نقسم بيها n! على b. وده بيتحسب بتحليل b لعوامله الأولية: أقل (عدد مرات العامل في n! ÷ أسه في b).",
+    "solution": "حلّل b لعوامله. لكل عامل p بأس e: احسب v_p(n!) = Σ n/p^k. الجواب = min(v_p(n!) / e).",
+    "complexity": {
+      "time": "O(√b + log n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "الاعتماد على الأساس 10",
+      "نسيان أس العامل في b",
+      "الاعتماد على الأعداد الأولية فقط"
+    ],
+    "status": "draft"
   }
 ]

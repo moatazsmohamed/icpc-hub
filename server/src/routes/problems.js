@@ -10,7 +10,7 @@ import { conflict, forbidden, notFound } from '../lib/errors.js';
 import { optionalAuth, requireAuth, isAdmin } from '../lib/auth.js';
 import { submissionLimiter } from '../lib/rateLimit.js';
 import { clientIp, searchTerm } from '../lib/sanitize.js';
-import { SEALED_MESSAGE, loadSealedProblemIds, problemSealDecision } from '../lib/contestSeal.js';
+import { SEALED_MESSAGE, loadRunningContestProblemIds, loadSealedProblemIds, problemSealDecision } from '../lib/contestSeal.js';
 import { log } from '../lib/logger.js';
 import { remember } from '../lib/microCache.js';
 import { createHash } from 'node:crypto';

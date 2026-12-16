@@ -23,6 +23,22 @@ export function freezeCutoff({ contest, isAdmin = false, now = new Date() }) {
   return isAdmin || contestEnded ? Number.POSITIVE_INFINITY : freezeAt;
 }
 
+/**
+ * هل نافذة التجميد شغالة دلوقتي؟
+ *
+ * الـ freeze بيبدأ في آخر freeze_minutes من المسابقة، مش من أول ثانية فيها.
+ * الدالة دي هي المصدر الوحيد للرقم اللي الواجهة بتقرأه لشارة «مجمّد»، عشان
+ * الشارة ما تقولش «مجمّد» على جولة شغالة لسه مابدأش تجميدها.
+ */
+export function freezeActive({ contest, now = new Date() }) {
+  const freezeMinutes = contest.freeze_minutes ?? 0;
+  if (freezeMinutes <= 0) return false;
+  const end = new Date(contest.end_time).getTime();
+  const nowMs = new Date(now).getTime();
+  // بعد نهاية المسابقة التجميد بيفتح (زي freezeCutoff)، فمش «مجمّد».
+  return nowMs >= end - freezeMinutes * 60 * 1000 && nowMs < end;
+}
+
 export function computeScoreboard({
   contest,
   problems,

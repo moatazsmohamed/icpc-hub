@@ -972,6 +972,24 @@
     "status": "draft"
   },
   {
+    "slug": "modular-inverse-mod-prime",
+    "title": "المعكوس الضربي بmod عدد أولي",
+    "topic": "Number Theory",
+    "difficulty": "Medium",
+    "idea": "لما p أولي وa مش من مضاعفات p، فـa^(p−2) mod p هو المعكوس (مبرهنة فيرما). الأس بيتحسب بالأس السريع.",
+    "solution": "pow_mod(a, p−2, p) بالأس السريع.",
+    "complexity": {
+      "time": "O(log p)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "استخدام القسمة العادية",
+      "الاعتماد على p مش أولي",
+      "overflow في الضرب (استخدم mod)"
+    ],
+    "status": "draft"
+  },
+  {
     "slug": "primes-in-range",
     "title": "الأعداد الأولية في مدى",
     "topic": "Number Theory",
@@ -1022,6 +1040,24 @@
       "المرور لحد n",
       "عدّ الجذر مرتين في المربع الكامل",
       "تجاوز int"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "sum-of-first-n-primes",
+    "title": "مجموع أول n عدد أولي",
+    "topic": "Number Theory",
+    "difficulty": "Medium",
+    "idea": "بنولّد الأعداد الأولية بالغربال لحد كافي، وبنجمع أول n منهم. الحد الأعلى للعدد الأولي رقم n تقريبيًا n·ln(n) بزيادة أمان.",
+    "solution": "غربال لحد حد أعلى كافي. اجمع أول n عدد أولي.",
+    "complexity": {
+      "time": "O(M log log M)",
+      "memory": "O(M)"
+    },
+    "pitfalls": [
+      "حد أعلى صغير",
+      "نسيان إن 2 أولي",
+      "عدّ 1 كأولي"
     ],
     "status": "draft"
   },

@@ -846,6 +846,24 @@
     "status": "draft"
   },
   {
+    "slug": "kth-missing-positive-number",
+    "title": "العدد الموجب الناقص رقم k",
+    "topic": "Binary Search",
+    "difficulty": "Medium",
+    "idea": "المصفوفة مرتبة، فعدد الأعداد الناقصة لحد الموضع i = a[i] − i − 1. البحث الثنائي بيلاقي أول موضع يتعدى k.",
+    "solution": "بحث ثنائي على أول i بـa[i] − i − 1 ≥ k. الجواب = k + lo.",
+    "complexity": {
+      "time": "O(log n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "العدّ الخطي",
+      "نسيان إن الأعداد موجبة",
+      "حساب الناقص غلط"
+    ],
+    "status": "draft"
+  },
+  {
     "slug": "kth-smallest-pair-distance",
     "title": "الفرق رقم k بين أزواج",
     "topic": "Binary Search",
@@ -990,6 +1008,24 @@
     "status": "draft"
   },
   {
+    "slug": "peak-element-index",
+    "title": "موضع عنصر القمة",
+    "topic": "Binary Search",
+    "difficulty": "Medium",
+    "idea": "العنصر اللي أكبر من جيرانه. لو a[mid] < a[mid+1] فالقمة على اليمين، وإلا على الشمال — فالبحث الثنائي شغال.",
+    "solution": "lo=0، hi=n−1. بينما lo<hi: mid؛ لو a[mid] < a[mid+1] فـlo=mid+1 وإلا hi=mid. اطبع lo.",
+    "complexity": {
+      "time": "O(log n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "البحث الخطي",
+      "مقارنة غلط مع الجار",
+      "الخروج من الحدود عند آخر عنصر"
+    ],
+    "status": "draft"
+  },
+  {
     "slug": "search-insert-position",
     "title": "موضع الإدخال في مصفوفة مرتبة",
     "topic": "Binary Search",
@@ -1112,6 +1148,24 @@
       "جمع الأيام واحد واحد — بطيء جدًا مع T = 10^18",
       "الفيض في d×(2a+(d−1)d) مع أرقام 10^18 — لازم 64-بت أو فحص قبل الضرب",
       "نسيان الحالة a = 0 وd = 0 (مستحيل)"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "subarray-sum-closest-to-k",
+    "title": "مصفوفة جزئية مجموعها أقرب لـk",
+    "topic": "Binary Search",
+    "difficulty": "Hard",
+    "idea": "مجموع أي مصفوفة جزئية = فرق بادئتين. فبنرتّب البادئات ونبحث ثنائيًا عن أقرب بادئة لـ(prefix[i] − k) لكل i.",
+    "solution": "بادئات مرتبة (مع مواضع). لكل i: ابحث عن أقرب قيمة لـprefix[i] − k بـlower_bound، وحدّث أفضل فرق.",
+    "complexity": {
+      "time": "O(n log n)",
+      "memory": "O(n)"
+    },
+    "pitfalls": [
+      "الاعتماد على نافذة منزلقة مع أرقام سالبة",
+      "نسيان البادئة صفر",
+      "نسيان إن المطلوب أقرب مش أصغر"
     ],
     "status": "draft"
   },

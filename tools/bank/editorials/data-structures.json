@@ -3113,6 +3113,24 @@
     "status": "draft"
   },
   {
+    "slug": "remove-element-in-place",
+    "title": "إزالة قيمة من المصفوفة في مكانها",
+    "topic": "Data Structures",
+    "difficulty": "Easy",
+    "idea": "مؤشر كتابة بيمشي ويحتفظ بكل عنصر مش مساوي للقيمة، والطول الجديد هو موضع المؤشر.",
+    "solution": "w=0. لكل عنصر: لو ≠ val فـa[w]=a[i] وw++. اطبع w.",
+    "complexity": {
+      "time": "O(n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "إنشاء مصفوفة جديدة",
+      "عدم إرجاع الطول الجديد",
+      "الخروج من الحدود"
+    ],
+    "status": "draft"
+  },
+  {
     "slug": "reverse-array",
     "title": "عكس المصفوفة",
     "topic": "Data Structures",
@@ -3131,6 +3149,24 @@
     "status": "draft"
   },
   {
+    "slug": "reverse-array-in-place",
+    "title": "عكس المصفوفة في مكانها",
+    "topic": "Data Structures",
+    "difficulty": "Easy",
+    "idea": "بدل مصفوفة جديدة، بنبدّل الأطراف مع بعضها لحد المنتصف.",
+    "solution": "i=0، j=n−1. بينما i<j: بدّل a[i] وa[j]؛ i++، j--.",
+    "complexity": {
+      "time": "O(n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "إنشاء مصفوفة زيادة",
+      "نسيان العنصر الأوسط",
+      "الخروج من الحدود"
+    ],
+    "status": "draft"
+  },
+  {
     "slug": "rotate-array-left",
     "title": "تدوير المصفوفة يسارًا",
     "topic": "Data Structures",
@@ -3145,6 +3181,24 @@
       "نسيان k % n لما k ≥ n",
       "التدوير لليمين بدل اليسار",
       "الخروج من الحدود"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "rotate-array-right",
+    "title": "تدوير المصفوفة يمينًا",
+    "topic": "Data Structures",
+    "difficulty": "Easy",
+    "idea": "التدوير لليمين بـk = العناصر الأخيرة k بتظهر في الأول. فبنطبع من n−k%n لآخر المصفوفة، وبعدها من الأول.",
+    "solution": "k %= n. اطبع a[n-k..n-1] ثم a[0..n-k-1].",
+    "complexity": {
+      "time": "O(n)",
+      "memory": "O(1) زيادة عن الطباعة"
+    },
+    "pitfalls": [
+      "نسيان k % n",
+      "التدوير لليسار بدل اليمين",
+      "k = 0"
     ],
     "status": "draft"
   },
@@ -3185,6 +3239,24 @@
     "status": "draft"
   },
   {
+    "slug": "second-largest-distinct",
+    "title": "تاني أكبر قيمة مختلفة",
+    "topic": "Data Structures",
+    "difficulty": "Easy",
+    "idea": "بنحتفظ بأكبر قيمتين مختلفتين في متغيرين، وكل قيمة جديدة أكبر من التاني بتحدّثها — من غير فرز ومن غير تكرار.",
+    "solution": "mx1 = mx2 = −∞. لكل x: لو x > mx1 فـmx2 = mx1 وmx1 = x؛ وإلا لو x > mx2 وx ≠ mx1 فـmx2 = x.",
+    "complexity": {
+      "time": "O(n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "عدّ التكرار كأنه قيمة مختلفة",
+      "الفرز الكامل",
+      "تهيئة بصفر مع قيم سالبة"
+    ],
+    "status": "draft"
+  },
+  {
     "slug": "second-max-element",
     "title": "تاني أكبر عنصر",
     "topic": "Data Structures",
@@ -3217,6 +3289,24 @@
       "الترتيب الكامل",
       "عدّ التكرار كأنه قيمة مختلفة",
       "تهيئة غلط"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "set-matrix-zeroes",
+    "title": "تصفير صفوف وأعمدة المصفوفة",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "idea": "لازم نعرف الصفوف والأعمدة اللي فيها صفر قبل ما نصفّر. بنستخدم الصف الأول والعمود الأول كعلامات، وبعدها نصفّر — من غير ذاكرة إضافية كبيرة.",
+    "solution": "علّم الصفوف والأعمدة اللي فيها صفر في الصف الأول والعمود الأول. بعدها امشي على الباقي وصفّر لو العلامة موجودة. وأخيرًا عالج الصف الأول والعمود الأول.",
+    "complexity": {
+      "time": "O(r·c)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "التصفير أثناء المرور (بيصفّر صفوف مش المفروض)",
+      "نسيان الصف الأول والعمود الأول",
+      "الذاكرة الزيادة O(r+c)"
     ],
     "status": "draft"
   },
@@ -3257,6 +3347,24 @@
     "status": "draft"
   },
   {
+    "slug": "sort-by-parity",
+    "title": "ترتيب حسب الزوجية",
+    "topic": "Data Structures",
+    "difficulty": "Easy",
+    "idea": "المطلوب الزوجي الأول والفردي بعده، والترتيب النسبي مش مهم. فمؤشرين: من الأول للأزواج، ومن الآخر للفردي، ونبدّل لما يلزم.",
+    "solution": "i=0، j=n−1. بينما i<j: لو a[i] فردي وa[j] زوجي بدّل؛ لو a[i] زوجي زوّد i؛ لو a[j] فردي قلّل j.",
+    "complexity": {
+      "time": "O(n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "الفرز الكامل",
+      "عدّ الصفر كفردي (الصفر زوجي)",
+      "الخروج من الحدود"
+    ],
+    "status": "draft"
+  },
+  {
     "slug": "sort-by-parity-pivot",
     "title": "ترتيب زوجي ثم فردي",
     "topic": "Data Structures",
@@ -3275,6 +3383,42 @@
     "status": "draft"
   },
   {
+    "slug": "sort-colors-dutch-flag",
+    "title": "ترتيب الألوان (علم هولندا)",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "idea": "ثلاث قيم بس، فمؤشرات تلاتة كفاية: واحد لحد المنطقة الصغيرة، واحد بيمشي، وواحد لحد المنطقة الكبيرة. كل عنصر بيتحط في منطقته في خطوة واحدة.",
+    "solution": "low=0، mid=0، high=n−1. بينما mid ≤ high: لو a[mid]==0 بدّل مع low وزوّد الاتنين؛ لو ==1 زوّد mid؛ لو ==2 بدّل مع high وقلّل high.",
+    "complexity": {
+      "time": "O(n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "الفرز الكامل O(n log n)",
+      "زيادة mid بعد التبديل مع high",
+      "الخروج من الحدود"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "spiral-matrix-generate",
+    "title": "توليد مصفوفة حلزونية",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "idea": "بنلف حول الحدود: يمين، تحت، شمال، فوق، وبنضيّق الحدود بعد كل لفة لحد ما تخلص الأرقام.",
+    "solution": "حدود top/bottom/left/right وعدّاد من 1. كل لفة بتكتب صف أو عمود وبتضيّق الحد المناسب.",
+    "complexity": {
+      "time": "O(n²)",
+      "memory": "O(n²)"
+    },
+    "pitfalls": [
+      "نسيان تضييق الحدود",
+      "كتابة عنصر مرتين في الصف الأخير",
+      "الخروج من الحدود"
+    ],
+    "status": "draft"
+  },
+  {
     "slug": "stack-min-operations",
     "title": "عمليات المكدس مع الأصغر",
     "topic": "Data Structures",
@@ -3289,6 +3433,24 @@
       "حساب الأصغر بالمرور",
       "نسيان تحديث min عند pop",
       "مكدّس min فاضي"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "subarray-product-less-than-k",
+    "title": "عدد المصفوفات الجزئية بحاصل ضرب أقل من k",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "idea": "النافذة المنزلقة شغالة هنا لأن كل العناصر موجبة: بنوسّع اليمين، ولما الحاصل يتعدى k بنضيّق الشمال. كل نافذة صالحة بتنتهي عند right بتضيف (right − left + 1).",
+    "solution": "left=0، prod=1، ans=0. لكل right: prod *= a[right]؛ بينما prod ≥ k: prod /= a[left]، left++. ans += right − left + 1.",
+    "complexity": {
+      "time": "O(n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "تعداد كل المصفوفات O(n²)",
+      "نسيان القسمة عند تضييق النافذة",
+      "k ≤ 1 (الجواب صفر)"
     ],
     "status": "draft"
   },
@@ -3347,6 +3509,24 @@
     "status": "draft"
   },
   {
+    "slug": "sum-of-all-subarray-mins",
+    "title": "مجموع أصغر عنصر في كل المصفوفات الجزئية",
+    "topic": "Data Structures",
+    "difficulty": "Hard",
+    "idea": "كل عنصر بيساهم في المصفوفات اللي هو أصغر عنصر فيها. بنحسب حدود المساهمة: أول أصغر منه على الشمال وأول أصغر أو يساوي على اليمين، فالمساهمة = a[i] × يسار × يمين.",
+    "solution": "مكدّس لحساب prev smaller وnext smaller-or-equal لكل i. الجواب = مجموع a[i] × (i−prev) × (next−i).",
+    "complexity": {
+      "time": "O(n)",
+      "memory": "O(n)"
+    },
+    "pitfalls": [
+      "حساب كل المصفوفات O(n²)",
+      "استخدام أصغر أو يساوي في الاتجاهين (عدّ مزدوج)",
+      "overflow في الضرب"
+    ],
+    "status": "draft"
+  },
+  {
     "slug": "sum-of-array-elements",
     "title": "مجموع عناصر المصفوفة",
     "topic": "Data Structures",
@@ -3379,6 +3559,24 @@
       "حساب المجموع لكل استعلام",
       "نسيان l−1",
       "الترقيم من صفر"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "sum-of-unique-elements",
+    "title": "مجموع العناصر الفريدة",
+    "topic": "Data Structures",
+    "difficulty": "Easy",
+    "idea": "العنصر بيتحسب لو ظهر مرة واحدة بس. فالعدّاد بيحدد الفريدين، والمجموع بيجمعهم.",
+    "solution": "عدّ التكرارات. اجمع كل عنصر تكراره 1.",
+    "complexity": {
+      "time": "O(n)",
+      "memory": "O(n)"
+    },
+    "pitfalls": [
+      "جمع كل العناصر",
+      "عدّ التكرار كأنه فريد",
+      "نسيان القيم السالبة"
     ],
     "status": "draft"
   },
@@ -3433,6 +3631,42 @@
       "استخدام نفس العنصر مرتين",
       "الاعتماد على الترتيب",
       "نسيان القيم السالبة"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "two-sum-indices",
+    "title": "موضعا مجموع الهدف",
+    "topic": "Data Structures",
+    "difficulty": "Easy",
+    "idea": "بنحفظ موضع كل قيمة شفناها، ولكل عنصر بنسأل لو (الهدف − القيمة) اتشافت قبل كده — كده الموضعين بالترتيب الصح.",
+    "solution": "map قيمة→موضع. لكل i: لو (k − a[i]) موجود اطبع الموضعين؛ وإلا خزّن a[i]→i.",
+    "complexity": {
+      "time": "O(n)",
+      "memory": "O(n)"
+    },
+    "pitfalls": [
+      "استخدام نفس الموضع مرتين",
+      "طباعة المواضع بالعكس",
+      "الاعتماد على الترتيب"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "valid-mountain-array",
+    "title": "هل المصفوفة جبل",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "idea": "الجبل بيطلع لفوق بعدين ينزل، والقمّة لازم تكون في النص مش في الطرف. فبنمشي صاعد، وبعدها نازل، ونتأكد إن وصلنا الآخر.",
+    "solution": "امشي صاعدًا لحد ما يبدأ الهبوط؛ لازم الطلوع يكون خطوة واحدة على الأقل والهبوط كذلك. كمّل نازلًا، ولازم توصل لآخر عنصر.",
+    "complexity": {
+      "time": "O(n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "قبول مصفوفة كلها صاعدة",
+      "قبول مصفوفة طولها أقل من 3",
+      "نسيان فحص إن الطلوع والنزول حقيقيين"
     ],
     "status": "draft"
   }

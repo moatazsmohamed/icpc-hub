@@ -2769,6 +2769,24 @@
     "status": "draft"
   },
   {
+    "slug": "string-remove-vowels-length",
+    "title": "طول النص بعد حذف حروف العلة",
+    "topic": "Strings",
+    "difficulty": "Easy",
+    "idea": "بنعدّ الحروف اللي مش حروف علة، والطول الناتج هو العدّ ده — من غير بناء نص جديد.",
+    "solution": "count=0. لكل حرف: لو مش في {a,e,i,o,u} زوّد. اطبع count.",
+    "complexity": {
+      "time": "O(n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "عدّ حروف العلة بدل الباقي",
+      "نسيان الحالة (كبير/صغير)",
+      "عدّ y كحرف علة"
+    ],
+    "status": "draft"
+  },
+  {
     "slug": "string-rotation-check",
     "title": "هل النص دوران للتاني",
     "topic": "Strings",
@@ -2805,6 +2823,24 @@
     "status": "draft"
   },
   {
+    "slug": "sum-of-numbers-in-string",
+    "title": "مجموع الأرقام في نص",
+    "topic": "Strings",
+    "difficulty": "Medium",
+    "idea": "بنمر على النص ونجمع كل سلسلة أرقام متجاورة كعدد واحد، مش كل رقم لوحده.",
+    "solution": "i=0. بينما i<n: لو الحرف رقم، اقرا كل الأرقام المتجاورة كعدد، ضيفه للمجموع، وكمّل من بعدهم؛ وإلا i++.",
+    "complexity": {
+      "time": "O(n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "جمع الأرقام كأحاد",
+      "نسيان الأعداد متعددة الخانات",
+      "الخروج من الحدود"
+    ],
+    "status": "draft"
+  },
+  {
     "slug": "swap-adjacent-letters",
     "title": "تبديل الحروف المتجاورة",
     "topic": "Strings",
@@ -2837,6 +2873,24 @@
       "عكس المصفوفة كلها",
       "نسيان حالة عنصر واحد",
       "الخروج من الحدود"
+    ],
+    "status": "draft"
+  },
+  {
+    "slug": "valid-palindrome-check",
+    "title": "هل النص متناظر",
+    "topic": "Strings",
+    "difficulty": "Easy",
+    "idea": "مؤشرين من الطرفين بيتقارنوا لحد المنتصف. لو أي زوج اختلف، مش متناظر.",
+    "solution": "i=0، j=n−1. بينما i<j: لو a[i] != a[j] اطبع NO واقف؛ i++ وj--. في الآخر YES.",
+    "complexity": {
+      "time": "O(n)",
+      "memory": "O(1)"
+    },
+    "pitfalls": [
+      "عكس النص ومقارنته (مساحة زيادة)",
+      "نسيان الحالة الفارغة",
+      "مقارنة حساسة للحالة"
     ],
     "status": "draft"
   },

@@ -16,6 +16,11 @@ export default {
   'جاري تجهيز المسائل…': 'Preparing the problems…',
   'مفيش مسائل كافية في البنك للمستوى ده.': 'Not enough problems in the bank for this level.',
   'البنك مش متاح دلوقتي. جرّب تاني.': 'The problem bank is not available right now. Try again.',
+  'تعذّر تحميل تسليماتك، فالنتيجة دي ناقصة. جرّب تحديثها.':
+    'Could not load your submissions, so this score is incomplete. Try refreshing it.',
+  'آخر تحديث للتسليمات فشل — النتيجة دي مبنية على آخر تحميل ناجح.':
+    'The last submissions refresh failed — this score is from the last successful load.',
+  'تحديث التسليمات': 'Refresh submissions',
   'سجّل دخولك الأول عشان تبدأ محاكاة — النتيجة بتتحسب من تسليماتك الحقيقية.':
     'Sign in first to start a simulation — the score comes from your real submissions.',
   'الوقت المتبقي': 'Time left',

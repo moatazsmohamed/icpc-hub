@@ -9,6 +9,7 @@ import {
   formatClock,
   isPracticeFinished,
   pickPracticeProblems,
+  practiceScoreState,
   problemCode,
   readPracticeSession,
   remainingSeconds,
@@ -193,4 +194,33 @@ test('الجولة بتخلص بالوقت أو بإنهاء الطالب', () =
   assert.equal(isPracticeFinished(session, now + 3600 * 1000), true);
   assert.equal(isPracticeFinished({ ...session, finishedAt: now + 1000 }, now + 2000), true);
   assert.equal(isPracticeFinished(null), false);
+});
+
+test('نتيجة المحاكاة ما تقولش «حليت ٠» لما طلب التسليمات يفشل', () => {
+  const session = { id: 'p1', problems: [], startedAt: 1, endsAt: 2 };
+
+  assert.deepEqual(
+    practiceScoreState({ signedIn: true, session, error: new Error('boom'), data: null }),
+    { state: 'failed', warn: true, retry: true },
+  );
+
+  assert.deepEqual(
+    practiceScoreState({ signedIn: true, session, error: new Error('boom'), data: { items: [1] } }),
+    { state: 'stale', warn: true, retry: true },
+  );
+
+  assert.deepEqual(
+    practiceScoreState({ signedIn: true, session, data: { items: [] } }),
+    { state: 'ok', warn: false, retry: false },
+  );
+
+  assert.deepEqual(
+    practiceScoreState({ signedIn: true, session, loading: true }),
+    { state: 'loading', warn: false, retry: false },
+  );
+
+  assert.deepEqual(
+    practiceScoreState({ signedIn: false }),
+    { state: 'idle', warn: false, retry: false },
+  );
 });

@@ -21,6 +21,7 @@ import {
 import { getSession } from '../lib/session.js';
 import { IconSearch, IconGrid, IconCheck, IconFlame, IconTrophy, IconBolt, IconClose } from '../components/Icons';
 import { useT } from '../i18n/index.js';
+import { pickRandomProblem } from '../lib/randomPick.js';
 
 /**
  * نداء واحد، وبإعادة محاولة واحدة لو الـ API وقع أو الشبكة قطعت.

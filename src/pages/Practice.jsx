@@ -16,6 +16,7 @@ import {
   pickPracticeProblems,
   pickRehearsalProblems,
   practiceBreakdown,
+  practiceScoreState,
   readPracticeSession,
   remainingSeconds,
   savePracticeSession,
@@ -73,10 +74,14 @@ export default function Practice() {
     savePracticeSession(STORAGE, closed);
   }, [now, session]);
 
-  const { data: mine } = useResource(
-    () => (signedIn && session ? mySubmissions(100).catch(() => ({ items: [] })) : Promise.resolve({ items: [] })),
+  // لو طلب السجل فشل، مينفعش نعرض «حليت ٠» كأنها الحقيقة — بنسيب الخطأ
+  // يوصل للصفحة عشان تقول للطالب إن الرقم ناقص.
+  const { data: mine, error: mineError, loading: mineLoading, reload: reloadMine } = useResource(
+    () => (signedIn && session ? mySubmissions(100) : Promise.resolve({ items: [] })),
     { deps: [signedIn, session?.id], pollMs: running ? 15000 : 0, enabled: signedIn && Boolean(session) },
   );
+
+  const scoreState = practiceScoreState({ signedIn, session, error: mineError, data: mine, loading: mineLoading });
 
   const score = useMemo(
     () => scorePractice({ session, submissions: mine?.items ?? [] }),
@@ -345,6 +350,19 @@ export default function Practice() {
           </section>
 
           {!stored && <p className="pr-note">{t('الجولة شغالة بس مش هتترجع بعد إعادة تحميل الصفحة — التخزين في المتصفح مقفول.')}</p>}
+
+          {scoreState.warn && (
+            <div className="pr-error" role="alert">
+              <p style={{ margin: '0 0 10px' }}>
+                {scoreState.state === 'failed'
+                  ? t('تعذّر تحميل تسليماتك، فالنتيجة دي ناقصة. جرّب تحديثها.')
+                  : t('آخر تحديث للتسليمات فشل — النتيجة دي مبنية على آخر تحميل ناجح.')}
+              </p>
+              <button type="button" className="btn btn--secondary btn--sm" onClick={reloadMine}>
+                {t('تحديث التسليمات')}
+              </button>
+            </div>
+          )}
 
           <section className="pr-table-wrap" aria-labelledby="pr-problems-title">
             <h2 className="pr-h2" id="pr-problems-title">

@@ -256,6 +256,24 @@ export function scorePractice({ session, submissions = [] } = {}) {
   };
 }
 
+/**
+ * حالة حساب النتيجة: هل التسليمات وصلت فعلًا، ولا الشاشة بتقول «حليت ٠» لأن
+ * طلب السجل فشل؟ الفرق مهم — الطالب بيبني قراره على الرقم ده بعد الجولة.
+ *
+ * failed  → مفيش تسليمات خالص، فالرقم غلط ومحتاج تحذير + إعادة محاولة.
+ * stale   → عندنا آخر تحميل ناجح، بس التحديث الأخير فشل (ممكن تكون ناقصة).
+ * loading → أول تحميل لسه شغال.
+ * ok / idle → مفيش حاجة تتحذّر منها.
+ */
+export function practiceScoreState({ signedIn = false, session = null, error = null, data = null, loading = false } = {}) {
+  if (!signedIn || !session) return { state: 'idle', warn: false, retry: false };
+  const hasData = Boolean(data);
+  if (error && !hasData) return { state: 'failed', warn: true, retry: true };
+  if (error) return { state: 'stale', warn: true, retry: true };
+  if (!hasData && loading) return { state: 'loading', warn: false, retry: false };
+  return { state: 'ok', warn: false, retry: false };
+}
+
 /** هل الجولة خلصت؟ (الوقت خلص أو الطالب أنهى بنفسه) */
 export function isPracticeFinished(session, now = Date.now()) {
   if (!session) return false;

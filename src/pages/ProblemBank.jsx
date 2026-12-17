@@ -21,6 +21,7 @@ import {
 import { getSession } from '../lib/session.js';
 import { IconSearch, IconGrid, IconCheck, IconFlame, IconTrophy, IconBolt, IconClose } from '../components/Icons';
 import { useT } from '../i18n/index.js';
+import { pickRandomProblem } from '../lib/randomPick.js';
 
 /**
  * نداء واحد، وبإعادة محاولة واحدة لو الـ API وقع أو الشبكة قطعت.
@@ -126,10 +127,11 @@ export default function ProblemBank() {
           <button
             className="btn btn--secondary btn--sm"
             type="button"
-            disabled={!items.length}
+            disabled={!filtered.length}
+            title={t('من المسائل الظاهرة بعد الفلترة، ويفضّل اللي لسه ماتحلتش')}
             onClick={() => {
-              const pick = items[Math.floor(Math.random() * items.length)];
-              navigate(`/problem/${pick.slug}`);
+              const pick = pickRandomProblem(filtered);
+              if (pick) navigate(`/problem/${pick.slug}`);
             }}
           >
             <IconBolt width={15} height={15} />

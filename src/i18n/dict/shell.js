@@ -54,4 +54,5 @@ export default {
   'خطأ ترجمة': 'Compilation error',
   'خطأ في المحرّك': 'Internal error',
   'طلب معلّق': 'Pending',
+  'فريقي': 'My team',
 };

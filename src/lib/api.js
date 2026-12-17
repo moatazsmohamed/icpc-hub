@@ -110,6 +110,13 @@ async function once(path, { method = 'GET', body, auth = true, timeout = DEFAULT
 
   const payload = await parseBody(res);
 
+  // 200 بجسم مش JSON = الرد مش من الـ API (صفحة HTML من بوابة/بروكسي، أو
+  // كاش قديم). قبل كده كان الجسم ده بيرجع للصفحة كـ {raw: '...'} فالصفحة
+  // بتفكّكه كأنه بيانات وتقع أو تعرض أصفار كاذبة. الأصح: «السيرفر مش متاح».
+  if (res.ok && payload && typeof payload === 'object' && typeof payload.raw === 'string' && payload.raw.trim()) {
+    throw new ApiUnavailable('الـ API رجّع رد مش JSON');
+  }
+
   if (!res.ok) {
     const error = payload?.error ?? {};
     // 502/503/504 = البوابة مش لاقية السيرفر: ده "مش متاح" مش خطأ في الطلب

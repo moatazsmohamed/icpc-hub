@@ -53,4 +53,5 @@ export default {
   'تبدأ {start} بتوقيت القاهرة · مدة {dur}': 'Starts {start} Cairo time · lasts {dur}',
   'بدأت {start} بتوقيت القاهرة · مدة {dur}': 'Started {start} Cairo time · lasts {dur}',
   'من أصل {dur}': 'of {dur}',
+  'مفيش تسليمات في المسابقة دي.': 'No submissions in this contest.',
 };

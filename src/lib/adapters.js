@@ -79,6 +79,20 @@ const cairoClock = new Intl.DateTimeFormat('en-GB', {
   hour12: false,
 });
 
+/**
+ * ساعة الحيط اللي التجميد بيبدأ فيها (بتوقيت القاهرة).
+ *
+ * بادج المسابقة كان بيعرض مدة («121:00») أو رقم ساعة من غير meridiem، والاتنين
+ * مش وقت. الطالب عايز يعرف «هيتجمّد الساعة كام» عشان يخطط لآخر تسليماته.
+ * بترجّع null لو المسابقة من غير تجميد أو مواعيدها ناقصة.
+ */
+export function freezeClock({ startAt, freezeAfterMinutes } = {}) {
+  const start = new Date(startAt ?? '').getTime();
+  const minutes = Math.max(0, Math.round(Number(freezeAfterMinutes) || 0));
+  if (!Number.isFinite(start) || minutes <= 0) return null;
+  return contestClock(new Date(start + minutes * 60 * 1000).toISOString());
+}
+
 export function contestClock(iso) {
   if (!iso) return '—';
   const date = new Date(iso);

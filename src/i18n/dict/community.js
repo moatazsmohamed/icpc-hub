@@ -51,4 +51,6 @@ export default {
   'آخر الأسئلة اللي الطلاب سألوها في صفحة المسائل.': 'The newest questions students asked on problem pages.',
   'في مسألة: {name}': 'On problem: {name}',
   'مفيش نقاشات لسه. أول سؤال في صفحة أي مسألة بيظهر هنا.': 'No discussions yet. The first question on any problem page shows up here.',
+  'مش قادر أجيب النقاشات دلوقتي — الـAPI مش متاح. جرّب تحديث الصفحة.':
+    'Could not load discussions right now — the API is unavailable. Try refreshing.',
 };

@@ -40,8 +40,9 @@ export default function Community() {
 
   // فيد أحدث النقاشات: بيتقرا من الـAPI اللي بيحترم نفس قواعد القراءة (مفيش
   // محذوف ولا مسألة مقفولة)، والفشل هنا مابيوقفش الإعلانات.
-  const { data: recent, loading: recentLoading } = useResource(
-    () => (user ? communityRecentPosts({ limit: 6 }).catch(() => ({ items: [] })) : Promise.resolve({ items: [] })),
+  // الفشل هنا مابيوقفش الإعلانات، بس برضه مايتقالش «مفيش نقاشات» لو النداء وقع.
+  const { data: recent, loading: recentLoading, error: recentError } = useResource(
+    () => (user ? communityRecentPosts({ limit: 6 }) : Promise.resolve({ items: [] })),
     { deps: [user?.id] },
   );
 
@@ -331,6 +332,8 @@ export default function Community() {
                   </li>
                 ))}
               </ul>
+            ) : recentError ? (
+              <p className="cm-empty">{t('مش قادر أجيب النقاشات دلوقتي — الـAPI مش متاح. جرّب تحديث الصفحة.')}</p>
             ) : (
               <p className="cm-empty">{t('مفيش نقاشات لسه. أول سؤال في صفحة أي مسألة بيظهر هنا.')}</p>
             )}

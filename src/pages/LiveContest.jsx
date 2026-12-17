@@ -7,7 +7,8 @@ import { contestFromApi, contestClock, freezeClock, minutesToClock } from '../li
 import { useResource } from '../lib/hooks.js';
 import { problemLinkInContest } from '../lib/contestContext.js';
 import { IconClock, IconUsers, IconTrophy, IconBolt } from '../components/Icons';
-import { useT } from '../i18n/index.js';
+import { useT, useLanguage } from '../i18n/index.js';
+import { durationPhrase } from '../lib/duration.js';
 
 const pad = (n) => String(n).padStart(2, '0');
 
@@ -50,6 +51,7 @@ async function loadContest(slugOverride) {
 
 export default function LiveContest() {
   const t = useT();
+  const lang = useLanguage();
   const [chosenSlug, setChosenSlug] = useState(null);
   const { data: contestList } = useResource(() => listContests().catch(() => ({ items: [] })), {
     pollMs: 60000,
@@ -102,6 +104,8 @@ export default function LiveContest() {
   const freezeMinutes = Math.max(0, Math.round(contest.durationMinutes - contest.freezeAfterMinutes));
   // ساعة الحيط اللي التجميد بيبدأ فيها (بتوقيت القاهرة) بدل مدة زي «121:00».
   const freezeAt = freezeClock({ startAt: contest.startAt, freezeAfterMinutes: contest.freezeAfterMinutes });
+  // «102 ساعات» / «6119 دقيقة» مش مدة مفهومة — ٤ أيام و٦ ساعات أهي.
+  const duration = durationPhrase(contest.durationMinutes, lang);
   const startLabel = contestClock(contest.startAt);
   const myRow = contest.rows.find((r) => r.me);
   const first = Object.fromEntries(
@@ -152,8 +156,8 @@ export default function LiveContest() {
           <div className="contest-head__meta">
             <span>
               <IconClock width={14} height={14} /> {notStarted
-                ? t('تبدأ {start} بتوقيت القاهرة · مدة {h} ساعات', { start: startLabel, h: Math.round(contest.durationMinutes / 60) })
-                : t('بدأت {start} بتوقيت القاهرة · مدة {h} ساعات', { start: startLabel, h: Math.round(contest.durationMinutes / 60) })}
+                ? t('تبدأ {start} بتوقيت القاهرة · مدة {dur}', { start: startLabel, dur: duration })
+                : t('بدأت {start} بتوقيت القاهرة · مدة {dur}', { start: startLabel, dur: duration })}
             </span>
             <span>
               <IconUsers width={14} height={14} /> {t('فريقك')}: {myRow?.team ?? t('من غير فريق')}
@@ -171,7 +175,7 @@ export default function LiveContest() {
           <span className="timer__value">
             {pad(h)}:{pad(m)}:{pad(s)}
           </span>
-          <span className="timer__label">{t('من {n} دقيقة', { n: contest.durationMinutes })}</span>
+          <span className="timer__label">{t('من أصل {dur}', { dur: duration })}</span>
         </div>
       </div>
 

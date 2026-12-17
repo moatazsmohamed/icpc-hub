@@ -10,6 +10,7 @@ import {
   teamFromApi,
   minutesToClock,
   contestClock,
+  profileFromApi,
 } from './adapters.js';
 
 /**
@@ -370,4 +371,29 @@ test('contestClock بيقرا بتوقيت القاهرة مهما كان توق
   // نص مش تاريخ → شرطة، مش Invalid Date.
   assert.equal(contestClock('مش تاريخ'), '—');
   assert.equal(contestClock(null), '—');
+});
+
+/* ============ عدّاد «محلولة»: من كل المسائل مش آخر ١٠٠ تسليم ============ */
+
+test('البروفايل: «مسائل محلولة» من كل المسائل مش آخر ١٠٠ تسليم', () => {
+  const list = {
+    total: 3,
+    items: [
+      { id: 'p1', slug: 'p1', title: 'P1', solved: true },
+      { id: 'p2', slug: 'p2', title: 'P2', solved: true },
+      { id: 'p3', slug: 'p3', title: 'P3', solved: true },
+    ],
+  };
+  const mine = { items: [{ problem_id: 'p1', verdict: 'accepted' }, { problem_id: 'p2', verdict: 'accepted' }] };
+  const out = profileFromApi({ profile: { name: 'Moataz' }, mine, list, board: null, team: null });
+  assert.equal(out.stats.solved, 3);
+  assert.deepEqual(out.solvedProblems.map((p) => p.id).sort(), ['p1', 'p2', 'p3']);
+});
+
+test('statsFrom: قايمة جزئية أو من غير إجمالي بترجع لتسليمات الطالب', () => {
+  const items = [{ id: 'p1', solved: true }, { id: 'p2', solved: false }];
+  const mine = { items: [{ problem_id: 'p1', verdict: 'accepted' }, { problem_id: 'p7', verdict: 'accepted' }] };
+  assert.equal(statsFrom(mine, null, items, 1048).solved, 2, 'صفحة جزئية');
+  assert.equal(statsFrom(mine, null, items).solved, 2, 'من غير إجمالي');
+  assert.equal(statsFrom(mine, null, items, 2).solved, 1, 'قايمة كاملة');
 });

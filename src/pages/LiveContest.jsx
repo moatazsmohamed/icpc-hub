@@ -199,13 +199,16 @@ export default function LiveContest() {
                 : t('الترتيب بعدد المسائل المحلولة ثم مجموع الجزاء · مفيش تجميد في المسابقة دي')}
             </div>
           </div>
-          <span className={`badge ${contest.frozen ? 'badge--warn' : 'badge--muted'}`} style={{ marginInlineStart: 'auto' }}>
-            {contest.frozen
-              ? t('مجمّد')
-              : freezeAt
-                ? t('يتجمّد عند {time}', { time: t(freezeAt) })
-                : t('من غير تجميد')}
-          </span>
+          {/* مسابقة خلصت: بادج التجميد مالوش معنى — التجميد بيحصل جوه وقت المسابقة. */}
+          {!finished && (
+            <span className={`badge ${contest.frozen ? 'badge--warn' : 'badge--muted'}`} style={{ marginInlineStart: 'auto' }}>
+              {contest.frozen
+                ? t('مجمّد')
+                : freezeAt
+                  ? t('يتجمّد عند {time}', { time: t(freezeAt) })
+                  : t('من غير تجميد')}
+            </span>
+          )}
         </div>
         <div className="table-wrap">
           <table className="table scoreboard">
@@ -237,7 +240,9 @@ export default function LiveContest() {
                       ? t('سجّل الدخول عشان تشوف لوحة النتائج والترتيب.')
                       : notStarted
                         ? t('الترتيب بيظهر أول ما المسابقة تبدأ.')
-                        : t('مفيش تسليمات لسه — أول حل صحيح هيظهر هنا.')}
+                        : finished
+                          ? t('مفيش تسليمات في المسابقة دي.')
+                          : t('مفيش تسليمات لسه — أول حل صحيح هيظهر هنا.')}
                   </td>
                 </tr>
               )}
@@ -294,10 +299,13 @@ export default function LiveContest() {
         <div className="card">
           <div className="card__head">
             <div className="card__title">{t('آخر التسليمات')}</div>
-            <span className="badge badge--live" style={{ marginInlineStart: 'auto' }}>
-              <span className="dot dot--live" />
-              {t('لحظي')}
-            </span>
+            {/* «لحظي» على مسابقة خلصت كلام غلط: مفيش تغذية بتتحدّث. */}
+            {!finished && (
+              <span className="badge badge--live" style={{ marginInlineStart: 'auto' }}>
+                <span className="dot dot--live" />
+                {t('لحظي')}
+              </span>
+            )}
           </div>
           <div className="card__body">
             <div className="feed">
@@ -306,7 +314,9 @@ export default function LiveContest() {
                   <span className="feed__text">
                     {!contest.feedAvailable
                       ? t('سجّل الدخول عشان تشوف التسليمات اللحظية.')
-                      : t('لسه مفيش تسليمات في المحاكاة دي.')}
+                      : finished
+                        ? t('مفيش تسليمات في المسابقة دي.')
+                        : t('لسه مفيش تسليمات في المحاكاة دي.')}
                   </span>
                 </div>
               )}

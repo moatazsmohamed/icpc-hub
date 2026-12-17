@@ -4,6 +4,7 @@ import DifficultyBadge from '../components/DifficultyBadge';
 import { IconTrophy, IconStar, IconCheck, IconTarget } from '../components/Icons';
 import { publicUser } from '../lib/endpoints.js';
 import { useResource } from '../lib/hooks.js';
+import { profileNumbers } from '../lib/profileNumbers.js';
 import { useT } from '../i18n/index.js';
 import '../styles/leaderboard.css';
 
@@ -28,23 +29,28 @@ export default function PublicProfile() {
   const { handle } = useParams();
   const { data, loading, error } = useResource(() => publicUser(handle), { deps: [handle] });
 
-  if (!data) {
+  // رد 200 من غير `user` (جسم فاضي، نسخة API مختلفة، كاش قديم) كان بيوقّع
+  // الصفحة كلها على شاشة «الصفحة وقعت» — لازم يتقال «مفيش طالب بالرابط ده».
+  const user = data?.user ?? null;
+  if (!user) {
     return (
       <AppShell title={t('ملف الطالب')} crumb="ملف الطالب">
         <div className="card empty">
-          {loading ? t('جاري تحميل الملف…') : t(error?.message) || t('مفيش طالب بالرابط ده')}
+          {loading ? t('جاري تحميل الملف…') : error ? t(error?.message) || t('مفيش طالب بالرابط ده') : t('مفيش طالب بالرابط ده')}
         </div>
       </AppShell>
     );
   }
 
-  const { user, rank, total_ranked: totalRanked, solved, score, easy, medium, hard, recent } = data;
+  const { rank, total_ranked: totalRanked, solved, score, recent } = data;
+  const numbers = profileNumbers(data);
+  const { easy, medium, hard } = numbers;
   const bars = [
     { key: 'Easy', value: easy },
     { key: 'Medium', value: medium },
     { key: 'Hard', value: hard },
   ];
-  const maxBar = Math.max(easy, medium, hard, 1);
+  const maxBar = numbers.max;
 
   return (
     <AppShell title={t('ملف الطالب')} crumb={user.name}>

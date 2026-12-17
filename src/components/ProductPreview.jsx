@@ -304,7 +304,7 @@ export function ContestPreview() {
           <tbody>
             <tr>
               <td colSpan={9} className="pv-table__empty">
-                {t('مفيش فرق مسجّلة في المحاكاة دي لسه — أول تسليم هيظهر هنا.')}
+                {t('مفيش تسليمات لسه — أول حل صحيح هيظهر هنا.')}
               </td>
             </tr>
           </tbody>

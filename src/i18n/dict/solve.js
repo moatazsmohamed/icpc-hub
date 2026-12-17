@@ -1,5 +1,7 @@
 // حل المسألة
 export default {
+  'المسألة دي ضمن مسابقة شغالة — افتحها من صفحة المسابقة عشان تتسجل في الترتيب.':
+    'This problem is part of a running contest — open it from the contest page so your submission counts in the standings.',
   'بلغ عن مسألة': 'Report a problem',
   'الشرح': 'Editorial',
   'الفكرة والحل الكامل — افتحه بعد ما تجرب بنفسك': 'The idea and the full solution — open it after you try on your own',

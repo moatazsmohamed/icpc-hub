@@ -46,4 +46,6 @@ export default {
   'صفحات المسائل': 'Problem pages',
   'مقفولة': 'Sealed',
   'مقفولة لحد بداية المسابقة': 'Sealed until the contest starts',
+  'من المسائل الظاهرة بعد الفلترة، ويفضّل اللي لسه ماتحلتش':
+    'From the problems currently shown, preferring ones you have not solved',
 };

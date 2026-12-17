@@ -27,6 +27,7 @@ import {
   recheckSubmission,
   requestCodeReview,
   getContest,
+  listContests,
   features as featuresApi,
 } from '../lib/endpoints.js';
 import { problemFromApiDetail, verdictKey } from '../lib/adapters.js';
@@ -91,6 +92,45 @@ export default function ProblemSolve() {
     () => resolveSubmissionContest(contestSlug, contestDetail, problem?.id),
     [contestSlug, contestDetail, problem?.id],
   );
+
+  // مسألة بتتفتح من بنك المسائل وهي ضمن مسابقة شغالة: التسليم منها بيتخزن من غير
+  // contest_id ومش بيتحسب في الترتيب. بنفحص بالـAPI الموجود ونقول للمتسابق يفتحها
+  // من صفحة المسابقة. الفحص بيتم مرة لكل مسألة، ولو المسألة اتفتحت بسياق مسابقة
+  // (؟contest=) مش بنعمل أي طلب.
+  const [liveContest, setLiveContest] = useState(null);
+  useEffect(() => {
+    if (contestSlug || !problem?.id) {
+      setLiveContest(null);
+      return undefined;
+    }
+    let alive = true;
+    (async () => {
+      try {
+        const { items } = await listContests();
+        const now = Date.now();
+        const running = (items ?? []).filter(
+          (c) =>
+            c?.slug &&
+            new Date(c.start_time).getTime() <= now &&
+            now <= new Date(c.end_time).getTime(),
+        );
+        for (const c of running.slice(0, 3)) {
+          const detail = await getContest(c.slug).catch(() => null);
+          const hit = (detail?.problems ?? []).some((p) => p?.id === problem.id);
+          if (hit) {
+            if (alive) setLiveContest({ slug: c.slug, name: c.name });
+            return;
+          }
+        }
+        if (alive) setLiveContest(null);
+      } catch {
+        if (alive) setLiveContest(null);
+      }
+    })();
+    return () => {
+      alive = false;
+    };
+  }, [contestSlug, problem?.id]);
 
   const [language, setLanguage] = useState('cpp');
   const [codes, setCodes] = useState(freshCodeBuffers);
@@ -521,6 +561,14 @@ export default function ProblemSolve() {
                 </>
               )}
             </div>
+            {liveContest && (
+              <p className="muted" style={{ margin: '8px 0 0', fontSize: '0.9rem' }}>
+                {t('المسألة دي ضمن مسابقة شغالة — افتحها من صفحة المسابقة عشان تتسجل في الترتيب.')}{' '}
+                <Link to={`/problem/${problem?.slug ?? id}?contest=${encodeURIComponent(liveContest.slug)}`}>
+                  {liveContest.name}
+                </Link>
+              </p>
+            )}
             <Suspense
               fallback={
                 <div className="editor-host editor-host--loading" aria-busy="true">

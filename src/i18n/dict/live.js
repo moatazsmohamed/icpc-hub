@@ -25,8 +25,8 @@ export default {
   'الفريق': 'Team',
   'محلولة': 'Solved',
   'جزاء': 'Penalty',
-  'مفيش فرق مسجّلة في المحاكاة دي لسه — أول تسليم هيظهر هنا.':
-    'No teams registered in this simulation yet. The first submission will show up here.',
+  'مفيش تسليمات لسه — أول حل صحيح هيظهر هنا.':
+    'No submissions yet — the first correct solution will show up here.',
   'بيانات تجريبية': 'Sample data',
   'لحظي': 'Live',
   'لسه مفيش تسليمات في المحاكاة دي.': 'No submissions in this simulation yet.',

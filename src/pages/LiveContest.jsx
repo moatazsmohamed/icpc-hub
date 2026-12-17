@@ -156,8 +156,8 @@ export default function LiveContest() {
           <div className="contest-head__meta">
             <span>
               <IconClock width={14} height={14} /> {notStarted
-                ? t('تبدأ {start} بتوقيت القاهرة · مدة {dur}', { start: startLabel, dur: duration })
-                : t('بدأت {start} بتوقيت القاهرة · مدة {dur}', { start: startLabel, dur: duration })}
+                ? t('تبدأ {start} بتوقيت القاهرة · مدة {dur}', { start: t(startLabel), dur: duration })
+                : t('بدأت {start} بتوقيت القاهرة · مدة {dur}', { start: t(startLabel), dur: duration })}
             </span>
             <span>
               <IconUsers width={14} height={14} /> {t('فريقك')}: {myRow?.team ?? t('من غير فريق')}

@@ -31,3 +31,10 @@ test('صفحة المسابقة مابتعرضش «102 ساعات» ولا «611
   assert.doesNotMatch(src, /'من \{n\} دقيقة'/, 'لسه بيقول «من 6119 دقيقة»');
   assert.match(src, /durationPhrase\(contest\.durationMinutes/);
 });
+
+test('ساعة البداية بتترجم قبل ما تتحط في الجملة (مش «6:00 م» في إنجليزي)', async () => {
+  const { readFileSync } = await import('node:fs');
+  const src = readFileSync(new URL('../pages/LiveContest.jsx', import.meta.url), 'utf8');
+  assert.doesNotMatch(src, /\{ start: startLabel,/, 'لسه بيمرّر «6:00 م» زي ما هو');
+  assert.match(src, /\{ start: t\(startLabel\),/);
+});

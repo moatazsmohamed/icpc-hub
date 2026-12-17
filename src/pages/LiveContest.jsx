@@ -357,7 +357,11 @@ export default function LiveContest() {
                         {t('حلّها {a} من {b} فرق · أول حل {who}', {
                           a: p.solvedBy,
                           b: contest.teams,
-                          who: p.first ? t('{team} عند {time}', { team: p.first.team, time: p.first.time }) : t('لسه مفيش'),
+                          who: p.first
+                            ? t('{team} عند {time}', { team: p.first.team, time: p.first.time })
+                            : finished
+                              ? t('مفيش')
+                              : t('لسه مفيش'),
                         })}
                       </div>
                     </div>

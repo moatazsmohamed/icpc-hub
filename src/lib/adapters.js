@@ -181,13 +181,25 @@ export function problemListFromApi({ list, mine, board }) {
   return { items, total, topics: TOPICS, difficulties: DIFFICULTIES, stats: statsFrom(mine, board, items, total) };
 }
 
-/** إحصائيات الطالب من تسليماته الفعلية (مفيش أرقام مخترعة). */
+/**
+ * إحصائيات الطالب من تسليماته الفعلية (مفيش أرقام مخترعة).
+ *
+ * عدد «المحلولة»: `mine` بيبقى آخر ١٠٠ تسليم بس، فعدّه بيقلّل الرقم لأي
+ * طالب عنده تسليمات أكتر من كده. لما الصفحة تكون حمّلت **كل** المسائل
+ * (`items.length >= total`) وكل صف عليه علم `solved` من السيرفر، العدّ من
+ * الصفوف هو الصح. غير كده (صفحة جزئية) بنرجع لتسليمات الطالب.
+ */
 export function statsFrom(mine, board, items = [], total = null) {
   const subs = mine?.items ?? [];
   const accepted = subs.filter((s) => s.verdict === 'accepted');
   const solvedIds = new Set(accepted.map((s) => s.problem_id));
+  const listTotal = Number.isFinite(total) ? Number(total) : null;
+  const solvedFromList =
+    listTotal !== null && items.length >= listTotal
+      ? items.filter((problem) => problem.solved).length
+      : null;
   return {
-    solved: solvedIds.size,
+    solved: solvedFromList ?? solvedIds.size,
     total: total ?? items.length,
     acceptance: subs.length ? Math.round((accepted.length / subs.length) * 100) : 0,
     attempts: subs.length,
@@ -550,7 +562,8 @@ export function profileFromApi({ profile, mine, list, board, team }) {
   const items = (list?.items ?? []).map(problemFromApi);
   const problemById = new Map((list?.items ?? []).map((p) => [p.id, p]));
   const accepted = subs.filter((s) => s.verdict === 'accepted');
-  const stats = statsFrom(mine, board, items);
+  // بنمرّر إجمالي البنك عشان عدّ «المحلولة» يبقى من كل المسائل مش آخر ١٠٠ تسليم.
+  const stats = statsFrom(mine, board, items, list?.total);
 
   const weekStart = new Date();
   weekStart.setHours(0, 0, 0, 0);
@@ -567,9 +580,13 @@ export function profileFromApi({ profile, mine, list, board, team }) {
     ? Math.round(runtimes.reduce((sum, v) => sum + v, 0) / runtimes.length)
     : null;
 
-  const solvedProblems = items
-    .filter((p) => stats.solved && accepted.some((s) => s.problem_id === p.id))
-    .slice(0, 6);
+  // نفس السبب: علم `solved` من السيرفر أدق من مطابقة آخر ١٠٠ تسليم.
+  const solvedFromList = items.filter((p) => p.solved);
+  const solvedProblems = (
+    solvedFromList.length
+      ? solvedFromList
+      : items.filter((p) => accepted.some((s) => s.problem_id === p.id))
+  ).slice(0, 6);
 
   return {
     user: {

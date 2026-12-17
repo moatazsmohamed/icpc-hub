@@ -50,4 +50,7 @@ export default {
   'من غير تجميد': 'No freeze',
   'فيه {n} تسليم على مسائل المسابقة اتعمل من بنك المسائل ومش محسوب في الترتيب — الترتيب بيحسب التسليمات اللي جوه المسابقة بس.':
     "{n} submissions on this contest's problems were made from the problem bank and are not counted in the standings - the standings only count submissions made inside the contest.",
+  'تبدأ {start} بتوقيت القاهرة · مدة {dur}': 'Starts {start} Cairo time · lasts {dur}',
+  'بدأت {start} بتوقيت القاهرة · مدة {dur}': 'Started {start} Cairo time · lasts {dur}',
+  'من أصل {dur}': 'of {dur}',
 };

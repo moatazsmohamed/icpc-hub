@@ -42,6 +42,8 @@ export default {
   'جرّب تاني': 'Try again',
   'الترتيب بيظهر أول ما المسابقة تبدأ.': 'The standings appear as soon as the contest starts.',
   'سجّل الدخول عشان تشوف لوحة النتائج والترتيب.': 'Sign in to see the scoreboard and standings.',
+  'مش قادر أجيب لوحة النتائج دلوقتي — جرّب تحديث الصفحة بعد شوية.':
+    'Cannot load the scoreboard right now — refresh the page in a moment.',
   'سجّل الدخول عشان تشوف التسليمات اللحظية.': 'Sign in to see the live submission feed.',
   'مفيش محاكاة منشورة دلوقتي.': 'No contest is published right now.',
   'المسابقة خلصت': 'Contest finished',

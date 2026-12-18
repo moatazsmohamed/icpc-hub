@@ -4,7 +4,7 @@ import { IconSend, IconCheck, IconLock, IconUsers } from './Icons';
 import { problemPosts, createPost, updatePost, deletePost } from '../lib/endpoints.js';
 import { canManagePost, timeAgo, roleLabel } from '../lib/community.js';
 import { getSession } from '../lib/session.js';
-import { useT } from '../i18n/index.js';
+import { useT, useLanguage } from '../i18n/index.js';
 
 /**
  * نقاش المسألة — أسئلة وردود تحت كل مسألة.
@@ -14,6 +14,7 @@ import { useT } from '../i18n/index.js';
  */
 export default function ProblemDiscussion({ problemId }) {
   const t = useT();
+  const lang = useLanguage();
   const user = getSession()?.user ?? null;
   const userId = user?.id ?? null;
   const role = user?.role ?? null;
@@ -140,7 +141,7 @@ export default function ProblemDiscussion({ problemId }) {
             <span className="cd-post__role">{t(roleLabel(post.author?.role))}</span>
           </span>
           <time className="cd-post__time" dateTime={post.created_at}>
-            {t(timeAgo(post.created_at))}
+            {timeAgo(post.created_at, Date.now(), { t, lang })}
           </time>
         </header>
 

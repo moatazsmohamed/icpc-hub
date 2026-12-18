@@ -47,6 +47,8 @@ export default {
   'مش قادر أجيب النقاش دلوقتي. جرّب تاني بعد شوية.': 'Cannot load the discussion right now. Try again shortly.',
   'النقاش للمسجّلين.': 'The discussion is for signed-in users.',
   'دلوقتي': 'just now',
+  '{n} ساعة': '{n} h',
+  '{n} يوم': '{n} d',
   'أحدث النقاشات': 'Latest discussions',
   'آخر الأسئلة اللي الطلاب سألوها في صفحة المسائل.': 'The newest questions students asked on problem pages.',
   'في مسألة: {name}': 'On problem: {name}',

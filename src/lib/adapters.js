@@ -616,6 +616,14 @@ export function profileFromApi({ profile, mine, list, board, team }) {
   const accepted = subs.filter((s) => s.verdict === 'accepted');
   // بنمرّر إجمالي البنك عشان عدّ «المحلولة» يبقى من كل المسائل مش آخر ١٠٠ تسليم.
   const stats = statsFrom(mine, board, items, list?.total);
+  // نسبة القبول بتتحسب على اللي محمّل (سقف ١٠٠ تسليم). لو عند الطالب أكتر،
+  // لازم الشاشة تقول إن الرقم على نافذة مش على السجل كله.
+  const submissionsTotal = Number.isFinite(mine?.total) ? Number(mine.total) : null;
+  const acceptanceWindow = {
+    shown: stats.attempts,
+    total: submissionsTotal,
+    truncated: submissionsTotal !== null && submissionsTotal > stats.attempts,
+  };
 
   // حدود الأسبوع واليوم بتوقيت القاهرة زي كل حاجة تانية في المنصة: جهاز
   // بتوقيت تاني كان بيحسب «آخر ٧ أيام» و«النهاردة» على يوم مختلف.
@@ -662,6 +670,7 @@ export function profileFromApi({ profile, mine, list, board, team }) {
       rankTotal: stats.rankTotal,
       streak: stats.streak,
       acceptance: stats.acceptance,
+      acceptanceWindow,
       attempts: stats.attempts,
       weekSolved,
       points: stats.points,

@@ -11,6 +11,9 @@ import {
   minutesToClock,
   contestClock,
   profileFromApi,
+  cairoDayKey,
+  previousDayKey,
+  streakFrom,
 } from './adapters.js';
 
 /**
@@ -396,6 +399,27 @@ test('statsFrom: قايمة جزئية أو من غير إجمالي بترجع 
   assert.equal(statsFrom(mine, null, items, 1048).solved, 2, 'صفحة جزئية');
   assert.equal(statsFrom(mine, null, items).solved, 2, 'من غير إجمالي');
   assert.equal(statsFrom(mine, null, items, 2).solved, 1, 'قايمة كاملة');
+});
+
+test('مفتاح اليوم بتوقيت القاهرة مش بتوقيت الجهاز', () => {
+  // ٢٢:٣٠ UTC يوم ١٦ = ٠٠:٣٠ يوم ١٧ في القاهرة.
+  assert.equal(cairoDayKey('2026-12-16T22:30:00Z'), '2026-12-17');
+  assert.equal(cairoDayKey('2026-12-16T20:00:00Z'), '2026-12-16');
+  assert.equal(cairoDayKey('مش تاريخ'), null);
+  assert.equal(previousDayKey('2026-03-01'), '2026-02-28');
+  assert.equal(previousDayKey('2026-01-01'), '2025-12-31');
+});
+
+test('السلسلة بتتحسب بأيام القاهرة', () => {
+  const now = new Date('2026-12-17T09:00:00Z');
+  const subs = [
+    // حلّين في نفس يوم القاهرة (١٧) رغم اختلاف يوم UTC.
+    { verdict: 'accepted', created_at: '2026-12-16T22:30:00Z' },
+    { verdict: 'accepted', created_at: '2026-12-17T06:00:00Z' },
+    { verdict: 'accepted', created_at: '2026-12-16T20:00:00Z' }, // ١٦ في القاهرة
+  ];
+  assert.equal(streakFrom(subs, now), 2, '١٧ و١٦ متواصلين، و١٥ مقطوع');
+  assert.equal(streakFrom([], now), 0);
 });
 
 test('statsFrom: النقاط مش بتتحسب مرتين لو نفس المسألة اتحلت مرتين', () => {

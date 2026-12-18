@@ -11,6 +11,7 @@
  *   • حد استخدام لكل مستخدم (postLimiter) ضد السبام.
  */
 import { Router } from 'express';
+import { checkId } from '../lib/ids.js';
 import { supabaseAdmin } from '../lib/supabase.js';
 import { parse, postSchema, announcementSchema, postPatchSchema, paginationSchema } from '../lib/validate.js';
 import { badRequest, forbidden, notFound } from '../lib/errors.js';
@@ -124,7 +125,7 @@ communityRouter.get('/posts', requireAuth, async (req, res, next) => {
 
 communityRouter.get('/problems/:problemId/posts', requireAuth, async (req, res, next) => {
   try {
-    const problemId = req.params.problemId;
+    const problemId = checkId(req.params.problemId, 'معرّف المسألة');
     const { limit, offset } = parse(paginationSchema, req.query);
     await assertProblemOpen(req, problemId);
 
@@ -219,7 +220,7 @@ communityRouter.patch('/posts/:id', requireAuth, async (req, res, next) => {
     const { data: post } = await supabaseAdmin
       .from('posts')
       .select('id, kind, problem_id, author_id, is_deleted')
-      .eq('id', req.params.id)
+      .eq('id', checkId(req.params.id))
       .maybeSingle();
     if (!post || post.is_deleted) throw notFound('المنشور مش موجود');
     if (!canManagePost({ user: req.user, post })) throw forbidden('مش مسموح تعدّل المنشور ده');
@@ -248,7 +249,7 @@ communityRouter.delete('/posts/:id', requireAuth, async (req, res, next) => {
     const { data: post } = await supabaseAdmin
       .from('posts')
       .select('id, kind, problem_id, author_id, is_deleted')
-      .eq('id', req.params.id)
+      .eq('id', checkId(req.params.id))
       .maybeSingle();
     if (!post || post.is_deleted) throw notFound('المنشور مش موجود');
     if (!canManagePost({ user: req.user, post })) throw forbidden('مش مسموح تحذف المنشور ده');

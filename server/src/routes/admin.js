@@ -8,6 +8,7 @@
  * PostgREST مباشرة، فالـ RLS مش خط الدفاع الوحيد هنا.
  */
 import { Router } from 'express';
+import { checkId } from '../lib/ids.js';
 import { selectAllRows, supabaseAdmin } from '../lib/supabase.js';
 import { requireAuth, requireRole } from '../lib/auth.js';
 import { badRequest, conflict, notFound } from '../lib/errors.js';
@@ -38,13 +39,6 @@ export const adminRouter = Router();
 
 // الترتيب مهم: لازم جلسة، وبعدها الدور، وبعد كده أي مسار.
 adminRouter.use(requireAuth, requireRole('admin'));
-
-const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-
-function checkId(id, label = 'المعرّف') {
-  if (!UUID_RE.test(String(id ?? ''))) throw badRequest(`${label} مش صالح`);
-  return id;
-}
 
 /** سطر في audit_log لكل تعديل إداري. الفشل هنا مايوقفش العملية. */
 async function audit(req, action, target, meta) {
@@ -460,8 +454,7 @@ adminRouter.put('/contests/:id/problems', async (req, res, next) => {
 // صفحة التسليم نفسها. كده مفيش أي مسار بيوصّل كود طالب لحد تاني.
 adminRouter.get('/integrity/contests/:id', async (req, res, next) => {
   try {
-    const id = String(req.params.id ?? '');
-    if (!UUID_RE.test(id)) throw badRequest('معرّف المسابقة مش صالح');
+    const id = checkId(req.params.id, 'معرّف المسابقة');
 
     const { data: contest, error: contestError } = await supabaseAdmin
       .from('contests')
@@ -496,8 +489,7 @@ adminRouter.get('/integrity/contests/:id', async (req, res, next) => {
 // من التسليمات نفسها، عشان ما يبقاش فيه مصدر تاني للحقيقة يتعارض مع الترتيب.
 adminRouter.get('/contests/:id/balloons', async (req, res, next) => {
   try {
-    const id = String(req.params.id ?? '');
-    if (!UUID_RE.test(id)) throw badRequest('معرّف المسابقة مش صالح');
+    const id = checkId(req.params.id, 'معرّف المسابقة');
 
     const { data: rows, error } = await supabaseAdmin
       .from('contest_problems')

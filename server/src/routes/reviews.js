@@ -8,6 +8,7 @@
  * في React + CSP.
  */
 import { Router } from 'express';
+import { checkId } from '../lib/ids.js';
 import { supabaseAdmin } from '../lib/supabase.js';
 import { parse, paginationSchema, reviewSchema } from '../lib/validate.js';
 import { conflict, forbidden, notFound } from '../lib/errors.js';
@@ -24,12 +25,14 @@ const NOT_SHARED = 'صاحب التسليم لسه ماسمحش لزمايله �
 reviewsRouter.get('/', requireAuth, async (req, res, next) => {
   try {
     const { limit, offset } = parse(paginationSchema, req.query);
-    const submissionId = req.query.submission_id;
-    if (!submissionId || typeof submissionId !== 'string') {
+    const rawSubmissionId = req.query.submission_id;
+    if (!rawSubmissionId || typeof rawSubmissionId !== 'string') {
       return res.status(400).json({
         error: { code: 'bad_request', message: 'لازم تحدد submission_id' },
       });
     }
+    // نفس قاعدة المسارات: معرّف مش UUID = طلب غلط (400)، مش 500 من Postgres.
+    const submissionId = checkId(rawSubmissionId, 'معرّف التسليم');
 
     const { data: submission } = await supabaseAdmin
       .from('submissions')

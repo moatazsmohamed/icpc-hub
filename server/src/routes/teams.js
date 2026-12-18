@@ -169,8 +169,10 @@ teamsRouter.get('/:id/live', requireAuth, async (req, res, next) => {
   try {
     const teamId = checkId(req.params.id, 'معرّف الفريق');
     if (!(await canViewTeam(req.user, teamId))) throw forbidden('مش عضو في الفريق ده');
-    const contestId = String(req.query.contest ?? '').trim();
-    if (!contestId) throw badRequest('محتاج رقم المسابقة');
+    const rawContestId = String(req.query.contest ?? '').trim();
+    if (!rawContestId) throw badRequest('محتاج رقم المسابقة');
+    // المسابقة اللي في اللينك بتتقرأ كـ uuid؛ نص تاني كان بيوصل للداتابيز ويرجع 500.
+    const contestId = checkId(rawContestId, 'معرّف المسابقة');
 
     const { data: memberRows, error: membersError } = await supabaseAdmin
       .from('team_members')

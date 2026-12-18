@@ -177,6 +177,10 @@ export default {
     'Paste the contest ID',
   'محتاج تكون في فريق عشان اللوحة تفتح.':
     'You need to be on a team to open the board.',
+  'مش قادر أجيب بيانات فريقك دلوقتي — جرّب تحديث الصفحة بعد شوية.':
+    "Cannot load your team's data right now — refresh the page in a moment.",
+  'مش قادر أجيب لوحة الفريق دلوقتي — جرّب تحديث الصفحة بعد شوية.':
+    'Cannot load the team board right now — refresh the page in a moment.',
   'شغال':
     'Active',
   'واقف':

@@ -4,6 +4,7 @@ import AppShell from '../components/AppShell';
 import { useT } from '../i18n/index.js';
 import { myTeam, teamLive } from '../lib/endpoints.js';
 import '../styles/adminintegrity.css';
+import { teamLiveState } from '../lib/teamLiveState.js';
 
 /**
  * لوحة قائد الفريق أثناء المسابقة: مين واقف على إيه، المسألة المصيدة،
@@ -13,14 +14,20 @@ export default function TeamLive() {
   const t = useT();
   const [params, setParams] = useSearchParams();
   const [team, setTeam] = useState(null);
+  // فشل الطلب ≠ «مش في فريق»: بنفصلهم عشان الرسالة تقول الحقيقة.
+  const [teamError, setTeamError] = useState(null);
   const [board, setBoard] = useState(null);
+  const [boardError, setBoardError] = useState(null);
   const [loading, setLoading] = useState(true);
   const contestId = params.get('contest') ?? '';
 
   useEffect(() => {
     myTeam()
       .then((res) => setTeam(res?.team ?? res ?? null))
-      .catch(() => setTeam(null))
+      .catch((err) => {
+        setTeam(null);
+        setTeamError(err ?? new Error('team failed'));
+      })
       .finally(() => setLoading(false));
   }, []);
 
@@ -28,9 +35,13 @@ export default function TeamLive() {
     (id) => {
       if (!id || !team?.id) return;
       setLoading(true);
+      setBoardError(null);
       teamLive(team.id, id)
         .then((res) => setBoard(res))
-        .catch(() => setBoard(null))
+        .catch((err) => {
+          setBoard(null);
+          setBoardError(err ?? new Error('board failed'));
+        })
         .finally(() => setLoading(false));
     },
     [team],
@@ -39,6 +50,8 @@ export default function TeamLive() {
   useEffect(() => {
     load(contestId);
   }, [contestId, load]);
+
+  const state = teamLiveState({ loading, team, teamError, board, boardError });
 
   const setParam = (key, value) => {
     const next = new URLSearchParams(params);
@@ -74,8 +87,18 @@ export default function TeamLive() {
           </label>
         </div>
 
-        {loading && <p className="muted">{t('جاري التحميل…')}</p>}
-        {!loading && !team && <p className="muted">{t('محتاج تكون في فريق عشان اللوحة تفتح.')}</p>}
+        {state === 'loading' && <p className="muted">{t('جاري التحميل…')}</p>}
+        {state === 'team-failed' && (
+          <p className="ai-error" role="alert">
+            {t('مش قادر أجيب بيانات فريقك دلوقتي — جرّب تحديث الصفحة بعد شوية.')}
+          </p>
+        )}
+        {state === 'no-team' && <p className="muted">{t('محتاج تكون في فريق عشان اللوحة تفتح.')}</p>}
+        {state === 'board-failed' && (
+          <p className="ai-error" role="alert">
+            {t('مش قادر أجيب لوحة الفريق دلوقتي — جرّب تحديث الصفحة بعد شوية.')}
+          </p>
+        )}
 
         {board && (
           <>

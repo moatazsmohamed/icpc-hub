@@ -9,6 +9,7 @@ import { getSession } from '../lib/session.js';
 import { useT } from '../i18n/index.js';
 import '../styles/submissions.css';
 import './SubmissionReview.css';
+import { historyHeader } from '../lib/historyHeader.js';
 
 /**
  * سجل التسليمات — كل تسليمات المستخدم بالحالة واللغة والزمن والنقاط.
@@ -41,7 +42,8 @@ async function loadHistory({ signedIn }) {
       mySubmissions(100),
       listAllProblems().catch(() => ({ items: [] })),
     ]);
-    return { mine: mine?.items ?? [], problems: list?.items ?? [] };
+    // الإجمالي من السيرفر: الصفحة بترجّع ١٠٠ بس، والعدد الحقيقي أكبر.
+    return { mine: mine?.items ?? [], total: mine?.total ?? null, problems: list?.items ?? [] };
   } catch (err) {
     if (err?.status === 401) return { mine: [], problems: [] };
     throw err;
@@ -78,7 +80,7 @@ export default function Submissions() {
 
   const all = data?.mine ?? [];
   const accepted = all.filter((s) => s.verdict === 'accepted').length;
-  const acceptance = all.length ? Math.round((accepted / all.length) * 100) : 0;
+  const header = historyHeader({ shown: all.length, accepted, total: data?.total ?? null });
 
   return (
     <AppShell title={t('سجل التسليمات')} crumb={t('ملفي الشخصي')}>
@@ -91,7 +93,18 @@ export default function Submissions() {
             <h1 className="sb-head__title">{t('سجل التسليمات')}</h1>
             <p className="sb-head__line">
               {all.length
-                ? t('{n} تسليم — {a} مقبول ({p}%)', { n: all.length, a: accepted, p: acceptance })
+                ? header.truncated
+                  ? t('{n} تسليم — بتعرض آخر {shown}: {a} مقبول ({p}%)', {
+                      n: header.total,
+                      shown: header.shown,
+                      a: header.accepted,
+                      p: header.acceptance,
+                    })
+                  : t('{n} تسليم — {a} مقبول ({p}%)', {
+                      n: header.total,
+                      a: header.accepted,
+                      p: header.acceptance,
+                    })
                 : t('كل تسليم بتبعت بيظهر هنا بحالته.')}
             </p>
           </div>

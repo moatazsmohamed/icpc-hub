@@ -1,5 +1,7 @@
 // صفحة تفاصيل التسليم والمراجعات (SubmissionReview)
 export default {
+  'مش قادر أتأكد من أعضاء فريقك دلوقتي — جرّب تحديث الصفحة بعد شوية.':
+    'Cannot confirm your team members right now — refresh the page in a moment.',
   // أخطاء التحميل
   'السيرفر مش متاح دلوقتي. جرّب تاني بعد شوية.': 'The server is not available right now. Try again in a moment.',
   'محتاج تسجيل دخول عشان تشوف التسليم ده.': 'You need to sign in to see this submission.',

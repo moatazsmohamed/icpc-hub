@@ -20,6 +20,7 @@ import { useT } from '../i18n/index.js';
 import '../styles/submissions.css';
 import '../styles/community.css';
 import './SubmissionReview.css';
+import { reviewGate, reviewGateMessage } from '../lib/reviewGate.js';
 
 /**
  * صفحة التسليم — تفاصيل الحل، حالة المراجعة، وفيد المراجعات من الزملاء.
@@ -104,6 +105,8 @@ export default function SubmissionReview() {
 
   // أعضاء فريقي — بيحددوا مين يقدر يراجع، بنفس قاعدة السيرفر.
   const [memberIds, setMemberIds] = useState([]);
+  // فشل طلب الفريق ≠ «مش من زمايلك»: بنسجّله عشان الرسالة تقول الحقيقة.
+  const [teamFailed, setTeamFailed] = useState(false);
   const [teamLoaded, setTeamLoaded] = useState(false);
 
   const [rating, setRating] = useState(0);
@@ -187,12 +190,15 @@ export default function SubmissionReview() {
     if (!userId) return undefined;
     let cancelled = false;
     setTeamLoaded(false);
+    setTeamFailed(false);
     myTeam()
       .then((d) => {
         if (!cancelled) setMemberIds(memberIdsFromTeam(d));
       })
       .catch(() => {
-        if (!cancelled) setMemberIds([]);
+        if (cancelled) return;
+        setMemberIds([]);
+        setTeamFailed(true);
       })
       .finally(() => {
         if (!cancelled) setTeamLoaded(true);
@@ -215,6 +221,15 @@ export default function SubmissionReview() {
   const fullyLoaded = reviews.length >= total;
   const average = fullyLoaded ? averageRating(reviews) : null;
   const mayReview = canReviewSubmission({ sub, userId, memberIds });
+  const gate = reviewGate({
+    isOwner,
+    reviewed,
+    teamLoaded,
+    teamFailed,
+    mayReview,
+    isTeammate,
+    sharedWithTeam: Boolean(sub?.shared_with_team),
+  });
 
   const submit = async (e) => {
     e.preventDefault();
@@ -368,18 +383,8 @@ export default function SubmissionReview() {
                 </div>
               )}
 
-              {!isOwner && !reviewed && mayReview && (
-                <p className="sr-status">
-                  {t('لسه ماراجعتش التسليم ده. اختار تقييم واكتب ملاحظتك عشان تفيد زميلك.')}
-                </p>
-              )}
-
-              {!isOwner && !reviewed && teamLoaded && !mayReview && (
-                <p className="sr-status">
-                  {isTeammate && !sub.shared_with_team
-                    ? t('صاحب التسليم لسه ماسمحش لزمايله في الفريق يراجعوا التسليم ده.')
-                    : t('مش من زمايلك في الفريق، فمش تقدر تراجعه.')}
-                </p>
+              {reviewGateMessage(gate) && (
+                <p className="sr-status">{t(reviewGateMessage(gate))}</p>
               )}
 
               {!revLoading && !revError && (

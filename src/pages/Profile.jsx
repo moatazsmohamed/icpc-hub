@@ -219,7 +219,16 @@ export default function Profile() {
           value={`${stats.acceptance}%`}
           hint={
             <span>
-              {t('من')} <b>{stats.attempts}</b> {t('محاولة')}
+              {stats.acceptanceWindow?.truncated ? (
+                <>
+                  {t('من آخر')} <b>{stats.acceptanceWindow.shown}</b> {t('محاولة')} {t('من إجمالي')}{' '}
+                  <b>{stats.acceptanceWindow.total}</b>
+                </>
+              ) : (
+                <>
+                  {t('من')} <b>{stats.attempts}</b> {t('محاولة')}
+                </>
+              )}
             </span>
           }
           icon={<IconCheck width={14} height={14} />}

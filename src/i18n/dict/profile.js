@@ -4,6 +4,8 @@ export default {
     'Cannot load announcements right now. Refresh the page in a moment.',
   'مش قادر أجيب المسابقات دلوقتي. جرّب تحديث الصفحة بعد شوية.':
     'Cannot load contests right now. Refresh the page in a moment.',
+  'من آخر': 'of the latest',
+  'من إجمالي': 'out of',
   'جاري تحميل الملف الشخصي…': 'Loading profile…',
   'مش قادر أجيب بيانات الحساب': "Couldn't load account data",
   'انضم': 'Joined',

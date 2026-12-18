@@ -16,7 +16,7 @@ import {
   memberIdsFromTeam,
   shownRating,
 } from '../lib/reviews.js';
-import { useT } from '../i18n/index.js';
+import { useT, useLanguage } from '../i18n/index.js';
 import '../styles/submissions.css';
 import '../styles/community.css';
 import './SubmissionReview.css';
@@ -89,6 +89,7 @@ function Stars({ value, label }) {
 export default function SubmissionReview() {
   const { id } = useParams();
   const t = useT();
+  const lang = useLanguage();
   const user = getSession()?.user ?? null;
   const userId = user?.id ?? null;
 
@@ -488,7 +489,7 @@ export default function SubmissionReview() {
                             {r.reviewer?.handle && <span className="cm-item__role">@{r.reviewer.handle}</span>}
                           </span>
                           <time className="cm-item__time" dateTime={r.created_at}>
-                            {timeAgo(r.created_at)}
+                            {timeAgo(r.created_at, Date.now(), { t, lang })}
                           </time>
                         </div>
                         <Stars value={Number(r.rating)} label={t('التقييم {n} من 5', { n: r.rating })} />

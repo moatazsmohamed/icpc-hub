@@ -39,3 +39,19 @@ test('roleLabel', () => {
   assert.equal(roleLabel('coach'), 'مدرب');
   assert.equal(roleLabel('student'), 'طالب');
 });
+
+test('timeAgo: الواجهة الإنجليزية بتاخد نص إنجليزي مش عربي', () => {
+  const dict = { 'دلوقتي': 'just now', '{n} دقيقة': '{n} min', '{n} ساعة': '{n} h', '{n} يوم': '{n} d' };
+  const t = (key, vars) => {
+    const out = dict[key] ?? key;
+    return vars && vars.n !== undefined ? out.replace('{n}', String(vars.n)) : out;
+  };
+  const now = Date.parse('2026-12-08T12:00:00Z');
+  const en = (iso) => timeAgo(iso, now, { t, lang: 'en' });
+  assert.equal(en('2026-12-08T11:59:30Z'), 'just now');
+  assert.equal(en('2026-12-08T11:30:00Z'), '30 min');
+  assert.equal(en('2026-12-08T09:00:00Z'), '3 h');
+  assert.equal(en('2026-12-06T12:00:00Z'), '2 d');
+  // من غير مترجم: نفس العربي القديم بالظبط (مفيش كسر للسلوك).
+  assert.equal(timeAgo('2026-12-08T11:30:00Z', now), '30 دقيقة');
+});

@@ -11,7 +11,7 @@ import {
 } from '../lib/endpoints.js';
 import { canAnnounce, canManagePost, sortNewest, timeAgo, roleLabel } from '../lib/community.js';
 import { getSession } from '../lib/session.js';
-import { useT } from '../i18n/index.js';
+import { useT, useLanguage } from '../i18n/index.js';
 import { useResource } from '../lib/hooks.js';
 import '../styles/community.css';
 
@@ -34,6 +34,7 @@ function excerpt(text) {
 
 export default function Community() {
   const t = useT();
+  const lang = useLanguage();
   const user = getSession()?.user ?? null;
   const role = user?.role ?? null;
   const canPost = canAnnounce(role);
@@ -223,7 +224,7 @@ export default function Community() {
                     <span className="cm-item__role">{t(roleLabel(item.author?.role))}</span>
                   </span>
                   <time className="cm-item__time" dateTime={item.created_at}>
-                    {t(timeAgo(item.created_at))}
+                    {timeAgo(item.created_at, Date.now(), { t, lang })}
                   </time>
                 </div>
 
@@ -320,7 +321,7 @@ export default function Community() {
                         <span className="cm-item__role">{t(roleLabel(post.author?.role))}</span>
                       </span>
                       <time className="cm-item__time" dateTime={post.created_at}>
-                        {t(timeAgo(post.created_at))}
+                        {timeAgo(post.created_at, Date.now(), { t, lang })}
                       </time>
                     </div>
                     <p className="cm-item__body">{excerpt(post.body)}</p>

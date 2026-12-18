@@ -1,5 +1,7 @@
 // الملف الشخصي
 export default {
+  'من آخر': 'of the latest',
+  'من إجمالي': 'out of',
   'جاري تحميل الملف الشخصي…': 'Loading profile…',
   'مش قادر أجيب بيانات الحساب': "Couldn't load account data",
   'انضم': 'Joined',

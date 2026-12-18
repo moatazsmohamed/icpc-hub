@@ -397,3 +397,20 @@ test('statsFrom: قايمة جزئية أو من غير إجمالي بترجع 
   assert.equal(statsFrom(mine, null, items).solved, 2, 'من غير إجمالي');
   assert.equal(statsFrom(mine, null, items, 2).solved, 1, 'قايمة كاملة');
 });
+
+test('نسبة القبول بتقول إنها على نافذة لما فيه تسليمات أقدم', () => {
+  const profile = { user: { id: 'u1', name: 'طالب' } };
+  const mine = {
+    items: [
+      { id: 's1', verdict: 'accepted', problem_id: 'p1', points: 10, created_at: '2026-12-17T10:00:00Z' },
+      { id: 's2', verdict: 'wrong_answer', problem_id: 'p2', points: 0, created_at: '2026-12-17T11:00:00Z' },
+    ],
+    total: 234,
+  };
+  const out = profileFromApi({ profile, mine, list: { items: [], total: 1049 }, board: null, team: null });
+  assert.equal(out.stats.acceptance, 50);
+  assert.deepEqual(out.stats.acceptanceWindow, { shown: 2, total: 234, truncated: true });
+  // من غير إجمالي أو لما الإجمالي = المحمّل: مفيش نافذة ناقصة.
+  const small = profileFromApi({ profile, mine: { items: mine.items, total: 2 }, list: { items: [], total: 1 }, board: null, team: null });
+  assert.equal(small.stats.acceptanceWindow.truncated, false);
+});

@@ -9,6 +9,8 @@ export default {
   'سجل التسليمات': 'Submission history',
   'ملفي الشخصي': 'My profile',
   '{n} تسليم — {a} مقبول ({p}%)': '{n} submissions — {a} accepted ({p}%)',
+  '{n} تسليم — بتعرض آخر {shown}: {a} مقبول ({p}%)':
+    '{n} submissions — showing the latest {shown}: {a} accepted ({p}%)',
   'كل تسليم بتبعت بيظهر هنا بحالته.': 'Every submission you send shows up here with its status.',
   'عشان تشوف سجل تسليماتك.': 'to see your submission history.',
   'تصفية التسليمات': 'Filter submissions',

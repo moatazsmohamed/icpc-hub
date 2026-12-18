@@ -11,6 +11,9 @@ import {
   minutesToClock,
   contestClock,
   profileFromApi,
+  cairoDayKey,
+  previousDayKey,
+  streakFrom,
 } from './adapters.js';
 
 /**
@@ -398,6 +401,41 @@ test('statsFrom: قايمة جزئية أو من غير إجمالي بترجع 
   assert.equal(statsFrom(mine, null, items, 2).solved, 1, 'قايمة كاملة');
 });
 
+test('مفتاح اليوم بتوقيت القاهرة مش بتوقيت الجهاز', () => {
+  // ٢٢:٣٠ UTC يوم ١٦ = ٠٠:٣٠ يوم ١٧ في القاهرة.
+  assert.equal(cairoDayKey('2026-12-16T22:30:00Z'), '2026-12-17');
+  assert.equal(cairoDayKey('2026-12-16T20:00:00Z'), '2026-12-16');
+  assert.equal(cairoDayKey('مش تاريخ'), null);
+  assert.equal(previousDayKey('2026-03-01'), '2026-02-28');
+  assert.equal(previousDayKey('2026-01-01'), '2025-12-31');
+});
+
+test('السلسلة بتتحسب بأيام القاهرة', () => {
+  const now = new Date('2026-12-17T09:00:00Z');
+  const subs = [
+    // حلّين في نفس يوم القاهرة (١٧) رغم اختلاف يوم UTC.
+    { verdict: 'accepted', created_at: '2026-12-16T22:30:00Z' },
+    { verdict: 'accepted', created_at: '2026-12-17T06:00:00Z' },
+    { verdict: 'accepted', created_at: '2026-12-16T20:00:00Z' }, // ١٦ في القاهرة
+  ];
+  assert.equal(streakFrom(subs, now), 2, '١٧ و١٦ متواصلين، و١٥ مقطوع');
+  assert.equal(streakFrom([], now), 0);
+});
+
+test('statsFrom: النقاط مش بتتحسب مرتين لو نفس المسألة اتحلت مرتين', () => {
+  const mine = {
+    items: [
+      { id: 's1', verdict: 'accepted', problem_id: 'p1', points: 100 },
+      { id: 's2', verdict: 'accepted', problem_id: 'p1', points: 100 },
+      { id: 's3', verdict: 'accepted', problem_id: 'p2', points: 50 },
+      { id: 's4', verdict: 'wrong_answer', problem_id: 'p3', points: 0 },
+    ],
+  };
+  const stats = statsFrom(mine, null, [], 3);
+  assert.equal(stats.points, 150, 'p1 مرة واحدة (100) + p2 (50)');
+  assert.equal(stats.solved, 2);
+  const withBoard = statsFrom(mine, { me: { rank: 3, points: 120 } }, [], 3);
+  assert.equal(withBoard.points, 120, 'رقم الترتيب هو المرجع لما يكون موجود');
 test('نسبة القبول بتقول إنها على نافذة لما فيه تسليمات أقدم', () => {
   const profile = { user: { id: 'u1', name: 'طالب' } };
   const mine = {
@@ -413,4 +451,6 @@ test('نسبة القبول بتقول إنها على نافذة لما فيه 
   // من غير إجمالي أو لما الإجمالي = المحمّل: مفيش نافذة ناقصة.
   const small = profileFromApi({ profile, mine: { items: mine.items, total: 2 }, list: { items: [], total: 1 }, board: null, team: null });
   assert.equal(small.stats.acceptanceWindow.truncated, false);
+});
+
 });

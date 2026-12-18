@@ -79,6 +79,27 @@ const cairoClock = new Intl.DateTimeFormat('en-GB', {
   hour12: false,
 });
 
+/** مفتاح اليوم (YYYY-MM-DD) بتوقيت القاهرة — مش بتوقيت جهاز اللي بيتفرّج. */
+const cairoDayFormat = new Intl.DateTimeFormat('en-CA', {
+  timeZone: CAIRO_TZ,
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit',
+});
+
+export function cairoDayKey(value) {
+  const date = value instanceof Date ? value : new Date(value ?? '');
+  if (Number.isNaN(date.getTime())) return null;
+  return cairoDayFormat.format(date);
+}
+
+/** اليوم اللي قبل مفتاح يوم معيّن — على نص اليوم UTC بعيدًا عن حدود منتصف الليل. */
+export function previousDayKey(key) {
+  const [year, month, day] = String(key ?? '').split('-').map(Number);
+  if (!year || !month || !day) return null;
+  return cairoDayKey(new Date(Date.UTC(year, month - 1, day, 12) - 24 * 60 * 60 * 1000));
+}
+
 /**
  * ساعة الحيط اللي التجميد بيبدأ فيها (بتوقيت القاهرة).
  *
@@ -225,19 +246,23 @@ export function statsFrom(mine, board, items = [], total = null) {
 }
 
 /** عدد الأيام المتتالية اللي فيها تسليم مقبول، لحد النهاردة أو إمبارح. */
-export function streakFrom(subs) {
+export function streakFrom(subs, now = new Date()) {
+  // السلسلة بتتحسب بأيام القاهرة: «النهاردة» عند الطالب في القاهرة مش بالضرورة
+  // «النهاردة» على جهاز مسافر أو جهاز توقيته غلط، وكان الرقم بيتغيّر بسبب كده.
   const days = new Set(
     (subs ?? [])
       .filter((s) => s.verdict === 'accepted')
-      .map((s) => new Date(s.created_at).toDateString()),
+      .map((s) => cairoDayKey(s.created_at))
+      .filter(Boolean),
   );
   if (!days.size) return 0;
-  const cursor = new Date();
-  if (!days.has(cursor.toDateString())) cursor.setDate(cursor.getDate() - 1);
+  let cursor = cairoDayKey(now);
+  if (!cursor) return 0;
+  if (!days.has(cursor)) cursor = previousDayKey(cursor);
   let streak = 0;
-  while (days.has(cursor.toDateString())) {
+  while (cursor && days.has(cursor)) {
     streak += 1;
-    cursor.setDate(cursor.getDate() - 1);
+    cursor = previousDayKey(cursor);
   }
   return streak;
 }
@@ -579,15 +604,21 @@ export function profileFromApi({ profile, mine, list, board, team }) {
   // بنمرّر إجمالي البنك عشان عدّ «المحلولة» يبقى من كل المسائل مش آخر ١٠٠ تسليم.
   const stats = statsFrom(mine, board, items, list?.total);
 
-  const weekStart = new Date();
-  weekStart.setHours(0, 0, 0, 0);
-  weekStart.setDate(weekStart.getDate() - 6);
-  const weekSubs = subs.filter((s) => new Date(s.created_at) >= weekStart);
+  // حدود الأسبوع واليوم بتوقيت القاهرة زي كل حاجة تانية في المنصة: جهاز
+  // بتوقيت تاني كان بيحسب «آخر ٧ أيام» و«النهاردة» على يوم مختلف.
+  let weekStartKey = cairoDayKey(new Date());
+  for (let i = 0; i < 6 && weekStartKey; i += 1) weekStartKey = previousDayKey(weekStartKey);
+  const weekSubs = weekStartKey
+    ? subs.filter((s) => {
+        const key = cairoDayKey(s.created_at);
+        return key !== null && key >= weekStartKey;
+      })
+    : [];
   const weekSolved = new Set(
     weekSubs.filter((s) => s.verdict === 'accepted').map((s) => s.problem_id),
   ).size;
-  const todayKey = new Date().toDateString();
-  const todaySubs = subs.filter((s) => new Date(s.created_at).toDateString() === todayKey).length;
+  const todayKey = cairoDayKey(new Date());
+  const todaySubs = subs.filter((s) => cairoDayKey(s.created_at) === todayKey).length;
 
   const runtimes = accepted.map((s) => s.runtime_ms).filter((v) => Number.isFinite(v));
   const avgRuntime = runtimes.length

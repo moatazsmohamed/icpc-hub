@@ -11,6 +11,7 @@ import { IconTarget, IconTrophy, IconAlert, IconArrow } from '../components/Icon
 import { useT } from '../i18n/index.js';
 import '../styles/practice.css';
 import '../styles/postmortem.css';
+import { analysisCoverage } from '../lib/analysisCoverage.js';
 
 const STORAGE = typeof window === 'undefined' ? null : window.localStorage;
 
@@ -52,6 +53,11 @@ export default function PostMortem() {
     () => (session ? postMortem({ session, submissions: mine.data?.items ?? [] }) : null),
     [session, mine.data],
   );
+  // التحليل بيتبني على آخر ١٠٠ تسليم — بنقول للطالب لما يكون فيه أقدم مش داخل.
+  const coverage = analysisCoverage({
+    shown: mine.data?.items?.length ?? 0,
+    total: mine.data?.total ?? null,
+  });
 
   const head = (
     <div className="page-head">
@@ -137,6 +143,14 @@ export default function PostMortem() {
 
       {session && result && (
         <>
+          {coverage.truncated && (
+            <p className="pr-note" role="status">
+              {t('التحليل مبني على آخر {shown} تسليم من إجمالي {total} — محاولات أقدم من كده مش داخلة في الحساب.', {
+                shown: coverage.shown,
+                total: coverage.total,
+              })}
+            </p>
+          )}
           <section className="pr-summary" aria-label={t('النتيجة')}>
             <div className="pr-summary__stat">
               <span className="pr-summary__num">

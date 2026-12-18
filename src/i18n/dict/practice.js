@@ -2,6 +2,8 @@
  * قاموس المحاكاة التدريبية — المفتاح هو النص العربي زي ما هو في الكود.
  */
 export default {
+  'التحليل مبني على آخر {shown} تسليم من إجمالي {total} — محاولات أقدم من كده مش داخلة في الحساب.':
+    'This analysis covers the latest {shown} of {total} submissions — older attempts are not included.',
   'محاكاة تدريبية': 'Practice simulation',
   'جولة بتايمر على مسائل من البنك، بترتيب ICPC — من غير ما تستنى مسابقة منشورة.':
     'A timed round on problems from the bank, ICPC-scored — no published contest needed.',

@@ -32,6 +32,7 @@ import {
   IconUsers,
 } from '../components/Icons';
 import { useT } from '../i18n/index.js';
+import { listState } from '../lib/listState.js';
 
 const iconMap = { star: IconStar, flame: IconFlame, bolt: IconBolt, target: IconTarget };
 
@@ -57,8 +58,9 @@ async function loadProfile() {
     listAllProblems(),
     leaderboard().catch(() => null),
     myTeam().catch(() => null),
-    communityAnnouncements({ limit: 3 }).catch(() => ({ items: [] })),
-    listContests().catch(() => ({ items: [] })),
+    // فشل الطلب بيتسجّل: «مفيش إعلانات» جملة عن المنصة، مش عن الشبكة.
+    communityAnnouncements({ limit: 3 }).catch(() => null),
+    listContests().catch(() => null),
   ]);
   return {
     ...profileFromApi({ profile: profile.user, mine, list, board, team }),
@@ -67,6 +69,8 @@ async function loadProfile() {
     email_confirmed: profile.email_confirmed !== false,
     announcements: announcements?.items ?? [],
     contests: (contests?.items ?? []).slice(0, 3),
+    announcementsFailed: announcements === null,
+    contestsFailed: contests === null,
   };
 }
 
@@ -160,6 +164,8 @@ export default function Profile() {
     solvedProblems,
     announcements = [],
     contests = [],
+    announcementsFailed = false,
+    contestsFailed = false,
   } = data;
   const totalActive = activityGrid.flat().filter((v) => v > 0).length;
   const doneGoals = weeklyPlan.filter((w) => w.value >= 100).length;
@@ -259,7 +265,14 @@ export default function Profile() {
             </Link>
           </div>
           <div className="card__body">
-            {announcements.length === 0 && <div className="hint__text">{t('لسه مفيش إعلانات.')}</div>}
+            {listState({ failed: announcementsFailed, count: announcements.length }) === 'failed' && (
+              <div className="hint__text" role="status">
+                {t('مش قادر أجيب الإعلانات دلوقتي. جرّب تحديث الصفحة بعد شوية.')}
+              </div>
+            )}
+            {listState({ failed: announcementsFailed, count: announcements.length }) === 'empty' && (
+              <div className="hint__text">{t('لسه مفيش إعلانات.')}</div>
+            )}
             {announcements.map((a) => (
               <div key={a.id} style={{ paddingBlock: 8, borderBottom: '1px solid rgba(var(--tint),0.05)' }}>
                 {a.title && <div style={{ fontWeight: 700, fontSize: 13.5 }}>{a.title}</div>}
@@ -280,7 +293,14 @@ export default function Profile() {
             </Link>
           </div>
           <div className="card__body">
-            {contests.length === 0 && <div className="hint__text">{t('لسه مفيش مسابقات منشورة.')}</div>}
+            {listState({ failed: contestsFailed, count: contests.length }) === 'failed' && (
+              <div className="hint__text" role="status">
+                {t('مش قادر أجيب المسابقات دلوقتي. جرّب تحديث الصفحة بعد شوية.')}
+              </div>
+            )}
+            {listState({ failed: contestsFailed, count: contests.length }) === 'empty' && (
+              <div className="hint__text">{t('لسه مفيش مسابقات منشورة.')}</div>
+            )}
             {contests.map((c) => (
               <div key={c.id} style={{ paddingBlock: 8, borderBottom: '1px solid rgba(var(--tint),0.05)' }}>
                 <div style={{ fontWeight: 700, fontSize: 13.5 }}>{t(c.name)}</div>

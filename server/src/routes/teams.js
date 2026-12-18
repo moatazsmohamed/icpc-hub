@@ -10,6 +10,7 @@
  * الأرقام كلها مجمّعة: مفيش أي كود أو بيانات مسألة مخفية.
  */
 import { teamSummary } from '../lib/teamView.js';
+import { checkId } from '../lib/ids.js';
 import { Router } from 'express';
 import { supabaseAdmin } from '../lib/supabase.js';
 import { createTeamSchema, joinTeamSchema, parse } from '../lib/validate.js';
@@ -166,14 +167,15 @@ teamsRouter.get('/mine', requireAuth, async (req, res, next) => {
  */
 teamsRouter.get('/:id/live', requireAuth, async (req, res, next) => {
   try {
-    if (!(await canViewTeam(req.user, req.params.id))) throw forbidden('مش عضو في الفريق ده');
+    const teamId = checkId(req.params.id, 'معرّف الفريق');
+    if (!(await canViewTeam(req.user, teamId))) throw forbidden('مش عضو في الفريق ده');
     const contestId = String(req.query.contest ?? '').trim();
     if (!contestId) throw badRequest('محتاج رقم المسابقة');
 
     const { data: memberRows, error: membersError } = await supabaseAdmin
       .from('team_members')
       .select('user_id, users (id, name)')
-      .eq('team_id', req.params.id);
+      .eq('team_id', teamId);
     if (membersError) throw membersError;
 
     const ids = (memberRows ?? []).map((m) => m.user_id);
@@ -199,12 +201,13 @@ teamsRouter.get('/:id/live', requireAuth, async (req, res, next) => {
 
 teamsRouter.get('/:id', requireAuth, async (req, res, next) => {
   try {
-    if (!(await canViewTeam(req.user, req.params.id))) throw forbidden('مش عضو في الفريق ده');
+    const teamId = checkId(req.params.id, 'معرّف الفريق');
+    if (!(await canViewTeam(req.user, teamId))) throw forbidden('مش عضو في الفريق ده');
 
     const { data: team, error } = await supabaseAdmin
       .from('teams')
       .select('id, name, university, coach_id, created_at')
-      .eq('id', req.params.id)
+      .eq('id', teamId)
       .maybeSingle();
     if (error) throw error;
     if (!team) throw notFound('الفريق مش موجود');

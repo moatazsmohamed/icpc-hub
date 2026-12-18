@@ -233,6 +233,19 @@ export function statsFrom(mine, board, items = [], total = null) {
     listTotal !== null && items.length >= listTotal
       ? items.filter((problem) => problem.solved).length
       : null;
+  // النقاط: كل مسألة مرة واحدة. جمع نقاط كل تسليمة مقبولة كان بيحسب المسألة
+  // مرتين لو الطالب بعت حل مقبول تاني (شائع بعد تحسين الوقت)، فيطلع رقم أعلى
+  // من اللي الترتيب بيديه. لو الترتيب محمّل بناخد رقمه، وإلا بنجمع أعلى نقاط
+  // لكل مسألة من التسليمات المحمّلة.
+  const pointsByProblem = new Map();
+  for (const submission of accepted) {
+    const id = submission.problem_id;
+    if (!id) continue;
+    const value = Number(submission.points) || 0;
+    pointsByProblem.set(id, Math.max(pointsByProblem.get(id) ?? 0, value));
+  }
+  const pointsFromSubmissions = [...pointsByProblem.values()].reduce((sum, value) => sum + value, 0);
+  const pointsFromBoard = Number.isFinite(board?.me?.points) ? board.me.points : null;
   return {
     solved: solvedFromList ?? solvedIds.size,
     total: total ?? items.length,
@@ -241,7 +254,7 @@ export function statsFrom(mine, board, items = [], total = null) {
     streak: streakFrom(subs),
     rank: board?.me?.rank ?? null,
     rankTotal: board?.me?.total ?? board?.total_users ?? null,
-    points: accepted.reduce((sum, s) => sum + (s.points ?? 0), 0),
+    points: pointsFromBoard ?? pointsFromSubmissions,
   };
 }
 

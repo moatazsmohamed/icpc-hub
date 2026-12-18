@@ -397,3 +397,19 @@ test('statsFrom: قايمة جزئية أو من غير إجمالي بترجع 
   assert.equal(statsFrom(mine, null, items).solved, 2, 'من غير إجمالي');
   assert.equal(statsFrom(mine, null, items, 2).solved, 1, 'قايمة كاملة');
 });
+
+test('statsFrom: النقاط مش بتتحسب مرتين لو نفس المسألة اتحلت مرتين', () => {
+  const mine = {
+    items: [
+      { id: 's1', verdict: 'accepted', problem_id: 'p1', points: 100 },
+      { id: 's2', verdict: 'accepted', problem_id: 'p1', points: 100 },
+      { id: 's3', verdict: 'accepted', problem_id: 'p2', points: 50 },
+      { id: 's4', verdict: 'wrong_answer', problem_id: 'p3', points: 0 },
+    ],
+  };
+  const stats = statsFrom(mine, null, [], 3);
+  assert.equal(stats.points, 150, 'p1 مرة واحدة (100) + p2 (50)');
+  assert.equal(stats.solved, 2);
+  const withBoard = statsFrom(mine, { me: { rank: 3, points: 120 } }, [], 3);
+  assert.equal(withBoard.points, 120, 'رقم الترتيب هو المرجع لما يكون موجود');
+});

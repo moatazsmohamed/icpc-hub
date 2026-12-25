@@ -54,11 +54,15 @@ jobs:
         working-directory: ${{ inputs.working-directory }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - name: Pick package manager
         id: pm
+        env:
+          PACKAGE_MANAGER: ${{ inputs.package-manager }}
         run: |
-          pm="${{ inputs.package-manager }}"
+          pm="$PACKAGE_MANAGER"
           if [ "$pm" = "auto" ]; then
             if [ -f pnpm-lock.yaml ]; then pm=pnpm
             elif [ -f yarn.lock ]; then pm=yarn
@@ -76,9 +80,10 @@ jobs:
 
       - name: Install dependencies
         env:
+          PM: ${{ steps.pm.outputs.pm }}
           COREPACK_ENABLE_DOWNLOAD_PROMPT: "0"
         run: |
-          case "${{ steps.pm.outputs.pm }}" in
+          case "$PM" in
             pnpm)
               pnpm install --frozen-lockfile ;;
             yarn)
@@ -125,10 +130,11 @@ jobs:
       - name: Tests
         if: ${{ inputs.run-test }}
         env:
+          PM: ${{ steps.pm.outputs.pm }}
           COREPACK_ENABLE_DOWNLOAD_PROMPT: "0"
         run: |
           if node -e "process.exit(require('./package.json').scripts?.test ? 0 : 1)"; then
-            case "${{ steps.pm.outputs.pm }}" in
+            case "$PM" in
               pnpm) pnpm run test ;;
               yarn) yarn run test ;;
               *) npm run test ;;
@@ -140,10 +146,11 @@ jobs:
       - name: Build
         if: ${{ inputs.run-build }}
         env:
+          PM: ${{ steps.pm.outputs.pm }}
           COREPACK_ENABLE_DOWNLOAD_PROMPT: "0"
         run: |
           if node -e "process.exit(require('./package.json').scripts?.build ? 0 : 1)"; then
-            case "${{ steps.pm.outputs.pm }}" in
+            case "$PM" in
               pnpm) pnpm run build ;;
               yarn) yarn run build ;;
               *) npm run build ;;

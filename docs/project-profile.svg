@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="310" viewBox="0 0 1200 310" role="img" aria-labelledby="title desc">
+<title id="title">ICPC Hub — repository profile</title>
+<desc id="desc">Train. Submit. Improve. Compete. Decorative banner using the project's existing design palette; not a product screenshot.</desc>
+<rect x="0" y="0" width="1200" height="310" rx="20" fill="#0b0f14"/>
+<rect x="1" y="1" width="1198" height="308" rx="19" fill="none" stroke="#22d3ae" stroke-opacity=".38"/>
+<path d="M0 302h1200" stroke="#22d3ae" stroke-width="8" opacity=".72"/>
+<circle cx="1150" cy="0" r="220" fill="#22d3ae" opacity=".055"/>
+<g font-family="system-ui, -apple-system, Segoe UI, sans-serif">
+<text x="66" y="68" fill="#22d3ae" font-size="15" font-weight="700" letter-spacing="3">COMPETITIVE PROGRAMMING</text>
+<text x="64" y="141" fill="#f4f7fa" font-size="57" font-weight="750" letter-spacing="-1.5">ICPC Hub</text>
+<text x="66" y="192" fill="#9aa7b2" font-size="23">Train. Submit. Improve. Compete.</text>
+<rect x="66" y="230" width="9" height="9" rx="2" fill="#22d3ae"/>
+<text x="85" y="240" fill="#f4f7fa" font-size="14" letter-spacing="2" opacity=".78">PROJECT PROFILE / SOURCE REPOSITORY</text>
+</g>
+<rect x="865" y="56" width="263" height="196" rx="17" fill="#f4f7fa" fill-opacity=".035" stroke="#22d3ae" stroke-opacity=".45"/><path d="M915 111l-32 29 32 29M1077 111l32 29-32 29M1018 99l-49 84" fill="none" stroke="#22d3ae" stroke-width="7" opacity=".85" stroke-linecap="round"/><path d="M930 213h150" stroke="#6c5ce7" stroke-width="5" stroke-linecap="round"/>
+</svg>

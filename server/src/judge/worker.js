@@ -7,8 +7,9 @@
  *   • تقييد التزامن: أي كود طالب بيستهلك CPU، ولازم نمنع إن 30 تسليم في نفس
  *     اللحظة يغرقوا الـ VPS (وده جزء من منع إساءة الاستخدام).
  *
- * الطابور هنا في الذاكرة (مناسب لنسخة واحدة). لو المنصة اتوسّعت، البديل
- * معروف: pg-boss أو جدول jobs في Postgres. مكتوب في docs/backend.md.
+ * الجدولة السريعة هنا في الذاكرة، لكن صف التسليم pending هو وحدة الشغل
+ * الدائمة. كل مسار بياخد حجز شرطي من Postgres قبل التصحيح؛ والمالك القديم
+ * ما يقدرش يكتب نتيجة بعد ما حجزه ينتهي ويتاخد تاني.
  */
 import { supabaseAdmin } from '../lib/supabase.js';
 import { log, securityEvent } from '../lib/logger.js';
@@ -19,6 +20,7 @@ import { applyHintPenalty } from '../lib/scoring.js';
 import { config } from '../config.js';
 import { remainingBudget } from '../lib/runtime.js';
 import { staleClaimIso } from '../lib/recheck.js';
+import { beginClaimedWork, finishClaimedSubmission } from './lease.js';
 
 const CONCURRENCY = config.JUDGE_CONCURRENCY;
 const MAX_QUEUE = 200;
@@ -26,7 +28,7 @@ const MAX_QUEUE = 200;
 const queue = [];
 const stats = { queued: 0, running: 0, done: 0, failed: 0 };
 
-// التسليمات اللي بتتصحح دلوقتي — الكنس ماياخدهاش تاني (منع تصحيح مزدوج).
+// حماية محلية إضافية؛ الحجز الحقيقي عبر كل العمليات في Postgres.
 const inFlight = new Set();
 
 async function loadSubmissionContext(submissionId) {
@@ -64,10 +66,10 @@ async function loadSubmissionContext(submissionId) {
   return { submission, problem, tests: tests ?? [], hints: hints ?? [] };
 }
 
-async function persistResult(submissionId, aggregated, backend, testSummary = null) {
-  const { error } = await supabaseAdmin
-    .from('submissions')
-    .update({
+async function persistResult(submissionId, claimedAt, aggregated, backend, testSummary = null) {
+  let applied;
+  try {
+    applied = await finishClaimedSubmission(supabaseAdmin, submissionId, claimedAt, {
       verdict: aggregated.verdict,
       tests_passed: aggregated.tests_passed,
       tests_total: aggregated.tests_total,
@@ -76,19 +78,31 @@ async function persistResult(submissionId, aggregated, backend, testSummary = nu
       points: aggregated.points,
       compile_output: aggregated.compile_output,
       test_summary: testSummary,
-      judged_at: new Date().toISOString(),
-    })
-    .eq('id', submissionId);
-  if (error) throw error;
+    });
+  } catch (error) {
+    // Do not replace a valid computed verdict with internal_error just because
+    // the result could not be written. The pending row is eligible for recovery.
+    log.error('judge.result_write_failed', { submission_id: submissionId, error: String(error?.message ?? error) });
+    return { status: 'deferred' };
+  }
+  if (!applied) return { status: 'skipped' };
 
-  await supabaseAdmin.from('audit_log').insert({
-    action: 'submission.judged',
-    target: submissionId,
-    meta: { backend, verdict: aggregated.verdict, tests: `${aggregated.tests_passed}/${aggregated.tests_total}` },
-  });
+  // The result is authoritative once committed. A failed audit insert cannot
+  // undo it or turn a correct score into an error.
+  try {
+    const { error } = await supabaseAdmin.from('audit_log').insert({
+      action: 'submission.judged',
+      target: submissionId,
+      meta: { backend, verdict: aggregated.verdict, tests: `${aggregated.tests_passed}/${aggregated.tests_total}` },
+    });
+    if (error) throw error;
+  } catch (error) {
+    log.warn('judge.audit_failed', { submission_id: submissionId, error: String(error?.message ?? error) });
+  }
+  return { status: 'done' };
 }
 
-export async function processSubmission(submissionId) {
+async function processClaimedSubmission(submissionId, claimedAt) {
   const started = Date.now();
   try {
     const { submission, problem, tests, hints } = await loadSubmissionContext(submissionId);
@@ -102,9 +116,10 @@ export async function processSubmission(submissionId) {
 
     if (tests.length === 0) {
       // مسألة بدون تستات = مشكلة في بنك المسائل مش في الحل
-      await persistResult(submissionId, aggregateVerdict({ status: 'internal_error', tests: [] }, pointsAfterHints), 'none');
+      const persisted = await persistResult(submissionId, claimedAt, aggregateVerdict({ status: 'internal_error', tests: [] }, pointsAfterHints), 'none');
+      if (persisted.status !== 'done') return persisted;
       await securityEvent('judge.no_tests', { submission_id: submissionId, problem_id: problem.id });
-      return;
+      return { status: 'done' };
     }
 
     // حدود اللغة بتتطبق هنا مرة واحدة قبل أي محرك: نفس الأرقام بتروح لـJudge0
@@ -129,7 +144,11 @@ export async function processSubmission(submissionId) {
 
     const aggregated = aggregateVerdict(result, pointsAfterHints);
     const summary = Array.isArray(result.tests) ? publicTestSummary(result.tests) : null;
-    await persistResult(submissionId, aggregated, result.backend ?? 'unknown', summary);
+    const persisted = await persistResult(submissionId, claimedAt, aggregated, result.backend ?? 'unknown', summary);
+    if (persisted.status !== 'done') {
+      if (persisted.status === 'skipped') log.info('judge.claim_lost', { submission_id: submissionId });
+      return persisted;
+    }
     stats.done += 1;
 
     log.info('judge.finished', {
@@ -149,11 +168,11 @@ export async function processSubmission(submissionId) {
 
     if (aggregated.verdict === 'accepted' && config.SIMILARITY_ENABLED) {
       // مش بنستنى كشف التشابه — التسليم خلص خلاص
-      const { scanSubmission } = await import('../similarity/scan.js');
-      scanSubmission(submissionId).catch((err) =>
-        log.warn('similarity.scan_failed', { submission_id: submissionId, error: String(err?.message ?? err) }),
-      );
+      import('../similarity/scan.js')
+        .then(({ scanSubmission }) => scanSubmission(submissionId))
+        .catch((err) => log.warn('similarity.scan_failed', { submission_id: submissionId, error: String(err?.message ?? err) }));
     }
+    return { status: 'done' };
   } catch (err) {
     stats.failed += 1;
     log.error('judge.failed', { submission_id: submissionId, error: String(err?.message ?? err) });
@@ -161,11 +180,27 @@ export async function processSubmission(submissionId) {
       // رد الـ runner اتزوّر أو الحاوية ماتت بغير إذن — ده مش عطل، ده هجوم.
       await securityEvent('judge.integrity_failure', { submission_id: submissionId });
     }
-    await supabaseAdmin
-      .from('submissions')
-      .update({ verdict: 'internal_error', judged_at: new Date().toISOString() })
-      .eq('id', submissionId);
+    try {
+      const applied = await finishClaimedSubmission(supabaseAdmin, submissionId, claimedAt, { verdict: 'internal_error' });
+      return { status: applied ? 'done' : 'skipped' };
+    } catch (writeError) {
+      // A temporary DB outage leaves the durable pending row recoverable after
+      // the lease expires instead of reporting a final result that wasn't saved.
+      log.error('judge.result_write_failed', { submission_id: submissionId, error: String(writeError?.message ?? writeError) });
+      return { status: 'deferred' };
+    }
   }
+}
+
+function beginSubmission(submissionId) {
+  return beginClaimedWork({
+    db: supabaseAdmin, inFlight, submissionId, process: processClaimedSubmission,
+  });
+}
+
+export async function processSubmission(submissionId) {
+  const run = await beginSubmission(submissionId);
+  return run ? run.work : { status: 'skipped' };
 }
 
 /**
@@ -177,12 +212,14 @@ export async function processSubmission(submissionId) {
  *   • عدّى الميزانية → بنسيب الصف pending ونرجّع deferred؛ دالة الكنس
  *     (sweepPending) هتاخده في نداء تالي.
  * مفيش إلغاء للتصحيح الجاري: لو خلص بعد ما الرد خرج، النتيجة بتتحفظ عادي
- * (الـ process بيتجمّد بس مش بيتموت فورًا)، والكنس بيتخطاه لأنه في inFlight.
+ * ما دام الحجز لسه بتاعه. لو عملية تانية خدت الحجز القديم، النتيجة القديمة
+ * بتترفض في Postgres بدل ما تكتب فوق نتيجة جديدة.
  */
 export async function judgeNow(submissionId, { budgetMs = config.JUDGE_INLINE_BUDGET_MS } = {}) {
   const started = Date.now();
-  inFlight.add(submissionId);
-  const work = processSubmission(submissionId).finally(() => inFlight.delete(submissionId));
+  const run = await beginSubmission(submissionId);
+  if (!run) return { status: 'skipped', claimed: false, elapsed_ms: Date.now() - started };
+  const { work } = run;
 
   let timer;
   const budget = new Promise((resolve) => {
@@ -191,8 +228,8 @@ export async function judgeNow(submissionId, { budgetMs = config.JUDGE_INLINE_BU
   });
 
   try {
-    const result = await Promise.race([work.then(() => ({ status: 'done' })), budget]);
-    return { ...result, elapsed_ms: Date.now() - started };
+    const result = await Promise.race([work, budget]);
+    return { ...result, claimed: true, elapsed_ms: Date.now() - started };
   } finally {
     clearTimeout(timer);
   }
@@ -219,6 +256,7 @@ export async function sweepPending({ budgetMs = 25000, limit = 5 } = {}) {
   const candidates = (rows ?? []).filter((row) => !inFlight.has(row.id));
   let judged = 0;
   let deferred = 0;
+  let skipped = 0;
 
   for (const row of candidates) {
     if (remainingBudget(started, budgetMs) < 2000) {
@@ -227,14 +265,15 @@ export async function sweepPending({ budgetMs = 25000, limit = 5 } = {}) {
     }
     const result = await judgeNow(row.id, { budgetMs: remainingBudget(started, budgetMs) });
     if (result.status === 'done') judged += 1;
+    else if (result.status === 'skipped') skipped += 1;
     else deferred += 1;
   }
 
   if (candidates.length) {
-    log.info('judge.sweep', { picked: candidates.length, judged, deferred, elapsed_ms: Date.now() - started });
+    log.info('judge.sweep', { picked: candidates.length, judged, deferred, skipped, elapsed_ms: Date.now() - started });
   }
 
-  return { picked: candidates.length, judged, deferred, elapsed_ms: Date.now() - started };
+  return { picked: candidates.length, judged, deferred, skipped, elapsed_ms: Date.now() - started };
 }
 
 function pump() {
@@ -242,10 +281,16 @@ function pump() {
     const submissionId = queue.shift();
     stats.queued = queue.length;
     stats.running += 1;
-    processSubmission(submissionId).finally(() => {
-      stats.running -= 1;
-      pump();
-    });
+    processSubmission(submissionId)
+      .catch((error) => {
+        // Could not claim the row (e.g. DB outage). Leave it pending for recovery.
+        stats.failed += 1;
+        log.error('judge.claim_failed', { submission_id: submissionId, error: String(error?.message ?? error) });
+      })
+      .finally(() => {
+        stats.running -= 1;
+        pump();
+      });
   }
 }
 

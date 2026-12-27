@@ -450,6 +450,49 @@ async function main() {
     assert(Number(r.rows[0].count) === 1, 'اللوج مش موجود للسيرفر');
   });
 
+  // Compare-and-set claims and fencing, on actual Postgres rather than a mock.
+  // This is a disposable synthetic row in the existing DB test harness.
+  await check('judge lease: concurrent claims and stale result fencing', async () => {
+    const id = 'e0000000-0000-4000-8000-000000000009';
+    const first = '2026-12-08T00:00:00.000Z';
+    const second = '2026-12-08T00:00:00.001Z';
+    const replacement = '2026-12-08T00:03:00.000Z';
+    const cutoff = (timestamp) => new Date(Date.parse(timestamp) - 120_000).toISOString();
+    // Equivalent to the conditional PostgREST UPDATEs in server/src/judge/lease.js.
+    const claim = (db, at) => db.query(
+      "update public.submissions set judged_at = $2 where id = $1 and verdict = 'pending' and (judged_at is null or judged_at < $3) returning id",
+      [id, at, cutoff(at)],
+    );
+    const finish = (db, owner, verdict, at) => db.query(
+      "update public.submissions set verdict = $3, judged_at = $4 where id = $1 and verdict = 'pending' and judged_at = $2 returning id",
+      [id, owner, verdict, at],
+    );
+    let peer;
+    let inserted = false;
+    try {
+      await client.query(
+        "insert into public.submissions (id, user_id, problem_id, language, code, verdict) values ($1, $2, $3, 'cpp', 'int main(){}', 'pending')",
+        [id, U.s1, 'b0000000-0000-4000-8000-000000000001'],
+      );
+      inserted = true;
+      peer = url ? new Client({ connectionString: url }) : embedded.getPgClient();
+      await peer.connect();
+      const race = await Promise.all([claim(client, first), claim(peer, second)]);
+      assert(race[0].rowCount + race[1].rowCount === 1, 'expected exactly one claimant');
+      const original = race[0].rowCount === 1 ? first : second;
+      assert((await claim(peer, replacement)).rowCount === 1, 'expired claim was not recovered');
+      assert((await finish(client, original, 'internal_error', replacement)).rowCount === 0, 'stale worker wrote an error');
+      assert((await finish(peer, replacement, 'accepted', '2026-12-08T00:03:00.001Z')).rowCount === 1, 'current owner failed to finalize');
+      assert((await finish(client, original, 'wrong_answer', '2026-12-08T00:03:00.002Z')).rowCount === 0, 'stale worker overwrote terminal result');
+      const row = await client.query('select verdict from public.submissions where id = $1', [id]);
+      assert(row.rows[0].verdict === 'accepted', 'final verdict changed');
+    } finally {
+      try { await peer?.end(); } finally {
+        if (inserted) await client.query('delete from public.submissions where id = $1', [id]);
+      }
+    }
+  });
+
   // ===========================================================================
   // التقرير
   // ===========================================================================

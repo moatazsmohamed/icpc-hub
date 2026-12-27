@@ -30,7 +30,7 @@ import { createCoach } from '../lib/coach.js';
 import { canAccessContest } from '../lib/contestAccess.js';
 import { SEALED_MESSAGE, loadSealedProblemIds, problemSealDecision } from '../lib/contestSeal.js';
 import { loadOpenedLevel } from '../lib/hintAccess.js';
-import { shouldRecheck, staleClaimIso } from '../lib/recheck.js';
+import { shouldRecheck } from '../lib/recheck.js';
 import { resolveSubmissionAccess } from '../lib/submissionAccess.js';
 
 export const submissionsRouter = Router();
@@ -192,7 +192,9 @@ submissionsRouter.post('/', requireAuth, submissionLimiter, async (req, res, nex
       await supabaseAdmin
         .from('submissions')
         .update({ verdict: 'internal_error', judged_at: new Date().toISOString() })
-        .eq('id', inserted.id);
+        .eq('id', inserted.id)
+        .eq('verdict', 'pending')
+        .is('judged_at', null);
       await securityEvent('judge.queue_full', { submission_id: inserted.id });
       throw tooMany('الطابور مليان دلوقتي، جرّب تاني بعد شوية');
     }
@@ -428,20 +430,8 @@ submissionsRouter.post('/:id/recheck', requireAuth, recheckLimiter, async (req, 
       return res.json({ id: fresh.id, verdict: fresh.verdict, claimed: false });
     }
 
-    const { data: claimed, error: claimError } = await supabaseAdmin
-      .from('submissions')
-      .update({ judged_at: new Date().toISOString() })
-      .eq('id', row.id)
-      .eq('verdict', 'pending')
-      .or(`judged_at.is.null,judged_at.lt.${staleClaimIso()}`)
-      .select('id');
-    if (claimError) throw claimError;
-
-    if (!Array.isArray(claimed) || claimed.length === 0) {
-      const fresh = await readFresh();
-      return res.json({ id: fresh.id, verdict: fresh.verdict, claimed: false });
-    }
-
+    // judgeNow acquires the same DB lease as inline work, the local queue and
+    // the sweep. We must not claim twice here or bypass the fenced write.
     const result = await judgeNow(row.id, { budgetMs: config.JUDGE_INLINE_BUDGET_MS });
     const fresh = await readFresh();
     log.info('submission.recheck', {
@@ -453,7 +443,7 @@ submissionsRouter.post('/:id/recheck', requireAuth, recheckLimiter, async (req, 
     res.json({
       id: fresh.id,
       verdict: fresh.verdict,
-      claimed: true,
+      claimed: result.claimed,
       judged_inline: result.status === 'done',
     });
   } catch (err) {

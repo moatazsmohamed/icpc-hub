@@ -15,6 +15,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import os from 'node:os';
+import { verifyDistributedQueue } from './judge-queue-harness.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const supabaseDir = path.resolve(here, '..');
@@ -491,6 +492,39 @@ async function main() {
         if (inserted) await client.query('delete from public.submissions where id = $1', [id]);
       }
     }
+  });
+
+  await check('distributed judge queue is not callable/readable by clients', async () => {
+    await expectDenied(U.s1, 'select * from public.judge_leases');
+    await expectDenied(U.s1, 'select * from public.judge_queue_control');
+    await expectDenied(U.s1, 'select * from public.claim_judge_job(null)');
+    await expectDenied('anon', 'select public.judge_queue_stats()');
+    await client.query('begin');
+    try {
+      await client.query('set local role service_role');
+      const result = await client.query('select public.judge_queue_stats() as stats');
+      assert(typeof result.rows[0].stats.global_limit === 'number', 'service role cannot use queue RPC');
+    } finally {
+      await client.query('rollback');
+    }
+  });
+
+  await check('distributed queue: global cap, restart, fencing, renewal, offline load', async () => {
+    const openPeer = async () => {
+      const peer = url ? new Client({ connectionString: url }) : embedded.getPgClient();
+      await peer.connect();
+      try {
+        await peer.query('set role service_role');
+        return peer;
+      } catch (error) {
+        await peer.end();
+        throw error;
+      }
+    };
+    await verifyDistributedQueue({
+      client, openPeer, assert, userId: U.s1,
+      problemId: 'b0000000-0000-4000-8000-000000000001',
+    });
   });
 
   // ===========================================================================

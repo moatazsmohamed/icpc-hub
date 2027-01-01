@@ -103,8 +103,11 @@ export default function DuelRoom() {
     return data;
   }, [id]);
 
-  // poll بس والتحدي مستني أو شغال — مفيش نداءات على تحدٍّ خلص
-  const pollMs = status === 'waiting' || status === 'active' ? 2000 : 0;
+  // poll بس والتحدي مستني أو شغال — مفيش نداءات على تحدٍّ خلص.
+  // «مستني خصم» ممكن يفضل مفتوح ساعات من غير حد: كل ثانيتين = ٣٠ نداء في
+  // الدقيقة لصفحة محدش بيبصّلها. ٥ ثواني كفاية عشان تشوف الخصم بيدخل.
+  // «شغال» بيفضل ثانيتين لأن اللاعبين قاعدين بيتابعوا اللحظة.
+  const pollMs = status === 'waiting' ? 5000 : status === 'active' ? 2000 : 0;
   const { data, loading, error, reload } = useResource(load, { deps: [id], pollMs });
 
   const duel = data?.duel ?? null;

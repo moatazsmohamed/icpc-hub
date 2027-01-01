@@ -7,6 +7,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { setDataSource } from './mode.js';
+import { pollAllowed } from './visibility.js';
 
 export function useResource(load, { deps = [], enabled = true, pollMs = 0 } = {}) {
   const [state, setState] = useState({
@@ -52,8 +53,19 @@ export function useResource(load, { deps = [], enabled = true, pollMs = 0 } = {}
 
   useEffect(() => {
     if (!pollMs || !enabled) return undefined;
-    const timer = setInterval(() => run({ silent: true }), pollMs);
-    return () => clearInterval(timer);
+    // التاب المخفي ما بيسألش: الرد محدش شايفه، وكل نداء تنفيذ دالة على
+    // السيرفر. أول ما يرجع ظاهر بنحدّث مرة واحدة بدل ما نستنى الدورة.
+    const timer = setInterval(() => {
+      if (pollAllowed(document.visibilityState)) run({ silent: true });
+    }, pollMs);
+    const onVisible = () => {
+      if (pollAllowed(document.visibilityState)) run({ silent: true });
+    };
+    document.addEventListener('visibilitychange', onVisible);
+    return () => {
+      clearInterval(timer);
+      document.removeEventListener('visibilitychange', onVisible);
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pollMs, enabled, ...deps]);
 

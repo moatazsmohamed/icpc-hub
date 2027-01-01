@@ -10,6 +10,7 @@
   "scripts": {
     "dev": "node --watch src/index.js",
     "start": "node src/index.js",
+    "judge:worker": "node src/judge/worker-entry.js",
     "test": "node --env-file=test/env.test --test test/*.test.mjs",
     "similarity:report": "node scripts/similarity-report.mjs",
     "import:problems": "node scripts/import-problem-bank.mjs",

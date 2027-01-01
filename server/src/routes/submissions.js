@@ -21,7 +21,7 @@ import { requireAuth, isAdmin } from '../lib/auth.js';
 import { submissionLimiter, recheckLimiter } from '../lib/rateLimit.js';
 import { clientIp } from '../lib/sanitize.js';
 import { log, securityEvent } from '../lib/logger.js';
-import { enqueueSubmission, judgeNow, queueHasRoom } from '../judge/worker.js';
+import { durableQueueEnabled, enqueueSubmission, judgeNow, queueHasRoom } from '../judge/worker.js';
 import { isServerlessEnv } from '../lib/runtime.js';
 import { judgingEnabled } from '../judge/policy.js';
 import { config } from '../config.js';
@@ -112,7 +112,7 @@ submissionsRouter.post('/', requireAuth, submissionLimiter, async (req, res, nex
 
     // بنسأل الطابور قبل ما نعمل الصف — من غير كده الصف بيتعمل pending وبعدين
     // الـ enqueue بيرمي، والصف يفضل pending للأبد (#9).
-    if (!queueHasRoom()) {
+    if (!durableQueueEnabled() && !queueHasRoom()) {
       await securityEvent('judge.queue_full', { user_id: req.user.id });
       throw tooMany('الطابور مليان دلوقتي، جرّب تاني بعد شوية');
     }
@@ -154,6 +154,18 @@ submissionsRouter.post('/', requireAuth, submissionLimiter, async (req, res, nex
       problem_id: body.problem_id,
       language: body.language,
     });
+
+    // In the opt-in distributed mode the inserted database row IS the job.
+    // No in-process enqueue, blocking judge call or external service call.
+    // Dedicated workers and the guarded sweep claim it independently.
+    if (durableQueueEnabled()) {
+      return res.status(202).json({
+        id: inserted.id,
+        verdict: 'pending',
+        created_at: inserted.created_at,
+        message: 'التسليم اتسجل وجاري التصحيح',
+      });
+    }
 
     // serverless: مفيش عملية طويلة العمر تكمّل الطابور، فالتصحيح بيحصل هنا
     // جوه الطلب بميزانية وقت. اللي يعدّي الميزانية بيفضل pending، ودالة
@@ -425,7 +437,9 @@ submissionsRouter.post('/:id/recheck', requireAuth, recheckLimiter, async (req, 
       return fresh ?? { id: row.id, verdict: row.verdict, judged_at: row.judged_at };
     };
 
-    if (!shouldRecheck(row)) {
+    // Separate workers recover stale leases by DB time, without relying on
+    // student polling or API clocks. Preserve the old response shape.
+    if (durableQueueEnabled() || !shouldRecheck(row)) {
       const fresh = await readFresh();
       return res.json({ id: fresh.id, verdict: fresh.verdict, claimed: false });
     }

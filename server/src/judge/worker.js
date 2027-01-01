@@ -21,6 +21,9 @@ import { config } from '../config.js';
 import { remainingBudget } from '../lib/runtime.js';
 import { staleClaimIso } from '../lib/recheck.js';
 import { beginClaimedWork, finishClaimedSubmission } from './lease.js';
+import {
+  beginDistributedWork, finishDistributedJob, distributedQueueStats,
+} from './distributed-queue.js';
 
 const CONCURRENCY = config.JUDGE_CONCURRENCY;
 const MAX_QUEUE = 200;
@@ -30,6 +33,25 @@ const stats = { queued: 0, running: 0, done: 0, failed: 0 };
 
 // حماية محلية إضافية؛ الحجز الحقيقي عبر كل العمليات في Postgres.
 const inFlight = new Set();
+
+export function durableQueueEnabled() {
+  return config.JUDGE_QUEUE_MODE === 'postgres';
+}
+
+function finishSubmission(submissionId, claim, result) {
+  return durableQueueEnabled()
+    ? finishDistributedJob(supabaseAdmin, submissionId, claim, result)
+    : finishClaimedSubmission(supabaseAdmin, submissionId, claim, result);
+}
+
+function beginDurableSubmission(submissionId = null) {
+  return beginDistributedWork({
+    db: supabaseAdmin,
+    submissionId,
+    process: processClaimedSubmission,
+    onHeartbeatError: error => log.warn('judge.heartbeat_failed', { error: String(error?.message ?? error) }),
+  });
+}
 
 async function loadSubmissionContext(submissionId) {
   const { data: submission, error } = await supabaseAdmin
@@ -69,7 +91,7 @@ async function loadSubmissionContext(submissionId) {
 async function persistResult(submissionId, claimedAt, aggregated, backend, testSummary = null) {
   let applied;
   try {
-    applied = await finishClaimedSubmission(supabaseAdmin, submissionId, claimedAt, {
+    applied = await finishSubmission(submissionId, claimedAt, {
       verdict: aggregated.verdict,
       tests_passed: aggregated.tests_passed,
       tests_total: aggregated.tests_total,
@@ -181,7 +203,7 @@ async function processClaimedSubmission(submissionId, claimedAt) {
       await securityEvent('judge.integrity_failure', { submission_id: submissionId });
     }
     try {
-      const applied = await finishClaimedSubmission(supabaseAdmin, submissionId, claimedAt, { verdict: 'internal_error' });
+      const applied = await finishSubmission(submissionId, claimedAt, { verdict: 'internal_error' });
       return { status: applied ? 'done' : 'skipped' };
     } catch (writeError) {
       // A temporary DB outage leaves the durable pending row recoverable after
@@ -193,6 +215,7 @@ async function processClaimedSubmission(submissionId, claimedAt) {
 }
 
 function beginSubmission(submissionId) {
+  if (durableQueueEnabled()) return beginDurableSubmission(submissionId);
   return beginClaimedWork({
     db: supabaseAdmin, inFlight, submissionId, process: processClaimedSubmission,
   });
@@ -201,6 +224,13 @@ function beginSubmission(submissionId) {
 export async function processSubmission(submissionId) {
   const run = await beginSubmission(submissionId);
   return run ? run.work : { status: 'skipped' };
+}
+
+/** One worker iteration: the DB chooses the oldest eligible durable row. */
+export async function processNextDistributedSubmission() {
+  if (!durableQueueEnabled()) throw new Error('Postgres queue mode is not enabled');
+  const run = await beginDurableSubmission();
+  return run ? run.work : { status: 'idle' };
 }
 
 /**
@@ -218,6 +248,10 @@ export async function processSubmission(submissionId) {
 export async function judgeNow(submissionId, { budgetMs = config.JUDGE_INLINE_BUDGET_MS } = {}) {
   const started = Date.now();
   const run = await beginSubmission(submissionId);
+  return waitWithinBudget(run, started, budgetMs);
+}
+
+async function waitWithinBudget(run, started, budgetMs) {
   if (!run) return { status: 'skipped', claimed: false, elapsed_ms: Date.now() - started };
   const { work } = run;
 
@@ -242,6 +276,24 @@ export async function judgeNow(submissionId, { budgetMs = config.JUDGE_INLINE_BU
  */
 export async function sweepPending({ budgetMs = 25000, limit = 5 } = {}) {
   const started = Date.now();
+  if (durableQueueEnabled()) {
+    if (config.JUDGE_BACKEND === 'none') return { picked: 0, judged: 0, deferred: 0, skipped: 0, elapsed_ms: 0 };
+    let picked = 0;
+    let judged = 0;
+    let deferred = 0;
+    let skipped = 0;
+    while (picked < limit && remainingBudget(started, budgetMs) >= 2000) {
+      const runStarted = Date.now();
+      const run = await beginDurableSubmission();
+      if (!run) break; // No eligible job or the global capacity is occupied.
+      picked += 1;
+      const result = await waitWithinBudget(run, runStarted, remainingBudget(started, budgetMs, runStarted));
+      if (result.status === 'done') judged += 1;
+      else if (result.status === 'skipped') skipped += 1;
+      else deferred += 1;
+    }
+    return { picked, judged, deferred, skipped, elapsed_ms: Date.now() - started };
+  }
   const { data: rows, error } = await supabaseAdmin
     .from('submissions')
     .select('id, created_at')
@@ -319,5 +371,7 @@ export async function judgeStatus() {
     piston: pistonBudgetStatus(),
     judge0: judge0BudgetStatus(),
     queue: { ...stats },
+    queue_mode: config.JUDGE_QUEUE_MODE,
+    ...(durableQueueEnabled() ? { durable_queue: await distributedQueueStats(supabaseAdmin) } : {}),
   };
 }

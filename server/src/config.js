@@ -97,6 +97,10 @@ const schema = z
     // ٢٢٠/دقيقة بـ٨ متزامنين من غير أي 429، فالـ٦ أمان ومفيش داعي نبقى أبطأ
     // من المحرك نفسه. سقف ١٢ عشان مانغرقش خدمة عامة.
     JUDGE_CONCURRENCY: z.coerce.number().int().min(1).max(12).default(6),
+    // Opt-in only after the queue migration and coordinated fleet cutover.
+    JUDGE_QUEUE_MODE: z.enum(['legacy', 'postgres']).default('legacy'),
+    JUDGE_WORKER_POLL_MS: z.coerce.number().int().min(250).max(60000).default(1000),
+    JUDGE_WORKER_SHUTDOWN_MS: z.coerce.number().int().min(1000).max(300000).default(30000),
     // توكن قراءة تفاصيل /healthz (حالة الـ docker والطابور). الزائر بياخد {ok}.
     JUDGE_STATUS_TOKEN: z.string().min(16).optional().or(z.literal('')),
 

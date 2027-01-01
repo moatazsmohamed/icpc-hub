@@ -27,7 +27,9 @@ healthRouter.get('/', async (req, res) => {
   const started = Date.now();
   let db = false;
   try {
-    const { error } = await supabaseAdmin.from('problems').select('id', { head: true, count: 'exact' }).limit(1);
+    // من غير count: العدّ الكامل على جدول المسائل بيتحسب مع كل نداء صحة،
+    // وإحنا محتاجين نعرف بس إن الداتابيز بترد.
+    const { error } = await supabaseAdmin.from('problems').select('id', { head: true }).limit(1);
     db = !error;
   } catch {
     db = false;

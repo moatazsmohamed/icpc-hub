@@ -171,14 +171,29 @@ export const duelLimiter = rateLimit({
  * بيتركّب قبل optionalAuth في app.js، فـ req.user لسه مش متحدد هنا:
  * المفتاح IP بس. (لو الترتيب اتغيّر، لازم المفتاح يتحدّث معاه.)
  */
-export const globalLimiter = rateLimit({
+const globalOptions = {
   ...shared,
   windowMs: config.GLOBAL_RATE_WINDOW_MS,
   limit: config.GLOBAL_RATE_LIMIT,
-  store: storeFor('global'),
   keyGenerator: (req) => `ip:${clientIp(req)}`,
   handler: handlerFactory('global'),
-});
+};
+
+// العدّاد في الداتابيز بيدّي حد واحد مشترك بين كل النسخ، بس تكلفته رحلة
+// شبكة على **كل** طلب — بما فيهم قراءة عامة زي /api/problems.
+const globalDb = rateLimit({ ...globalOptions, store: storeFor('global') });
+// العدّاد في الذاكرة مجاني، وحدوده لكل نسخة. كفاية للقراءة العامة: اللي
+// بيحمي منها هو كاش الحدود أصلًا، والكتابة/الدخول بيفضلوا على عدّاد الداتابيز.
+const globalMemory = rateLimit({ ...globalOptions });
+
+/**
+ * الحد العام: قراءة عامة (GET من غير توكن) بتتعد في الذاكرة، وأي حاجة تانية
+ * (كتابة، أو طلب فيه توكن) بتتعد في الداتابيز زي الأول.
+ */
+export function globalLimiter(req, res, next) {
+  const publicRead = req.method === 'GET' && !req.headers.authorization;
+  return (publicRead ? globalMemory : globalDb)(req, res, next);
+}
 
 /**
  * قفل الحساب بعد محاولات دخول فاشلة.

@@ -14,6 +14,7 @@
 import { supabaseAdmin, supabaseAuth } from './supabase.js';
 import { forbidden, unauthorized } from './errors.js';
 import { log } from './logger.js';
+import { remember } from './microCache.js';
 
 function bearer(req) {
   const header = req.get('authorization') || '';
@@ -48,13 +49,22 @@ async function resolveUser(token) {
   const { data, error } = await supabaseAuth.auth.getUser(token);
   if (error || !data?.user) throw unauthorized('التوكن غلط أو انتهت صلاحيته');
 
-  const { data: profile, error: profileError } = await supabaseAdmin
-    .from('users')
-    .select('id, handle, name, role, university, faculty, created_at')
-    .eq('id', data.user.id)
-    .maybeSingle();
-
-  if (profileError) throw profileError;
+  // التحقق من التوكن (getUser) بيفضل على كل طلب — الإلغاء فوري. اللي
+  // بيتكاش ٣٠ ثانية هو قراءة البروفايل بس: رحلة شبكة كاملة لكل طلب مسجّل،
+  // والبيانات دي بتتغير نادرًا. الخطأ مايتخزنش (بنرميه جوه الدالة).
+  const { data: profile } = await remember(
+    `profile:${data.user.id}`,
+    async () => {
+      const result = await supabaseAdmin
+        .from('users')
+        .select('id, handle, name, role, university, faculty, created_at')
+        .eq('id', data.user.id)
+        .maybeSingle();
+      if (result.error) throw result.error;
+      return result;
+    },
+    { ttlMs: 30_000, max: 500 },
+  );
   if (!profile) {
     // ممكن يحصل لو التريجر اتأخر لحظة التسجيل
     throw forbidden('البروفايل مش جاهز، جرّب تاني');

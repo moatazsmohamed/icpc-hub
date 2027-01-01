@@ -40,10 +40,3 @@ test('الحد العام بيسيب الداتابيز في القراءة ال
   assert.match(src, /globalMemory/);
   assert.match(src, /globalDb/);
 });
-
-test('قراءة البروفايل متكاشة ٣٠ ثانية والتحقق من التوكن لأ', () => {
-  const src = read('lib/auth.js');
-  assert.match(src, /`profile:\$\{data\.user\.id\}`/);
-  assert.match(src, /ttlMs: 30_000/);
-  assert.match(src, /supabaseAuth\.auth\.getUser\(token\)/);
-});

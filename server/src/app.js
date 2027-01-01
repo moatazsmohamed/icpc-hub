@@ -10,7 +10,7 @@ import { globalLimiter } from './lib/rateLimit.js';
 import { errorHandler, notFoundHandler } from './lib/errors.js';
 import { optionalAuth } from './lib/auth.js';
 import { clientIp } from './lib/sanitize.js';
-import { markNoStore, noStoreForUsers } from './lib/cache.js';
+import { edgeCacheMiddleware, markNoStore, noStoreForUsers } from './lib/cache.js';
 import { authRouter } from './routes/auth.js';
 import { problemsRouter } from './routes/problems.js';
 import { submissionsRouter } from './routes/submissions.js';
@@ -162,6 +162,13 @@ export function createApp() {
 
   // ردود المستخدمين المسجّلين مايتخزنوش في أي كاش (شوف lib/cache.js).
   app.use(noStoreForUsers);
+
+  // ---------------------------------------------------------------------------
+  // كاش حدود Vercel للردود العامة: كل نداء بيوصل للدالة بيتحسب تنفيذ على
+  // الحساب، والردود دي واحدة لكل زائر. الجدول في lib/cache.js، والشرط إن
+  // الطلب ميكونش فيه توكن — ردود المسجّلين بتفضل no-store من فوق.
+  // ---------------------------------------------------------------------------
+  app.use(edgeCacheMiddleware);
 
   // كل مسارات المصادقة (فيها توكنات وجلسات) no-store دايمًا، حتى للزائر.
   app.use('/api/auth', (_req, res, next) => {

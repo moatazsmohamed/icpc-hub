@@ -1,3 +1,30 @@
+<!-- project-profile:20261227:start -->
+<p align="center"><img src="docs/project-profile.svg" alt="ICPC Hub: Train. Submit. Improve. Compete." width="100%" /></p>
+<p align="center"><img alt="ICPC Hub existing brand mark" src="public/brand/icpc-hub-mark.png" width="72" /></p>
+
+<div align="center">
+
+**منصة عربية أولاً للتدريب والمسابقات البرمجية، بتربط بنك المسائل والتسليمات والمدرب في رحلة واحدة.**
+
+[Project site](https://icpc-hub.vercel.app) · [Architecture](docs/architecture.md) · [Backend](docs/backend.md) · [Screenshots](docs/screenshots/) · [Security](SECURITY.md)
+
+</div>
+
+## Project profile
+
+Arabic-first competitive-programming platform: practice, progressive hints, isolated judging, coaching, and contest workflows.
+
+- Practice library and bilingual problem-solving interface
+- Progressive hints, code editor, and submission feedback
+- Contest simulation, team and coach dashboards
+- React/Vite web, Express API, Supabase/PostgreSQL and judge integration
+
+**Repository status:** Application source • current production settings and optional worker integrations are documented separately.
+
+<!-- project-profile:20261227:end -->
+
+---
+
 <div align="center">
 
 <img src="public/brand/icpc-hub-logo.png" alt="ICPC Hub" width="120" />

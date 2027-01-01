@@ -11,6 +11,7 @@ import { Router } from 'express';
 import { supabaseAdmin } from '../lib/supabase.js';
 import { requireAuth } from '../lib/auth.js';
 import { userLeaderboard, publicBoardRows, rankRows, BOARD_PERIODS } from '../lib/ranking.js';
+import { remember } from '../lib/microCache.js';
 
 export const leaderboardRouter = Router();
 
@@ -44,19 +45,27 @@ leaderboardRouter.get('/public', async (req, res, next) => {
     const period = BOARD_PERIODS.includes(String(req.query.period)) ? String(req.query.period) : 'all';
     const limit = Math.min(Math.max(Number(req.query.limit) || 50, 1), 100);
 
-    const [{ data: accepted, error: subError }, { data: problems, error: probError }, { data: users, error: userError }] =
-      await Promise.all([
-        supabaseAdmin
-          .from('submissions')
-          .select('user_id, problem_id, verdict, judged_at')
-          .eq('verdict', 'accepted')
-          .limit(20000),
-        supabaseAdmin.from('problems').select('id, points, difficulty').eq('is_published', true),
-        supabaseAdmin.from('users').select('id, handle, name'),
-      ]);
-    if (subError) throw subError;
-    if (probError) throw probError;
-    if (userError) throw userError;
+    // نفس الحساب بيتكرر مع كل زائر، وأغلى جزء فيه قراءة لحد ٢٠ ألف تسليم.
+    // كاش ٣٠ ثانية في الذاكرة (المفتاح بيفصل بين الفترات) — والخطأ مايتخزنش:
+    // بنرميه جوه الدالة عشان الكاش ما يعلّقش على فشل عابر.
+    const [{ data: accepted }, { data: problems }, { data: users }] = await remember(
+      `public-board:${period}`,
+      async () => {
+        const results = await Promise.all([
+          supabaseAdmin
+            .from('submissions')
+            .select('user_id, problem_id, verdict, judged_at')
+            .eq('verdict', 'accepted')
+            .limit(20000),
+          supabaseAdmin.from('problems').select('id, points, difficulty').eq('is_published', true),
+          supabaseAdmin.from('users').select('id, handle, name'),
+        ]);
+        const failed = results.find((result) => result.error);
+        if (failed) throw failed.error;
+        return results;
+      },
+      { ttlMs: 30_000, max: 8 },
+    );
 
     const rows = rankRows(
       publicBoardRows({

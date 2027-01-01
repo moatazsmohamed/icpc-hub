@@ -46,3 +46,33 @@ test('الفحص بيشوف الملفات فعلًا (مش بيمشي على ل
   const withIds = ROUTE_FILES.filter((f) => readFileSync(join(ROUTES_DIR, f), 'utf8').includes('req.params.id'));
   assert.ok(withIds.length >= 3, `مفيش ملفات فيها req.params.id: ${withIds.join(', ')}`);
 });
+
+test('معرّف جاي من الـquery بيتفحص قبل ما يوصل للداتابيز', () => {
+  const offenders = [];
+  for (const file of ROUTE_FILES) {
+    const lines = readFileSync(join(ROUTES_DIR, file), 'utf8').split('\n');
+    const fromQuery = new Set();
+    for (const line of lines) {
+      const m = line.match(/const\s+(\w+)\s*=\s*.*req\.query\./);
+      if (m) fromQuery.add(m[1]);
+    }
+    lines.forEach((line, i) => {
+      const m = line.match(/\.eq\(\s*'([a-z_]*id)'\s*,\s*(\w+)\s*\)/);
+      if (!m) return;
+      if (!fromQuery.has(m[2])) return;
+      offenders.push(`${file}:${i + 1}  ${line.trim()}`);
+    });
+  }
+  assert.deepEqual(
+    offenders,
+    [],
+    `query param بيوصل لعمود id من غير فحص:\n${offenders.join('\n')}`,
+  );
+});
+
+test('المعرّفات اللي بتيجي من الـquery في reviews وteams بتعدي على checkId', () => {
+  const reviews = readFileSync(join(ROUTES_DIR, 'reviews.js'), 'utf8');
+  const teams = readFileSync(join(ROUTES_DIR, 'teams.js'), 'utf8');
+  assert.match(reviews, /checkId\(rawSubmissionId, 'معرّف التسليم'\)/);
+  assert.match(teams, /checkId\(rawContestId, 'معرّف المسابقة'\)/);
+});

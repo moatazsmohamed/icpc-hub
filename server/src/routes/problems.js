@@ -38,10 +38,18 @@ problemsRouter.get('/', optionalAuth, async (req, res, next) => {
     // القفل الحقيقي في مسار المسألة نفسه (problemSealDecision).
     // القفل بيتحسب لكل مستخدم (وضع الفريق بيفتح مسائل لفريقه)، والقرار:
     // المقفولة بتظهر في البنك متعلّمة `sealed` ومحسوبة في الإجمالي.
-    const sealedIds = await loadSealedProblemIds(supabaseAdmin, {
-      userId: req.user?.id ?? null,
-      isAdminUser: isAdmin(req.user),
-    });
+    // المسابقات القادمة وقايمة مسائلها = استعلامين على كل طلب بنك مسائل.
+    // كاش ٢٠ ثانية بيفصلهم. القفل الحقيقي (نص المسألة وتستاتها) بيتفحص في
+    // مسار /:slug نفسه من غير كاش، فاللي بيتأخر هنا هو العلامة البصرية بس.
+    const sealedIds = await remember(
+      `sealed:${isAdmin(req.user) ? 'admin' : (req.user?.id ?? 'anon')}`,
+      () =>
+        loadSealedProblemIds(supabaseAdmin, {
+          userId: req.user?.id ?? null,
+          isAdminUser: isAdmin(req.user),
+        }),
+      { ttlMs: 20_000, max: 60 },
+    );
 
     let builder = supabaseAdmin
       .from('problems')

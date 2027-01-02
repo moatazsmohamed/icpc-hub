@@ -25,7 +25,7 @@ jobs:
       - name: Call contest cron endpoint
         env:
           TOKEN: ${{ secrets.CONTEST_CRON_TOKEN }}
-          API: ${{ vars.ICPC_API_URL || 'https://icpc-hub-api.vercel.app' }}
+          API: ${{ vars.ICPC_API_URL || 'https://icpc-hub.vercel.app' }}
         run: |
           if [ -z "$TOKEN" ]; then
             echo "CONTEST_CRON_TOKEN مش متظبط — مفيش أي نداء."
